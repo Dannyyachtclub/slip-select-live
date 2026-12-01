@@ -5,7 +5,12 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 11:41 AM Calgary (voice call — user directed
+Last updated: 2026-12-01, 11:56 AM Calgary (improvement loop run 10 —
+Vanguard forward-behaviour dissection on the graduated 369: its edge is
+rare, valuable dog-flip dissent against held favourites, concentrated
+vs home favourites (+20.39%, 30 priced) and strong favourites pfav
+≥0.675 (+24.83%, 24 priced); family VGDOG-HOMEFAV pre-registered,
+untested as a standalone rule; §4. Prior 11:41 AM: voice call — user directed
 increased intake volume and Vanguard-thread priority; §8 items 5–6.
 Prior 11:00 AM: Vanguard R4-G414 — second
 Vanguard generation on 608 — NO new king again, but both QUEUED families
@@ -257,6 +262,28 @@ a live dashboard (PWA) the user follows on mobile.
   (W/L exact; PnL within the frozen block's own 0.01m rounding residue).
   Board state at build: honestly ALL-ZERO — intake stopped at slip 48, so
   no fresh games exist yet; a zero board is the true signal, not an error.
+- **Vanguard forward-behaviour dissection (2026-12-01, improvement loop
+  run 10; §2b priority; dissection of the graduated 369 — out-of-sample at
+  opening, now fitted; NOT new proof):** sitting specs reproduce the vault
+  verdicts exactly. Vanguard's edge is **rare, valuable dissent**: it
+  dissents from the other kings' fav/dog majority only 58 times (others:
+  132–175) and scores +3.83% on those games while the majority side scores
+  −15.24% on the same games (+276.54m swing). The value is one direction:
+  **dog-flips against a held favourite** (+10.02%, 39 priced); its
+  fav-vs-majority-dog dissent is −8.85%. Localised (≥10 priced slices):
+  dog-flip vs a **home** favourite +20.39% (30 priced, +152.90m) vs away
+  −24.56% (9 priced); dog-flip at **pfav ≥0.675** +24.83% (24 priced,
+  +149.00m) vs pfav <0.675 −13.69%. The two marginals overlap in 23 games
+  (intersection +14.65%) — ONE behaviour, not two families. Structure: the
+  other kings pick draw on soccer (Legacy/Quantum on all 139 soccer
+  games); Vanguard never picks draw, loses all 37 draw-winner soccer
+  games automatically (−925.00m), and still finishes the only positive
+  king — basketball +5.28% (best of five), soccer −0.44%. **Named family
+  VGDOG-HOMEFAV pre-registered, untested as a standalone rule:** test one
+  form in a future §12 Vanguard generation on 608 and/or register as a
+  proving candidate scored only on slip 49+ games. Full record:
+  goal hidden_files vanguard_forward_dissection_2026-12-01.py + result
+  and addendum JSONs; overseer_log run 10.
 
 ## 5. Standing rules (do not break)
 
