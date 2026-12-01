@@ -1821,6 +1821,269 @@ def vault_count():
 
 
 # --------------------------------------------------------------------------
+# integrity — native build from the Integrity Auditor's log
+# (data_core/integrity_auditor_log.md). The section reports the auditor's
+# LATEST run: run number, run time, claims sampled, canaries run and the
+# findings filed, all parsed from that run's own section of the log.
+# Two count-bearing strings are re-derived live at export time (the
+# behaviour the auditor's sweeps repeatedly verified the site block
+# against): the vault seal, computed from the current ledger/vault id
+# sets, and the registry DB variant-row count, read read-only from
+# mutation_core.db.
+#
+# Honest limits, by source:
+# - claims_checked is parsed from the run's "Claims sampled (N ...)"
+#   heading. (The pre-reset exporter's block carried null here — the
+#   understatement Run 85's own Finding 4 files. The native build fixes
+#   it from the source.)
+# - canary_broken is NOT emitted: its source
+#   (integrity_canary_ledger.md) is not in the restored backtest, and
+#   the frozen list cannot be re-derived from the log without
+#   adjudicating 85 runs of verdicts — it is provably not the set of
+#   all canary-broken gates (totals_freeze_gate and
+#   grading_latency_gate are absent from it despite Run-85 breaks).
+# - the registry mirror (mutation_registry.md) is also missing from
+#   the restore, so no PASS / content-verified claim is made for it:
+#   the field reports UNVERIFIABLE with the live DB count.
+# - finding summaries are extracted from the log itself (the canary
+#   bullets carry the (Fn) tags; the site-sweep paragraph carries the
+#   integrity-block finding). The fuller intake wording lived in
+#   discovery_intake.md, which is not restored.
+# --------------------------------------------------------------------------
+
+INTEGRITY_LOG_REL = "data_core/integrity_auditor_log.md"
+
+
+def _integrity_latest_run(text):
+    """(run_number, header_line, section_text) of the log's last run."""
+    matches = list(re.finditer(r"(?m)^## Run (\d+)\b", text))
+    if not matches:
+        return None
+    m = matches[-1]
+    header_end = text.find("\n", m.start())
+    header = text[m.start():header_end if header_end >= 0 else len(text)]
+    return int(m.group(1)), header, text[m.start():]
+
+
+def _integrity_last_run_iso(header):
+    """ISO timestamp for a run header ('## Run 85 — 2026-11-24 13:15 CST
+    (America/Regina)'), in the header's own named zone — the zone the
+    auditor recorded the run in."""
+    dm = re.search(r"(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})", header)
+    if not dm:
+        return None
+    tz = EDMONTON
+    zm = re.search(r"\((America/[\w/]+)\)", header)
+    if zm:
+        try:
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo(zm.group(1))
+        except Exception:
+            tz = EDMONTON
+    try:
+        dt = datetime(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)),
+                      int(dm.group(4)), int(dm.group(5)), tzinfo=tz)
+    except ValueError:
+        return None
+    return dt.isoformat(timespec="seconds")
+
+
+def _integrity_canary_bullets(section):
+    """(bullet_texts, heading_line) of the run's 'Canaries run'
+    subsection; ([], None) when the subsection is absent."""
+    m = re.search(r"(?m)^### Canaries run[^\n]*$", section)
+    if not m:
+        return [], None
+    rest = section[m.end():]
+    nxt = re.search(r"(?m)^### ", rest)
+    body = rest[:nxt.start()] if nxt else rest
+    bullets, cur = [], None
+    for line in body.splitlines():
+        if line.startswith("- "):
+            if cur is not None:
+                bullets.append(cur)
+            cur = line[2:].strip()
+        elif cur is not None and line.strip():
+            cur += " " + line.strip()
+    if cur is not None:
+        bullets.append(cur)
+    return bullets, m.group(0)
+
+
+def _staged_vault_ids(main_path, staged_path, main_ids):
+    """game_ids of the re-derived vault sidecar, under the SAME
+    all-or-nothing validation _staged_vault_count applies (header match,
+    well-formed rows, recorded provenance, unique ids not already in
+    the main vault). Any defect -> empty set: the sidecar is never
+    partially trusted."""
+    try:
+        with open(main_path, newline="", encoding="utf-8") as fh:
+            main_fields = csv.DictReader(fh).fieldnames
+        with open(staged_path, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames != main_fields:
+                return set()
+            seen = set()
+            for row in reader:
+                if None in row or any(v is None for v in row.values()):
+                    return set()
+                gid = row.get("game_id")
+                if row.get("price_source") != RE_DERIVED_VAULT_PRICE_SOURCE \
+                        or not gid or gid in main_ids or gid in seen:
+                    return set()
+                seen.add(gid)
+            return seen
+    except (OSError, ValueError, csv.Error):
+        return set()
+
+
+def _integrity_vault_seal():
+    """Live seal check, in the frozen block's format. 'Ledger' ids are
+    the ledger file's ids net of graduated vault rows (the fitted
+    set); 'vault' ids are the vault file's ids plus the validated
+    re-derived sidecar's — the same sets vault_count() counts. The
+    seal holds when no fitted id appears in the vault and no
+    still-sealed vault id has leaked into the ledger (graduated rows
+    sit in the ledger by design since the 2026-12-01 opening)."""
+    try:
+        with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                  newline="", encoding="utf-8") as fh:
+            ledger_ids = {row.get("game_id") for row in csv.DictReader(fh)}
+        main_path = os.path.join(BACKTEST, "vault", "vault_games.csv")
+        with open(main_path, newline="", encoding="utf-8") as fh:
+            main_rows = list(csv.DictReader(fh))
+        main_ids = {row.get("game_id") for row in main_rows}
+        graduated = {row.get("game_id") for row in main_rows
+                     if (row.get("graduated_on") or "").strip()}
+        vault_ids = set(main_ids)
+        staged = os.path.join(BACKTEST, "vault", RE_DERIVED_VAULT_FILE)
+        if os.path.exists(staged):
+            vault_ids |= _staged_vault_ids(main_path, staged, main_ids)
+        ledger_ids.discard(None)
+        vault_ids.discard(None)
+        graduated.discard(None)
+    except (OSError, ValueError, csv.Error):
+        return None
+    fitted = ledger_ids - graduated
+    sealed = vault_ids - graduated
+    leak = (fitted & vault_ids) | (sealed & ledger_ids)
+    if leak:
+        return (f"BREACHED (ledger {len(fitted)} ids ∩ vault "
+                f"{len(vault_ids)} ids = {len(leak)})")
+    return (f"INTACT (ledger {len(fitted)} ids ∩ vault "
+            f"{len(vault_ids)} ids = 0)")
+
+
+def _integrity_registry():
+    """Registry clause. The DB side is counted live and read-only
+    (mutation_registry variant rows — the census
+    registry_mirror_check.py compares the mirror against). The
+    markdown mirror itself (mutation_registry.md at the backtest
+    root) is missing from the restore, so no PASS / content-verified
+    claim can be made for it."""
+    try:
+        import sqlite3
+        con = sqlite3.connect(
+            "file:" + os.path.join(BACKTEST, "data_core",
+                                   "mutation_core.db") + "?mode=ro",
+            uri=True)
+        try:
+            db_rows = con.execute(
+                "SELECT COUNT(*) FROM mutation_registry "
+                "WHERE kind='variant'").fetchone()[0]
+        finally:
+            con.close()
+    except Exception:
+        return None
+    mirror = os.path.join(BACKTEST, "mutation_registry.md")
+    if not os.path.exists(mirror):
+        return (f"UNVERIFIABLE (mirror mutation_registry.md missing "
+                f"from restore; DB variant rows {db_rows:,})")
+    return (f"UNVERIFIABLE (mirror present; content check requires "
+            f"registry_mirror_check.py; DB variant rows {db_rows:,})")
+
+
+def parse_integrity():
+    """Native integrity section from the auditor's log; None when the
+    log is missing or its latest run cannot be parsed (the caller then
+    falls back to the double-gated carry-forward, which itself stops
+    the moment the log exists)."""
+    path = os.path.join(BACKTEST, INTEGRITY_LOG_REL)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return None
+    latest = _integrity_latest_run(text)
+    if latest is None:
+        return None
+    run_no, header, section = latest
+
+    claims = None
+    m = re.search(r"Claims sampled \((\d+)", section)
+    if m:
+        claims = int(m.group(1))
+
+    bullets, heading = _integrity_canary_bullets(section)
+    canary_gates = canary_fixtures = None
+    if heading is not None:
+        hm = re.search(r"\(([^)]*)\)", heading)
+        inner = hm.group(1) if hm else ""
+        gm = re.search(r"(\d+)", inner)
+        if gm:
+            canary_gates = int(gm.group(1))
+        fm = re.search(r"(\d+) fixtures", inner)
+        if fm:
+            canary_fixtures = int(fm.group(1))
+        elif bullets:
+            canary_fixtures = len(bullets)
+
+    findings = {}
+    for bullet in bullets:
+        fm = re.search(r"\(F(\d+)\)", bullet)
+        if fm:
+            summary = re.sub(r"\s*\(F\d+\)", "", bullet)
+            summary = re.sub(r"\s+([.,;])", r"\1", summary).strip()
+            findings[int(fm.group(1))] = summary
+    sm = re.search(r"integrity F(\d+) \(([^)]*)\)", section)
+    if sm and int(sm.group(1)) not in findings:
+        findings[int(sm.group(1))] = \
+            "Site integrity block — " + sm.group(2).strip()
+    findings_list = [{"n": n, "summary": findings[n]}
+                     for n in sorted(findings)]
+    m = re.search(r"Findings filed: (\d+)", section)
+    findings_count = int(m.group(1)) if m else (len(findings_list) or None)
+
+    vault_seal = _integrity_vault_seal()
+    registry = _integrity_registry()
+
+    receipts_clauses = []
+    if re.search(r"court receipt (VALID|PASS)\b[^;]*?exit 0", section):
+        receipts_clauses.append(
+            "court receipt PASS (verify_court_state.py exit 0)")
+    if registry is not None:
+        receipts_clauses.append("registry " + registry)
+    if vault_seal is not None:
+        receipts_clauses.append("vault seal " + vault_seal)
+    receipts = "; ".join(receipts_clauses) if receipts_clauses else None
+
+    out = {"source": INTEGRITY_LOG_REL, "run": run_no,
+           "last_run": _integrity_last_run_iso(header),
+           "claims_checked": claims,
+           "canary_gates": canary_gates,
+           "canary_fixtures": canary_fixtures}
+    if vault_seal is not None:
+        out["vault_seal"] = vault_seal
+    if registry is not None:
+        out["registry"] = registry
+    if receipts is not None:
+        out["receipts"] = receipts
+    out["findings"] = findings_list
+    out["findings_count"] = findings_count
+    return out
+
+
+# --------------------------------------------------------------------------
 # agents — network-visual nodes
 # --------------------------------------------------------------------------
 
@@ -1968,8 +2231,8 @@ def _carry_forward(prev, key, source_rels):
     keeps its own internal timestamps (integrity run date, research
     agents' last_activity, exam graded_on) — nothing in it is refreshed
     or re-dated, and no freshness is claimed for it. As soon as a source
-    file reappears the carry stops (a real parser must then own the
-    section; this exporter never parses these sources)."""
+    file reappears the carry stops and a real parser owns the section
+    (parse_integrity / parse_forward)."""
     if not prev:
         return None
     section = prev.get(key)
@@ -2146,9 +2409,11 @@ def main():
             join_live(slip, t)
     stakehunter = parse_stakehunter()
     prev = _previous_status()
-    # research / integrity: carried forward unchanged from the previous
-    # published status while — and only while — their programme sources
-    # (the source paths the sections themselves declare) are missing.
+    # research: carried forward unchanged from the previous published
+    # status while — and only while — its programme source (the source
+    # path the section itself declares) is missing. Integrity is built
+    # natively first (see below); its carry-forward is a fallback for
+    # while the auditor's log is missing.
     integrity_src = (prev.get("integrity") or {}).get("source") \
         if prev else None
     research_src = ((prev.get("research") or {}).get("exam") or {}).get(
@@ -2156,9 +2421,17 @@ def main():
     research = _carry_forward(prev, "research",
                                [research_src or
                                 "exam_set/exam_results_2026-11-21.json"])
-    integrity = _carry_forward(prev, "integrity",
-                                [integrity_src or
-                                 "data_core/integrity_auditor_log.md"])
+    # integrity: built natively by parse_integrity() whenever the
+    # auditor's log exists; the double-gated carry-forward below is
+    # only the fallback while that source is missing (or unparseable —
+    # the carry's own gate stops it the moment the source exists, so a
+    # parse failure omits the section rather than reviving the frozen
+    # block).
+    integrity = parse_integrity()
+    if integrity is None:
+        integrity = _carry_forward(prev, "integrity",
+                                    [integrity_src or
+                                     "data_core/integrity_auditor_log.md"])
     # forward: the SAME double gate as research/integrity above. The
     # frozen block declares its source as forward_leaderboard.json
     # (at the BACKTEST root, where the programme's own board tooling
