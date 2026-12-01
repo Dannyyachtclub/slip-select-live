@@ -5,7 +5,14 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 3:57 PM Calgary (improvement loop run 14 —
+Last updated: 2026-12-01, 5:06 PM Calgary (improvement loop run 15 —
+§8 item 7(c) DONE: elo_freeze crash repaired at its root (slim
+slips 45–48 froze no favourite marker; fav_side_of + slim-lock
+winner parsing cross-validated 65/65, zero regression on slips
+31–44) and slip-49's elo freeze written pre-tip (7 CAPTURED +
+1 FALLBACK, gate FLAGGED reasoned); overround_freeze aligned to
+the slip-50 builder's flat spread pair so spread capture lands
+in the margin map from slip 50; §8 item 7. Prior 3:57 PM: run 14 —
 §8 item 7(b) DONE: totals_carry_step.py + totals_carry_gate.py restored
 hash-verified from snapshot_20261126-0249 (identical in all 7 snapshots);
 derive_game cross-checks intake_fields.totals_gap_fields 8/8 on slip 49;
@@ -655,8 +662,29 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    (lines frozen, projection never frozen at lock; gate FLAGGED
    reasoned, exit 2, not COMPLETE); (c) repair elo_freeze
    (schema crash on the new slip format) and overround_freeze
-   (field-shape alignment, lands spread capture in the margin map);
-   (d) wire a dated injury/availability source for the news freeze —
+   (field-shape alignment, lands spread capture in the margin map)
+   — DONE 2026-12-01 (run 15): the elo crash root cause was the
+   slim re-derived locks of slips 45–48, which froze NO favourite
+   marker (their single price is the Regime pick's, not the
+   favourite's — it contradicts the rederived CSV favourite_team
+   on 12/65 games, so no favourite may be inferred from price);
+   forward_leaderboard gained fav_side_of() + a slim-lock
+   parse_winners fallback (named team binds exactly, side from
+   the cell label only where no structured favourite exists;
+   cross-validated 65/65 vs the rederived CSV) + parse_winner_
+   teams() for the Elo walk, and build_erow blanks fav/dog
+   fields on slim locks instead of crashing. Regression: slips
+   31–44 winner maps byte-identical (293 winners), FORWARD-1
+   validation verdict unchanged. Slip-49 elo freeze WRITTEN
+   pre-tip (walk bounded at lock): 7 CAPTURED + 1 FALLBACK
+   (S49-06), gate FLAGGED reasoned, freeze stands. Overround:
+   _handicap_pair now reads the builder note's flat
+   spread_home_price/spread_away_price pair — a synthetic
+   slip-50-shaped game freezes COMPLETE with handicap 4.71%
+   captured; slip 49 unchanged (no spread was frozen at its
+   lock, handicap honestly SILENT 8/8). Evidence: goal
+   hidden_files/freeze_repair_run15_2026-12-01.json; (d) wire a
+   dated injury/availability source for the news freeze —
    the last honestly-unwired block.
 8. **Q1 — Probability-layer reconnection + calibration (user-approved
    2026-12-01):** restore model_p capture on every intake game; add an
