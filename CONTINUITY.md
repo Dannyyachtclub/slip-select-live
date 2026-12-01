@@ -5,10 +5,10 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 6:56 AM Calgary (Regime R4-G817 §4/§8: FIRST Regime
-generation on the grown 608 set — a NEW REGIME (GRAND) KING crowned through the
-gate (TIGHTENOVR93, +25.14% fitted, swing +122.00m), moving the Regime headline
-to 608; 2 of 5 headlines now at 608, court_state fails at Quantum, next in rotation).
+Last updated: 2026-12-01, 7:45 AM Calgary (Forward Proving Loop built —
+six candidates registered frozen at zero in data_core/proving/, harness
+validated exact; §4 scoreboard + §8 item 6 updated. Prior: Regime R4-G817
+crowned a new Grand King on 608; 2 of 5 headlines at 608, Quantum next).
 
 ---
 
@@ -130,6 +130,37 @@ a live dashboard (PWA) the user follows on mobile.
   `court_state.py` now parses Legacy + Regime at 608 and fails at Quantum —
   2 of 5 headlines recertified; Quantum is next in rotation. Full entry:
   `mutation_loop_log_regime.md` R4-G817.
+- **Forward Proving Loop (built 2026-12-01, user-approved; the OFFICIAL forward
+  scoreboard for the rolling-double goal, alongside the baseline above):**
+  charter `data_core/proving/PROVING.md`; registry
+  `data_core/proving/candidates.json`; board
+  `data_core/proving/proving_board.json` (the file the exporter will
+  eventually consume natively for NEW forward evidence). Six candidates
+  registered frozen on 2026-12-01, every forward record starting at ZERO:
+  Legacy TIGHTENOVR93, Regime TIGHTENOVR93, Quantum (sitting stack), Selector
+  (selector_g456.r4 over base pick maps PINNED to the court_state.json
+  stacks — re-basing Selector onto the new kings is a separate court act and
+  would register as a NEW candidate), Vanguard (sitting stack), FORWARD-1.
+  Rules: a registered spec NEVER changes (a changed rule is a new candidate);
+  scoring ONLY on games graded after registration — a game counts iff its
+  game_id is absent from the registration baseline (the 608-game ledger,
+  sha256 047d149e…, matching the vault snapshot's fitting set); flat 25m,
+  recorded prices only, accuracy AND ROI; **KILL** at ≥60 fresh priced games
+  with ROI < 0 (mechanism family noted closed, record frozen, never scored
+  again); **CHALLENGER** = the active leader with ≥100 fresh priced games
+  and the highest ROI > 0. FORWARD-1's slips 43–48 proof PREDATES
+  registration — it stays the rolling-double baseline and is NOT counted in
+  FORWARD-1's proving record. Validation at build (data_core/proving/
+  validation/): all five king spec pointers reproduce their fitted 608 lines
+  to the cent through the harness's own scorers; the FORWARD-1 mechanics
+  test (scratch pretend-registration before slip 43, real registry untouched)
+  reproduces slips 43–44 EXACTLY (4-9, −200.71m, −61.76%; 8-6, +55.72m,
+  +15.92%) — slips 45–48 are NOT game-level reproducible from restored
+  sources (their slip JSONs record no de-vig pfav; the re-derived CSV
+  records winners but no prices) and reconcile only as frozen aggregates
+  (W/L exact; PnL within the frozen block's own 0.01m rounding residue).
+  Board state at build: honestly ALL-ZERO — intake stopped at slip 48, so
+  no fresh games exist yet; a zero board is the true signal, not an error.
 
 ## 5. Standing rules (do not break)
 
@@ -261,7 +292,13 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
    vault period. Until fresh data exists, improvement work targets the forward
    block's native builder, intake plumbing, and mutation generations on the grown
-   set — fitted gains are progress reports, never proof.
+   set — fitted gains are progress reports, never proof. **Forward Proving Loop
+   BUILT 2026-12-01 (§4): registry + harness + board live in data_core/proving/ —
+   intake resumption is now also the proving loop's FUEL: every graded slip 49+
+   (or future vault period, via the harness's --extra CSV) scores all six frozen
+   candidates. Remaining wiring: the overseer runs proving_harness.py after any
+   grading event, and the exporter consuming proving_board.json natively is the
+   end-state for new forward evidence (alongside item 3's historical block).**
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
