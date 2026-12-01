@@ -1423,10 +1423,21 @@ def slip_context(number, relpath):
     bet_gids |= {b.get("game_id") for b in ctx["chosen_bets"]}
     ctx["detail"] = parse_game_detail(number, bet_gids)
     ctx["tips"] = parse_tip_times(number)
-    m = DATE_RE.search(text.split("\n", 1)[0])
-    if m:
-        ctx["date"] = m.group(1)
-    else:
+    # The slip's date lives in the header's title segment. Parenthetical
+    # annotations on the same line are provenance, not the slip date —
+    # the daily-assembly headers carry "(daily slip assembly, user
+    # directive 2026-11-16)", and a bare first-ISO-token search returns
+    # that directive date for any words-dated daily header (Slip #49's
+    # "Tue Dec 1, 2026" title exported as 2026-11-16). Strip the
+    # annotations before searching; if the title segment then yields
+    # nothing, fall back to the raw line (previous behaviour).
+    header = text.split("\n", 1)[0]
+    title = re.sub(r"\([^)]*\)", " ", header)
+    for line in (title, header):
+        m = DATE_RE.search(line)
+        if m:
+            ctx["date"] = m.group(1)
+            break
         # some tracker headers print the date in words ("Wednesday
         # Nov 18, 2026") instead of ISO — parse that form too, from
         # the same first line, so a slip's date is never silently
@@ -1436,11 +1447,12 @@ def slip_context(number, relpath):
              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
         mw = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
                        r"[a-z]*\s+(\d{1,2}),\s+(\d{4})",
-                       text.split("\n", 1)[0])
+                       line)
         if mw:
             ctx["date"] = (f"{int(mw.group(3)):04d}-"
                            f"{months[mw.group(1)]:02d}-"
                            f"{int(mw.group(2)):02d}")
+            break
     return ctx
 
 
