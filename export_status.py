@@ -21,9 +21,9 @@ from datetime import datetime, timezone, timedelta
 
 try:
     from zoneinfo import ZoneInfo
-    REGINA = ZoneInfo("America/Regina")
-except Exception:  # pragma: no cover — Regina is a fixed UTC-6 zone
-    REGINA = timezone(timedelta(hours=-6))
+    EDMONTON = ZoneInfo("America/Edmonton")
+except Exception:  # pragma: no cover — fall back to Edmonton time (UTC-6; Alberta stays on UTC-6 year-round in current tzdata)
+    EDMONTON = timezone(timedelta(hours=-6))
 
 BACKTEST = os.path.expanduser("~/workspace/backtest")
 OUT_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
@@ -180,13 +180,13 @@ def money(s):
     return num(s)
 
 
-def regina_iso(dt):
-    return dt.astimezone(REGINA).isoformat()
+def edmonton_iso(dt):
+    return dt.astimezone(EDMONTON).isoformat()
 
 
 def file_mtime_iso(path):
     try:
-        return regina_iso(datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc))
+        return edmonton_iso(datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc))
     except OSError:
         return None
 
@@ -775,6 +775,8 @@ def parse_slip_json_games(number, tracker_text):
             continue
         sport = "Soccer" if "_soccer" in os.path.basename(rel) else default_sport
         games = data.get("games", []) if isinstance(data, dict) else []
+        if not isinstance(games, list):
+            games = []
         for g in games:
             gid = g.get("game_id")
             if not gid:
@@ -789,8 +791,12 @@ def parse_slip_json_games(number, tracker_text):
                 elif pick.strip().upper() == "DRAW":
                     price = g.get("draw_price")
             home, away = g.get("home"), g.get("away")
-            ko_cst = g.get("kickoff_cst") or ""
-            time = ko_cst.split()[0] if ko_cst else None
+            ko_cst = g.get("kickoff_cst")
+            # some locks record kickoff as a status dict (NOT_AVAILABLE,
+            # no confirmed tip time) instead of a string — no time is
+            # known then, so it degrades to None.
+            time = ko_cst.split()[0] \
+                if isinstance(ko_cst, str) and ko_cst else None
             # a game that records its own sport (Slip #37's mixed lock
             # file is the first) uses it; every earlier slip's games
             # carry no sport key and keep the file-level sport above.
@@ -825,6 +831,8 @@ def parse_game_detail(number, bet_gids=()):
         except (OSError, ValueError):
             continue
         games = data.get("games", []) if isinstance(data, dict) else []
+        if not isinstance(games, list):
+            games = []
         for g in games:
             gid = g.get("game_id")
             if not gid:
@@ -976,7 +984,7 @@ def build_live_overlays(slips, contexts):
     than a wrong score."""
     overlays = {}
     cache = {}
-    fetched_at = regina_iso(datetime.now(tz=timezone.utc))
+    fetched_at = edmonton_iso(datetime.now(tz=timezone.utc))
     for slip in slips:
         if slip.get("status") not in ("LOCKED", "PART-GRADED"):
             continue
@@ -1102,9 +1110,13 @@ def parse_tip_times(number):
         except (OSError, ValueError):
             continue
         games = data.get("games", []) if isinstance(data, dict) else []
+        if not isinstance(games, list):
+            games = []
         for g in games:
             gid, ko = g.get("game_id"), g.get("kickoff_utc")
-            if gid and ko:
+            # kickoff can be a status dict (NOT_AVAILABLE) rather than
+            # a timestamp string — then no tip time is known, skip.
+            if gid and isinstance(ko, str) and ko:
                 for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%MZ",
                             "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
                     try:
@@ -1163,7 +1175,8 @@ def parse_json_bet_layer(number):
                     "price": f.get("price"),
                     "game_id": f.get("game_id")})
         default_stake = (bl.get("ledger_bets") or {}).get("stake_m_each")
-        for g in data.get("games", []):
+        _games = data.get("games")
+        for g in (_games if isinstance(_games, list) else []):
             if not g.get("ledger_bet"):
                 continue
             pick = ((g.get("picks") or {}).get("regime") or {}).get("pick")
@@ -1373,7 +1386,7 @@ def _bet_row(slip_no, ctx, slip, kind, selection, stake, price, game_id, paper,
             "paper": paper, "status": status, "result": result, "pnl_m": pnl,
             "fire": None,
             "final_score": ctx["scores"].get(game_id) if game_id else None,
-            "tip_at": regina_iso(tip) if tip else None}
+            "tip_at": edmonton_iso(tip) if tip else None}
 
 
 def build_bets(slips, contexts):
@@ -1704,7 +1717,7 @@ def parse_agents(kings, challengers, stakehunter=None):
                        "headline": headline})
     agents.append({"name": "Research Director", "role": AGENT_ROLES["Research Director"],
                    "status": "daily", "last_activity": None,
-                   "headline": "Daily brief at 08:15 CST"})
+                   "headline": "Daily brief at 07:15 AM Calgary time"})
     return agents
 
 
@@ -1855,7 +1868,7 @@ def main():
                 "game_id": gid,
                 "game": g.get("game") or jg.get("game"),
                 "time": g.get("time") or jg.get("time"),
-                "tip_at": regina_iso(tip) if tip else None,
+                "tip_at": edmonton_iso(tip) if tip else None,
                 "status": "ENDED" if winner else "PENDING",
                 "winner": winner,
                 "final_score": ctx["scores"].get(gid),
@@ -1990,7 +2003,7 @@ def main():
                                 [integrity_src or
                                  "data_core/integrity_auditor_log.md"])
     status = {
-        "generated_at": regina_iso(datetime.now(tz=timezone.utc)),
+        "generated_at": edmonton_iso(datetime.now(tz=timezone.utc)),
         "kings": kings,
         "agents": parse_agents(kings, challengers, stakehunter),
         "stakehunter": stakehunter,

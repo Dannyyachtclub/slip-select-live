@@ -282,7 +282,7 @@ function rec(w,l){return num(w)+"-"+num(l);}
 function when(ts){
   if(!ts) return "—";
   const d=new Date(ts);
-  return isNaN(d)?esc(ts):d.toLocaleString("en-CA",{timeZone:"America/Regina",dateStyle:"medium",timeStyle:"short"});
+  return isNaN(d)?esc(ts):d.toLocaleString("en-CA",{timeZone:"America/Edmonton",dateStyle:"medium",timeStyle:"short",hour12:true});
 }
 function fwdKing(court){
   const ks=(S.forward&&S.forward.kings)||[];
@@ -900,7 +900,7 @@ function heroHTML(){
   if(!hro){
     return h+'<div class="card"><div class="mut">No locked slip to follow right now.</div></div>';
   }
-  const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Regina"});
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=hro.date===today;
   h+='<p class="sec-sub">'
     +(isToday?('Slip #'+num(hro.slip)+' — today\u2019s picks you can follow by hand.'):('The most recent locked slip — Slip #'+num(hro.slip)+' · '+esc(hro.date||"")+'.'))

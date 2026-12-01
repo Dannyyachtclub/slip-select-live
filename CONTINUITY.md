@@ -75,6 +75,12 @@ a live dashboard (PWA) the user follows on mobile.
    deploy keys, sequential and light.
 7. The Hetzner server is shared with the DI Quantum Core project (main chat) — coordinate
    big disk writes / service restarts with that chat.
+8. **Time is Calgary time (America/Edmonton), 12-hour clock, displayed everywhere** —
+   site, app, exporter stamps, overseer reports (user rule, 2026-11-30). The programme
+   historically stamped America/Regina; the display/export layer was converted to
+   Edmonton on 2026-11-30. Note: in current tzdata Alberta stays on UTC−6 year-round
+   (no return to MST −07:00), so Edmonton renders −06:00 — that is correct Calgary time;
+   do not force a −07:00 offset.
 
 ## 6. Integrity gates
 
