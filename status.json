@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-01T05:43:40.461633-06:00",
+  "generated_at": "2026-12-01T06:15:24.920464-06:00",
   "kings": [
     {
       "court": "Legacy",
-      "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP",
+      "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93",
       "grand_king": false,
-      "wins": 210,
-      "losses": 29,
-      "priced": 229,
-      "pnl_m": 4095.8,
-      "roi_pct": 71.54,
-      "set_size": 239,
+      "wins": 392,
+      "losses": 216,
+      "priced": 592,
+      "pnl_m": 4136.06,
+      "roi_pct": 27.95,
+      "set_size": 608,
       "dog_line": {
-        "picks": 67,
-        "wins": 52,
-        "losses": 15,
-        "priced": 63,
-        "pnl_m": 2136.52,
-        "roi_pct": 135.65
+        "picks": 123,
+        "wins": 70,
+        "losses": 53,
+        "priced": 118,
+        "pnl_m": 2483.92,
+        "roi_pct": 84.2
       },
       "stamp": null,
-      "crowned_on": "2026-11-22"
+      "crowned_on": "2026-12-01"
     },
     {
       "court": "Regime",
@@ -111,9 +111,9 @@
     {
       "name": "Legacy",
       "role": "King — market-first picking court",
-      "status": "idle",
-      "last_activity": "2026-11-30T19:02:58.508197-06:00",
-      "headline": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP — 210-29, +71.54% fitted ROI"
+      "status": "active",
+      "last_activity": "2026-12-01T06:03:05.490019-06:00",
+      "headline": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93 — 392-216, +27.95% fitted ROI"
     },
     {
       "name": "Regime",
@@ -191,6 +191,13 @@
     "findings": []
   },
   "activity": [
+    {
+      "agent": "Legacy",
+      "kind": "crown",
+      "title": "Legacy R4-G751 (loop, 2026-12-01) — FIRST GENERATION ON THE GROWN 608 SET",
+      "summary": "NEW LEGACY KING CROWNED — COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93 (392-216, +27.95%…",
+      "at": "2026-12-01T00:00:00-06:00"
+    },
     {
       "agent": "Arena",
       "kind": "generation",
@@ -392,13 +399,6 @@
       "kind": "generation",
       "title": "R4-G812 (loop, 2026-11-24) — Regime, governor weight 2.0 — generation 2 of 2 (§18)",
       "summary": "NO NEW KING. Best gate-eligible V17 INVERTIDX28 +68.26% REFUTED; worst gate-eligible V21 ABLIDX27 +67.36% REFUTED. Nothing queued.",
-      "at": "2026-11-24T00:00:00-06:00"
-    },
-    {
-      "agent": "Regime",
-      "kind": "generation",
-      "title": "R4-G811 (loop, 2026-11-24) — Regime, governor weight 2.0 — generation 1 of 2 (§18)",
-      "summary": "NO NEW KING. Best gate-eligible V17 INVERTIDX26 +66.78% REFUTED; worst gate-eligible V22 ABLIDX28 +65.56% REFUTED. Nothing queued.",
       "at": "2026-11-24T00:00:00-06:00"
     }
   ],
@@ -16939,8 +16939,8 @@
     "canary_gates": 3,
     "canary_fixtures": 3,
     "vault_seal": "INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
-    "registry": "UNVERIFIABLE (mirror mutation_registry.md missing from restore; DB variant rows 65,992)",
-    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror mutation_registry.md missing from restore; DB variant rows 65,992); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
+    "registry": "UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,008)",
+    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,008); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
     "findings": [
       {
         "n": 1,
