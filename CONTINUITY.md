@@ -5,7 +5,13 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 12:56 PM Calgary (improvement loop run 11 —
+Last updated: 2026-12-01, 1:59 PM Calgary (improvement loop run 12 —
+Vanguard R4-G415: the VANGUARD-FORWARD stack-translation family, nine
+mechanism-first arms derived from Vanguard's forward dissent behaviour,
+was REFUTED decisively on every arm — the forward edge is
+consensus-relative, not a property of Vanguard's own picks, and does not
+translate into its stack; family CLOSED for §12 translation, the
+registered proving candidate is unaffected; §4. Prior 12:56 PM: run 11 —
 VGDOG-HOMEFAV REGISTERED as the Forward Proving Loop's 7th candidate,
 frozen before slip 49 grades so slip 49+ counts for it; scorer validated
 exact against the run-10 derivation slice; honest context: the rule is
@@ -313,6 +319,30 @@ a live dashboard (PWA) the user follows on mobile.
   original six candidates' specs/records are verified unchanged; the
   board is honestly all-zero with 7 active candidates. The §12
   Vanguard-generation test of the same family remains open.
+- **Vanguard R4-G415 (2026-12-01, improvement loop run 12; THIRD Vanguard
+  generation on the grown 608 set; fitted, NOT proof): NO NEW KING** — the
+  sitting king re-ran exactly on 608 (401-207, priced 590, +2,516.57m,
+  +17.06%; dog 201 picks, 83-118, priced 194, +1,867.22m, +38.50%) and no
+  variant passed the gate. The generation tested the §2b VANGUARD-FORWARD
+  family as STACK TRANSLATIONS of the run-10 dissection (mechanisms
+  written before testing): all nine arms REFUTED decisively — suppress
+  away dogs −1,287.67m at −7, suppress pfav<67.5 dogs −1,948.57m at −9,
+  VGDOG-core keep-only −2,399.54m at −12 (+0.79% headline), amplify home
+  strong −2,571.99m at −111, amplify home −3,453.99m at −154, suppress
+  soccer dogs −605.09m at +7, basketball-only dogs −1,449.27m at −2,
+  suppress away strong −450.97m at −3, amplify basketball strong home
+  −2,175.66m at −97. **Verdict: the dissection edge is consensus-relative
+  dissent, not a property of Vanguard's own picks (its 608 dog line is
+  +38.50% broadly) — the family is CLOSED for §12 stack translation. The
+  registered proving candidate vgdog-homefav is a different object (a
+  selective consensus-relative rule) and is UNAFFECTED; forward scoring
+  on slip 49+ remains its only judge.** Also measured: ABLATE idx4
+  REFUTED decisively (−504.94m at +1 — idx4 LOAD-BEARING on 608);
+  desk/Pattern/gid/FAVP walks EXHAUSTED inert. Registry: 16 rows appended
+  (Vanguard 20,842 → 20,858; DB 66,104), mirror verified PASS.
+  `court_state.py` still fails at Vanguard — headline HONESTLY stays at
+  239 (4 of 5 at 608). Full entry: `mutation_loop_log_vanguard.md`
+  R4-G415.
 
 ## 5. Standing rules (do not break)
 
@@ -448,6 +478,12 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    608 built on NEW families and again found NO crownable variant (§4) —
    and closed both QUEUED families from the 239 era at grown census
    (ball-threshold queue and ABLATE idx8, both REFUTED at gate size).
+   Seventh generation DONE 2026-12-01 (run 12): Vanguard R4-G415 ran a
+   third full generation on 608 built on the VANGUARD-FORWARD
+   stack-translation family and again found NO crownable variant (§4) —
+   all nine arms REFUTED decisively; that family is now CLOSED for
+   Vanguard on 608 (the proving candidate of the same name is a
+   consensus-relative selective rule and is unaffected).
    Remaining critical path:
    a future Vanguard generation built on NEW mechanism families (the
    TIGHTENOVR93 family is now closed for Vanguard; dog [2.50,2.60) is
