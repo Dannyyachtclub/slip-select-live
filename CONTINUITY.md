@@ -68,6 +68,13 @@ a live dashboard (PWA) the user follows on mobile.
 - **Face:** this repo (`slip-select-live`) — PWA at dannyyachtclub.github.io/slip-select-live.
   `index.html` renders `status.json` (fetched no-store every 60s); `export_status.py`
   generates `status.json` from the programme at `~/workspace/backtest`.
+  **2026-12-01 (user-directed, voice call):** `index.html` redesigned as a command-centre
+  dashboard — same render engine and loader contract, plus Live Slate / Proving Court /
+  Sports / Vault & Records / Activity tabs and effects wired to real states only. The
+  previous page is preserved verbatim as `index_prev.html` (fallback). The Proving Court
+  and Sports tabs render build-time snapshots (proving board + ledger sport counts)
+  because the exporter does not yet emit them into `status.json` — exporter gaps are
+  listed in the goal's `dashboard_preview_note.md`.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
