@@ -5,11 +5,11 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 8:00 AM Calgary (Quantum R4-G761 crowned a new
-Quantum King on 608 — 3 of 5 headlines at 608, Selector next. Prior: Forward
-Proving Loop built — six candidates registered frozen at zero in
-data_core/proving/, harness validated exact; §4 scoreboard + §8 item 6
-updated. Earlier: Regime R4-G817 crowned a new Grand King on 608).
+Last updated: 2026-12-01, 9:00 AM Calgary (Selector R4-G547 crowned a new
+Selector King on 608 — 4 of 5 headlines at 608, Vanguard last. Prior: Quantum
+R4-G761 crowned a new Quantum King on 608. Earlier: Forward Proving Loop
+built — six candidates registered frozen at zero in data_core/proving/,
+harness validated exact; §4 scoreboard + §8 item 6 updated).
 
 ---
 
@@ -150,6 +150,31 @@ a live dashboard (PWA) the user follows on mobile.
   `court_state.py` now parses Legacy + Regime + Quantum at 608 and fails at
   Selector — 3 of 5 headlines recertified; Selector is next in rotation.
   Full entry: `mutation_loop_log_quantum.md` R4-G761.
+- **Selector R4-G547 (2026-12-01, improvement loop run 7; FIRST Selector
+  generation on the grown 608 set; fitted, NOT proof): NEW SELECTOR KING
+  CROWNED through the gate** — ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-
+  DV7080BBAWAY (selector_g547.py r11; the DV[70,80) x basketball x away
+  three-way stackadd layer SUBSTITUTED for the crowned DOGLEN23 novelty layer
+  over the same g424.r1 base): **411-197, priced 590, +4,161.61m, +28.21%**;
+  dog line 110 picks, 69-41, priced 105, +2,292.90m, +87.35% (P&L above the
+  parent, ROI below its +89.20% — mixed, flagged). Gate: 15 changed picks,
+  swing **+30.81m** at +0 net wins vs the RE-BASED parent. The generation
+  first re-ran the parent over its pinned pre-TIGHTENOVR93 bases (tied the
+  pre-registered 411-197 / +4,140.55m / +28.07% EXACTLY), then re-based it
+  over the three new TIGHTENOVR93 kings: 411-197, +4,130.80m, +28.01%
+  (re-base cost −9.75m at +0 net wins) — all variants gated against the
+  re-based line. Registry: 16 rows appended (Selector 9,758 → 9,774; DB
+  66,056), mirror verified PASS. Also measured: V9 BBDVGE80 stacked and V10
+  P4-DIFFNEG stacked both REFUTED on the accuracy arm (+284.01m at −2 and
+  +283.47m at −5 net wins — +29.93% headlines the gate refuses, P&L bought
+  with accuracy); graduated-369 majority-restoration REFUTED (−181.54m at
+  −8 — selector dissent generalises); ABLATE DOGLEN23 REFUTED (−90.42m —
+  the displaced layer was load-bearing mildly); DV[60,70), dissenter-Regime,
+  desk [2.50,3.50), weighted-vote, dog [2.50,2.60) (fourth court) all REFUTED
+  decisively. `court_state.py` now parses Legacy + Regime + Quantum +
+  Selector at 608 and fails at Vanguard — 4 of 5 headlines recertified;
+  Vanguard is last in rotation. Full entry: `mutation_loop_log_selector.md`
+  R4-G547.
 - **Forward Proving Loop (built 2026-12-01, user-approved; the OFFICIAL forward
   scoreboard for the rolling-double goal, alongside the baseline above):**
   charter `data_core/proving/PROVING.md`; registry
@@ -304,9 +329,12 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    fails at Quantum (2 of 5 recertified). Third generation DONE 2026-12-01
    (run 6): Quantum R4-G761 crowned a new Quantum king on 608 (§4), moving
    the Quantum headline — court_state.py now parses Legacy + Regime +
-   Quantum and fails at Selector (3 of 5 recertified). Remaining critical
-   path: one crown act per remaining court, in rotation (Selector →
-   Vanguard), each a full §12 generation on 608 (registry, ≥4 mechanism-first
+   Quantum and fails at Selector (3 of 5 recertified). Fourth generation DONE
+   2026-12-01 (run 7): Selector R4-G547 crowned a new Selector king on 608
+   (§4), moving the Selector headline — court_state.py now parses Legacy +
+   Regime + Quantum + Selector and fails at Vanguard (4 of 5 recertified).
+   Remaining critical
+   path: one crown act for the last court (Vanguard), a full §12 generation on 608 (registry, ≥4 mechanism-first
    variants, court log, state-file entry); only when all five crown lines carry
    608 records can court_state.py recertify and the native forward block
    (item 3) unblock. An overseer must not fake a headline line — a generation
