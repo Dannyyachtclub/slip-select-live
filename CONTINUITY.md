@@ -5,7 +5,14 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 1:59 PM Calgary (improvement loop run 12 —
+Last updated: 2026-12-01, 2:56 PM Calgary (improvement loop run 13 —
+slip-49 grading intake BUILT + VALIDATED before tip-off:
+data_core/intake_slip49.py is the single validated path from the locked
+slip49.json to ledger rows; through the harness's own read path every
+recomputed pick reproduces the locked picks 8/8 on all four exact-match
+stacks, VGDOG-HOMEFAV fires 0/8 as pre-registered, ledger untouched;
+grading tonight is now one --append command + the harness run; §8 item
+6. Prior 1:59 PM: run 12 —
 Vanguard R4-G415: the VANGUARD-FORWARD stack-translation family, nine
 mechanism-first arms derived from Vanguard's forward dissent behaviour,
 was REFUTED decisively on every arm — the forward edge is
@@ -533,6 +540,24 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    **VGDOG-HOMEFAV registered 2026-12-01 (run 11, §4): the proving board
    now carries SEVEN frozen candidates; the harness scores all seven on
    slip 49 once it grades.**
+   **SLIP-49 GRADING INTAKE BUILT + VALIDATED 2026-12-01 (run 13):
+   data_core/intake_slip49.py is the ONLY path from the locked
+   slip49.json to ledger rows (the harness re-computes picks from rows,
+   it does not read lock picks — an unvalidated intake could silently
+   corrupt the first forward evidence). Rows replicate
+   build_slip49.build_row()'s lock-time field mapping exactly
+   (header-init blanks included); new-angle/ref/pm columns via
+   intake_fields (NOT_AVAILABLE/NOT_CAPTURED -> ''). Validation through
+   csv.DictReader (the harness's read path): Legacy/Regime TIGHTENOVR93,
+   Vanguard sitting and the Quantum G761 lock stack each reproduce the
+   locked picks 8/8; Quantum-sitting differs from the lock stack on 0
+   games (no TIGHTENOVR93 fire at slip-49 overrounds); VGDOG-HOMEFAV
+   fires 0/8, exactly as pre-registered in run 11. Evidence:
+   data_core/proving/validation/slip49_intake_validation.json. Grading
+   tonight = fill winners from two dated sources, run
+   intake_slip49.py --append results.json (it refuses on missing
+   winners, failed validation, or duplicate ids), then
+   proving_harness.py.**
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
