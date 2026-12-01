@@ -5,10 +5,10 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 5:56 AM Calgary (Legacy R4-G751 §4/§8: FIRST court-loop
-generation on the grown 608 set — a NEW LEGACY KING crowned through the gate
-(TIGHTENOVR93, +27.95% fitted), moving the Legacy state-file headline to 608;
-court_state now fails at Regime, the next court in rotation).
+Last updated: 2026-12-01, 6:56 AM Calgary (Regime R4-G817 §4/§8: FIRST Regime
+generation on the grown 608 set — a NEW REGIME (GRAND) KING crowned through the
+gate (TIGHTENOVR93, +25.14% fitted, swing +122.00m), moving the Regime headline
+to 608; 2 of 5 headlines now at 608, court_state fails at Quantum, next in rotation).
 
 ---
 
@@ -114,6 +114,22 @@ a live dashboard (PWA) the user follows on mobile.
   holds 608") — each remaining court moves only through its own crown act, in
   rotation (Regime next). Site kings still show the 239 lines until all five
   courts recertify. Full entry: `mutation_loop_log_legacy.md` R4-G751.
+- **Regime R4-G817 (2026-12-01, improvement loop run 5; FIRST Regime generation
+  on the grown 608 set; fitted, NOT proof): NEW REGIME (GRAND) KING CROWNED
+  through the gate** — ZEROTRIPFRAG-…-REORDER33X39-TIGHTENOVR93 (parent stack
+  with clause idx15 overround_flip tightened ge 8.7 → 9.3 — the same surgery
+  that crowned Legacy): **399-209, priced 591, +3,714.62m, +25.14%**; dog line
+  115 picks, 66-49, priced 110, +1,942.46m, +70.63% (above the parent on both
+  measures). Gate: 4 changed picks, swing **+122.00m** at +4 net wins — all four
+  fires are graduated-era S38/S39 favourite wins the parent had flipped to
+  losing dogs; a materially stronger crown than Legacy's +8.65m. Registry: 16
+  rows appended (Regime 12,973 → 12,989; DB 66,024), mirror verified PASS.
+  Also measured: the graduated-369 scope flip REFUTED decisively on a second
+  court (−374.74m at −82 over 198); dog [2.50,2.60) REFUTED decisively on both
+  grown-set courts (−436.65m at −13); idx38/idx39/idx37 all LOAD-BEARING.
+  `court_state.py` now parses Legacy + Regime at 608 and fails at Quantum —
+  2 of 5 headlines recertified; Quantum is next in rotation. Full entry:
+  `mutation_loop_log_regime.md` R4-G817.
 
 ## 5. Standing rules (do not break)
 
@@ -231,8 +247,11 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    2026-12-01 (run 3, §4): all five headlines + dog lines verified on 608.
    First §12 generation DONE 2026-12-01 (run 4): Legacy R4-G751 crowned a new
    Legacy king on 608 (§4), moving ONLY the Legacy headline — court_state.py
-   parses Legacy at 608 and now fails at Regime. Remaining critical path: one
-   crown act per remaining court, in rotation (Regime → Quantum → Selector →
+   parses Legacy at 608 and now fails at Regime. Second generation DONE
+   2026-12-01 (run 5): Regime R4-G817 crowned a new Grand King on 608 (§4),
+   moving the Regime headline — court_state.py now parses Legacy + Regime and
+   fails at Quantum (2 of 5 recertified). Remaining critical path: one
+   crown act per remaining court, in rotation (Quantum → Selector →
    Vanguard), each a full §12 generation on 608 (registry, ≥4 mechanism-first
    variants, court log, state-file entry); only when all five crown lines carry
    608 records can court_state.py recertify and the native forward block
