@@ -5,8 +5,8 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-11-30, 8:03 PM Calgary (restore verified; missing layer re-derived;
-exporter completed; FIRST POST-RESET PUBLISH LIVE — see §7).
+Last updated: 2026-12-01, 2:56 AM Calgary (rolling-double goal added §1/§4; gates
+audited PASS §6; vault opening #1 verdicts §4/§7; FORWARD-1b rejected §4/§8).
 
 ---
 
@@ -20,6 +20,12 @@ exporter completed; FIRST POST-RESET PUBLISH LIVE — see §7).
 - Standing order: after every audit, **propose improvements on top of the findings AND
   execute them** — do not wait for approval.
 - Daily creativity is expected: one new idea or evidence-backed strategy test per day.
+- **ROLLING-DOUBLE goal (user, 2026-12-01):** double the proven forward ROI, then
+  re-base and double again, forever; winrate climbs with every cycle. Measured ONLY
+  on out-of-sample evidence — fitted numbers never count. Baseline and current
+  target are in §4. An hourly improvement loop (Muse-side cron
+  `slip-improvement-loop`, goal torn-bet-selector) suggests AND executes one
+  improvement per run toward this goal, logging to the goal's overseer_log.md.
 
 ## 2. What the system is
 
@@ -58,10 +64,27 @@ a live dashboard (PWA) the user follows on mobile.
 - **FORWARD-1 is the only out-of-sample positive strategy**: rule = **DOG if pfav < 0.675
   else FAV**. Training (slips 31–42) +5.19% ROI; proof (slips 43–48) 55W-37L, **+2.58% ROI**.
   Blowup slips: 43 (−61.76%) and 47 (−29.49%).
-- Candidate **FORWARD-1b** (hypothesis only, NOT adopted): skip the near-threshold DOG band
-  pfav 0.60–0.675 (fitted: 28.3% winrate, −26.9% ROI, ~half the fitted loss). Must be
-  validated on out-of-sample data before adoption.
+- Candidate **FORWARD-1b** (skip the near-threshold DOG band pfav 0.60–0.675):
+  **REJECTED 2026-12-01** on the vault opening — −2.64% overall vs FORWARD-1's −0.29%
+  on the same 363 priced opened games, and +0.06% vs +5.19% on the training
+  population. Do not re-test as a global rule without new evidence.
 - Confidence line: 36W-0L, +17.27 at ~1.03 prices — a winrate line, not an ROI line.
+- **ROLLING-DOUBLE baseline (2026-12-01): FORWARD-1 proof, slips 43–48 = +2.58% ROI,
+  55W-37L (59.8% winrate). First double target: +5.16% forward ROI on FRESH
+  out-of-sample data** (new slips / future vault periods — never a re-score of the
+  proof set itself). When a double lands on real forward evidence, record the new
+  baseline here and push in the same run.
+- **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
+  kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
+  Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
+  positive, both eras)**, Legacy +0.35%, Selector −2.44%, Quantum −3.47%,
+  **Regime (Grand King) −4.37% — LAST of the five**. FORWARD-1 on the opened games:
+  −0.29% overall, −16.64% on the genuinely independent era-1 slice (slips 24–30).
+  No re-crowning was performed (crowning is a court-loop gate act, §12). The 369
+  games graduated into the ledger (**239 → 608 games**); fresh snapshot frozen at
+  `vault/snapshots/snapshot_2026-12-01.json`. Full report:
+  `~/workspace/slip-select-gates-vault-report.md` on the Muse VM and
+  `vault/vault_report.md` in the programme.
 
 ## 5. Standing rules (do not break)
 
@@ -87,8 +110,15 @@ a live dashboard (PWA) the user follows on mobile.
 
 Integrity run #85 (2026-11-24) left 4 open findings, including **3 broken gates**:
 `lock_gate.py`, `totals_freeze_gate.py`, `grading_latency_gate.py` (in data_core/).
-Their files are restored (see §7) but they are **unaudited — treat as BROKEN until a fresh
-audit says otherwise**. Auditing/fixing them is step 1 of the work queue (§8).
+**AUDITED 2026-12-01 — ALL THREE PASS.** lock_gate and totals_freeze_gate were
+repaired with a source census on the certification path (a sourceless/ghost slip now
+FAILS by name, exit 1; real slips unchanged); grading_latency_gate was verified
+already hardened (built-in self-test 16/16, Run-85 canary replicas named correctly,
+real data PASS). Missing restore files were recovered from snapshot_20261126-0249
+(totals gate + step module, integrity_auditor_log.md, Selector king module chain).
+Finding F4 (exporter integrity block) was closed by the native integrity builder
+(§7 update). Evidence: `~/workspace/slip-select-gates-vault-report.md` on the Muse VM.
+Programme loops are therefore **unblocked on the gates condition** (§8 item 5).
 
 ## 7. Recovery state (verified 2026-11-30)
 
@@ -125,23 +155,45 @@ re-exports, gate-checks, and pushes whenever programme data changes — a bridge
 the server deployment (§11) replaces it. Hero `best_king` remains null by design until
 an Era-2 board exists natively.
 
+**Update, 2026-12-01 — gates PASS, vault opened, integrity native:** the gates audit
+repaired lock_gate + totals_freeze_gate (source census) and verified
+grading_latency_gate (16/16 self-test) — §6. Vault opening #1 followed (seal intact):
+all frozen-lineage kings negative out-of-sample, Vanguard the only positive sitting
+king, FORWARD-1b rejected, ledger graduated 239 → 608 — §4. The exporter's integrity
+section is now built natively from the restored auditor log (commits 015313d,
+c6fab05, published 2026-12-01 2:13 AM Calgary); the site keeps showing the 239-fitted
+king lines until a court loop re-runs the kings on the grown set and rewrites
+court_state.json. Rolling-double goal recorded in §1/§4.
+
 ## 8. Work queue (in order)
 
-1. **Gates audit** — re-test lock_gate / totals_freeze_gate / grading_latency_gate on the
-   restored files; fix or report. Nothing resumes before this.
-2. **FORWARD-1b validation** — test the 0.60–0.675 dog-band skip on out-of-sample data
-   (re-derived slips 43–48 game level); adopt or reject on that evidence only.
+1. **Gates audit** — DONE 2026-12-01: all three gates PASS (two repaired with a
+   source census, one verified already-hardened; §6). Nothing resumed before this.
+2. **FORWARD-1b validation** — DONE 2026-12-01: tested on the vault opening's 363
+   priced out-of-sample games and **REJECTED as a global rule** (§4). Closed.
 3. **Exporter rebuild** — DONE 2026-11-30 for the publish gate (see §7 update): chosen-bet
-   layer, price-clobber fix, forward/research/integrity via double-gated carry-forward.
-   Still open: native builders for the forward block and an Era-2 board (hero
-   `best_king`), which retire the carry-forwards.
+   layer, price-clobber fix, forward/research via double-gated carry-forward.
+   Native integrity builder DONE 2026-12-01 (commits 015313d/c6fab05 — the integrity
+   section is now parsed from the restored auditor log; registry honestly
+   UNVERIFIABLE, canary_broken omitted as underivable). Still open: native builders
+   for the forward block and an Era-2 board (hero `best_king`), which retire the
+   remaining carry-forwards.
 4. **Publish chain** — exporter committed; first gated publish live 2026-11-30; Muse-side
    refresh bridge (`slip-live-refresh`, 15 min) keeps the site current. Remaining:
    deploy programme + exporter to the Hetzner server as a standalone service with a
    refresh timer and its own push key (the §11 end state).
    (Push access for this repo: deploy key title `slip-select-live-push` — see §9.)
-5. **Resume programme loops** — only after 1–4, with the daily overseer driving
-   Research Director assignments, one new idea/test per day.
+5. **Resume programme loops** — gates condition now MET (item 1 done); the daily
+   overseer drives Research Director assignments, one new idea/test per day, under
+   the §12 habits. First input is the vault evidence (§4): the sitting Grand King's
+   claim does not survive out-of-sample and Vanguard holds the only positive
+   opened-games line — any re-crowning goes through the court-loop gate act, and
+   kings must be re-run on the grown 608-game set (§12).
+6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
+   proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
+   vault period. Until fresh data exists, improvement work targets the forward
+   block's native builder, intake plumbing, and mutation generations on the grown
+   set — fitted gains are progress reports, never proof.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
@@ -181,9 +233,10 @@ Hetzner server) wherever it can be; Muse-side crons are a bridge, not the destin
 Independence map (honest, 2026-11-30):
 - **Already independent of Muse:** the PWA itself — GitHub Pages serves the site/app
   regardless of Muse; the backups repo holds the full programme with hash proofs.
-- **Not yet independent:** the programme loops (restored but not resumed — gates first,
-  §6/§8), the exporter (runs only when a Muse session runs it; its output is not yet
-  publishable, §8 item 3), and this manual's upkeep (currently done by the Muse
+- **Not yet independent:** the programme loops (restored; gates audited PASS
+  2026-12-01, resumption is §8 item 5), the exporter (publishable and publishing via
+  the Muse-side 15-min refresh bridge since 2026-11-30, but not yet a server
+  service), and this manual's upkeep (currently done by the Muse
   overseer — the file itself survives, and §10 tells any future AI how to resume it).
 - **The build that finishes it (§8 item 4, expanded):** deploy programme + exporter to
   the Hetzner server as a systemd service with a refresh timer; the server gets its own
