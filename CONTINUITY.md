@@ -5,10 +5,10 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 4:56 AM Calgary (kings re-run on the grown 608 set §4/§8:
-all five pre-registered headlines reproduced to the cent, twice; Vanguard grown
-line and Selector dog line filled for the first time — recertification evidence
-table complete; court_state still blocked on a proper court-loop generation entry).
+Last updated: 2026-12-01, 5:56 AM Calgary (Legacy R4-G751 §4/§8: FIRST court-loop
+generation on the grown 608 set — a NEW LEGACY KING crowned through the gate
+(TIGHTENOVR93, +27.95% fitted), moving the Legacy state-file headline to 608;
+court_state now fails at Regime, the next court in rotation).
 
 ---
 
@@ -96,6 +96,24 @@ a live dashboard (PWA) the user follows on mobile.
   Full report:
   `~/workspace/slip-select-gates-vault-report.md` on the Muse VM and
   `vault/vault_report.md` in the programme.
+- **Legacy R4-G751 (2026-12-01, improvement loop run 4; FIRST court-loop generation
+  on the grown 608 set; fitted, NOT proof): NEW LEGACY KING CROWNED through the
+  gate** — COINFLIP64-…-DIFFFAVNEG2510FLIP-TIGHTENOVR93 (parent stack with clause
+  idx8 overround_flip tightened ge 8.7 → 9.3): **392-216, priced 592, +4,136.06m,
+  +27.95%**; dog line 123 picks, 70-53, priced 118, +2,483.92m, +84.20% (above the
+  parent on both measures). Gate: 5 changed picks, swing **+8.65m** at +1 net win —
+  the smallest crown swing in the court's record (caveats in the court log: the
+  ex-graduated block is −97.60m; the claim rests on three graduated S39 fires).
+  Registry: 16 rows appended (Legacy 10,240 → 10,256; DB 66,008), mirror exported
+  and verified PASS (the mirror file was absent post-restore — now regenerated).
+  Also measured: the graduated-369 scope flip was REFUTED decisively (−982.25m
+  at −79 over 169) — the fitted stack's holds generalise to the graduated games;
+  idx40/idx42 both LOAD-BEARING on 608. The crown line in mutation_loop_state.md
+  moves ONLY Legacy's headline to 608: `court_state.py` now parses Legacy and
+  fails at Regime ("crown line 14494 record is 209-30 = 239 games but the ledger
+  holds 608") — each remaining court moves only through its own crown act, in
+  rotation (Regime next). Site kings still show the 239 lines until all five
+  courts recertify. Full entry: `mutation_loop_log_legacy.md` R4-G751.
 
 ## 5. Standing rules (do not break)
 
@@ -211,11 +229,15 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    opened-games line — any re-crowning goes through the court-loop gate act, and
    kings must be re-run on the grown 608-game set (§12). **Kings re-run DONE
    2026-12-01 (run 3, §4): all five headlines + dog lines verified on 608.
-   Remaining critical path: a proper §12 court-loop generation (rotation starts
-   Legacy — registry, ≥4 mechanism-first variants, court log, state-file entry)
-   is the only legitimate act that moves mutation_loop_state.md headlines to
-   608; only then can court_state.py recertify and the native forward block
-   (item 3) unblock. An overseer must not fake a headline line.**
+   First §12 generation DONE 2026-12-01 (run 4): Legacy R4-G751 crowned a new
+   Legacy king on 608 (§4), moving ONLY the Legacy headline — court_state.py
+   parses Legacy at 608 and now fails at Regime. Remaining critical path: one
+   crown act per remaining court, in rotation (Regime → Quantum → Selector →
+   Vanguard), each a full §12 generation on 608 (registry, ≥4 mechanism-first
+   variants, court log, state-file entry); only when all five crown lines carry
+   608 records can court_state.py recertify and the native forward block
+   (item 3) unblock. An overseer must not fake a headline line — a generation
+   with no crownable variant honestly leaves that court's headline at 239.**
 6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
    vault period. Until fresh data exists, improvement work targets the forward
