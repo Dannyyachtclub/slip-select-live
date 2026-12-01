@@ -173,3 +173,34 @@ Independence map (honest, 2026-11-30):
 - **Rule for future work:** never build a new loop that only exists inside a Muse
   session if it can live on the server. If a loop must start Muse-side, record in this
   file what it would take to move it server-side.
+
+## 12. The overseer habits (from the programme's own standing orders)
+
+These are not folklore — they are written in `mutation_loop_state.md` itself (restored,
+hash-verified) and in the court logs. A future overseer follows them exactly:
+
+- **Continuous morphing** (user directive, 2026-11-11): "new mutations and generations
+  should be happening every minute; keep morphing till the past games become double ROI."
+- **One generation per loop run, one court**, rotating Legacy → Regime → Quantum (then
+  Selector, Vanguard). A generation = **at least 4 new variants** of that court's own
+  kind, each with its **mechanism reasoning written BEFORE testing**.
+- **Rules of the game (absolute):** pre-game frozen inputs only; unrecorded inputs =
+  NOT TESTABLE; recorded prices only for defensible lines; a clause needs ≥3 changed
+  picks + a named mechanism stated before its result; **flat 25m per pick**; report
+  accuracy AND ROI always — accuracy may not be bought with ROI.
+- **Finish lines per court** (defensible doubling of round-1 mutated ROI, on past games):
+  Legacy ≥ +14.3% · Regime ≥ +16.5% · Quantum strict ≥ +10.4%. After a court hits its
+  line, **keep morphing anyway** — the target becomes the current king's ROI, beaten
+  again (never-stop / rolling-double escalation).
+- **Crowning only through the gate:** a new king must beat the sitting king on the
+  identical set, defensible standard. When the graded set grows, re-verify its size at
+  the start of each run and **re-run ALL kings** on the enlarged set.
+- **Mutation memory:** refuted clause families are closed and remembered (e.g. ≥1-trip
+  fragility widening was decisively refuted on a third base — family closed in Legacy).
+  Never re-test a closed family without new evidence.
+- **Separation of duties:** the Arena writes only in its own section of the state file;
+  Stakehunter proposes, never sets stakes; Loss Autopsy runs its cycle rhythm —
+  slice → candidates → audit → parent verify (it was past cycle 120 at the freeze).
+- **Reporting habit:** full report to chat ONLY on a milestone (new king, a finish line
+  falling, a clause decisively refuted, the set growing). Otherwise a single line:
+  generation number, court, best variant tried and its line.
