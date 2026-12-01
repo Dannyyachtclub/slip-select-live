@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:43:45.078575-06:00",
+  "generated_at": "2026-12-01T09:13:45.306656-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -66,24 +66,24 @@
     },
     {
       "court": "Selector",
-      "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78",
+      "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DV7080BBAWAY",
       "grand_king": false,
-      "wins": 216,
-      "losses": 23,
-      "priced": 227,
-      "pnl_m": 4361.83,
-      "roi_pct": 76.86,
-      "set_size": 239,
+      "wins": 411,
+      "losses": 197,
+      "priced": 590,
+      "pnl_m": 4161.61,
+      "roi_pct": 28.21,
+      "set_size": 608,
       "dog_line": {
-        "picks": 64,
-        "wins": 53,
-        "losses": 11,
-        "priced": 59,
-        "pnl_m": 2306.65,
-        "roi_pct": 156.38
+        "picks": 110,
+        "wins": 69,
+        "losses": 41,
+        "priced": 105,
+        "pnl_m": 2292.9,
+        "roi_pct": 87.35
       },
       "stamp": null,
-      "crowned_on": "2026-11-23"
+      "crowned_on": "2026-12-01"
     },
     {
       "court": "Vanguard",
@@ -132,9 +132,9 @@
     {
       "name": "Selector",
       "role": "King — chooses which king to follow, game by game",
-      "status": "idle",
-      "last_activity": "2026-11-30T19:02:58.760197-06:00",
-      "headline": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78 — 216-23, +76.86% fitted ROI"
+      "status": "active",
+      "last_activity": "2026-12-01T09:04:03.758237-06:00",
+      "headline": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DV7080BBAWAY — 411-197, +28.21% fitted ROI"
     },
     {
       "name": "Vanguard",
@@ -191,6 +191,13 @@
     "findings": []
   },
   "activity": [
+    {
+      "agent": "Selector",
+      "kind": "crown",
+      "title": "SELECTOR R4-G547 (loop, 2026-12-01) — FIRST Selector generation on the grown 608 set",
+      "summary": "NEW SELECTOR KING CROWNED through the gate: ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DV7080BBAWAY (selector_g547.py r11), 411-197,…",
+      "at": "2026-12-01T00:00:00-06:00"
+    },
     {
       "agent": "Quantum",
       "kind": "crown",
@@ -328,13 +335,6 @@
       "agent": "Selector",
       "kind": "generation",
       "title": "SELECTOR R4-G542 (loop, 2026-11-24)",
-      "summary": "NO NEW KING. Sitting king ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78 stands (216-23, +76.86%, highest fitted, card…",
-      "at": "2026-11-24T00:00:00-06:00"
-    },
-    {
-      "agent": "Selector",
-      "kind": "generation",
-      "title": "SELECTOR R4-G541 (loop, 2026-11-24)",
       "summary": "NO NEW KING. Sitting king ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78 stands (216-23, +76.86%, highest fitted, card…",
       "at": "2026-11-24T00:00:00-06:00"
     },
@@ -16939,8 +16939,8 @@
     "canary_gates": 3,
     "canary_fixtures": 3,
     "vault_seal": "INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
-    "registry": "UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,040)",
-    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,040); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
+    "registry": "UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,056)",
+    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,056); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
     "findings": [
       {
         "n": 1,
