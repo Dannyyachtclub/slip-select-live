@@ -5,10 +5,11 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 7:45 AM Calgary (Forward Proving Loop built —
-six candidates registered frozen at zero in data_core/proving/, harness
-validated exact; §4 scoreboard + §8 item 6 updated. Prior: Regime R4-G817
-crowned a new Grand King on 608; 2 of 5 headlines at 608, Quantum next).
+Last updated: 2026-12-01, 8:00 AM Calgary (Quantum R4-G761 crowned a new
+Quantum King on 608 — 3 of 5 headlines at 608, Selector next. Prior: Forward
+Proving Loop built — six candidates registered frozen at zero in
+data_core/proving/, harness validated exact; §4 scoreboard + §8 item 6
+updated. Earlier: Regime R4-G817 crowned a new Grand King on 608).
 
 ---
 
@@ -130,6 +131,25 @@ a live dashboard (PWA) the user follows on mobile.
   `court_state.py` now parses Legacy + Regime at 608 and fails at Quantum —
   2 of 5 headlines recertified; Quantum is next in rotation. Full entry:
   `mutation_loop_log_regime.md` R4-G817.
+- **Quantum R4-G761 (2026-12-01, improvement loop run 6; FIRST Quantum
+  generation on the grown 608 set; fitted, NOT proof): NEW QUANTUM KING
+  CROWNED through the gate** — DEVIG538FLIP-…-SPLIT17HOME-TIGHTENOVR93
+  (parent stack with clause idx9 overround_flip tightened ge 8.7 → 9.3 —
+  the same surgery that crowned Legacy and Regime): **400-208, priced 591,
+  +3,530.29m, +23.89%**; dog line 97 picks, 61-36, priced 94, +1,984.05m,
+  +84.43% (above the parent on both measures). Gate: 9 changed picks, swing
+  **+56.90m** at +3 net wins — three 239-era dog wins cost −144.35m,
+  outweighed by six graduated-era favourite wins the parent had flipped to
+  losing dogs. TIGHTENOVR93 has now crowned three courts on the grown set.
+  Registry: 16 rows appended (Quantum 12,207 → 12,223; DB 66,040), mirror
+  verified PASS. Also measured: the graduated-369 scope flip REFUTED
+  decisively on a third court (−635.93m at −87 over 183); dog [2.50,2.60)
+  REFUTED decisively on a third grown-set court (−346.90m at −12);
+  ABLATE idx33 REFUTED on the accuracy arm (swing +107.73m at −2 net wins —
+  idx33 carries accuracy, not P&L); idx32 LOAD-BEARING mildly.
+  `court_state.py` now parses Legacy + Regime + Quantum at 608 and fails at
+  Selector — 3 of 5 headlines recertified; Selector is next in rotation.
+  Full entry: `mutation_loop_log_quantum.md` R4-G761.
 - **Forward Proving Loop (built 2026-12-01, user-approved; the OFFICIAL forward
   scoreboard for the rolling-double goal, alongside the baseline above):**
   charter `data_core/proving/PROVING.md`; registry
@@ -281,8 +301,11 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    parses Legacy at 608 and now fails at Regime. Second generation DONE
    2026-12-01 (run 5): Regime R4-G817 crowned a new Grand King on 608 (§4),
    moving the Regime headline — court_state.py now parses Legacy + Regime and
-   fails at Quantum (2 of 5 recertified). Remaining critical path: one
-   crown act per remaining court, in rotation (Quantum → Selector →
+   fails at Quantum (2 of 5 recertified). Third generation DONE 2026-12-01
+   (run 6): Quantum R4-G761 crowned a new Quantum king on 608 (§4), moving
+   the Quantum headline — court_state.py now parses Legacy + Regime +
+   Quantum and fails at Selector (3 of 5 recertified). Remaining critical
+   path: one crown act per remaining court, in rotation (Selector →
    Vanguard), each a full §12 generation on 608 (registry, ≥4 mechanism-first
    variants, court log, state-file entry); only when all five crown lines carry
    608 records can court_state.py recertify and the native forward block
