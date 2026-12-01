@@ -234,8 +234,58 @@ footer{color:var(--dim);font-size:.88rem;margin-top:36px;text-align:center}
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
+<style>
+/* ===== SLIP SELECT command-centre theme (2026-12-01 redesign) ===== */
+:root{--cc-acc:#ffb020;--cc-grn:#2fe6a8;--cc-blu:#39c2ff;--cc-red:#ff5d73}
+body{background:radial-gradient(1100px 550px at 85% -10%,rgba(22,48,92,.85),transparent 60%),radial-gradient(900px 480px at -10% 15%,rgba(58,20,80,.55),transparent 55%),#070b14!important}
+.banner{position:relative;overflow:hidden;border:1px solid #27406e!important;border-radius:20px!important;background:linear-gradient(120deg,#12264d,#0d1830 55%,#241040)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.banner:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.03) 46px 47px);pointer-events:none}
+.banner:after{content:"";position:absolute;top:-70%;left:-30%;width:42%;height:240%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:rotate(8deg);animation:ccshine 6s ease-in-out infinite;pointer-events:none}
+@keyframes ccshine{0%,55%{left:-30%}88%,100%{left:118%}}
+.bk img{border-radius:14px!important;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(7,11,20,.82)!important;backdrop-filter:blur(10px)}
+.tabbtn{border-radius:999px!important;transition:all .25s ease}
+.tabbtn[aria-selected="true"]{background:linear-gradient(90deg,#ffb020,#ff7847)!important;color:#1a1005!important;font-weight:800;box-shadow:0 6px 18px rgba(255,150,40,.35)}
+.tabpane{animation:ccfade .45s ease}
+@keyframes ccfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2.sec{background:linear-gradient(90deg,#fff,#9fc2ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.06em}
+.card,.king{background:linear-gradient(180deg,#111c31,#0e1626)!important;border:1px solid #1e2c47!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.king:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.dot{animation:ccpulse 1.4s infinite}
+@keyframes ccpulse{0%{box-shadow:0 0 0 0 rgba(47,230,168,.5)}70%{box-shadow:0 0 0 9px rgba(47,230,168,0)}100%{box-shadow:0 0 0 0 rgba(47,230,168,0)}}
+.badge{border-radius:999px!important}
+.cc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.cc-grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cc-game h3{margin:6px 0;font-size:17px}.cc-prices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cc-price{background:#0a1322;border:1px solid #1c2c4c;border-radius:12px;padding:9px 11px}
+.cc-price label{display:block;color:#8fa3c4;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-price strong{font-size:21px}.cc-price small{display:block;color:#8fa3c4}
+.cc-price.hot{border-color:#3d2c10;background:#171106}.cc-price.hot strong{color:var(--cc-acc)}
+.cc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cc-badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:#16263f;color:#bcd2ff;border:1px solid #274a7d}
+.cc-badge.grand{background:linear-gradient(90deg,#ffb020,#ff7847);color:#1a1005;border:none}
+.cc-badge.chosen{background:#123528;color:var(--cc-grn);border-color:#14532d}
+.cc-badge.ghost{background:transparent;color:#8fa3c4}
+.cc-splits{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.cc-split{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;background:#1b2c4e;color:#bcd2ff}
+.cc-split.a{background:#3a2410;color:#ffcf87}
+.cc-bar{position:relative;height:12px;background:#0a1322;border:1px solid #1c2c4c;border-radius:99px}
+.cc-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cc-blu),var(--cc-grn));animation:ccgrow 1.4s ease}
+@keyframes ccgrow{from{width:0}}
+.cc-mark{position:absolute;top:-4px;width:2px;height:18px;background:var(--cc-red)}
+.cc-mark.chal{background:var(--cc-acc)}
+.cc-barlab{display:flex;justify-content:space-between;color:#8fa3c4;font-size:11px;margin-top:5px}
+.cc-chip{font-size:11px;color:#8fa3c4;border:1px dashed #2a3d63;border-radius:99px;padding:3px 8px}
+.cc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.cc-await{margin-top:10px;font-size:12px;color:#ffd479;background:#2a2110;border:1px dashed #8a6d1f;border-radius:10px;padding:7px 10px}
+.cc-sport{border-top:3px solid var(--col,#39c2ff)}
+.cc-sport .ic{font-size:30px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <header class="topbar"><div class="topbar-in">
   <div><div class="brand-name">SLIP SELECT</div><div class="brand-sub">Live Desk</div></div>
   <span class="dot" id="dot"></span>
@@ -256,6 +306,11 @@ footer{color:var(--dim);font-size:.88rem;margin-top:36px;text-align:center}
   <button class="tabbtn" data-tabbtn="compare" aria-selected="false" onclick="showTab('compare')">Compare</button>
   <button class="tabbtn" data-tabbtn="slips" aria-selected="false" onclick="showTab('slips')">Slips</button>
   <button class="tabbtn" data-tabbtn="bets" aria-selected="false" onclick="showTab('bets')">Bets</button>
+  <button class="tabbtn" data-tabbtn="slate" aria-selected="false" onclick="showTab('slate')">Live Slate</button>
+  <button class="tabbtn" data-tabbtn="proving" aria-selected="false" onclick="showTab('proving')">Proving</button>
+  <button class="tabbtn" data-tabbtn="sports" aria-selected="false" onclick="showTab('sports')">Sports</button>
+  <button class="tabbtn" data-tabbtn="vault" aria-selected="false" onclick="showTab('vault')">Vault</button>
+  <button class="tabbtn" data-tabbtn="activity" aria-selected="false" onclick="showTab('activity')">Activity</button>
   <button class="tabbtn" id="tabbtn-history" data-tabbtn="history" aria-selected="false" style="display:none" onclick="showTab('history')">History</button>
   <button class="tabbtn" data-tabbtn="more" aria-selected="false" onclick="showTab('more')">More</button>
 </div></nav>
@@ -265,6 +320,104 @@ footer{color:var(--dim);font-size:.88rem;margin-top:36px;text-align:center}
   <footer>Slip Select — every number on this page comes straight from the programme's own record.</footer>
 </main>
 
+<script>
+/* ===== Command-centre additions (2026-12-01): new tabs + effects ===== */
+const PROVING = {"board": "SLIP SELECT \u2014 Forward Proving Loop board", "generated_at": "2026-12-01T15:09:19.477639-06:00", "registered_on": "2026-12-01", "stake_m": 25.0, "fresh_games_available": 0, "fresh_game_ids": [], "note": "Forward evidence ONLY: every record counts games graded after registration (game_id absent from the 2026-12-01 baseline). Fitted numbers never appear on this board.", "kill_rule": "killed when priced >= 60 and ROI < 0", "challenger_rule": "challenger = active leader with priced >= 100 and ROI > 0", "challenger": null, "per_sport_policy": "Records are reported pooled AND per sport. Pooled-judged (price-only, FORWARD-1 class): kill/challenger on the pooled record; per-sport lines always displayed. Per-sport-judged (feature-using): kill and challenger apply inside each sport; a killed sport slice freezes and stops scoring for that candidate; cross-sport transfer earns no credit \u2014 a mechanism needs a fresh record in each sport. Full policy: PROVING.md.", "challengers_by_sport": {}, "candidates": [{"id": "legacy-tightenovr93", "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93", "court": "Legacy", "family": "legacy-stack", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "regime-tightenovr93", "name": "ZEROTRIPFRAG-DEAP2-TRIPS1VETO-DOGGE10VETO-LGLEN227R17FLIP-REORDER33X39-TIGHTENOVR93", "court": "Regime", "family": "regime-stack", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "quantum-sitting", "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME", "court": "Quantum", "family": "quantum-stack", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "selector-g456-r4", "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78", "court": "Selector", "family": "selector-rule", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "vanguard-sitting", "name": "VG26-OVR800870VETO-SPLIT23HOME", "court": "Vanguard", "family": "vanguard-stack", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "forward-1", "name": "FORWARD-1", "court": null, "family": "pfav-threshold", "judging": "pooled", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "vgdog-homefav", "name": "VGDOG-HOMEFAV", "court": "Vanguard", "family": "vanguard-dogflip-dissent", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "totals-gap", "name": "TOTALS-GAP-P5M1", "court": "Totals desk (new)", "family": "totals-projection-gap", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}, {"id": "totals-extreme-fade", "name": "TOTALS-EXTREME-FADE", "court": "Totals desk (new)", "family": "totals-extreme-line-fade", "judging": "per_sport", "status": "active", "challenger": false, "forward_record": {"games": 0, "priced": 0, "W": 0, "L": 0, "pnl_m": 0.0, "roi_pct": null, "winrate_pct": null, "no_pick": 0}, "by_sport": {}}]};
+const SPORT_COUNTS = {"badminton": 19, "basketball": 378, "hockey": 9, "soccer": 158, "tennis": 30, "handball": 14};
+const SPORT_MARKETS = {basketball:"Moneyline · totals · spreads",soccer:"Moneyline · draw · Asian handicap · totals",tennis:"Match winner · set totals",badminton:"Match winner · game totals",handball:"Moneyline · totals · handicaps",hockey:"Moneyline · puck line · totals · goalie watch"};
+const SPORT_ICON = {basketball:"🏀",soccer:"⚽",tennis:"🎾",badminton:"🏸",handball:"🤾",hockey:"🏒"};
+function ccTime(iso){ try{ return new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Edmonton"}); }catch(e){ return esc(iso); } }
+function slateHTML(){
+  if(!S || !S.hero) return '<p class="mut" style="margin-top:24px">No live slate.</p>';
+  const slip=(S.slips||[]).find(x=>x.number===S.hero.slip);
+  if(!slip||!slip.games_list) return '<p class="mut" style="margin-top:24px">Slate not in the export.</p>';
+  const pend={}; for(const p of ((S.bankroll||{}).pending||[])) pend[p.game_id]=p;
+  let h='<h2 class="sec">Live slate — Slip #'+num(slip.number)+'</h2><p class="sec-sub">Every game on the current card · recorded prices · card pick = Selector king · splits show each king (Le/Re/Qu/Se/Va).</p><div class="cc-grid">';
+  for(const g of slip.games_list){
+    const det=g.detail||{}, kings=det.kings||[];
+    const sel=kings.find(k=>k.court==="Selector");
+    const pick=sel?sel.pick:g.pick;
+    const agree=kings.filter(k=>k.pick===pick).length;
+    const prices=det.prices||{};
+    const selPrice = pick===det.home ? prices.home : prices.away;
+    let badges='';
+    if(pend[g.game_id]){ const p=pend[g.game_id]; badges+='<span class="cc-badge '+(p.kind==="GRAND PICK"?"grand":"chosen")+'">'+esc(p.kind)+' · '+esc(p.pick)+' @ '+num(p.price)+'</span>'; }
+    badges+='<span class="cc-badge">CARD PICK · '+esc(pick)+' @ '+num(selPrice)+'</span><span class="cc-badge ghost">'+agree+'/5 KINGS AGREE</span>';
+    const splits=kings.map(k=>'<span class="cc-split '+(k.pick===det.away?"a":"")+'" title="'+esc(k.court)+' → '+esc(k.pick)+'">'+esc(k.court.slice(0,2).toUpperCase())+'</span>').join("");
+    h+='<article class="card cc-game"><div class="mut" style="font-size:11.5px;font-weight:700;letter-spacing:.08em">'+esc(g.game_id)+' · TIP '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
+      +'<h3>'+esc(det.away||"")+' <span style="color:var(--cc-acc)">@</span> '+esc(det.home||"")+'</h3>'
+      +'<div class="cc-prices"><div class="cc-price"><label>'+esc(det.home||"")+'</label><strong>'+num(prices.home)+'</strong><small>de-vig '+num((det.devig_pct||{}).home)+'%</small></div>'
+      +'<div class="cc-price hot"><label>'+esc(det.away||"")+'</label><strong>'+num(prices.away)+'</strong><small>de-vig '+num((det.devig_pct||{}).away)+'%</small></div></div>'
+      +'<div class="cc-badges">'+badges+'</div><div class="cc-splits">'+splits+'</div></article>';
+  }
+  return h+'</div>';
+}
+function provingHTML(){
+  let h='<h2 class="sec">Forward Proving Court</h2><p class="sec-sub">Frozen candidates, judged only on fresh graded games. Kill at 60 priced if ROI &lt; 0 · challenger at 100+ priced with top ROI &gt; 0.</p><div class="cc-grid">';
+  for(const c of PROVING.candidates){
+    const fr=c.forward_record||{};
+    const chips=["Basketball","Soccer","Tennis","Badminton","Handball","Hockey"].map(s=>'<span class="cc-chip">'+s+' · '+(((c.by_sport||{})[s.toLowerCase()]||{}).priced||0)+'</span>').join("");
+    h+='<article class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+esc(String(c.id).replace(/-/g," ").toUpperCase())+'</h3><span class="cc-chip">'+esc(c.judging||"")+'</span></div>'
+      +'<p class="mut" style="font-size:12.5px">'+esc(c.court||"Standalone rule")+' · '+esc(c.family||"")+' · status '+esc(c.status||"")+'</p>'
+      +'<div class="cc-bar"><div class="cc-fill" style="width:'+Math.min(100,(fr.priced||0))+'%"></div><i class="cc-mark" style="left:60%"></i><i class="cc-mark chal" style="left:99%"></i></div>'
+      +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' fresh priced</span><span>60 kill</span><span>100 challenger</span></div>'
+      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+num(fr.pnl_m||0)+'m · ROI — until fresh games grade</p>'
+      +'<div class="cc-chips">'+chips+'</div></article>';
+  }
+  return h+'</div><div class="cc-await">Awaiting feed: the proving board is a snapshot baked at build time ('+esc(PROVING.generated_at||"")+' — it is not yet a field inside status.json, so this tab updates only when the page is rebuilt. Exporter gap, listed in the overseer note.</div>';
+}
+function sportsHTML(){
+  const entries=Object.entries(SPORT_COUNTS).sort((a,b)=>b[1]-a[1]);
+  const max=entries.length?entries[0][1]:1;
+  let h='<h2 class="sec">All sports, one system</h2><p class="sec-sub">Graded games per sport in the 608-game ledger — intake and capture are sport-general by design.</p><div class="cc-grid3">';
+  for(const [sp,n] of entries){
+    h+='<article class="card cc-sport" style="--col:#39c2ff"><div class="ic">'+(SPORT_ICON[sp]||"🎯")+'</div><h3 style="margin:4px 0">'+esc(sp[0].toUpperCase()+sp.slice(1))+'</h3>'
+      +'<div style="font-size:19px;font-weight:800">'+n+' graded games</div>'
+      +'<div class="cc-bar" style="height:8px;margin-top:8px"><div class="cc-fill" style="width:'+Math.round(100*n/max)+'%"></div></div>'
+      +'<p class="mut" style="font-size:12.5px">'+esc(SPORT_MARKETS[sp]||"Moneyline · totals")+'</p></article>';
+  }
+  return h+'</div><div class="cc-await">Counts are a build-time snapshot of ledger_games.csv; a per-sport summary inside status.json is an exporter gap.</div>';
+}
+function vaultHTML(){
+  let h='<h2 class="sec">Vault &amp; records</h2><p class="sec-sub">The sealed evidence and the proof scorecard.</p>';
+  if(S && S.vault) h+='<div class="stats"><div class="stat"><div class="num">'+num(S.vault.count)+'</div><div class="mut">sealed vault games</div></div>'
+    +'<div class="stat"><div class="num">'+esc(S.vault.next_opening||"—")+'</div><div class="mut">next opening</div></div></div>';
+  if(typeof forwardHTML==="function") h+=forwardHTML();
+  if(typeof proofHTML==="function") h+=proofHTML();
+  if(typeof integrityHTML==="function") h+=integrityHTML();
+  return h;
+}
+/* --- effects: modest canvas sparks, wired to real states only --- */
+const CC_FX = { fired:false, winFired:false };
+function ccBurst(big){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv=document.getElementById("fx"); if(!cv) return;
+  const ctx=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#ffb020","#2fe6a8","#39c2ff","#ff5d73","#ffffff"];
+  const parts=[]; const n=big?90:42;
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, sp=1+Math.random()*(big?6:3.6);
+    parts.push({x:innerWidth/2,y:innerHeight*0.28,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.2,l:1,c:cols[i%cols.length],r:1.4+Math.random()*2.2}); }
+  let frames=0;
+  (function anim(){ if(document.hidden){ requestAnimationFrame(anim); return; }
+    ctx.clearRect(0,0,cv.width,cv.height); frames++;
+    for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.07; p.l-=0.011;
+      ctx.globalAlpha=Math.max(0,p.l); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); }
+    if(frames<110) requestAnimationFrame(anim); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+setInterval(function(){
+  try{
+    if(typeof S==="undefined" || !S || !S.hero) return;
+    if(!CC_FX.fired){ CC_FX.fired=true; ccBurst(false); }
+    if(!CC_FX.winFired){
+      const slip=(S.slips||[]).find(x=>x.number===S.hero.slip);
+      const games=(slip&&slip.games_list)||[];
+      const won=games.some(g=>g.outcome==="WON"||g.display_state==="final_won") || (S.bets||[]).some(b=>b.slip===S.hero.slip && b.result==="WON");
+      if(won){ CC_FX.winFired=true; ccBurst(true); }
+    }
+  }catch(e){}
+}, 1500);
+</script>
 <script>
 /* ============ Slip Select Live Desk — renders entirely from status.json ============ */
 const COURT_IMG = {Legacy:"assets/legacy.jpg",Regime:"assets/regime.jpg",Quantum:"assets/quantum.jpg",Selector:"assets/selector.jpg",Vanguard:"assets/vanguard.jpg"};
@@ -1188,7 +1341,7 @@ function render(){
       +pane("slips", slips2HTML())
       +pane("bets", bets2HTML()+activityHTML())
       +pane("history", historyHTML())
-      +pane("more", tucked2HTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("activity", activityHTML())+pane("more", tucked2HTML());
   }else{
     if(hb) hb.style.display="none";
     if(activeTab==="history") activeTab="overview";
@@ -1198,7 +1351,7 @@ function render(){
       +pane("compare", compareHTML())
       +pane("slips", slipsHTML())
       +pane("bets", betsHTML()+activityHTML())
-      +pane("more", tuckedHTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("activity", activityHTML())+pane("more", tuckedHTML());
   }
   applyTabs();
   tickerStart();
