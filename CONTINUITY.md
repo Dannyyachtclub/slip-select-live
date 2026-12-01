@@ -279,6 +279,50 @@ a live dashboard (PWA) the user follows on mobile.
   (W/L exact; PnL within the frozen block's own 0.01m rounding residue).
   Board state at build: honestly ALL-ZERO — intake stopped at slip 48, so
   no fresh games exist yet; a zero board is the true signal, not an error.
+- **Totals candidates REGISTERED (2026-12-01, data-foundation
+  reconnection, user-directed — totals/over-under strategies must be
+  calculated and played too):** the proving loop now carries NINE frozen
+  candidates. **TOTALS-GAP-P5M1** (`totals-gap`): the programme's own
+  P5-M1 totals_gap family revived — fire over iff a frozen projection
+  (recorded totals_projection, else the registered pf/pa formula) beats
+  the recorded totals line by ≥ +5.0, under iff ≤ −5.0, at the recorded
+  over/under prices. **TOTALS-EXTREME-FADE** (`totals-extreme-fade`):
+  line-only fade — under iff line ≥ 235, over iff line ≤ 216. Thresholds
+  were fixed BEFORE any testing; scorers validated 9/9 on synthetic rows
+  plus a slip-49 derivation from frozen pre-lock sources (both fire on
+  4 of slip 49's 8 games; derivation only — slip 49 is ungraded, no
+  outcome existed at registration). Totals candidates score only rows
+  carrying totals_line, totals over/under prices and
+  actual_total_points — the old ledger never recorded those, so their
+  records start with slip 49 (grading contract: §8 item 7).
+- **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
+  rule 7):** every candidate's record is now reported POOLED and PER
+  SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
+  judged pooled, with per-sport lines always displayed so a pooled
+  positive cannot hide a bleeding sport. Feature-using candidates are
+  judged PER SPORT: the 60-priced kill and the 100-priced challenger
+  rules apply inside each sport (a killed sport slice freezes and
+  stops scoring for that candidate). Cross-sport transfer earns no
+  credit — a mechanism needs a fresh record in each sport. Validated
+  27/27: pooled fitted lines reproduce exactly, per-sport slices
+  partition the pooled record exactly.
+- **Data-foundation reconnection (2026-12-01, user-directed):** the
+  user correctly flagged that slip 49's rebuilt intake captured a thin
+  slice of what the original system froze. Freeze-block audit:
+  `~/workspace/goals/torn-bet-selector/hidden_files/freeze_block_audit_2026-12-01.md`
+  (32 blocks classified by sport; kickoff runs clean today, density/
+  restload run but starve without fixture dates, elo CRASHES on the new
+  slip schema, totals_carry_step.py is missing from the restore).
+  **Pinnacle reference RECONNECTED: ref_price_capture ran on locked
+  slip 49 on 2026-12-01 — 8/8 games CAPTURED via Pinnacle's own API,
+  timestamps 21:03:28Z, all pre-tip** (one restore repair first:
+  slip_io.py recovered from snapshot_20261126-0249). Slip-50 intake
+  upgrades are specified in `data_core/BUILDER_NOTE_SLIP50.md`
+  (spread/handicap capture, totals projection frozen at lock, CLV
+  watcher armed at lock, rest/density dates, dated injury check —
+  the last honestly still unwired). TIME-SENSITIVE: slip 49's closing
+  lines need a clv_tip_watcher pass BEFORE the first tip
+  (2026-12-02T00:00Z) or they are MISSED by design.
 - **Vanguard forward-behaviour dissection (2026-12-01, improvement loop
   run 10; §2b priority; dissection of the graduated 369 — out-of-sample at
   opening, now fitted; NOT new proof):** sitting specs reproduce the vault
@@ -558,6 +602,70 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    intake_slip49.py --append results.json (it refuses on missing
    winners, failed validation, or duplicate ids), then
    proving_harness.py.**
+7. **Data-foundation reconnection (2026-12-01, user-directed)** — DONE today:
+   freeze-block audit (§4; full text in the goal hidden_files), Pinnacle
+   reference captured for slip 49 (8/8, pre-tip), totals candidates
+   registered (§4), per-sport proving records + policy (§4), slip-50
+   intake upgrades specified (`data_core/BUILDER_NOTE_SLIP50.md`).
+   **Grading contract addition for TONIGHT (slip 49) and every slip
+   after:** after the normal grading append, fill
+   `actual_total_points` in `data_core/proving/slip49_totals_extension.csv`
+   from the same final scores (see its README) and run the harness as
+   `proving_harness.py --extra data_core/proving/slip49_totals_extension.csv`
+   — without this, the two totals candidates silently no-pick slip 49
+   despite full totals data being frozen. From slip 50, the builder
+   freezes totals_projection + spread prices at lock per the builder
+   note, and grading rows carry the totals extension natively.
+   Remaining reconnection repairs, in order: (a) arm clv_tip_watcher
+   between lock and first tip on every slip (slip 49's closes are the
+   immediate case — before 2026-12-02T00:00Z); (b) restore
+   totals_carry_step.py from the backups clone; (c) repair elo_freeze
+   (schema crash on the new slip format) and overround_freeze
+   (field-shape alignment, lands spread capture in the margin map);
+   (d) wire a dated injury/availability source for the news freeze —
+   the last honestly-unwired block.
+8. **Q1 — Probability-layer reconnection + calibration (user-approved
+   2026-12-01):** restore model_p capture on every intake game; add an
+   automatic calibration score (model vs market Brier/log-loss) reported
+   per grading cycle. Verified gap: only 14/608 ledger games carry both
+   model_p_fav and market_p_fav.
+9. **Q2 — Selectivity candidates (user-approved 2026-12-01):** register
+   proving candidates that fire only on top-conviction spots (largest
+   model-vs-market gaps / top decile), Confidence-line style; judged
+   games stay high-volume, bets get rare.
+10. **Q3 — Disagreement mining (user-approved 2026-12-01):** log every
+    cross-king disagreement pattern per slate (who dissented, sport,
+    market, price band); pre-register recurring patterns as proving
+    candidates.
+11. **Q4 — Loss Autopsy reconnection (user-approved 2026-12-01):**
+    classify every graded loss (stale price / missed injury / model
+    error / variance); counts steer which fix comes next.
+12. **Q5 — Staking policy (user-approved 2026-12-01; LAST, gated on
+    proof):** fractional Kelly only on a forward-proven challenger;
+    flat 25m remains the scoreboard forever.
+13. **Q6 — Sharp-move candidates (user-directed 2026-12-01):** register
+    forward-judged candidates on reference-book line movement —
+    follow-the-sharp-move and fade-the-public-move variants, per sport.
+14. **Q7 — Stale-price hunting (user-directed 2026-12-01):** a
+    candidate/mechanism that fires when our book's price has not moved
+    but the reference price has (post-news staleness), with the news
+    block as the trigger source.
+15. **Q8 — Recency-weighted form (user-directed 2026-12-01):** add
+    frozen last-5/last-10 form fields (opponent-adjusted where data
+    allows) to intake; register candidates using form-vs-season-
+    aggregate divergence.
+16. **Q9 — Soft-market targeting (user-directed 2026-12-01):** measure
+    forward ROI and CLV per league; steer intake volume toward the
+    softest markets (heritage/minor sports included) rather than the
+    most famous ones.
+17. **Q10 — Per-sport court generations (user-directed 2026-12-01):**
+    mutation generations rotate per sport-court (a soccer Selector may
+    diverge from a basketball Selector) once per-sport proving records
+    exist.
+18. **Q11 — Shadow challenger card (user-directed 2026-12-01):** each
+    slate also publishes the top challenger's shadow card alongside the
+    champion's card (site + proving board), so challenger verdicts
+    accumulate visibly on identical games.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
