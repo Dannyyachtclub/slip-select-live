@@ -148,3 +148,28 @@ aggregates in the frozen status.json and must be re-derived. The frozen status's
    snapshot in slip-select-backups → `~/workspace/backtest` if it exists.
 3. Verify before trusting: sha256 the state file and DB against the snapshot manifest.
 4. Pick up the work queue at §8, respect the rules in §5, and update this file as you go.
+
+## 11. Running without Muse (the end state — build toward this)
+
+The user's explicit end goal: **SLIP SELECT runs on its own on the user's server and
+phone, without relying on Muse.** The Muse overseer is scaffolding, not the product.
+Every loop reinstated must be built server-native (systemd service/timer or cron on the
+Hetzner server) wherever it can be; Muse-side crons are a bridge, not the destination.
+
+Independence map (honest, 2026-11-30):
+- **Already independent of Muse:** the PWA itself — GitHub Pages serves the site/app
+  regardless of Muse; the backups repo holds the full programme with hash proofs.
+- **Not yet independent:** the programme loops (restored but not resumed — gates first,
+  §6/§8), the exporter (runs only when a Muse session runs it; its output is not yet
+  publishable, §8 item 3), and this manual's upkeep (currently done by the Muse
+  overseer — the file itself survives, and §10 tells any future AI how to resume it).
+- **The build that finishes it (§8 item 4, expanded):** deploy programme + exporter to
+  the Hetzner server as a systemd service with a refresh timer; the server gets its own
+  write deploy key for this repo (the Obsidian Desk pattern) so status pushes and
+  manual updates can originate from the server itself; the integrity gates run as a
+  scheduled server-side audit; the daily strategy test becomes a programme-native
+  Research Director job. When that lands, Muse's role shrinks to optional review —
+  the system trades, publishes, and backs itself up alone.
+- **Rule for future work:** never build a new loop that only exists inside a Muse
+  session if it can live on the server. If a loop must start Muse-side, record in this
+  file what it would take to move it server-side.
