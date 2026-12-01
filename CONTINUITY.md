@@ -5,7 +5,14 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 2:56 PM Calgary (improvement loop run 13 —
+Last updated: 2026-12-01, 3:57 PM Calgary (improvement loop run 14 —
+§8 item 7(b) DONE: totals_carry_step.py + totals_carry_gate.py restored
+hash-verified from snapshot_20261126-0249 (identical in all 7 snapshots);
+derive_game cross-checks intake_fields.totals_gap_fields 8/8 on slip 49;
+the step ran on slip 49 and the gate moved FAIL (silent absence) →
+FLAGGED (reasoned): slip 49 is LINE_ONLY 8/8 — totals lines frozen,
+totals_projection never frozen at lock, so TOTALS-GAP scores slip 49 via
+its registered pf/pa formula fallback; §8 item 7. Prior 2:56 PM: run 13 —
 slip-49 grading intake BUILT + VALIDATED before tip-off:
 data_core/intake_slip49.py is the single validated path from the locked
 slip49.json to ledger rows; through the harness's own read path every
@@ -636,8 +643,17 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    note, and grading rows carry the totals extension natively.
    Remaining reconnection repairs, in order: (a) arm clv_tip_watcher
    between lock and first tip on every slip (slip 49's closes are the
-   immediate case — before 2026-12-02T00:00Z); (b) restore
-   totals_carry_step.py from the backups clone; (c) repair elo_freeze
+   immediate case — before 2026-12-02T00:00Z) — DONE for slip 49
+   (armed 2026-12-01 ~2:30 PM Calgary, two mechanisms, captures
+   verified live); (b) restore totals_carry_step.py from the backups
+   clone — DONE 2026-12-01 (run 14): step + companion gate restored
+   hash-verified (step sha256 045a0370…, gate a8589eb2…, both match the
+   snapshot_20261126-0249 manifest and are identical in all 7
+   snapshots); gap derivation cross-checked 8/8 against the intake
+   mirror on slip 49; step run on slip 49 (receipts in
+   data_core/slips/slip49_totalscarry*.json) — honestly LINE_ONLY 8/8
+   (lines frozen, projection never frozen at lock; gate FLAGGED
+   reasoned, exit 2, not COMPLETE); (c) repair elo_freeze
    (schema crash on the new slip format) and overround_freeze
    (field-shape alignment, lands spread capture in the margin map);
    (d) wire a dated injury/availability source for the news freeze —
