@@ -1560,6 +1560,7 @@ def build_bankroll(slips, contexts):
     start = cfg.get("start_m")
     reset = cfg.get("reset_date") or DEFAULT_BANKROLL_CONFIG["reset_date"]
     ledger, pending, paper_excluded = [], [], []
+    history = []
     scoped = []
     out_of_scope = []
     balance = start
@@ -1637,6 +1638,16 @@ def build_bankroll(slips, contexts):
                 "pick": b["selection"], "stake_m": stake, "price": price,
                 "result": "WON" if won else "LOST", "pnl_m": pnl,
                 "balance_after_m": balance})
+            # history point for the balance chart: the running settled
+            # PnL after this bet, stamped at the slip's own date (the
+            # finest timestamp the record carries — date-only stamps
+            # sit at 00:00, same convention as the activity feed).
+            # balance_m stays null while no start_m is configured,
+            # exactly as the ledger's balance_after_m does.
+            history.append({
+                "at": f"{sdate}T00:00:00-06:00",
+                "settled_pnl_m": settled_pnl,
+                "balance_m": balance})
     settled = wins + losses
     return {
         "start_m": start,
@@ -1658,6 +1669,7 @@ def build_bankroll(slips, contexts):
         "pending_m": pending_m,
         "pending": pending,
         "ledger": ledger,
+        "history": history,
         "paper_excluded": paper_excluded,
         "unsettled_m": unsettled_m,
         "note": ("Chosen calls only — the grand pick, every confidence "
@@ -2257,6 +2269,174 @@ def _carry_forward(prev, key, source_rels):
 
 
 # --------------------------------------------------------------------------
+# live feeds for the command-centre tabs (2026-12-01): the Forward
+# Proving Loop board, the per-sport ledger summary, CLV watcher
+# captures, and the event stream. Every feed reads a real programme
+# source; a missing or unparseable source yields None / an empty
+# structure for that feed — never an invented number.
+# --------------------------------------------------------------------------
+
+def parse_proving_board():
+    """The Forward Proving Loop board, embedded verbatim from its own
+    file (data_core/proving/proving_board.json). Forward records ONLY:
+    the board's own charter keeps fitted numbers off it, the exporter
+    adds nothing to it, and the page renders it apart from the kings'
+    fitted lines."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "proving_board.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            board = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return board if isinstance(board, dict) else None
+
+
+def parse_sports_summary():
+    """Per-sport graded/priced counts from the programme ledger
+    (ledger_games.csv). Every ledger row is a graded game; a row is
+    priced when a recorded favourite or dog price rides on it."""
+    path = os.path.join(BACKTEST, "ledger_games.csv")
+    counts = {}
+    try:
+        with open(path, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                sport = (row.get("sport") or "").strip().lower()
+                if not sport:
+                    continue
+                c = counts.setdefault(
+                    sport, {"sport": sport, "graded": 0, "priced": 0})
+                c["graded"] += 1
+                if (row.get("favourite_price_recorded") or "").strip() or \
+                        (row.get("dog_price_recorded") or "").strip():
+                    c["priced"] += 1
+    except OSError:
+        return []
+    return sorted(counts.values(),
+                  key=lambda c: (-c["graded"], c["sport"]))
+
+
+def _iso_to_edmonton(ts):
+    """An offset/UTC ISO timestamp -> Edmonton ISO; None if unparseable."""
+    if not ts:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return edmonton_iso(dt)
+
+
+def load_clv_captures():
+    """CLV watcher receipts (data_core/clv_receipts.jsonl), grouped by
+    (slip number, game_id) with captures in time order. Only CAPTURED
+    receipts carry prices; anything else is ignored, never guessed."""
+    path = os.path.join(BACKTEST, "data_core", "clv_receipts.jsonl")
+    grouped = {}
+    try:
+        fh = open(path, encoding="utf-8")
+    except OSError:
+        return grouped
+    with fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("outcome") != "CAPTURED":
+                continue
+            m = re.search(r"slip(\d+)", str(r.get("slip") or ""))
+            gid = r.get("game_id")
+            if not m or not gid:
+                continue
+            grouped.setdefault((int(m.group(1)), gid), []).append({
+                "captured_at": _iso_to_edmonton(
+                    r.get("captured_at") or r.get("receipt_at")),
+                "source": r.get("source"),
+                "prices": {"home": r.get("home"), "away": r.get("away"),
+                           "draw": r.get("draw")},
+            })
+    for caps in grouped.values():
+        caps.sort(key=lambda c: c["captured_at"] or "")
+    return grouped
+
+
+def clv_block(captures, pick, locked_price, home_name, away_name):
+    """One game's CLV block from its watcher captures: capture count,
+    first/latest capture times, the latest captured prices, and — when
+    the card pick's side is known — the pick's locked price against
+    its latest captured price. A capture is a capture: nothing here
+    claims to be the final close."""
+    if not captures:
+        return None
+    latest = captures[-1]
+    block = {
+        "source": latest.get("source"),
+        "captures": len(captures),
+        "first_captured_at": captures[0].get("captured_at"),
+        "latest_captured_at": latest.get("captured_at"),
+        "latest_prices": latest.get("prices"),
+        "pick_locked_price": locked_price,
+        "pick_latest_price": None,
+        "pick_move_pct": None,
+    }
+    side = None
+    if pick and home_name and pick == home_name:
+        side = "home"
+    elif pick and away_name and pick == away_name:
+        side = "away"
+    if side and locked_price:
+        lp = (latest.get("prices") or {}).get(side)
+        if lp:
+            block["pick_latest_price"] = lp
+            block["pick_move_pct"] = round((lp / locked_price - 1) * 100, 2)
+    return block
+
+
+def build_events(activity, clv_by_game, slips_by_number):
+    """The event stream for the Activity tab: the programme activity
+    entries (the same logs parse_activity already reads) reshaped to
+    {at, kind, agent, title, detail}, plus one event per game holding
+    CLV watcher captures, stamped at the real capture time. Newest
+    first."""
+    events = []
+    for a in activity or []:
+        events.append({
+            "at": a.get("at"), "kind": a.get("kind"),
+            "agent": a.get("agent"), "title": a.get("title"),
+            "detail": a.get("summary"),
+        })
+    for (n, gid), block in sorted(clv_by_game.items()):
+        if not block:
+            continue
+        slip = slips_by_number.get(n) or {}
+        game = next((g for g in slip.get("games_list") or []
+                     if g.get("game_id") == gid), {})
+        lp = block.get("latest_prices") or {}
+        detail = (f"Watcher capture via {block.get('source')}: "
+                  f"home {lp.get('home')} / away {lp.get('away')}"
+                  + (f" / draw {lp.get('draw')}" if lp.get("draw") else "")
+                  + f" · {block.get('captures')} capture(s) on file")
+        if block.get("pick_move_pct") is not None:
+            detail += (f" · card pick {block.get('pick_locked_price')} → "
+                       f"{block.get('pick_latest_price')} "
+                       f"({block['pick_move_pct']:+.2f}%)")
+        events.append({
+            "at": block.get("latest_captured_at"), "kind": "clv_capture",
+            "agent": "CLV Watcher",
+            "title": f"CLV capture — {game.get('game') or gid} (Slip #{n})",
+            "detail": detail,
+        })
+    events.sort(key=lambda e: e["at"] or "", reverse=True)
+    return events[:40]
+
+
+# --------------------------------------------------------------------------
 
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT_DEFAULT
@@ -2270,6 +2450,8 @@ def main():
     slips = [parse_slip(n, rel) for n, rel in sorted(trackers.items())]
     contexts = {n: slip_context(n, rel) for n, rel in trackers.items()}
     overlays = build_live_overlays(slips, contexts)
+    clv_captures = load_clv_captures()
+    clv_by_game = {}
     newest = max(trackers) if trackers else None
     for slip in slips:
         ctx = contexts[slip["number"]]
@@ -2318,6 +2500,15 @@ def main():
                 "detail": ctx["detail"].get(gid)
                 if slip.get("status") != "GRADED" else None,
             })
+        # CLV watcher captures ride on the game rows they belong to —
+        # additive only, and only where a real CAPTURED receipt exists.
+        for g in glist:
+            caps = clv_captures.get((slip["number"], g["game_id"]))
+            if caps:
+                det = ctx["detail"].get(g["game_id"]) or {}
+                g["clv"] = clv_block(caps, g.get("pick"), g.get("price"),
+                                     det.get("home"), det.get("away"))
+                clv_by_game[(slip["number"], g["game_id"])] = g["clv"]
         slip["games_list"] = glist
         if total is None and glist:
             total = len(glist)
@@ -2420,6 +2611,8 @@ def main():
         for t in slip.get("choices") or []:
             join_live(slip, t)
     stakehunter = parse_stakehunter()
+    activity = parse_activity()
+    proving = parse_proving_board()
     prev = _previous_status()
     # research: carried forward unchanged from the previous published
     # status while — and only while — its programme source (the source
@@ -2463,7 +2656,10 @@ def main():
         "kings": kings,
         "agents": parse_agents(kings, challengers, stakehunter),
         "stakehunter": stakehunter,
-        "activity": parse_activity(),
+        "activity": activity,
+        "events": build_events(
+            activity, clv_by_game, {s["number"]: s for s in slips}),
+        "sports": parse_sports_summary(),
         "slips": slips,
         "bets": bets,
         "bankroll": build_bankroll(slips, contexts),
@@ -2472,6 +2668,8 @@ def main():
         "autopsy_challengers": challengers,
         "hero": build_hero(slips, contexts),
     }
+    if proving is not None:
+        status["proving"] = proving
     if research is not None:
         status["research"] = research
     if integrity is not None:

@@ -343,6 +343,7 @@ function slateHTML(){
     let badges='';
     if(pend[g.game_id]){ const p=pend[g.game_id]; badges+='<span class="cc-badge '+(p.kind==="GRAND PICK"?"grand":"chosen")+'">'+esc(p.kind)+' · '+esc(p.pick)+' @ '+num(p.price)+'</span>'; }
     badges+='<span class="cc-badge">CARD PICK · '+esc(pick)+' @ '+num(selPrice)+'</span><span class="cc-badge ghost">'+agree+'/5 KINGS AGREE</span>';
+    if(g.clv && g.clv.pick_latest_price!=null){ badges+='<span class="cc-badge ghost">LINE '+num(g.clv.pick_locked_price)+' → '+num(g.clv.pick_latest_price)+' · '+(g.clv.pick_move_pct>0?'+':'')+num(g.clv.pick_move_pct)+'% · CAPTURED '+esc(ccTime(g.clv.latest_captured_at))+' CALGARY</span>'; }
     const splits=kings.map(k=>'<span class="cc-split '+(k.pick===det.away?"a":"")+'" title="'+esc(k.court)+' → '+esc(k.pick)+'">'+esc(k.court.slice(0,2).toUpperCase())+'</span>').join("");
     h+='<article class="card cc-game"><div class="mut" style="font-size:11.5px;font-weight:700;letter-spacing:.08em">'+esc(g.game_id)+' · TIP '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
       +'<h3>'+esc(det.away||"")+' <span style="color:var(--cc-acc)">@</span> '+esc(det.home||"")+'</h3>'
@@ -353,30 +354,35 @@ function slateHTML(){
   return h+'</div>';
 }
 function provingHTML(){
+  const PB_LIVE=(typeof S!=="undefined" && S && S.proving && S.proving.candidates && S.proving.candidates.length)?true:false;
+  const PB=PB_LIVE?S.proving:PROVING;
   let h='<h2 class="sec">Forward Proving Court</h2><p class="sec-sub">Frozen candidates, judged only on fresh graded games. Kill at 60 priced if ROI &lt; 0 · challenger at 100+ priced with top ROI &gt; 0.</p><div class="cc-grid">';
-  for(const c of PROVING.candidates){
+  for(const c of PB.candidates){
     const fr=c.forward_record||{};
     const chips=["Basketball","Soccer","Tennis","Badminton","Handball","Hockey"].map(s=>'<span class="cc-chip">'+s+' · '+(((c.by_sport||{})[s.toLowerCase()]||{}).priced||0)+'</span>').join("");
     h+='<article class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+esc(String(c.id).replace(/-/g," ").toUpperCase())+'</h3><span class="cc-chip">'+esc(c.judging||"")+'</span></div>'
       +'<p class="mut" style="font-size:12.5px">'+esc(c.court||"Standalone rule")+' · '+esc(c.family||"")+' · status '+esc(c.status||"")+'</p>'
       +'<div class="cc-bar"><div class="cc-fill" style="width:'+Math.min(100,(fr.priced||0))+'%"></div><i class="cc-mark" style="left:60%"></i><i class="cc-mark chal" style="left:99%"></i></div>'
       +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' fresh priced</span><span>60 kill</span><span>100 challenger</span></div>'
-      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+num(fr.pnl_m||0)+'m · ROI — until fresh games grade</p>'
+      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+num(fr.pnl_m||0)+'m · '+(fr.roi_pct==null?'ROI — until fresh games grade':'ROI '+num(fr.roi_pct)+'%')+'</p>'
       +'<div class="cc-chips">'+chips+'</div></article>';
   }
-  return h+'</div><div class="cc-await">Awaiting feed: the proving board is a snapshot baked at build time ('+esc(PROVING.generated_at||"")+' — it is not yet a field inside status.json, so this tab updates only when the page is rebuilt. Exporter gap, listed in the overseer note.</div>';
+  return h+'</div>'+(PB_LIVE?'<div class="cc-await">Live feed: this board is embedded in status.json (board generated '+esc(PB.generated_at||"")+' · refreshes with every export). Forward records only — fitted king numbers never appear on this board.</div>':'<div class="cc-await">Awaiting feed: the proving board is a snapshot baked at build time ('+esc(PROVING.generated_at||"")+' — it is not yet a field inside status.json, so this tab updates only when the page is rebuilt. Exporter gap, listed in the overseer note.</div>');
 }
 function sportsHTML(){
-  const entries=Object.entries(SPORT_COUNTS).sort((a,b)=>b[1]-a[1]);
+  const LIVE_SPORTS=(typeof S!=="undefined" && S && S.sports && S.sports.length)?S.sports:null;
+  const counts={}; if(LIVE_SPORTS){ for(const x of LIVE_SPORTS) counts[x.sport]=x.graded; }
+  const entries=Object.entries(LIVE_SPORTS?counts:SPORT_COUNTS).sort((a,b)=>b[1]-a[1]);
   const max=entries.length?entries[0][1]:1;
-  let h='<h2 class="sec">All sports, one system</h2><p class="sec-sub">Graded games per sport in the 608-game ledger — intake and capture are sport-general by design.</p><div class="cc-grid3">';
+  const total=entries.reduce((a,e)=>a+e[1],0);
+  let h='<h2 class="sec">All sports, one system</h2><p class="sec-sub">Graded games per sport in the '+total+'-game ledger — intake and capture are sport-general by design.</p><div class="cc-grid3">';
   for(const [sp,n] of entries){
     h+='<article class="card cc-sport" style="--col:#39c2ff"><div class="ic">'+(SPORT_ICON[sp]||"🎯")+'</div><h3 style="margin:4px 0">'+esc(sp[0].toUpperCase()+sp.slice(1))+'</h3>'
       +'<div style="font-size:19px;font-weight:800">'+n+' graded games</div>'
       +'<div class="cc-bar" style="height:8px;margin-top:8px"><div class="cc-fill" style="width:'+Math.round(100*n/max)+'%"></div></div>'
       +'<p class="mut" style="font-size:12.5px">'+esc(SPORT_MARKETS[sp]||"Moneyline · totals")+'</p></article>';
   }
-  return h+'</div><div class="cc-await">Counts are a build-time snapshot of ledger_games.csv; a per-sport summary inside status.json is an exporter gap.</div>';
+  return h+'</div>'+(LIVE_SPORTS?'<div class="cc-await">Live feed: per-sport counts are computed from ledger_games.csv and embedded in status.json on every export.</div>':'<div class="cc-await">Counts are a build-time snapshot of ledger_games.csv; a per-sport summary inside status.json is an exporter gap.</div>');
 }
 function vaultHTML(){
   let h='<h2 class="sec">Vault &amp; records</h2><p class="sec-sub">The sealed evidence and the proof scorecard.</p>';
@@ -948,7 +954,8 @@ function betsHTML(){
 
 /* ---------- 5d. latest activity ---------- */
 function activityHTML(){
-  const acts=(S.activity||[]).slice(0,15);
+  const ev=(S.events&&S.events.length)?S.events.map(e=>({title:e.title,agent:e.agent,at:e.at,summary:e.detail})):null;
+  const acts=(ev||S.activity||[]).slice(0,15);
   if(!acts.length) return "";
   let h='<h2 class="sec">Latest activity</h2><div class="card">';
   for(const a of acts){

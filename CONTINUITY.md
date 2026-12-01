@@ -71,10 +71,21 @@ a live dashboard (PWA) the user follows on mobile.
   **2026-12-01 (user-directed, voice call):** `index.html` redesigned as a command-centre
   dashboard — same render engine and loader contract, plus Live Slate / Proving Court /
   Sports / Vault & Records / Activity tabs and effects wired to real states only. The
-  previous page is preserved verbatim as `index_prev.html` (fallback). The Proving Court
-  and Sports tabs render build-time snapshots (proving board + ledger sport counts)
-  because the exporter does not yet emit them into `status.json` — exporter gaps are
-  listed in the goal's `dashboard_preview_note.md`.
+  previous page is preserved verbatim as `index_prev.html` (fallback). **Later the same
+  day (user-directed "Please implement"):** the exporter now emits the tabs' feeds live
+  into `status.json` — `proving` (the Forward Proving Loop board embedded verbatim from
+  `data_core/proving/proving_board.json`; forward records only, all-zero until slip 49
+  grades, never merged with fitted king lines), `sports` (per-sport graded/priced counts
+  computed from `ledger_games.csv` each run), `events` (the activity stream in
+  {at, kind, agent, title, detail} shape plus CLV-watcher capture events at real capture
+  times), `bankroll.history` (one point per settled bet: slip date + running settled PnL;
+  `balance_m` stays null while no start_m is configured), and a per-game `clv` block on
+  slip game rows wherever a CAPTURED receipt exists in `data_core/clv_receipts.jsonl`
+  (locked pick price vs latest captured price — a capture, never labelled the final
+  close). All additions are additive-only: every gate-checked value is byte-identical,
+  and the page falls back to its build-time snapshots if a feed is ever absent. One gap
+  remains open: live in-game state still refreshes only when the exporter runs (the
+  15-minute bridge cadence), not on a faster exporter-owned cadence during game windows.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
