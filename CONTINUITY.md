@@ -5,12 +5,16 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 11:56 AM Calgary (improvement loop run 10 —
-Vanguard forward-behaviour dissection on the graduated 369: its edge is
-rare, valuable dog-flip dissent against held favourites, concentrated
-vs home favourites (+20.39%, 30 priced) and strong favourites pfav
-≥0.675 (+24.83%, 24 priced); family VGDOG-HOMEFAV pre-registered,
-untested as a standalone rule; §4. Prior 11:41 AM: voice call — user directed
+Last updated: 2026-12-01, 12:56 PM Calgary (improvement loop run 11 —
+VGDOG-HOMEFAV REGISTERED as the Forward Proving Loop's 7th candidate,
+frozen before slip 49 grades so slip 49+ counts for it; scorer validated
+exact against the run-10 derivation slice; honest context: the rule is
+−83.73% on the original 239 and −9.36% on the full 608 — forward scoring
+is the judge; §4. Prior 11:56 AM: run 10 — Vanguard forward-behaviour
+dissection on the graduated 369: its edge is rare, valuable dog-flip
+dissent against held favourites, concentrated vs home favourites
+(+20.39%, 30 priced) and strong favourites pfav ≥0.675 (+24.83%, 24
+priced); family VGDOG-HOMEFAV pre-registered; §4. Prior 11:41 AM: voice call — user directed
 increased intake volume and Vanguard-thread priority; §8 items 5–6.
 Prior 11:00 AM: Vanguard R4-G414 — second
 Vanguard generation on 608 — NO new king again, but both QUEUED families
@@ -284,6 +288,31 @@ a live dashboard (PWA) the user follows on mobile.
   proving candidate scored only on slip 49+ games. Full record:
   goal hidden_files vanguard_forward_dissection_2026-12-01.py + result
   and addendum JSONs; overseer_log run 10.
+- **VGDOG-HOMEFAV REGISTERED as a proving candidate (2026-12-01,
+  improvement loop run 11; §2b thread; forward record starts at ZERO):**
+  the run-10 family's home-favourite form is now the Forward Proving
+  Loop's 7th candidate (`vgdog-homefav`, family
+  `vanguard-dogflip-dissent`), registered while the graded universe was
+  still exactly the 608 baseline — so slip 49+ games count for it.
+  Frozen rule: bet the dog (flat 25m, recorded price) iff sitting
+  Vanguard picks the dog AND the other four sitting kings hold a strict
+  favourite majority (fav votes > dog votes; draw votes count for
+  neither; tie = no fire) AND venue_of_favourite is home; otherwise no
+  pick. All five king specs pinned from court_state.json (Selector =
+  selector_g456.r4 over the pinned bases) — the exact configuration
+  dissected. New harness scorer `vgdog_homefav`; validation
+  (data_core/proving/validation/validate_vgdog_homefav.py) reproduces
+  the derivation slice on the graduated 369 EXACTLY (30 priced, 7-23,
+  +152.90m, +20.39%). **Honest context, on the candidate's record: the
+  same rule is −83.73% on the original 239 (12 priced, 1-12) and
+  −9.36% on the full 608 (42 priced, 8-35) — its positivity is a
+  graduated-era phenomenon, which is precisely what forward scoring
+  exists to judge; it was registered, not crowned or adopted.** Fire
+  rate ~6.9% of games, so it accumulates slowly (60-priced kill line
+  ≈ 870 fresh games); on slip 49's locked picks it fires 0 of 8. The
+  original six candidates' specs/records are verified unchanged; the
+  board is honestly all-zero with 7 active candidates. The §12
+  Vanguard-generation test of the same family remains open.
 
 ## 5. Standing rules (do not break)
 
@@ -465,6 +494,9 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    build_slip49.py), and slip_state.json had no entries for slips 46–48
    (generated 2026-11-27, never regenerated) — slip 49 is registered;
    backfilling 46–48 is a named follow-up.**
+   **VGDOG-HOMEFAV registered 2026-12-01 (run 11, §4): the proving board
+   now carries SEVEN frozen candidates; the harness scores all seven on
+   slip 49 once it grades.**
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
