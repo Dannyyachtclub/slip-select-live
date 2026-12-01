@@ -5,11 +5,13 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 9:00 AM Calgary (Selector R4-G547 crowned a new
-Selector King on 608 — 4 of 5 headlines at 608, Vanguard last. Prior: Quantum
-R4-G761 crowned a new Quantum King on 608. Earlier: Forward Proving Loop
-built — six candidates registered frozen at zero in data_core/proving/,
-harness validated exact; §4 scoreboard + §8 item 6 updated).
+Last updated: 2026-12-01, 10:00 AM Calgary (Vanguard R4-G413 — first
+Vanguard generation on 608 — found NO crownable variant: TIGHTENOVR93
+refuted on Vanguard, headline honestly stays at 239, recertification still
+blocked at Vanguard with 4 of 5 at 608. Prior: Selector R4-G547 crowned a
+new Selector King on 608. Earlier: Quantum R4-G761 crowned a new Quantum
+King on 608; Forward Proving Loop built — six candidates registered frozen
+at zero in data_core/proving/, harness validated exact).
 
 ---
 
@@ -175,6 +177,28 @@ a live dashboard (PWA) the user follows on mobile.
   Selector at 608 and fails at Vanguard — 4 of 5 headlines recertified;
   Vanguard is last in rotation. Full entry: `mutation_loop_log_selector.md`
   R4-G547.
+- **Vanguard R4-G413 (2026-12-01, improvement loop run 8; FIRST Vanguard
+  generation on the grown 608 set; fitted, NOT proof): NO NEW KING** — the
+  sitting king VG26-OVR800870VETO-SPLIT23HOME re-ran exactly on 608
+  (401-207, priced 590, +2,516.57m, +17.06%; dog 201 picks, 83-118, priced
+  194, +1,867.22m, +38.50%) and no variant passed the gate. Headline
+  result: **TIGHTENOVR93 REFUTED on Vanguard** — clause idx4 overround_flip
+  tightened ge 8.7 → 9.3, the surgery that crowned Legacy, Regime and
+  Quantum on 608, lost −120.72m at −2 net wins over 5 changed picks here;
+  it does not generalise to Vanguard's stack. Registry: 16 rows appended
+  (Vanguard 20,810 → 20,826; DB 66,072), mirror verified PASS. Also
+  measured: graduated-369 scope flip REFUTED decisively on a fifth court
+  (−1,483.79m at −116 over 249); ABLATE idx22 REFUTED decisively
+  (−538.52m — idx22 LOAD-BEARING decisively on the grown set); dog
+  [2.50,2.60) REFUTED decisively on a fifth court (−395.10m at −12 —
+  family now closed on all five courts); ABLATE/TIGHTEN idx23 both
+  sub-gate negative (identical single fire, −43.52m); desk/Pattern walks,
+  reorder, inversion, gid mod-101, FAVP all EXHAUSTED inert.
+  `court_state.py` still fails at Vanguard — the Vanguard headline
+  HONESTLY remains a 239-set crown line (4 of 5 headlines at 608);
+  recertification and the native forward block stay blocked until a
+  future Vanguard generation finds a crownable mechanism family. Full
+  entry: `mutation_loop_log_vanguard.md` R4-G413.
 - **Forward Proving Loop (built 2026-12-01, user-approved; the OFFICIAL forward
   scoreboard for the rolling-double goal, alongside the baseline above):**
   charter `data_core/proving/PROVING.md`; registry
@@ -333,11 +357,17 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    2026-12-01 (run 7): Selector R4-G547 crowned a new Selector king on 608
    (§4), moving the Selector headline — court_state.py now parses Legacy +
    Regime + Quantum + Selector and fails at Vanguard (4 of 5 recertified).
-   Remaining critical
-   path: one crown act for the last court (Vanguard), a full §12 generation on 608 (registry, ≥4 mechanism-first
-   variants, court log, state-file entry); only when all five crown lines carry
-   608 records can court_state.py recertify and the native forward block
-   (item 3) unblock. An overseer must not fake a headline line — a generation
+   Fifth generation DONE
+   2026-12-01 (run 8): Vanguard R4-G413 ran the full §12 generation on 608
+   and found NO crownable variant (§4) — the Vanguard headline honestly
+   stays at 239, exactly the no-fake rule below. Remaining critical path:
+   a future Vanguard generation built on NEW mechanism families (the
+   TIGHTENOVR93 family is now closed for Vanguard; dog [2.50,2.60) is
+   closed on all five courts); only when all five crown lines carry 608
+   records can court_state.py recertify and the native forward block
+   (item 3) unblock. Until then, item 6 (intake / fresh forward evidence)
+   and further court generations in rotation share top priority. An
+   overseer must not fake a headline line — a generation
    with no crownable variant honestly leaves that court's headline at 239.**
 6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
