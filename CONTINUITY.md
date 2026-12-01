@@ -5,10 +5,10 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 3:56 AM Calgary (forward-block forensics §7/§8: verifier
-restored, board blocked on court_state recertification 239→608 — the §12 court-loop
-re-run is now the critical path; FORWARD-1 training + slips 43/44 proof reproduced
-natively to the cent).
+Last updated: 2026-12-01, 4:56 AM Calgary (kings re-run on the grown 608 set §4/§8:
+all five pre-registered headlines reproduced to the cent, twice; Vanguard grown
+line and Selector dog line filled for the first time — recertification evidence
+table complete; court_state still blocked on a proper court-loop generation entry).
 
 ---
 
@@ -84,7 +84,16 @@ a live dashboard (PWA) the user follows on mobile.
   −0.29% overall, −16.64% on the genuinely independent era-1 slice (slips 24–30).
   No re-crowning was performed (crowning is a court-loop gate act, §12). The 369
   games graduated into the ledger (**239 → 608 games**); fresh snapshot frozen at
-  `vault/snapshots/snapshot_2026-12-01.json`. Full report:
+  `vault/snapshots/snapshot_2026-12-01.json`.
+- **Kings re-run on the grown 608 set (2026-12-01, improvement loop run 3; fitted,
+  NOT proof):** all five pre-registered headlines reproduced to the cent in two
+  identical fresh-process runs (ledger sha256 matches the snapshot's fitting set):
+  Selector 411-197, priced 590, +4,140.55m, +28.07% (dog +87.35%, filled);
+  Legacy 391-217, +4,127.41m, +27.89% (dog +79.89%); Regime (Grand King) 395-213,
+  +3,592.62m, +24.32% (dog +64.65%); Quantum 397-211, +3,473.39m, +23.51%
+  (dog +73.92%); Vanguard 401-207, priced 590, +2,516.57m, +17.06% (dog +38.50% —
+  Vanguard's grown line filled for the first time; it had no snapshot slot).
+  Full report:
   `~/workspace/slip-select-gates-vault-report.md` on the Muse VM and
   `vault/vault_report.md` in the programme.
 
@@ -200,10 +209,13 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    the §12 habits. First input is the vault evidence (§4): the sitting Grand King's
    claim does not survive out-of-sample and Vanguard holds the only positive
    opened-games line — any re-crowning goes through the court-loop gate act, and
-   kings must be re-run on the grown 608-game set (§12). **This re-run is now the
-   critical path (2026-12-01): it is also the blocker for the native forward block
-   (item 3) — court_state.json cannot recertify (239 vs 608) until the kings are
-   re-run on the enlarged set and mutation_loop_state.md headlines updated.**
+   kings must be re-run on the grown 608-game set (§12). **Kings re-run DONE
+   2026-12-01 (run 3, §4): all five headlines + dog lines verified on 608.
+   Remaining critical path: a proper §12 court-loop generation (rotation starts
+   Legacy — registry, ≥4 mechanism-first variants, court log, state-file entry)
+   is the only legitimate act that moves mutation_loop_state.md headlines to
+   608; only then can court_state.py recertify and the native forward block
+   (item 3) unblock. An overseer must not fake a headline line.**
 6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
    vault period. Until fresh data exists, improvement work targets the forward
