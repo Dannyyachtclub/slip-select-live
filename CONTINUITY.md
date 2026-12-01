@@ -5,13 +5,16 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 10:00 AM Calgary (Vanguard R4-G413 — first
-Vanguard generation on 608 — found NO crownable variant: TIGHTENOVR93
-refuted on Vanguard, headline honestly stays at 239, recertification still
-blocked at Vanguard with 4 of 5 at 608. Prior: Selector R4-G547 crowned a
-new Selector King on 608. Earlier: Quantum R4-G761 crowned a new Quantum
-King on 608; Forward Proving Loop built — six candidates registered frozen
-at zero in data_core/proving/, harness validated exact).
+Last updated: 2026-12-01, 11:00 AM Calgary (Vanguard R4-G414 — second
+Vanguard generation on 608 — NO new king again, but both QUEUED families
+from the 239 era were retested at grown census and REFUTED at gate size:
+the ball-threshold queue (65/60) and ABLATE idx8 are CLOSED; headline
+honestly stays at 239, recertification still blocked at Vanguard with 4 of
+5 at 608. Prior: Vanguard R4-G413 found NO crownable variant (TIGHTENOVR93
+refuted on Vanguard). Earlier: Selector R4-G547 crowned a new Selector
+King on 608; Quantum R4-G761 crowned a new Quantum King on 608; Forward
+Proving Loop built — six candidates registered frozen at zero in
+data_core/proving/, harness validated exact).
 
 ---
 
@@ -199,6 +202,28 @@ a live dashboard (PWA) the user follows on mobile.
   recertification and the native forward block stay blocked until a
   future Vanguard generation finds a crownable mechanism family. Full
   entry: `mutation_loop_log_vanguard.md` R4-G413.
+- **Vanguard R4-G414 (2026-12-01, improvement loop run 9; SECOND Vanguard
+  generation on the grown 608 set; fitted, NOT proof): NO NEW KING** — the
+  sitting king re-ran exactly on 608 (401-207, priced 590, +2,516.57m,
+  +17.06%; dog 201 picks, 83-118, priced 194, +1,867.22m, +38.50%) and no
+  variant passed the gate. The generation's purpose was closing the two
+  QUEUED families carried from the 239 era, both retested under condition
+  (a) at grown census: **BALL HOLD THRESHOLD 65 REFUTED at gate size**
+  (6 changed, swing −115.82m at −4; threshold 60 REFUTED, −180.82m at −5 —
+  the 65–79 threshold queue family, +31.75m over 2 fires on 239, is
+  CLOSED) and **ABLATE idx8 REFUTED at gate size** (census grew 1 → 3
+  fires exactly as queued — BB5-06, S26-01, S38-14 — swing −120.30m at
+  −1; idx8 is LOAD-BEARING on 608 and the 239 queue signal was a
+  single-fire artefact; queue CLOSED). Registry: 16 rows appended
+  (Vanguard 20,826 → 20,842; DB 66,088), mirror verified PASS. Also
+  measured: ABLATE idx0 REFUTED (−180.54m at −3; founding clause
+  LOAD-BEARING), ABLATE idx20 REFUTED (−90.15m at −4; trips veto
+  LOAD-BEARING), ball discount arms 7.5/4.5 both SUB-GATE negative (the
+  founding 6.0 discount stands), desk/Pattern walks, gid mod-103, FAVP
+  EXHAUSTED inert. `court_state.py` still fails at Vanguard — headline
+  HONESTLY stays at 239 (4 of 5 at 608). Families now closed for Vanguard
+  on 608: TIGHTENOVR93, dog [2.50,2.60), ball-threshold queue, ABLATE
+  idx8 queue. Full entry: `mutation_loop_log_vanguard.md` R4-G414.
 - **Forward Proving Loop (built 2026-12-01, user-approved; the OFFICIAL forward
   scoreboard for the rolling-double goal, alongside the baseline above):**
   charter `data_core/proving/PROVING.md`; registry
@@ -360,10 +385,16 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    Fifth generation DONE
    2026-12-01 (run 8): Vanguard R4-G413 ran the full §12 generation on 608
    and found NO crownable variant (§4) — the Vanguard headline honestly
-   stays at 239, exactly the no-fake rule below. Remaining critical path:
+   stays at 239, exactly the no-fake rule below. Sixth generation DONE
+   2026-12-01 (run 9): Vanguard R4-G414 ran a second full generation on
+   608 built on NEW families and again found NO crownable variant (§4) —
+   and closed both QUEUED families from the 239 era at grown census
+   (ball-threshold queue and ABLATE idx8, both REFUTED at gate size).
+   Remaining critical path:
    a future Vanguard generation built on NEW mechanism families (the
    TIGHTENOVR93 family is now closed for Vanguard; dog [2.50,2.60) is
-   closed on all five courts); only when all five crown lines carry 608
+   closed on all five courts; the ball-threshold queue and the ABLATE
+   idx8 queue are closed for Vanguard on 608); only when all five crown lines carry 608
    records can court_state.py recertify and the native forward block
    (item 3) unblock. Until then, item 6 (intake / fresh forward evidence)
    and further court generations in rotation share top priority. An
