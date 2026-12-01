@@ -5,8 +5,10 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 2:56 AM Calgary (rolling-double goal added §1/§4; gates
-audited PASS §6; vault opening #1 verdicts §4/§7; FORWARD-1b rejected §4/§8).
+Last updated: 2026-12-01, 3:56 AM Calgary (forward-block forensics §7/§8: verifier
+restored, board blocked on court_state recertification 239→608 — the §12 court-loop
+re-run is now the critical path; FORWARD-1 training + slips 43/44 proof reproduced
+natively to the cent).
 
 ---
 
@@ -177,7 +179,17 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    section is now parsed from the restored auditor log; registry honestly
    UNVERIFIABLE, canary_broken omitted as underivable). Still open: native builders
    for the forward block and an Era-2 board (hero `best_king`), which retire the
-   remaining carry-forwards.
+   remaining carry-forwards. **Forward-block forensics 2026-12-01 (improvement loop
+   run 2):** the block's generator `data_core/forward_leaderboard.py` is restored and
+   its missing verifier `verify_court_state.py` was recovered hash-verified from
+   snapshot_20261126-0249 — the tool now runs to its real gate and fails loud:
+   **court_state certifies 239 games, the ledger holds 608**; recertification is
+   impossible until item 5's court-loop re-run updates the state headlines (§12).
+   FORWARD-1's training line (slips 31–42) and proof slips 43/44 were reproduced
+   natively to the cent from ledger + slip-JSON de-vig (price-side dog rule; the
+   rederived CSV's S44-11 fav/dog labels are swapped vs its prices — do not score
+   that row by label). Slips 45–48 are not reproducible from the rederived CSV
+   (dog prices / king picks blank); their only native path is the board tool.
 4. **Publish chain** — exporter committed; first gated publish live 2026-11-30; Muse-side
    refresh bridge (`slip-live-refresh`, 15 min) keeps the site current. Remaining:
    deploy programme + exporter to the Hetzner server as a standalone service with a
@@ -188,7 +200,10 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    the §12 habits. First input is the vault evidence (§4): the sitting Grand King's
    claim does not survive out-of-sample and Vanguard holds the only positive
    opened-games line — any re-crowning goes through the court-loop gate act, and
-   kings must be re-run on the grown 608-game set (§12).
+   kings must be re-run on the grown 608-game set (§12). **This re-run is now the
+   critical path (2026-12-01): it is also the blocker for the native forward block
+   (item 3) — court_state.json cannot recertify (239 vs 608) until the kings are
+   re-run on the enlarged set and mutation_loop_state.md headlines updated.**
 6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
    vault period. Until fresh data exists, improvement work targets the forward
