@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:13:41.682544-06:00",
+  "generated_at": "2026-12-01T12:03:28.834640-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -14386,6 +14386,791 @@
           "user_price": null
         }
       ]
+    },
+    {
+      "number": 49,
+      "status": "LOCKED",
+      "games": null,
+      "grand_pick": {
+        "selection": "Minnesota Timberwolves",
+        "stake_m": 25,
+        "price": 2.19
+      },
+      "confidence_bet": null,
+      "underdog_desk": {
+        "pick_no": 8,
+        "selection": "Minnesota Timberwolves",
+        "price": 2.19,
+        "paper": true
+      },
+      "draw_desk": null,
+      "results": null,
+      "user_bets": null,
+      "date": "2026-12-01",
+      "games_status": {
+        "games_total": 8,
+        "games_ended": 0,
+        "games_live_final": 0,
+        "games_live_in": 0
+      },
+      "games_list": [
+        {
+          "game_id": "S49-01",
+          "game": "Cleveland Cavaliers v Indiana Pacers",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T18:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Cleveland Cavaliers",
+          "price": 1.6452,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 7:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Cleveland Cavaliers",
+            "away": "Indiana Pacers",
+            "prices": {
+              "home": 1.6452,
+              "away": 2.3,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 58.3,
+              "away": 41.7
+            },
+            "overround_pct": 4.26,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Indiana Pacers",
+                "price": 2.3,
+                "reason": "Zero-trip flip — the clean-screen favourite in this price shape gets flipped to the dog."
+              },
+              {
+                "court": "Regime",
+                "pick": "Cleveland Cavaliers",
+                "price": 1.6452,
+                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
+              },
+              {
+                "court": "Quantum",
+                "pick": "Indiana Pacers",
+                "price": 2.3,
+                "reason": "Zero-trip flip — the clean-screen favourite in this price shape gets flipped to the dog."
+              },
+              {
+                "court": "Selector",
+                "pick": "Indiana Pacers",
+                "price": 2.3,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Indiana Pacers",
+                "price": 2.3,
+                "reason": "Clause pricepair_ratio_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
+              }
+            ],
+            "totals": {
+              "line": 238.5,
+              "projection": null
+            },
+            "bet_call": null
+          }
+        },
+        {
+          "game_id": "S49-02",
+          "game": "Philadelphia 76ers v Memphis Grizzlies",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T18:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Philadelphia 76ers",
+          "price": 1.5076,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 7:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Philadelphia 76ers",
+            "away": "Memphis Grizzlies",
+            "prices": {
+              "home": 1.5076,
+              "away": 2.65,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 63.74,
+              "away": 36.26
+            },
+            "overround_pct": 4.07,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Philadelphia 76ers",
+                "price": 1.5076,
+                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Regime",
+                "pick": "Philadelphia 76ers",
+                "price": 1.5076,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Quantum",
+                "pick": "Philadelphia 76ers",
+                "price": 1.5076,
+                "reason": "Clause ball_dog_veto is the last to move the pick."
+              },
+              {
+                "court": "Selector",
+                "pick": "Philadelphia 76ers",
+                "price": 1.5076,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Philadelphia 76ers",
+                "price": 1.5076,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
+              }
+            ],
+            "totals": {
+              "line": 226.5,
+              "projection": null
+            },
+            "bet_call": "LEDGER BET - Philadelphia 76ers 25m @ 1.5076. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
+          }
+        },
+        {
+          "game_id": "S49-03",
+          "game": "Miami Heat v Atlanta Hawks",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T18:30:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Miami Heat",
+          "price": 1.8403,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 7:30 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Miami Heat",
+            "away": "Atlanta Hawks",
+            "prices": {
+              "home": 1.8403,
+              "away": 2.0,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 52.08,
+              "away": 47.92
+            },
+            "overround_pct": 4.34,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Miami Heat",
+                "price": 1.8403,
+                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Regime",
+                "pick": "Miami Heat",
+                "price": 1.8403,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Quantum",
+                "pick": "Miami Heat",
+                "price": 1.8403,
+                "reason": "Clause ball_dog_veto is the last to move the pick."
+              },
+              {
+                "court": "Selector",
+                "pick": "Miami Heat",
+                "price": 1.8403,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Miami Heat",
+                "price": 1.8403,
+                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (3 clauses moved the pick; the last one…"
+              }
+            ],
+            "totals": {
+              "line": 234.5,
+              "projection": null
+            },
+            "bet_call": "LEDGER BET - Miami Heat 25m @ 1.8403. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
+          }
+        },
+        {
+          "game_id": "S49-04",
+          "game": "Chicago Bulls v New York Knicks",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T19:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Chicago Bulls",
+          "price": 3.61,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 8:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Chicago Bulls",
+            "away": "New York Knicks",
+            "prices": {
+              "home": 3.61,
+              "away": 1.3086,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 26.61,
+              "away": 73.39
+            },
+            "overround_pct": 4.12,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "New York Knicks",
+                "price": 1.3086,
+                "reason": "Sport de-vig band veto — in this sport and confidence band the dog pick is cancelled. (2 clauses moved the pick; the last one decides it.)"
+              },
+              {
+                "court": "Regime",
+                "pick": "Chicago Bulls",
+                "price": 3.61,
+                "reason": "Differential-gap band flip — a differential gap in the 10-15 band flips the pick. (3 clauses moved the pick; the last one decides it.)"
+              },
+              {
+                "court": "Quantum",
+                "pick": "New York Knicks",
+                "price": 1.3086,
+                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
+              },
+              {
+                "court": "Selector",
+                "pick": "Chicago Bulls",
+                "price": 3.61,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "New York Knicks",
+                "price": 1.3086,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
+              }
+            ],
+            "totals": {
+              "line": 222.5,
+              "projection": null
+            },
+            "bet_call": null
+          }
+        },
+        {
+          "game_id": "S49-05",
+          "game": "Houston Rockets v Toronto Raptors",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T19:30:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Houston Rockets",
+          "price": 1.4505,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 8:30 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Houston Rockets",
+            "away": "Toronto Raptors",
+            "prices": {
+              "home": 1.4505,
+              "away": 2.84,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 66.19,
+              "away": 33.81
+            },
+            "overround_pct": 4.15,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Houston Rockets",
+                "price": 1.4505,
+                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
+              },
+              {
+                "court": "Regime",
+                "pick": "Houston Rockets",
+                "price": 1.4505,
+                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
+              },
+              {
+                "court": "Quantum",
+                "pick": "Houston Rockets",
+                "price": 1.4505,
+                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
+              },
+              {
+                "court": "Selector",
+                "pick": "Houston Rockets",
+                "price": 1.4505,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Houston Rockets",
+                "price": 1.4505,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
+              }
+            ],
+            "totals": {
+              "line": 214.5,
+              "projection": null
+            },
+            "bet_call": null
+          }
+        },
+        {
+          "game_id": "S49-06",
+          "game": "Phoenix Suns v Los Angeles Clippers",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T20:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Phoenix Suns",
+          "price": 1.4082,
+          "outcome": null,
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": {
+            "home": "Phoenix Suns",
+            "away": "Los Angeles Clippers",
+            "prices": {
+              "home": 1.4082,
+              "away": 3.02,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 68.2,
+              "away": 31.8
+            },
+            "overround_pct": 4.13,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Phoenix Suns",
+                "price": 1.4082,
+                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Regime",
+                "pick": "Phoenix Suns",
+                "price": 1.4082,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Quantum",
+                "pick": "Phoenix Suns",
+                "price": 1.4082,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Selector",
+                "pick": "Phoenix Suns",
+                "price": 1.4082,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Phoenix Suns",
+                "price": 1.4082,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
+              }
+            ],
+            "totals": {
+              "line": 222.5,
+              "projection": null
+            },
+            "bet_call": null
+          }
+        },
+        {
+          "game_id": "S49-07",
+          "game": "Golden State Warriors v Utah Jazz",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T21:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Golden State Warriors",
+          "price": 1.5405,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 10:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Golden State Warriors",
+            "away": "Utah Jazz",
+            "prices": {
+              "home": 1.5405,
+              "away": 2.55,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 62.34,
+              "away": 37.66
+            },
+            "overround_pct": 4.13,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Golden State Warriors",
+                "price": 1.5405,
+                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Regime",
+                "pick": "Golden State Warriors",
+                "price": 1.5405,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Quantum",
+                "pick": "Golden State Warriors",
+                "price": 1.5405,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Selector",
+                "pick": "Golden State Warriors",
+                "price": 1.5405,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Golden State Warriors",
+                "price": 1.5405,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
+              }
+            ],
+            "totals": {
+              "line": 215.5,
+              "projection": null
+            },
+            "bet_call": null
+          }
+        },
+        {
+          "game_id": "S49-08",
+          "game": "Portland Trail Blazers v Minnesota Timberwolves",
+          "time": "2026-12-01",
+          "tip_at": "2026-12-01T22:00:00-06:00",
+          "status": "PENDING",
+          "winner": null,
+          "final_score": null,
+          "bet_call": null,
+          "league": "NBA",
+          "sport": "Basketball",
+          "pick": "Portland Trail Blazers",
+          "price": 1.7092,
+          "outcome": null,
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 11:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "detail": {
+            "home": "Portland Trail Blazers",
+            "away": "Minnesota Timberwolves",
+            "prices": {
+              "home": 1.7092,
+              "away": 2.19,
+              "draw": null
+            },
+            "devig_pct": {
+              "home": 56.17,
+              "away": 43.83
+            },
+            "overround_pct": 4.17,
+            "kings": [
+              {
+                "court": "Legacy",
+                "pick": "Portland Trail Blazers",
+                "price": 1.7092,
+                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Regime",
+                "pick": "Portland Trail Blazers",
+                "price": 1.7092,
+                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
+              },
+              {
+                "court": "Quantum",
+                "pick": "Portland Trail Blazers",
+                "price": 1.7092,
+                "reason": "Clause ball_dog_veto is the last to move the pick."
+              },
+              {
+                "court": "Selector",
+                "pick": "Portland Trail Blazers",
+                "price": 1.7092,
+                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
+              },
+              {
+                "court": "Vanguard",
+                "pick": "Portland Trail Blazers",
+                "price": 1.7092,
+                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
+              }
+            ],
+            "totals": {
+              "line": 215.5,
+              "projection": null
+            },
+            "bet_call": "LEDGER BET - Portland Trail Blazers 25m @ 1.7092. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
+          }
+        }
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "kind": "GRAND PICK",
+          "game_id": "S49-08",
+          "game": "Portland Trail Blazers v Minnesota Timberwolves",
+          "pick": "Minnesota Timberwolves",
+          "stake_m": 25,
+          "price": 2.19,
+          "paper": false,
+          "status": "UPCOMING",
+          "result": null,
+          "pnl_m": null,
+          "final_score": null,
+          "tip_at": "2026-12-01T22:00:00-06:00",
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 11:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "reason": "LEDGER BET - Portland Trail Blazers 25m @ 1.7092. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "user_bet": false,
+          "user_stake_m": null,
+          "user_price": null
+        },
+        {
+          "rank": 3,
+          "kind": "UNDERDOG DESK",
+          "game_id": "S49-08",
+          "game": "Portland Trail Blazers v Minnesota Timberwolves",
+          "pick": "Minnesota Timberwolves",
+          "stake_m": 25,
+          "price": 2.19,
+          "paper": true,
+          "status": "UPCOMING",
+          "result": null,
+          "pnl_m": null,
+          "final_score": null,
+          "tip_at": "2026-12-01T22:00:00-06:00",
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 11:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "reason": "LEDGER BET - Portland Trail Blazers 25m @ 1.7092. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "user_bet": false,
+          "user_stake_m": null,
+          "user_price": null
+        }
+      ],
+      "choices": [
+        {
+          "rank": 1,
+          "kind": "GRAND PICK",
+          "fire": null,
+          "game_id": "S49-08",
+          "game": "Portland Trail Blazers v Minnesota Timberwolves",
+          "pick": "Minnesota Timberwolves",
+          "stake_m": 25,
+          "price": 2.19,
+          "paper": false,
+          "status": "UPCOMING",
+          "result": null,
+          "pnl_m": null,
+          "final_score": null,
+          "tip_at": "2026-12-01T22:00:00-06:00",
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 11:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "reason": "LEDGER BET - Portland Trail Blazers 25m @ 1.7092. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "user_bet": false,
+          "user_stake_m": null,
+          "user_price": null
+        },
+        {
+          "rank": 2,
+          "kind": "UNDERDOG DESK",
+          "fire": null,
+          "game_id": "S49-08",
+          "game": "Portland Trail Blazers v Minnesota Timberwolves",
+          "pick": "Minnesota Timberwolves",
+          "stake_m": 25,
+          "price": 2.19,
+          "paper": true,
+          "status": "UPCOMING",
+          "result": null,
+          "pnl_m": null,
+          "final_score": null,
+          "tip_at": "2026-12-01T22:00:00-06:00",
+          "live": {
+            "state": "scheduled",
+            "home_score": null,
+            "away_score": null,
+            "clock": null,
+            "period": null,
+            "detail": "12/1 - 11:00 PM EST",
+            "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+            "source": "ESPN",
+            "official": false
+          },
+          "display_state": "scheduled",
+          "display_final_score": null,
+          "reason": "LEDGER BET - Portland Trail Blazers 25m @ 1.7092. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "user_bet": false,
+          "user_stake_m": null,
+          "user_price": null
+        }
+      ]
     }
   ],
   "bets": [
@@ -15433,6 +16218,64 @@
       "live": null,
       "display_state": null,
       "display_final_score": null
+    },
+    {
+      "slip": 49,
+      "game_id": "S49-08",
+      "game": "Portland Trail Blazers v Minnesota Timberwolves",
+      "pick": "Minnesota Timberwolves",
+      "stake_m": 25,
+      "price": 2.19,
+      "kind": "GRAND PICK",
+      "paper": false,
+      "status": "UPCOMING",
+      "result": null,
+      "pnl_m": null,
+      "fire": null,
+      "final_score": null,
+      "tip_at": "2026-12-01T22:00:00-06:00",
+      "live": {
+        "state": "scheduled",
+        "home_score": null,
+        "away_score": null,
+        "clock": null,
+        "period": null,
+        "detail": "12/1 - 11:00 PM EST",
+        "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+        "source": "ESPN",
+        "official": false
+      },
+      "display_state": "scheduled",
+      "display_final_score": null
+    },
+    {
+      "slip": 49,
+      "game_id": "S49-08",
+      "game": "Portland Trail Blazers v Minnesota Timberwolves",
+      "pick": "Minnesota Timberwolves",
+      "stake_m": 25,
+      "price": 2.19,
+      "kind": "UNDERDOG DESK",
+      "paper": true,
+      "status": "UPCOMING",
+      "result": null,
+      "pnl_m": null,
+      "fire": null,
+      "final_score": null,
+      "tip_at": "2026-12-01T22:00:00-06:00",
+      "live": {
+        "state": "scheduled",
+        "home_score": null,
+        "away_score": null,
+        "clock": null,
+        "period": null,
+        "detail": "12/1 - 11:00 PM EST",
+        "fetched_at": "2026-12-01T12:03:27.854869-06:00",
+        "source": "ESPN",
+        "official": false
+      },
+      "display_state": "scheduled",
+      "display_final_score": null
     }
   ],
   "bankroll": {
@@ -15456,7 +16299,8 @@
       45,
       46,
       47,
-      48
+      48,
+      49
     ],
     "out_of_scope": [
       {
@@ -15603,8 +16447,36 @@
     "losses": 25,
     "record": "19-25",
     "winrate_pct": 43.18,
-    "pending_m": 0,
-    "pending": [],
+    "pending_m": 75,
+    "pending": [
+      {
+        "slip": 49,
+        "kind": "GRAND PICK",
+        "game_id": "S49-08",
+        "pick": "Minnesota Timberwolves",
+        "stake_m": 25,
+        "price": 2.19,
+        "status": "LOCKED"
+      },
+      {
+        "slip": 49,
+        "kind": "CHOSEN BET",
+        "game_id": "S49-02",
+        "pick": "Memphis Grizzlies",
+        "stake_m": 25,
+        "price": 2.65,
+        "status": "LOCKED"
+      },
+      {
+        "slip": 49,
+        "kind": "CHOSEN BET",
+        "game_id": "S49-03",
+        "pick": "Atlanta Hawks",
+        "stake_m": 25,
+        "price": 2.0,
+        "status": "LOCKED"
+      }
+    ],
     "ledger": [
       {
         "slip": 34,
@@ -16199,6 +17071,12 @@
         "kind": "UNDERDOG DESK",
         "pick": "Tennessee State Tigers",
         "price": 21.0
+      },
+      {
+        "slip": 49,
+        "kind": "UNDERDOG DESK",
+        "pick": "Minnesota Timberwolves",
+        "price": 2.19
       }
     ],
     "unsettled_m": 0,
@@ -16523,15 +17401,65 @@
   },
   "autopsy_challengers": [],
   "hero": {
-    "slip": 48,
-    "date": "2026-11-29",
-    "status": "GRADED",
+    "slip": 49,
+    "date": "2026-12-01",
+    "status": "LOCKED",
     "grand_pick": {
-      "game": "William & Mary Tribe @ James Madison Dukes",
-      "pick": "William & Mary Tribe",
-      "price": 3.3
+      "game": "Portland Trail Blazers v Minnesota Timberwolves",
+      "pick": "Minnesota Timberwolves",
+      "price": 2.19
     },
-    "court_agrees": [],
+    "court_agrees": [
+      {
+        "game": "Cleveland Cavaliers v Indiana Pacers",
+        "side": "Indiana Pacers",
+        "price": 2.3,
+        "agree": 4,
+        "of": 5
+      },
+      {
+        "game": "Philadelphia 76ers v Memphis Grizzlies",
+        "side": "Philadelphia 76ers",
+        "price": 1.5076,
+        "agree": 5,
+        "of": 5
+      },
+      {
+        "game": "Miami Heat v Atlanta Hawks",
+        "side": "Miami Heat",
+        "price": 1.8403,
+        "agree": 5,
+        "of": 5
+      },
+      {
+        "game": "Houston Rockets v Toronto Raptors",
+        "side": "Houston Rockets",
+        "price": 1.4505,
+        "agree": 5,
+        "of": 5
+      },
+      {
+        "game": "Phoenix Suns v Los Angeles Clippers",
+        "side": "Phoenix Suns",
+        "price": 1.4082,
+        "agree": 5,
+        "of": 5
+      },
+      {
+        "game": "Golden State Warriors v Utah Jazz",
+        "side": "Golden State Warriors",
+        "price": 1.5405,
+        "agree": 5,
+        "of": 5
+      },
+      {
+        "game": "Portland Trail Blazers v Minnesota Timberwolves",
+        "side": "Portland Trail Blazers",
+        "price": 1.7092,
+        "agree": 5,
+        "of": 5
+      }
+    ],
     "best_king": null,
     "stake_usd": 5.0
   },
