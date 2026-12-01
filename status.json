@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:43:44.665030-06:00",
+  "generated_at": "2026-12-01T08:13:45.123551-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -45,24 +45,24 @@
     },
     {
       "court": "Quantum",
-      "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME",
+      "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME-TIGHTENOVR93",
       "grand_king": false,
-      "wins": 208,
-      "losses": 31,
-      "priced": 228,
-      "pnl_m": 3788.1,
-      "roi_pct": 66.46,
-      "set_size": 239,
+      "wins": 400,
+      "losses": 208,
+      "priced": 591,
+      "pnl_m": 3530.29,
+      "roi_pct": 23.89,
+      "set_size": 608,
       "dog_line": {
-        "picks": 59,
-        "wins": 47,
-        "losses": 12,
-        "priced": 56,
-        "pnl_m": 1937.9,
-        "roi_pct": 138.42
+        "picks": 97,
+        "wins": 61,
+        "losses": 36,
+        "priced": 94,
+        "pnl_m": 1984.05,
+        "roi_pct": 84.43
       },
       "stamp": null,
-      "crowned_on": "2026-11-23"
+      "crowned_on": "2026-12-01"
     },
     {
       "court": "Selector",
@@ -125,9 +125,9 @@
     {
       "name": "Quantum",
       "role": "King — model-weighted picking court",
-      "status": "idle",
-      "last_activity": "2026-11-30T19:02:58.592197-06:00",
-      "headline": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME — 208-31, +66.46% fitted ROI"
+      "status": "active",
+      "last_activity": "2026-12-01T08:01:15.852077-06:00",
+      "headline": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME-TIGHTENOVR93 — 400-208, +23.89% fitted ROI"
     },
     {
       "name": "Selector",
@@ -191,6 +191,13 @@
     "findings": []
   },
   "activity": [
+    {
+      "agent": "Quantum",
+      "kind": "crown",
+      "title": "Quantum R4-G761 (loop, 2026-12-01)",
+      "summary": "NEW QUANTUM KING CROWNED. DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME-TIGHTENOVR93 stands (400-208,…",
+      "at": "2026-12-01T00:00:00-06:00"
+    },
     {
       "agent": "Regime",
       "kind": "crown",
@@ -364,13 +371,6 @@
       "kind": "generation",
       "title": "R4-G756 (loop, 2026-11-24) — Quantum, governor weight 1.5 rounds to 1.0 (§18), one generation",
       "summary": "NO NEW KING. DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME stands (208-31, +66.46%). Best gate-eligible V25…",
-      "at": "2026-11-24T00:00:00-06:00"
-    },
-    {
-      "agent": "Quantum",
-      "kind": "generation",
-      "title": "R4-G755 (loop, 2026-11-24) — Quantum, governor weight 1.5 rounds to 1.0 (§18), one generation",
-      "summary": "NO NEW KING. DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME stands (208-31, +66.46%). Best gate-eligible V23…",
       "at": "2026-11-24T00:00:00-06:00"
     },
     {
@@ -16939,8 +16939,8 @@
     "canary_gates": 3,
     "canary_fixtures": 3,
     "vault_seal": "INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
-    "registry": "UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,024)",
-    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,024); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
+    "registry": "UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,040)",
+    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror present; content check requires registry_mirror_check.py; DB variant rows 66,040); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
     "findings": [
       {
         "n": 1,
