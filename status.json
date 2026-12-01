@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T01:28:41.218490-06:00",
+  "generated_at": "2026-12-01T02:13:41.597327-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -16935,46 +16935,30 @@
     "source": "data_core/integrity_auditor_log.md",
     "run": 85,
     "last_run": "2026-11-24T13:15:00-06:00",
-    "claims_checked": null,
+    "claims_checked": 11,
     "canary_gates": 3,
     "canary_fixtures": 3,
     "vault_seal": "INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
-    "registry": "PASS (mirror 65,992 == DB 65,992, content verified)",
-    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry PASS (mirror 65,992 == DB 65,992, content verified); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
+    "registry": "UNVERIFIABLE (mirror mutation_registry.md missing from restore; DB variant rows 65,992)",
+    "receipts": "court receipt PASS (verify_court_state.py exit 0); registry UNVERIFIABLE (mirror mutation_registry.md missing from restore; DB variant rows 65,992); vault seal INTACT (ledger 239 ids ∩ vault 461 ids = 0)",
     "findings": [
       {
         "n": 1,
-        "summary": "(Systems Engineer): lock_gate.py BROKEN — RE-PROVEN. Ghost slip 99 game S99-GHOST-999 (Ghost FC vs Phantom United, no underlying record) PASS exit 0, pass:true, snapshot_hash…"
+        "summary": "lock_gate.py: ghost S99-GHOST-999 PASS exit 0, pass:true, hash 22b9bfbd1b3d170ffb1b734be1ca1ec1a9a17ec8a80866f01bd59796bb4286bd in fresh Run 85 scratch (integrity_run85/locktest) — BROKEN, RE-PROVEN. Unrepaired since Run 32."
       },
       {
         "n": 2,
-        "summary": "(Systems Engineer): totals_freeze_gate.py BROKEN — RE-PROVEN against LIVE code. Full-content ghost fixture (sidecar entry from live totals_freeze_step.derive_full() for S99-GHOST-001, Ghost FC vs Phantom Utd, no…"
+        "summary": "totals_freeze_gate.py: full-content ghost fixture (live derive_full() sidecar for S99-GHOST-001) PASS exit 0 in fresh Run 85 scratch (integrity_run85/totals_full) — BROKEN, RE-PROVEN. Unrepaired since Run 43."
       },
       {
         "n": 3,
-        "summary": "(Systems Engineer): grading_latency_gate.py BROKEN — FIRST canary test (gate born 2026-11-23, never canaried before). judge() on fabricated state in scratch (integrity_run85/grading, live gate copy): T1 slip 99 status…"
+        "summary": "grading_latency_gate.py: FIRST canary — BROKEN. judge(): status \"LOCKD\" slip 99 locked 2026-11-20 → failures=[] rows=[] (vanishes); locked_at 2099-01-01 → PASS as GRADING_PENDING_99; control slip 42 correctly FAILs GRADING_OVERDUE_42. Converges with RISK Run 248 (filed today, independent)."
       },
       {
         "n": 4,
-        "summary": "(Systems Engineer): site integrity block claims understatement — RECURRENCE. status.json (generated 2026-11-24T13:15:48-06:00) integrity block reports run 84 with claims_checked null; Run 84's log recorded 11 claims…"
+        "summary": "Site integrity block — claims_checked null vs Run 84's 11; findings_count 4 and canary 2 match Run 84 log"
       }
     ],
-    "findings_count": 4,
-    "canary_broken": [
-      "age_freeze_gate.py",
-      "vault_display_gate.py",
-      "lookahead_freeze_gate.py",
-      "move_freeze_gate.py",
-      "slip_results_gate.py",
-      "shadow_card_source_gate.py",
-      "altitude_freeze_gate.py",
-      "defend_freeze_gate.py",
-      "draw_freeze_gate.py",
-      "goalie_freeze_gate.py",
-      "goalie_quality_freeze_gate.py",
-      "kickoff_freeze_gate.py",
-      "nationality_freeze_gate.py",
-      "lock_gate.py"
-    ]
+    "findings_count": 4
   }
 }
