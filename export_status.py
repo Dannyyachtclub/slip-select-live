@@ -1717,7 +1717,7 @@ def parse_agents(kings, challengers, stakehunter=None):
                        "headline": headline})
     agents.append({"name": "Research Director", "role": AGENT_ROLES["Research Director"],
                    "status": "daily", "last_activity": None,
-                   "headline": "Daily brief at 07:15 AM Calgary time"})
+                   "headline": "Daily brief at 08:15 AM Calgary time"})
     return agents
 
 
