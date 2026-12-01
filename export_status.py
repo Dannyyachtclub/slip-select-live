@@ -10,6 +10,7 @@ nulls for that field, never a crash.
 Run:  python3 export_status.py [--out PATH]
 """
 
+import csv
 import json
 import os
 import re
@@ -766,7 +767,27 @@ def parse_slip_json_games(number, tracker_text):
     non_soccer = [s for s in title_sports if s != "Soccer"]
     default_sport = non_soccer[0] if non_soccer else (
         title_sports[0] if title_sports else None)
-    for rel in SLIP_JSONS.get(number, []):
+    # Merge preference for the diagnosed trait-clobber slips (40-43):
+    # trait/research sidecars may add games or fields, but they carry no
+    # card pick or moneylines for the games they mirror. On those slips,
+    # read every sidecar first and the slip's primary locks last — the
+    # main lock (slip<N>.json) and, where a slip was locked in two parts,
+    # its dedicated soccer lock (slip<N>_soccer.json) — so the locks'
+    # frozen picks/prices win game-by-game instead of being overwritten
+    # by a later trait file's empty pick fields. Other slips keep their
+    # established merge order untouched.
+    def _lock_rank(rel):
+        if not 40 <= number <= 43:
+            return 0
+        base = os.path.basename(rel)
+        if base == f"slip{number}.json":
+            return 2
+        if base == f"slip{number}_soccer.json":
+            return 1
+        return 0
+
+    rels = sorted(SLIP_JSONS.get(number, []), key=_lock_rank)
+    for rel in rels:
         try:
             with open(os.path.join(BACKTEST, "data_core", rel),
                       encoding="utf-8") as fh:
@@ -1195,6 +1216,73 @@ def parse_json_bet_layer(number):
     return layer, ledger_bets, json_fires
 
 
+def parse_json_chosen_bets(number):
+    """Additional CHOSEN BET calls from the lock files' chosen_bets lists.
+
+    A chosen_bets list is the slip's three-call chosen set, but its
+    confidence and grand-pick constituents are already counted by this
+    exporter under their own CONFIDENCE and GRAND PICK kinds. The frozen
+    site ledger's separate CHOSEN BET layer is the remaining named-gap
+    constituent(s). Return only kind == "named_gap" entries, de-duplicated
+    by game, so no constituent is ever counted twice."""
+    bets, seen = [], set()
+    for rel in SLIP_JSONS.get(number, []):
+        try:
+            with open(os.path.join(BACKTEST, "data_core", rel),
+                      encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        chosen = (data.get("bet_layer") or {}).get("chosen_bets") or []
+        for b in chosen:
+            if not isinstance(b, dict) or b.get("kind") != "named_gap":
+                continue
+            gid = b.get("game_id")
+            if not gid or gid in seen or not b.get("team"):
+                continue
+            seen.add(gid)
+            bets.append({"selection": b["team"],
+                         "stake_m": b.get("stake_m"),
+                         "price": b.get("price"), "game_id": gid})
+    return bets
+
+
+_RECORDED_CHOSEN_RE = re.compile(
+    r"^- CHOSEN BET: (.+?) @ ([\d.]+) \((S\d+-\d+)\) — (\d+)m, "
+    r"(?:WON|LOST), [+\-−][\d.]+m\s*$", re.M)
+
+
+def parse_recorded_chosen_bets(text):
+    """Additional CHOSEN BET calls from a tracker's explicit
+    "Recorded chosen bets" fidelity section.
+
+    The re-derived trackers for slips whose lock files carry no
+    chosen_bets list record these calls in exactly this section and
+    format. Only that section is read — prose elsewhere that mentions a
+    chosen bet is not treated as a ledger source."""
+    if not text:
+        return []
+    start = text.find("## Recorded chosen bets")
+    if start == -1:
+        return []
+    section = text[start:]
+    end = section.find("\n## ", 1)
+    if end != -1:
+        section = section[:end]
+    bets, seen = [], set()
+    for m in _RECORDED_CHOSEN_RE.finditer(section):
+        gid = m.group(3)
+        if gid in seen:
+            continue
+        seen.add(gid)
+        bets.append({"selection": m.group(1).strip(),
+                     "stake_m": int(m.group(4)),
+                     "price": float(m.group(2)), "game_id": gid})
+    return bets
+
+
 def parse_bet_layer(text, games_table):
     """Called bets from the tracker bet-layer section:
     kind -> {selection, stake_m, price, game_id}. Desk stakes are the flat
@@ -1296,7 +1384,7 @@ def slip_context(number, relpath):
     ctx = {"text": text, "games_table": {}, "graded": {}, "scores": {},
            "tips": {}, "bet_layer": {}, "user_bets": [], "date": None,
            "json_games": {}, "ledger_bets": [], "confidence_fires": [],
-           "detail": {}}
+           "chosen_bets": [], "detail": {}}
     if text is None:
         return ctx
     ctx["games_table"] = parse_games_table(text)
@@ -1318,10 +1406,21 @@ def slip_context(number, relpath):
     ctx["ledger_bets"] = json_ledger_bets
     if not ctx["confidence_fires"] and json_fires:
         ctx["confidence_fires"] = json_fires
+    # Additional CHOSEN BET (named-gap) calls: structured lock data wins;
+    # a tracker's explicit recorded-chosen section fills any game the
+    # locks do not carry (the re-derived slips 45-48 case). De-duplicated
+    # by game so the slip-40 overlap between the two sources counts once.
+    chosen_by_gid = {}
+    for b in parse_json_chosen_bets(number):
+        chosen_by_gid.setdefault(b["game_id"], b)
+    for b in parse_recorded_chosen_bets(text):
+        chosen_by_gid.setdefault(b["game_id"], b)
+    ctx["chosen_bets"] = list(chosen_by_gid.values())
     ctx["user_bets"] = parse_user_bets(text)
     bet_gids = {b.get("game_id") for b in ctx["bet_layer"].values()}
     bet_gids |= {b.get("game_id") for b in ctx["user_bets"]}
     bet_gids |= {f.get("game_id") for f in ctx["confidence_fires"]}
+    bet_gids |= {b.get("game_id") for b in ctx["chosen_bets"]}
     ctx["detail"] = parse_game_detail(number, bet_gids)
     ctx["tips"] = parse_tip_times(number)
     m = DATE_RE.search(text.split("\n", 1)[0])
@@ -1421,9 +1520,13 @@ def build_bets(slips, contexts):
 
 
 def build_bankroll(slips, contexts):
-    """The LIVE bankroll — a tracked ledger of the CHOSEN bets only: the
-    grand pick and EVERY confidence fire, each at its called stake as
-    recorded in the tracker or the lock file's bet_layer block. (User
+    """The LIVE bankroll — a tracked ledger of the slips' chosen calls,
+    in three separately labelled layers: the grand pick, EVERY
+    confidence fire, and the additional CHOSEN BET (named-gap) calls,
+    each at its called stake as recorded in the tracker or the lock
+    file's bet_layer block. A lock's chosen_bets list also names its
+    grand-pick/confidence constituents; those are counted only under
+    their own kinds here, never duplicated as CHOSEN BETs. (User
     ruling 2026-11-19: the per-game flat-25m ledger_bet rows in the
     lock files are the strategies' measurement layer and never enter
     this ledger.)
@@ -1472,13 +1575,16 @@ def build_bankroll(slips, contexts):
         fires = ctx.get("confidence_fires") or (
             [layer["CONFIDENCE"]] if layer.get("CONFIDENCE") else [])
         counted += [("CONFIDENCE", f) for f in fires]
-        # CHOSEN BETS ONLY (user ruling 2026-11-19, superseding the
+        counted += [("CHOSEN BET", b)
+                    for b in ctx.get("chosen_bets") or []]
+        # CHOSEN CALLS ONLY (user ruling 2026-11-19, superseding the
         # 2026-11-18 every-pick ledger for this site ledger): the
         # per-game ledger_bet rows the lock files record are the
         # strategies' flat-25m measurement layer — they figure ROI
         # in the programme's own books and are NOT counted here.
         # This ledger counts only the bets the user actually rides:
-        # the grand pick and every confidence fire, at called stakes.
+        # the grand pick, every confidence fire, and the additional
+        # named-gap chosen bets, at their called stakes.
         for kind in ("UNDERDOG DESK", "DRAW DESK"):
             if layer.get(kind):
                 paper_excluded.append({
@@ -1542,11 +1648,12 @@ def build_bankroll(slips, contexts):
         "ledger": ledger,
         "paper_excluded": paper_excluded,
         "unsettled_m": unsettled_m,
-        "note": ("Chosen bets only — the grand pick and every confidence "
-                 "fire at their called stakes, on every slip dated "
-                 "from the start of tracking onward. The strategies' "
-                 "flat-25m measurement rows and the paper desks never "
-                 "enter this ledger."),
+        "note": ("Chosen calls only — the grand pick, every confidence "
+                 "fire, and every additional named-gap chosen bet at "
+                 "their called stakes, on every slip dated from the "
+                 "start of tracking onward. The strategies' flat-25m "
+                 "measurement rows and the paper desks never enter "
+                 "this ledger."),
     }
 
 
@@ -1648,11 +1755,18 @@ def parse_stakehunter():
 
 
 # --------------------------------------------------------------------------
-# vault — COUNT ONLY (line count; contents are never parsed)
+# vault — COUNT ONLY. The main vault is counted by lines and its contents
+# are never parsed. The re-derived sidecar is the one exception: it is
+# parsed and validated (schema, provenance, unique game ids) before any
+# of its rows may add to the count, and it is never appended to the main
+# vault file.
 # --------------------------------------------------------------------------
 
-def vault_count():
-    path = os.path.join(BACKTEST, "vault", "vault_games.csv")
+RE_DERIVED_VAULT_FILE = "vault_games_rederived_43_48.csv"
+RE_DERIVED_VAULT_PRICE_SOURCE = "frozen_export_2026-11-30"
+
+
+def _vault_line_count(path):
     try:
         n = 0
         with open(path, "rb") as fh:
@@ -1661,6 +1775,49 @@ def vault_count():
         return max(n - 1, 0)  # minus header row
     except OSError:
         return None
+
+
+def _staged_vault_count(main_path, staged_path):
+    """Rows in the re-derived vault sidecar that may be counted.
+
+    All-or-nothing validation: the sidecar's header must match the main
+    vault's exactly, every row must be well-formed, carry the recorded
+    re-derivation provenance in price_source, and introduce a game_id
+    not already in the main vault or earlier in the sidecar. Any defect
+    returns 0 — the sidecar is never partially trusted."""
+    try:
+        with open(main_path, newline="", encoding="utf-8") as fh:
+            main_reader = csv.DictReader(fh)
+            main_fields = main_reader.fieldnames
+            main_ids = {row.get("game_id") for row in main_reader}
+        with open(staged_path, newline="", encoding="utf-8") as fh:
+            staged_reader = csv.DictReader(fh)
+            if staged_reader.fieldnames != main_fields:
+                return 0
+            seen, count = set(), 0
+            for row in staged_reader:
+                if None in row or any(v is None for v in row.values()):
+                    return 0
+                gid = row.get("game_id")
+                if row.get("price_source") != RE_DERIVED_VAULT_PRICE_SOURCE \
+                        or not gid or gid in main_ids or gid in seen:
+                    return 0
+                seen.add(gid)
+                count += 1
+            return count
+    except (OSError, ValueError, csv.Error):
+        return 0
+
+
+def vault_count():
+    path = os.path.join(BACKTEST, "vault", "vault_games.csv")
+    count = _vault_line_count(path)
+    if count is None:
+        return None
+    staged = os.path.join(BACKTEST, "vault", RE_DERIVED_VAULT_FILE)
+    if os.path.exists(staged):
+        count += _staged_vault_count(path, staged)
+    return count
 
 
 # --------------------------------------------------------------------------
@@ -1788,8 +1945,8 @@ def build_hero(slips, contexts):
 
 
 # --------------------------------------------------------------------------
-# carry-forward — research / integrity sections whose programme sources
-# are not restored yet
+# carry-forward — research / integrity / forward sections whose
+# programme sources are not restored yet
 # --------------------------------------------------------------------------
 
 def _previous_status():
@@ -2002,6 +2159,20 @@ def main():
     integrity = _carry_forward(prev, "integrity",
                                 [integrity_src or
                                  "data_core/integrity_auditor_log.md"])
+    # forward: the SAME double gate as research/integrity above. The
+    # frozen block declares its source as forward_leaderboard.json
+    # (at the BACKTEST root, where the programme's own board tooling
+    # reads/writes it). While — and only while — that source is absent,
+    # the previous published block is copied through unchanged: it
+    # keeps its own board definition and timestamps, and no freshness
+    # is claimed for it. As soon as the source reappears the carry
+    # stops and parse_forward() owns the section again.
+    forward_src = (prev.get("forward") or {}).get("source") \
+        if prev else None
+    forward = _carry_forward(prev, "forward",
+                             [forward_src or "forward_leaderboard.json"])
+    if forward is None:
+        forward = parse_forward()
     status = {
         "generated_at": edmonton_iso(datetime.now(tz=timezone.utc)),
         "kings": kings,
@@ -2011,7 +2182,7 @@ def main():
         "slips": slips,
         "bets": bets,
         "bankroll": build_bankroll(slips, contexts),
-        "forward": parse_forward(),
+        "forward": forward,
         "vault": {"count": vault_count(), "next_opening": NEXT_VAULT_OPENING},
         "autopsy_challengers": challengers,
         "hero": build_hero(slips, contexts),

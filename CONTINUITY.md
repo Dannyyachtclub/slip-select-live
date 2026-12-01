@@ -5,7 +5,8 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-11-30 (restore completed and hash-verified; see §7).
+Last updated: 2026-11-30, 8:03 PM Calgary (restore verified; missing layer re-derived;
+exporter completed; FIRST POST-RESET PUBLISH LIVE — see §7).
 
 ---
 
@@ -110,19 +111,34 @@ through Nov 26 in the backups — the Nov 28–30 layer (slips 47–48) survives
 aggregates in the frozen status.json and must be re-derived. The frozen status's
 "vault 461" matches no snapshot vault (internal count; source not in the backups).
 
+**Update, 2026-11-30 evening — gaps closed, site LIVE again:** the slips 41–48 layer was
+re-derived from the frozen export itself (banner-marked source files in the backtest;
+assessment at ~/workspace/slip-select-rederive-assessment.md on the Muse VM). The
+exporter was then completed: CHOSEN BET bankroll layer implemented (bankroll now
+reproduces −243.53m / 19-25 / 920m exactly), trait-file price clobber on slips 40–43
+fixed (62 prices restored), forward block carried forward under the same double gate as
+research/integrity (its source forward_leaderboard.json exists nowhere), vault counts
+369 + 92 validated re-derived rows = 461. The fresh export passed EVERY publish-gate
+item and was **published 2026-11-30 8:03 PM Calgary** — the site is live again. A
+Muse-side refresh loop (cron `slip-live-refresh`, every 15 min, goal torn-bet-selector)
+re-exports, gate-checks, and pushes whenever programme data changes — a bridge until
+the server deployment (§11) replaces it. Hero `best_king` remains null by design until
+an Era-2 board exists natively.
+
 ## 8. Work queue (in order)
 
 1. **Gates audit** — re-test lock_gate / totals_freeze_gate / grading_latency_gate on the
    restored files; fix or report. Nothing resumes before this.
 2. **FORWARD-1b validation** — test the 0.60–0.675 dog-band skip on out-of-sample data
    (re-derived slips 43–48 game level); adopt or reject on that evidence only.
-3. **Exporter rebuild** — the repo exporter never built the frozen forward block
-   (forward kings / forward1 / era2), research, or integrity natively; hero `best_king`
-   is null until Era 2 exists. Rebuild those blocks; keep the double-gated carry-forward
-   until native builders exist. Local patched exporter lives in the Muse VM clone
-   (`~/workspace/slip-live`), uncommitted.
-4. **Publish chain** — commit the exporter, deploy programme + exporter to the Hetzner
-   server as a standalone service with a refresh timer, keep the PWA current.
+3. **Exporter rebuild** — DONE 2026-11-30 for the publish gate (see §7 update): chosen-bet
+   layer, price-clobber fix, forward/research/integrity via double-gated carry-forward.
+   Still open: native builders for the forward block and an Era-2 board (hero
+   `best_king`), which retire the carry-forwards.
+4. **Publish chain** — exporter committed; first gated publish live 2026-11-30; Muse-side
+   refresh bridge (`slip-live-refresh`, 15 min) keeps the site current. Remaining:
+   deploy programme + exporter to the Hetzner server as a standalone service with a
+   refresh timer and its own push key (the §11 end state).
    (Push access for this repo: deploy key title `slip-select-live-push` — see §9.)
 5. **Resume programme loops** — only after 1–4, with the daily overseer driving
    Research Director assignments, one new idea/test per day.
