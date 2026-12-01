@@ -5,7 +5,9 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 11:00 AM Calgary (Vanguard R4-G414 — second
+Last updated: 2026-12-01, 11:41 AM Calgary (voice call — user directed
+increased intake volume and Vanguard-thread priority; §8 items 5–6.
+Prior 11:00 AM: Vanguard R4-G414 — second
 Vanguard generation on 608 — NO new king again, but both QUEUED families
 from the 239 era were retested at grown census and REFUTED at gate size:
 the ball-threshold queue (65/60) and ABLATE idx8 are CLOSED; headline
@@ -394,7 +396,11 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    a future Vanguard generation built on NEW mechanism families (the
    TIGHTENOVR93 family is now closed for Vanguard; dog [2.50,2.60) is
    closed on all five courts; the ball-threshold queue and the ABLATE
-   idx8 queue are closed for Vanguard on 608); only when all five crown lines carry 608
+   idx8 queue are closed for Vanguard on 608); **user-approved priority
+   (voice call 2026-12-01): Vanguard-style mechanisms are the priority
+   morphing thread — Vanguard is the only forward-positive king, so new
+   families should be derived from studying WHY Vanguard wins forward
+   while the others do not.** Only when all five crown lines carry 608
    records can court_state.py recertify and the native forward block
    (item 3) unblock. Until then, item 6 (intake / fresh forward evidence)
    and further court generations in rotation share top priority. An
@@ -402,7 +408,10 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    with no crownable variant honestly leaves that court's headline at 239.**
 6. **Fresh forward evidence (rolling-double fuel)** — the +5.16% target can only be
    proven on NEW out-of-sample data: resume slip intake (slips 49+) and/or the next
-   vault period. Until fresh data exists, improvement work targets the forward
+   vault period. **User directive (voice call 2026-12-01 — the user's own
+   suggestion): INCREASE intake volume — more fresh games per cycle, not just
+   resumption; volume is the proving loop's fuel and the path to the +5.16%
+   target.** Until fresh data exists, improvement work targets the forward
    block's native builder, intake plumbing, and mutation generations on the grown
    set — fitted gains are progress reports, never proof. **Forward Proving Loop
    BUILT 2026-12-01 (§4): registry + harness + board live in data_core/proving/ —
@@ -411,6 +420,24 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    candidates. Remaining wiring: the overseer runs proving_harness.py after any
    grading event, and the exporter consuming proving_board.json natively is the
    end-state for new forward evidence (alongside item 3's historical block).**
+   **INTAKE RESUMED 2026-12-01: the pre-reset pipeline is mapped with file-level
+   evidence in ~/workspace/slip-select-intake-map.md, and SLIP 49 IS BUILT AND
+   LOCKED — the full Tuesday Dec 1, 2026 NBA slate (8 games), locked
+   2026-12-01T17:50:26Z (11:50 AM Calgary), lock gate PASS, tracker
+   data_badminton/tracking_slip49_dec1.md, registered in slip_state.json.
+   Prices: DraftKings pairs via the DK Network Dec 1 trends article (published
+   16:45Z, read ~17:44Z) — the pre-reset ESPN scoreboard price route is
+   BLOCKED from this VM by policy and was not used; standings from
+   Basketball-Reference; fixtures cross-verified on BetExplorer. Card =
+   Selector G547 over the TIGHTENOVR93 kings (court-state disclosure in the
+   lock file, slips 40–42 precedent). GRADING PENDING: games tip 6:00–10:00 PM
+   Calgary tonight; grade from two independent dated sources per game, then
+   intake the 8 rows and run proving_harness.py — the proving board's first
+   fresh games. Gaps found (map §5): build_slip35.py is unimportable
+   (selector_g245 absent from the restore; trips_from replicated verbatim in
+   build_slip49.py), and slip_state.json had no entries for slips 46–48
+   (generated 2026-11-27, never regenerated) — slip 49 is registered;
+   backfilling 46–48 is a named follow-up.**
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
