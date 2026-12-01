@@ -80,6 +80,57 @@ SLIP_JSONS = {
     38: ["slips/slip38.json"],
 }
 
+# The flat stake, in USD, of one "follow" on the hero card — the site
+# hard-codes "$5" in its hero copy; the frozen status carries the same
+# value in hero.stake_usd.
+HERO_STAKE_USD = 5.0
+
+_TRACKER_FILE_RE = re.compile(r"tracking_slip(\d+)(?:_.+)?\.md$")
+_SLIP_JSON_FILE_RE = re.compile(r"slip(\d+)(?:_.+)?\.json$")
+
+
+def discover_slips():
+    """(trackers, jsons) for every slip found under BACKTEST, built from
+    the hardcoded 33-38 maps above PLUS dynamic discovery: any
+    data_badminton/tracking_slip<N>*.md and data_core/slips/slip<N>*.json
+    actually present on disk is picked up automatically (slips 39-48 and
+    beyond need no code change when their files are restored). Only slip
+    numbers are parsed from filenames — no filename or date is invented.
+    A hardcoded tracker path wins while its file exists; a discovered
+    file replaces a hardcoded path whose file is missing. A slip locked
+    only as JSON (no tracker file) maps to a None tracker: every tracker
+    consumer then degrades to nulls, exactly as for a missing file."""
+    trackers = dict(SLIP_TRACKERS)
+    jsons = {n: list(rels) for n, rels in SLIP_JSONS.items()}
+    try:
+        names = sorted(os.listdir(os.path.join(BACKTEST, "data_badminton")))
+    except OSError:
+        names = []
+    for name in names:
+        m = _TRACKER_FILE_RE.match(name)
+        if not m:
+            continue
+        n = int(m.group(1))
+        cur = trackers.get(n)
+        if cur is None or not os.path.exists(os.path.join(BACKTEST, cur)):
+            trackers[n] = "data_badminton/" + name
+    try:
+        names = sorted(os.listdir(os.path.join(BACKTEST, "data_core", "slips")))
+    except OSError:
+        names = []
+    for name in names:
+        m = _SLIP_JSON_FILE_RE.match(name)
+        if not m:
+            continue
+        n = int(m.group(1))
+        rel = "slips/" + name
+        jsons.setdefault(n, [])
+        if rel not in jsons[n]:
+            jsons[n].append(rel)
+    for n in jsons:
+        trackers.setdefault(n, None)
+    return trackers, jsons
+
 
 # --------------------------------------------------------------------------
 # small helpers
@@ -171,11 +222,47 @@ LINE_COURT_RE = re.compile(
     r"^-\s*(Legacy|Regime|Quantum|Selector|Vanguard)\s+R4-G\d+")
 
 
+def _kings_from_court_state():
+    """Fallback kings from the verified court record
+    (data_core/court_state.json) when the loop state file itself is
+    missing. Same field shape as the state-file parse; a field the
+    court record does not carry (e.g. crowned_on) stays None —
+    nothing is invented."""
+    try:
+        with open(os.path.join(BACKTEST, "data_core", "court_state.json"),
+                  encoding="utf-8") as fh:
+            data = json.load(fh)
+        set_size = (data.get("source") or {}).get("set_size")
+        out = {}
+        for k in data.get("kings") or []:
+            court = k.get("court")
+            if court not in COURTS:
+                continue
+            out[court] = {
+                "court": court,
+                "name": k.get("name"),
+                "grand_king": bool(k.get("grand_king")),
+                "wins": k.get("wins"), "losses": k.get("losses"),
+                "priced": k.get("priced"), "pnl_m": k.get("pnl_m"),
+                "roi_pct": k.get("roi_pct"),
+                "set_size": set_size if set_size is not None else (
+                    k["wins"] + k["losses"]
+                    if k.get("wins") is not None
+                    and k.get("losses") is not None else None),
+                "dog_line": k.get("dog_line"),
+                "stamp": k.get("stamp_s16") or k.get("stamp"),
+                "crowned_on": None,
+            }
+        return [out.get(c) for c in COURTS] if out else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def parse_kings():
     text = read_text(os.path.join(BACKTEST, "mutation_loop_state.md"))
     kings = {c: None for c in COURTS}
     if text is None:
-        return [kings[c] for c in COURTS]
+        return _kings_from_court_state() or [kings[c] for c in COURTS]
     crown_lines = {}  # court -> (line_text, name); last match wins per court
     for line in text.split("\n"):
         found = []
@@ -477,7 +564,7 @@ def _grab(pattern, text, flags=0):
 
 
 def parse_slip(number, relpath):
-    text = read_text(os.path.join(BACKTEST, relpath))
+    text = read_text(os.path.join(BACKTEST, relpath)) if relpath else None
     slip = {
         "number": number, "status": None, "games": None,
         "grand_pick": None, "confidence_bet": None,
@@ -1192,10 +1279,11 @@ def parse_user_bets(text):
 
 
 def slip_context(number, relpath):
-    text = read_text(os.path.join(BACKTEST, relpath))
+    text = read_text(os.path.join(BACKTEST, relpath)) if relpath else None
     ctx = {"text": text, "games_table": {}, "graded": {}, "scores": {},
            "tips": {}, "bet_layer": {}, "user_bets": [], "date": None,
-           "json_games": {}, "ledger_bets": []}
+           "json_games": {}, "ledger_bets": [], "confidence_fires": [],
+           "detail": {}}
     if text is None:
         return ctx
     ctx["games_table"] = parse_games_table(text)
@@ -1621,15 +1709,123 @@ def parse_agents(kings, challengers, stakehunter=None):
 
 
 # --------------------------------------------------------------------------
+# hero — the newest slip's card, derived from the slip data built above
+# --------------------------------------------------------------------------
+
+def build_hero(slips, contexts):
+    """Hero block for the newest slip, derived ONLY from that slip's own
+    built data (never hardcoded): slip/date/status from the slip entry,
+    grand_pick from its GRAND PICK top-3 row (falling back to the parsed
+    grand_pick joined to its games_list row for the fixture name), and
+    court_agrees from the frozen per-game king picks in the slip context
+    detail — a game where >= 4 kings took the same side (the threshold
+    the site's own empty-state copy states). Returns None when the
+    newest slip has no grand pick on record, so a source-less run emits
+    no hero rather than a fabricated one.
+
+    best_king is deliberately None: the frozen example's best_king is
+    keyed to the Era-2 board (basis "era2"), which this exporter does
+    not build (parse_forward carries no era2 block), and its picks list
+    is empty on a graded slip, so no derivation rule can be verified
+    from the one example on record. The site renders a null best_king
+    exactly as it renders the frozen empty-picks one ("None today")."""
+    if not slips:
+        return None
+    slip = max(slips, key=lambda s: s["number"])
+    gp = None
+    for t in slip.get("top3") or []:
+        if t.get("kind") == "GRAND PICK" and t.get("pick"):
+            gp = {"game": t.get("game"), "pick": t["pick"],
+                  "price": t.get("price")}
+            break
+    if gp is None and slip.get("grand_pick"):
+        sel = slip["grand_pick"].get("selection")
+        gp = {"game": None, "pick": sel,
+              "price": slip["grand_pick"].get("price")}
+    if gp is not None and not gp.get("game") and gp.get("pick"):
+        # the top-3 row's fixture name rides on its game_id, which a
+        # tracker can fail to record; the slip's own games list carries
+        # the same pick with its fixture — join on the pick, invent
+        # nothing.
+        gp["game"] = next((g.get("game") for g in slip.get("games_list")
+                           or [] if g.get("pick") == gp["pick"]), None)
+    if not gp or not gp.get("pick"):
+        return None
+    ctx = contexts.get(slip["number"]) or {}
+    games_by_id = {g.get("game_id"): g for g in slip.get("games_list") or []}
+    agrees = []
+    for gid, det in (ctx.get("detail") or {}).items():
+        kings = (det or {}).get("kings") or []
+        if len(kings) < 4:
+            continue
+        by_side = {}
+        for k in kings:
+            if k.get("pick"):
+                by_side.setdefault(k["pick"], []).append(k)
+        for side, ks in by_side.items():
+            if len(ks) >= 4:
+                agrees.append({
+                    "game": games_by_id.get(gid, {}).get("game"),
+                    "side": side, "price": ks[0].get("price"),
+                    "agree": len(ks), "of": len(kings)})
+    return {"slip": slip["number"], "date": slip.get("date"),
+            "status": slip.get("status"), "grand_pick": gp,
+            "court_agrees": agrees, "best_king": None,
+            "stake_usd": HERO_STAKE_USD}
+
+
+# --------------------------------------------------------------------------
+# carry-forward — research / integrity sections whose programme sources
+# are not restored yet
+# --------------------------------------------------------------------------
+
+def _previous_status():
+    """The status.json beside this script (the last published export),
+    or None. Read before main() writes anything."""
+    try:
+        with open(os.path.join(SITE_DIR, "status.json"),
+                  encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def _carry_forward(prev, key, source_rels):
+    """Copy prev[key] through UNCHANGED, and only when (a) a previous
+    status exists and carries the section, and (b) every known source
+    file for the section is missing from BACKTEST. The copied block
+    keeps its own internal timestamps (integrity run date, research
+    agents' last_activity, exam graded_on) — nothing in it is refreshed
+    or re-dated, and no freshness is claimed for it. As soon as a source
+    file reappears the carry stops (a real parser must then own the
+    section; this exporter never parses these sources)."""
+    if not prev:
+        return None
+    section = prev.get(key)
+    if not section:
+        return None
+    for rel in source_rels:
+        if rel and os.path.exists(os.path.join(BACKTEST, rel)):
+            return None
+    return section
+
+
+# --------------------------------------------------------------------------
 
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT_DEFAULT
     kings = parse_kings()
     challengers = parse_autopsy_challengers()
-    slips = [parse_slip(n, rel) for n, rel in sorted(SLIP_TRACKERS.items())]
-    contexts = {n: slip_context(n, rel) for n, rel in SLIP_TRACKERS.items()}
+    trackers, jsons = discover_slips()
+    # the slip-JSON consumers below read the SLIP_JSONS global directly;
+    # refresh it in place so discovered lock files reach them all.
+    SLIP_JSONS.clear()
+    SLIP_JSONS.update(jsons)
+    slips = [parse_slip(n, rel) for n, rel in sorted(trackers.items())]
+    contexts = {n: slip_context(n, rel) for n, rel in trackers.items()}
     overlays = build_live_overlays(slips, contexts)
-    newest = max(SLIP_TRACKERS)
+    newest = max(trackers) if trackers else None
     for slip in slips:
         ctx = contexts[slip["number"]]
         slip["date"] = ctx["date"]
@@ -1779,6 +1975,20 @@ def main():
         for t in slip.get("choices") or []:
             join_live(slip, t)
     stakehunter = parse_stakehunter()
+    prev = _previous_status()
+    # research / integrity: carried forward unchanged from the previous
+    # published status while — and only while — their programme sources
+    # (the source paths the sections themselves declare) are missing.
+    integrity_src = (prev.get("integrity") or {}).get("source") \
+        if prev else None
+    research_src = ((prev.get("research") or {}).get("exam") or {}).get(
+        "source") if prev else None
+    research = _carry_forward(prev, "research",
+                               [research_src or
+                                "exam_set/exam_results_2026-11-21.json"])
+    integrity = _carry_forward(prev, "integrity",
+                                [integrity_src or
+                                 "data_core/integrity_auditor_log.md"])
     status = {
         "generated_at": regina_iso(datetime.now(tz=timezone.utc)),
         "kings": kings,
@@ -1791,7 +2001,12 @@ def main():
         "forward": parse_forward(),
         "vault": {"count": vault_count(), "next_opening": NEXT_VAULT_OPENING},
         "autopsy_challengers": challengers,
+        "hero": build_hero(slips, contexts),
     }
+    if research is not None:
+        status["research"] = research
+    if integrity is not None:
+        status["integrity"] = integrity
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(status, fh, indent=2, ensure_ascii=False)
     live = [k for k in kings if k]
