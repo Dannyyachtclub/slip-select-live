@@ -402,7 +402,8 @@ function provingHTML(){
       +'<p class="mut" style="font-size:12.5px">'+esc(c.court||"Standalone rule")+' · '+esc(c.family||"")+' · status '+esc(c.status||"")+'</p>'
       +'<div class="cc-bar"><div class="cc-fill" style="width:'+Math.min(100,(fr.priced||0))+'%"></div><i class="cc-mark" style="left:60%"></i><i class="cc-mark chal" style="left:99%"></i></div>'
       +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' fresh priced</span><span>60 kill</span><span>100 challenger</span></div>'
-      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+num(fr.pnl_m||0)+'m · '+(fr.roi_pct==null?'ROI — until fresh games grade':'ROI '+num(fr.roi_pct)+'%')+'</p>'
+      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'ROI — until fresh games grade':'ROI '+num(fr.roi_pct)+'%')+'</p>'
+      +'<p class="mut" style="font-size:12.5px">Paper wallet <span class="num">'+usd(walletOf(fr.pnl_m))+'</span> — started at $100.00, $5.00 a bet</p>'
       +'<div class="cc-chips">'+chips+'</div></article>';
   }
   return h+'</div>'+(PB_LIVE?'<div class="cc-await">Live feed: this board is embedded in status.json (board generated '+esc(PB.generated_at||"")+' · refreshes with every export). Forward records only — fitted king numbers never appear on this board.</div>':'<div class="cc-await">Awaiting feed: the proving board is a snapshot baked at build time ('+esc(PROVING.generated_at||"")+' — it is not yet a field inside status.json, so this tab updates only when the page is rebuilt. Exporter gap, listed in the overseer note.</div>');
@@ -472,7 +473,44 @@ const RM = (typeof matchMedia === "function") ? matchMedia("(prefers-reduced-mot
 
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function num(x){return x==null?"—":String(x);}
-function m(x){return x==null?"—":String(x)+" units";}
+/* ---------- money: the $100 wallet model (user ruling 2026-12-02) ----------
+   status.json stays denominated in internal units (the publish gate
+   checks the unit fields); the page converts at render time only.
+   25 units = one flat $5 bet, so dollars = units x 0.20. Every
+   wallet starts at $100.00 and stakes $5.00 flat. */
+function m(x){
+  if(x==null) return "—";
+  const n=Number(x);
+  if(!isFinite(n)) return String(x);
+  const v=Math.round(n*0.2*100)/100;
+  return (v<0?"-$":"$")+Math.abs(v).toFixed(2);
+}
+function walletOf(pnl_m){
+  return (typeof pnl_m==="number"&&isFinite(pnl_m))?Math.round((100+pnl_m*0.2)*100)/100:null;
+}
+/* Baked prose in status.json (agent reports carried verbatim from
+   source documents) still speaks in units — "…m" after a number.
+   prose$() restates money mentions in dollars at render time:
+   signed amounts keep their sign at 2 decimals; the flat stake
+   "25m" becomes "$5". Applied ONLY to prose fields (report
+   summaries, headlines, verdicts) — never to cadences ("every 30m"
+   is a duration, guarded below), dates, prices or codes. */
+function prose$(t){
+  if(t==null) return "";
+  let s=String(t);
+  s=s.replace(/flat-25m\b/g,"flat-$5").replace(/flat 25m\b/g,"flat $5");
+  s=s.replace(/([+-])(\d[\d,]*(\.\d+)?)m\b/g,function(w,sgn,n){
+    const v=Math.round(parseFloat(n.replace(/,/g,""))*0.2*100)/100;
+    return sgn+"$"+Math.abs(v).toFixed(2);
+  });
+  s=s.replace(/(\d[\d,]*(\.\d+)?)m\b/g,function(w,n,g,off,str){
+    const before=str.slice(Math.max(0,off-8),off);
+    if(/every\s$/.test(before)) return w;
+    const v=Math.round(parseFloat(n.replace(/,/g,""))*0.2*100)/100;
+    return "$"+(Number.isInteger(v)?String(v):v.toFixed(2));
+  });
+  return s;
+}
 function pct(x){return x==null?"—":String(x)+"%";}
 function cls(x){return (typeof x==="number"&&x<0)?"neg":(typeof x==="number"&&x>0)?"pos":"";}
 function rec(w,l){return num(w)+"-"+num(l);}
@@ -523,7 +561,7 @@ function bannerHTML(){
     const e=e2k[k.court]||null;
     const u=e?e2Usd(e):null;
     const chip=e
-      ?'<div class="bk-chip">ERA 2 <span class="num '+cls(u.pnl)+'">'+usdS(u.pnl)+'</span> &middot; Bal '+usd(u.bal)+'</div>'
+      ?'<div class="bk-chip">ERA 2 WALLET <span class="num">'+usd(u.bal)+'</span> &middot; <span class="num '+cls(u.pnl)+'">'+usdS(u.pnl)+'</span></div>'
       :'<div class="bk-chip">Live <span class="num '+cls(f.pnl_m)+'">'+m(f.pnl_m)+'</span></div>';
     return '<div class="bk'+(k.grand_king?" grand":"")+'"><div class="ph"><img src="'+esc(COURT_IMG[k.court]||"")+'" alt="'+esc(k.court)+'"></div>'
       +'<div class="bk-nm">'+esc(k.court)+'</div>'
@@ -571,9 +609,10 @@ function tickerLegacyGroup(){
      is byte-identical to the pre-Era-2 page. */
   if(cb){
     items.push('ERA 2 &middot; Record <span class="num">'+esc(cb.record||rec(cb.wins,cb.losses))+'</span>');
-    items.push('Staked <span class="num">'+m(cb.staked_m)+'</span>');
+    const u=e2Usd(cb);
+    items.push('Staked <span class="num">'+usd(u.staked)+'</span>');
     items.push('ROI <span class="num '+cls(cb.roi_pct)+'">'+pct(cb.roi_pct)+'</span>');
-    items.push('Bal <span class="num">'+m(cb.balance_m)+'</span>');
+    items.push('Bal <span class="num">'+usd(u.bal)+'</span>');
   }
   items.push((cb?'ERA 1 &middot; ':'')+'Settled P&amp;L <span class="num '+cls(b.settled_pnl_m)+'">'+m(b.settled_pnl_m)+'</span>');
   items.push('Record <span class="num">'+esc(b.record||rec(b.wins,b.losses))+'</span>');
@@ -769,7 +808,9 @@ function kingCard(k,practice){
     +'<div class="mut">'+num(f.games)+' games · '+num(f.priced)+' priced</div></div>'
     +'<div class="linebox"><div class="t">'+(practice?('PRACTICE — fitted, provisional · the '+num(k.set_size)+' test games'):('Fitted — the '+num(k.set_size)+' test games'))+'</div>'
     +'<div class="big num">'+rec(k.wins,k.losses)+' &nbsp;<span class="'+cls(k.pnl_m)+'">'+m(k.pnl_m)+'</span> &nbsp;<span class="'+cls(k.roi_pct)+'">'+pct(k.roi_pct)+'</span></div>'
-    +'<div class="mut">'+num(k.priced)+' priced</div></div>'
+    +'<div class="mut">'+num(k.priced)+' priced</div>'
+    +(typeof k.pnl_m==="number"?'<div class="mut">Practice wallet <span class="num">'+usd(walletOf(k.pnl_m))+'</span> — fitted only, from a $100 start</div>':"")
+    +'</div>'
     +'<div class="row"><span class="k">Underdog line (fitted)</span><span class="v num">'+rec(d.wins,d.losses)+' · <span class="'+cls(d.pnl_m)+'">'+m(d.pnl_m)+'</span> · '+pct(d.roi_pct)+'</span></div>'
     +formStripHTML(k.court)
     +'<div class="rulename">Rule: '+esc(k.name||"")+'</div>'
@@ -779,16 +820,16 @@ function kingCard(k,practice){
 function era2HTML(){
   const e=(S.forward&&S.forward.era2)||null;
   if(!e) return "";
-  const sb=(e.kings&&e.kings.length&&e.kings[0].start_balance_m!=null)?e.kings[0].start_balance_m:(e.forward1?e.forward1.start_balance_m:null);
   let h='<h2 class="sec">ERA 2 — from Slip #'+num(e.starts_slip)+'</h2>'
     +'<div class="card"><div class="king-body" style="padding-top:16px">'
-    +'<div class="mut">A clean count that starts at Slip #'+num(e.starts_slip)+' — every line below starts at zero, with a fresh paper wallet of '+m(sb)+' that moves with its results.</div>';
+    +'<div class="mut">A clean count that starts at Slip #'+num(e.starts_slip)+' — every line below starts at zero, with a fresh paper wallet of $100.00 that moves with its results.</div>';
   for(const k of (e.kings||[])){
-    h+='<div class="row"><span class="k">'+esc(k.court)+'</span><span class="v num">'+rec(k.wins,k.losses)+' &nbsp;<span class="'+cls(k.pnl_m)+'">'+m(k.pnl_m)+'</span> &nbsp;<span class="'+cls(k.roi_pct)+'">'+pct(k.roi_pct)+'</span> &nbsp;· Bal '+m(k.balance_m)+'</div>';
+    const u=e2Usd(k);
+    h+='<div class="row"><span class="k">'+esc(k.court)+'</span><span class="v num">'+rec(k.wins,k.losses)+' &nbsp;<span class="'+cls(u.pnl)+'">'+usdS(u.pnl)+'</span> &nbsp;<span class="'+cls(k.roi_pct)+'">'+pct(k.roi_pct)+'</span> &nbsp;· Bal '+usd(u.bal)+'</div>';
   }
   if(e.forward1){
-    const f1=e.forward1;
-    h+='<div class="row"><span class="k">FORWARD-1 (Era 2 only)</span><span class="v num">'+rec(f1.wins,f1.losses)+' &nbsp;<span class="'+cls(f1.pnl_m)+'">'+m(f1.pnl_m)+'</span> &nbsp;<span class="'+cls(f1.roi_pct)+'">'+pct(f1.roi_pct)+'</span> &nbsp;· Bal '+m(f1.balance_m)+'</div>';
+    const f1=e.forward1, u1=e2Usd(f1);
+    h+='<div class="row"><span class="k">FORWARD-1 (Era 2 only)</span><span class="v num">'+rec(f1.wins,f1.losses)+' &nbsp;<span class="'+cls(u1.pnl)+'">'+usdS(u1.pnl)+'</span> &nbsp;<span class="'+cls(f1.roi_pct)+'">'+pct(f1.roi_pct)+'</span> &nbsp;· Bal '+usd(u1.bal)+'</div>';
   }
   const pend=e.pending_slips||[];
   if(pend.length){
@@ -808,11 +849,12 @@ function era2CompareHTML(){
     +'<p class="sec-sub">The new count, from Slip #'+num(e.starts_slip)+' — every king starts over with a fresh wallet.</p>'
     +'<table><thead><tr><th>King</th><th>Record</th><th>P&amp;L</th><th>ROI</th><th>Balance</th></tr></thead><tbody>';
   for(const k of (e.kings||[])){
+    const u=e2Usd(k);
     h+='<tr><td data-l="King"><strong>'+esc(k.court)+'</strong></td>'
       +'<td data-l="Record" class="num">'+rec(k.wins,k.losses)+'</td>'
-      +'<td data-l="P&L" class="num '+cls(k.pnl_m)+'">'+m(k.pnl_m)+'</td>'
+      +'<td data-l="P&L" class="num '+cls(u.pnl)+'">'+usdS(u.pnl)+'</td>'
       +'<td data-l="ROI" class="num '+cls(k.roi_pct)+'">'+pct(k.roi_pct)+'</td>'
-      +'<td data-l="Balance" class="num">'+m(k.balance_m)+'</td></tr>';
+      +'<td data-l="Balance" class="num">'+usd(u.bal)+'</td></tr>';
   }
   h+='</tbody></table>';
   return h;
@@ -998,9 +1040,9 @@ function activityHTML(){
   if(!acts.length) return "";
   let h='<h2 class="sec">Latest activity</h2><div class="card">';
   for(const a of acts){
-    h+='<div class="item"><div class="t">'+esc(a.title||"")+'</div>'
+    h+='<div class="item"><div class="t">'+esc(prose$(a.title||""))+'</div>'
       +'<div class="s">'+esc(a.agent||"")+' · '+when(a.at)+'</div>'
-      +'<div class="s">'+esc(a.summary||"")+'</div></div>';
+      +'<div class="s">'+esc(prose$(a.summary||""))+'</div></div>';
   }
   return h+'</div>';
 }
@@ -1015,8 +1057,8 @@ function workforceHTML(){
   let h="";
   for(const a of agents){
     h+='<div class="item"><div class="t">'+esc(a.name||"")+' <span class="tag">'+esc(a.status||"")+'</span></div>'
-      +'<div class="s">'+esc(a.role||"")+'</div>'
-      +'<div class="s">'+esc(a.headline||"")+'</div>'
+      +'<div class="s">'+esc(prose$(a.role||""))+'</div>'
+      +'<div class="s">'+esc(prose$(a.headline||""))+'</div>'
       +'<div class="s">Last active: '+when(a.last_activity)+'</div></div>';
   }
   return detailsBlock("Workforce — the agents",h);
@@ -1028,7 +1070,7 @@ function stakehunterHTML(){
   let h='<p class="mut">Latest cycle: '+num(sh.latest_cycle)+' · Showing '+finds.length+' findings.</p>';
   for(const f of finds){
     h+='<div class="item"><div class="t">'+esc(f.id||"")+' — '+esc(f.name||"")+' <span class="tag">'+esc(f.status||"")+'</span></div>'
-      +'<div class="s">'+esc(f.verdict||"")+'</div></div>';
+      +'<div class="s">'+esc(prose$(f.verdict||""))+'</div></div>';
   }
   return detailsBlock("Stakehunter findings",h);
 }
@@ -1057,8 +1099,8 @@ function researchHTML(){
   }
   for(const a of agents){
     h+='<div class="item"><div class="t">'+esc(a.name||"")+' <span class="tag">'+esc(a.group||"")+'</span></div>'
-      +'<div class="s">'+esc(a.role||"")+' · Runs '+esc(a.cadence||"")+'</div>'
-      +'<div class="s">'+esc(a.headline||"")+'</div>'
+      +'<div class="s">'+esc(prose$(a.role||""))+' · Runs '+esc(a.cadence||"")+'</div>'
+      +'<div class="s">'+esc(prose$(a.headline||""))+'</div>'
       +'<div class="s">Last active: '+when(a.last_activity)+'</div></div>';
   }
   return h?detailsBlock("Research workforce & exam",h):"";
@@ -1073,7 +1115,7 @@ function integrityHTML(){
     +'<div class="row"><span class="k">Canary gates / fixtures</span><span class="v num">'+num(g.canary_gates)+' / '+num(g.canary_fixtures)+'</span></div>'
     +'<div class="row"><span class="k">Findings on record</span><span class="v num">'+num(g.findings_count)+'</span></div>';
   for(const f of (g.findings||[])){
-    h+='<div class="item"><div class="s">'+esc(f.summary||"")+'</div></div>';
+    h+='<div class="item"><div class="s">'+esc(prose$(f.summary||""))+'</div></div>';
   }
   return detailsBlock("Integrity audit",h);
 }
@@ -1195,6 +1237,26 @@ function desks2HTML(){
   if(e.forward1){
     const u=e2Usd(e.forward1);
     h+='<div class="row"><span class="k">FORWARD-1 (Era 2 only)</span><span class="v num">'+rec(e.forward1.wins,e.forward1.losses)+' · <span class="'+cls(u.pnl)+'">'+usdS(u.pnl)+'</span> · Bal '+usd(u.bal)+'</span></div>';
+  }
+  return h+'</div>';
+}
+
+/* ---------- the wallets: the scoreboard (user ruling 2026-12-02) ----------
+   Every king runs a wallet: $100.00 start, flat $5.00 bets. Era 2
+   wallets where that board exists; otherwise the live as-locked
+   record restated as a wallet. */
+function walletsHTML(){
+  const e=era2Of();
+  let rows;
+  if(e&&(e.kings||[]).length){
+    rows=(e.kings||[]).map(k=>{ const u=e2Usd(k); return {court:k.court,w:k.wins,l:k.losses,pnl:u.pnl,bal:u.bal,staked:u.staked}; });
+  }else{
+    rows=(S.kings||[]).map(k=>{ const f=fwdKing(k.court)||{}; const pnl=(typeof f.pnl_m==="number")?Math.round(f.pnl_m*0.2*100)/100:0; return {court:k.court,w:f.wins,l:f.losses,pnl:pnl,bal:Math.round((100+pnl)*100)/100,staked:(typeof f.priced==="number"?f.priced*5:0)}; });
+  }
+  if(!rows.length) return "";
+  let h='<h2 class="sec">The wallets</h2><p class="sec-sub">The scoreboard: every king started with a $100.00 wallet and bets a flat $5.00 a game. Balances move only with graded results.</p><div class="card">';
+  for(const r of rows){
+    h+='<div class="row"><span class="k">'+esc(r.court)+'</span><span class="v num">Wallet <strong>'+usd(r.bal)+'</strong> &middot; <span class="'+cls(r.pnl)+'">'+usdS(r.pnl)+'</span> &middot; '+rec(r.w,r.l)+' &middot; staked '+usd(r.staked)+'</span></div>';
   }
   return h+'</div>';
 }
@@ -1326,7 +1388,7 @@ function historyHTML(){
   const e1bets=(S.bets||[]).filter(b=>!(typeof b.slip==="number"&&b.slip>=start))
     .slice().sort((a,b)=>(b.slip-a.slip));
   let h='<h2 class="sec">HISTORY — ERA 1</h2>'
-    +'<p class="sec-sub">Everything through Slip #'+num(start-1)+', exactly as it was counted, in mills. The fitted court below is PRACTICE — fitted, provisional. The live desk now counts Era 2 only.</p>'
+    +'<p class="sec-sub">Everything through Slip #'+num(start-1)+', restated in dollars — every wallet started at $100.00 with flat $5.00 bets. The fitted court below is PRACTICE — fitted, provisional. The live desk now counts Era 2 only.</p>'
     +summaryHTML()
     +totalsHTML()
     +pnlChartHTML()
@@ -1358,35 +1420,38 @@ function tucked2HTML(){
 function bankrollChartHTML(){
   const hist=((S.bankroll||{}).history||[]).filter(x=>x&&typeof x.settled_pnl_m==="number");
   if(hist.length<2) return "";
-  const pts=hist.map(x=>x.settled_pnl_m);
+  /* Wallet form (user ruling 2026-12-02): the tracked chosen-bets
+     wallet started at $100.00 and stakes a flat $5.00 — plot the
+     balance in dollars, $100 start prepended, dashed line at $100. */
+  const pts=[100].concat(hist.map(x=>Math.round((100+x.settled_pnl_m*0.2)*100)/100));
   const W=600,H=210,PL=6,PR=6,PT=16,PB=20;
-  let mn=Math.min.apply(null,pts.concat([0])), mx=Math.max.apply(null,pts.concat([0]));
+  let mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
   if(mx-mn<1){ mx+=0.5; mn-=0.5; }
   const X=i=>PL+(W-PL-PR)*i/(pts.length-1);
   const Y=v=>PT+(mx-v)/(mx-mn)*(H-PT-PB);
   let dAttr="";
   pts.forEach((v,i)=>{ dAttr+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); });
   const last=pts[pts.length-1];
-  const col=last<0?"#e46565":"#43c98a";
-  // Chart labels print plain numbers in stake units — never the "m"
-  // suffix, which reads as "millions" on a graph (user, 2026-12-01).
-  const u=v=>(v>0?"+":"")+v.toFixed(2);
-  const area=dAttr+"L"+X(pts.length-1).toFixed(1)+" "+Y(0).toFixed(1)+"L"+X(0).toFixed(1)+" "+Y(0).toFixed(1)+"Z";
-  let minI=0,maxI=0;
-  pts.forEach((v,i)=>{ if(v<pts[minI])minI=i; if(v>pts[maxI])maxI=i; });
-  return '<h2 class="sec">Settled P&amp;L — the road so far</h2>'
-    +'<p class="sec-sub">Cumulative settled profit / loss across '+pts.length+' settled bets, straight from the ledger history in the feed. All figures in stake units — the flat stake is 25 units a bet.</p>'
-    +'<div class="card"><svg class="bankchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bankroll history chart">'
+  const col=last<100?"#e46565":"#43c98a";
+  const area=dAttr+"L"+X(pts.length-1).toFixed(1)+" "+Y(100).toFixed(1)+"L"+X(0).toFixed(1)+" "+Y(100).toFixed(1)+"Z";
+  /* High/Low describe the settled-bet balances (index 1+); index 0 is
+     the $100 start reference, already labelled on the chart. */
+  let minI=1,maxI=1;
+  pts.forEach((v,i)=>{ if(i===0) return; if(v<pts[minI])minI=i; if(v>pts[maxI])maxI=i; });
+  return '<h2 class="sec">Wallet balance — the road so far</h2>'
+    +'<p class="sec-sub">The tracked wallet for the desk\u2019s chosen bets: started at $100.00, flat $5.00 a bet — the balance after each of the '+hist.length+' settled bets, in dollars.</p>'
+    +'<div class="card"><svg class="bankchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Wallet balance history chart">'
     +'<defs><linearGradient id="bcgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".38"/><stop offset="1" stop-color="'+col+'" stop-opacity=".02"/></linearGradient></defs>'
-    +'<line x1="'+PL+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-PR)+'" y2="'+Y(0).toFixed(1)+'" stroke="#262c47" stroke-width="1"/>'
+    +'<line x1="'+PL+'" y1="'+Y(100).toFixed(1)+'" x2="'+(W-PR)+'" y2="'+Y(100).toFixed(1)+'" stroke="#262c47" stroke-width="1" stroke-dasharray="4 3"/>'
     +'<path class="bc-area" d="'+area+'" fill="url(#bcgrad)"/>'
     +'<path class="bc-line" pathLength="1" d="'+dAttr+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
     +'<circle class="bc-dot" cx="'+X(maxI).toFixed(1)+'" cy="'+Y(pts[maxI]).toFixed(1)+'" r="3.5" fill="#a7adc0"/>'
     +'<circle class="bc-dot" cx="'+X(minI).toFixed(1)+'" cy="'+Y(pts[minI]).toFixed(1)+'" r="3.5" fill="#a7adc0"/>'
     +'<circle class="bc-dot" cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="4.5" fill="'+col+'"/>'
-    +'<text class="bc-dot" x="'+(W-PR)+'" y="'+Math.max(13,Y(last)-10).toFixed(1)+'" fill="'+col+'" font-size="15" font-weight="800" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace">'+esc(u(last))+'</text>'
-    +'<text x="'+(W-PR)+'" y="'+Math.max(12,Y(pts[maxI])-8).toFixed(1)+'" fill="#a7adc0" font-size="11" text-anchor="end">High '+esc(u(pts[maxI]))+'</text>'
-    +'<text x="'+PL+'" y="'+Math.min(H-PB-2,Y(pts[minI])+16).toFixed(1)+'" fill="#a7adc0" font-size="11" text-anchor="start">Low '+esc(u(pts[minI]))+'</text>'
+    +'<text class="bc-dot" x="'+(W-PR)+'" y="'+Math.max(13,Y(last)-10).toFixed(1)+'" fill="'+col+'" font-size="15" font-weight="800" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace">'+esc(usd(last))+'</text>'
+    +'<text x="'+(W-PR)+'" y="'+Math.max(12,Y(pts[maxI])-8).toFixed(1)+'" fill="#a7adc0" font-size="11" text-anchor="end">High '+esc(usd(pts[maxI]))+'</text>'
+    +'<text x="'+PL+'" y="'+Math.min(H-PB-2,Y(pts[minI])+16).toFixed(1)+'" fill="#a7adc0" font-size="11" text-anchor="start">Low '+esc(usd(pts[minI]))+'</text>'
+    +'<text x="'+(PL+4)+'" y="'+Math.max(11,Y(100)-5).toFixed(1)+'" fill="#6f7690" font-size="11" text-anchor="start">$100 start</text>'
     +'<text x="'+PL+'" y="'+(H-4)+'" fill="#6f7690" font-size="11">'+esc(String(hist[0].at||"").slice(0,10))+'</text>'
     +'<text x="'+(W-PR)+'" y="'+(H-4)+'" fill="#6f7690" font-size="11" text-anchor="end">'+esc(String(hist[hist.length-1].at||"").slice(0,10))+'</text>'
     +'</svg></div>';
@@ -1397,12 +1462,12 @@ function kingsFitBarsHTML(){
   let maxR=1;
   for(const k of ks){ maxR=Math.max(maxR,Math.abs(typeof k.roi_pct==="number"?k.roi_pct:0)); }
   let h='<div class="card" style="margin-top:12px"><h3>Fitted ROI — the five kings</h3>'
-    +'<p class="mut" style="margin:0 0 4px">FITTED — practice on old test games, not live slips. Bars run from the middle zero line — right is profit, left is loss. Live proof lives on the Proving tab.</p>';
+    +'<p class="mut" style="margin:0 0 4px">FITTED — practice on old test games, not live slips. Bars run from the middle zero line — right is profit, left is loss. Each king also carries a practice wallet — $100 start, fitted results only. Live proof lives on the Proving tab.</p>';
   for(const k of ks){
     const v=typeof k.roi_pct==="number"?k.roi_pct:0;
     const w=Math.abs(v)/maxR*50;
     const style=(v>=0?("left:50%;width:"+w+"%"):("left:"+(50-w)+"%;width:"+w+"%"))+";transform-origin:"+(v>=0?"left":"right")+" center";
-    h+='<div class="roi-block"><div class="roi-row" style="margin:6px 0"><span class="roi-lab" style="flex:0 0 76px">'+esc(k.court)+'</span><div class="roi-track"><div class="roi-zero"></div><div class="roi-bar fit" style="'+style+'"></div></div><span class="roi-val num '+cls(v)+'">'+pct(k.roi_pct)+'</span></div></div>';
+    h+='<div class="roi-block"><div class="roi-row" style="margin:6px 0"><span class="roi-lab" style="flex:0 0 76px">'+esc(k.court)+'</span><div class="roi-track"><div class="roi-zero"></div><div class="roi-bar fit" style="'+style+'"></div></div><span class="roi-val num '+cls(v)+'">'+pct(k.roi_pct)+'</span>'+(typeof k.pnl_m==="number"?'<span class="num mut" style="margin-left:8px;white-space:nowrap">practice wallet '+usd(walletOf(k.pnl_m))+'</span>':"")+'</div></div>';
   }
   return h+'</div>';
 }
@@ -1453,7 +1518,7 @@ function provingRaceHTML(PB){
       fill='<div class="race-fill '+(v>0?"p":"n")+'" style="'+(v>0?("left:50%;width:"+w+"%;transform-origin:left center"):("left:"+(50-w)+"%;width:"+w+"%;transform-origin:right center"))+'"></div>';
     }
     h+='<div class="race-lane"><div class="race-head"><span class="race-name">'+esc(String(r.c.id||"").replace(/-/g," ").toUpperCase())+'</span>'
-      +'<span class="race-stats num">'+(v===null?'ROI —':('ROI '+num(v)+'%'))+' · '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · '+num(fr.priced||0)+' priced · '+num(fr.pnl_m||0)+'m</span></div>'
+      +'<span class="race-stats num">'+(v===null?'ROI —':('ROI '+num(v)+'%'))+' · '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · '+num(fr.priced||0)+' priced · PnL '+m(fr.pnl_m)+' · Wallet '+usd(walletOf(fr.pnl_m))+'</span></div>'
       +'<div class="race-track"><div class="race-zero"></div>'+fill+'</div></div>';
   }
   return h+'</div>';
@@ -1536,7 +1601,7 @@ function render(){
        with Era 2 in dollars; Era 1 lives only in History. */
     if(hb) hb.style.display="";
     document.getElementById("content").innerHTML =
-      pane("overview", heroHTML()+todayHTML()+summary2HTML()+bankrollChartHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+bankrollChartHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("kings", kings2HTML())
       +pane("compare", compare2HTML())
       +pane("slips", slips2HTML())
@@ -1547,7 +1612,7 @@ function render(){
     if(hb) hb.style.display="none";
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", todayHTML()+summaryHTML()+bankrollChartHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", todayHTML()+summaryHTML()+walletsHTML()+bankrollChartHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("kings", kingsHTML())
       +pane("compare", compareHTML())
       +pane("slips", slipsHTML())
