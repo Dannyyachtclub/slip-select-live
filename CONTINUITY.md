@@ -5,7 +5,26 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 6:56 AM Calgary (improvement loop run 29 —
+Last updated: 2026-12-02, 8:01 AM Calgary (improvement loop run 30 —
+CLV FALLBACK TRANSPORT FIXED BEFORE SLIP 50'S COPA DEL REY TIPS:
+plain summary: the backup price route that catches games the main
+route misses was broken for every soccer game — it choked on the
+sharp book's huge price file — so we gave it the same second way of
+fetching that the ghost capture already uses, and it now works.
+Named metric (§8 item 20): slip-50 games whose closing capture
+depends on the fallback route — capturable 0 → functional: live
+bench before the fix died on all calls (IncompleteRead, ~27 MB
+read); after, S50-11 captured via the fallback (2.33/3.48, draw
+2.93) and S50-05/S50-08 fail honestly as "fixture not found on
+Pinnacle" (that book simply does not list those two lower-division
+cup games — their closes ride the main route or stamp MISSED,
+never back-filled). Transport only in
+data_core/clv_fallback_route.py — parsing, matching and the
+post-tip refusal unchanged; the watcher starts a fresh process
+each cycle, so the fix applies from the next cycle with no
+restart (verify the first post-patch cycle's receipts next run).
+Self-check after: PASS on all 7 items. Slip 50 grading stays the
+next §1b act once its Dec 2 games are final. Prior 6:56 AM: run 29 —
 MARGIN-ELO SHADOW SCORER BUILT (§8 item 19 #13): plain summary:
 we now keep a second set of team ratings that learns from how much
 each team won by, not just whether it won, and we check which set
