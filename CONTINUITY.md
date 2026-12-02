@@ -294,6 +294,32 @@ a live dashboard (PWA) the user follows on mobile.
   section, exactly 40 sport chips on Today's Slip and on Live Slate,
   jargon blocklist clean. Pages verified serving the LOOK-3 stamp and
   art/banner.jpg (HTTP 200). `index_prev.html` untouched.
+- **Round-3 walk-away build (2026-12-02 night, user "Implement all" on
+  the 30-item one-time-build list):** the site and board now check
+  themselves. A nightly-style **self-checker**
+  (`data_core/proving/self_check.py`) re-derives every proving
+  record, wallet, ledger total and the settled triple from the raw
+  graded rows and compares them against the board and the site; its
+  verdict rides in status.json (`self_check`) and a mismatch raises
+  a plain banner on Home — "Numbers don't check out — paused while
+  we fix this." Its liar test (a planted fake result + a corrupted
+  wallet, in copies) is caught every run; first live run PASS on all
+  items. **Corrections page** (new tab, after Graveyard): every
+  mistake the programme has made, in plain words, fed by
+  `proving/corrections.json` under PROVING rule 10 (same-day entry,
+  permanent). **Health states** on the Home status line, fed by the
+  exporter's `system_health`: "No new results since …" (board data
+  >48 h with a card outstanding) and "System paused — no updates for
+  over 2 days" (data file >48 h) — the visible half of the
+  dead-man's brake (§5 rule 11). Proving cards gained family lines
+  (candidates.json `parents`, §13), a disagreement score ("wins when
+  the crowd disagrees"), per-sport wallets (§5 rule 12), tap-to-open
+  game receipts for 33 of 37 candidates, and a "weather lately"
+  strip; Board candidate rows carry receipts too. All exporter
+  changes additive; publish-gate values byte-identical; site harness
+  77/77 in both branches plus a doctored "sick" variant proving all
+  three health states appear only when they should. The rest of the
+  round is chartered law in §13; the unbuilt remainder is §8 item 21.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
@@ -314,6 +340,14 @@ a live dashboard (PWA) the user follows on mobile.
 - **Integrity Auditor** — runs the gate suite (see §6).
 
 ## 4. The scoreboard truth (as of the 2026-11-30 freeze)
+
+**THE FIRST LINE (round-3 #30 — this line opens the section and
+outranks every detail below it): on proven games only, the desk has
+LOST money: −$48.71 on $184.00 staked across 44 settled desk bets,
+and the proving court holds just 8 graded never-seen games.
+Everything below is detail; if detail and this line ever disagree,
+the line stands until a correction entry proves it wrong (PROVING
+rule 10).**
 
 - Tracked slips 34–48 since 2026-11-18: **19-25, −243.53m on 920m staked (−26.47%)**.
 - Kings' fitted records (239 games) look huge (Regime 209-30, Selector best fitted ROI
@@ -992,6 +1026,32 @@ a live dashboard (PWA) the user follows on mobile.
    Edmonton on 2026-11-30. Note: in current tzdata Alberta stays on UTC−6 year-round
    (no return to MST −07:00), so Edmonton renders −06:00 — that is correct Calgary time;
    do not force a −07:00 offset.
+11. **The dead-man's brake (round-3 #7, 2026-12-02).** The system must be
+    able to say "I am broken" without a human noticing first. Signals
+    (built): the exporter emits `system_health` (proving-board age,
+    previous-publish age); the site status line shows "No new results
+    since …" when board data is over 48 hours old with a card
+    outstanding, and "System paused — no updates for over 2 days" when
+    the data file itself is over 48 hours old; a failing self-check
+    (#2) raises the "Numbers don't check out — paused while we fix
+    this" banner. **Law: while either state shows, NO new slips are
+    built or locked until an overseer or the user returns and clears
+    it.** The signal never halts a running loop by itself; the law
+    binds the slip-building step, which is the only irreversible one.
+12. **Per-sport firewalls (round-3 #17, 2026-12-02).** Every
+    candidate's record is accounted per sport ($100 paper wallet per
+    sport line, from the board's by-sport records — live on the
+    Proving tab as `wallet_by_sport`), and no sport's results may be
+    used to promote, kill, or excuse another sport's line (PROVING
+    rule 7, now with its own accounting view). A family that is rich
+    in one sport and bleeding in another is two records, not one
+    average.
+13. **One source of truth (round-3 #1, 2026-12-02).** The graded
+    ledger and the proving board are the ONLY sources of numbers.
+    The site renders exporter output and nothing else; no hand-typed
+    figure may appear on any surface. A number that cannot be traced
+    to the ledger or the board does not exist, and a surface found
+    carrying one is a correction (PROVING rule 10).
 
 ## 6. Integrity gates
 
@@ -1579,6 +1639,28 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       day, never overwritten. Once ≥14 snapshots exist, the
       slider reads them and re-renders Overview as of the chosen
       date.
+21. **Round-3 queue (2026-12-02, user "Implement all" — what the
+    walk-away batch did NOT build, with blockers):**
+    - **Per-candidate receipts for the totals pair, STAKE-KELLY25
+      and META-FOLLOWER** (brainstorm #3, partial). Receipts are
+      live for 33 of 37 candidates; these four scorers do not
+      expose a per-game pick map, so their receipts honestly read
+      null. **Blocker/gap: the harness must persist per-game picks
+      at grading time** — spec: each scorer returns, alongside its
+      record, a pick map {game_id: (pick, price)}; board_extras
+      then builds receipts for every kind through the same
+      reproduce-exactly gate. Until then the site shows the honest
+      "not kept for this kind of idea yet" note for those four.
+    - **Self-checker wiring into the nightly/refresh chain** (#2
+      follow-through): the checker exists and passes; the overseer
+      wires it into the loop cadence (or the server service at the
+      §11 move) so `self_check.json` never goes stale silently —
+      the site's freeze banner is only as fresh as the last run.
+    - **Dead-man's brake, enforcement half** (#7): the signal and
+      the §5 rule 11 law are built; an automatic block inside the
+      slip-building scripts themselves (refuse to lock while the
+      brake state shows) waits for the next builder note — the
+      written law binds until then.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
@@ -1664,3 +1746,107 @@ hash-verified) and in the court logs. A future overseer follows them exactly:
 - **Reporting habit:** full report to chat ONLY on a milestone (new king, a finish line
   falling, a clause decisively refuted, the set growing). Otherwise a single line:
   generation number, court, best variant tried and its line.
+
+## 13. The Constitution and the round-3 charters (2026-12-02)
+
+**THE CONSTITUTION (#23).** Nothing in the programme changes before
+**1,000 fresh graded games** — no new staking, no threshold edits, no
+rule loosening — **except safety fixes** (anything that stops a wrong
+number, a wrong grade, or a lost record). After 1,000, a change is
+allowed only with **200 games of shadow proof** behind it, scored by
+the same harness under the same seals. **Tonight's count: 8 fresh
+graded games** (slip 49). The constitution binds the overseer, the
+loops, and any successor equally; amending it is itself a change and
+needs the same 200-game shadow proof after the 1,000.
+
+**Chartered this round (written law; trigger + owner named; nothing
+below is fake-built):**
+
+- **One-way ratchet (#9).** Standards only ever tighten. A threshold,
+  gate, or proof bar once raised is never lowered by the same hand
+  that benefits from lowering it; loosening requires the
+  constitution's shadow-proof route. Owner: overseer, every change.
+- **Automatic retirement (#8).** Already live: PROVING kill rules
+  (≥60 fresh priced games at negative return = retired, family
+  closed, record frozen) plus the Graveyard. This charter points at
+  that machinery and forbids resurrecting a buried family under a
+  new name without a graveyard check (PROVING rule 8).
+- **Season-aware intake (#10).** Slips are built only on real boards
+  on real game days, sized to the day that exists; dead days are
+  skipped, never padded with invented fixtures or stale prices.
+  Owner: slip builder, every slate.
+- **Self-repair rules (#11).** A failed capture retries on the
+  watcher's own schedule; a missed closing price is recorded MISSED
+  and **never backfilled** (the CLV watcher's standing behaviour,
+  now law). A failed publish retries next cycle; a failed gate
+  blocks the publish, never the truth.
+- **Annual self-audit letter (#12).** Every **Dec 31**, the programme
+  writes itself a one-page letter: what it believed, what the fresh
+  games proved, what it buried, what it will not do again. Filed in
+  the goal's hidden_files and summarised in §4. Owner: the daily
+  overseer until the §11 server move, then the server service.
+- **Concentration as a reporting law (#13).** Once a month the board
+  reports family concentration (share of fresh fires by family and
+  by shared mechanism — the slate_risk machinery is the per-slate
+  form). Reporting only: slate sizes and chosen-three selection stay
+  user-directed; the anti-correlation rule for the chosen three
+  (BUILDER_NOTE_SLIP51) already governs picks.
+- **Compounding ladder (#14) — CHARTERED, INACTIVE.** It activates
+  only for a candidate that reaches **top-contender at 100+ priced
+  fresh games**. Ladder: when that candidate's wallet doubles
+  ($100 → $200), its DISPLAY stake rises 25% ($5 → $6.25); stake
+  never exceeds **$10 until 300 priced games**. Until activation,
+  and for every other candidate forever, **flat $5 is the
+  scoreboard**. The ladder is a display/staking-research overlay
+  (STAKE-KELLY25's family), never a silent change to the scoreboard.
+- **Price-or-nothing (#15).** The standard any future live play must
+  meet: a bet exists only at a recorded price at or better than the
+  registered threshold; no price, no play. Proving is unaffected —
+  it scores recorded prices only, as it always has.
+- **Two-book minimum (#16).** Chartered: no candidate graduates to
+  live consideration on one book's prices alone. **Blocked** on the
+  second-book feed already queued in §8 item 20 (second sharp book);
+  Pinnacle remains the reference, DraftKings the recorded book.
+- **Honesty dividend (#18).** Already public and now law: the
+  Corrections page, the Graveyard, the first line of §4, and the
+  fitted/practice labels are permanent furniture. Removing or
+  softening any of them is a constitution-level change.
+- **Boredom engine (#21).** A fireless week widens CAPTURE (more
+  boards, more sports, more price snapshots) — it never loosens a
+  standard, a threshold, or a seal. Quiet weeks are for gathering,
+  not for gambling.
+- **Teach-the-successor (#24).** §9's self-update rule already binds;
+  from this round every CONTINUITY entry must carry a **one-line
+  plain-English summary** a successor (or the user) can read without
+  the detail — entries without one are incomplete.
+- **Fire test (#26) — chartered quarterly.** Rehearsal: from the
+  backups repo alone, restore the programme to a scratch tree,
+  verify hashes (manifest + ledger + registry seals), re-run the
+  harness and the self-checker, and confirm the board reproduces.
+  The 2026-11-30 restore was the first, unplanned, passing run; the
+  next is due in the first week of March 2026. Owner: overseer.
+- **Decade test (#28) — dependency table.** Each outside dependency,
+  its named replacement, and the swap note:
+  - *Price/reference feed (ESPN/DraftKings read + Pinnacle
+    reference)* → replacement: the second sharp book (§8 item 20)
+    or any book feed the intake can record pre-tip; swap = new
+    capture module, registry untouched (prices are data, not specs).
+  - *Final scores (two dated sources per game)* → replacement: any
+    two independent dated score sources; the two-source rule
+    (PROVING rule 9) survives the swap by construction.
+  - *Hosting (GitHub Pages + git over SSH)* → replacement: the §11
+    Hetzner service, or any static host; the site is one HTML file
+    plus status.json.
+  - *Compute (this VM / Muse loops)* → replacement: the §11 server
+    service; the programme's logic is plain Python + JSON + CSV.
+  - *The overseer (Muse)* → replacement: this manual (§10 start-
+    here) plus the charters in this section; that is what they are
+    for.
+- **Tombstone (#29) — chartered.** If the programme is ever shut
+  down for good, its last act is a final publish: the board frozen
+  as it stands, the Graveyard complete, the Corrections complete,
+  and one line on Home saying it has ended and why. No silent
+  disappearance — the record is the product.
+- **First-line rule (#30).** Live at the top of §4: proven games
+  only, money in dollars, fresh count stated. Every future §4 edit
+  keeps that line first and current.
