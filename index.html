@@ -750,7 +750,7 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
   <button class="navbtn" data-navbtn="overview" aria-selected="true" onclick="showTab('overview')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
-  <button class="navbtn" data-navbtn="leaderboard" aria-selected="false" onclick="showTab('leaderboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/><path d="M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z"/></svg>Board</button>
+  <button class="navbtn" data-navbtn="leaderboard" aria-selected="false" onclick="showTab('leaderboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/><path d="M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z"/></svg>Leaders</button>
   <button class="navbtn nav-today" data-navbtn="today" aria-selected="false" onclick="showTab('today')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>Today</button>
   <button class="navbtn" data-navbtn="proving" aria-selected="false" onclick="showTab('proving')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 18a2.4 2.4 0 0 0 2.1 3.5h10.2a2.4 2.4 0 0 0 2.1-3.5L14 8.5V3"/><path d="M7.5 15h9"/></svg>Proving</button>
   <button class="navbtn" data-navbtn="more" aria-selected="false" onclick="showTab('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
@@ -1627,9 +1627,9 @@ function lbRowHTML(r,i,delayStep){
 function top3HTML(){
   const R=lbRows();
   if(!R.rows.length) return "";
-  let h='<h2 class="sec">Top of the board</h2><p class="sec-sub">The three fullest wallets right now — every wallet started at $100.00, flat $5.00 a bet, real graded games only.</p>';
+  let h='<h2 class="sec">Top of the leaderboard</h2><p class="sec-sub">The three fullest wallets right now — every wallet started at $100.00, flat $5.00 a bet, real graded games only.</p>';
   R.rows.slice(0,3).forEach(function(r,i){ h+=lbRowHTML(r,i,60); });
-  h+='<div style="margin:4px 0 6px"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">See the full board</button></div>';
+  h+='<div style="margin:4px 0 6px"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">See the full leaderboard</button></div>';
   return h;
 }
 /* Since yesterday: the latest events from the exporter's events
@@ -2554,8 +2554,8 @@ function kingsSplitHTML(){
 function leaderboardHTML(){
   const R=lbRows();
   const rows=R.rows, start=R.start;
-  let h='<h2 class="sec">Leaderboard — every wallet, ranked</h2>'
-    +'<p class="sec-sub">Every wallet started at $100.00 and bets a flat $5.00 a game. Ranked by how much money is in the wallet. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear on this board.</p>';
+  let h='<h2 class="sec">Leaderboard</h2>'
+    +'<p class="sec-sub">Every wallet, ranked by money. Every wallet started at $100.00 and bets a flat $5.00 a game. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear here.</p>';
   h+='<h3 style="margin:18px 0 10px">In play — ranked</h3>';
   if(!rows.length) h+='<div class="card"><div class="mut">No wallet has a graded game yet.</div></div>';
   if(rows.length>=3){
@@ -2570,7 +2570,7 @@ function leaderboardHTML(){
   }
   if(start.length){
     h+='<h3 style="margin:20px 0 10px">At the start line — practice-money wallets</h3>'
-      +'<p class="sec-sub" style="margin-top:0">Ideas being tested wait here at $100.00 with no new games yet. The moment an idea\u2019s first new games are graded, it joins the ranked board above by wallet size.</p>';
+      +'<p class="sec-sub" style="margin-top:0">Ideas being tested wait here at $100.00 with no new games yet. The moment an idea\u2019s first new games are graded, it joins the ranked leaderboard above by wallet size.</p>';
     start.forEach(function(r,i){
       const port=r.img?'<img class="lb-port" src="'+esc(r.img)+'" alt="">':'<span class="lb-port ph">'+esc((r.name||"?").slice(0,1))+'</span>';
       h+='<div class="card lb-card wpass lb-start" style="animation-delay:'+(i*45)+'ms">'
