@@ -175,6 +175,19 @@ a live dashboard (PWA) the user follows on mobile.
   labelled as such); baked report prose is restated in dollars by the page's `prose$()`
   normalizer. The Era 2 dollar board was already dollar-denominated and is unchanged.
   Staking systems remain research overlays only — the scoreboard stake is always flat $5.
+  **2026-12-02 (user-directed redesign):** two new tabs reorganize the face around the
+  wallets and the day's card. **Leaderboard** (2nd tab): every wallet on one ranked
+  board — the desk's chosen-bets Era 2 wallet + the five kings' Era 2 wallets ranked by
+  balance (live-slip records only; fitted numbers never appear), with the 14 proving
+  candidates at the start line on $100.00 paper wallets until their first fresh games
+  grade, then they join the ranked board. **Today's Slip** (3rd tab): the hero slip as
+  a bet slip — top-confidence tickets first (Grand Pick, confidence fires, chosen bets
+  from the slip's bet layer, each with stake $5.00 and potential return), then the full
+  slate grouped by sport with card picks, live scores and CLV where the feed carries
+  them; games with no card pick in the feed say so honestly. Tab order: Overview,
+  Leaderboard, Today's Slip, Live Slate, Proving, Kings, Compare, Slips, Bets, Sports,
+  Vault, Activity, History, More. Note: status.json carries no locked_at for a slip, so
+  the Today's Slip header shows the slip date + LOCKED status, never an invented time.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
