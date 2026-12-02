@@ -5,7 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~12:15 PM Calgary (ROUND 9 LANDED —
+Last updated: 2026-12-02, ~12:57 PM Calgary (improvement loop
+run 34 — REAL-BROWSER CHECK for rounds 7+8+9, PARTIAL: a real
+browser load of the live site verified the content — Proving's
+"Our Prices" section with its cut lines, Today's Player watch
+card showing real OUT names incl. "Duren, Jalen", the war-room
+standing lines, and all 3 half-time blocks (S50-02/03/04) —
+under the LOOK-6 stamp, slip 50 / 40 games. Three honest
+remainders: (1) the ~390px phone-width overflow itself is
+STILL NOT VERIFIED — the browser tool used has no viewport
+control (views were 1920px, centred column, no overflow
+there), so §8 items 25–27 stay landed-but-uneyeballed AT
+PHONE WIDTH; (2) no standalone "lay" line was found in the
+Proving text (cut lines verified) — the lay_roi_pct board
+field's on-page wording is a named question for the next
+site pass; (3) the war room lagged the game cards on
+S50-02/03 ("Not started yet" while their cards already
+showed half-time scores) — a live-standing freshness
+inconsistency to diagnose, not yet a proven defect. Also
+this run: S50-05's closing verdict is stamped MISSED (tip
+5:30 PM UTC, no pre-tip capture); S50-08/10/12 tip 7:00 PM
+UTC and stamp at their tips. Slip 50 NOT graded — tonight's
+§1b act. Prior ~12:15 PM Calgary stamp: ROUND 9 LANDED —
 "Live": plain summary: the system now watches games WHILE
 they are played. The halftime capture is built and caught 3
 of today's games at their breaks (the other 34 were refused
@@ -2596,6 +2617,13 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     lines + half-time lines (round 9) — zero horizontal
     overflow. Until then all three rounds are
     landed-but-uneyeballed, stated openly.
+    **RUN-34 UPDATE (2026-12-02 ~12:57 PM Calgary):** a real-browser
+    load DID verify the content of all three rounds (Our Prices +
+    cut lines, Player watch with real OUT names, war-room standing
+    lines, all 3 half-time blocks) — but at 1920px, because the
+    browser tool has no viewport control; the 390px overflow
+    question itself remains OPEN, and a standalone "lay" line was
+    not found in the Proving text. Full record: overseer log run 34.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
