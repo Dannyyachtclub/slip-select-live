@@ -5,7 +5,23 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 10:56 PM Calgary (improvement loop run 21 —
+Last updated: 2026-12-01, 11:56 PM Calgary (improvement loop run 22 —
+SLIP-50 GRADING INTAKE BUILT + VALIDATED pre-tip (§4):
+data_core/intake_slip50.py is the single validated path from the
+three locked slip-50 partitions to ledger rows + the totals
+extension — blank-model_p mode reproduces the locked picks 40/40 on
+all five exact checks; the slip's annotated model_p_fav must NOT
+enter ledger rows (filled mode broke Legacy on 8/40, the Quantum
+lock stack on 4/40, Selector replication on 6/40, because engine
+clauses read model_p_fav and the lock picks were computed with it
+blank — model legs recover from the frozen elo sidecar, 37/40,
+hockey none); totals extension carries 40/40 lines and 36/40
+projections (4 Copa del Rey NOT_CAPTURED as locked); append
+refusals tested, ledger untouched at 608. Slip 49 was NOT graded
+this run — S49-08 tipped 10:00 PM Calgary and was still in
+progress; grading both slips stays the next runs' §1b priority
+(slip 49 first, once final ~12:30 AM Calgary). Prior
+10:56 PM: run 21 —
 Q6 SHARP-MOVE PAIR REGISTERED as the Forward Proving Loop's 13th and
 14th frozen candidates (§8 item 13): SHARP-FOLLOW-3 and SHARP-FADE-3
 fire iff the recorded line moves ≥ 3.0pp in two-way de-vig favourite
@@ -589,6 +605,45 @@ a live dashboard (PWA) the user follows on mobile.
   builder). Slip 50 is UNGRADED; its forward records start when the
   improvement loop grades it. Full record:
   `data_badminton/tracking_slip50_dec2.md`.
+- **Slip-50 grading intake BUILT + VALIDATED (2026-12-01, improvement
+  loop run 22; pre-tip, before the first slip-50 tip):**
+  `data_core/intake_slip50.py` is the ONLY path from the three locked
+  partitions to ledger rows (the run-13 pattern): rows replicate
+  build_slip50.build_row() exactly (de-vig recomputed via
+  build_slip33 dv2/dv3 from the recorded prices, cross-checked 40/40
+  against the slips' stored values; basketball differentials+trips
+  carried, soccer/hockey differentials+trips BLANK per the builder's
+  convention). Validation through the harness's own read path:
+  **blank-model_p mode reproduces the locked picks 40/40** on Legacy
+  TIGHTENOVR93, Regime TIGHTENOVR93, the Quantum G761 lock stack,
+  Vanguard sitting, and the Selector G547 replication;
+  quantum-sitting differs from the lock stack on 0 games. **FIDELITY
+  FINDING (corrects BUILDER_NOTE_SLIP50.md §8's "rows MUST carry
+  model_p_fav"):** carrying the slip's annotated model_p_fav in the
+  ledger rows BREAKS reproduction (Legacy 32/40, Quantum lock 36/40,
+  Selector 34/40) — engine clauses read model_p_fav, and the lock
+  picks were computed with it blank (the annotation was written after
+  scoring, from the elo sidecar). Ledger rows therefore carry
+  model_p_fav BLANK for slip 50 exactly as for slip 49; the model
+  legs recover from the frozen elo sidecar via calibration.py
+  (37/40 — the hockey partition has no sidecar entry, honestly), and
+  in blank mode SELECT-GAP10/20 still fire 22/10 on the slate,
+  DRAW-CONSENSUS-4 fires 20/20 soccer games through the pinned
+  scorer, VGDOG-HOMEFAV fires 4, the SHARP pair 6 each on the early
+  closing captures present at validation (final pre-tip captures at
+  grading decide). Totals extension
+  (`data_core/proving/slip50_totals_extension.csv`, written by
+  --append): 40/40 totals lines, 36/40 projections + pf/pa rates
+  (S50-07/10/12/13 Copa del Rey NOT_CAPTURED, as locked); the totals
+  scorers' merge path was mechanics-tested with synthetic actuals
+  (fires 5 / 30 — mechanics only, NOT evidence). --append refuses
+  missing/illegal winners (draw is soccer-only), failed validation,
+  or duplicate ids — both refusal paths tested, ledger untouched at
+  608. Grading slip 50 is now turnkey: one --append (winners +
+  actual totals, two dated sources per game), then
+  `proving_harness.py --extra data_core/proving/slip50_totals_extension.csv`,
+  then calibration.py. Evidence:
+  `data_core/proving/validation/slip50_intake_validation.json`.
 
 ## 5. Standing rules (do not break)
 
@@ -797,6 +852,13 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    intake_slip49.py --append results.json (it refuses on missing
    winners, failed validation, or duplicate ids), then
    proving_harness.py.**
+   **SLIP-50 GRADING INTAKE BUILT + VALIDATED 2026-12-01 (run 22):
+   data_core/intake_slip50.py — the same turnkey form for the
+   40-game three-partition slate (one --append with winners +
+   actual totals, then proving_harness.py --extra
+   data_core/proving/slip50_totals_extension.csv, then
+   calibration.py); see §4 for the validation record and the
+   model_p_fav fidelity finding.**
 7. **Data-foundation reconnection (2026-12-01, user-directed)** — DONE today:
    freeze-block audit (§4; full text in the goal hidden_files), Pinnacle
    reference captured for slip 49 (8/8, pre-tip), totals candidates
