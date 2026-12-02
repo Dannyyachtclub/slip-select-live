@@ -242,6 +242,36 @@ a live dashboard (PWA) the user follows on mobile.
   (de-vig/devig, bare CLV, ROI, fitted, units, "slate" in headings, long codes
   outside the record details) is clean. Pages verified serving the new build
   (marker `volt-2026-12-02` + bottom-nav markup). `index_prev.html` untouched.
+  **2026-12-02 (LOOK-3 visual upgrade, commit c7503fa):** the user still read
+  the VOLT face as unchanged, so this round made the face unmistakable and the
+  slips complete. Real generated artwork committed in-repo: `art/banner.jpg`
+  (five crowned kings, volt/gold on charcoal — behind the kings banner and
+  inside the hero wallet) and `art/emblem.png` (crown-chart emblem — top bar
+  and footer), referenced by relative path only. One colour per sport
+  (basketball orange, soccer green, hockey blue, tennis volt, badminton
+  violet, handball red) now tags every game everywhere: coloured sport chips
+  on every game card/row in Today's Slip, Live Slate, Today, Slips and Bets,
+  and the sports donut uses the same colours. Charts: a bigger wallet area
+  chart on Home; the sports donut also on Home (its totals are the sports
+  feed's own — 616 graded games); a wallet bar race under the Board (all 43
+  wallets, $100 start tick); a race-to-the-verdict on Proving (progress to
+  the 60/100 priced-game lines plus the wallet, top 8 busiest ideas);
+  per-king win/loss split bars on Kings with real and practice kept apart
+  and labelled; a today's-games-by-sport mix bar on Today's Slip. Slip
+  detail: every game row now shows sport, both teams, Calgary start time,
+  our pick + price, live/final score and result; called bets show their
+  sport (joined by game_id inside the feed), start time and possible
+  return; slip headers show the sport mix and, where graded, the games
+  record; every slip card carries a tap-to-open list of all its games.
+  NO exporter change was needed — every field already existed in
+  status.json, so the publish gate is untouched. The Home status line
+  carries the visible build stamp "New look · Dec 2 · LOOK-3" so the user
+  can read back exactly which page their phone is showing. Verified by a
+  node/jsdom harness on the real status.json in BOTH render branches:
+  110/110 — all money anchors exact, donut totals equal the sports
+  section, exactly 40 sport chips on Today's Slip and on Live Slate,
+  jargon blocklist clean. Pages verified serving the LOOK-3 stamp and
+  art/banner.jpg (HTTP 200). `index_prev.html` untouched.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
