@@ -20,9 +20,9 @@ receipt now on the board), wallet $100.00 → $95.00; the other 36
 candidates byte-identical, seals intact. Self-check after the
 re-run: forward_records / wallets / ledger_totals / settled /
 spec_seals / liar test all OK under the new rule — the ONLY open
-item is published_board (fade-grand), i.e. the site still embeds
-the pre-fix board until the refresh bridge republishes, after
-which a self-check re-run should read PASS; do NOT hand-publish.
+item was published_board (fade-grand) — the bridge then published
+the fixed board (commit 6141f3f) and a self-check re-run read
+**PASS on all 7 items**, closing the item in the same run.
 Loss Autopsy verified unaffected (ledger-only, headline lines read
 no extension fields). Corrections entry added same-day (rule 10).
 Slip 50 grading is now safe to run as: intake_slip50.py --append,
