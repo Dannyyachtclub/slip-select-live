@@ -166,6 +166,15 @@ a live dashboard (PWA) the user follows on mobile.
   and the page falls back to its build-time snapshots if a feed is ever absent. One gap
   remains open: live in-game state still refreshes only when the exporter runs (the
   15-minute bridge cadence), not on a faster exporter-owned cadence during game windows.
+  **2026-12-02 (user-confirmed money model):** the site's scoreboard is $100 wallets with
+  flat $5 bets. `status.json` stays denominated in internal units internally (the publish
+  gate checks the unit fields, e.g. `settled_pnl_m == -243.53`); `index.html` converts at
+  render time only, at units × 0.20 (25 units = $5). Overview leads with a per-king
+  wallets card; the history chart plots wallet balance from the $100 start; fitted
+  sections carry practice wallets and proving candidates carry paper wallets (all
+  labelled as such); baked report prose is restated in dollars by the page's `prose$()`
+  normalizer. The Era 2 dollar board was already dollar-denominated and is unchanged.
+  Staking systems remain research overlays only — the scoreboard stake is always flat $5.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
