@@ -2025,6 +2025,101 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       20 (weekly, overseer-created cron); the round-4 build does
       not create crons — the daily overseer covers it in one
       line per sport until the cron exists.
+23. **ROUND 5 LANDED (2026-12-02, user "Implement" + "Full
+    send" — the 48-item list, queue file
+    goals/torn-bet-selector/hidden_files/ROUND5_QUEUE.md):**
+    registry **51 → 66 candidates** (15 new, specs sealed,
+    original 51 byte-identical; validation
+    `validation/validate_round5.py` ALL CHECKS PASSED;
+    self-check PASS on all 7 items after the bridge published
+    the new board). Full record: PROVING.md round-5 section.
+    Headlines:
+    - **Luck police live:** shrunk scores (frozen formula
+      ROI × n/(n+30)) sort the Proving page; the false-leaders
+      line prints beside the real count — today: 35 betting
+      candidates, 18 showing a profit, **17.5 expected by luck
+      alone**. Corroboration law (#3) and the tester budget
+      (#4: cap 60 active betting, binds from the NEXT
+      registration via displacement into the retirement home)
+      are written law in PROVING.md.
+    - **New candidates:** LETDOWN, CUP-FAV-FADE, CONFLUENCE-2
+      (2-3, −17.19% first read), LEFTOVERS, FADE-ALL (2-3,
+      +11.40%), STEAM-VIOLENT, PINN-LEADS, DISSENT-3,
+      WEATHER-FADE-DOG (3-3, +29.33%), and the price-band pair
+      named from the favourite–longshot map (LONGSHOT-FADE-4,
+      TRAP-FAV-FADE — the map's worst populated bands: dogs
+      ≥ 4.0 at −24.64% over 225 games, favourites [2.2, 3.0)
+      at −40.89% over 28). WEATHER-UNDER, TRAVEL-FADE and
+      FIRST-HALF-TOTALS registered AWAITING their capture
+      fields (can never fire yet — the GOALIE-BACKUP pattern).
+      **ML-SHADOW is registered but honestly UNFITTABLE**: no
+      baseline row carries every frozen feature jointly (rest
+      legs on 18 of 608 rows), so it never fires; the fix is a
+      future ML-SHADOW-2 with a sparser feature list, never an
+      edit.
+    - **Studies (`round5_studies.json`, context never proof):**
+      feature autopsy (differential_dog weak/dead, surface_rate
+      NOT_MEASURABLE, five fields carry signal); opener study
+      delta exactly zero on slip 49 (opening = lock capture
+      there); soft-league index (Copa del Rey softest on one
+      day of trail — steering note in BUILDER_NOTE_SLIP51.md
+      §7); news-speed NOT_MEASURABLE (no news timestamps —
+      capture spec amended); soccer Poisson QUEUED (no soccer
+      score-split history; slip 50's 20 soccer splits land at
+      grading).
+    - **Board shadows:** syndicate (shrunk-weighted, +98.47%
+      on 8 games — a small-sample artefact of SELECT-GAP's
+      single-fire +261%, displayed as a shadow, never a
+      record), CLV champion (PINN-GAP3, 100% on 1 checked pick),
+      retirement home (empty — nobody has died yet),
+      capture completeness (slip 49: totals 8/8, slate 8/8,
+      scores 8/8, news 0/8), diversity (slip 49: 0.125 — 7 of 8
+      games leaned favourite), choice-edge audit (desk chosen
+      −20.25m vs random three −28.99m = +8.74m, one slip),
+      hedge-cost shadow (0 qualifying games), overseer's own
+      record (#48, manual-fed `overseer_record.json`).
+    - **Site (LOOK-6 stamp unchanged — additive strips only):**
+      Proving sorts by the careful score with the
+      false-leaders card and a plain retirement rule on every
+      card; Today's Slip gains the live game-day companion
+      (live scores from the feed's own live fields, with the
+      score feed's read time), spread + capture cards, and a
+      "Why this bet" line on every chosen ticket (from the
+      bet's own kind — the bet layer's written basis text is
+      NOT yet carried by the exporter; carrying it is the
+      queued exporter addition below); Home gains the morning
+      report card. Site harness 32/32 against a fresh export;
+      all money anchors byte-identical.
+    - **VAULT-2 charter (#35):** VAULT-2 is the 500-game sealed
+      audit — when the fresh graded count reaches 500, the
+      board + registry are snapshotted and sealed; the seal
+      opens at 1,000 fresh graded games (the constitution
+      count), and the audit compares the sealed board against
+      the live one. Named and dated by this entry: sealed at
+      fresh = 500, opened at fresh = 1,000, never early.
+    - **One-hour grading (#36):** the auto-grader charter
+      (round 4 #41) gains its target: finals graded within ONE
+      HOUR of the last game of a slip ending, two-source rule
+      unchanged. It is a target for the server-side build
+      (§11), not a claim about tonight.
+    - **Season volume calendar (#40):** filed at
+      goals/torn-bet-selector/hidden_files/SEASON_CALENDAR.md;
+      the daily overseer reports each month's graded total
+      against it.
+    - **Still blocked, with reasons:** arbitrage shadow (#44 —
+      second book, as before); player props (#45 — spec frozen
+      in BUILDER_NOTE_SLIP51.md §7, no verified source);
+      nothing-to-play-for (#20) and lookahead (#21 — capture
+      specs frozen in §7, candidates register when a full
+      slate carries the fields); halftime shadow book (#16 —
+      capture spec in §7, build gate is a verified live
+      in-game source); cross-sport transfer trials (#47 —
+      protocol is PROVING.md rule 7: a trial is a NEW
+      candidate registered per sport, judged only on that
+      sport's fresh games; no trial is registered until a
+      mechanism first proves itself in its home sport);
+      totals closing capture (#14 — watcher spec in §7; the
+      lens lights up when it lands).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

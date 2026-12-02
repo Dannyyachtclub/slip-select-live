@@ -811,8 +811,24 @@ function weatherLatelyHTML(PB){
 function provingHTML(){
   const PB_LIVE=(typeof S!=="undefined" && S && S.proving && S.proving.candidates && S.proving.candidates.length)?true:false;
   const PB=PB_LIVE?S.proving:PROVING;
-  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+weatherLatelyHTML(PB)+provingRaceHTML(PB)+verdictRaceHTML(PB)+'<div class="cc-grid">';
-  for(const c of PB.candidates){
+  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+weatherLatelyHTML(PB)+provingRaceHTML(PB)+verdictRaceHTML(PB);
+  /* Round-5 #2: the false-leaders line — with this many ideas
+     testing at once, some leaders are just lucky. Plain words,
+     straight from the board's own count. */
+  if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
+    h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
+  }
+  h+='<div class="cc-grid">';
+  /* Round-5 #1: rank by the careful (shrunk) score — a small
+     sample is pulled toward zero, so one lucky game cannot top
+     the page. Falls back to the careful low-end line, then the
+     raw score, on older feeds. */
+  const pcands=PB.candidates.slice().sort(function(a,b){
+    const ka=(typeof a.shrunk_roi_pct==="number")?a.shrunk_roi_pct:(typeof a.lb_roi_pct==="number"?a.lb_roi_pct:(a.forward_record&&typeof a.forward_record.roi_pct==="number"?a.forward_record.roi_pct:-1e9));
+    const kb=(typeof b.shrunk_roi_pct==="number")?b.shrunk_roi_pct:(typeof b.lb_roi_pct==="number"?b.lb_roi_pct:(b.forward_record&&typeof b.forward_record.roi_pct==="number"?b.forward_record.roi_pct:-1e9));
+    return kb-ka;
+  });
+  for(const c of pcands){
     const fr=c.forward_record||{};
     const chips=["Basketball","Soccer","Tennis","Badminton","Handball","Hockey"].map(s=>'<span class="cc-chip">'+s+' · '+(((c.by_sport||{})[s.toLowerCase()]||{}).priced||0)+' priced</span>').join("");
     const priced=fr.priced||0;
@@ -849,6 +865,8 @@ function provingHTML(){
       +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' new games with prices</span><span>60 = retirement check</span><span>100 = top contender</span></div>'
       +'<p style="font-size:.85rem;font-weight:700;margin:4px 0 0">Next step: '+esc(mile)+'</p>'
       +'<p class="mut" style="font-size:.85rem">Real score: '+num(fr.W||0)+' won – '+num(fr.L||0)+' lost · profit/loss '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'profit % — no new games graded yet':('profit % '+num(fr.roi_pct)+'% ('+roiNote(fr.roi_pct)+')'))+extra+'</p>'
+      +(typeof c.shrunk_roi_pct==="number"?'<p class="mut" style="font-size:.85rem">Careful score: <b class="num" style="color:var(--ink)">profit % '+num(c.shrunk_roi_pct)+'%</b> — its real profit % pulled toward zero for its small sample. This page ranks by this number.</p>':"")
+      +(c.kill_line_plain?'<p class="mut" style="font-size:.85rem">Retirement rule: '+esc(c.kill_line_plain)+'</p>':"")
       +'<p class="mut" style="font-size:.85rem">Practice-money wallet <span class="num" style="color:var(--ink);font-weight:800">'+usd(walletOf(fr.pnl_m))+'</span> — started at $100.00, $5.00 a bet, no real money</p>'
       +(badges?'<div class="cc-badges">'+badges+'</div>':'')
       +sportWallets
@@ -1578,6 +1596,7 @@ function betTicketHTML(b,slip,i){
     +'</div>'
     +(teams?'<div class="bbt-teams">'+esc(teams)+'</div>':"")
     +'<div class="bbt-pick">'+esc(b.pick)+' <span class="num">@ '+num(b.price)+'</span></div>'
+    +'<div class="mut" style="font-size:.82rem;margin-top:2px">Why this bet: '+esc(b.kind==="GRAND PICK"?"the desk\u2019s #1 pick on this slip — the strongest call of the day":(b.kind==="CONFIDENCE"?"the desk\u2019s highest-confidence pick on this slip":"one of the desk\u2019s chosen bets on this slip"))+'</div>'
     +'<div class="bbt-stub"><span>Starts <b>'+(tip?esc(ccTime(tip))+' Calgary':'—')+'</b></span>'
     +'<span class="bbt-bet">Bet <b>'+stakeTxt+'</b> to win <b class="win">'+(ret!=null?usd(ret):"—")+'</b></span></div></article>';
 }
@@ -2609,6 +2628,52 @@ function tdPickOf(g){
   }
   return {pick:pick,price:price,agree:pick?kings.filter(function(k){ return k.pick===pick; }).length:0,nk:kings.length};
 }
+/* ---------- round-5 #37: the live game-day companion ----------
+   A strip at the top of Today's Slip built ONLY from the live
+   fields the feed already carries per game (state, scores,
+   clock, when the score feed was last read). Games not started
+   yet are counted, never given a made-up score. */
+function liveCompanionHTML(slip){
+  const gl=(slip&&slip.games_list)||[];
+  const live=gl.filter(function(g){ return g.live&&g.live.state==="in"&&(typeof g.live.home_score==="number"); });
+  const fin=gl.filter(function(g){ return g.live&&(g.live.state==="final"||g.live.state==="post")&&(typeof g.live.home_score==="number"); });
+  const left=gl.length-live.length-fin.length;
+  let fresh="";
+  const stamps=gl.map(function(g){ return (g.live&&g.live.fetched_at)||""; }).filter(Boolean).sort();
+  if(stamps.length) fresh=' Score feed last read '+esc(ccTime(stamps[stamps.length-1]))+' Calgary.';
+  if(!live.length&&!fin.length){
+    return '<div class="card" style="margin:10px 0"><b>Live scores</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">No games under way yet — '+num(left)+' still to start.'+fresh+' Scores appear here the moment a game is being played.</p></div>';
+  }
+  let h='<div class="card" style="margin:10px 0"><b>Live scores — happening now</b>';
+  for(const g of live.concat(fin)){
+    const det=g.detail||{};
+    const home=det.home||"Home", away=det.away||"Away";
+    const lv=g.live;
+    const lab=lv.state==="in"?("LIVE"+(lv.clock?(" · "+lv.clock):"")+(lv.period?(" · "+lv.period):"")):"FINAL";
+    h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)"><span>'+esc(away)+' @ '+esc(home)+'</span><span class="num"><b>'+num(lv.away_score)+' — '+num(lv.home_score)+'</b> · '+esc(lab)+'</span></div>';
+  }
+  h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">'+num(live.length)+' being played · '+num(fin.length)+' finished · '+num(left)+' still to start.'+fresh+'</p></div>';
+  return h;
+}
+/* ---------- round-5 #39: the morning report card ----------
+   Yesterday's truth in one card, from the proving board and the
+   settled wallet only: how many new games are graded, the best
+   and weakest careful scores, and where the desk's money sits. */
+function morningReportHTML(){
+  const PB=(S&&S.proving)||null;
+  if(!PB||!PB.candidates||!PB.candidates.length) return "";
+  const withShrunk=PB.candidates.filter(function(c){ return typeof c.shrunk_roi_pct==="number"; });
+  let best=null, worst=null;
+  for(const c of withShrunk){ if(!best||c.shrunk_roi_pct>best.shrunk_roi_pct) best=c; if(!worst||c.shrunk_roi_pct<worst.shrunk_roi_pct) worst=c; }
+  const settled=(S.bankroll&&typeof S.bankroll.settled_pnl_m==="number")?(100+S.bankroll.settled_pnl_m*0.2):null;
+  let h='<div class="card" style="margin:10px 0"><b>Report card — where things stand</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'
+    +num(PB.fresh_games_available||0)+' new games graded so far on the proving board.';
+  if(best) h+=' Best careful score: <b>'+esc(String(best.id).replace(/-/g," "))+'</b> at profit % '+num(best.shrunk_roi_pct)+'%.';
+  if(worst&&worst!==best) h+=' Weakest: <b>'+esc(String(worst.id).replace(/-/g," "))+'</b> at profit % '+num(worst.shrunk_roi_pct)+'%.';
+  if(settled!=null) h+=' The desk\u2019s settled wallet sits at <b class="num">'+usd(settled)+'</b> of its $100 start.';
+  h+=' Small samples — direction only, never proof.</p></div>';
+  return h;
+}
 function todaySlipHTML(){
   const HEAD='<h2 class="sec">Today\u2019s Slip</h2>';
   if(!S||!S.hero) return HEAD+'<div class="card"><div class="mut">No slip is locked in right now — the next locked card will appear here as a bet slip.</div></div>';
@@ -2630,6 +2695,22 @@ function todaySlipHTML(){
     const gword=n>=8?'HIGH — many of today\u2019s picks lean the same way. If that one idea is wrong, the whole day hurts.':(n>=5?'ELEVATED — several picks lean the same way':'LOW — today\u2019s picks are nicely spread out');
     h+='<div class="riskgauge '+gcls+'"><span class="rg-dot"></span><span class="rg-t">HOW MUCH TODAY LEANS ONE WAY · '+gword+'</span><span class="rg-s">'+num(n)+' games where 4+ kings picked the same side, of '+num(sr.games_with_4plus_king_picks||sr.games||0)+' games counted · warning line is '+num(sr.alarm_threshold||8)+'</span></div>';
   }
+  h+=liveCompanionHTML(slip);
+  /* Round-5 #29/#34: how spread out today's picks are, and how
+     much of the frozen record actually landed for the last
+     graded slip — from the proving board, never invented. */
+  (function(){
+    const PB2=(S&&S.proving)||{};
+    const dv=(PB2.slip_diversity||{})["S"+slip.number];
+    const cc=(PB2.capture_completeness||{})["S"+slip.number];
+    if(dv&&typeof dv.diversity_score==="number"){
+      h+='<div class="card" style="margin:10px 0"><b>How spread out is this slip?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">Spread score <b class="num">'+num(Math.round(dv.diversity_score*100))+' of 100</b> — the biggest single lean covers '+num(dv.largest_cluster_games)+' of '+num(dv.games)+' games. Higher is safer: no single idea can sink the whole day.</p></div>';
+    }
+    if(cc&&cc.families){
+      const f=cc.families;
+      h+='<div class="card" style="margin:10px 0"><b>Did we capture everything for grading?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">For this slip\u2019s last graded card: score lines froze on '+num(f.totals||0)+' of '+num(cc.games)+' games, final scores on '+num(f.scores||0)+', start times on '+num(f.slate||0)+', injury news on '+num(f.news||0)+'. Anything missing is shown here, never hidden.</p></div>';
+    }
+  })();
   h+=sportMixBarHTML(gl);
   const pendById={};
   for(const p of ((S.bankroll||{}).pending||[])){ if(p.slip===slip.number) pendById[p.game_id]=p; }
@@ -2777,7 +2858,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -2789,7 +2870,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())
