@@ -5,7 +5,42 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~2:05 PM Calgary (ROUND 10 LANDED —
+Last updated: 2026-12-02, ~2:10 PM Calgary (ROUND 11 LANDED —
+"The data empire": plain summary: the desk now counts
+everything it keeps. A completeness scoreboard scores every
+slip on eight kinds of capture with the missing games NAMED:
+slip 49 kept 8/8 lock prices, sharp pairs, box scores and
+closing reads but 0/8 totals projections, news blocks, props
+and half-time blocks (built or verified later — named, never
+hidden); slip 50 kept 40/40 lock prices but 27/40 sharp pairs
+(the four Copa del Rey games the sharp book never listed are
+named, with nine more), 36/40 totals projections, 11/40 news
+blocks, 3/40 half-time blocks and 33/40 closing reads. A
+closing database indexes 1,707 recorded price readings over
+536 games and 14 days, with a query helper that prints any
+game's whole price story. The data-quality sweep found ZERO
+conflicts and fixed nothing (27 baseline-era games carry no
+recorded lock price — flagged, never invented). The cup-game
+closing gap is settled by PROVING rule 14: where the sharp
+book never listed a game, the ghost camera's last pre-tip
+read is the labelled secondary close — it lives in its own
+lens field, never mixed with sharp closes; the four slip-50
+cup games each have their read on file. Ghost depth: one day
+on file (2026-12-02, 139 fixtures, 118 priced) — the lock and
+closing passes for today are named absent. Vault-2: 8 of
+1,000 fresh graded games (492 to the seal). NO candidate was
+registered (registry stays 88 / 86 betting); the sealed spec
+set is byte-identical before and after (sha256 ff7b1993…).
+Site: Proving gains "The record" card — the newest slip's
+completeness bars, the price-file totals, the never-listed
+stand-in line, the sweep verdict and the second-vault line.
+Validation 39/39, site harness 17/17, self-check PASS 7/7
+(bridge already on the round-11 board). The real-browser
+390px overflow check stays OWED for rounds 7–11. Slip 50 NOT
+graded by this build — tonight's §1b act; the grading chain
+gains one step (round11_studies.py after intake, before the
+harness). Full record: PROVING.md round-11 section + §8
+item 29. Prior ~2:05 PM Calgary stamp: ROUND 10 LANDED —
 "The portfolio era": plain summary: the testers now also bet
 as ONE TEAM — a $100 paper wallet that shares its money across
 the testers with the best careful scores, rebalanced every
@@ -2769,6 +2804,146 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     Portfolio card and the Today's half-time fallback lines;
     rounds 7–10 stay landed-but-uneyeballed at phone width,
     stated openly (run 34 verified content at 1920px only).
+
+29. **ROUND 11 LANDED (2026-12-02, user standing approval —
+    "The data empire"):** no candidate registered (registry
+    stays 88 / 86 betting; the sealed spec set is
+    byte-identical before and after, sha256
+    ff7b1993a10ccbee8652537b705d7bc6fc2d8ff19a36d93d2b2c7a1904600b1d;
+    every candidate's forward record identical to the
+    pre-round snapshot after regeneration). **(A) CAPTURE
+    COMPLETENESS SCOREBOARD** — `round11_studies.py` writes
+    `round11_studies.json`; the board carries it as
+    `round11_studies` (board_extras loader, display only).
+    Eight capture types per slip, missing games NAMED.
+    Slip 49 (8 games, graded): lock prices 8/8, sharp pairs
+    8/8, totals projections **0/8** (never frozen at lock —
+    the totals extension is a fills-only carrier whose
+    projections derive from frozen scoring-rate legs at
+    carry time), news blocks **0/8** (availability never
+    captured at its lock), box scores 8/8, props **0/8**
+    (feed verified only 2026-12-02; scoring captures start
+    slip 51), half-time blocks **0/8** (capture built round
+    9, after this slip), closing captures 8/8. Slip 50 (40
+    games, locked, ungraded): lock prices 40/40, sharp pairs
+    **27/40** (missing S50-05, S50-08, S50-10, S50-12,
+    S50-25, S50-30, S50-32, S50-33, S50-36, S50-37, S50-38,
+    S50-39, S50-40 — each NOT_CAPTURED in the lock file),
+    totals projections 36/40 (missing S50-07, S50-10,
+    S50-12, S50-13), news blocks 11/40 (the capture covers
+    NBA games and landed on all 11), box scores 0/40 (written
+    at grading — slip not graded), props 11/40 (the
+    2026-12-02 verification read only), half-time blocks
+    3/40 (S50-02/03/04), closing captures 33/40 (stamped
+    missed S50-05/08/10/12; no receipt on file S50-30/37/39,
+    the hockey games). The round-5 `capture_completeness`
+    board field is untouched; this scoreboard is its
+    proving-era successor. Machinery scope: slips ≥49;
+    **the grading chain gains a step — run
+    `python3 round11_studies.py` after intake and BEFORE the
+    harness run for every future slip.** **(B) CLOSING
+    DATABASE** — `closing_db.py` indexes every price
+    observation on file: **1,707 readings (536 lock + 1,053
+    receipt + 118 ghost) over 536 games and 14 Calgary days
+    (2026-11-12 → 2026-12-02)**; by sport where recorded:
+    basketball 958, soccer 428, hockey 6. Unpriced ghost
+    fixtures (21 of 139) are sightings, never price totals.
+    Receipt sources on file: espn/draftkings 745 CAPTURED
+    lines, pinnacle (fallback) 301, scoreninety 7 — 1,053
+    CAPTURED receipt lines over 41 games. Query helper:
+    `python3 closing_db.py <game_id>` prints the game's
+    whole price story; `--team <text>` searches fixtures.
+    **(C) DATA-QUALITY SWEEP — 0 conflicts, 0 fixes**
+    (`data_quality_report.json`): ledger 616 rows, ids
+    unique, no blank winners, no favourite priced longer
+    than its dog; shared fields agree everywhere checked
+    (totals lines vs ledger, actual totals across scores and
+    totals extensions, split-implied winners vs ledger,
+    slate kickoffs vs lock files — all exact); every
+    extension id is graded or belongs to a locked slip
+    awaiting grading (0 nowhere on record); no duplicate ids
+    inside any extension file. The slip-49 totals extension's
+    projections beside blank ledger columns are NOT a
+    conflict (fills-only carrier, run-26 rule; all 8 values
+    re-derive exactly from their frozen pf/pa legs —
+    verified). **Flagged, not fixed: 27 baseline-era ledger
+    rows carry no recorded lock price** — Korea R16-05,
+    Korea R16-06, BB1-07, BB5-01, BB5-02, BB5-09, BB6-04,
+    BB6-05, BB6-07, BB6-09, BB6-13, BB6-14, S8-02, S9-03,
+    S17-01, S17-02, S17-03, S17-04, S17-05, S20-02, S20-08,
+    S34-06, S34-07, S34-13, S35-19, S35-21, S36-07 — every
+    one inside the 608 registration baseline, none ever
+    scored forward; nothing invented. Rule-12 dispute log
+    reviewed: EMPTY (0 bytes) — no grading disagreement on
+    record. No corrections entries were needed. **(D)
+    CUP-GAME CLOSING GAP — VERDICT: ADOPT the ghost fallback
+    as PROVING RULE 14** (frozen 2026-12-02, before any
+    scoring use; slip 50 still ungraded): where a game has
+    NO recorded sharp closing price, the secondary close is
+    the ghost camera's LAST priced read of that fixture
+    strictly before its recorded kickoff; eligibility needs
+    BOTH witnesses (no closing price on the row AND latest
+    receipt not CAPTURED — a CAPTURED receipt beside a blank
+    row field is an intake gap, never a fallback case). It
+    is our OWN book's price (DraftKings via ESPN): labelled
+    a ghost fallback wherever used, lives ONLY in the lens's
+    separate `ghost_fallback_clv` field, NEVER mixed into
+    sharp closing figures or any closing_record. All 88
+    lenses carry the field (priced 0 everywhere today —
+    correct: slip 49's games all have sharp closes).
+    Founding cases (ghost read 2026-12-02T05:05:18-06:00 =
+    11:05Z, after the 05:51Z lock): S50-05 Ceuta v Cádiz
+    (tip 17:30Z) locked 2.7/2.65/3.35 → ghost 2.6/2.7/3.4,
+    6.41h before tip; S50-08 Almería v Granada (19:00Z)
+    2.05/3.55/3.6 → 2.0/3.6/3.65, 7.91h; S50-10 Cultural
+    Leonesa v Castellón (19:00Z) 4.0/1.9091/3.65 → identical,
+    7.91h; S50-12 Mirandés v Leganés (19:00Z) 2.7/2.7/3.35 →
+    identical, 7.91h. As ghost lock/closing passes land on
+    future days the same frozen rule takes the last pre-tip
+    read; the rule does not change. The permanent-gap
+    alternative was rejected; no second public book feed is
+    verified for these fixtures (round-4 blocker stands).
+    Matcher: `ghost_fallback.py` (normalised team pair,
+    kickoffs within 61 min, priced rows only, strictly
+    pre-tip). **(E) GHOST DEPTH + VAULT-2:** ghost days on
+    file: ONE — 2026-12-02 (139 fixtures, 118 priced, 74
+    with a sharp pair). Missing days: none (first day and
+    today). **Passes not on file for 2026-12-02: lock and
+    closing (only the opening pass ran) — named absent,
+    never back-filled.** Vault-2: **8 fresh graded games of
+    1,000 (492 to the 500 seal)** — graded games only; slip
+    50's 40 move the count the night they grade. **(F) SITE
+    (reflection law):** Proving gains **"The record — how
+    much of every game day we actually kept"** — the newest
+    slip's (Slip 50) completeness bars for all eight capture
+    types with counted-of-total labels, each other slip's
+    shortfalls in one line, the price-file totals line
+    ("1,707 recorded price readings over 536 games across
+    14 days… 139 games filmed, 118 of them with prices"),
+    the never-listed stand-in line ("The games the sharp
+    book never listed: 4 of the newest slip's games…"), the
+    sweep verdict line and the second-vault line ("8 of the
+    1,000… It seals at 500 and opens at 1,000 — never
+    early"). LOOK-6 stamp unchanged; money anchors
+    byte-identical (harness asserts settled −$48.71 /
+    $184.00). Validation: `validation/validate_round11.py`
+    ALL PASS (**39 checks** — scoreboard re-derived from the
+    record independently, database totals re-counted,
+    sweep re-run, Rule-14 eligibility and pre-tip guard
+    asserted, spec-set hash + forward records identical);
+    site harness
+    `validation/site_harness/round11_harness.js` **17/17**
+    on a fresh export (one fix during harnessing: `num()`
+    renders raw digits, so the card gained a local thousands
+    separator — first run failed exactly those 2 checks);
+    self-check PASS on all 7 items incl. the liar test
+    (bridge already on the round-11 board). Slip 50 NOT
+    graded by this build. **REAL-BROWSER CHECK OWED (rounds
+    7–11):** the 390px phone-width overflow check now also
+    covers "The record" card; rounds 7–11 stay
+    landed-but-uneyeballed at phone width, stated openly
+    (jsdom harness + no-fixed-width-over-390px assertion
+    stand in).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

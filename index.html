@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -2979,6 +2979,62 @@ function portfolioHTML(PB){
     }else{
       h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">The bad-month simulator</b> starts once the team wallet has 20 bets of its own — it has '+num(ru.portfolio_bets||0)+'.</p>';
     }
+  }
+  return h+'</div>';
+}
+/* ---------- round-11: the record card (Proving) ----------
+   The data empire made visible: how much of each game day's
+   frozen record actually landed (missing games are named in
+   the programme's own record), the size of the price file,
+   and the second vault's progress. All figures come straight
+   from the board's round-11 studies — nothing typed by hand. */
+function recordHTML(PB){
+  const st=(PB&&PB.round11_studies)||null;
+  if(!st||!st.capture_scoreboard) return "";
+  const big=function(x){ return x==null?"—":String(x).replace(/\B(?=(\d{3})+(?!\d))/g,","); };
+  const LABELS={
+    lock_prices:"The prices we took",
+    sharp_reference_pairs:"The sharp book\u2019s prices at the same moment",
+    totals_projections:"Our score-lean numbers, frozen before the games",
+    news_blocks:"Player news we froze",
+    box_scores:"Player box scores",
+    props:"Player props prices",
+    halftime_blocks:"Half-time snapshots",
+    closing_captures:"Final price checks"
+  };
+  const keys=Object.keys(LABELS);
+  const slips=Object.keys(st.capture_scoreboard).sort();
+  if(!slips.length) return "";
+  const newest=slips[slips.length-1];
+  const sb=st.capture_scoreboard[newest];
+  let h='<div class="card" style="margin-bottom:14px"><b>The record — how much of every game day we actually kept</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">A strategy can only learn from what was written down. For <b style="color:var(--ink)">Slip '+num(sb.slip)+' ('+num(sb.games)+' games'+(sb.graded?', already graded':'')+')</b>, here is how much of the day\u2019s record landed — anything missing is named in the programme\u2019s own record, never just counted:</p>';
+  for(const k of keys){
+    const c=(sb.types||{})[k]; if(!c) continue;
+    const pctv=c.pct==null?0:c.pct;
+    h+='<div class="wrace-row"><div class="wrace-lab"><span class="who">'+esc(LABELS[k])+'</span><span class="num">'+num(c.captured)+' of '+num(c.total)+'</span></div><div class="wrace-track"><div class="wrace-fill full" style="width:'+Math.max(1.5,pctv).toFixed(1)+'%"></div></div></div>';
+  }
+  for(const sk of slips){
+    if(sk===newest) continue;
+    const b=st.capture_scoreboard[sk];
+    const gaps=[];
+    for(const k of keys){ const c=(b.types||{})[k]; if(c&&c.captured<c.total) gaps.push(LABELS[k].toLowerCase()+' '+num(c.captured)+' of '+num(c.total)); }
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Slip '+num(b.slip)+'</b> ('+num(b.games)+' games'+(b.graded?', graded':'')+')'+(gaps.length?(': what did not land — '+esc(gaps.join("; "))+'.'):(': the full record landed.'))+'</p>';
+  }
+  const db=st.closing_database||{};
+  if(db.price_observations){
+    const days=Object.keys(db.days||{}).length;
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">The price file:</b> '+big(db.price_observations)+' recorded price readings over '+big(db.games_with_observations)+' games across '+num(days)+' days — every price we took, every final price check, and the camera\u2019s film of the whole board ('+num(db.ghost_fixtures_filmed||0)+' games filmed, '+num(db.ghost_fixtures_priced||0)+' of them with prices). Any game\u2019s full price story can be pulled from the file on request.</p>';
+  }
+  const fb=(st.ghost_fallback&&st.ghost_fallback.games)||[];
+  if(fb.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The games the sharp book never listed:</b> '+num(fb.length)+' of the newest slip\u2019s games have no final sharp price at all, because that book simply does not carry them. For those, the camera\u2019s last read before the game stands in as a clearly labelled stand-in — it is never mixed into the sharp book\u2019s numbers.</p>';
+  }
+  const dq=st.data_quality||{};
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Checked for bad numbers:</b> '+(dq.conflicts_found?('the sweep found '+num(dq.conflicts_found)+' conflicting values — they are named in the record and fixed only where the record itself proves which value is right.'):('the sweep found no conflicting numbers in the record today — every shared value agrees everywhere it appears.'))+'</p>';
+  const v=st.vault2_progress||{};
+  if(v.fresh_graded_games!=null){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The second vault:</b> '+num(v.fresh_graded_games)+' of the '+big(v.opens_at||1000)+' new games needed are graded. It seals at '+num(v.seals_at||500)+' and opens at '+big(v.opens_at||1000)+' — never early.</p>';
   }
   return h+'</div>';
 }
