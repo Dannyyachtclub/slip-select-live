@@ -5,7 +5,13 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 6:10 PM Calgary (improvement loop run 16 —
+Last updated: 2026-12-01, 6:56 PM Calgary (improvement loop run 17 —
+§8 item 8 / Q1 DONE: probability layer reconnected —
+data_core/proving/calibration.py scores model vs market (Brier /
+log-loss / reliability bands, per scope) and recovers model legs
+from the frozen elo sidecar; slip 49 carries 8/8 model legs
+(S49-04 gap −30.53pp); slip-50 lock-time capture wired in the
+builder note §8. Prior 6:10 PM: run 16 —
 §8 item 7(d) DONE for basketball: the dated official NBA injury
 report is wired via data_core/news_capture_nba.py (75 events over
 8/8 games on the Dec 1 bench, PARTIAL reasoned, 0 problems);
@@ -714,7 +720,24 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    2026-12-01):** restore model_p capture on every intake game; add an
    automatic calibration score (model vs market Brier/log-loss) reported
    per grading cycle. Verified gap: only 14/608 ledger games carry both
-   model_p_fav and market_p_fav.
+   model_p_fav and market_p_fav. **BUILT 2026-12-01 (run 17):**
+   data_core/proving/calibration.py is the automatic score — model leg
+   = ledger model_p_fav, else the ELO FREEZE's canonical expectation
+   (elo_ratings._expected over the slip's frozen sidecar, the
+   sport-general model capture the run-15 repair restored); market leg
+   = market_p_fav, else fav_devig_pct (identity asserted on all 14
+   joint rows). Brier + log-loss + reliability bands per scope
+   (all/baseline/forward), draws excluded, writes
+   proving/calibration_board.json; run it after every grading append
+   alongside proving_harness.py. First scores (context, NOT proof):
+   joint n=14 (badminton only) — model Brier 0.1683 vs market 0.1478;
+   market on all 544 priced no-draw games under-predicts favourites in
+   every band (+2.0 to +11.4pp). Slip 49's model legs recovered 8/8
+   from its frozen sidecar (7 CAPTURED + 1 FALLBACK) — incl. S49-04,
+   model 42.86% vs market 73.39% (−30.53pp, the card's largest
+   model-vs-market gap; Q2's raw material). Slip-50 capture is wired
+   in BUILDER_NOTE_SLIP50.md §8 (builder writes model_p_fav at lock
+   from the sidecar it just froze).
 9. **Q2 — Selectivity candidates (user-approved 2026-12-01):** register
    proving candidates that fire only on top-conviction spots (largest
    model-vs-market gaps / top decile), Confidence-line style; judged
