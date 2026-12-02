@@ -5,19 +5,22 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 8:56 PM Calgary (improvement loop run 19 —
-§8 item 10 / Q3 DONE (mining half): disagreement_mining.py logs every
-cross-king disagreement pattern per slate (disagreement_log.jsonl,
-608/608 games) and aggregates both sides per pattern/sport/pfav band
-(disagreement_board.json); recurrence criteria were fixed BEFORE
-mining (>=30 games + >=30 dissent-priced, dissent ROI >= +10%,
-dissent beats majority by >=10pp, VGDOG family excluded as covered)
-and NO pattern met them — no candidate registered, an honest null.
-Validation: the miner's VGDOG fire set reproduces the harness line on
-608 exactly (43 games, 42 priced, 8-35, −98.30m, −9.36%); slip 49's
-slate logs through the same code path (6 unanimous, 2 single-Regime
-dissents). One majority-side observation pre-registered as the
-hypothesis DRAW-CONSENSUS-4 (§8 item 10) — not a candidate. Prior
+Last updated: 2026-12-01, 9:56 PM Calgary (improvement loop run 20 —
+DRAW-CONSENSUS-4 REGISTERED as the Forward Proving Loop's 12th frozen
+candidate: bet the draw iff at least 4 of the five sitting kings pick
+draw (mechanism pre-registered as a hypothesis in run 19, before any
+forward test); new harness scorer draw_consensus validated EXACT
+against an independent log-derived path — on the 608 it fires on
+exactly the 133 soccer games of the pre-registered slice (44W-89L,
+priced 133, +969.65m, +29.16% on the draw side, fitted/graduated
+context only) and zero times on basketball, so it cannot fire on
+slip 49 and its forward record starts with the first fresh
+soccer-bearing slate; board now 12 active, all-zero, the existing
+11 candidates' specs/records verified unchanged. Slip 49 was NOT
+graded this run — S49-08 tips 10:00 PM Calgary and S49-07 was still
+in progress; grading stays the next run's §1b priority. Prior
+8:56 PM: run 19 —
+Prior
 7:56 PM: run 18 —
 §8 item 9 / Q2 DONE: SELECT-GAP10 + SELECT-GAP20 registered as the
 Forward Proving Loop's 10th and 11th frozen candidates, timed while
@@ -386,6 +389,25 @@ a live dashboard (PWA) the user follows on mobile.
   signal is majority-side: four kings on draw with Vanguard alone
   dissenting (133 soccer games, draw side +29.16%) — pre-registered
   as hypothesis DRAW-CONSENSUS-4 in §8 item 10, not registered.
+- **DRAW-CONSENSUS-4 REGISTERED as a proving candidate (2026-12-01,
+  improvement loop run 20; §8 item 10; forward record starts at ZERO):**
+  the run-19 pre-registered hypothesis is now the Forward Proving
+  Loop's 12th candidate (`draw-consensus-4`, family
+  `draw-consensus-majority`, per-sport judged). Frozen rule: bet the
+  draw (flat 25m, recorded draw price) iff at least four of the five
+  sitting kings pick draw (specs pinned exactly as in the
+  vgdog-homefav candidate — the configuration the Q3 miner used);
+  otherwise no pick. New harness scorer `draw_consensus`; validation
+  (data_core/proving/validation/validate_draw_consensus.py) reproduces
+  the pre-registered 608 line EXACTLY through an independent
+  log-derived path (133 fires, all soccer, 44W-89L, priced 133,
+  +969.65m, +29.16%) and zero fires on the 608's 378 basketball
+  games. **Honest context, on the candidate's record: the +29.16% is
+  fitted/graduated population context, NOT forward proof; the rule
+  cannot fire on basketball slip 49 — its forward record starts with
+  the first fresh soccer-bearing slate.** The original eleven
+  candidates' specs/records are verified unchanged; the board is
+  honestly all-zero with 12 active candidates.
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -832,6 +854,10 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     register it as a proving candidate with its own scorer +
     validation (the VGDOG run-10 → run-11 pattern), judged per
     sport on fresh games only (it cannot fire on basketball slip 49).
+    **REGISTERED 2026-12-01 (run 20): DRAW-CONSENSUS-4 is the proving
+    loop's 12th frozen candidate (scorer `draw_consensus`, validated
+    exact against an independent log-derived path — §4); its forward
+    record starts with the first fresh soccer-bearing slate.**
 11. **Q4 — Loss Autopsy reconnection (user-approved 2026-12-01):**
     classify every graded loss (stale price / missed injury / model
     error / variance); counts steer which fix comes next.
