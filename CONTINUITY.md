@@ -5,7 +5,20 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 7:56 PM Calgary (improvement loop run 18 —
+Last updated: 2026-12-01, 8:56 PM Calgary (improvement loop run 19 —
+§8 item 10 / Q3 DONE (mining half): disagreement_mining.py logs every
+cross-king disagreement pattern per slate (disagreement_log.jsonl,
+608/608 games) and aggregates both sides per pattern/sport/pfav band
+(disagreement_board.json); recurrence criteria were fixed BEFORE
+mining (>=30 games + >=30 dissent-priced, dissent ROI >= +10%,
+dissent beats majority by >=10pp, VGDOG family excluded as covered)
+and NO pattern met them — no candidate registered, an honest null.
+Validation: the miner's VGDOG fire set reproduces the harness line on
+608 exactly (43 games, 42 priced, 8-35, −98.30m, −9.36%); slip 49's
+slate logs through the same code path (6 unanimous, 2 single-Regime
+dissents). One majority-side observation pre-registered as the
+hypothesis DRAW-CONSENSUS-4 (§8 item 10) — not a candidate. Prior
+7:56 PM: run 18 —
 §8 item 9 / Q2 DONE: SELECT-GAP10 + SELECT-GAP20 registered as the
 Forward Proving Loop's 10th and 11th frozen candidates, timed while
 slip 49 was still ungraded so slip 49 counts for both — bet the side
@@ -362,6 +375,17 @@ a live dashboard (PWA) the user follows on mobile.
   context: on the tiny historical joint set (n=14) the market
   outscored this model family (Brier 0.1478 vs 0.1683) — forward
   scoring on slip 49+ is the only judge; nothing crowned or adopted.
+- **Disagreement mining (2026-12-01, improvement loop run 19; Q3,
+  §8 item 10; historical population — NOT forward proof):** every
+  cross-king disagreement pattern on the 608 is now logged per game
+  (data_core/proving/disagreement_log.jsonl) and aggregated both
+  sides (disagreement_board.json). Under recurrence criteria fixed
+  before mining, NO dissent pattern is candidate-worthy — the only
+  >=30-game dissents (Vanguard alone vs draw majorities, n=67/66)
+  are negative for the dissenter (−7.73% / −5.57%). The one strong
+  signal is majority-side: four kings on draw with Vanguard alone
+  dissenting (133 soccer games, draw side +29.16%) — pre-registered
+  as hypothesis DRAW-CONSENSUS-4 in §8 item 10, not registered.
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -782,7 +806,32 @@ court_state.json. Rolling-double goal recorded in §1/§4.
 10. **Q3 — Disagreement mining (user-approved 2026-12-01):** log every
     cross-king disagreement pattern per slate (who dissented, sport,
     market, price band); pre-register recurring patterns as proving
-    candidates.
+    candidates. **MINING BUILT 2026-12-01 (run 19):**
+    data_core/proving/disagreement_mining.py — per-game log
+    (disagreement_log.jsonl) + aggregates (disagreement_board.json)
+    over the 608 population: unanimous 290; the only patterns at
+    >=30 games are Vanguard's two lone dissents vs draw majorities
+    (fav n=67, dissent ROI −7.73%; dog n=66, −5.57% — both NEGATIVE
+    for the dissenter). Recurrence criteria fixed before mining
+    (>=30 games + >=30 dissent-priced, dissent ROI >= +10%, dissent
+    beats majority by >=10pp, VGDOG-HOMEFAV family excluded as
+    covered, draw-side dissent not registrable): **NO pattern met
+    them — no candidate registered (honest null).** Smaller positive
+    dissents (Legacy lone dog vs fav +19.23%, n=13; Legacy+Vanguard
+    minority dog +87.50%, n=12, covered) sit below the n>=30 floor
+    and stay logged-only. **Pre-registered hypothesis
+    DRAW-CONSENSUS-4 (mechanism written 2026-12-01 run 19, BEFORE
+    any forward test; an observation, NOT a registered candidate):**
+    bet the draw at the recorded draw price, flat 25m, iff at least
+    four of the five sitting kings pick draw. Historical context
+    (fitted/graduated, NOT proof): the 133 games where the four
+    non-Vanguard kings all picked draw and Vanguard alone dissented
+    (all soccer) scored 44W-89L, +969.65m, **+29.16%** on the draw
+    side. Its strength is on the MAJORITY side, so it did not and
+    could not pass run 19's dissent-side criteria; a future run may
+    register it as a proving candidate with its own scorer +
+    validation (the VGDOG run-10 → run-11 pattern), judged per
+    sport on fresh games only (it cannot fire on basketball slip 49).
 11. **Q4 — Loss Autopsy reconnection (user-approved 2026-12-01):**
     classify every graded loss (stale price / missed injury / model
     error / variance); counts steer which fix comes next.
