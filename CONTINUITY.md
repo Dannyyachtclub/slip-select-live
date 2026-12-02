@@ -5,7 +5,11 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 5:06 PM Calgary (improvement loop run 15 —
+Last updated: 2026-12-01, 6:10 PM Calgary (improvement loop run 16 —
+§8 item 7(d) DONE for basketball: the dated official NBA injury
+report is wired via data_core/news_capture_nba.py (75 events over
+8/8 games on the Dec 1 bench, PARTIAL reasoned, 0 problems);
+slip 49 not back-filled. Prior 5:06 PM: run 15 —
 §8 item 7(c) DONE: elo_freeze crash repaired at its root (slim
 slips 45–48 froze no favourite marker; fav_side_of + slim-lock
 winner parsing cross-validated 65/65, zero regression on slips
@@ -685,7 +689,27 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    lock, handicap honestly SILENT 8/8). Evidence: goal
    hidden_files/freeze_repair_run15_2026-12-01.json; (d) wire a
    dated injury/availability source for the news freeze —
-   the last honestly-unwired block.
+   DONE 2026-12-01 (run 16) for basketball: the league's official
+   injury report (dated PDFs on ak-static.cms.nba.com, indexed at
+   official.nba.com, each edition stamped as-of) is the wired
+   source, and data_core/news_capture_nba.py converts a saved
+   lock-time read of it into filed availability_news blocks
+   (status mapping written before first use: Out→OUT,
+   Doubtful→DOUBTFUL, Questionable→DOUBTFUL with the verbatim
+   official status preserved; Probable/Available excluded and
+   counted; explicit team-alias table — official "LA Clippers"
+   vs builder "Los Angeles Clippers"; post-tip reports refused
+   by name). Bench on a COPY of slip 49 with the real Dec 1
+   5:30 PM ET edition (84 rows): 75 events over 8/8 games, 0
+   foreign rows, news_freeze_step derives PARTIAL on all 8
+   (price legs reasoned-missing — the news-moment pair was not
+   observed; the lock pair is never substituted), 0 problems.
+   Slip 49 itself was NOT back-filled (its games had tipped;
+   back-fill is forbidden) — the wiring is live from slip 50's
+   builder. Other sports' dated sources remain unwired,
+   honestly. Evidence: goal hidden_files/
+   news_capture_run16_2026-12-01.json; report rows saved at
+   data_core/news_report_2026-12-01_1730ET.json.
 8. **Q1 — Probability-layer reconnection + calibration (user-approved
    2026-12-01):** restore model_p capture on every intake game; add an
    automatic calibration score (model vs market Brier/log-loss) reported
