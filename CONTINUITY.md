@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 12:56 AM Calgary (improvement loop run 23 —
+Last updated: 2026-12-02, 1:56 AM Calgary (improvement loop run 24 —
+Q4 LOSS AUTOPSY RECONNECTED on the forward scope (§8 item 11):
+data_core/proving/loss_autopsy.py classifies every priced losing
+pick by the six headline lines (five king candidates + FORWARD-1)
+on fresh games only, from frozen fields, priority stale_price
+(≥3.0pp close move against the pick — the SHARP pair's registered
+bar) > missed_injury (recorded absence on the pick side) >
+model_error (model priced the pick side ≥10pp above market — the
+SELECT-GAP10 bar) > variance; no testable evidence = unclassified,
+never guessed. Named metric (§8 item 20): classification coverage
+0% → 8.0% — of slip 49's 25 forward losses (kings 4 each,
+FORWARD-1 5; counts cross-check the board exactly), 2 are
+stale_price (Regime on S49-01, −5.78pp against its favourite;
+FORWARD-1 on S49-03, +4.88pp against its dog), 0 model_error,
+0 missed_injury (UNTESTABLE on slip 49 — availability was
+NOT_CAPTURED at its lock; the cause becomes testable from slip 50,
+whose news extension is frozen), 23 variance. Notable honest read:
+on S49-04 the model priced the DOG +30.53pp over the market and
+the dog won — the kings' favourite loss there is not model error,
+the model was right and unheeded. Selftest PASS, idempotent,
+measurement only. Slip 50 grading stays the next §1b act once its
+Dec 2 games are final. Prior
+12:56 AM: run 23 —
 SLIP 49 GRADED — THE PROVING BOARD'S FIRST FRESH GAMES (§4): all 8
 games final, winners + actual totals from two independent dated
 sources per game agreeing exactly; intake_slip49.py --append passed
@@ -1323,6 +1345,23 @@ court_state.json. Rolling-double goal recorded in §1/§4.
 11. **Q4 — Loss Autopsy reconnection (user-approved 2026-12-01):**
     classify every graded loss (stale price / missed injury / model
     error / variance); counts steer which fix comes next.
+    **RECONNECTED 2026-12-02 (run 24) on the forward scope:**
+    data_core/proving/loss_autopsy.py → autopsy_board.json, run
+    after every grading event alongside proving_harness.py +
+    calibration.py. Six headline lines (five king candidates +
+    FORWARD-1), fresh games only, frozen fields only; bars reused
+    from registered candidates (stale ≥3.0pp against the pick =
+    SHARP bar; model_error ≥10pp model-over-market on the pick
+    side = SELECT-GAP10 bar); missed_injury needs a recorded
+    absence on the pick side and is UNTESTABLE where availability
+    was not captured (slip 49) — never guessed. First cycle
+    (slip 49): 25 losses, 2 stale_price, 0 model_error,
+    0 missed_injury (untestable), 23 variance; coverage 8.0%.
+    Steering read: no model-error or injury fix is indicated by
+    the first cycle; the stale-price pair is already covered by
+    the registered SHARP candidates, so the counts steer the next
+    fix only when a cause recurs across cycles — a single cycle
+    of 8 games changes no rule.
 12. **Q5 — Staking policy (user-approved 2026-12-01; LAST, gated on
     proof):** fractional Kelly only on a forward-proven challenger;
     flat 25m remains the scoreboard forever.
