@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 5:56 AM Calgary (improvement loop run 28 —
+Last updated: 2026-12-02, 6:56 AM Calgary (improvement loop run 29 —
+MARGIN-ELO SHADOW SCORER BUILT (§8 item 19 #13): plain summary:
+we now keep a second set of team ratings that learns from how much
+each team won by, not just whether it won, and we check which set
+guesses game winners better — on new games only. Named metric
+(§8 item 20): forward games shadow-scored by the margin-Elo pair —
+0 → 8/8 (all of slip 49, the only graded games carrying a score
+split). data_core/proving/margin_elo.py runs two paired walks from
+the first forward slip's frozen ratings (identical expectation and
+K=20; the margin walk scales each update by min(3, ln(1+|margin|)),
+draws ×1.0; updates batch per slip so no game feeds a slate-mate).
+Cross-check: its v1 walk reproduces the Q1 calibration layer's
+forward model score on slip 49 EXACTLY (Brier 0.2622, log-loss
+0.7181; market 0.3154 on the same 8) — the pair starts from truly
+identical predictions, so on one scored slip the delta is 0.0 BY
+CONSTRUCTION, stated on the board (margin_elo_board.json) before
+anyone reads it as evidence; the walks can only diverge once slip
+50 grades (48 fresh games with splits). Selftest PASS (multiplier
+values, per-slip batching, divergence direction); self-check after:
+PASS on all 7 items. Measurement only — no live model change;
+promotion stays a court act after a forward calibration win.
+Slip 50 grading stays the next §1b act once its Dec 2 games are
+final. Prior 5:56 AM: run 28 —
 FINAL-SCORE SPLITS REQUIRED AT GRADING + A GRADING CRASH FIXED
 BEFORE SLIP 50 (§8 item 19 #13): plain summary: tonight's grading
 can no longer lose each game's home/away score split, and the
@@ -1594,9 +1616,17 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       score split at append and writes
       proving/slip50_scores_extension.csv; slip 49's split was
       emitted as proving/slip49_scores_extension.csv (8/8, from its
-      recorded scores file). Remaining: build the margin-Elo shadow
-      scorer itself and run it on forward games only once slip 50
-      grades (48 fresh games with splits).
+      recorded scores file). **SCORER BUILT 2026-12-02 (run 29):**
+      data_core/proving/margin_elo.py (paired v1 / margin walks,
+      mechanism + parameters frozen in its docstring; board at
+      proving/margin_elo_board.json) shadow-scores slip 49's 8/8
+      forward games — v1 walk Brier 0.2622 exactly matching the Q1
+      calibration layer, delta 0.0 by construction on the first
+      scored slip. Remaining: re-run it after every grading event
+      (alongside the harness + calibration.py); the first real
+      comparison lands when slip 50 grades (48 fresh games with
+      splits). A changed parameter is a NEW hypothesis, never an
+      in-place edit.
     - **#16 pace-adjusted totals** — needs per-team pace and
       defensive-rating fields frozen at lock. Specified capture:
       pace (possessions/48) + def_rating for both teams, from the
