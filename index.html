@@ -8,7 +8,7 @@
 :root{
   --bg:#05070d; --bg2:#080a13; --surface:#0b0e19; --surface2:#101527; --inset:#070912;
   --line:#262c47; --line-soft:#1a1f36; --line-faint:#12162a;
-  --ink:#f4efe3; --mut:#a7adc0; --dim:#6f7690;
+  --ink:#f4efe3; --mut:#a7adc0; --dim:#8a91ab; /* contrast pass 2026-12-02: was #6f7690 (~4.5:1 on --bg); #8a91ab is ~6:1 */
   --gold:#c8a24a; --gold-hi:#eed188;
   --pos:#43c98a; --neg:#e46565; --amb:#e0a44e; --cyan:#72c7dc; --vio:#a48fe0;
   --serif:Georgia,"Times New Roman",serif;
@@ -342,6 +342,38 @@ h2.sec{background:linear-gradient(90deg,#fff,#9fc2ff);-webkit-background-clip:te
 .cc-livelab{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--cc-grn)}
 .cc-scoreline{font-weight:800;font-size:15px}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+/* ===== ROUND2-2026-12-02: weather badge, graveyard, slate-risk gauge,
+   morning card, since-yesterday strip =====
+   Contrast pass (#34): --dim was #6f7690 on #05070d (~4.5:1, borderline
+   for the small labels it carries); --dim is now #8a91ab (~6:1).
+   --mut (#a7adc0, ~8:1) unchanged. All animation on this page honours
+   prefers-reduced-motion (global reduce rule above + RM checks in
+   the ticker/burst code). */
+.wx-badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.1em;border:1px solid var(--line)}
+.wx-badge .wx-sub{font-weight:600;letter-spacing:.02em;color:var(--mut);text-transform:none}
+.wx-dog{background:rgba(224,164,78,.13);border-color:#8a6420;color:#e8b45a}
+.wx-fav{background:rgba(67,201,138,.12);border-color:#1d7a52;color:var(--pos)}
+.wx-neu{background:var(--surface2);color:var(--mut)}
+.tomb{border:1px solid var(--line);border-top:4px solid #3a4160;border-radius:12px;padding:14px;background:var(--surface)}
+.tomb h3{margin:0 0 2px;font-size:1rem}
+.tomb .died{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.tomb .cause{font-size:.92rem;color:var(--mut);margin-top:8px}
+.tomb .rec{font-size:.9rem;margin-top:6px}
+.riskgauge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;background:var(--surface)}
+.riskgauge .rg-dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.riskgauge.g .rg-dot{background:var(--pos)} .riskgauge.a .rg-dot{background:var(--amb)} .riskgauge.r .rg-dot{background:var(--neg)}
+.riskgauge .rg-t{font-weight:800;letter-spacing:.04em}
+.riskgauge .rg-s{color:var(--mut);font-size:.9rem}
+.morning{border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:linear-gradient(120deg,rgba(200,162,74,.10),rgba(200,162,74,.02))}
+.morning .mo-t{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--gold-hi);text-transform:uppercase}
+.morning .mo-grid{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+.morning .mo-cell .mo-v{font-size:1.05rem;font-weight:800}
+.morning .mo-cell .mo-l{font-size:.8rem;color:var(--mut)}
+.since{border:1px solid var(--line-soft);border-radius:12px;padding:10px 14px;margin:0 0 16px;background:var(--surface)}
+.since .si-t{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.since .si-row{font-size:.92rem;padding:3px 0;border-bottom:1px solid var(--line-faint)}
+.since .si-row:last-child{border-bottom:0}
+.since .si-at{color:var(--dim);font-size:.82rem;margin-right:8px}
 </style>
 <!-- VIZ-UPGRADE-2026-12-02: scrollable tab bar + bankroll chart + fitted ROI bars + sports donut + proving race lanes + live margins + count-ups -->
 </head>
@@ -373,6 +405,7 @@ h2.sec{background:linear-gradient(90deg,#fff,#9fc2ff);-webkit-background-clip:te
   <button class="tabbtn" data-tabbtn="bets" aria-selected="false" onclick="showTab('bets')">Bets</button>
   <button class="tabbtn" data-tabbtn="sports" aria-selected="false" onclick="showTab('sports')">Sports</button>
   <button class="tabbtn" data-tabbtn="vault" aria-selected="false" onclick="showTab('vault')">Vault</button>
+  <button class="tabbtn" data-tabbtn="graveyard" aria-selected="false" onclick="showTab('graveyard')">Graveyard</button>
   <button class="tabbtn" data-tabbtn="activity" aria-selected="false" onclick="showTab('activity')">Activity</button>
   <button class="tabbtn" id="tabbtn-history" data-tabbtn="history" aria-selected="false" style="display:none" onclick="showTab('history')">History</button>
   <button class="tabbtn" data-tabbtn="more" aria-selected="false" onclick="showTab('more')">More</button>
@@ -424,15 +457,60 @@ function provingHTML(){
   for(const c of PB.candidates){
     const fr=c.forward_record||{};
     const chips=["Basketball","Soccer","Tennis","Badminton","Handball","Hockey"].map(s=>'<span class="cc-chip">'+s+' · '+(((c.by_sport||{})[s.toLowerCase()]||{}).priced||0)+'</span>').join("");
+    /* Fighter-profile extras (round-2 #26): the bar above is the
+       milestone track; the text below names the next verdict. The
+       harness cannot yet supply per-game W/L sequences, so form
+       dots are NOT faked — the milestone bar + text carry it.
+       Round-2 board fields (lb_roi_pct, calibration_err, starved,
+       circuit_breaker, wallet.at_risk) render only when the board
+       carries them. */
+    const priced=fr.priced||0;
+    const mile = priced<60 ? ((60-priced)+' games to the kill-line verdict (60 priced)')
+      : (priced<100 ? ((100-priced)+' games to challenger verdict (100 priced)')
+      : 'at challenger distance — verdict territory');
+    let badges='';
+    if(c.starved) badges+='<span class="cc-badge" style="background:#3a2a10;color:#e8b45a;border-color:#8a6420">STARVED — no fires in 200+ fresh games</span>';
+    if(c.circuit_breaker) badges+='<span class="cc-badge" style="background:#3a1414;color:#ff8f8f;border-color:#7d2727">CIRCUIT-BREAKER — wallet ≤ 60% of peak</span>';
+    if(c.wallet&&c.wallet.at_risk) badges+='<span class="cc-badge" style="background:#3a1414;color:#ff8f8f;border-color:#7d2727">WALLET AT RISK — under $50</span>';
+    let extra='';
+    if(typeof c.lb_roi_pct==="number") extra+=' · LB-ROI '+num(c.lb_roi_pct)+'%';
+    if(typeof c.calibration_err==="number") extra+=' · calibration err '+num(c.calibration_err);
     h+='<article class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+esc(String(c.id).replace(/-/g," ").toUpperCase())+'</h3><span class="cc-chip">'+esc(c.judging||"")+'</span></div>'
       +'<p class="mut" style="font-size:12.5px">'+esc(c.court||"Standalone rule")+' · '+esc(c.family||"")+' · status '+esc(c.status||"")+'</p>'
       +'<div class="cc-bar"><div class="cc-fill" style="width:'+Math.min(100,(fr.priced||0))+'%"></div><i class="cc-mark" style="left:60%"></i><i class="cc-mark chal" style="left:99%"></i></div>'
       +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' fresh priced</span><span>60 kill</span><span>100 challenger</span></div>'
-      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'ROI — until fresh games grade':'ROI '+num(fr.roi_pct)+'%')+'</p>'
+      +'<p style="font-size:12.5px;font-weight:700;margin:4px 0 0">Next milestone: '+esc(mile)+'</p>'
+      +'<p class="mut" style="font-size:12.5px">Forward: '+num(fr.W||0)+'W–'+num(fr.L||0)+'L · PnL '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'ROI — until fresh games grade':'ROI '+num(fr.roi_pct)+'%')+extra+'</p>'
       +'<p class="mut" style="font-size:12.5px">Paper wallet <span class="num">'+usd(walletOf(fr.pnl_m))+'</span> — started at $100.00, $5.00 a bet</p>'
+      +(badges?'<div class="cc-badges">'+badges+'</div>':'')
       +'<div class="cc-chips">'+chips+'</div></article>';
   }
   return h+'</div>'+(PB_LIVE?'<div class="cc-await">Live feed: this board is embedded in status.json (board generated '+esc(PB.generated_at||"")+' · refreshes with every export). Forward records only — fitted king numbers never appear on this board.</div>':'<div class="cc-await">Awaiting feed: the proving board is a snapshot baked at build time ('+esc(PROVING.generated_at||"")+' — it is not yet a field inside status.json, so this tab updates only when the page is rebuilt. Exporter gap, listed in the overseer note.</div>');
+}
+/* The Graveyard (round-2 #27): killed candidates and refuted
+   families with their causes of death, from status.graveyard
+   (exporter-embedded from proving/graveyard.json). Proof the desk
+   actually kills things. Absent feed = honest empty state. */
+function graveyardHTML(){
+  let h='<h2 class="sec">The Graveyard</h2><p class="sec-sub">Every killed candidate and refuted family, buried with its cause of death. A mechanism buried here is never re-registered in a new hat — new candidates must pass a graveyard check first.</p>';
+  const entries=(S&&S.graveyard&&S.graveyard.entries)||[];
+  if(!entries.length){
+    return h+'<div class="card"><div class="mut">No graveyard feed in this export yet — nothing invented to fill the plot.</div></div>';
+  }
+  h+='<div class="cc-grid">';
+  for(const e of entries){
+    const rec=e.record_at_death||{};
+    let recLine='';
+    if(rec.set) recLine+=esc(rec.set);
+    if(typeof rec.roi_pct==="number") recLine+=(recLine?' · ':'')+'ROI '+num(rec.roi_pct)+'%';
+    if(rec.note) recLine+=(recLine?' · ':'')+esc(rec.note);
+    h+='<article class="tomb"><div class="died">✝ Died '+esc(e.died_on||'')+'</div>'
+      +'<h3>'+esc(e.name||e.id||'')+'</h3>'
+      +(e.family?'<div class="mut" style="font-size:12.5px">'+esc(e.family)+'</div>':'')
+      +(recLine?'<div class="rec">'+recLine+'</div>':'')
+      +'<div class="cause">'+esc(e.cause_of_death||'')+'</div></article>';
+  }
+  return h+'</div>';
 }
 function sportsHTML(){
   const LIVE_SPORTS=(typeof S!=="undefined" && S && S.sports && S.sports.length)?S.sports:null;
@@ -476,16 +554,21 @@ function ccBurst(big){
     if(frames<110) requestAnimationFrame(anim); else ctx.clearRect(0,0,cv.width,cv.height);
   })();
 }
+/* CELEBRATION GATE (round-2 #32): bursts fire ONLY on forward
+   milestones present in the proving data — a challenger crowned on
+   the proving board, or a candidate reaching 100+ fresh priced
+   games. Fitted numbers, ordinary game wins and page loads NEVER
+   fire a burst: the celebration policy is the honesty policy.
+   (Earlier builds bursted on load and on a hero-slip win; both
+   triggers were removed by this gate.) */
 setInterval(function(){
   try{
-    if(typeof S==="undefined" || !S || !S.hero) return;
-    if(!CC_FX.fired){ CC_FX.fired=true; ccBurst(false); }
-    if(!CC_FX.winFired){
-      const slip=(S.slips||[]).find(x=>x.number===S.hero.slip);
-      const games=(slip&&slip.games_list)||[];
-      const won=games.some(g=>g.outcome==="WON"||g.display_state==="final_won") || (S.bets||[]).some(b=>b.slip===S.hero.slip && b.result==="WON");
-      if(won){ CC_FX.winFired=true; ccBurst(true); }
-    }
+    if(typeof S==="undefined" || !S || !S.proving) return;
+    if(CC_FX.winFired) return;
+    const pb=S.proving;
+    const milestone = !!pb.challenger
+      || (pb.candidates||[]).some(c=>((c.forward_record||{}).priced||0)>=100);
+    if(milestone){ CC_FX.winFired=true; ccBurst(true); }
   }catch(e){}
 }, 1500);
 </script>
@@ -593,13 +676,45 @@ function bannerHTML(){
       +'<div class="bk-nm">'+esc(k.court)+'</div>'
       +(k.grand_king?'<div class="bk-grand">GRAND KING</div>':"")
       +chip+'</div>';
-  }).join("");
+  }).join("")+weatherBadgeHTML();
+}
+/* Market weather (round-2 #25): the proving board's trailing-100
+   favourite-ROI tag, shown only when the board carries it — absent
+   data, no badge (never invented). */
+function weatherBadgeHTML(){
+  const w=(S&&S.proving&&S.proving.market_weather)||null;
+  if(!w||!w.tag) return "";
+  const cls=w.tag==="DOG WEATHER"?"wx-dog":(w.tag==="FAVOURITE WEATHER"?"wx-fav":"wx-neu");
+  const sub=(typeof w.trailing_fav_roi_pct==="number")?('trailing 100 favourites '+num(w.trailing_fav_roi_pct)+'% ROI'):'';
+  return '<div style="grid-column:1/-1"><span class="wx-badge '+cls+'">MARKET WEATHER · '+esc(w.tag)+(sub?' <span class="wx-sub">'+esc(sub)+'</span>':'')+'</span></div>';
 }
 
 /* ---------- ticker: real figures only, slow glide, drag to move ---------- */
 function tickerGroup(){
   if(hasEra2()) return ticker2Group();
   return tickerLegacyGroup();
+}
+/* Live CLV strip (round-2 #28): closing-line results for the hero
+   slip as receipts land, from the per-game clv blocks already in
+   status.json — locked price -> latest captured price; a shortened
+   price (latest < locked) means the pick beat the close. No clv
+   blocks, no items (never invented). */
+function clvTickerItems(){
+  try{
+    if(!S||!S.hero) return [];
+    const slip=(S.slips||[]).find(x=>x.number===S.hero.slip);
+    const gl=(slip&&slip.games_list)||[];
+    const items=[];
+    for(const g of gl){
+      const c=g.clv||{};
+      if(c.pick_locked_price!=null&&c.pick_latest_price!=null&&c.captures>=2){
+        const beat=c.pick_latest_price<c.pick_locked_price;
+        items.push('CLV · '+esc(g.game||g.game_id||'')+' — locked '+num(c.pick_locked_price)+' → '+num(c.pick_latest_price)+' '+(beat?'<span class="num" style="color:var(--pos)">✓ beat the close</span>':'<span class="num" style="color:var(--neg)">✗ drifted</span>'));
+        if(items.length>=6) break;
+      }
+    }
+    return items;
+  }catch(e){ return []; }
 }
 /* ERA 2 strip (site reset 2026-11-26): the fresh era only, in
    dollars — chosen bets first, then each king's Era 2 line. No
@@ -622,6 +737,7 @@ function ticker2Group(){
   }
   const graded=Array.isArray(e.graded_slips)?e.graded_slips.length:0;
   items.push('Era 2 slips graded <span class="num">'+num(graded)+'</span>');
+  for(const ci of clvTickerItems()) items.push(ci);
   return items.map(i=>'<span class="tick-item">'+i+'</span>').join('<span class="tick-dot">&bull;</span>')+'<span class="tick-dot">&bull;</span>';
 }
 function tickerLegacyGroup(){
@@ -649,6 +765,7 @@ function tickerLegacyGroup(){
   }
   items.push('Live games graded <span class="num">'+num(f.games)+'</span>');
   items.push('Vault <span class="num">'+num(v.count)+' games</span>');
+  for(const ci of clvTickerItems()) items.push(ci);
   return items.map(i=>'<span class="tick-item">'+i+'</span>').join('<span class="tick-dot">&bull;</span>')+'<span class="tick-dot">&bull;</span>';
 }
 let tickPos=0, tickHalf=0, tickDrag=null, tickStarted=false;
@@ -757,6 +874,53 @@ function todayHTML(){
     +(pend.length?("Slip #"+pend.map(esc).join(" and #")+" — locked, waiting to grade."):"No slip is waiting to grade right now.")
     +'</div><div class="mut" style="margin-top:4px">When the next locked slip\u2019s games reach this page, every game shows here with its king picks and a ticking countdown to its tip.</div></div>';
   return h;
+}
+
+/* Morning card (round-2 #33): the 10-second glance — today's
+   slate size + first tip (Calgary), the top confidence pick, and
+   the wallet top-3. All from fields already in status.json;
+   anything absent is omitted, never invented. */
+function morningCardHTML(){
+  const cells=[];
+  const slip=(S.hero&&(S.slips||[]).find(x=>x.number===S.hero.slip))||null;
+  if(slip&&slip.games_list&&slip.games_list.length){
+    const tips=slip.games_list.map(g=>g.tip_at).filter(Boolean).sort();
+    cells.push('<div class="mo-cell"><div class="mo-v">Slip #'+num(slip.number)+' · '+num(slip.games_list.length)+' games</div><div class="mo-l">Today\u2019s slate'+(tips.length?' · first tip '+esc(ccTime(tips[0]))+' Calgary':'')+'</div></div>');
+  }
+  const gp=(S.hero&&S.hero.grand_pick)||null;
+  if(gp&&gp.pick){
+    cells.push('<div class="mo-cell"><div class="mo-v">'+esc(gp.pick)+' <span class="num" style="color:var(--cc-acc)">@ '+num(gp.price)+'</span></div><div class="mo-l">Top confidence — the Grand Pick'+(gp.game?' · '+esc(gp.game):'')+'</div></div>');
+  }
+  const e2=(S.forward&&S.forward.era2)||null;
+  if(e2){
+    const rows=[];
+    if(e2.chosen_bets) rows.push({name:'The Desk',u:e2Usd(e2.chosen_bets)});
+    for(const k of (e2.kings||[])) rows.push({name:k.court,u:e2Usd(k)});
+    rows.sort((a,b)=>b.u.bal-a.u.bal);
+    const top=rows.slice(0,3).map((r,i)=>(i+1)+'. '+esc(r.name)+' '+usd(r.u.bal)).join(' · ');
+    if(top) cells.push('<div class="mo-cell"><div class="mo-v" style="font-size:.95rem">'+top+'</div><div class="mo-l">Wallet standings — top 3 of $100 starts</div></div>');
+  }
+  if(!cells.length) return '';
+  return '<div class="morning"><div class="mo-t">This morning at the desk</div><div class="mo-grid">'+cells.join('')+'</div></div>';
+}
+/* Since yesterday (round-2 #31): the latest events from the
+   exporter's events stream inside the last 24 hours — new grades,
+   captures and desk activity as recorded. (King record deltas are
+   not derivable from a single status.json and are not claimed.) */
+function sinceYesterdayHTML(){
+  const evs=(S&&S.events)||[];
+  if(!evs.length) return '';
+  const now=Date.now();
+  const recent=evs.filter(e=>{
+    const t=new Date(e.at||'').getTime();
+    return !isNaN(t)&&(now-t)<=24*3600*1000&&(now-t)>=-3600*1000;
+  }).slice(-6).reverse();
+  if(!recent.length) return '<div class="since"><div class="si-t">Since yesterday</div><div class="si-row">No recorded events in the last 24 hours.</div></div>';
+  let h='<div class="since"><div class="si-t">Since yesterday — latest recorded events</div>';
+  for(const e of recent){
+    h+='<div class="si-row"><span class="si-at">'+esc(ccTime(e.at))+'</span>'+esc(e.title||'')+(e.detail?' <span class="mut">— '+esc(e.detail)+'</span>':'')+'</div>';
+  }
+  return h+'</div>';
 }
 
 /* ---------- 1. top summary: settled P&L only ---------- */
@@ -1657,6 +1821,17 @@ function todaySlipHTML(){
   let dstr="";
   if(slip.date){ const dd=new Date(slip.date+"T12:00:00"); if(!isNaN(dd)) dstr=dd.toLocaleDateString("en-CA",{timeZone:"America/Edmonton",weekday:"long",month:"long",day:"numeric",year:"numeric"}); }
   let h=HEAD+'<p class="sec-sub">Slip #'+num(slip.number)+(dstr?(" · "+esc(dstr)):"")+' · '+esc(slip.status||"")+' · '+gl.length+' games — '+esc(sportLine)+'. The system\u2019s card for the day: top confidence first, then the full slate by sport. Every pick is a $5.00 follow.</p>';
+  /* Slate risk gauge (round-2 #29): the exporter's slate_risk
+     block for this slip — shared-mechanism games (>= 4 kings on
+     one side, v1 proxy). Green < 5, amber 5-7, red >= 8 (the
+     alarm line). Absent block = no gauge, never invented. */
+  const sr=S.slate_risk;
+  if(sr&&sr.slip===slip.number){
+    const n=sr.shared_mechanism_games||0;
+    const gcls=n>=8?'r':(n>=5?'a':'g');
+    const gword=n>=8?'HIGH — correlated slate':(n>=5?'ELEVATED':'LOW');
+    h+='<div class="riskgauge '+gcls+'"><span class="rg-dot"></span><span class="rg-t">SLATE RISK · '+gword+'</span><span class="rg-s">'+num(n)+' shared-mechanism games of '+num(sr.games_with_4plus_king_picks||sr.games||0)+' countable (≥4 kings on one side) · alarm at '+num(sr.alarm_threshold||8)+'</span></div>';
+  }
   /* --- top confidence: the slip's bet layer --- */
   let betsSrc=((S.bankroll||{}).pending||[]).filter(function(p){ return p.slip===slip.number; })
     .map(function(p){ return {kind:p.kind,pick:p.pick,price:p.price,game_id:p.game_id,stake_m:p.stake_m,tip_at:null}; });
@@ -1779,7 +1954,7 @@ function render(){
        with Era 2 in dollars; Era 1 lives only in History. */
     if(hb) hb.style.display="";
     document.getElementById("content").innerHTML =
-      pane("overview", heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+bankrollChartHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", morningCardHTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+bankrollChartHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -1787,19 +1962,19 @@ function render(){
       +pane("slips", slips2HTML())
       +pane("bets", bets2HTML()+activityHTML())
       +pane("history", historyHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("activity", activityHTML())+pane("more", tucked2HTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("activity", activityHTML())+pane("more", tucked2HTML());
   }else{
     if(hb) hb.style.display="none";
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", todayHTML()+summaryHTML()+walletsHTML()+bankrollChartHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", morningCardHTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+bankrollChartHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())
       +pane("compare", compareHTML())
       +pane("slips", slipsHTML())
       +pane("bets", betsHTML()+activityHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("activity", activityHTML())+pane("more", tuckedHTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("activity", activityHTML())+pane("more", tuckedHTML());
   }
   applyTabs();
   ccScrollTabBtn();

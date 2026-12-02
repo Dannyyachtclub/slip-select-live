@@ -2307,6 +2307,110 @@ def parse_proving_board():
     return board if isinstance(board, dict) else None
 
 
+def parse_graveyard():
+    """The proving graveyard (round-2 brainstorm #1/#27): killed
+    candidates and refuted families with their causes of death,
+    embedded from its machine source (data_core/proving/
+    graveyard.json). A missing source yields None — never an
+    invented tombstone."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "graveyard.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(
+            data.get("entries"), list):
+        return None
+    return {"entries": data["entries"], "rule": data.get("rule")}
+
+
+def parse_slate_risk(slips, hero):
+    """Slate correlation alarm data (round-2 brainstorm #16) for the
+    hero slip, computed from the exported games_list king picks.
+    v1 proxy: a game is 'shared-mechanism' when >= 4 of the recorded
+    kings took the same side (same team, or the draw); the alarm
+    fires at >= 8 such games on the slate. Games with fewer than 4
+    recorded king picks cannot qualify. Nothing is invented: a hero
+    slip with no games_list yields None."""
+    if not hero or not hero.get("slip"):
+        return None
+    slip = next((s for s in slips if s.get("number") == hero["slip"]),
+                None)
+    if not slip or not slip.get("games_list"):
+        return None
+    shared = 0
+    max_agree = 0
+    counted = 0
+    for g in slip["games_list"]:
+        det = g.get("detail") or {}
+        kings = det.get("kings") or []
+        if len(kings) < 4:
+            continue
+        counted += 1
+        votes = {}
+        for k in kings:
+            pick = (k.get("pick") or "").strip()
+            if not pick:
+                continue
+            if pick.upper() == "DRAW":
+                side = "draw"
+            elif pick == det.get("home"):
+                side = "home"
+            elif pick == det.get("away"):
+                side = "away"
+            else:
+                continue
+            votes[side] = votes.get(side, 0) + 1
+        if not votes:
+            continue
+        top = max(votes.values())
+        max_agree = max(max_agree, top)
+        if top >= 4:
+            shared += 1
+    return {"slip": hero["slip"], "games": len(slip["games_list"]),
+            "games_with_4plus_king_picks": counted,
+            "shared_mechanism_games": shared, "max_agree": max_agree,
+            "alarm": shared >= 8, "alarm_threshold": 8,
+            "method": ("v1 proxy: games where >= 4 recorded kings "
+                       "share one side (same team or the draw)")}
+
+
+def parse_circuit_breaker(forward, proving):
+    """Circuit-breaker flags (round-2 brainstorm #15): any wallet at
+    <= 60% of its peak is flagged. Era 2 wallets start at $100
+    (balance_usd = 100 + pnl_m/5 on the era's unit scale; peak v1 =
+    the $100 start, intra-history peaks not recorded). Proving
+    wallets carry their own flag on the board (board_extras); the
+    flagged ids are mirrored here for the Overview strip. Display
+    only — no staking anywhere changes."""
+    out = {"rule": ("flagged at balance <= 60% of peak (v1 peak = "
+                    "the $100 start; intra-history peaks are not "
+                    "recorded, so flags can only under-fire)"),
+           "era2": [], "proving_flagged": []}
+    era2 = (forward or {}).get("era2") or {}
+    rows = []
+    if era2.get("chosen_bets"):
+        rows.append(("The Desk — Chosen Bets", era2["chosen_bets"]))
+    for k in era2.get("kings") or []:
+        rows.append((k.get("court"), k))
+    for name, r in rows:
+        pnl = r.get("pnl_m")
+        if name is None or not isinstance(pnl, (int, float)):
+            continue
+        bal = round(100.0 + pnl / 5.0, 2)
+        out["era2"].append({"name": name, "balance_usd": bal,
+                            "flagged": bal <= 60.0})
+    if proving:
+        for c in proving.get("candidates") or []:
+            if c.get("circuit_breaker"):
+                out["proving_flagged"].append(c.get("id"))
+    if not out["era2"] and not out["proving_flagged"]:
+        return None
+    return out
+
+
 def parse_sports_summary():
     """Per-sport graded/priced counts from the programme ledger
     (ledger_games.csv). Every ledger row is a graded game; a row is
@@ -2685,6 +2789,15 @@ def main():
     }
     if proving is not None:
         status["proving"] = proving
+    graveyard = parse_graveyard()
+    if graveyard is not None:
+        status["graveyard"] = graveyard
+    slate_risk = parse_slate_risk(slips, status["hero"])
+    if slate_risk is not None:
+        status["slate_risk"] = slate_risk
+    circuit_breaker = parse_circuit_breaker(forward, proving)
+    if circuit_breaker is not None:
+        status["circuit_breaker"] = circuit_breaker
     if research is not None:
         status["research"] = research
     if integrity is not None:

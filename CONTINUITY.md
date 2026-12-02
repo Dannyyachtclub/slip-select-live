@@ -207,6 +207,13 @@ a live dashboard (PWA) the user follows on mobile.
   Leaderboard, Today's Slip, Live Slate, Proving, Kings, Compare, Slips, Bets, Sports,
   Vault, Activity, History, More. Note: status.json carries no locked_at for a slip, so
   the Today's Slip header shows the slip date + LOCKED status, never an invented time.
+  **Round-2 site additions (2026-12-02, §4):** a **Graveyard** tab (killed candidates
+  and refuted families with causes of death, from `proving/graveyard.json` via the
+  exporter's `graveyard` section) joins the tab order after Vault; the banner carries
+  a **market-weather badge** (the proving board's `market_weather`); Today's Slip
+  carries a **slate-risk gauge** (exporter `slate_risk`); Overview leads with a
+  **morning card** and a **since-yesterday** events strip; the ticker carries CLV
+  results as receipts land; celebrations fire only on forward proving milestones.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
@@ -577,6 +584,87 @@ a live dashboard (PWA) the user follows on mobile.
   brainstorm ideas are queued with named blockers in §8 item 19 —
   none faked. Board regenerated: 34 active, all-zero forward
   records (slips 49/50 not yet graded into the ledger).
+- **Round-2 batch REGISTERED + BUILT (2026-12-02, user directive
+  "Do it!" over the 40-idea round-2 brainstorm; forward records
+  start at ZERO):** the proving loop now carries **THIRTY-SEVEN
+  frozen candidates**. Three new candidates
+  (`data_core/proving/register_round2.py`; scorers in
+  `round2_scorers.py`, built ONLY on the harness's own frozen pick
+  helpers; specs frozen BEFORE slip 50 graded; validation
+  `validation/validate_round2.py` **18/18 PASS** — synthetic-slate
+  mechanics, no outcome read): **META-FOLLOWER** (#3: each slate,
+  follow the single active candidate with the best trailing
+  forward ROI over its last 50 priced bets; ≥20 priced forward
+  bets of history required, ties = no bet; the followed universe
+  is every candidate registered through round 1 EXCEPT the
+  staking overlay and the two totals kinds — over/under bets are
+  not sides a follower can copy); **ANTI-PORTFOLIO** (#36: bet
+  against the five pinned kings' majority — ≥3 on the favourite
+  → bet the dog, ≥3 on the dog → bet the favourite; a draw
+  majority cannot be opposed with one side; if this wallet ever
+  beats the desk long-run, the desk itself is the anti-signal);
+  **EXISTENCE-1** (#40: one bet per slip — the slip's largest
+  |model − market| gap ≥ 5.0pp, in the gap's direction).
+  **Board/governance built the same run** (`board_extras.py`,
+  display fields only — charter rules untouched): the
+  **coin-flip registry** (#35 — fresh games where the five kings
+  split with no side ≥3 votes, counted with their outcome split;
+  a log, not a bet); **market weather** (#4 — trailing-100 graded
+  games' flat favourite ROI: < −3% DOG WEATHER, > +3% FAVOURITE
+  WEATHER, else NEUTRAL; each candidate's record sliced
+  `by_weather` with each game's tag computed from prior games
+  only; first live tag: **DOG WEATHER** — and the board's first
+  fresh games landed during this very build, slip 49 graded (run
+  23): the round-2 candidates' first forward records are
+  ANTI-PORTFOLIO 4-4, +84.25m and EXISTENCE-1 1-0, +65.25m on
+  slip 49's 8 games, META-FOLLOWER correctly silent (no candidate
+  yet holds 20 priced forward bets of history to follow);
+  **calibration on the board** (#7 — `calibration_err` for the
+  model-gap family + ensemble, null elsewhere honestly);
+  **confidence-weighted ranking field** (#8 — `lb_roi_pct` = ROI
+  − 1.96×SE of per-bet returns; display only, challenger logic
+  unchanged); **starved flag** (#2 — 0 fires across ≥200 fresh
+  games); **circuit-breaker** (#15 — §5 rule 9; proving wallets
+  flagged on the board at ≤60% of peak, v1 peak = the $100 start
+  or current balance if higher, so the flag can only
+  under-fire; Era 2 flags computed by the exporter — at build,
+  Regime $48.04, Quantum $49.15 and Vanguard $17.27 are flagged);
+  the **graveyard** (#1 — `proving/graveyard.json` + `.md`: seven
+  buried families with records at death and causes of death,
+  incl. FORWARD-1b and the frozen-lineage kings' forward claims;
+  PROVING.md rule 8 now requires a graveyard check on every new
+  registration); **two-source grading** written into PROVING.md
+  as hard rule 9 (#13); **pre-mortem** (#6 —
+  BUILDER_NOTE_SLIP51.md §4: a required `pre_mortem` field
+  written before lock, graded outcome appended at grading);
+  **slate-risk data** (#16 — exporter `slate_risk`: slip 50 shows
+  **22 shared-mechanism games of 23 countable, ALARM** — the
+  soccer draw consensus is one correlated bet wearing 20 shirts,
+  exactly what the alarm exists to say). **Stress test (#18)
+  computed once on FITTED stretches and labelled fitted**
+  (`validation/round2_validation.json`): worst-100-bet overlap
+  total **−12,402.32m (−$2,480.46)** across the 14 candidates
+  with ≥100 fitted bets — a fitted context number, NOT a forward
+  stress number; recompute on forward stretches once records
+  exist (§8 item 20). **Site (same run):** weather badge in the
+  banner (#25), **Graveyard tab** (#27), fighter-profile
+  milestone text + LB-ROI / calibration / starved /
+  circuit-breaker rendering on Proving cards (#26 — per-game
+  form dots NOT faked: the harness cannot supply W/L sequences
+  without a refactor, so the milestone bar + text carry it),
+  CLV items in the ticker as receipts land (#28 — wired; at
+  build only one hero game had a second capture with a pick
+  price, so the strip is honestly empty until receipts land),
+  slate-risk gauge on Today's Slip (#29 — red on slip 50),
+  since-yesterday events strip (#31) and morning card (#33) on
+  Overview, fireworks gated to FORWARD milestones only (#32 —
+  the old load/win bursts are removed), and a contrast pass
+  (#34 — `--dim` #6f7690 → #8a91ab, ~4.5:1 → ~6:1; all
+  animation already honoured prefers-reduced-motion, verified).
+  Node harness vs the real export: **23/23 checks, both render
+  branches**. Remaining round-2 ideas are queued with named
+  blockers in §8 item 20 — none faked; #30 (time-machine) is
+  specified there, not built.
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -808,7 +896,17 @@ a live dashboard (PWA) the user follows on mobile.
    board data. The flag is governance/display only — it never changes a
    candidate's status, and **retirement stays an overseer act**, taken
    deliberately and recorded, never an automatic consequence of the flag.
-9. **Time is Calgary time (America/Edmonton), 12-hour clock, displayed everywhere** —
+9. **Circuit-breaker (2026-12-02, round-2 brainstorm #15):** any wallet —
+   proving paper wallet or Era 2 wallet — at **≤ 60% of its peak balance
+   is flagged CIRCUIT-BREAKER** (proving board `circuit_breaker` field;
+   exporter `circuit_breaker` section for Era 2). In the wallet DISPLAY
+   model a flagged wallet's presentation stakes halve. The flag never
+   changes harness staking, a candidate's status, or the flat-25m
+   scoreboard — it is a survival signal, applied in presentation only.
+   v1 peak = the $100 start (or current balance if higher);
+   intra-history peaks are not yet recorded, so the flag can only
+   under-fire, never over-fire.
+10. **Time is Calgary time (America/Edmonton), 12-hour clock, displayed everywhere** —
    site, app, exporter stamps, overseer reports (user rule, 2026-11-30). The programme
    historically stamped America/Regina; the display/export layer was converted to
    Edmonton on 2026-11-30. Note: in current tzdata Alberta stays on UTC−6 year-round
@@ -1274,6 +1372,116 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       late-season slates: freeze each team's games-back / clinched /
       eliminated state at lock; a candidate registers only when that
       block exists on a full slate.
+20. **Round-2 standing charters, procedures, and queue (2026-12-02,
+    "Do it!" batch; the built items are in §4 — this item carries
+    what runs on a cadence, what is documented-only, and what is
+    queued with its blocker named):**
+    - **Improvement loop — one-named-metric discipline (#20),
+      STANDING:** every improvement-loop run must name exactly ONE
+      metric it intends to move (calibration error, capture
+      completeness, CLV-positive rate, grading latency, …), log
+      the before value, act, and log the after value. A run that
+      cannot name its metric does not run. This amends the loop's
+      charter; the overseer updates the cron body to match.
+    - **Weekly per-sport summit (#21), QUEUED as a loop:** one
+      review per sport per week — that sport's candidates, kills,
+      starved flags, and data gaps only (per-sport judging gets
+      per-sport attention). Trigger: the overseer creates the
+      weekly cron (cron creation is the overseer's act, not this
+      batch's); until then the daily overseer covers it in one
+      line per sport.
+    - **Monthly process-mutation review (#22), STANDING:** once a
+      month, the overseer reviews the PROCESS parameters as
+      hypotheses — intake caps, slate sizes, lock times, capture
+      cadence — and may register ONE process variant as a tracked
+      experiment with a named success metric. Process parameters
+      are hypotheses too; they change deliberately, never by drift.
+    - **Monthly challenger draft (#23), STANDING:** once a month,
+      the overseer scans historical mechanisms that were observed
+      but never registered (disagreement-mining logs, autopsy
+      notes, chat brainstorms) and drafts the single best into the
+      proving court as a frozen candidate — or records why none
+      qualified. Good ideas must not die in old logs.
+    - **Quarterly sunset review (#24), STANDING:** every standing
+      loop (crons, watchers, charters in this section) must
+      justify itself in one paragraph each quarter or be retired
+      by the overseer. Loops accumulate; entropy is real.
+    - **Boring audit (#17), PROCEDURE — monthly:** pick THREE
+      graded slips at random; re-derive every published number for
+      them from the raw captures (slip JSONs, receipts, ledger
+      rows) and check the site's figures match to the cent. Any
+      mismatch is a [BROKEN FOUND] defect: pause publishing of the
+      affected section, fix at the source, record here. First run:
+      next monthly cycle after slip 49/50 grade.
+    - **Stress test (#18), PROCEDURE — recompute on forward
+      records:** the one-time computation (§4) used FITTED
+      stretches and is labelled fitted. Once ≥14 candidates carry
+      ≥100 priced forward bets, recompute the identical method on
+      forward stretches and replace the number here, labelled
+      forward. Until then the fitted number stands as context
+      only and must never be quoted without its label.
+    - **Kill-switch drill (#19), PROCEDURE — documented, not
+      executed:** on a bad feed, wrong prices, or a grading-source
+      disagreement that cannot be resolved: (1) the refresh bridge
+      stops publishing (hold the last good status.json — a stale
+      honest site beats a fresh wrong one); (2) grading freezes —
+      no intake appends until sources reconcile; (3) the site
+      banner state goes to the held timestamp (the `generated_at`
+      stops advancing, which is itself the signal); (4) the
+      overseer records the incident + resolution in §4 before any
+      resume. Rehearse the sequence once per quarter on a graded
+      slate (paper drill: walk the steps, touch nothing live).
+    - **Ghost capture (#9, with #11 opening prices and #12
+      second-level timestamps folded in), QUEUED — spec written:**
+      `data_core/BUILDER_NOTE_GHOST.md` is the buildable spec
+      (three passes/day over the full fixture board from the same
+      ESPN/DK read as the slips, Pinnacle pair where supported,
+      append-only JSONL under `data_core/ghost/`, completeness
+      summary per day). Blocker: build + scheduling only — no new
+      data source is needed; it waits on an overseer build slot,
+      and it can never back-fill, so every week unbuilt is a week
+      of population lost.
+    - **Second sharp book (#10), QUEUED:** requirement = a second
+      reference feed (alongside Pinnacle) with an access route
+      that works from this environment (the Pinnacle guest API
+      route is the proven pattern; a second book needs its own
+      verified route + a capture step mirroring
+      `ref_price_capture.py`). Two sharp opinions disagreeing is
+      the signal; one book is an opinion, not a market.
+    - **Public diary (#14), QUEUED:** needs a public betting
+      splits source (same blocker as item 19's #5): bet%/handle%
+      per game from a named splits feed, frozen at lock and close.
+      No source, no diary — recreational-money colour is never
+      guessed.
+    - **King auction (#37), QUEUED:** needs a chosen-three
+      selection refactor — spec: each king's conviction (its
+      model gap on its pick) bids for the three chosen slots;
+      slots go to the highest convictions subject to the
+      anti-correlation rule (BUILDER_NOTE_SLIP51.md §1). The
+      refactor touches the bet layer the lock gate certifies, so
+      it lands as its own gated builder change, not a patch.
+    - **Season-arc shadow book (#38), QUEUED:** needs futures
+      prices (championship/division odds per team) frozen at
+      season start per sport — not captured anywhere today.
+      Unblock: a one-time futures capture per sport season added
+      to the intake calendar; each king then drafts its portfolio
+      in week 1 and the book is scored at season end.
+    - **Tipster consensus index (#39), QUEUED:** needs a NAMED
+      public tipster/consensus source plus a capture route that
+      freezes its picks pre-tip (a live scrape at scoring time
+      would be lookahead). Candidate registers only when a full
+      slate's consensus picks exist as frozen data.
+    - **Time-machine slider (#30), QUEUED — snapshot job
+      specified:** the site cannot re-render history from one
+      status.json. Unblock: a nightly snapshot job (bridge-side,
+      one line in the refresh bridge's routine): copy the day's
+      final published status.json to
+      `~/workspace/slip-live/snapshots/status_YYYY-MM-DD.json`
+      (kept out of the Pages deploy — served via the repo only if
+      size allows, else held in the backups repo), one per Calgary
+      day, never overwritten. Once ≥14 snapshots exist, the
+      slider reads them and re-renders Overview as of the chosen
+      date.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
