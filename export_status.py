@@ -2176,9 +2176,11 @@ def build_hero(slips, contexts):
     grand_pick joined to its games_list row for the fixture name), and
     court_agrees from the frozen per-game king picks in the slip context
     detail — a game where >= 4 kings took the same side (the threshold
-    the site's own empty-state copy states). Returns None when the
-    newest slip has no grand pick on record, so a source-less run emits
-    no hero rather than a fabricated one.
+    the site's own empty-state copy states). The hero slip is the
+    newest slip WITH a grand pick on record; returns None only when no
+    slip carries one, so a source-less run emits no hero rather than a
+    fabricated one, and an unlocked placeholder slip can never shadow
+    the live hero.
 
     best_king is deliberately None: the frozen example's best_king is
     keyed to the Era-2 board (basis "era2"), which this exporter does
@@ -2188,25 +2190,38 @@ def build_hero(slips, contexts):
     exactly as it renders the frozen empty-picks one ("None today")."""
     if not slips:
         return None
-    slip = max(slips, key=lambda s: s["number"])
+    # Hero is the newest slip that actually carries a grand pick.
+    # Scanning newest-first (instead of taking the max slip number
+    # blindly) means an unlocked research placeholder for the NEXT
+    # slip — no grand pick, no lock — can never shadow the live hero
+    # and null the export (that froze the site on 2026-12-01 when
+    # slip-50 research files appeared during the slip-50 build).
+    slip = None
     gp = None
-    for t in slip.get("top3") or []:
-        if t.get("kind") == "GRAND PICK" and t.get("pick"):
-            gp = {"game": t.get("game"), "pick": t["pick"],
-                  "price": t.get("price")}
+    for cand in sorted(slips, key=lambda s: s["number"], reverse=True):
+        cand_gp = None
+        for t in cand.get("top3") or []:
+            if t.get("kind") == "GRAND PICK" and t.get("pick"):
+                cand_gp = {"game": t.get("game"), "pick": t["pick"],
+                           "price": t.get("price")}
+                break
+        if cand_gp is None and cand.get("grand_pick"):
+            sel = cand["grand_pick"].get("selection")
+            cand_gp = {"game": None, "pick": sel,
+                       "price": cand["grand_pick"].get("price")}
+        if cand_gp is not None and not cand_gp.get("game") \
+                and cand_gp.get("pick"):
+            # the top-3 row's fixture name rides on its game_id, which a
+            # tracker can fail to record; the slip's own games list
+            # carries the same pick with its fixture — join on the pick,
+            # invent nothing.
+            cand_gp["game"] = next(
+                (g.get("game") for g in cand.get("games_list")
+                 or [] if g.get("pick") == cand_gp["pick"]), None)
+        if cand_gp and cand_gp.get("pick"):
+            slip, gp = cand, cand_gp
             break
-    if gp is None and slip.get("grand_pick"):
-        sel = slip["grand_pick"].get("selection")
-        gp = {"game": None, "pick": sel,
-              "price": slip["grand_pick"].get("price")}
-    if gp is not None and not gp.get("game") and gp.get("pick"):
-        # the top-3 row's fixture name rides on its game_id, which a
-        # tracker can fail to record; the slip's own games list carries
-        # the same pick with its fixture — join on the pick, invent
-        # nothing.
-        gp["game"] = next((g.get("game") for g in slip.get("games_list")
-                           or [] if g.get("pick") == gp["pick"]), None)
-    if not gp or not gp.get("pick"):
+    if slip is None:
         return None
     ctx = contexts.get(slip["number"]) or {}
     games_by_id = {g.get("game_id"): g for g in slip.get("games_list") or []}
