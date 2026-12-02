@@ -827,6 +827,55 @@ function gameIndex(){
   }
   return GAME_IDX;
 }
+/* ---------- sport chips on single-pick cards (LOOK-3 fix) ----------
+   Ticket and pick cards that show ONE pick join back to the slip's own
+   game records for their sport + league, the same join the game cards
+   and bet rows already use. A pick whose game cannot be matched
+   renders NO chip — a sport is never guessed. */
+function chipLineHTML(info){
+  if(!info||!info.sport) return "";
+  return '<div style="margin:8px 0 6px">'+sportChip(info.sport)+(info.league?' <span class="mut" style="font-size:.8rem">'+esc(info.league)+'</span>':"")+'</div>';
+}
+function chipInlineHTML(info){
+  if(!info||!info.sport) return "";
+  return sportChip(info.sport)+(info.league?' <span class="mut" style="font-size:.8rem">'+esc(info.league)+'</span>':"")+' ';
+}
+function infoByGameId(id){
+  if(!id) return null;
+  const gi=gameIndex()[id];
+  return (gi&&gi.sport)?gi:null;
+}
+function slipByNumber(n){
+  return ((S&&S.slips)||[]).find(function(x){ return x.number===n; })||null;
+}
+function infoByFixture(slipNo,fixture){
+  if(!fixture) return null;
+  const sl=slipByNumber(slipNo);
+  if(!sl) return null;
+  const g=(sl.games_list||[]).find(function(x){ return x.game===fixture; });
+  return (g&&g.sport)?{sport:g.sport,league:g.league||null}:null;
+}
+function heroPickInfo(){
+  const hro=S.hero||{};
+  const pend=((S.bankroll||{}).pending||[]).find(function(p){ return p.slip===hro.slip&&p.kind==="GRAND PICK"; });
+  if(pend){ const gi=infoByGameId(pend.game_id); if(gi) return gi; }
+  return infoByFixture(hro.slip,(hro.grand_pick||{}).game);
+}
+function slipPickInfo(s,kind,p){
+  if(!s) return null;
+  const ch=((s.choices||[]).concat(s.top3||[])).find(function(c){ return c.kind===kind; });
+  if(ch){ const gi=infoByGameId(ch.game_id); if(gi) return gi; }
+  if(!p||!p.selection) return null;
+  const gl=s.games_list||[];
+  const fx=String(p.selection).replace(/^\s*Draw\b[,\s—-]*/,"").replace(/[,\s—-]*\bDraw\b\s*$/,"").trim();
+  if(fx&&fx.indexOf(" v ")>=0){
+    const g=gl.find(function(x){ return x.game===fx; });
+    if(g&&g.sport) return {sport:g.sport,league:g.league||null};
+  }
+  const uniq=gl.filter(function(x){ return x.pick===p.selection&&x.price===p.price; });
+  if(uniq.length===1&&uniq[0].sport) return {sport:uniq[0].sport,league:uniq[0].league||null};
+  return null;
+}
 function fwdKing(court){
   const ks=(S.forward&&S.forward.kings)||[];
   for(const k of ks){ if(k.court===court) return k; }
@@ -1126,6 +1175,7 @@ function grandTicketHTML(){
   const ret=(typeof g.price==="number")?Math.round(5*g.price*100)/100:null;
   return '<h2 class="sec" style="margin-top:24px">Our #1 pick '+(isToday?'today':'on the latest card')+'</h2>'
     +'<div class="ticket"><div class="tk-k">Grand Pick — our #1 pick '+(isToday?'today':'on Slip #'+num(hro.slip))+'</div>'
+    +chipLineHTML(heroPickInfo())
     +(g.game?'<div class="tk-game">'+esc(g.game)+'</div>':"")
     +'<div class="tk-pick">'+esc(g.pick)+' <span class="num" style="color:var(--gold-hi)">@ '+num(g.price)+'</span></div>'
     +'<div class="tk-perf"><span>Bet <b class="num">$5.00</b></span>'
@@ -1381,9 +1431,9 @@ function forwardHTML(){
     +deskRow("Draw picks (practice money)",f.draw_desk)
     +'</div>';
 }
-function pickLine(label,p,res,usdMode){
+function pickLine(label,p,res,usdMode,info){
   if(!p) return "";
-  let h='<div class="row"><span class="k">'+label+'</span><span class="v">'+esc(p.selection||"");
+  let h='<div class="row"><span class="k">'+label+'</span><span class="v">'+chipInlineHTML(info)+esc(p.selection||"");
   if(p.price!=null) h+=' <span class="num">@ '+num(p.price)+'</span>';
   if(res&&res.result) h+=' — <span class="res-'+esc(res.result)+'">'+esc(res.result)+'</span>';
   if(res&&res.pnl_m!=null) h+=' <span class="num '+cls(res.pnl_m)+'">('+(usdMode?usdS(Math.round(res.pnl_m*0.2*100)/100):m(res.pnl_m))+')</span>';
@@ -1419,10 +1469,10 @@ function slipCard(s,fresh,usdMode){
     +(fresh?' <span class="badge">NEWEST RESULT</span>':"")+'</h3>'
     +'<div class="mut">'+esc(s.date||"")+' · '+num(nGames)+' games'+(gl.length?(' — '+esc(sportMixLine(gl))):"")+recLine+'</div>'
     +(fresh&&gp.result==="WON"?'<div class="winbanner">Grand Pick WON <span class="num">('+money(gp.pnl_m)+')</span> — the newest result on the desk.</div>':"")
-    +pickLine("Grand Pick — our #1 pick that day",s.grand_pick,r.grand_pick,usdMode)
-    +pickLine("Confidence bet — the surest-looking pick",s.confidence_bet,r.confidence_bet,usdMode)
-    +pickLine("Underdog picks (practice money)",s.underdog_desk,r.underdog_desk,usdMode)
-    +pickLine("Draw picks (practice money)",s.draw_desk,r.draw_desk,usdMode);
+    +pickLine("Grand Pick — our #1 pick that day",s.grand_pick,r.grand_pick,usdMode,slipPickInfo(s,"GRAND PICK",s.grand_pick))
+    +pickLine("Confidence bet — the surest-looking pick",s.confidence_bet,r.confidence_bet,usdMode,slipPickInfo(s,"CONFIDENCE",s.confidence_bet))
+    +pickLine("Underdog picks (practice money)",s.underdog_desk,r.underdog_desk,usdMode,slipPickInfo(s,"UNDERDOG DESK",s.underdog_desk))
+    +pickLine("Draw picks (practice money)",s.draw_desk,r.draw_desk,usdMode,slipPickInfo(s,"DRAW DESK",s.draw_desk));
   if(r.best_king) h+='<div class="row"><span class="k">Best king on this slip</span><span class="v">'+esc(r.best_king)+'</span></div>';
   if(r.king_records){
     h+='<div style="margin-top:8px">';
@@ -1621,6 +1671,7 @@ function heroHTML(){
   const g=hro.grand_pick;
   if(g&&g.pick){
     h+='<div class="hcard grand"><div class="hk">Grand Pick — our #1 pick</div>'
+      +chipLineHTML(heroPickInfo())
       +(g.game?'<div class="hgame">'+esc(g.game)+'</div>':"")
       +'<div class="hpick">'+esc(g.pick)+'</div>'
       +'<div class="hprice">Price <span class="num">@ '+num(g.price)+'</span></div>'
@@ -1632,6 +1683,7 @@ function heroHTML(){
   if(ags.length){
     for(const a of ags){
       h+='<div class="hcard"><div class="hk">The kings agree</div>'
+        +chipLineHTML(infoByFixture(hro.slip,a.game))
         +'<div class="hgame">'+esc(a.game||"")+'</div>'
         +'<div class="hpick">'+esc(a.side||"")+'</div>'
         +'<div class="hprice">Price <span class="num">@ '+num(a.price)+'</span></div>'
@@ -1647,7 +1699,7 @@ function heroHTML(){
     h+='<div class="hcard" style="margin-bottom:6px"><div class="hk">Best king: '+esc(bk.court)+'</div>'
       +'<div class="hgame">'+(bk.basis==="era2"?'Leads the new count (Era 2).':'Leads on the first count\u2019s true locked-in record — no Era 2 slip graded yet.')+' Every pick below is a $5 follow.</div>';
     for(const p of bk.picks){
-      h+='<div class="hrow"><span class="hg">'+esc(p.game||"")+'</span><span class="hp">'+esc(p.pick||"")+' <span class="num">@ '+num(p.price)+'</span> · $5</span></div>';
+      h+='<div class="hrow">'+chipInlineHTML(infoByFixture(hro.slip,p.game))+'<span class="hg">'+esc(p.game||"")+'</span><span class="hp">'+esc(p.pick||"")+' <span class="num">@ '+num(p.price)+'</span> · $5</span></div>';
     }
     h+='</div>';
   }else{
@@ -2161,6 +2213,7 @@ function todaySlipHTML(){
       const badge=(b.kind==="GRAND PICK")?"grand":"chosen";
       h+='<article class="ticket'+(b.kind==="GRAND PICK"?"":" plain")+'" style="animation-delay:'+(i*80)+'ms;margin-bottom:0">'
         +'<span class="cc-badge '+badge+'">'+esc(pickKindLabel(b.kind||"CHOSEN BET"))+(b.kind==="GRAND PICK"?' — our #1 pick today':'')+'</span>'
+        +chipLineHTML(g&&g.sport?{sport:g.sport,league:g.league||null}:null)
         +'<div class="tk-pick" style="font-size:1.3rem">'+esc(b.pick)+' <span class="num" style="color:var(--gold-hi)">@ '+num(b.price)+'</span></div>'
         +'<div class="mut" style="font-size:.85rem">'+esc(g.game||"")+'</div>'
         +'<div class="tk-perf"><span>Starts <b>'+esc(ccTime(g.tip_at||b.tip_at))+' Calgary</b></span>'
