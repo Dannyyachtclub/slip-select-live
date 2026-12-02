@@ -5,7 +5,31 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~2:35 PM Calgary (ROUND 12 LANDED —
+Last updated: 2026-12-02, ~2:50 PM Calgary (ROUND 13 LANDED —
+"Full automation": plain summary: the day now runs on
+commands, not on someone remembering steps. The whole
+grading chain is one command (benched on slip 49: every
+stage passed and re-running it changed NOTHING — the record
+came back exactly the same, hash for hash). The slip builder
+is one command too, but it can only ever make a DRAFT — it
+cannot lock, by construction; its Dec 3 draft is on file for
+review (20 games: 12 hockey + 8 soccer; grand pick
+Guadalajara at 3.0; basketball priced zero because the book
+had not posted those prices yet — every game named in the
+capture log). Signing up a new tester is one command
+(benched on a scratch copy — the real list never gained the
+test dummy). NO candidate was registered (registry stays 89,
+betting 87; every sealed spec byte-identical). The runbook
+for the whole day is §11; the morning read is one command
+(system_state.py). Site: Proving gains "The machine room"
+card — each part of the machine reporting its own state in
+plain words, read from its own files. Validation 23/23,
+site harness 11/11, self-check PASS 7/7. The real-browser
+390px overflow check stays OWED for rounds 7–13. Slip 50
+NOT graded by this build — tonight's §1b act, now a single
+auto_grade command. Full record: PROVING.md round-13
+section + §8 item 31. Prior ~2:35 PM Calgary stamp: ROUND
+12 LANDED —
 "Season markets": plain summary: the desk now plays the LONG
 game — whole seasons, not just game days. Standings snapshots
 were captured and proven exact for the Premier League, La
@@ -3094,6 +3118,103 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     esp.2); season-long player races (no
     verified source — same gate as awards). Slip 50 NOT
     graded by this build — tonight's §1b act.
+31. **ROUND 13 LANDED (2026-12-02, user standing approval —
+    "Full automation"): NO candidate registered (registry
+    stays 89, betting 87; all 89 sealed specs asserted
+    byte-identical to the pre-build snapshot; validation
+    `validation/validate_round13.py` 23/23; site harness
+    11/11 on a fresh export; self-check PASS 7/7 after board
+    regeneration).** The round builds the "one-command day"
+    — every hand-triggered step scripted as an idempotent
+    stage with a run report. The runbook is §11 ("The
+    one-command day"); PROVING.md carries the round-13
+    section. **(A) AUTO-GRADER BUILT + BENCHED** —
+    `data_core/auto_grade.py --slip N [--results FILE]` runs
+    the whole grading chain in order (intake → box scores →
+    halftime freeze → round-11 completeness → harness
+    --canonical → calibration → loss autopsy → margin-Elo →
+    self-check → nightly results card), each stage PASS/FAIL
+    with timing, halting loudly on the first failure with no
+    writes beyond it; report at
+    `validation/auto_grade_slip<N>_report.json`. Bench on
+    slip 49 (already graded): **all 10 stages PASS,
+    IDEMPOTENT — ledger sha256 db63684e… identical, board
+    graded-record hash 0da2afb1… identical, registry sha256
+    4bd409d8… identical; nothing appended.** The board
+    comparison strips exactly two named things (every
+    generated_at stamp; the round-11 closing-database block —
+    a live index over the receipts file the grading chain
+    never writes; the watcher appended 22 receipts mid-bench
+    and every graded record was still identical). Slip 50
+    NOT graded by this build — the auto-grader's first
+    production run is tonight's §1b act. **(B) AUTO-SLIP DRY
+    RUN BUILT + RUN ONCE** — `data_core/auto_slip.py --date
+    --slip` is the whole build pipeline (fixtures/prices via
+    the verified route, all freeze blocks incl.
+    standings-at-lock, props, news, our-opener; chosen bets
+    by the desk rules; the lock gate as a dry run) and can
+    NEVER lock: the lock is a separate named function the
+    tool never calls and which itself refuses (asserted by
+    AST + by calling it in validation); drafts live in
+    `data_core/drafts/` with `locked_at: null`, and the gate
+    refuses the on-file draft twice over. **THE DEC 3 DRAFT
+    (slip 51) IS ON FILE FOR REVIEW — DRAFT, NOT LOCKED, NOT
+    ON THE SITE AS A SLIP, NOT IN data_core/slips/: 20 games
+    (12 hockey + 8 soccer), grand pick Guadalajara @ 3.0,
+    named gap New Jersey Devils @ 2.14 — only TWO chosen
+    bets: only two gaps existed and no basketball was priced
+    for the confidence rule.** Basketball priced ZERO — all
+    3 NBA + 29 NCAAM games dropped by name in
+    `research_slip51_draft/slip51_capture_dropped.json`: the
+    book had posted no moneylines on the route at build time
+    (verified live — Dec 2 games carry odds, Dec 3 games
+    carry none anywhere on the route). On this route a
+    next-day afternoon draft is a SHAPE draft; the real build
+    runs once prices post (§11 step 2). Also from the draft:
+    Elo legs 20/20 fallback (sport-average legs, stamped —
+    the walked ratings hold none of these teams); our-opener
+    priced 20/20 from those legs; standings-at-lock 1
+    RECORDED (Premier League — the snapshot's only covered
+    league on the day) + 7 NOT_CAPTURED named per game (cups
+    + Liga MX sit outside the snapshot's three leagues);
+    props not run (no basketball on the draft — the verified
+    route serves the NBA board only); news NOT_CAPTURED by
+    design (no scripted route — §11 step 2). **STALE ASSERT
+    FOUND (overseer follow-up): build_slip50's
+    verify_selector_replication() hardcodes the 608-row
+    ledger and can never pass again now the ledger holds
+    616 — auto_slip runs the identical check scoped to the
+    608 registration-baseline games (verified 411-197) and
+    does NOT edit the crown-verification machinery; re-point
+    the builder's check at the baseline set before slip 51
+    is hand-built.** **(C) AUTO-REGISTER BUILT + BENCHED** —
+    `proving/register_candidate.py` scripts the whole flow
+    (shape → graveyard → duplicate → scorer-merge checklist
+    → seal → append-only write); bench in a SCRATCH registry
+    (`validation/register_bench_round13.py` 12/12): the dummy
+    registered, sealed, scored zero, the scratch validated,
+    three refusals wrote nothing, and the LIVE registry never
+    gained the dummy. **(D) RUNBOOK + MORNING READ** — §11
+    carries the one-command day (exact commands in order;
+    AUTOMATED / ARMED / STILL MANUAL with reasons: STILL
+    MANUAL = the lock itself (overseer-signed, on purpose),
+    NBA news capture at lock (no scripted route), two-source
+    score collection for grading (no verified scripted
+    route), and the §11 server move (main chat's lane));
+    `data_core/system_state.py` prints the machine's state in
+    plain words from its own files. **(E) SITE** — Proving
+    gains **The machine room** card (after The season): the
+    five automation pieces with their true status words
+    (working / proven on the bench / waiting) and one plain
+    line each, read from the board's `round13_automation`
+    field (`round13_studies.py` computes it from run reports,
+    freeze reports, receipts, the self-check verdict and the
+    publish stamp — never hand-typed); the card carries the
+    Dec 3 draft's existence honestly (on file for review,
+    NOT locked). LOOK-6 stamp unchanged; money anchors
+    byte-identical. The real-browser 390px overflow check
+    stays OWED for rounds 7–13 (jsdom + the no-fixed-width
+    assertion stand in). Slip 50 NOT graded by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
@@ -3148,6 +3269,90 @@ Independence map (honest, 2026-11-30):
 - **Rule for future work:** never build a new loop that only exists inside a Muse
   session if it can live on the server. If a loop must start Muse-side, record in this
   file what it would take to move it server-side.
+
+### The one-command day (round 13, 2026-12-02)
+
+The day's work as exact commands, in order. Each step is marked
+**AUTOMATED** (a script runs it end to end), **ARMED** (a scheduled
+job runs it; the overseer only watches) or **STILL MANUAL** (with
+the honest reason). Run everything from `~/workspace/backtest`
+unless a step says otherwise. The morning read comes first,
+always:
+
+0. **Morning read — AUTOMATED.** `python3 data_core/system_state.py`
+   — the whole machine in plain words: site freshness, the
+   self-check verdict, board age and counts, the last slip's
+   capture completeness, wallet states, open blockers. If the
+   self-check does not PASS, stop and fix that first (§5 rule 11).
+
+1. **Morning captures — AUTOMATED (scripted), overseer-triggered.**
+   `python3 data_core/season_capture.py` (the day's standings
+   snapshots — write-once, refuses a second run);
+   `python3 data_core/tennis_capture.py` (the tennis firehose);
+   the ghost camera's day pass (`data_core/proving/ghost_replay.py`
+   capture route). The CLV receipts file grows on its own through
+   the day (step 3).
+
+2. **Build the slip — AUTOMATED as a draft; the lock is STILL
+   MANUAL.** `python3 data_core/auto_slip.py --date YYYY-MM-DD
+   --slip N` produces the DRAFT (fixtures + prices, every freeze
+   block, the desk's chosen bets, the lock gate as a dry run) in
+   `data_core/drafts/` — it can never lock. Two honest limits:
+   (a) on the verified price route, tomorrow's basketball prices
+   are not posted by mid-afternoon (Dec 3 draft: 0 basketball
+   priced, every game dropped by name) — build the real slip
+   once prices post, as slip 50's 05:43Z capture did;
+   (b) NBA availability news has NO scripted route (the official
+   PDF host 403s from here; slip 50's read was an agent crawl of
+   an aggregator) — the overseer captures it at build time and
+   the draft says NOT_CAPTURED until then.
+   **The lock itself — STILL MANUAL, on purpose:** the overseer
+   reviews the draft, writes the slip's pre-mortem and the
+   pre-registered grading plan (§5), confirms the dead-man's
+   brake is clear, and only then places the partition files in
+   `data_core/slips/` with a real `locked_at` and runs
+   `python3 data_core/lock_gate.py`. No script may ever do this
+   step: the lock is the one act a human-equivalent signs.
+
+3. **Game-day watchers — ARMED.** The CLV watcher for the locked
+   slip (per-slip cron + shell backstop, the slip-49/50 pattern)
+   captures closing prices to one hour past the last tip and
+   stamps any game it could not capture MISSED, by name. The
+   halftime pass (`python3 data_core/halftime_capture.py --slip
+   N`) is overseer-triggered at the breaks until it is scheduled
+   per slip — ARMED by hand today. The live-trail writer arms
+   with slip 51's windows (round 9).
+
+4. **Grading — AUTOMATED.** Once every game is final, the
+   overseer collects the final scores from TWO independent dated
+   sources (rule 9; a disagreement goes to the dispute log for
+   the rule-12 third source — that collection is STILL MANUAL
+   because no scripted two-source route is verified) into the
+   results file, then one command runs the whole chain:
+   `python3 data_core/auto_grade.py --slip N --results
+   data_core/proving/validation/results_slipN.json`
+   — intake append, box scores, halftime freeze, completeness,
+   the board, calibration, the loss autopsy, margin-Elo, the
+   self-check, the results card; each stage PASS/FAIL in
+   `validation/auto_grade_slipN_report.json`, halting loudly on
+   the first failure. Re-running it on a graded slip is safe and
+   proves itself: the slip-49 bench reproduced the record
+   exactly and appended nothing (item 31).
+
+5. **Registering a new tester — AUTOMATED.**
+   `python3 data_core/proving/register_candidate.py SPEC.json
+   [--scorer-module FILE]` — shape, graveyard, duplicate and
+   scorer-merge checks, the seal, the append-only write.
+   Benched on a scratch registry (item 31); the live registry
+   never gains a bench dummy.
+
+6. **Publishing — ARMED.** The `slip-live-refresh` bridge
+   re-exports and publishes every 15 minutes while anything
+   changed, gate-checked against §4/§6; the overseer verifies a
+   material change with a fresh export + the round's site
+   harness before calling it live. The server move that retires
+   this bridge is the build above (§8 item 4) — STILL MANUAL /
+   coordinated through the main chat, unchanged by round 13.
 
 ## 12. The overseer habits (from the programme's own standing orders)
 

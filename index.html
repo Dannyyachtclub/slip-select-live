@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3083,6 +3083,24 @@ function seasonHTML(PB){
   if(mvb&&mvb.rows&&mvb.rows.length){
     const top=mvb.rows[0];
     h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Also frozen today:</b> the La Liga table and its season-winner prices — our simulator\u2019s favourite there is '+esc(top.team)+' at '+num(top.model_chance_pct)+'% against the book\u2019s '+num(top.book_chance_pct)+'%. The full table is in the programme\u2019s record.</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-13: the machine room (Proving) ----------
+   Full automation made visible: each part of the machine
+   reports its own state — working, proven on the bench, or
+   waiting — with one plain line read from its own files by
+   the programme (the board's round13_automation). Nothing
+   here is typed by hand; a part with no evidence on file
+   does not appear. */
+function machineHTML(PB){
+  const st=(PB&&PB.round13_automation)||null;
+  if(!st||!(st.pieces||[]).length) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The machine room — the parts that run the day by themselves</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">The desk is being built to run the whole day without anyone pressing buttons. Each part below speaks for itself, from its own files:</p>';
+  for(const p of st.pieces){
+    h+='<div class="wrace-row"><div class="wrace-lab"><span class="who">'+esc(p.name)+'</span><span class="num">'+esc(p.status_word)+'</span></div></div>';
+    h+='<p class="mut" style="font-size:.9rem;margin:2px 0 8px">'+esc(p.line)+'</p>';
   }
   return h+'</div>';
 }
