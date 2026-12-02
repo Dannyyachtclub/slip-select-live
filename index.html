@@ -280,6 +280,30 @@ h2.sec{background:linear-gradient(90deg,#fff,#9fc2ff);-webkit-background-clip:te
 .cc-chip{font-size:11px;color:#8fa3c4;border:1px dashed #2a3d63;border-radius:99px;padding:3px 8px}
 .cc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .cc-await{margin-top:10px;font-size:12px;color:#ffd479;background:#2a2110;border:1px dashed #8a6d1f;border-radius:10px;padding:7px 10px}
+/* ===== LEADERBOARD + TODAY'S SLIP (2026-12-02 redesign) ===== */
+.lb-row{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px}
+.lb-rank{font-size:20px;font-weight:900;color:#8fa3c4;min-width:34px;text-align:center}
+.lb-row.first{border-color:#8a6d1f!important;background:linear-gradient(180deg,#1d1a0e,#141126)!important}
+.lb-crown{color:var(--cc-acc);font-size:19px;line-height:1}
+.lb-port{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.5);flex:0 0 auto}
+.lb-port.ph{ display:flex;align-items:center;justify-content:center;background:#16263f;color:#bcd2ff;font-weight:900;font-size:17px}
+.lb-main{flex:1 1 auto;min-width:0}
+.lb-name{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-tag{color:#8fa3c4;font-size:12px}
+.lb-stats{color:#bcd2ff;font-size:12.5px;margin-top:3px}
+.lb-bal{text-align:right;flex:0 0 auto}
+.lb-bal .v{font-size:23px;font-weight:900}
+.lb-bal .s{color:#8fa3c4;font-size:11.5px}
+.lb-start{opacity:.78}
+.td-ticket{border-color:#3d2c10!important;background:linear-gradient(180deg,#171106,#10182b)!important}
+.td-ticket.grand{border:1px solid #ffb020!important;box-shadow:0 12px 30px rgba(255,150,40,.22)}
+.td-pick{font-size:20px;font-weight:900;margin:7px 0 2px}
+.td-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#bcd2ff;font-size:13px;margin-top:7px}
+.td-meta b{color:#fff}
+@media (prefers-reduced-motion: no-preference){
+  .lb-row,.td-ticket{animation:lbin .55s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes lbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
 .cc-sport{border-top:3px solid var(--col,#39c2ff)}
 .cc-sport .ic{font-size:30px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:99}
@@ -339,12 +363,14 @@ h2.sec{background:linear-gradient(90deg,#fff,#9fc2ff);-webkit-background-clip:te
 
 <nav class="tabbar" id="tabbar"><div class="tabbar-in" role="tablist" aria-label="Desk sections">
   <button class="tabbtn" data-tabbtn="overview" aria-selected="true" onclick="showTab('overview')">Overview</button>
+  <button class="tabbtn" data-tabbtn="leaderboard" aria-selected="false" onclick="showTab('leaderboard')">Leaderboard</button>
+  <button class="tabbtn" data-tabbtn="today" aria-selected="false" onclick="showTab('today')">Today's Slip</button>
+  <button class="tabbtn" data-tabbtn="slate" aria-selected="false" onclick="showTab('slate')">Live Slate</button>
+  <button class="tabbtn" data-tabbtn="proving" aria-selected="false" onclick="showTab('proving')">Proving</button>
   <button class="tabbtn" data-tabbtn="kings" aria-selected="false" onclick="showTab('kings')">Kings</button>
   <button class="tabbtn" data-tabbtn="compare" aria-selected="false" onclick="showTab('compare')">Compare</button>
   <button class="tabbtn" data-tabbtn="slips" aria-selected="false" onclick="showTab('slips')">Slips</button>
   <button class="tabbtn" data-tabbtn="bets" aria-selected="false" onclick="showTab('bets')">Bets</button>
-  <button class="tabbtn" data-tabbtn="slate" aria-selected="false" onclick="showTab('slate')">Live Slate</button>
-  <button class="tabbtn" data-tabbtn="proving" aria-selected="false" onclick="showTab('proving')">Proving</button>
   <button class="tabbtn" data-tabbtn="sports" aria-selected="false" onclick="showTab('sports')">Sports</button>
   <button class="tabbtn" data-tabbtn="vault" aria-selected="false" onclick="showTab('vault')">Vault</button>
   <button class="tabbtn" data-tabbtn="activity" aria-selected="false" onclick="showTab('activity')">Activity</button>
@@ -1540,6 +1566,158 @@ function slateScoreHTML(g,det){
     +'<div class="cc-barlab"><span>'+esc(home)+' '+hs+'</span><span>'+esc(mtxt)+'</span><span>'+as+' '+esc(away)+'</span></div>';
 }
 
+/* ---------- leaderboard: every wallet on one ranked board ----------
+   Live-slip records ONLY (Era 2 wallets where the Era 2 board exists,
+   otherwise the forward live-slip lines converted from units).
+   Fitted/practice numbers never appear on this board. Proving
+   candidates sit at the start line on $100.00 paper wallets until
+   their first fresh games grade, then join the ranked board. */
+function lbWinrate(w,l){
+  const t=(w||0)+(l||0);
+  return t>0 ? (Math.round((w/t)*1000)/10)+"%":"—";
+}
+function leaderboardHTML(){
+  const pnlD=function(pm){ return (typeof pm==="number"&&isFinite(pm))?Math.round(pm*0.2*100)/100:null; };
+  const rows=[], start=[];
+  const e=era2Of();
+  if(e){
+    const cb=e.chosen_bets;
+    if(cb){ const u=e2Usd(cb); rows.push({name:"The Desk — Chosen Bets",tag:"The desk's own wallet · Era 2 · from Slip #"+num(e.starts_slip),img:"",bal:u.bal,pnl:u.pnl,w:cb.wins||0,l:cb.losses||0,roi:cb.roi_pct,games:(cb.wins||0)+(cb.losses||0)}); }
+    for(const k of (e.kings||[])){ const u=e2Usd(k); rows.push({name:k.court,tag:"King wallet · live slips (Era 2) · from Slip #"+num(e.starts_slip),img:COURT_IMG[k.court]||"",bal:u.bal,pnl:u.pnl,w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0))}); }
+  }else{
+    const f=S.forward||{};
+    const cb=f.chosen_bets;
+    if(cb&&(cb.wins||cb.losses)){ const g=(cb.wins||0)+(cb.losses||0); rows.push({name:"The Desk — Chosen Bets",tag:"The desk's own wallet · live-slip record",img:"",bal:walletOf(cb.pnl_m),pnl:pnlD(cb.pnl_m),w:cb.wins||0,l:cb.losses||0,roi:(g>0&&typeof cb.pnl_m==="number")?Math.round(cb.pnl_m/(g*25)*1000)/10:null,games:g}); }
+    for(const k of (f.kings||[])){ rows.push({name:k.court,tag:"King wallet · live-slip record",img:COURT_IMG[k.court]||"",bal:walletOf(k.pnl_m),pnl:pnlD(k.pnl_m),w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0))}); }
+  }
+  const PB=(S.proving&&S.proving.candidates&&S.proving.candidates.length)?S.proving:PROVING;
+  for(const c of (PB.candidates||[])){
+    const fr=c.forward_record||{};
+    const g=fr.games||0, pr=fr.priced||0;
+    const row={name:String(c.id||"").replace(/-/g," ").toUpperCase(),tag:"Proving candidate · "+esc(c.court||c.family||"standalone")+" · forward record only",img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g};
+    if(g>0||pr>0) rows.push(row); else start.push(row);
+  }
+  rows.sort(function(a,b){ return (b.bal||0)-(a.bal||0); });
+  let h='<h2 class="sec">Leaderboard — every wallet</h2>'
+    +'<p class="sec-sub">Every wallet started at $100.00 · flat $5.00 a bet. Ranked by wallet balance — live-slip records only; fitted practice numbers never appear on this board.</p>';
+  h+='<h3 style="margin:18px 0 10px">In play — ranked</h3>';
+  if(!rows.length) h+='<div class="card"><div class="mut">No wallet has a graded game yet.</div></div>';
+  rows.forEach(function(r,i){
+    const port=r.img?'<img class="lb-port" src="'+esc(r.img)+'" alt="">':'<span class="lb-port ph">'+esc((r.name||"?").slice(0,1))+'</span>';
+    h+='<div class="card lb-row'+(i===0?" first":"")+'" style="animation-delay:'+(i*70)+'ms">'
+      +'<div class="lb-rank">'+(i===0?'<span class="lb-crown" title="Leader">♛</span><br>':"")+'#'+(i+1)+'</div>'
+      +port
+      +'<div class="lb-main"><div class="lb-name">'+esc(r.name)+(i===0?' <span class="cc-badge grand">LEADER</span>':"")+'</div>'
+      +'<div class="lb-tag">'+esc(r.tag)+'</div>'
+      +'<div class="lb-stats num">'+rec(r.w,r.l)+' · winrate '+lbWinrate(r.w,r.l)+' · ROI '+pct(r.roi)+' · '+num(r.games)+' games</div></div>'
+      +'<div class="lb-bal"><div class="v num">'+usd(r.bal)+'</div><div class="s">P&amp;L <span class="num '+cls(r.pnl)+'">'+usdS(r.pnl)+'</span></div></div></div>';
+  });
+  if(start.length){
+    h+='<h3 style="margin:20px 0 10px">At the start line — paper wallets</h3>'
+      +'<p class="sec-sub" style="margin-top:0">Proving candidates wait here at $100.00 with no fresh games yet. The moment a candidate\u2019s first fresh games grade, it joins the ranked board above by balance.</p>';
+    start.forEach(function(r,i){
+      const port=r.img?'<img class="lb-port" src="'+esc(r.img)+'" alt="">':'<span class="lb-port ph">'+esc((r.name||"?").slice(0,1))+'</span>';
+      h+='<div class="card lb-row lb-start" style="animation-delay:'+(i*45)+'ms">'
+        +'<div class="lb-rank">—</div>'+port
+        +'<div class="lb-main"><div class="lb-name" style="font-size:14.5px">'+esc(r.name)+'</div>'
+        +'<div class="lb-tag">'+r.tag+'</div>'
+        +'<div class="lb-stats">No fresh games yet</div></div>'
+        +'<div class="lb-bal"><div class="v num">'+usd(r.bal)+'</div><div class="s">paper wallet</div></div></div>';
+    });
+  }
+  return h;
+}
+
+/* ---------- today's slip: the current card as a bet slip ----------
+   Top confidence first (the slip's bet layer from bankroll.pending:
+   Grand Pick, confidence fires, chosen bets), then the full slate
+   grouped by sport. All values read from the feed at render time. */
+function tdPickOf(g){
+  const det=g.detail||{}, kings=det.kings||[];
+  const sel=kings.find(function(k){ return k.court==="Selector"; });
+  let pick=g.pick||(sel?sel.pick:null);
+  let price=(typeof g.price==="number")?g.price:null;
+  if(price==null&&pick){
+    const pr=det.prices||{};
+    price=(pick===det.home)?pr.home:(pick===det.away)?pr.away:(pick==="Draw")?pr.draw:null;
+  }
+  return {pick:pick,price:price,agree:pick?kings.filter(function(k){ return k.pick===pick; }).length:0,nk:kings.length};
+}
+function todaySlipHTML(){
+  const HEAD='<h2 class="sec">Today\u2019s Slip</h2>';
+  if(!S||!S.hero) return HEAD+'<div class="card"><div class="mut">No slip is locked right now — the next locked card will appear here as a bet slip.</div></div>';
+  const slip=(S.slips||[]).find(function(x){ return x.number===S.hero.slip; });
+  if(!slip||!(slip.games_list&&slip.games_list.length)) return HEAD+'<div class="card"><div class="mut">Slip #'+num(S.hero.slip)+' is locked but its games are not in the feed yet — nothing to show rather than a fabricated card.</div></div>';
+  const gl=slip.games_list;
+  const SPORT_ORDER=["Basketball","Soccer","Hockey"];
+  const bySport={};
+  for(const g of gl){ const s=g.sport||"Other"; bySport[s]=(bySport[s]||0)+1; }
+  const sportNames=Object.keys(bySport).sort(function(a,b){ const ia=SPORT_ORDER.indexOf(a), ib=SPORT_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || (a<b?-1:1); });
+  const sportLine=sportNames.map(function(s){ return bySport[s]+" "+s; }).join(" · ");
+  let dstr="";
+  if(slip.date){ const dd=new Date(slip.date+"T12:00:00"); if(!isNaN(dd)) dstr=dd.toLocaleDateString("en-CA",{timeZone:"America/Edmonton",weekday:"long",month:"long",day:"numeric",year:"numeric"}); }
+  let h=HEAD+'<p class="sec-sub">Slip #'+num(slip.number)+(dstr?(" · "+esc(dstr)):"")+' · '+esc(slip.status||"")+' · '+gl.length+' games — '+esc(sportLine)+'. The system\u2019s card for the day: top confidence first, then the full slate by sport. Every pick is a $5.00 follow.</p>';
+  /* --- top confidence: the slip's bet layer --- */
+  let betsSrc=((S.bankroll||{}).pending||[]).filter(function(p){ return p.slip===slip.number; })
+    .map(function(p){ return {kind:p.kind,pick:p.pick,price:p.price,game_id:p.game_id,stake_m:p.stake_m,tip_at:null}; });
+  if(!betsSrc.length){
+    betsSrc=(slip.choices||slip.top3||[]).map(function(c){ return {kind:c.kind,pick:c.pick,price:c.price,game_id:c.game_id,stake_m:c.stake_m,tip_at:c.tip_at}; });
+  }
+  const ORD={"GRAND PICK":0,"CONFIDENCE":1,"CHOSEN BET":2};
+  betsSrc.sort(function(a,b){ const oa=(ORD[a.kind]!=null?ORD[a.kind]:3), ob=(ORD[b.kind]!=null?ORD[b.kind]:3); return oa-ob; });
+  if(betsSrc.length){
+    h+='<h3 style="margin:18px 0 10px">Top confidence — the bets to follow</h3><div class="cc-grid">';
+    betsSrc.forEach(function(b,i){
+      const g=gl.find(function(x){ return x.game_id===b.game_id; })||{};
+      const stakeD=(typeof b.stake_m==="number")?Math.round(b.stake_m*0.2*100)/100:5;
+      const ret=(typeof b.price==="number")?Math.round(stakeD*b.price*100)/100:null;
+      const badge=(b.kind==="GRAND PICK")?"grand":(b.kind==="CONFIDENCE"?"chosen":"chosen");
+      h+='<article class="card td-ticket'+(b.kind==="GRAND PICK"?" grand":"")+'" style="animation-delay:'+(i*80)+'ms">'
+        +'<span class="cc-badge '+badge+'">'+esc(b.kind||"CHOSEN BET")+'</span>'
+        +'<div class="td-pick">'+esc(b.pick)+' <span class="num" style="color:var(--cc-acc)">@ '+num(b.price)+'</span></div>'
+        +'<div class="mut" style="font-size:13px">'+esc(g.game||"")+'</div>'
+        +'<div class="td-meta"><span>Tip <b>'+esc(ccTime(g.tip_at||b.tip_at))+' Calgary</b></span>'
+        +'<span>Stake <b>'+usd(stakeD)+'</b></span>'
+        +(ret!=null?'<span>Returns <b>'+usd(ret)+'</b></span>':"")
+        +'</div></article>';
+    });
+    h+='</div>';
+  }
+  /* --- full slate, grouped by sport --- */
+  h+='<h3 style="margin:22px 0 4px">Full slate</h3>';
+  for(const sName of sportNames){
+    const games=gl.filter(function(g){ return (g.sport||"Other")===sName; });
+    h+='<h4 style="margin:16px 0 10px;color:#9fc2ff;letter-spacing:.05em">'+esc(sName.toUpperCase())+' · '+games.length+'</h4><div class="cc-grid">';
+    for(const g of games){
+      const det=g.detail||{};
+      const tp=tdPickOf(g);
+      const fixture=(det.home&&det.away)?(det.away+' @ '+det.home):(g.game||"");
+      let badges='';
+      if(tp.pick){ badges+='<span class="cc-badge">CARD PICK · '+esc(tp.pick)+' @ '+num(tp.price)+'</span>'; if(tp.nk>0) badges+='<span class="cc-badge ghost">'+tp.agree+'/'+tp.nk+' KINGS AGREE</span>'; }
+      if(g.clv&&g.clv.pick_locked_price!=null){ badges+='<span class="cc-badge ghost">LINE '+num(g.clv.pick_locked_price)+' → '+num(g.clv.pick_latest_price)+' · '+(g.clv.pick_move_pct>0?'+':'')+num(g.clv.pick_move_pct)+'% · CAPTURED '+esc(ccTime(g.clv.latest_captured_at))+' CALGARY</span>'; }
+      else if(g.clv&&g.clv.captures){ badges+='<span class="cc-badge ghost">CLV · '+num(g.clv.captures)+' CAPTURE'+(g.clv.captures===1?"":"S")+'</span>'; }
+      let priceLine='';
+      if(!tp.pick){
+        const pr=(det.prices&&det.prices.home!=null)?det.prices:((g.clv&&g.clv.latest_prices)||{});
+        const bits=[];
+        if(pr.home!=null) bits.push(esc(det.home||"Home")+' '+num(pr.home));
+        if(pr.draw!=null) bits.push('Draw '+num(pr.draw));
+        if(pr.away!=null) bits.push(esc(det.away||"Away")+' '+num(pr.away));
+        priceLine=bits.length?'<div class="mut" style="font-size:12.5px;margin-top:6px">Prices: '+bits.join(' · ')+'</div><div class="mut" style="font-size:12.5px">No card pick in the feed for this game — priced for the proving court.</div>'
+                             :'<div class="mut" style="font-size:12.5px;margin-top:6px">No card pick in the feed for this game.</div>';
+      }
+      h+='<article class="card cc-game"><div class="mut" style="font-size:11.5px;font-weight:700;letter-spacing:.08em">'+esc(g.game_id)+' · '+esc(g.league||sName)+' · TIP '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
+        +'<h3>'+esc(fixture)+'</h3>'
+        +slateScoreHTML(g,det)
+        +priceLine
+        +(badges?'<div class="cc-badges">'+badges+'</div>':"")
+        +'</article>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+
 /* ---------- tabs ---------- */
 function pane(name,inner){
   if(!inner) inner='<p class="mut" style="margin-top:24px">Nothing here yet.</p>';
@@ -1602,6 +1780,8 @@ function render(){
     if(hb) hb.style.display="";
     document.getElementById("content").innerHTML =
       pane("overview", heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+bankrollChartHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      +pane("leaderboard", leaderboardHTML())
+      +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
       +pane("compare", compare2HTML())
       +pane("slips", slips2HTML())
@@ -1613,6 +1793,8 @@ function render(){
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
       pane("overview", todayHTML()+summaryHTML()+walletsHTML()+bankrollChartHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      +pane("leaderboard", leaderboardHTML())
+      +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())
       +pane("compare", compareHTML())
       +pane("slips", slipsHTML())
