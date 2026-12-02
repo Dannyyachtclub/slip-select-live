@@ -5,7 +5,15 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~9:01 AM Calgary (improvement loop
+Last updated: 2026-12-02, ~11:06 AM Calgary (ROUND 6 LANDED —
+registry 66 → 75 candidates, tennis firehose live, per-sport
+crown machinery + selection lab on the board, drought law +
+tiebreak + inheritance rules written, site war-room / family
+tree / results card live under the LOOK-6 stamp; validation
+40/40, site harness 36/36, self-check PASS on all 7 items incl.
+the liar test; slip 50 NOT graded by this build — tonight's
+§1b act. Full record: §4 round-6 note + §8 item 24. Prior
+~9:01 AM Calgary stamp: improvement loop
 run 32 — ROUND-5 BOARD VERIFIED LIVE + SELF-CHECK BACK TO FULL
 PASS: plain summary: the newest batch of ideas (registry 51 → 66)
 is now showing on the site and every number checks out again.
@@ -1250,6 +1258,24 @@ rule 10).**
   unbuilt round-4 remainder is §8 item 22, each with its named
   blocker.
 
+**Round-6 record (2026-12-02, §8 item 24):** the proving court
+now holds **75 registered candidates** (66 → 75; 73 of them place
+flat paper bets, against the round-5 tester cap of 60 — the
+breach is FLAGGED in §8 item 24 for an overseer decision, not
+absorbed). Settled truth is unchanged by the round: 19-25,
+−243.53 units on 920 (−$48.71 on $184.00); the fresh graded count
+is still **8** (slip 50 grades tonight through the improvement
+loop, not through this build). New first reads on those 8 games,
+direction only: ML-SHADOW-2 2-6 −63.02%, WEIGHTED-COIN (the new
+cheating-coin control) 3-5 −40.02%; SOCCER-POISSON,
+BASKETBALL-POINTS, MARQUEE-FADE, CONGESTION-FADE, TZ-FADE and
+both draw-league variants honestly zero (inputs do not exist
+yet). No kill (≥60 priced), no challenger (≥100 priced). The
+board additionally carries per-sport fitted king lines, the
+desk_v2 / shrunk_stake / ruin_simulator shadows, the round-6
+studies, and the nightly results card (slip 49: desk 1-2,
+−$4.05) — all display-only, none of it proof.
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -1312,6 +1338,16 @@ rule 10).**
     figure may appear on any surface. A number that cannot be traced
     to the ledger or the board does not exist, and a surface found
     carrying one is a correction (PROVING rule 10).
+14. **The drought law (round-6, 2026-12-02).** If the fresh graded
+    count reaches 200 games and NO candidate (yardsticks and
+    controls excluded) is positive on its forward record, the desk
+    pivots to a pure price-shop: new candidates may only register
+    with a frozen spec that requires beating the sharp reference
+    price by at least 3 points at the recorded book price, until a
+    candidate posts a positive forward record at 100+ priced games.
+    Strategy invention pauses; price discipline does not. (At the
+    round-6 build the fresh count is 8 — the law is 192 games away
+    and binds nobody today.)
 
 ## 6. Integrity gates
 
@@ -2120,6 +2156,118 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       mechanism first proves itself in its home sport);
       totals closing capture (#14 — watcher spec in §7; the
       lens lights up when it lands).
+24. **ROUND 6 LANDED (2026-12-02, user "Do it all" — standing
+    approval runs through Round 20; build executed the same
+    morning, slip 50 NOT graded by this build — its grading stays
+    the improvement loop's §1b act tonight).** Registry 66 → 75
+    candidates (register_round6.py; original 66 asserted
+    byte-identical; every new spec born sealed; validation
+    40/40; self-check PASS on all 7 items incl. the liar test at
+    11:06 AM Calgary after the round-6 board published):
+    SOCCER-POISSON (goals model from graded soccer splits — input
+    contract means an honest zero until slip 50's soccer splits
+    grade), ML-SHADOW-2 (the census-fixed successor: four price
+    features jointly present on 577/608 baseline rows where v1's
+    list was present on ZERO; first read slip 49: 2-6 −63.02%,
+    direction only), BASKETBALL-POINTS (totals from trailing
+    scoring rates, independent of the lock projection; zero until
+    20 split games exist), MARQUEE-FADE (the tag IS the frozen
+    brand_flag_fav column — live, not gated; zero fires on slip
+    49, no fresh row carries the flag), CONGESTION-FADE +
+    TZ-FADE (capture-gated like GOALIE-BACKUP; field specs in
+    BUILDER_NOTE_SLIP51.md §8.5), DRAW-CONSENSUS-AFCON +
+    DRAW-CONSENSUS-INTL-FRIENDLY (per-league variants named
+    BEFORE registration by the frozen rule ≥10 fitted priced
+    fires AND positive fitted return — AFCON 10 priced +69.0%,
+    Intl Friendly 11 priced +20.75%; EURO U19, 14 priced at
+    −28.21%, excluded by the same rule), WEIGHTED-COIN (the
+    cheating-coin control, pooled-judged; slip 49: 3-5 −40.02% —
+    even blind favourite-following lost on the day).
+    - **Studies (round6_studies.py → board field, context never
+      proof):** soft-hours (one ghost day: median best edge
+      +0.32% at 5 AM; 13 suspected reference mismatches excluded
+      and counted); rounding (round-tick favourites −17.20%
+      fitted vs −4.75% other ticks); altitude (Denver Nuggets
+      only, 1 game — stub); margin distribution (8 split games,
+      bands 0/5/2/1; both Elo walks Brier 0.2622); book's-
+      nightmare file (73 readings ≥10 points against the close,
+      11 corrupt/incoherent readings excluded); Vanguard-flow
+      (slip 49 had NO lone-Vanguard dissent games — measured
+      zero). NOT_MEASURABLE honestly: derby (no rivalry field),
+      return-rust (news counts outs, never returns), turf (no
+      surface field exists).
+    - **Per-sport crowns machinery (Q10):** board field
+      kings_by_sport_fitted — every king's fitted record inside
+      each sport on the 616 (Vanguard the only king negative in
+      soccer, −4.41%). LAW recorded in PROVING.md: fitted
+      per-sport lines crown NOTHING; a per-sport crown is earned
+      on fresh games in that sport alone, through the gate.
+    - **Selection/staking lab (board shadows, display only):**
+      desk_v2 (three frozen selector shadows from slip 50
+      onward — honestly "waiting for slip 50 to be graded"),
+      shrunk_stake (careful-score stake weights from earlier
+      slips only; board stays flat $5), ruin_simulator (Monte
+      Carlo machinery built + exercised on synthetic returns;
+      honestly waiting — no tester has 20 priced bets yet, max
+      8).
+    - **Laws written:** drought law (§5 rule 14 below + PROVING
+      round-6 section: 200 fresh games with nothing positive →
+      pure price-shop pivot, named threshold = beat the sharp
+      reference by ≥3 points); third-source tiebreak (PROVING
+      rule 12: official record → ESPN final → provisional grade
+      + score_disputes.jsonl); strategy inheritance (PROVING
+      rule 13: a buried tester's best ingredient is recorded in
+      its graveyard entry and may be offered to a court ONCE as
+      a named clause — the family stays closed); 500-game
+      mirror CHARTERED here: at 500 fresh graded games the whole
+      court + proving registry is re-run against a sealed mirror
+      copy of the ledger and any divergence is a same-day
+      correction — it fires at 500, not before (count today: 8).
+    - **Tennis firehose LIVE:** data_core/tennis_capture.py,
+      first pass 2026-12-02 (18 WTA matches, fixtures + results).
+      Verified live: the ESPN tennis payload carries NO odds
+      block and NO surface field — prices 'unpriced' with the
+      reason named, surface NOT_CAPTURED until the tournament-
+      surface table freezes at lock (spec §8.1, incl. the
+      surface-Elo feature spec). Alt-lines capture spec (§8.2),
+      handball/badminton deliberate capture (§8.4), and the
+      pre-registered grading-plan template (§8.6, required per
+      slip from slip 51) are frozen in the builder note.
+    - **Site (LOOK-6 stamp unchanged, harness 36/36, money
+      anchors byte-identical):** war-room strip on Today (our
+      bets + live scores + biggest price moves, feed fields
+      only); family-tree visual + kings-by-sport practice lines
+      + selection-lab card on Proving; nightly results card on
+      Home (nightly_results_card.py, run at grading; slip 49's
+      card: desk chosen 1-2 −$4.05, best tester SELECT-GAP10,
+      worst FADE-GRAND).
+    - **TESTER BUDGET — FLAGGED, overseer decision needed:**
+      round 5 landed at 64 betting candidates vs the cap of 60;
+      round 6 takes it to 73. The displacement machinery was
+      chartered but never built, and mechanical displacement on
+      8-game samples would freeze FORWARD-1 and the kings on
+      noise. No candidate was displaced by this build; the
+      breach is recorded here + PROVING.md for the overseer's
+      call (build the displacement machinery as an overseer act,
+      or raise the cap as a chartered amendment — never silently).
+    - **Queued with blockers:** mutual draw + must-win /
+      dead-rubber (standings capture — specs in builder note
+      §7 stand); revenge ledger (player-team history capture —
+      no such frozen field exists; capture spec to be written
+      when a dated public source for player-team history
+      verifies); parlay pricing study (same-game multi-market
+      capture — the alt-lines spec §8.2 is its first half; the
+      parlay price itself needs a book read that serves
+      same-game parlays, unverified today); halftime book
+      (round-5 charter stands — verified live in-game source is
+      still the gate); xG capture (spec §8.3 CHARTERED —
+      verification 2026-12-02: Understat endpoint 405 + league
+      pages no longer embed data, FBref 403; no source verified,
+      re-verify at slip 55 per the spec); results-card IMAGE
+      export (no image toolchain in the programme — the card is
+      the styled Home section until one exists); tennis PRICES
+      (no odds in the ESPN tennis payload — a verified price
+      route is the gate for any priced tennis bet).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

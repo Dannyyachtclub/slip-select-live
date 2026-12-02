@@ -818,6 +818,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -2674,6 +2675,140 @@ function morningReportHTML(){
   h+=' Small samples — direction only, never proof.</p></div>';
   return h;
 }
+/* ---------- round-6: the war room (Today) ----------
+   One strip that combines what used to sit in three places:
+   our bets today with their live scores, and the biggest price
+   moves on the card — all from fields already in the feed. */
+function warRoomHTML(slip){
+  const gl=(slip&&slip.games_list)||[];
+  if(!gl.length) return "";
+  const byId={};
+  for(const g of gl) byId[g.game_id]=g;
+  let bets=((S.bankroll||{}).pending||[]).filter(function(p){ return p.slip===slip.number; });
+  if(!bets.length) bets=(slip.choices||slip.top3||[]);
+  let h='<div class="card" style="margin:10px 0"><b>War room — today in one look</b>';
+  if(bets.length){
+    h+='<p class="mut" style="font-size:.85rem;margin:8px 0 2px">OUR BETS TODAY</p>';
+    for(const b of bets){
+      const g=byId[b.game_id];
+      let state="not started";
+      if(g&&g.live&&typeof g.live.home_score==="number"){
+        state=(g.live.state==="in"?("LIVE "+num(g.live.away_score)+" — "+num(g.live.home_score)):"FINAL "+num(g.live.away_score)+" — "+num(g.live.home_score));
+      }
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span><b>'+esc(b.pick||"")+'</b> @ '+num(b.price)+' <span class="mut">('+esc(b.kind||"bet")+')</span></span><span class="num">'+esc(state)+'</span></div>';
+    }
+  }
+  const moves=gl.filter(function(g){ return g.clv&&typeof g.clv.pick_move_pct==="number"; })
+    .sort(function(a,b){ return Math.abs(b.clv.pick_move_pct)-Math.abs(a.clv.pick_move_pct); }).slice(0,3);
+  if(moves.length){
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 2px">BIGGEST PRICE MOVES SINCE WE LOCKED IN</p>';
+    for(const g of moves){
+      const det=g.detail||{};
+      const nm=(det.away&&det.home)?(det.away+" @ "+det.home):(g.game||g.game_id);
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span>'+esc(nm)+'</span><span class="num"><b>'+(g.clv.pick_move_pct>0?"+":"")+num(g.clv.pick_move_pct)+'%</b> · our '+num(g.clv.pick_locked_price)+' → last '+num(g.clv.pick_latest_price)+'</span></div>';
+    }
+  }
+  const live=gl.filter(function(g){ return g.live&&g.live.state==="in"; }).length;
+  const fin=gl.filter(function(g){ return g.live&&(g.live.state==="final"||g.live.state==="post"); }).length;
+  h+='<p class="mut" style="font-size:.85rem;margin:8px 0 0">'+num(live)+' being played · '+num(fin)+' finished · '+num(gl.length-live-fin)+' still to start.</p></div>';
+  return h;
+}
+/* ---------- round-6: the family tree (Proving) ----------
+   Which ideas were built from which — a simple tree drawn from
+   the board's own family lines. A parent that is itself a tester
+   on the board gets its children nested under it. */
+function familyTreeHTML(PB){
+  const cands=(PB&&PB.candidates)||[];
+  if(!cands.length) return "";
+  const nameOf=function(c){ return String(c.name||c.id||"").toUpperCase(); };
+  const byName={};
+  for(const c of cands) byName[nameOf(c)]=c;
+  const kids={};
+  const roots=[];
+  for(const c of cands){
+    const ps=c.parents||[];
+    if(!ps.length){ roots.push(c); continue; }
+    for(const p of ps){
+      const pn=String(p).replace(/\s*\(.*?\)\s*/g,"").trim().toUpperCase();
+      if(byName[pn]&&byName[pn]!==c){ (kids[pn]=kids[pn]||[]).push(c); }
+    }
+  }
+  const famNames=Object.keys(kids).sort();
+  if(!famNames.length) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The family tree — which ideas grew from which</b>';
+  for(const pn of famNames){
+    h+='<div style="margin-top:10px;border-left:3px solid var(--line);padding-left:10px"><div style="font-weight:800">'+esc(pn.replace(/-/g," "))+'</div>';
+    for(const k of kids[pn]){
+      const fr=k.forward_record||{};
+      h+='<div style="margin:4px 0 0 14px;position:relative"><span style="position:absolute;left:-24px;top:.55em;width:20px;border-top:2px solid var(--line)"></span>'+esc(nameOf(k).replace(/-/g," "))+' <span class="mut">— '+num(fr.priced||0)+' priced bets on new games so far</span></div>';
+    }
+    h+='</div>';
+  }
+  h+='<p class="mut" style="font-size:.85rem;margin:8px 0 0">An idea built from another idea still has to prove itself on new games — family earns nothing by itself.</p></div>';
+  return h;
+}
+/* ---------- round-6: kings by sport (Proving) ----------
+   Each king's practice record inside each sport, from the
+   board's fitted lines. Practice only — a king earns a crown in
+   a sport only on new games in that sport. */
+function kingsBySportHTML(PB){
+  const K=(PB&&PB.kings_by_sport_fitted)||null;
+  if(!K||!K.kings) return "";
+  const sports=["basketball","soccer","tennis","badminton","handball","hockey"];
+  let h='<div class="card" style="margin-bottom:14px"><b>The five pickers, sport by sport (practice scores)</b><p class="mut" style="font-size:.85rem;margin:6px 0 0">How each picker did inside each sport across all the practice games. Practice only — nobody wins a sport crown from this table; that takes new games in the sport itself.</p>';
+  for(const kid of Object.keys(K.kings)){
+    const per=K.kings[kid];
+    const parts=sports.filter(function(s){ return per[s]&&per[s].games>0; }).map(function(s){
+      const v=per[s];
+      return esc(s[0].toUpperCase()+s.slice(1))+' '+num(v.W)+' won – '+num(v.L)+' lost ('+(v.roi_pct==null?"—":("profit % "+num(v.roi_pct)+"%"))+')';
+    });
+    if(parts.length) h+='<p style="font-size:.88rem;margin:8px 0 0"><b>'+esc(kid.replace(/-/g," ").toUpperCase())+'</b><br><span class="mut">'+parts.join(' · ')+'</span></p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-6: the selection lab (Proving) ----------
+   Three shadow ways to pick a day's three bets, the careful-
+   score staking shadow, and the bad-month simulator — all
+   display only, all honest about waiting for games. */
+function selectionLabHTML(PB){
+  const dv=(PB&&PB.desk_v2)||null, ss=(PB&&PB.shrunk_stake)||null, ru=(PB&&PB.ruin_simulator)||null;
+  if(!dv&&!ss&&!ru) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The selection lab — shadow ideas, never real bets</b>';
+  if(dv){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Three other ways to pick the day\u2019s three bets</b> — tested in the shadows from slip 50 onward: agree with the pickers weighted by their careful scores; take the cheapest agreed prices; or spread one bet per league. ';
+    if(dv.slips_pending&&dv.slips_pending.length) h+='Waiting for slip '+dv.slips_pending.map(num).join(", ")+' to be graded before their first score.';
+    for(const r of (dv.rules||[])){ const rec=r.record||{}; if(rec.priced) h+=' '+esc(r.name)+': '+num(rec.W||0)+' won – '+num(rec.L||0)+' lost so far.'; }
+    h+='</p>';
+  }
+  if(ss&&ss.candidates){
+    const ids=Object.keys(ss.candidates);
+    if(ids.length) h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Careful-score staking (shadow):</b> if bets grew when a tester\u2019s careful score was strong and shrank when it was weak, '+num(ids.length)+' testers would hold different wallets today — the real board never leaves flat $5, this only measures whether sizing would have helped.</p>';
+  }
+  if(ru){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The bad-month simulator:</b> ';
+    if(ru.simulations&&Object.keys(ru.simulations).length){ h+='running for '+num(Object.keys(ru.simulations).length)+' testers with 20+ priced bets.'; }
+    else { const cl=(ru.closest||[])[0]; h+='waiting — it needs a tester with 20 priced bets on new games'+(cl?(', and the closest has '+num(cl.priced)):"")+'.</p>'; }
+    if(ru.simulations&&Object.keys(ru.simulations).length) h+='</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-6: last night's results card (Home) ----------
+   Written by the grading run itself (nightly_results_card.py)
+   and carried inside the proving board — the desk's chosen bets
+   in dollars, the best and weakest tester on that one slip. */
+function resultsCardHTML(){
+  const rc=(S&&S.proving&&S.proving.results_card)||null;
+  if(!rc||!rc.slip) return "";
+  let h='<div class="card" style="margin:10px 0"><b>Last night\u2019s results — Slip #'+num(rc.slip)+'</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'
+    +num(rc.games_graded||0)+' games graded · '+num(rc.fresh_games_total||0)+' new games on the proving board in total.';
+  if(rc.desk_chosen){
+    h+=' The desk\u2019s chosen bets went <b>'+num(rc.desk_chosen.W)+' won – '+num(rc.desk_chosen.L)+' lost</b>, '+(rc.desk_chosen.pnl_usd<0?("down "+usd(-rc.desk_chosen.pnl_usd)):("up "+usd(rc.desk_chosen.pnl_usd)))+' on the night.';
+  }
+  if(rc.best_tester) h+=' Best tester on the slip: <b>'+esc(String(rc.best_tester.name||"").replace(/-/g," "))+'</b> (profit % '+num(rc.best_tester.roi_pct)+'% on '+num(rc.best_tester.priced)+' priced bet'+(rc.best_tester.priced===1?"":"s")+').';
+  if(rc.worst_tester) h+=' Weakest: <b>'+esc(String(rc.worst_tester.name||"").replace(/-/g," "))+'</b> (profit % '+num(rc.worst_tester.roi_pct)+'%).';
+  h+=' One night is direction, never proof.</p></div>';
+  return h;
+}
 function todaySlipHTML(){
   const HEAD='<h2 class="sec">Today\u2019s Slip</h2>';
   if(!S||!S.hero) return HEAD+'<div class="card"><div class="mut">No slip is locked in right now — the next locked card will appear here as a bet slip.</div></div>';
@@ -2695,6 +2830,7 @@ function todaySlipHTML(){
     const gword=n>=8?'HIGH — many of today\u2019s picks lean the same way. If that one idea is wrong, the whole day hurts.':(n>=5?'ELEVATED — several picks lean the same way':'LOW — today\u2019s picks are nicely spread out');
     h+='<div class="riskgauge '+gcls+'"><span class="rg-dot"></span><span class="rg-t">HOW MUCH TODAY LEANS ONE WAY · '+gword+'</span><span class="rg-s">'+num(n)+' games where 4+ kings picked the same side, of '+num(sr.games_with_4plus_king_picks||sr.games||0)+' games counted · warning line is '+num(sr.alarm_threshold||8)+'</span></div>';
   }
+  h+=warRoomHTML(slip);
   h+=liveCompanionHTML(slip);
   /* Round-5 #29/#34: how spread out today's picks are, and how
      much of the frozen record actually landed for the last
@@ -2858,7 +2994,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
