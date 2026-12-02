@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 9:56 PM Calgary (improvement loop run 20 —
+Last updated: 2026-12-01, 10:56 PM Calgary (improvement loop run 21 —
+Q6 SHARP-MOVE PAIR REGISTERED as the Forward Proving Loop's 13th and
+14th frozen candidates (§8 item 13): SHARP-FOLLOW-3 and SHARP-FADE-3
+fire iff the recorded line moves ≥ 3.0pp in two-way de-vig favourite
+probability from opening (lock capture) to closing (last pre-tip
+capture), betting the moved-toward side (follow) or the opposite
+side (fade) at the fired side's CLOSING price — the signal exists
+only at the close, so the lock price would be lookahead. Threshold
+fixed a priori before any forward test; scorer validated all-PASS
+(synthetic + slip-49 derivation cross-checked on an independent
+lock-file path: both arms fire 3 of 8 on slip 49). Historical
+context on the 608 (fitted, NOT proof): follow −14.85% and fade
++14.77% on the same 50 priced fires — near-mirror lines. Board now
+14 active, all-zero, existing 12 candidates verified unchanged.
+Slip 49 was NOT graded this run either — S49-08 tipped 10:00 PM
+Calgary and S49-07 was still in progress; grading stays the next
+run's §1b priority once all 8 games are final. Prior
+9:56 PM: run 20 —
 DRAW-CONSENSUS-4 REGISTERED as the Forward Proving Loop's 12th frozen
 candidate: bet the draw iff at least 4 of the five sitting kings pick
 draw (mechanism pre-registered as a hypothesis in run 19, before any
@@ -408,6 +425,31 @@ a live dashboard (PWA) the user follows on mobile.
   the first fresh soccer-bearing slate.** The original eleven
   candidates' specs/records are verified unchanged; the board is
   honestly all-zero with 12 active candidates.
+- **Sharp-move candidates REGISTERED (2026-12-01, improvement loop
+  run 21; Q6, §8 item 13; forward records start at ZERO):** the
+  proving loop now carries FOURTEEN frozen candidates.
+  **SHARP-FOLLOW-3** and **SHARP-FADE-3** (`sharp_move`, family
+  `sharp-line-move-follow` / `sharp-line-move-fade`, per-sport
+  judged): fire iff |closing − opening| two-way de-vig favourite
+  probability ≥ 3.0pp (opening = lock-time capture, closing = last
+  pre-tip capture, both recorded pairs only; missing pair = no
+  pick), betting the moved-toward side (follow) or the opposite
+  side (fade) at the fired side's recorded CLOSING price, flat 25m
+  — the closing strike is deliberate: the signal exists only at
+  the close, so scoring at the lock price would be lookahead.
+  Threshold fixed a priori before any forward test, not tuned.
+  Scorer validated all-PASS before registration
+  (validation/validate_sharp_move.py), including a slip-49
+  derivation cross-checked on an independent lock-file path: both
+  arms fire exactly 3 of 8 (S49-01 move −5.78pp, S49-03 +4.88pp,
+  S49-08 +5.43pp; derivation only, no outcome read). Registered
+  while slip 49 was locked with closings captured but UNGRADED, so
+  slip 49 counts for both. **Honest context, on both records: on
+  the fitted/graduated 608 (only 134 rows carry both price pairs,
+  50 fire) follow scored −14.85% (27-23) and fade +14.77% (19-31)
+  — near-mirror lines on identical fires; neither is proof, and
+  the pair is registered so forward scoring decides them on
+  identical fresh games.**
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -867,6 +909,24 @@ court_state.json. Rolling-double goal recorded in §1/§4.
 13. **Q6 — Sharp-move candidates (user-directed 2026-12-01):** register
     forward-judged candidates on reference-book line movement —
     follow-the-sharp-move and fade-the-public-move variants, per sport.
+    **REGISTERED 2026-12-01 (run 21): SHARP-FOLLOW-3 + SHARP-FADE-3**
+    (`sharp_move`) — fire iff |closing − opening| two-way de-vig
+    favourite probability ≥ 3.0pp from the recorded price pairs
+    (opening = lock capture, closing = last pre-tip capture), betting
+    the moved-toward side (follow) or the opposite side (fade) at the
+    fired side's CLOSING price (the signal exists only at the close;
+    the lock price would be lookahead); threshold fixed a priori,
+    scorer validated all-PASS, slip-49 derivation fires 3/8 per arm.
+    Registered while slip 49 was still ungraded, so slip 49+ counts
+    for both; the board now carries FOURTEEN frozen candidates.
+    Honest context: fitted 608 lines are follow −14.85% / fade
+    +14.77% on the same 50 priced fires — context only, forward
+    scoring decides. Per-sport judged. Note: the trigger uses the
+    programme's own book pair (DraftKings via the watcher captures),
+    not the Pinnacle reference pair — the ref pair is a single
+    lock-time capture with no closing counterpart, so a ref-book
+    move is not yet measurable; a ref-move sibling needs closing
+    ref captures wired at intake (slip-50 builder note candidate).
 14. **Q7 — Stale-price hunting (user-directed 2026-12-01):** a
     candidate/mechanism that fires when our book's price has not moved
     but the reference price has (post-news staleness), with the news
