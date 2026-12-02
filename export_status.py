@@ -2326,6 +2326,85 @@ def parse_graveyard():
     return {"entries": data["entries"], "rule": data.get("rule")}
 
 
+def parse_self_check():
+    """The nightly self-check verdict (round-3 brainstorm #2/#27):
+    proving/self_check.json, written by data_core/proving/
+    self_check.py, which re-derives the board and the settled
+    figures from the raw graded rows. A missing file yields None —
+    the page then shows no verdict either way, never an invented
+    pass."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "self_check.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or "ok" not in data:
+        return None
+    items = data.get("items") or {}
+    return {
+        "ok": bool(data.get("ok")),
+        "checked_at": data.get("checked_at"),
+        "items": {k: bool(v.get("ok")) for k, v in items.items()
+                  if isinstance(v, dict)},
+        "liar_test_ok": bool((data.get("liar_test") or {}).get("ok")),
+    }
+
+
+def parse_corrections():
+    """Corrections — what we got wrong (round-3 brainstorm #4):
+    proving/corrections.json is the machine source; every
+    correction gets an entry the day it is found (PROVING.md rule
+    10) and entries are never removed. Missing source yields
+    None — the page says so, never an invented clean record."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "corrections.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(
+            data.get("entries"), list):
+        return None
+    return {"entries": data["entries"], "rule": data.get("rule")}
+
+
+def parse_system_health(proving, out_path):
+    """System health signals (round-3 brainstorm #6/#7): how old
+    the newest graded data is, and how long it had been since the
+    previous publish when this export ran (the publish heartbeat).
+    The page turns these into plain words: a freeze banner when
+    the self-check fails, 'No new results since …' when graded
+    data is over 48h old while a slip is still outstanding, and
+    'System paused' when the heartbeat itself is over 48h old.
+    Ages are computed here, at export time, in Calgary time."""
+    now = datetime.now(tz=timezone.utc)
+    health = {"board_generated_at": None, "board_age_hours": None,
+              "previous_publish_age_hours": None}
+    gen = (proving or {}).get("generated_at")
+    if gen:
+        try:
+            board_at = datetime.fromisoformat(gen)
+            health["board_generated_at"] = gen
+            health["board_age_hours"] = round(
+                (now - board_at.astimezone(timezone.utc))
+                .total_seconds() / 3600.0, 2)
+        except ValueError:
+            pass
+    try:
+        with open(out_path, encoding="utf-8") as fh:
+            prev = json.load(fh)
+        prev_at = datetime.fromisoformat(prev["generated_at"])
+        health["previous_publish_age_hours"] = round(
+            (now - prev_at.astimezone(timezone.utc))
+            .total_seconds() / 3600.0, 2)
+    except (OSError, ValueError, KeyError):
+        pass
+    return health
+
+
 def parse_slate_risk(slips, hero):
     """Slate correlation alarm data (round-2 brainstorm #16) for the
     hero slip, computed from the exported games_list king picks.
@@ -2798,6 +2877,13 @@ def main():
     circuit_breaker = parse_circuit_breaker(forward, proving)
     if circuit_breaker is not None:
         status["circuit_breaker"] = circuit_breaker
+    self_check = parse_self_check()
+    if self_check is not None:
+        status["self_check"] = self_check
+    corrections = parse_corrections()
+    if corrections is not None:
+        status["corrections"] = corrections
+    status["system_health"] = parse_system_health(proving, out_path)
     if research is not None:
         status["research"] = research
     if integrity is not None:

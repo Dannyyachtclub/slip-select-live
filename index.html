@@ -563,10 +563,19 @@ function slateHTML(){
   }
   return h+'</div>';
 }
+/* Weather memory (round-3 #20): one weather tag per graded game,
+   oldest first — the market's recent moods at a glance. */
+function weatherLatelyHTML(PB){
+  const wh=PB&&PB.weather_history;
+  if(!wh||!wh.history||!wh.history.length) return "";
+  const short={"DOG WEATHER":"Dog weather","FAVOURITE WEATHER":"Favourite weather","NEUTRAL":"Even weather"};
+  const chips=wh.history.map(function(e){ return '<span class="cc-chip">'+esc(short[e.tag]||e.tag||"")+'</span>'; }).join(" ");
+  return '<div class="card" style="margin-bottom:10px"><b>Weather lately</b> <span class="mut">— what kind of games have been winning lately, one tag per graded game, oldest first. Dog weather means the underdogs have been winning; favourite weather means the favourites have.</span><div class="cc-chips" style="margin-top:6px">'+chips+'</div></div>';
+}
 function provingHTML(){
   const PB_LIVE=(typeof S!=="undefined" && S && S.proving && S.proving.candidates && S.proving.candidates.length)?true:false;
   const PB=PB_LIVE?S.proving:PROVING;
-  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+provingRaceHTML(PB)+verdictRaceHTML(PB)+'<div class="cc-grid">';
+  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+weatherLatelyHTML(PB)+provingRaceHTML(PB)+verdictRaceHTML(PB)+'<div class="cc-grid">';
   for(const c of PB.candidates){
     const fr=c.forward_record||{};
     const chips=["Basketball","Soccer","Tennis","Badminton","Handball","Hockey"].map(s=>'<span class="cc-chip">'+s+' · '+(((c.by_sport||{})[s.toLowerCase()]||{}).priced||0)+' priced</span>').join("");
@@ -582,19 +591,97 @@ function provingHTML(){
     let extra='';
     if(typeof c.lb_roi_pct==="number") extra+=' · careful profit % '+num(c.lb_roi_pct)+'% (the low end of its range)';
     if(typeof c.calibration_err==="number") extra+=' · its guesses are off by about '+num(c.calibration_err)+' on average';
+    if(c.disagreement&&c.disagreement.games) extra+=' · went against the kings\u2019 own majority pick in '+num(c.disagreement.against)+' of '+num(c.disagreement.games)+' of its games — it wins when the crowd disagrees';
+    /* Family tree (round-3 #19): the ideas this one combines,
+       from its registration record. Absent = none recorded. */
+    const famLine=(c.parents&&c.parents.length)?'<p class="mut" style="font-size:.82rem">Family: '+c.parents.map(function(p){ return esc(prose$(String(p).replace(/-/g," "))); }).join(' + ')+'</p>':"";
+    /* Per-sport wallets (round-3 #17): each sport keeps its own
+       $100 paper wallet on this card, so one sport's bad run
+       can't hide inside another sport's good one. */
+    let sportWallets='';
+    const wbs=c.wallet_by_sport||{};
+    const spParts=Object.keys(wbs).filter(function(sp){ return (wbs[sp].priced||0)>0; }).map(function(sp){ const w=wbs[sp]; return esc(sp[0].toUpperCase()+sp.slice(1))+' wallet <b class="num">'+usd(w.balance_usd)+'</b> ('+num(w.W)+' won – '+num(w.L)+' lost)'; });
+    if(spParts.length) sportWallets='<p class="mut" style="font-size:.85rem">By sport: '+spParts.join(' · ')+'</p>';
+    const recLine=receiptsHTML(c.receipts)
+      ||((c.receipts===null&&priced>0)?'<p class="mut" style="font-size:.8rem">A game-by-game receipt list isn\u2019t kept for this kind of idea yet — its score is still re-checked from the raw results every night.</p>':"");
     const statusTxt=c.status==="killed"?"retired — it lost its test":(c.status||"active")==="active"?"still testing":esc(c.status||"");
     const judgeTxt=c.judging==="pooled"?"judged on all sports together":"judged sport by sport";
     h+='<article class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="margin:0">'+esc(String(c.id).replace(/-/g," ").toUpperCase())+'</h3><span class="cc-chip">'+judgeTxt+'</span></div>'
       +'<p class="mut" style="font-size:.82rem">'+esc(c.court||"Standalone rule")+' · '+esc(plainFamily(c.family||""))+' · '+statusTxt+'</p>'
+      +famLine
       +'<div class="cc-bar"><div class="cc-fill" style="width:'+Math.min(100,(fr.priced||0))+'%"></div><i class="cc-mark" style="left:60%"></i><i class="cc-mark chal" style="left:99%"></i></div>'
       +'<div class="cc-barlab"><span>'+num(fr.priced||0)+' new games with prices</span><span>60 = retirement check</span><span>100 = top contender</span></div>'
       +'<p style="font-size:.85rem;font-weight:700;margin:4px 0 0">Next step: '+esc(mile)+'</p>'
       +'<p class="mut" style="font-size:.85rem">Real score: '+num(fr.W||0)+' won – '+num(fr.L||0)+' lost · profit/loss '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'profit % — no new games graded yet':('profit % '+num(fr.roi_pct)+'% ('+roiNote(fr.roi_pct)+')'))+extra+'</p>'
       +'<p class="mut" style="font-size:.85rem">Practice-money wallet <span class="num" style="color:var(--ink);font-weight:800">'+usd(walletOf(fr.pnl_m))+'</span> — started at $100.00, $5.00 a bet, no real money</p>'
       +(badges?'<div class="cc-badges">'+badges+'</div>':'')
-      +'<div class="cc-chips">'+chips+'</div></article>';
+      +sportWallets
+      +'<div class="cc-chips">'+chips+'</div>'+recLine+'</article>';
   }
   return h+'</div>'+(PB_LIVE?'<div class="cc-await">Live feed: this board is inside status.json (board made '+esc(when(PB.generated_at||""))+') and refreshes with every export. Real scores only — practice numbers never appear on this board.</div>':'<div class="cc-await">Waiting for the live feed: this board is a snapshot saved when the page was built ('+esc(when(PROVING.generated_at||""))+'). The live board joins the feed when the exporter adds it.</div>');
+}
+/* ---------- receipts: the games behind a score (round-3 #3) ----------
+   Every claim carries its receipt: a proving idea's record line can
+   open the exact graded games behind it (fixture, pick, price,
+   result), rebuilt by the harness from its frozen rules and kept
+   only when they reproduce the record exactly. Kinds whose rules
+   don't expose a game-by-game pick list (totals, the staking
+   overlay, the meta-follower) carry no list yet — never a guess. */
+function receiptsHTML(list){
+  if(!list||!list.length) return "";
+  let h='<details style="margin-top:6px"><summary style="cursor:pointer;font-size:.85rem;font-weight:700">See the games behind this score ('+list.length+')</summary><div style="margin-top:4px">';
+  for(const g of list){
+    h+='<div class="mut" style="font-size:.8rem;padding:3px 0;border-top:1px solid var(--line)">'+esc(g.fixture||"")
+      +' — picked '+esc(g.pick_team||g.pick||"")+(typeof g.price==="number"?' @ '+num(g.price):"")
+      +' — <b>'+(g.result==="won"?"won":"lost")+'</b>'+(typeof g.pnl_m==="number"?' · '+m(g.pnl_m):"")+'</div>';
+  }
+  return h+'</div></details>';
+}
+/* ---------- corrections: what we got wrong (round-3 #4) ---------- */
+function correctionsHTML(){
+  let h='<h2 class="sec">Corrections — what we got wrong</h2><p class="sec-sub">Every mistake we have found and fixed, kept here for good. A system that shows its own corrections is one you can trust when nobody is watching.</p>';
+  const entries=(S&&S.corrections&&S.corrections.entries)||[];
+  if(!entries.length){
+    return h+'<div class="card"><div class="mut">No corrections feed in this export yet — nothing made up to fill the page.</div></div>';
+  }
+  h+='<div class="cc-grid">';
+  for(const e of entries){
+    h+='<article class="card"><div class="mut" style="font-size:.78rem;font-weight:700;letter-spacing:.05em">'+esc(e.date||"")+'</div>'
+      +'<h3 style="margin:4px 0">'+esc(e.title||"")+'</h3>'
+      +(e.what_was_wrong?'<p style="font-size:.88rem"><b>What was wrong:</b> '+esc(prose$(e.what_was_wrong))+'</p>':"")
+      +(e.what_it_affected?'<p class="mut" style="font-size:.85rem"><b>What it touched:</b> '+esc(prose$(e.what_it_affected))+'</p>':"")
+      +(e.how_it_was_fixed?'<p class="mut" style="font-size:.85rem"><b>How it was fixed:</b> '+esc(prose$(e.how_it_was_fixed))+'</p>':"")
+      +'</article>';
+  }
+  return h+'</div>'+((S.corrections&&S.corrections.rule)?'<div class="cc-await">'+esc(S.corrections.rule)+'</div>':"");
+}
+/* ---------- health: freeze banner + plain stale/paused states ----------
+   Round-3 #2/#6/#7. Rules, kept simple on purpose:
+   - FREEZE: if the nightly self-check (status.self_check) says the
+     numbers do not re-derive from the raw game results, Home shows
+     the paused banner. Nothing else on the page can override it.
+   - NO NEW RESULTS: if the newest graded data (the proving board)
+     is over 48 hours old while a card is still waiting to be
+     graded, the status line says so in plain words.
+   - SYSTEM PAUSED (the dead-man's brake, visible half): if this
+     page's own data file is over 48 hours old, the updates have
+     stopped — the status line says the system is paused instead
+     of claiming to be live. */
+function healthBannerHTML(){
+  if(S&&S.self_check&&S.self_check.ok===false){
+    return '<div class="card" style="border:2px solid var(--red,#e5484d);background:rgba(229,72,77,.08);margin-bottom:12px">'
+      +'<div style="font-size:1.05rem;font-weight:900">Numbers don\u2019t check out — paused while we fix this</div>'
+      +'<p class="mut" style="font-size:.88rem;margin:6px 0 0">Every night the system re-adds every wallet and record from the raw game results and compares them with what this page shows. The last check did not match, so treat the numbers below as paused — not final — until a clean check lands.</p></div>';
+  }
+  return "";
+}
+function outstandingSlip(){
+  const slips=(S&&S.slips)||[];
+  for(const s of slips){
+    const gs=s.games_status||{};
+    if(typeof gs.games_total==="number"&&typeof gs.games_ended==="number"&&gs.games_total>gs.games_ended) return s;
+  }
+  return null;
 }
 function graveyardHTML(){
   let h='<h2 class="sec">The Graveyard — retired ideas</h2><p class="sec-sub">Every idea that failed its test and was retired, buried with the reason why. An idea buried here is never brought back in a new hat — new ideas have to pass a graveyard check first.</p>';
@@ -1143,10 +1230,25 @@ function statusLineHTML(){
     const tips=slip.games_list.map(g=>g.tip_at).filter(Boolean).sort();
     slateBit='Slip #'+num(slip.number)+' · '+num(slip.games_list.length)+' games today'+(tips.length?' · first game '+esc(ccTime(tips[0]))+' Calgary':'');
   }
+  /* Dead-man's brake, visible half: if this data file itself is
+     over 48 hours old, the updates have stopped — say the system
+     is paused instead of claiming to be live. */
+  const genAgeH=(Date.now()-new Date(S.generated_at||"").getTime())/3600000;
+  const paused=isFinite(genAgeH)&&genAgeH>48;
+  /* No silent zero: graded data over 48h old while a card is
+     still waiting to be graded gets said out loud. */
+  let staleBit="";
+  const health=S.system_health||{};
+  if(typeof health.board_age_hours==="number"&&health.board_age_hours>48&&outstandingSlip()){
+    staleBit='<span class="sl-s" style="color:var(--gold-hi);font-weight:700">· No new results since '+esc(when(health.board_generated_at))+'</span>';
+  }
   return '<div class="statusline"><span class="dot" aria-hidden="true"></span>'
-    +'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' · checks again every minute</span>'
+    +(paused
+      ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
+      :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' · checks again every minute</span>')
     +'<span class="buildstamp">New look · Dec 2 · LOOK-3</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
+    +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
 }
 function heroWalletHTML(){
@@ -1200,7 +1302,7 @@ function lbRows(){
   for(const c of (PB.candidates||[])){
     const fr=c.forward_record||{};
     const g=fr.games||0, pr=fr.priced||0;
-    const row={name:String(c.id||"").replace(/-/g," ").toUpperCase(),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker};
+    const row={name:String(c.id||"").replace(/-/g," ").toUpperCase(),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
     if(g>0||pr>0) rows.push(row); else start.push(row);
   }
   rows.sort(function(a,b){ return (b.bal||0)-(a.bal||0); });
@@ -1217,6 +1319,7 @@ function lbRowHTML(r,i,delayStep){
     +'<div class="lb-stats num"><b>'+rec(r.w,r.l)+'</b> · won '+lbWinrate(r.w,r.l)+' of its games · '+num(r.games)+' games</div>'
     +'<div class="lb-stats">Profit % <b class="num '+cls(r.roi)+'">'+pct(r.roi)+'</b> — '+esc(roiNote(r.roi))+'</div>'
     +(r.brake?BRAKE_HTML:"")
+    +receiptsHTML(r.receipts)
     +'</div>'
     +'<div class="lb-bal"><div class="v num">'+usd(r.bal)+'</div><div class="s">Profit / loss <span class="num '+cls(r.pnl)+'">'+usdS(r.pnl)+'</span></div></div></div>';
 }
@@ -2275,6 +2378,7 @@ const SECTIONS=[
   ["sports","Sports","All sports in one system"],
   ["vault","Vault","The sealed test set — games saved for a fair exam"],
   ["graveyard","Graveyard","Ideas that failed their test and were retired"],
+  ["corrections","Corrections","What we got wrong, and how it was fixed"],
   ["activity","Activity","What the desk did lately"],
   ["history","History","The first count (Era 1), kept for the record"]
 ];
@@ -2344,7 +2448,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -2352,18 +2456,18 @@ function render(){
       +pane("slips", slips2HTML())
       +pane("bets", bets2HTML()+activityHTML())
       +pane("history", historyHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tucked2HTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("corrections", correctionsHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())
       +pane("compare", compareHTML())
       +pane("slips", slipsHTML())
       +pane("bets", betsHTML()+activityHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tuckedHTML());
+      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("corrections", correctionsHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tuckedHTML());
   }
   const hb2=document.getElementById("secbtn-history");
   if(hb2) hb2.style.display=hasEra2()?"":"none";
