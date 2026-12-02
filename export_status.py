@@ -2371,6 +2371,77 @@ def parse_corrections():
     return {"entries": data["entries"], "rule": data.get("rule")}
 
 
+def parse_player_watch(hero):
+    """Player watch (round-8, 2026-12-02): the availability names
+    frozen on the hero slip's own locked record — who might not
+    play, in plain words. Source: the slip JSONs' availability_news
+    blocks, exactly as frozen at lock (a RECORDED dict with events).
+    A slip whose blocks were never captured yields an EMPTY items
+    list with the plain note — the card on Today says so out loud
+    rather than hiding (the site reflection law: absence is shown,
+    never papered over). Returns None only when there is no hero
+    slip at all."""
+    if not hero or not hero.get("slip"):
+        return None
+    number = hero["slip"]
+    items = []
+    games_with_news = 0
+    by_gid = {}
+    for rel in SLIP_JSONS.get(number, []):
+        try:
+            with open(os.path.join(BACKTEST, "data_core", rel),
+                      encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        games = data.get("games") if isinstance(data, dict) else None
+        if not isinstance(games, list):
+            continue
+        for g in games:
+            gid = g.get("game_id")
+            if not gid:
+                continue
+            # freeze-step files repeat the slip's games; keep one
+            # record per game, preferring the one whose frozen
+            # availability block is a real recorded dict.
+            prev = by_gid.get(gid)
+            if prev is None or (not isinstance(
+                    prev.get("availability_news"), dict)
+                    and isinstance(g.get("availability_news"), dict)):
+                by_gid[gid] = g
+    for gid, g in by_gid.items():
+            block = g.get("availability_news")
+            if not isinstance(block, dict) or not block.get("events"):
+                continue
+            games_with_news += 1
+            for ev in block["events"]:
+                side = (ev.get("side") or "").strip().lower()
+                team = g.get("home") if side == "home" else \
+                    g.get("away") if side == "away" else None
+                status = ev.get("official_status") or {
+                    "OUT": "Out", "DOUBTFUL": "Doubtful",
+                    "RETURNS": "Back from injury"}.get(
+                        (ev.get("news_status") or "").strip().upper(),
+                        ev.get("news_status") or "")
+                items.append({
+                    "game_id": g.get("game_id"),
+                    "game": f"{g.get('away')} @ {g.get('home')}",
+                    "player": ev.get("player"),
+                    "team": team,
+                    "status": status,
+                    "reason": ev.get("reason"),
+                })
+    rank = {"Out": 0, "Doubtful": 1, "Questionable": 2}
+    items.sort(key=lambda it: (rank.get(it["status"], 3),
+                               it["game_id"] or "",
+                               it["player"] or ""))
+    return {"slip": number, "items": items,
+            "games_with_news": games_with_news,
+            "games_total": len(by_gid),
+            "source": "the slip's own frozen availability record, "
+                      "captured at lock"}
+
+
 def parse_system_health(proving, out_path):
     """System health signals (round-3 brainstorm #6/#7): how old
     the newest graded data is, and how long it had been since the
@@ -2883,6 +2954,9 @@ def main():
     corrections = parse_corrections()
     if corrections is not None:
         status["corrections"] = corrections
+    player_watch = parse_player_watch(status["hero"])
+    if player_watch is not None:
+        status["player_watch"] = player_watch
     status["system_health"] = parse_system_health(proving, out_path)
     if research is not None:
         status["research"] = research

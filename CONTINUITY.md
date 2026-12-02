@@ -5,40 +5,52 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:25 AM Calgary (ROUND 7 LANDED —
-"Be the book": plain summary: the desk now writes its OWN
-prices and grades itself as a bookmaker, not just a bettor.
-The overseer first ruled on the tester-budget breach (the
-60-cap displaces only a tester with ≥ 60 fresh priced games,
-or 0 fires in ≥ 200 fresh games; kings, FORWARD-1 and small
-samples are protected; no displacement owed today — §8
-item 25). Registry 75 → 82 candidates (7 market-structure
-testers: COHERENCE, FOLLOW-THE-BOOK, EXTREME-MOVE-FOLLOW,
-LONELY-PRICE, ANTI-BOOK, PRICE-RECENCY-FADE, DRAW-VALUE —
-all at honest zeros on the fresh 8; betting count 80, above
-the cap lawfully under the ruling). Board gains the lay
-record (the other side of every bet) and the margin-paid
-figure per candidate; the our-opener race on the practice
-games puts us first on the 8 games all three prices share
-(guess scores: us 0.2622, sharp 0.3129, book 0.3154); the
-shadow bookmaker shows every king picking us off at our own
-fair prices (Quantum worst, −$35.80 over 27 bets, mostly
-badminton). One correction, recorded in PROVING.md: the
-lonely-price census claimed during design (4 practice fires)
-does not reproduce — the sealed rule fires 0 on the 616;
-the prediction market is the binding witness. Site: a new
-"Our Prices" section on Proving (guessing race, kings-vs-us
-card, built-in cut by league, mistake-file count) + lay and
-cut lines on every candidate card, LOOK-6 stamp unchanged;
-jsdom harness 46/46, money anchors byte-identical. The
-real-browser 390px overflow check is OWED — this build ran
-in an environment with no live browser; the overseer's next
-browser pass must verify the Proving tab at phone width
-before the round is called fully landed (§8 item 25).
-Validation 44/44, self-check PASS on all 7 items incl. the
-liar test. Slip 50 NOT graded by this build — tonight's
-§1b act. Full record: PROVING.md round-7 section + §8
-item 25.
+Last updated: 2026-12-02, ~11:45 AM Calgary (ROUND 8 LANDED —
+"Player level": plain summary: the system now knows the
+PLAYERS, not just the teams. Box-score capture is built and
+slip 49's is backfilled — 199 player lines, and the players'
+points add up exactly to the recorded finals on all 8 games.
+Player-prop prices are VERIFIED live (the sharp book's guest
+feed serves the whole NBA props board; 124 points props were
+captured on a check read over slip 50's 11 NBA games — real
+prop betting judges only from slip 51, where the capture runs
+at lock). Every injury-news item now carries the time it was
+read. Two new sealed testers (registry 82 → 84, betting
+80 → 82): PROP-VALUE (a player's recent scoring rate against
+his prop line) and STAR-OUT-FADE (a team's hardest-working
+player ruled out → bet the other team) — both at honest zeros
+until slip 51. Four studies stand honestly: the news report
+card WAITS (slip 50's 75 news items grade when slip 50 does),
+player form and star price-speed are NOT MEASURABLE yet with
+their machinery built and armed, usage shift WAITS. Site:
+the **Player watch** card on Today's Slip — who might not
+play, in plain words, from the slip's own frozen record (on
+slip 50: 50 players listed out across the 11 games whose news
+was captured), LOOK-6 stamp unchanged, money anchors
+byte-identical, jsdom harness 45/45. One grading-chain gap
+found and fixed before tonight: the slip-50 intake validator
+had never gained the round-7 scorers — it now merges rounds
+7 AND 8 and its dry run PASSes. The real-browser 390px
+overflow check stays OWED for BOTH the round-7 Proving tab
+and the round-8 Player watch card (no live browser in this
+build's environment; §8 items 25/26). Validation 41/41;
+self-check PASS on all 7 items incl. the liar test (after
+the bridge published the 84-board at 11:43 AM).
+Slip 50 NOT graded by this build — tonight's §1b act. Full
+record: PROVING.md round-8 section + §8 item 26.
+Prior ~11:25 AM Calgary stamp: ROUND 7 LANDED — "Be the
+book": the desk writes its OWN prices and grades itself as a
+bookmaker. Overseer ruling on the tester budget (§8 item 25;
+no displacement owed). Registry 75 → 82 (7 market-structure
+testers, all honest zeros). Board gains lay records,
+margin-paid, the our-opener race (us first on the joint 8),
+the shadow bookmaker (Quantum worst), the cut-by-league map
+(soccer dearest 10.44%), the Shin lens, the error file (0).
+One correction recorded: the lonely-price design census does
+not reproduce — the sealed rule fires 0 on the 616. Site:
+"Our Prices" section on Proving + lay/cut lines on every
+card; harness 46/46; validation 44/44; self-check PASS 7/7;
+real-browser check OWED. Slip 50 NOT graded by that build.
 Prior ~11:10 AM Calgary stamp: improvement loop run 33 —
 slip-50 grading crash found + fixed before tonight's grading
 (the intake validator only loaded round-2 scorers; made to
@@ -1338,6 +1350,19 @@ desk_v2 / shrunk_stake / ruin_simulator shadows, the round-6
 studies, and the nightly results card (slip 49: desk 1-2,
 −$4.05) — all display-only, none of it proof.
 
+ROUND 8 LANDED 2026-12-02 (~11:40 AM Calgary, §8 item 26):
+registry now **84 total candidates (82 betting kinds**, the
+round-5 cap carried under the round-7 overseer ruling — fresh
+count 8, no displacement owed). PROP-VALUE and STAR-OUT-FADE
+join at honest zeros. Player-level data now exists: slip 49's
+box scores backfilled (199 player rows, cross-checked against
+the recorded finals), the props source verified live (Pinnacle
+guest API; 124 points props over slip 50's 11 NBA games on the
+verification read — scoring captures start at slip 51's lock),
+and every news item now carries its own captured_at stamp.
+Slip 50 NOT graded by this build (tonight's improvement-loop
+act, as before).
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -2384,6 +2409,77 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     build, and no drill result exists yet. A drill that finds
     a plant uncaught is a defect under the §5 protocol, fixed
     before the next slip ships.
+26. **ROUND 8 LANDED (2026-12-02, user standing approval —
+    "Player level": captures first, then the player testers;
+    full record in PROVING.md's round-8 section).** Captures:
+    box-score capture BUILT (`data_core/boxscore_capture.py`,
+    ESPN summary route, frozen per-player lines keyed by game
+    id, self-cross-checking against the recorded finals) and
+    slip 49 BACKFILLED — 199 player rows over 8 games, 40
+    did-not-play, cross-check PASS on all 8; props source
+    VERIFIED (the Pinnacle guest API — 408 live NBA special
+    matchups on the check read, 124 of them points props;
+    `data_core/props_capture.py` captured all 124 over slip
+    50's 11 NBA games as a VERIFICATION read, which never
+    scores; the DraftKings sportsbook API answers 403 and the
+    ESPN/DK scoreboard read carries no props — both named);
+    news timestamps LIVE (`news_capture_nba.py` stamps each
+    frozen event with its own captured_at and refuses post-tip
+    items; `build_extensions.py` emits the OUT-names extension
+    + the per-item news file — slip 50's built: 11 games, 75
+    items; slip 49's honestly absent). Candidates (registry
+    82 → 84, betting 80 → 82, the 82 asserted byte-identical,
+    all seals verify; cap status under the item-25 ruling —
+    fresh count 8, no displacement owed): PROP-VALUE (trailing
+    box-score scoring rate vs the frozen prop line, ≥ 3.0
+    points of daylight; the record's unit is the prop bet; a
+    did-not-play voids it) and STAR-OUT-FADE (top-usage player
+    by trailing minutes, ≥ 2 priors, no tie, named OUT in the
+    frozen block → bet the other team) — both honest zeros,
+    first possible fires at slip 51. Studies (board
+    round8_studies): news report card WAITING (0 gradable —
+    slip 49 froze no news; the dated report file for its
+    fixtures post-dates its lock and is never graded; slip
+    50's 75 items pending its grading), player form
+    NOT_MEASURABLE (n = 0 — slip 49 is the first box-scored
+    slip), usage shift WAITING (0 events possible), star
+    price-speed NOT_MEASURABLE with its method frozen (slip
+    50's items share one report-level stamp; per-item stamps
+    arm it from slip 51). Wiring: round-8 scorers merged in the
+    harness, self-check, results card, board extras and the CLV
+    lens; the intake validator gained the round-7 merge it was
+    MISSING plus round 8 — its --validate dry run PASSes with
+    the ledger untouched (tonight's grading chain is whole).
+    Builder note gained §10 (box scores at grading, props at
+    lock, per-item news stamps, the player-watch section spec).
+    Site (reflection law): the **Player watch** card on
+    Today's Slip under the war room (exporter's player_watch
+    section) — OUT names with team + reason, doubtful /
+    questionable counted, a plain no-news state when a slip
+    captured none; LOOK-6 stamp unchanged; money anchors
+    byte-identical; jsdom harness 45/45 (kept in the proving
+    validation folder). Validation
+    `validation/validate_round8.py` 41/41; self-check PASS on
+    all 7 items incl. the liar test (11:44 AM, after the
+    bridge's 11:43 AM publish embedded the 84-board and the
+    player_watch section). Slip 50 NOT graded by this build. **QUEUED WITH BLOCKERS (round-8 F):**
+    soccer scorer props (no verified source — the Pinnacle
+    soccer specials board is unverified for scorer markets;
+    verify at the next soccer-heavy slip's lock, the A3
+    pattern); hockey skater props (same — unverified);
+    player-Elo ratings (needs a season of box scores — ARM at
+    200 captured player-games; today: 199 rows over 8 games);
+    matchup-level defence ratings (no source — needs
+    opponent-adjusted box-score history AND a verified feed;
+    revisit after 10 box-scored slips); tennis player props
+    (no priced tennis source at all yet — the round-6 tennis
+    feed carries fixtures and results, no prices).
+    **REAL-BROWSER CHECK OWED (rounds 7+8):** the overseer's
+    next browser pass verifies at ~390px: the Proving tab
+    (round 7) AND Today's Player watch card (round 8) — zero
+    horizontal overflow, Our Prices visible, Player watch
+    showing real names (e.g. "Duren, Jalen" OUT). Until then
+    both rounds are landed-but-uneyeballed, stated openly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

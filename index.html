@@ -2773,6 +2773,34 @@ function warRoomHTML(slip){
   h+='<p class="mut" style="font-size:.85rem;margin:8px 0 0">'+num(live)+' being played · '+num(fin)+' finished · '+num(gl.length-live-fin)+' still to start.</p></div>';
   return h;
 }
+/* ---------- round-8: player watch (Today) ----------
+   Who might not play today, from the slip's own frozen
+   availability record (the exporter"s player_watch section).
+   Out names first; doubtful/questionable counted, not listed
+   one by one. When no news was captured for the slip, the card
+   says so plainly instead of disappearing. */
+function playerWatchHTML(slip){
+  const pw=(S&&S.player_watch)||null;
+  if(!pw||pw.slip!==slip.number) return "";
+  let h='<div class="card" style="margin:10px 0"><b>Player watch — who might not play</b>';
+  const items=pw.items||[];
+  if(!items.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">No player news was captured for this slip\u2019s games — the injury report was not part of this slip\u2019s record, so there is nothing to watch. When a slip does capture it, the names appear here.</p></div>';
+    return h;
+  }
+  const outs=items.filter(function(it){ return it.status==="Out"; });
+  const maybes=items.length-outs.length;
+  h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">Player news was captured for '+num(pw.games_with_news||0)+' of '+num(pw.games_total||0)+' games when this slip locked in.</p>';
+  const show=outs.slice(0,10);
+  for(const it of show){
+    h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span><b>'+esc(it.player||"")+'</b> <span class="mut">· '+esc(it.team||"")+(it.reason?(" · "+esc(it.reason)):"")+'</span></span><span class="num"><b>OUT</b></span></div>';
+  }
+  if(outs.length>show.length) h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">And '+num(outs.length-show.length)+' more players listed as out on the slip\u2019s record.</p>';
+  if(maybes) h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">Plus '+num(maybes)+' player'+(maybes===1?"":"s")+' listed as doubtful or questionable — they might still play.</p>';
+  if(!outs.length&&maybes) h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">Nobody is listed as definitely out — every name on the record is a maybe.</p>';
+  h+='</div>';
+  return h;
+}
 /* ---------- round-6: the family tree (Proving) ----------
    Which ideas were built from which — a simple tree drawn from
    the board's own family lines. A parent that is itself a tester
@@ -2891,6 +2919,7 @@ function todaySlipHTML(){
     h+='<div class="riskgauge '+gcls+'"><span class="rg-dot"></span><span class="rg-t">HOW MUCH TODAY LEANS ONE WAY · '+gword+'</span><span class="rg-s">'+num(n)+' games where 4+ kings picked the same side, of '+num(sr.games_with_4plus_king_picks||sr.games||0)+' games counted · warning line is '+num(sr.alarm_threshold||8)+'</span></div>';
   }
   h+=warRoomHTML(slip);
+  h+=playerWatchHTML(slip);
   h+=liveCompanionHTML(slip);
   /* Round-5 #29/#34: how spread out today's picks are, and how
      much of the frozen record actually landed for the last
