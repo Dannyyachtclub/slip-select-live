@@ -549,6 +549,46 @@ a live dashboard (PWA) the user follows on mobile.
   `court_state.py` still fails at Vanguard — headline HONESTLY stays at
   239 (4 of 5 at 608). Full entry: `mutation_loop_log_vanguard.md`
   R4-G415.
+- **Slip 50 LOCKED (2026-12-02T05:51:08Z = 11:51 PM Calgary Dec 1) — the first
+  big multi-sport slate, built to `data_core/BUILDER_NOTE_SLIP50.md` after the
+  user approved it in chat:** **40 games — NBA 11, soccer 20, NCAAB 6, NHL 3** —
+  for Wed Dec 2, 2026 (Calgary date), in three partitions
+  (`slips/slip50.json` basketball, `slips/slip50_soccer.json`,
+  `slips/slip50_hockey.json`; slip-wide game ids S50-01…S50-40; the bet layer
+  lives on the basketball file). **Lock gate PASS on all three partitions**
+  (40 games, 0 hard failures, no model-only games). **Grand Pick:
+  New Hampshire Wildcats (S50-23) @ 2.50** (Kim Rule largest named gap,
+  +3.67/game over Harvard). Chosen three: **Memphis Tigers @ 1.005**
+  (S50-04 — the slate's only confidence fire: de-vig 97.28%, trips 0,
+  Selector on the favourite), the Grand Pick, and **Memphis Grizzlies
+  @ 3.16** (S50-27, named gap +1.88). Underdog desk entry 9 = the Grand
+  Pick; **draw desk entry 8 = Draw @ 3.10 in Tenerife at Eldense
+  (S50-11)** — DRAW-CONSENSUS-4 fires on all 20 soccer games (4 of 5 kings
+  on the draw each time, the same shape as 133 of the 158 ledger soccer
+  games); the desk takes the strongest by draw de-vig (30.81%). Prices are
+  DraftKings via the ESPN scoreboard API read 2026-12-02T05:43Z (recorded
+  only; 22 fixtures with incomplete moneyline sets were dropped, never
+  priced by hand; volume caps stated before capture: soccer 20 by tier
+  then tip, NCAAB 6 by earliest tip — 27 priced soccer + 50 priced NCAAB
+  games logged as dropped in `data_core/research_slip50/`). Sport-general
+  intake per the builder note: totals projections frozen at lock via the
+  registered formula on 36/40 games (4 Copa del Rey games stay
+  NOT_CAPTURED — one side's rates exist in no ESPN standings); per-team
+  last/next fixture dates frozen on every record; NBA availability merged
+  pre-lock (75 events, 11 games) from a dated aggregator read — the
+  official NBA PDF host refuses this environment (403), and the capture is
+  labelled an aggregator read, never the official report; §8 probability
+  layer annotated from the frozen Elo sidecar (12 ELO, 25 ELO_FALLBACK
+  flagged, hockey NOT_CAPTURED — the freeze steps and the CLV watcher do
+  not load the hockey partition, disclosed in the tracker). CLV armed at
+  lock (cron slip-clv-watch-slip50 + shell backstop to last tip + 1h,
+  2026-12-03T04:30Z). **Site hero is now slip 50** (Grand Pick New
+  Hampshire Wildcats @ 2.50, date 2026-12-02) — the refresh bridge's gate
+  body must be updated to these facts; an exporter smoke test to /tmp
+  verified the hero resolves correctly (nothing was published by the
+  builder). Slip 50 is UNGRADED; its forward records start when the
+  improvement loop grades it. Full record:
+  `data_badminton/tracking_slip50_dec2.md`.
 
 ## 5. Standing rules (do not break)
 
