@@ -5,7 +5,14 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 6:56 PM Calgary (improvement loop run 17 —
+Last updated: 2026-12-01, 7:56 PM Calgary (improvement loop run 18 —
+§8 item 9 / Q2 DONE: SELECT-GAP10 + SELECT-GAP20 registered as the
+Forward Proving Loop's 10th and 11th frozen candidates, timed while
+slip 49 was still ungraded so slip 49 counts for both — bet the side
+the frozen model prices above the market iff |model−market| ≥ 10pp /
+≥ 20pp; scorer validated 13/13, slip-49 derivation fires exactly 1/8
+(S49-04 dog at 3.61, gap −30.53pp); board now 11 active, all-zero.
+Prior 6:56 PM: run 17 —
 §8 item 8 / Q1 DONE: probability layer reconnected —
 data_core/proving/calibration.py scores model vs market (Brier /
 log-loss / reliability bands, per scope) and recovers model legs
@@ -337,6 +344,24 @@ a live dashboard (PWA) the user follows on mobile.
   carrying totals_line, totals over/under prices and
   actual_total_points — the old ledger never recorded those, so their
   records start with slip 49 (grading contract: §8 item 7).
+- **Selectivity candidates REGISTERED (2026-12-01, improvement loop
+  run 18; Q2, §8 item 9; forward records start at ZERO):** the proving
+  loop now carries ELEVEN frozen candidates. **SELECT-GAP10** and
+  **SELECT-GAP20** (`model_gap_selective`, family
+  `model-gap-selectivity`): bet the side the frozen model prices above
+  the market — favourite iff model−market ≥ +threshold, dog iff
+  ≤ −threshold — at thresholds 10pp / 20pp fixed before testing;
+  otherwise no pick (Confidence-line style: rare, strong fires only).
+  Model leg = recorded model_p_fav, else the elo-freeze expectation
+  (the Q1 layer, run 17); market leg = market_p_fav, else
+  fav_devig_pct. Scorer validated 13/13 before registration
+  (validation/validate_selectivity_candidates.py); slip-49 derivation
+  from frozen inputs: both fire exactly 1 of 8 (S49-04 dog at 3.61,
+  model 42.86% vs market 73.39%, gap −30.53pp). Registered while slip
+  49 was locked but UNGRADED, so slip 49 counts for both. Honest
+  context: on the tiny historical joint set (n=14) the market
+  outscored this model family (Brier 0.1478 vs 0.1683) — forward
+  scoring on slip 49+ is the only judge; nothing crowned or adopted.
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -741,7 +766,19 @@ court_state.json. Rolling-double goal recorded in §1/§4.
 9. **Q2 — Selectivity candidates (user-approved 2026-12-01):** register
    proving candidates that fire only on top-conviction spots (largest
    model-vs-market gaps / top decile), Confidence-line style; judged
-   games stay high-volume, bets get rare.
+   games stay high-volume, bets get rare. **REGISTERED 2026-12-01
+   (run 18): SELECT-GAP10 + SELECT-GAP20** (`model_gap_selective`) —
+   bet the side the frozen model prices above the market iff
+   |model_p_fav − market_p_fav| ≥ 10pp / ≥ 20pp; model leg = recorded
+   model_p_fav else the elo-freeze expectation (calibration.py's exact
+   source order), market leg = market_p_fav else fav_devig_pct;
+   thresholds fixed before testing, scorer validated 13/13 including
+   the slip-49 derivation (both fire exactly 1/8: S49-04 dog at 3.61,
+   gap −30.53pp). Registered while slip 49 was still ungraded, so
+   slip 49+ counts for both; the board now carries ELEVEN frozen
+   candidates. Honest context on both records: on the tiny historical
+   joint set (n=14) the market outscored this model family — a large
+   gap may be model error; forward scoring decides. Per-sport judged.
 10. **Q3 — Disagreement mining (user-approved 2026-12-01):** log every
     cross-king disagreement pattern per slate (who dissented, sport,
     market, price band); pre-register recurring patterns as proving
