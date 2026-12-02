@@ -2371,6 +2371,110 @@ def parse_corrections():
     return {"entries": data["entries"], "rule": data.get("rule")}
 
 
+def live_standing_for(pick, home, away, live):
+    """Round-9: where a chosen bet stands RIGHT NOW on the live
+    score — {"standing": "winning"|"losing"|"level", "side":
+    "home"|"away"|"draw", "pick_score": n, "opp_score": n} — or
+    None when it honestly cannot be computed: no live read, the
+    game has not started, the scores are absent, or the pick
+    names neither team nor the draw. A team pick is winning
+    while its team leads, losing while it trails, level while
+    tied; a Draw pick is winning while the score is level and
+    losing otherwise. Display only — settlement never reads
+    this (grading stays the two-source act it has always been).
+    """
+    if not live or live.get("state") not in ("in", "final"):
+        return None
+    hs, as_ = live.get("home_score"), live.get("away_score")
+    if not isinstance(hs, int) or not isinstance(as_, int):
+        return None
+    if not pick:
+        return None
+    p = str(pick).strip()
+
+    def is_team(name):
+        if not name:
+            return False
+        pn, nn = _norm_team(p), _norm_team(str(name))
+        return bool(pn) and bool(nn) and (pn == nn or pn in nn
+                                          or nn in pn)
+
+    if p.upper() == "DRAW":
+        return {"standing": "winning" if hs == as_ else "losing",
+                "side": "draw", "pick_score": hs, "opp_score": as_}
+    if is_team(home):
+        mine, theirs = hs, as_
+        side = "home"
+    elif is_team(away):
+        mine, theirs = as_, hs
+        side = "away"
+    else:
+        return None
+    standing = ("winning" if mine > theirs else
+                "losing" if mine < theirs else "level")
+    return {"standing": standing, "side": side,
+            "pick_score": mine, "opp_score": theirs}
+
+
+_HALFTIME_CACHE = None
+
+
+def halftime_captures():
+    """{(slip_no, game_id): capture row} from the frozen halftime
+    captures (round-9: data_core/halftime/*.jsonl — the score at
+    the break plus, where the routes served them, the book's
+    live read and the second-half lines). Cached per export run;
+    an absent directory is an empty map, never an error."""
+    global _HALFTIME_CACHE
+    if _HALFTIME_CACHE is not None:
+        return _HALFTIME_CACHE
+    out = {}
+    hdir = os.path.join(BACKTEST, "data_core", "halftime")
+    try:
+        names = sorted(os.listdir(hdir))
+    except OSError:
+        names = []
+    for name in names:
+        if not name.endswith(".jsonl"):
+            continue
+        try:
+            with open(os.path.join(hdir, name), encoding="utf-8") as fh:
+                for line in fh:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    gid = r.get("game_id")
+                    if gid:
+                        out[(r.get("slip"), gid)] = {
+                            "home_pts": r.get("ht_home_pts"),
+                            "away_pts": r.get("ht_away_pts"),
+                            "captured_at": r.get("captured_at"),
+                            "score_source": r.get("score_source"),
+                            "book_ml_home": r.get("espn_live_ml_home"),
+                            "book_ml_away": r.get("espn_live_ml_away"),
+                            "book_ml_draw": r.get("espn_live_ml_draw"),
+                            "book_total_line": r.get(
+                                "espn_live_total_line"),
+                            "ml_home": r.get("ht_ml_home_price"),
+                            "ml_away": r.get("ht_ml_away_price"),
+                            "ml_draw": r.get("ht_ml_draw_price"),
+                            "spread_line_home": r.get(
+                                "ht_spread_line_home"),
+                            "total_line": r.get("ht_total_line"),
+                            "total_over": r.get(
+                                "ht_total_over_price"),
+                            "total_under": r.get(
+                                "ht_total_under_price"),
+                            "lines_source": r.get("ht_source"),
+                            "lines_status": r.get("ht_lines_status"),
+                        }
+        except OSError:
+            continue
+    _HALFTIME_CACHE = out
+    return out
+
+
 def parse_player_watch(hero):
     """Player watch (round-8, 2026-12-02): the availability names
     frozen on the hero slip's own locked record — who might not
@@ -2778,6 +2882,19 @@ def main():
                 g["clv"] = clv_block(caps, g.get("pick"), g.get("price"),
                                      det.get("home"), det.get("away"))
                 clv_by_game[(slip["number"], g["game_id"])] = g["clv"]
+        # Round-9 (display only): each game row's own pick gets its
+        # live standing on the current score, and the frozen
+        # halftime capture rides the row where one exists.
+        ht_map = halftime_captures()
+        for g in glist:
+            det = ctx["detail"].get(g["game_id"]) or {}
+            jg = ctx["json_games"].get(g["game_id"], {})
+            g["live_standing"] = live_standing_for(
+                g.get("pick"), jg.get("home") or det.get("home"),
+                jg.get("away") or det.get("away"), g.get("live"))
+            ht = ht_map.get((slip["number"], g["game_id"]))
+            if ht:
+                g["halftime"] = ht
         slip["games_list"] = glist
         if total is None and glist:
             total = len(glist)
@@ -2862,6 +2979,10 @@ def main():
         t["live"] = overlays.get(slip["number"], {}).get(t["game_id"])
         t.update(_display_fields(t["live"]))
         det = ctx["detail"].get(t["game_id"]) or {}
+        jg = ctx["json_games"].get(t["game_id"]) or {}
+        t["live_standing"] = live_standing_for(
+            t.get("pick"), jg.get("home") or det.get("home"),
+            jg.get("away") or det.get("away"), t["live"])
         t["reason"] = det.get("bet_call") \
             if slip.get("status") != "GRADED" else None
         t["user_bet"] = False
@@ -2958,6 +3079,20 @@ def main():
     if player_watch is not None:
         status["player_watch"] = player_watch
     status["system_health"] = parse_system_health(proving, out_path)
+    # Round-9 (display only): the live standing of every open
+    # bankroll bet, computed from the exported game rows' live
+    # reads — the war room renders it beside each of today's bets.
+    _games_by_key = {}
+    for _s in status["slips"]:
+        for _g in _s.get("games_list") or []:
+            _games_by_key[(_s["number"], _g.get("game_id"))] = _g
+    for _p in status["bankroll"].get("pending") or []:
+        _g = _games_by_key.get((_p.get("slip"), _p.get("game_id"))) \
+            or {}
+        _det = _g.get("detail") or {}
+        _p["live_standing"] = live_standing_for(
+            _p.get("pick"), _det.get("home"), _det.get("away"),
+            _g.get("live"))
     if research is not None:
         status["research"] = research
     if integrity is not None:

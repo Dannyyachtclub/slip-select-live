@@ -5,39 +5,40 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:45 AM Calgary (ROUND 8 LANDED —
-"Player level": plain summary: the system now knows the
-PLAYERS, not just the teams. Box-score capture is built and
-slip 49's is backfilled — 199 player lines, and the players'
-points add up exactly to the recorded finals on all 8 games.
-Player-prop prices are VERIFIED live (the sharp book's guest
-feed serves the whole NBA props board; 124 points props were
-captured on a check read over slip 50's 11 NBA games — real
-prop betting judges only from slip 51, where the capture runs
-at lock). Every injury-news item now carries the time it was
-read. Two new sealed testers (registry 82 → 84, betting
-80 → 82): PROP-VALUE (a player's recent scoring rate against
-his prop line) and STAR-OUT-FADE (a team's hardest-working
-player ruled out → bet the other team) — both at honest zeros
-until slip 51. Four studies stand honestly: the news report
-card WAITS (slip 50's 75 news items grade when slip 50 does),
-player form and star price-speed are NOT MEASURABLE yet with
-their machinery built and armed, usage shift WAITS. Site:
-the **Player watch** card on Today's Slip — who might not
-play, in plain words, from the slip's own frozen record (on
-slip 50: 50 players listed out across the 11 games whose news
-was captured), LOOK-6 stamp unchanged, money anchors
-byte-identical, jsdom harness 45/45. One grading-chain gap
-found and fixed before tonight: the slip-50 intake validator
-had never gained the round-7 scorers — it now merges rounds
-7 AND 8 and its dry run PASSes. The real-browser 390px
-overflow check stays OWED for BOTH the round-7 Proving tab
-and the round-8 Player watch card (no live browser in this
-build's environment; §8 items 25/26). Validation 41/41;
-self-check PASS on all 7 items incl. the liar test (after
-the bridge published the 84-board at 11:43 AM).
+Last updated: 2026-12-02, ~12:15 PM Calgary (ROUND 9 LANDED —
+"Live": plain summary: the system now watches games WHILE
+they are played. The halftime capture is built and caught 3
+of today's games at their breaks (the other 34 were refused
+by name — not at half-time when the single pass ran); the
+book serves NO second-half lines through the route we read
+(only its whole-game live lines at the break), and the sharp
+book's second-half markets served nothing on any of the 3
+breaks, so the two new halftime testers wait for a capture
+that lands lines — honest zeros, the missing field named.
+Three new sealed testers (registry 84 → 87, betting
+82 → 85): HALFTIME-VALUE (the day's scoring guess re-based
+on the real first half vs the second-half line),
+SECOND-HALF-TOTALS (teams' own second-half scoring habits vs
+that line) and LIVE-LAG (a shadow that bets a team whose
+price did not move after a big run — it needs the new live
+trail writer, built and benched, which starts with slip
+51's game windows; it was NOT started on today's games).
+Studies: the early-blowout scan and the cash-out shadow
+WAIT for the first trails; the second-half rate tables have
+no graded split games yet (3 captures wait on slip 50's
+grading). Site: Today's Slip now shows, beside each of
+today's bets, whether the pick is **winning, losing or level
+right now** on the live score, and the 3 captured games show
+their half-time score and what the book's line was at the
+break; LOOK-6 stamp unchanged, money anchors byte-identical,
+jsdom harness 17/17. The intake validator merges round 9
+and its dry run PASSes — tonight's grading chain is whole.
+The real-browser 390px overflow check stays OWED for rounds
+7+8+9 (§8 items 25–27). Validation 48/48; self-check PASS on
+all 7 items incl. the liar test (after the bridge published
+the 87-board).
 Slip 50 NOT graded by this build — tonight's §1b act. Full
-record: PROVING.md round-8 section + §8 item 26.
+record: PROVING.md round-9 section + §8 item 27.
 Prior ~11:25 AM Calgary stamp: ROUND 7 LANDED — "Be the
 book": the desk writes its OWN prices and grades itself as a
 bookmaker. Overseer ruling on the tester budget (§8 item 25;
@@ -1363,6 +1364,23 @@ and every news item now carries its own captured_at stamp.
 Slip 50 NOT graded by this build (tonight's improvement-loop
 act, as before).
 
+ROUND 9 LANDED 2026-12-02 (~12:15 PM Calgary, §8 item 27):
+registry now **87 total candidates (85 betting kinds**, the
+round-5 cap carried under the round-7 overseer ruling — fresh
+count 8, no displacement owed). HALFTIME-VALUE,
+SECOND-HALF-TOTALS and LIVE-LAG (shadow) join at honest
+zeros. The halftime book exists: the capture caught 3 slip-50
+games at their breaks (HT scores 1-2, 0-1, 35-22) and froze
+their extension; no second-half line was served on any break
+(the book's ESPN/DK read carries live full-game lines only;
+the Pinnacle period-2 arm matched all 3 matchups, none open),
+so the halftime testers are capture-gated, not idea-blocked.
+The live-trail writer is built + benched and arms at slip 51
+(it did NOT run on today's games). The exporter carries the
+live standing of every chosen bet (winning / losing / level
+right now) and the halftime blocks; slip 50 NOT graded by
+this build.
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -2480,6 +2498,104 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     horizontal overflow, Our Prices visible, Player watch
     showing real names (e.g. "Duren, Jalen" OUT). Until then
     both rounds are landed-but-uneyeballed, stated openly.
+27. **ROUND 9 LANDED (2026-12-02, user standing approval —
+    "Live": the in-game record starts; full record in
+    PROVING.md's round-9 section).** Captures: halftime
+    capture BUILT (`data_core/halftime_capture.py` — the
+    round-5 §7 #16 charter; per game at its break: the
+    half-time score from the ESPN scoreboard read, the book's
+    live full-game read at the break from the summary
+    pickcenter recorded AS WHAT IT IS, and the second-half
+    lines attempted on the Pinnacle guest API's period-2
+    markets, the only verified second-half route; frozen
+    extension at grading). The charter's build gate was
+    worked on live games: ESPN verifies for half-time SCORES
+    (linescores in progress; HT state + competitor score on
+    soccer) and the book serves NO second-half market through
+    the ESPN/DK route (one pickcenter entry at the break =
+    live full-game lines — verified at Leverkusen v Leipzig's
+    half-time). One-off slip-50 pass (no loop; 34 of 37 games
+    refused BY NAME as not at their break): 3 captured —
+    S50-02 HT 1-2, S50-03 HT 0-1, S50-04 HT 35-22 — extension
+    frozen; on all 3 the Pinnacle arm matched the matchup but
+    served NO open period-2 market, so every line field is
+    NOT_CAPTURED with the reason on the row. Live-trail writer
+    BUILT + BENCHED (`data_core/live_trail_capture.py` —
+    scoreboard state/scores + summary-pickcenter live
+    moneyline every ~2 min, stamped, frozen at the final;
+    bench on the recorded-shape Army v UMBC fixture PASS);
+    NOT started on slip 50's games — it arms at slip 51's game
+    windows (builder note §11; all capture tools' PARTITIONS
+    maps extend with slip 51, §11.3). Candidates (registry
+    84 → 87, betting 82 → 85, the 84 asserted byte-identical,
+    all seals verify; cap status under the item-25 ruling —
+    fresh count 8, no displacement owed): HALFTIME-VALUE
+    (full-game projection re-based on the actual first half
+    vs the captured second-half total line, ≥ 3.0 points),
+    SECOND-HALF-TOTALS (trailing second-half scoring rates,
+    ≥ 20 split games in the sport + ≥ 3 per team, ≥ 6.0
+    points vs the same line) and LIVE-LAG (SHADOW — a ≥ 10-0
+    run or a soccer goal whose price has not moved ≥ 2.0
+    points by the next trail capture → bet the running team
+    at the stale recorded price; one fire per game) — all
+    honest zeros (the totals kinds await a capture WITH
+    served lines; LIVE-LAG awaits trails). Studies (board
+    round9_studies): early-blowout WAITING (0 trails — the
+    inventory is named: the exporter's overlay was never
+    persisted, ghost trails + CLV receipts are pre-tip only),
+    cash-out shadow WAITING (method frozen: fair value =
+    stake × struck price × current de-vigged chance; no book
+    cash-out quote is recorded anywhere), second-half rates
+    NO_SPLIT_GAMES_YET (3 captures on file, 0 graded split
+    games — populates when slip 50 grades). Wiring: round-9
+    scorers merged in the harness, self-check, results card,
+    board extras (totals routing via the second-half settle;
+    LIVE-LAG via the price-pair branch) and the CLV lens
+    (LIVE-LAG deriver; the two totals kinds have NO deriver —
+    the lens's totals settle is full-game and a second-half
+    mirror through it would be silently wrong, the PROP-VALUE
+    precedent); the intake validator merges round 9 and its
+    --validate dry run PASSes, ledger untouched at 616.
+    Builder note gained §11 (halftime capture REQUIRED from
+    slip 51 + the extension at grading; live trails in game
+    windows; PARTITIONS extension). Site (reflection law):
+    the **live standing** on Today's Slip — the exporter's
+    new live_standing field on game rows, chosen bets and
+    open bankroll bets: the war room reads "our pick is
+    winning / losing / level right now" beside each of
+    today's bets and every bet ticket carries the line with
+    the current score (a pick naming neither team nor the
+    draw gets the score only — the honest limit of the live
+    fields); game rows carry the frozen halftime block where
+    one exists (slip 50's 3 games render their half-time
+    score, the book's whole-game line at the break, and the
+    plain note that second-half lines were not served);
+    LOOK-6 stamp unchanged; money anchors byte-identical;
+    jsdom harness 17/17 (`validation/site_harness/
+    round9_harness.js` + fixture builder; one harness bug of
+    this build's own making — a fetch stub installed after
+    construction raced the page's first load — was found,
+    fixed to the round-8 beforeParse pattern, and is recorded
+    in the harness header, not hidden). Validation
+    `validation/validate_round9.py` 48/48; self-check PASS on
+    all 7 items incl. the liar test (after the bridge
+    published the 87-board). Slip 50 NOT graded by this
+    build. **QUEUED WITH BLOCKERS (round-9 F):** true in-play
+    betting simulation against a live book feed (no verified
+    live odds feed — ESPN/DK serves live full-game lines
+    only, no second-half market and nothing to simulate
+    fills against; the Pinnacle guest period-2 arm served
+    nothing on the build day's 3 breaks); tennis live (no
+    priced tennis source at all — the round-6 feed carries
+    fixtures + results, no prices); soccer live xG (no
+    source — the round-6 xG charter stands unverified:
+    Understat 405, FBref 403). **REAL-BROWSER CHECK OWED
+    (rounds 7+8+9):** the overseer's next browser pass
+    verifies at ~390px: the Proving tab (round 7), Today's
+    Player watch card (round 8) AND Today's war-room standing
+    lines + half-time lines (round 9) — zero horizontal
+    overflow. Until then all three rounds are
+    landed-but-uneyeballed, stated openly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

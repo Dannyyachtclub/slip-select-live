@@ -1651,12 +1651,24 @@ function betTicketHTML(b,slip,i){
   const stakeTxt=(stakeD===Math.floor(stakeD))?("$"+stakeD):usd(stakeD);
   const tip=(g&&g.tip_at)||b.tip_at||null;
   const grand=b.kind==="GRAND PICK";
+  /* Round-9: the live standing line on the ticket itself —
+     current score + whether this pick is winning, losing or
+     level right now (the exporter's live_standing). */
+  const ls=b.live_standing||((g&&g.live_standing&&g.pick===b.pick)?g.live_standing:null);
+  let standLine="";
+  if(ls&&g&&g.live&&(g.live.state==="in"||g.live.state==="final")&&typeof g.live.home_score==="number"){
+    const sc=num(g.live.away_score)+" — "+num(g.live.home_score);
+    standLine=(g.live.state==="in"
+      ?("Live "+sc+" · our pick is <b>"+(ls.standing==="level"?"level":ls.standing)+"</b> right now")
+      :("Final "+sc+" · our pick "+(ls.standing==="winning"?"won":(ls.standing==="losing"?"lost":"finished level"))+" on the live score"));
+  }
   return '<article class="bbt-ticket'+(grand?" grand":"")+'" style="animation-delay:'+((i||0)*80)+'ms">'
     +'<div><span class="bbt-kind">'+esc(pickKindLabel(b.kind||"CHOSEN BET"))+(grand?' — our #1 pick':'')+'</span>'
     +(g&&g.sport?'<span style="margin-left:8px">'+sportChip(g.sport)+(g.league?' <span class="mut" style="font-size:.8rem">'+esc(g.league)+'</span>':"")+'</span>':"")
     +'</div>'
     +(teams?'<div class="bbt-teams">'+esc(teams)+'</div>':"")
     +'<div class="bbt-pick">'+esc(b.pick)+' <span class="num">@ '+num(b.price)+'</span></div>'
+    +(standLine?'<div style="font-size:.86rem;margin-top:2px">'+standLine+'</div>':"")
     +'<div class="mut" style="font-size:.82rem;margin-top:2px">Why this bet: '+esc(b.kind==="GRAND PICK"?"the desk\u2019s #1 pick on this slip — the strongest call of the day":(b.kind==="CONFIDENCE"?"the desk\u2019s highest-confidence pick on this slip":"one of the desk\u2019s chosen bets on this slip"))+'</div>'
     +'<div class="bbt-stub"><span>Starts <b>'+(tip?esc(ccTime(tip))+' Calgary':'—')+'</b></span>'
     +'<span class="bbt-bet">Bet <b>'+stakeTxt+'</b> to win <b class="win">'+(ret!=null?usd(ret):"—")+'</b></span></div></article>';
@@ -2755,7 +2767,19 @@ function warRoomHTML(slip){
       if(g&&g.live&&typeof g.live.home_score==="number"){
         state=(g.live.state==="in"?("LIVE "+num(g.live.away_score)+" — "+num(g.live.home_score)):"FINAL "+num(g.live.away_score)+" — "+num(g.live.home_score));
       }
-      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span><b>'+esc(b.pick||"")+'</b> @ '+num(b.price)+' <span class="mut">('+esc(b.kind||"bet")+')</span></span><span class="num">'+esc(state)+'</span></div>';
+      /* Round-9: the live standing of this bet on the current
+         score (the exporter's live_standing field; the game
+         row's own standing is the fallback when the picks
+         match). Plain words only — winning / losing / level
+         right now; on a finished game, what the live score
+         says, never a settlement claim. */
+      let stand="";
+      const ls=b.live_standing||((g&&g.live_standing&&g.pick===b.pick)?g.live_standing:null);
+      if(ls&&g&&g.live&&(g.live.state==="in"||g.live.state==="final")){
+        if(g.live.state==="in") stand=' · our pick is <b>'+(ls.standing==="level"?"level":ls.standing)+'</b> right now';
+        else stand=' · our pick '+(ls.standing==="winning"?"is ahead":(ls.standing==="losing"?"is behind":"finished level"))+' on the final live score';
+      }
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span><b>'+esc(b.pick||"")+'</b> @ '+num(b.price)+' <span class="mut">('+esc(b.kind||"bet")+')</span></span><span class="num">'+esc(state)+stand+'</span></div>';
     }
   }
   const moves=gl.filter(function(g){ return g.clv&&typeof g.clv.pick_move_pct==="number"; })
@@ -2940,9 +2964,9 @@ function todaySlipHTML(){
   const pendById={};
   for(const p of ((S.bankroll||{}).pending||[])){ if(p.slip===slip.number) pendById[p.game_id]=p; }
   let betsSrc=((S.bankroll||{}).pending||[]).filter(function(p){ return p.slip===slip.number; })
-    .map(function(p){ return {kind:p.kind,pick:p.pick,price:p.price,game_id:p.game_id,stake_m:p.stake_m,tip_at:null}; });
+    .map(function(p){ return {kind:p.kind,pick:p.pick,price:p.price,game_id:p.game_id,stake_m:p.stake_m,tip_at:null,live_standing:p.live_standing||null}; });
   if(!betsSrc.length){
-    betsSrc=(slip.choices||slip.top3||[]).map(function(c){ return {kind:c.kind,pick:c.pick,price:c.price,game_id:c.game_id,stake_m:c.stake_m,tip_at:c.tip_at}; });
+    betsSrc=(slip.choices||slip.top3||[]).map(function(c){ return {kind:c.kind,pick:c.pick,price:c.price,game_id:c.game_id,stake_m:c.stake_m,tip_at:c.tip_at,live_standing:c.live_standing||null}; });
   }
   const ORD={"GRAND PICK":0,"CONFIDENCE":1,"CHOSEN BET":2};
   betsSrc.sort(function(a,b){ const oa=(ORD[a.kind]!=null?ORD[a.kind]:3), ob=(ORD[b.kind]!=null?ORD[b.kind]:3); return oa-ob; });
@@ -2974,11 +2998,25 @@ function todaySlipHTML(){
                              :'<div class="mut" style="font-size:.8rem;margin-top:6px">No pick from us in the feed for this game.</div>';
       }
       const scH=slateScoreHTML(g,det);
+      /* Round-9: the half-time line, from the frozen halftime
+         capture (the exporter's halftime field) — the score at
+         the break and the lines as they were served then. A
+         game with no capture renders nothing here. */
+      let htLine='';
+      if(g.halftime){
+        const ht=g.halftime;
+        htLine='<div class="mut" style="font-size:.82rem;margin-top:4px">Half-time: '+((det.away&&det.home)?(esc(det.away)+' '+num(ht.away_pts)+' — '+num(ht.home_pts)+' '+esc(det.home)):(num(ht.away_pts)+' — '+num(ht.home_pts)));
+        if(ht.total_line!=null) htLine+=' · Second-half total line '+num(ht.total_line)+' (over '+num(ht.total_over)+' / under '+num(ht.total_under)+')';
+        else if(ht.book_total_line!=null) htLine+=' · The book\u2019s total line for the whole game at the break was '+num(ht.book_total_line);
+        if(ht.lines_status) htLine+=' · Second-half lines were not served at the break';
+        htLine+='</div>';
+      }
       const pb=pendById[g.game_id];
       const betLine=pb?'<div class="betline">Our bet: <b>'+esc(pb.pick)+' @ '+num(pb.price)+'</b> · Bet <b>'+usd(typeof pb.stake_m==="number"?Math.round(pb.stake_m*0.2*100)/100:5)+'</b>'+(typeof pb.price==="number"?(' · Returns <b>'+usd(Math.round((typeof pb.stake_m==="number"?pb.stake_m*0.2:5)*pb.price*100)/100)+'</b> if it wins'):"")+'</div>':"";
       h+='<article class="card cc-game"><div style="margin-bottom:6px">'+sportChip(g.sport)+'</div><div class="mut" style="font-size:.72rem;font-weight:700;letter-spacing:.07em">'+esc(g.game_id)+' · '+esc(g.league||sName)+' · STARTS '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
         +'<h3>'+esc(fixture)+'</h3>'
         +(scH||finalScoreLine(g))
+        +htLine
         +betLine
         +priceLine
         +(badges?'<div class="cc-badges">'+badges+'</div>':"")
