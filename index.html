@@ -472,7 +472,7 @@ const RM = (typeof matchMedia === "function") ? matchMedia("(prefers-reduced-mot
 
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function num(x){return x==null?"—":String(x);}
-function m(x){return x==null?"—":String(x)+"m";}
+function m(x){return x==null?"—":String(x)+" units";}
 function pct(x){return x==null?"—":String(x)+"%";}
 function cls(x){return (typeof x==="number"&&x<0)?"neg":(typeof x==="number"&&x>0)?"pos":"";}
 function rec(w,l){return num(w)+"-"+num(l);}
