@@ -5,7 +5,11 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 8:56 AM Calgary (improvement loop run 31 —
+Last updated: 2026-12-02, ~9:50 AM Calgary (ROUND 4 LANDED —
+registry 37 → 51 candidates, proof-or-die burial automatic,
+correlation cap a hard build gate, daily-slip cadence is
+operating law; §4 round-4 record + §8 item 22). Prior 8:56 AM:
+improvement loop run 31 —
 CLV FALLBACK FIX VERIFIED LIVE IN THE WATCHER'S OWN RECEIPTS:
 plain summary: the repaired backup price route is now proven
 working in real capture cycles, not just on the bench — the first
@@ -1174,6 +1178,61 @@ rule 10).**
   is a hint, not a result. Board generated 2026-12-02T00:58-06:00,
   no challenger, no kill. Slip 50's 40 games tip Dec 2 — grading
   them is the next §1b act and multiplies the fresh sample ~6×.
+- **Round 4 LANDED (2026-12-02, user "Do it all" on the 51-item
+  existence list): the proving registry is now 51 candidates**
+  (37 → 51; 14 new, specs frozen + hash-sealed at birth by
+  `register_round4.py`, the original 37 asserted byte-identical;
+  scorers in `round4_scorers.py`; validation
+  `validation/validate_round4.py` ALL CHECKS PASSED). New:
+  ANTI-PORTFOLIO-2 (fade at ≥4-of-5 agreement), FADE-LATE-DRIFT
+  (final-30-min move ≥3pp, faded), FADE-STEAM-GHOST and
+  STALE-PRICE-HUNTER (ghost-trail kinds — honest zero fires on
+  slip 49, which predates the camera), DRAW-HEDGE (≥10
+  draw-consensus fires on a slip → shadow the dog), INVERSE-
+  VANGUARD, the totals ladder TOTALS-GAP-P3 / TOTALS-GAP-P7
+  beside P5M1, BEAT-THE-CLOSE (FORWARD-1 filtered to
+  price-beating fires, pooled-judged), MARKET-BLEND-5050 /
+  MARKET-BLEND-8515, MARGIN-ELO (the run-29 shadow walk
+  graduated to a candidate; reproduces the slip-49 walk exactly,
+  Brier 0.2622), NOTHING-PORTFOLIO (never bets; wallet pinned
+  $100 — the Leaderboard yardstick line is live on the site) and
+  COINFLIP-CTRL (deterministic seeded coin — the luck baseline;
+  the round-2 coin-flip log stays a log). **FADE-GRAND (#10)
+  already existed** from the round-1 batch with exactly the
+  listed mechanism — rule 8 forbids re-registering a live
+  mechanism, so it was asserted, not duplicated. First reads on
+  slip 49 (8 games, direction only): ANTI-PORTFOLIO-2 and
+  INVERSE-VANGUARD both 4-4 +42.12% with identical pick maps —
+  validation PROVES this is the slate (every majority ≥4,
+  Vanguard never the lone dissenter), not a bug; totals ladder
+  nests P3 5-1 +58.45% ⊇ P5 4-0 ⊇ P7 4-0; BEAT-THE-CLOSE 1-3
+  −42.50%; blends 3-5 −40.02%; MARGIN-ELO 4-4 +5.11%;
+  COINFLIP-CTRL 4-4 +24.72% (the coin beat most kings — the
+  point of the baseline). **Proof-or-die is now AUTOMATIC
+  (#42):** a kill in a harness run buries the candidate in the
+  same run (graveyard.json/.md entry, record frozen, plus a
+  corrections-style entry); benched on doctored copies (loser at
+  60 priced buried, winner untouched, burial idempotent);
+  challenger flagging stays automatic, crowning stays a court
+  act. **Recalibration shadow (#30)** rides calibration.py
+  (Platt, forward joint pairs, display only until 100+; at n=8
+  it honestly reports not-fittable). **Ghost replay bench
+  (#27)** built (`ghost_replay.py`): 17 of 51 candidates
+  replayable on the Dec 2 trail, the rest named NOT_REPLAYABLE
+  with the missing input. **Correlation cap is now a HARD build
+  gate** for slip 51+ with the numbers pre-mortem required
+  (BUILDER_NOTE_SLIP51.md §5), and §6 of that note freezes the
+  capture specs (pace, weather, referee, lineups T-60, b2b +
+  travel, form 5/10, NCAAB conference tags, goalie). **Goalie
+  capture stays BLOCKED, verified today:** the official NHL API
+  carries no confirmed starting-goalie field for upcoming games
+  (schedule: none at all; gamecenter landing: season stats
+  only) — the spec stands, GOALIE-BACKUP honestly scores zero
+  until a dated confirmation source verifies. Receipts cover
+  51/51. Self-check after the board regenerated: PASS on all
+  items once the bridge published the 51-candidate board. The
+  unbuilt round-4 remainder is §8 item 22, each with its named
+  blocker.
 
 ## 5. Standing rules (do not break)
 
@@ -1866,6 +1925,90 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       slip-building scripts themselves (refuse to lock while the
       brake state shows) waits for the next builder note — the
       written law binds until then.
+22. **Round-4 queue + daily cadence charter (2026-12-02, user
+    "Do it all" — the built items are in §4; this item carries
+    the operating law and every unbuilt item with its named
+    blocker):**
+    - **DAILY-SLIP CADENCE — OPERATING LAW (round-4 #1/#2):** a
+      slip is built and locked EVERY day a capturable slate
+      exists; on days with both a morning (soccer) and an evening
+      (basketball/hockey) slate, TWO slips are built. No dark
+      days while fixtures exist — the constitution clock (1,000
+      fresh graded games) only moves on graded games, and intake
+      volume is the proving court's fuel. A day with fixtures but
+      no slip is an overseer failure, reported as a blocker, not
+      a rest day. The §12 overseer habits carry this law.
+    - **Auto-slip builder (#6), QUEUED:** the machine assembling
+      tomorrow's slate overnight needs the slip-51 capture specs
+      (BUILDER_NOTE_SLIP51.md §6) live first — pace/weather/
+      referee/form fields are builder inputs, and an auto-builder
+      on partial captures would lock honest fields as silent
+      blanks. Unblocks when the §6 captures run for one full
+      manual slip.
+    - **Auto-grader (#41), QUEUED:** the 3 AM grading run needs
+      the two-source rule (PROVING rule 9) automated — a second
+      dated source per game with a disagreement path. One source
+      auto-grading a slate wrong would corrupt every forward
+      record at once; the grader ships only when both sources
+      are named, dated and reconciled by the script itself.
+    - **Auto-registration (#43), QUEUED:** mutation proposals may
+      be DRAFTED automatically, but a registration is a freeze —
+      it stays an overseer act (spec written, graveyard check
+      cited, seal computed) until the draft path can cite the
+      graveyard check itself. A machine that can freeze its own
+      specs can also bury its own mistakes silently.
+    - **Self-healing capture (#44), QUEUED behind the server
+      move:** watchers restart under a supervisor only where a
+      supervisor exists — the §11 server services. Muse-side
+      crons stay as they are; a missed capture is still an alarm
+      (the health watch), never silence.
+    - **Server move (#45) — STAGED, NOT DEPLOYED:** a deploy
+      manifest is prepared in the goal's hidden_files
+      (deploy_manifest_round4.md): services, timers, keys and
+      order of operations. Deployment itself coordinates through
+      the MAIN chat (the Hetzner box is shared, §5 rule 7) — this
+      chat does not deploy.
+    - **Public splits feed (#11 fade-public-money), BLOCKED:**
+      needs a named betting-splits source (bet % vs handle % per
+      side) captured at lock and at close. No such feed is
+      captured anywhere in the programme; a candidate registers
+      only when splits are frozen data (same blocker as §8 item
+      19 #5).
+    - **Second sharp book (#24), BLOCKED:** the two-book minimum
+      (§13 #16) needs a second verified sharp feed alongside
+      Pinnacle. Candidate sources must verify a full slate's
+      prices from this environment before any capture is specced;
+      none has yet.
+    - **Prediction-market prices (#50), BLOCKED:** needs a named
+      prediction-market source whose prices can be captured
+      dated and frozen like the reference pair. Unverified from
+      this environment; queued until a source verifies.
+    - **Outrights shadow book (#8), QUEUED:** season-long
+      outrights need futures prices captured at registration —
+      no futures capture exists; spec after the second-book
+      question settles (futures prices are a book product).
+    - **Team totals (#17) / second-half soccer totals (#21),
+      QUEUED:** team-total and second-half markets are not in
+      the ghost or slip captures (moneyline + full-game totals
+      only). Unblocks when a capture carries those markets with
+      recorded prices.
+    - **Weather totals (#19) / referee totals (#20) /
+      pace totals v2 (#18) / lineup moves (#36) / travel-rest
+      features (#31) / injury v2 (#32) / form fields (#35) /
+      conference totals (#34):** capture SPECS are frozen in
+      BUILDER_NOTE_SLIP51.md §6; each candidate registers the
+      first time a full slate carries its field (the
+      GOALIE-BACKUP pattern). Goalie capture itself stays
+      BLOCKED on a confirmed-starter source (verified absent
+      from the official NHL API 2026-12-02, §4 round-4 record).
+    - **Graveyard revival race (#49), QUEUED by its own rule:**
+      one resurrection slot per season, judged on fresh games —
+      the first race can only be scheduled once a season's fresh
+      sample exists to race on (the constitution count is 8).
+    - **Per-sport summit (#46):** chartered as a loop in §8 item
+      20 (weekly, overseer-created cron); the round-4 build does
+      not create crons — the daily overseer covers it in one
+      line per sport until the cron exists.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

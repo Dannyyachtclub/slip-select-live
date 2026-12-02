@@ -2564,6 +2564,9 @@ function leaderboardHTML(){
   const rows=R.rows, start=R.start;
   let h='<h2 class="sec">Leaderboard</h2>'
     +'<p class="sec-sub">Every wallet, ranked by money. Every wallet started at $100.00 and bets a flat $5.00 a game. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear here.</p>';
+  const NP=(S&&S.proving&&S.proving.candidates||[]).find(function(c){ return c.id==="nothing-portfolio"; });
+  const npBal=(NP&&NP.wallet&&typeof NP.wallet.balance_usd==="number")?NP.wallet.balance_usd:100.00;
+  h+='<div class="card" style="border-style:dashed;text-align:center;padding:12px 14px"><strong>Doing nothing: '+usd(npBal)+'</strong> — every wallet above this line is beating doing nothing. Every wallet below it would have been better off never betting at all.</div>';
   h+='<h3 style="margin:18px 0 10px">In play — ranked</h3>';
   if(!rows.length) h+='<div class="card"><div class="mut">No wallet has a graded game yet.</div></div>';
   if(rows.length>=3){
