@@ -5,7 +5,23 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~9:50 AM Calgary (ROUND 4 LANDED —
+Last updated: 2026-12-02, ~9:01 AM Calgary (improvement loop
+run 32 — ROUND-5 BOARD VERIFIED LIVE + SELF-CHECK BACK TO FULL
+PASS: plain summary: the newest batch of ideas (registry 51 → 66)
+is now showing on the site and every number checks out again.
+Named metric (§8 item 20): the self-checker's published-board
+item — FAIL at run start (the site still carried the 51-candidate
+board from the 8:44 AM publish while the 66-candidate board file
+landed at 8:53 AM; the other six items, seals included, already
+passed) → PASS after the refresh bridge published the new board
+(8:58 AM, commit ddb8804) and a self-check re-run read PASS on
+all 7 items incl. the liar test (9:01 AM). New candidates' first
+reads on slip 49 (direction only, 8 games): WEATHER-FADE-DOG
+3-3 +29.33%, FADE-ALL 2-3 +11.40%, CONFLUENCE-2 2-3 −17.19%,
+the other twelve honestly zero (their inputs do not exist on an
+all-basketball slip). No kill (≥60 priced), no challenger
+(≥100 priced). Slip 50 grading stays the next §1b act once its
+Dec 2 games are final. Prior ~9:50 AM Calgary stamp: ROUND 4 LANDED —
 registry 37 → 51 candidates, proof-or-die burial automatic,
 correlation cap a hard build gate, daily-slip cadence is
 operating law; §4 round-4 record + §8 item 22). Prior 8:56 AM:
