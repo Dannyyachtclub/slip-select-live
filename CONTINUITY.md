@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:06 AM Calgary (ROUND 6 LANDED —
+Last updated: 2026-12-02, ~11:10 AM Calgary (improvement loop
+run 33 — SLIP-50 GRADING CRASH FOUND + FIXED BEFORE TONIGHT'S
+GRADING: plain summary: the tool that grades tonight's 40-game
+slip would have crashed on the newer idea batches — it only
+loaded the round-2 scorers while the scoring tool loads rounds
+2/4/5/6 — so we made it load them identically, and the dry run
+passes again. Named metric (§8 item 20): slip-50 intake
+validation — CRASH (KeyError 'anti_portfolio_2', a round-4 kind;
+the --append path calls the same validate(), so grading itself
+was blocked) → VALIDATION PASS (all 75 registered candidates:
+71 scorers execute end-to-end + 4 king stacks checked separately;
+locked picks reproduce; ledger byte-identical at 616 rows).
+Round 6 landed mid-run (registry 66 → 75): the fix was extended
+to merge round6_scorers in the same run, the board was
+regenerated to 75 candidates (new first reads on slip 49,
+direction only: ML-SHADOW-2 2-6 −63.02%, WEIGHTED-COIN 3-5
+−40.02%, the other seven zero), and self-check returned to PASS
+on all 7 items after the bridge published the 75-board
+(11:06 AM). Corrections entry added same-day (rule 10). No kill
+(≥60 priced), no challenger (≥100 priced). Slip 50 grading
+stays tonight's §1b act once its Dec 2 games are final — its
+results file must carry winners + totals + scores.
+Prior ~11:06 AM Calgary stamp: ROUND 6 LANDED —
 registry 66 → 75 candidates, tennis firehose live, per-sport
 crown machinery + selection lab on the board, drought law +
 tiebreak + inheritance rules written, site war-room / family
@@ -2268,6 +2290,22 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       the styled Home section until one exists); tennis PRICES
       (no odds in the ESPN tennis payload — a verified price
       route is the gate for any priced tennis bet).
+
+25. **OVERSEER RULING — tester-budget displacement law
+    (2026-12-02, recorded before the round-7 build registered
+    anything; full text in PROVING.md's round-7 section).** The
+    round-5 cap of 60 active betting candidates displaces ONLY
+    a tester that has had its chance — **≥ 60 fresh priced
+    games, or 0 fires in ≥ 200 fresh games (starved)** — worst
+    careful (shrunk) score first, one per new registration.
+    The five king candidates, FORWARD-1, and any tester under
+    60 priced games are NEVER displaced on small samples.
+    **Status under the ruling today: no displacement is owed**
+    (the fresh graded count is 8 — nobody can qualify on either
+    arm). The cap binds future registrations only when a
+    qualifying tester exists to displace; until then the
+    registered count may sit above 60, recorded openly, never
+    silently. (Round-7 build record follows in this item.)
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
