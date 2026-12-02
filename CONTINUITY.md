@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 3:56 AM Calgary (improvement loop run 26 —
+Last updated: 2026-12-02, 5:09 AM Calgary (improvement loop run 27 —
+GHOST CAPTURE BUILT + FIRST PASS LIVE (§8 item 20): the system now
+records prices for the whole day's fixture board, not just the
+games on our slips — plain summary: we started filming every game
+in town, not only the ones we bet on. data_core/ghost_capture.py
+implements BUILDER_NOTE_GHOST.md (opening / lock / closing passes,
+append-only JSONL + completeness summary under data_core/ghost/,
+second-level Calgary timestamps, Pinnacle reference pair where
+matched — via a transport-robust subclass, because the Pinnacle
+guest API's large payloads IncompleteRead through urllib from this
+environment while curl completes them; the shared
+ref_price_capture.py is untouched). Named metric (§8 item 20):
+capture completeness — ghost fixtures recorded for today 0 → 139
+(Dec 2 opening pass, 5:05 AM Calgary, before the day's first tip:
+118 priced, 21 listed-but-unpriced recorded honestly, 74 with a
+Pinnacle pair; all 40 slip-50 fixtures present in the population;
+an idempotency re-run wrote 0 duplicates — one summary-overwrite
+bug it exposed was fixed the same run and the summary recomputed
+from the rows on disk). Self-check after the build: PASS on all 7
+items. The lock/closing passes for today are invoked the same way
+(--pass lock / --pass closing); making ghost a standing loop is
+the daily overseer's act. Slip 50 grading stays the next §1b act
+once its Dec 2 games are final. Prior 3:56 AM: run 26 —
 CANONICAL EXTRAS FIXED BEFORE SLIP-50 GRADING (run 25's recorded
 find, resolved): the grading invocation is now one rule everywhere
 — `proving_harness.py --canonical` merges EVERY per-slip extension
@@ -1640,15 +1662,17 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       resume. Rehearse the sequence once per quarter on a graded
       slate (paper drill: walk the steps, touch nothing live).
     - **Ghost capture (#9, with #11 opening prices and #12
-      second-level timestamps folded in), QUEUED — spec written:**
-      `data_core/BUILDER_NOTE_GHOST.md` is the buildable spec
-      (three passes/day over the full fixture board from the same
-      ESPN/DK read as the slips, Pinnacle pair where supported,
-      append-only JSONL under `data_core/ghost/`, completeness
-      summary per day). Blocker: build + scheduling only — no new
-      data source is needed; it waits on an overseer build slot,
-      and it can never back-fill, so every week unbuilt is a week
-      of population lost.
+      second-level timestamps folded in) — BUILT 2026-12-02
+      (improvement loop run 27):** `data_core/ghost_capture.py`
+      implements the `data_core/BUILDER_NOTE_GHOST.md` spec (three
+      passes/day over the full fixture board from the same ESPN/DK
+      read as the slips, Pinnacle pair where supported, append-only
+      JSONL under `data_core/ghost/`, completeness summary per
+      day). First live pass: opening 2026-12-02 — 139 fixtures,
+      118 priced, 74 with a ref pair (§4 header). Remaining:
+      invoke the lock/closing passes daily and make it a standing
+      loop (daily overseer's act); it can never back-fill, so
+      every day unrun is a day of population lost.
     - **Second sharp book (#10), QUEUED:** requirement = a second
       reference feed (alongside Pinnacle) with an access route
       that works from this environment (the Pinnacle guest API
