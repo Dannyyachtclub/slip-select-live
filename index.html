@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look4-2026-12-02">
+<meta name="slip-makeover" content="look5-2026-12-02">
 <title>Slip Select — Live Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
@@ -19,7 +19,14 @@
      Home and behind the kings, a today's-games ticker under the
      status line, podium top-3 on the Board, a raised centre Today
      button, and a glowing latest point on the wallet chart.
-     Build stamp: LOOK-4. -->
+     Build stamp: LOOK-4.
+     LOOK-5 (2026-12-02): layout order only — the user read LOOK-4's
+     first screen as "the same" because the kings portrait strip
+     still led the page. render() now seats that same banner node
+     inside Home BELOW the wallet card + chart, so Home opens with
+     the status line, the games ticker and the glass wallet card.
+     Same node, same numbers, nothing else moved.
+     Build stamp: LOOK-5. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -591,7 +598,7 @@ h2.sec{font-size:1.62rem}
 
 <div class="wrap">
   <div id="fatal"></div>
-  <section class="banner" aria-label="The five kings — our five picking systems">
+  <section class="banner" id="home-banner" aria-label="The five kings — our five picking systems">
     <div class="banner-kings" id="banner-kings"><p class="mut">Loading the desk…</p></div>
     <div class="ticker" id="ticker" aria-label="Key figures"><div class="ticker-track" id="ticker-track"></div></div>
   </section>
@@ -1328,7 +1335,7 @@ function statusLineHTML(){
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
       :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' · checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 2 · LOOK-4</span>'
+    +'<span class="buildstamp">New look · Dec 2 · LOOK-5</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
@@ -2550,8 +2557,18 @@ function showTab(name){
 /* ---------- render ---------- */
 function render(){
   document.getElementById("updated").textContent="Updated "+when(S.generated_at);
-  document.getElementById("banner-kings").innerHTML=bannerHTML();
-  document.getElementById("ticker-track").innerHTML=tickerGroup()+tickerGroup();
+  /* LOOK-5: the kings banner no longer leads the page. The banner
+     is one persistent node: park it before the panes are rebuilt
+     (an innerHTML rebuild would destroy it), fill it while parked,
+     then seat it inside Home below the wallet card + chart. The
+     node itself never changes, so the ticker's drag listeners and
+     glide survive every 60s refresh. */
+  const bn=document.getElementById("home-banner");
+  if(bn) bn.remove();
+  const bkEl=bn?bn.querySelector(".banner-kings"):document.getElementById("banner-kings");
+  if(bkEl) bkEl.innerHTML=bannerHTML();
+  const ttEl=bn?bn.querySelector(".ticker-track"):document.getElementById("ticker-track");
+  if(ttEl) ttEl.innerHTML=tickerGroup()+tickerGroup();
   const hb=document.getElementById("secbtn-history");
   if(hasEra2()){
     /* Site reset (user order 2026-11-26): every stat surface leads
@@ -2577,6 +2594,15 @@ function render(){
       +pane("slips", slipsHTML())
       +pane("bets", betsHTML()+activityHTML())
       +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("corrections", correctionsHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tuckedHTML());
+  }
+  if(bn){
+    const ov=document.querySelector('.tabpane[data-pane="overview"]');
+    if(ov){
+      const bcSvg=ov.querySelector(".bankchart");
+      const chartCard=bcSvg?bcSvg.closest(".card"):null;
+      if(chartCard&&chartCard.parentNode===ov) ov.insertBefore(bn,chartCard.nextSibling);
+      else{ const hw=ov.querySelector(".hero-wallet"); if(hw&&hw.parentNode===ov) ov.insertBefore(bn,hw.nextSibling); else ov.appendChild(bn); }
+    }
   }
   const hb2=document.getElementById("secbtn-history");
   if(hb2) hb2.style.display=hasEra2()?"":"none";
