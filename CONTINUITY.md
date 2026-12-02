@@ -5,7 +5,26 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 8:01 AM Calgary (improvement loop run 30 —
+Last updated: 2026-12-02, 8:56 AM Calgary (improvement loop run 31 —
+CLV FALLBACK FIX VERIFIED LIVE IN THE WATCHER'S OWN RECEIPTS:
+plain summary: the repaired backup price route is now proven
+working in real capture cycles, not just on the bench — the first
+fully post-patch cycle carries no transport failures at all.
+Named metric (§8 item 20): IncompleteRead failures in a watcher
+cycle — the 2:00 PM UTC cycle (begun before the patch landed, as
+run 30 recorded) still cited it for exactly the 4 Copa del Rey
+games; the next cycle (receipts 2:48 PM UTC) cites it ZERO times,
+with 16 of 20 soccer games CAPTURED via "pinnacle (fallback)"
+(S50-02/03/06/07/09/11/13–22) and S50-05/08/10/12 honestly
+NOT_CAPTURED as "fixture not found on Pinnacle" — those four
+lower-division cup fixtures are not listed there, so their closes
+ride the main route or stamp MISSED at tip, never back-filled.
+Latest-cycle slip-50 coverage overall: 33 of 37 games the watcher
+covers (the 3 hockey games stay outside its file pattern, as
+disclosed at lock). Self-check after: PASS on all 7 items.
+Run 30's open verification item is CLOSED. Slip 50 grading stays
+the next §1b act once its Dec 2 games are final. Prior 8:01 AM:
+run 30 —
 CLV FALLBACK TRANSPORT FIXED BEFORE SLIP 50'S COPA DEL REY TIPS:
 plain summary: the backup price route that catches games the main
 route misses was broken for every soccer game — it choked on the
