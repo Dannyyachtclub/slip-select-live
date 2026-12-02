@@ -5,7 +5,30 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 2:56 AM Calgary (improvement loop run 25 —
+Last updated: 2026-12-02, 3:56 AM Calgary (improvement loop run 26 —
+CANONICAL EXTRAS FIXED BEFORE SLIP-50 GRADING (run 25's recorded
+find, resolved): the grading invocation is now one rule everywhere
+— `proving_harness.py --canonical` merges EVERY per-slip extension
+CSV (totals + slate + news) whose game_ids are all in the ledger,
+and self_check.py's canonical_extras implements the identical rule
+independently (glob widened from *_totals_extension.csv to
+*_extension.csv); intake_slip49/50's printed next step and
+PROVING.md now name --canonical, totals-only invocations retired.
+Measured effect on the current board: exactly ONE record changed —
+FADE-GRAND 0-0 → 0-1, −25.00m (S49-08, its Grand-Pick fade fire,
+receipt now on the board), wallet $100.00 → $95.00; the other 36
+candidates byte-identical, seals intact. Self-check after the
+re-run: forward_records / wallets / ledger_totals / settled /
+spec_seals / liar test all OK under the new rule — the ONLY open
+item is published_board (fade-grand), i.e. the site still embeds
+the pre-fix board until the refresh bridge republishes, after
+which a self-check re-run should read PASS; do NOT hand-publish.
+Loss Autopsy verified unaffected (ledger-only, headline lines read
+no extension fields). Corrections entry added same-day (rule 10).
+Slip 50 grading is now safe to run as: intake_slip50.py --append,
+then proving_harness.py --canonical, then calibration.py +
+loss_autopsy.py + self_check.py — once its Dec 2 games are final.
+Prior 2:56 AM: run 25 —
 RECEIPTS COMPLETE, 37 of 37 (§8 item 21, first bullet DONE): the
 four candidates whose receipts honestly read null (TOTALS-GAP,
 TOTALS-EXTREME-FADE, STAKE-KELLY25, META-FOLLOWER) now expose
