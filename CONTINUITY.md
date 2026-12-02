@@ -214,6 +214,34 @@ a live dashboard (PWA) the user follows on mobile.
   carries a **slate-risk gauge** (exporter `slate_risk`); Overview leads with a
   **morning card** and a **since-yesterday** events strip; the ticker carries CLV
   results as receipts land; celebrations fire only on forward proving milestones.
+  **2026-12-02 (user-directed TOTAL MAKEOVER "VOLT" + plain-language pass, commit
+  bfe9b7e):** the user found the command-centre face cluttered and full of trader
+  talk, so `index.html` was rebuilt end-to-end — same render engine, loader
+  contract (status.json no-store, 60s in-place refresh) and numbers, new face:
+  fixed **bottom app nav** (Home / Board / Today / Proving / More, safe-area
+  padded; More carries the full section index), volt-green-on-charcoal identity,
+  glass cards, a gradient hero wallet + Grand Pick ticket + top-3 board on Home,
+  fighter-card leaderboard (medals/crown, portrait chips), ticket-styled Today's
+  Slip, arched tombstone Graveyard. **Plain-language rule (standing):** every
+  user-facing word must be understandable on first read — ROI is shown as
+  "profit %" with the companion "made/lost $X for every $100 bet" (helper
+  `roiNote()`); fitted = "practice score (games it had already seen)"; forward =
+  "real score (new games it had never seen)"; CLV = "final price check";
+  circuit-breaker = "safety brake — this wallet lost a lot, so it bets smaller";
+  starved = "hasn't had a game to bet on yet"; challenger = "top contender";
+  killed = "retired"; weather tags carry their plain meaning in the badge;
+  dollars only, never "units". Kings' long strategy codes are NEVER a headline —
+  court name big, code only inside a "Strategy code (for the record)" details
+  element. Baked prose passes through the extended `prose$()` normalizer (king
+  codes → court names, plus the word translations above). Verified by a node
+  harness executing the page's own scripts against the real status.json in BOTH
+  render branches: 87/87 — all 15 panes render, money anchors exact (settled
+  −$48.71 / $184.00; Era 2 wallets $98.72 / $77.73 / $74.61 / $49.15 / $48.04 /
+  $17.27 in order; slip 50 = 40 games; Grand Pick @ 2.50 → $12.50; DOG WEATHER;
+  slate-risk red at 22), and a jargon blocklist grep over the visible text
+  (de-vig/devig, bare CLV, ROI, fitted, units, "slate" in headings, long codes
+  outside the record details) is clean. Pages verified serving the new build
+  (marker `volt-2026-12-02` + bottom-nav markup). `index_prev.html` untouched.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
