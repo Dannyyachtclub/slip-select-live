@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3035,6 +3035,54 @@ function recordHTML(PB){
   const v=st.vault2_progress||{};
   if(v.fresh_graded_games!=null){
     h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The second vault:</b> '+num(v.fresh_graded_games)+' of the '+big(v.opens_at||1000)+' new games needed are graded. It seals at '+num(v.seals_at||500)+' and opens at '+big(v.opens_at||1000)+' — never early.</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-12: the season card (Proving) ----------
+   Season-length bets made visible: the standings snapshot we
+   froze, the season-winner prices we captured, and what our
+   own season simulator makes of them. Everything comes from
+   the board's round-12 studies — nothing typed by hand, and
+   the gaps (markets the book did not offer, an exercise-only
+   simulator) are printed, never hidden. */
+function seasonHTML(PB){
+  const st=(PB&&PB.round12_studies)||null;
+  const S12=st&&st.site;
+  if(!S12) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The season — the long game</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">Some bets run for a whole season and settle once, at the end. Here is the league table we froze today, the season-winner prices we captured, and what our own numbers make of them.</p>';
+  h+='<p style="margin:10px 0 0"><b>'+esc(S12.league_name)+' table</b> <span class="mut">— '+esc(S12.season||"")+', read today and frozen</span></p>';
+  for(const e of (S12.table||[])){
+    h+='<div class="wrace-row"><div class="wrace-lab"><span class="who">'+num(e.rank)+'. '+esc(e.team)+'</span><span class="num">played '+num(e.played)+' · '+num(e.points)+' pts</span></div></div>';
+  }
+  const wm=S12.winner_market||{};
+  if(wm.status==="CAPTURED"&&(wm.rows||[]).length){
+    h+='<p style="margin:10px 0 0"><b>Season-winner prices</b> <span class="mut">— the sharp book\u2019s prices, read today. \u201CBook\u2019s chance\u201D is what the price itself says once the book\u2019s cut is shared out fairly; \u201Cour chance\u201D is our season simulator\u2019s.</span></p>';
+    for(const r of wm.rows){
+      h+='<div class="wrace-row"><div class="wrace-lab"><span class="who">'+esc(r.team)+(r.backed?' — <b>backed by our season tester</b>':'')+'</span><span class="num">price '+num(r.price)+' · book\u2019s chance '+num(r.book_chance_pct)+'% · our chance '+num(r.model_chance_pct)+'%</span></div></div>';
+    }
+  }else{
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Season-winner prices:</b> no outright prices on file — the route is blocked, so nothing is shown rather than a made-up price.</p>';
+  }
+  if(S12.simulator_status==="REAL_FIXTURES"){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Our simulator</b> played this season out '+num(S12.sims||10000)+' times on the real remaining fixtures — all '+num(S12.fixtures_remaining||0)+' games still to play are on file, and the table above is exactly where every run started.</p>';
+  }else{
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Our simulator</b> is an exercise until the real remaining fixtures are captured — its chances above are practice only and no season bet is ever taken from them.</p>';
+  }
+  if(S12.relegation_market_status==="NOT_OFFERED"){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Going down:</b> the book is not offering a relegation market for this league today — nothing on file, and nothing invented.</p>';
+  }
+  const pos=S12.positions||[];
+  if(pos.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Our season tester has taken '+num(pos.length)+' position'+(pos.length===1?"":"s")+'</b> in this league — $5 each, judged only when the season ends: '
+      +pos.map(function(p){ return esc(p.team)+' to win the league at price '+num(p.price)+' (our chance '+num(p.model_pct)+'% against the book\u2019s '+num(p.implied_devig_pct)+'%)'; }).join("; ")+'.</p>';
+  }else{
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Our season tester</b> has taken no position in this league yet — no price has beaten our numbers by the frozen 5-point margin.</p>';
+  }
+  const mvb=(st.model_vs_book||{})["esp.1"];
+  if(mvb&&mvb.rows&&mvb.rows.length){
+    const top=mvb.rows[0];
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Also frozen today:</b> the La Liga table and its season-winner prices — our simulator\u2019s favourite there is '+esc(top.team)+' at '+num(top.model_chance_pct)+'% against the book\u2019s '+num(top.book_chance_pct)+'%. The full table is in the programme\u2019s record.</p>';
   }
   return h+'</div>';
 }

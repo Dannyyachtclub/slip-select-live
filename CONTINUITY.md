@@ -5,7 +5,32 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~2:10 PM Calgary (ROUND 11 LANDED —
+Last updated: 2026-12-02, ~2:35 PM Calgary (ROUND 12 LANDED —
+"Season markets": plain summary: the desk now plays the LONG
+game — whole seasons, not just game days. Standings snapshots
+were captured and proven exact for the Premier League, La
+Liga and Spain Segunda (every team's played games in the
+fixture file match its table line, and played + still-to-play
+adds up to the full season — no gaps). The sharp book's
+season-winner prices were captured for the first two leagues
+(20 teams priced each; a relegation market is NOT on offer —
+recorded, never invented), and our season simulator played
+each league out 10,000 times on the REAL remaining fixtures.
+One new sealed tester (registry 88 → 89, betting 86 → 87):
+FUTURES-VALUE, which backs a team when the simulator's
+chance beats the price's own chance by 5 points or more. It
+holds 3 open positions — Brighton at 23.0 and Brentford at
+126.0 to win the Premier League, Barcelona at 1.25 to win
+La Liga — judged only when the seasons end in May 2027; its
+record stays an honest zero and its wallet does not move
+until then. Site: Proving gains "The season — the long
+game" card (the frozen 20-team table, the winner prices with
+the book's chance beside ours, the backed teams named, the
+not-offered line). Validation 29/29, site harness 17/17.
+The real-browser 390px overflow check stays OWED for rounds
+7–12. Slip 50 NOT graded by this build — tonight's §1b act.
+Full record: PROVING.md round-12 section + §8 item 30. Prior
+~2:10 PM Calgary stamp: ROUND 11 LANDED —
 "The data empire": plain summary: the desk now counts
 everything it keeps. A completeness scoreboard scores every
 slip on eight kinds of capture with the missing games NAMED:
@@ -1476,6 +1501,22 @@ Proving, and the war-room live-state defect found by run 34
 is fixed (cause: the exporter's soccer board map had no cup
 competitions — §8 item 28). Slip 50 NOT graded by this build.
 
+ROUND 12 LANDED 2026-12-02 (~2:35 PM Calgary, §8 item 30):
+registry now **89 total candidates (87 betting kinds** — one
+new sealed candidate, FUTURES-VALUE, the 88 asserted
+byte-identical; cap status under the item-25 ruling — fresh
+count 8, no displacement owed). Standings snapshots +
+season fixtures captured and integrity-VERIFIED for the
+Premier League, La Liga and Spain Segunda; season-winner
+outrights captured for the first two (relegation and
+top-four not served — recorded, not invented); the season
+simulator ran all three leagues on their REAL remaining
+fixtures. FUTURES-VALUE holds 3 open positions (Brighton
+@ 23.0, Brentford @ 126.0, Barcelona @ 1.25), judged only
+when the seasons end in May 2027 — its record is an honest
+zero until then. Site: "The season — the long game" card on
+Proving. Slip 50 NOT graded by this build.
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -2944,6 +2985,115 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     landed-but-uneyeballed at phone width, stated openly
     (jsdom harness + no-fixed-width-over-390px assertion
     stand in).
+
+30. **ROUND 12 LANDED (2026-12-02, user standing approval —
+    "Season markets"):** one candidate registered (registry
+    88 → 89, betting 86 → 87; the original 88 asserted
+    byte-identical — spec-set hash ff7b1993… for the 88 —
+    and every spec sealed; validation
+    `validation/validate_round12.py` 29/29; site harness
+    17/17 on a fresh export). **(A) STANDINGS CAPTURE BUILT
+    + VERIFIED** — `data_core/season_capture.py`: dated,
+    frozen snapshots from the ESPN v2 standings route for
+    the leagues our slips touch — Premier League (eng.1,
+    20 teams), La Liga (esp.1, 20), Spain Segunda (esp.2,
+    22) — each with the season's played score splits and
+    remaining fixtures from the year scoreboard reads,
+    integrity-checked per team: played appearances == the
+    table's games-played AND played + remaining == the full
+    season (38/38/42) for every team — **VERIFIED, no diffs**
+    (EPL 121 played / 259 remaining; La Liga 140/240;
+    Segunda 173/289). The cups on slip 50 (Copa del Rey,
+    DFB Pokal) are named no-table by format — knockout cups
+    have no standings and none is invented.
+    **Standings-at-lock is now a slip-51 capture step for
+    soccer partitions (BUILDER_NOTE_SLIP51.md §12.1)** — the
+    missing input for the round-6 charters (mutual draw,
+    must-win/dead-rubber, §7's frozen fields) now has its
+    capture; those candidates register when a full slate
+    carries the fields, per §7's own rule. **(B) FUTURES
+    PRICES — ROUTE VERIFIED** — the sharp book's guest API
+    (Pinnacle Arcadia, the round-8 props route) serves
+    season outrights as parentless specials:
+    `data_core/futures_capture.py` captured "England -
+    Premier League 2026/27 Winner" and "Spain - La Liga
+    2026/27 Winner", 20 priced teams each, 2026-12-02
+    (built-in cut 9.40% / 9.53%). Dead ends named:
+    DraftKings API 403 (standing precedent), ESPN core
+    futures 404, ESPN scoreboard carries no futures.
+    **Market classes NOT served today: relegation and
+    top-four in both leagues — recorded as not on file,
+    never invented.** **(C) SEASON SIMULATOR — REAL
+    FIXTURES** — `data_core/proving/season_simulator.py`:
+    10,000 run-outs per league from the frozen snapshot,
+    rates from the season's own played splits through
+    SOCCER-POISSON's exact formula, seeded by the capture
+    date (deterministic — validation reproduces eng.1
+    exactly). All three leagues ran on their REAL remaining
+    fixtures; the synthetic round-robin remainder exists
+    only as the labelled EXERCISE_ONLY fallback (bench-proven
+    on a toy league; never a price comparison, never a
+    candidate input). Tiebreak simplification named in the
+    run (points/GD/GF/name; no head-to-head). First reads
+    (context, 12–16 games of rates): the goals-only model
+    prices Brighton 35.04% and Brentford 17.10% for the EPL
+    title against the book's 3.98% / 0.72%, Arsenal 40.11%
+    against 71.10%; Barcelona 93.41% against 73.04% in La
+    Liga. **(D) FUTURES-VALUE REGISTERED** (spec first,
+    sealed; graveyard checked — no futures family buried;
+    cap lawful under the item-25 ruling): back a team at
+    the captured price, flat 25m, when the SAME-DAY
+    simulator's chance beats the price's fairly-shared
+    (proportional de-vig) chance by ≥ 5.0 points; winner +
+    relegation markets; one bet per team per market per
+    season at the first firing capture; a capture with no
+    same-day simulator run takes no positions. Book names
+    resolve exactly, then via a frozen 7-pair alias table
+    from the two dated rosters (0 unmatched). **Grading
+    horizon in the spec, plainly: judged ONLY when the
+    season ends and the market settles**
+    (`proving/futures_settlements.json`, written by the
+    grading act that closes the season); until then the
+    record is an honest zero and the wallet does not move.
+    **Open positions (judged May 2027): Brighton & Hove
+    Albion @ 23.0, Brentford @ 126.0 (Premier League
+    winner), Barcelona @ 1.25 (La Liga winner).** The
+    scorer is merged in the harness, self-check, nightly
+    results card and the slip-50 intake validator (still
+    PASS — tonight's grading chain is whole). **(E)
+    STUDIES** — `round12_studies.py` → board field
+    `round12_studies`: model-vs-book title orders per
+    captured league; results-only tables from the graded
+    ledger's soccer (17 leagues with ≥ 3 games; no goal
+    columns exist for the old games, so no goal difference
+    — named, never reconstructed); the ledger↔outright
+    overlap honestly EMPTY today (the outright leagues
+    enter the graded record when slip 50 grades). **(F)
+    SITE (reflection law):** Proving gains **"The season —
+    the long game"** card after The record — the Premier
+    League's frozen 20-team table, the captured
+    season-winner prices with the book's chance and our
+    chance side by side (backed teams named), the
+    simulator's real-fixtures line ("played this season out
+    10000 times on the real remaining fixtures — all 259
+    games still to play are on file"), the relegation
+    not-offered line, the 2 open EPL positions in plain
+    words, and the La Liga summary line. LOOK-6 stamp
+    unchanged; money anchors byte-identical. **REAL-BROWSER
+    CHECK OWED (rounds 7–12):** the 390px overflow check now
+    also covers the Season card. **QUEUED WITH BLOCKERS:**
+    awards races (no verified source — no route was found
+    for player-of-the-season / golden-boot outrights in
+    this build's verified set); NBA futures (the Pinnacle
+    route pattern is proven for soccer only in this round;
+    basketball outrights are a named follow-up capture, not
+    attempted here); promotion markets (not served as
+    specials for Segunda today — checked directly at build:
+    the book's Spain - Segunda Division league serves ZERO
+    parentless specials, no outright market of any kind for
+    esp.2); season-long player races (no
+    verified source — same gate as awards). Slip 50 NOT
+    graded by this build — tonight's §1b act.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
