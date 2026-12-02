@@ -5,8 +5,44 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~2:50 PM Calgary (ROUND 14 LANDED —
-"The missing door": plain summary: the proving court finally
+Last updated: 2026-12-02, ~3:20 PM Calgary (ROUND 15 LANDED —
+"The price layer": plain summary: the programme learned to
+shop for the price, not just the pick. On the games the
+camera filmed but nobody bet, taking the best of the two
+prices we could already see would have added about +1.7% to
+the price on average — 74 games in the morning film, 70 more
+in a fresh afternoon check with both books re-read at the
+same moment; where those filmed games have finished, the
+best price would have paid $0.19 more per $100 bet on
+favourites and $3.00 more on the outsiders (a price study,
+not proof — the full record says so every time). One new
+tester, OPENER-VALUE (registry 90, betting 88): it grades
+our own opening prices against a second model's view and
+bets the model where the two disagree by enough; its first
+bets land the night slip 50 grades. Other eyes are now on
+file: an exchange's back prices on 21 games and two
+prediction markets' chances on 20 games sit in the price
+file as labelled witnesses — never counted as a price we
+took. Said plainly where things did NOT verify: eight more
+books sit behind one odds feed that served their full prices
+once this morning, then answered with empty prices every
+time we asked again (the machinery is built and waiting);
+the big exchange's own door answered 403, so a second
+exchange that did open holds the seat; boosted prices have
+no public list we can read and are written down as a plan,
+not a capture. One correction in the price file: it had
+quietly started counting 11 practice-ledger lines as price
+readings — fixed, ghost readings back to 118, and the file
+now also carries the 41 witness lines in their own labelled
+block. Site: Proving gains a Price layer card. Validation
+and site harness in §8 item 33; self-check PASS 7/7
+(observed 3:15 PM Calgary, after one published-board lag
+cycle — the standing transient). The real-browser 390px overflow
+check stays OWED for rounds 7–15. Slip 50 NOT graded by
+this build — tonight's §1b act. Full record: PROVING.md
+round-15 section + §8 item 33. Prior ~2:50 PM Calgary
+stamp: ROUND 14 LANDED — "The missing door": plain summary:
+the proving court finally
 has a way OUT at the top, not just a way down. A tester now
 graduates when it holds 100 or more priced bets on new games
 with both its real score and its careful score above zero
@@ -1581,6 +1617,19 @@ fixtures. FUTURES-VALUE holds 3 open positions (Brighton
 @ 23.0, Brentford @ 126.0, Barcelona @ 1.25), judged only
 when the seasons end in May 2027 — its record is an honest
 zero until then. Site: "The season — the long game" card on
+Proving. Slip 50 NOT graded by this build.
+
+ROUND 15 LANDED 2026-12-02 (~3:20 PM Calgary, §8 item 33):
+registry now **90 total candidates (88 betting kinds** — one
+new sealed candidate, OPENER-VALUE, the 89 asserted
+byte-identical; cap status under the item-25 ruling — fresh
+count 8, no displacement owed). The price layer: best-of-two
+shopping measured +1.67% (morning film, 74 fixtures) and
++1.72% (fresh same-moment pass, 70 fixtures) on unbet
+fixtures — a price study, not proof; 41 witness prices on
+file (exchange 21, prediction markets 20) in the closing
+file's own labelled witness block; odds boosts chartered
+(no public feed verified). Site: a Price layer card on
 Proving. Slip 50 NOT graded by this build.
 
 ## 5. Standing rules (do not break)
@@ -3366,6 +3415,84 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     7–14 (jsdom + the no-fixed-width assertion stand in).
     Slip 50 NOT graded by this build — tonight's §1b act.
     The Dec 3 draft NOT locked by this build.
+
+33. **ROUND 15 LANDED (2026-12-02, user standing approval —
+    "The price layer": best-of-books, lock timing,
+    OPENER-VALUE, odds boosts, the exchange witness, the
+    prediction-market witnesses).** Full method record:
+    PROVING.md round-15 section. Plain summary: (a)
+    **Routes**: verified live with served payloads — our
+    book (DraftKings via ESPN, re-read fresh 85/85), the
+    sharp book's guest API (70/85 fresh), Smarkets' public
+    API (the exchange), Polymarket's gamma API and Kalshi's
+    trade API (the prediction markets). Verified then
+    THROTTLED: the Action Network web/v2 scoreboard served
+    one full payload with eight books' moneylines at scout
+    time, then empty markets on every later attempt — the
+    capture machinery (`price_routes.py`) is built against
+    the served shape and takes the books the day the feed
+    serves at capture time; books are labelled by id, never
+    named by guess. Chartered with dead ends named: Betfair
+    readonly 403, SofaScore 403 challenge, The Odds API 401
+    (no key held), Kambi 429, ESPN core odds (serves only
+    DraftKings — our own book), OddsPortal (shell only).
+    (b) **The shopping study** (unbet fixtures, PRICE STUDY
+    never proof): arm 1 the morning film, best-of-2 over 74
+    fixtures — **+1.67% mean price uplift per side** (median
+    +0.43%); arm 2 the 3:03 PM same-moment pass, best-of-2
+    over 70 fixtures — **+1.72%** (median +0.74%). Sides
+    beating ours by > 25% are counted as suspected reference
+    mismatches and excluded (12 + 5, the round-6
+    discipline). Outcome arm on kept ghost finals (6 + 6):
+    best price added +0.19 return points on favourites,
+    +3.00 on outsiders. (c) **Lock timing** machinery +
+    first read: slip 49 (n=8) no moment stood out; slip 50
+    (n=33) the close was kindest most often (18 of 33, ties
+    counted) and the best moment beat the lock by 3.6% on
+    average; the block carries its two honest limits (ties;
+    receipts mixing two sources). (d) **OPENER-VALUE
+    REGISTERED** (registry 89 → 90, betting 87 → 88; the 89
+    asserted byte-identical; graveyard clear; no
+    displacement owed at fresh count 8): the desk's second
+    frozen model (margin walk for basketball, goals model
+    for soccer) against our own frozen opening prices,
+    betting the model's side at the recorded lock price
+    where the gap is ≥ 5 points; the opener input was
+    verified scorable first (slip 50's capture, 17
+    basketball games — the soccer arm is input-gated until
+    a capture carries soccer rows); judged per sport;
+    honest zero today, first fires the night slip 50
+    grades. Wired through every merge point (harness,
+    self-check, nightly card, intake, register checklist,
+    board pick chains, CLV lens) — the run-33 rule; the
+    intake validator passes with all 90 scorers. (e) **Odds
+    boosts CHARTERED**: no public boost feed verified (DK
+    API 403, the sharp book serves no promotions class,
+    OddsPortal shell, Action Network carries game odds not
+    boosts) and boosts are mostly account-personal anyway.
+    (f) **Witnesses**: 41 lines (Smarkets 21, Polymarket
+    11, Kalshi 9) over 21 fixtures, 12 of them slip games,
+    stored in the closing database's new separate `witness`
+    block — never mixed into locks, receipts or closes.
+    (g) **Closing-file correction**: the ghost count had
+    crept 118 → 129 because the broad ghost glob also reads
+    the round-14 training ledger (its lines embed film
+    prices); the closing DB now counts only true film
+    captures — ghost readings back to 118; the index stands
+    at 1,745 price observations + the witness block. Site:
+    Proving gains a **Price layer** card after Graduates
+    (shopping headline with both moments + the study label,
+    the per-$100 outcome line, the lock-timing read,
+    witness counts, the OPENER-VALUE line, the
+    not-verified lines). LOOK-6 stamp unchanged; money
+    anchors byte-identical. Validation (validate_round15)
+    26/26 and site harness 14/14; self-check PASS 7/7
+    (observed 3:15 PM Calgary, after one published_board
+    lag cycle — the standing transient). The
+    real-browser 390px overflow check stays OWED for
+    rounds 7–15 (jsdom + the no-fixed-width assertion stand
+    in). Slip 50 NOT graded by this build — tonight's §1b
+    act. The Dec 3 draft NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

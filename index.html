@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3020,6 +3020,42 @@ function graduatesHTML(PB){
       h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">'+esc(nameOf(r.id))+'</b> — '+esc(parts.join("; "))+'.'+'</p>';
     }
   }
+  return h+'</div>';
+}
+/* ---------- round-15: the price layer card (Proving) ----------
+   The price layer made visible: how much taking the best
+   price we could see would have added on the same picks (a
+   price study over filmed games we never bet — not proof),
+   the first read on when to lock, the witness prices on file
+   (the exchange + two prediction markets), and the honest
+   not-verified lines. All figures come straight from the
+   board's round-15 studies — nothing typed by hand. */
+function priceLayerHTML(PB){
+  const st=(PB&&PB.round15_studies)||null;
+  if(!st||!st.shopping) return "";
+  const sh=st.shopping||{};
+  const a1=sh.arm1_film||{}, a2=sh.arm2_live||{}, oc=sh.outcome_arm||{};
+  let h='<div class="card" style="margin-bottom:14px"><b>The price layer — shopping for the price, not just the pick</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">Every bet so far took the one price our own book offered. This round the programme learned to <b style="color:var(--ink)">look at other prices for the same games</b> — and to keep other eyes on file. First, what shopping around would have been worth, measured on games the camera filmed but nobody bet (a price study, not proof):</p>';
+  if(a1.mean_uplift_pct_all_sides!=null){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">This morning\u2019s film:</b> on '+num(a1.fixtures)+' games where both books were read at the same moment, the best price we could see beat our book\u2019s price by <b style="color:var(--ink)">'+num(a1.mean_uplift_pct_all_sides)+'%</b> on average — about $'+num(a1.mean_uplift_pct_all_sides)+' more paid out for every $100 won. A fresh check this afternoon, both books re-read at the same moment, found the same gap: <b style="color:var(--ink)">'+num(a2.mean_uplift_pct_all_sides)+'%</b> over '+num(a2.fixtures)+' games.</p>';
+  }
+  if(oc.fav&&oc.dog){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Where those filmed games have finished:</b> settling the same picks flat at the best price instead of ours would have paid <b style="color:var(--ink)">$'+num(oc.fav.return_points_added)+' more per $100 bet on favourites</b> and <b style="color:var(--ink)">$'+num(oc.dog.return_points_added)+' more per $100 bet on the outsiders</b> — '+num(oc.fav.bets)+' bets each, a handful, a price study and nothing more.</p>';
+  }
+  const t=st.lock_timing||{};
+  const t50=t.slip50||{}, t49=t.slip49||{};
+  if(t50.games){
+    const kc=(t50.kindest_moment_counts||{}).close||0;
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">When to lock:</b> on Slip 50\u2019s '+num(t50.games)+' games, the last price check before the game was the kindest moment most often ('+num(kc)+' of '+num(t50.games)+', ties counted); on Slip 49\u2019s '+num(t49.games||0)+' games no moment stood out. The kindest moment beat our lock price by '+num(t50.mean_best_minus_lock_pct)+'% on average on Slip 50 — an early read, not a rule yet.</p>';
+  }
+  const w=st.witnesses||{};
+  if(w.lines_on_file){
+    const bs=w.by_source||{};
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Other eyes on the price:</b> '+num(w.lines_on_file)+' witness prices are on file — an exchange\u2019s back prices on '+num(bs.smarkets_exchange||0)+' games, and two prediction markets\u2019 chances on '+num((bs.polymarket||0)+(bs.kalshi||0))+' games between them. Witnesses sit in the price file clearly labelled; a witness price never counts as a price we took.</p>';
+  }
+  h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">New tester — OPENER-VALUE:</b> it grades our own opening prices against a second model\u2019s view of the same game, and backs the model where the two disagree by enough. Its first bets land the night Slip 50 grades; the soccer half waits until an opening-price capture carries soccer games.</p>';
+  h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Not verified yet, said plainly:</b> eight more books sit behind one odds feed that served their full prices once this morning, then answered with empty prices every time we asked again — the machinery is built and waiting for it. The big exchange\u2019s own door answered 403, so the exchange seat above is a second exchange that did open. Boosted prices are not captured at all: no book we can read serves a public list of them, and most boosts are personal to an account anyway.</p>';
   return h+'</div>';
 }
 /* ---------- round-11: the record card (Proving) ----------
