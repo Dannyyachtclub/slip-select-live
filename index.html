@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look3-2026-12-02">
+<meta name="slip-makeover" content="look4-2026-12-02">
 <title>Slip Select — Live Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
@@ -13,7 +13,13 @@
      (art/banner.jpg, art/emblem.png), sport colours + sport chips on
      every game, full game detail on every slip, big charts (wallet
      area chart, sports donut on Home, wallet bar race, race to the
-     verdict, king win/loss split bars). Build stamp: LOOK-3. -->
+     verdict, king win/loss split bars). Build stamp: LOOK-3.
+     LOOK-4 (2026-12-02): "stadium night" facelift — glass cards on a
+     deep blue-green ground, new tunnel banner (art/banner4.jpg) on
+     Home and behind the kings, a today's-games ticker under the
+     status line, podium top-3 on the Board, a raised centre Today
+     button, and a glowing latest point on the wallet chart.
+     Build stamp: LOOK-4. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -434,7 +440,7 @@ footer{color:var(--dim);font-size:.88rem;margin-top:36px;text-align:center}
 }
 .brand-emblem{width:40px;height:40px;border-radius:11px;flex:0 0 auto;border:1px solid var(--line-soft);background:#10131a}
 .banner{position:relative;overflow:hidden}
-.banner::before{content:"";position:absolute;inset:0;background:url("art/banner.jpg") center 30%/cover no-repeat;opacity:.5}
+.banner::before{content:"";position:absolute;inset:0;background:url("art/banner4.jpg") center 30%/cover no-repeat;opacity:.5}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.25),rgba(6,8,15,.78) 78%)}
 .banner>*{position:relative;z-index:1}
 .bk{background:rgba(6,8,15,.55)}
@@ -442,7 +448,7 @@ footer{color:var(--dim);font-size:.88rem;margin-top:36px;text-align:center}
 @media(min-width:700px){.bk .ph{height:150px}}
 .buildstamp{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;
   letter-spacing:.1em;color:var(--volt-ink);background:var(--volt);text-transform:uppercase}
-.hero-wallet .hw-art{position:absolute;inset:0;background:url("art/banner.jpg") center 62%/cover no-repeat;opacity:.34}
+.hero-wallet .hw-art{position:absolute;inset:0;background:url("art/banner4.jpg") center 62%/cover no-repeat;opacity:.34}
 .hero-wallet .hw-shade{position:absolute;inset:0;background:linear-gradient(120deg,rgba(6,10,6,.88) 30%,rgba(6,10,6,.45) 75%)}
 .hero-wallet>*{position:relative;z-index:1}
 .hero-wallet .hw-emblem{position:absolute;right:14px;top:14px;width:54px;height:54px;border-radius:14px;opacity:.95;z-index:1;border:1px solid rgba(246,196,83,.4)}
@@ -493,10 +499,86 @@ details.gamesdet .inner{padding:0 14px 10px}
 .gamerow .gr-t{font-weight:800;font-size:.98rem;line-height:1.3}
 .gamerow .gr-s{color:var(--mut);font-size:.87rem;margin-top:2px}
 .emblem-foot{width:44px;height:44px;border-radius:12px;vertical-align:middle;margin-bottom:8px;border:1px solid var(--line-soft)}
+
+/* ================= LOOK-4 "stadium night" (2026-12-02) =================
+   A new ground — deep near-black blue-green — with glassy cards, a
+   subtle glow, bigger numbers and more air. Volt stays the accent,
+   gold stays for crowns and the Grand Pick. Same data, same numbers. */
+:root{
+  --bg:#030a08; --bg2:#061511;
+  --card:#0a1712; --card2:#0e2019; --inset:#05100c;
+  --line:#1e3a2f; --line-soft:#173528; --line-faint:#10241c;
+}
+body{background:
+  radial-gradient(900px 480px at 110% -10%,rgba(184,241,53,.10),transparent 55%),
+  radial-gradient(820px 520px at -15% 30%,rgba(61,220,151,.07),transparent 55%),
+  radial-gradient(760px 520px at 50% 118%,rgba(246,196,83,.05),transparent 60%),
+  var(--bg)}
+.topbar{background:rgba(3,10,8,.82);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid rgba(184,241,53,.14)}
+.card,.stat,.ticket,.statusline,.linebox,details.gamesdet{
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.014) 55%),var(--card);
+  border:1px solid rgba(184,241,53,.13);border-radius:22px;
+  box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05)}
+.card{padding:20px;margin-bottom:16px}
+.stat{border-radius:20px}
+.stat .v{font-size:1.7rem}
+.ticket{border-radius:22px}
+.ticket:not(.plain){border-color:rgba(246,196,83,.55)}
+.statusline{border-radius:16px}
+table{background:var(--card);border-color:rgba(184,241,53,.13);border-radius:18px}
+h2.sec{font-size:1.62rem}
+.buildstamp{box-shadow:0 0 16px rgba(184,241,53,.35)}
+.banner::before{opacity:.62}
+.ticker{border-radius:16px;background:rgba(3,10,8,.55);border-color:rgba(184,241,53,.14)}
+.hero-wallet{border-radius:26px;padding:24px;border:1px solid rgba(184,241,53,.35);
+  box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 44px rgba(184,241,53,.07),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero-wallet .hw-art{opacity:.5}
+.hero-wallet .hw-shade{background:linear-gradient(120deg,rgba(3,10,8,.92) 26%,rgba(3,10,8,.55) 72%)}
+.hero-num{font-size:3.9rem;text-shadow:0 0 34px rgba(184,241,53,.25)}
+.bankchart{filter:drop-shadow(0 0 16px rgba(184,241,53,.05))}
+/* today's games ticker (Home, under the status line) */
+.gticker{overflow:hidden;border:1px solid rgba(184,241,53,.16);border-radius:16px;background:rgba(3,10,8,.55);
+  margin-top:10px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.gticker-track{display:inline-flex;align-items:center;white-space:nowrap;padding:8px 0;width:max-content;
+  animation:gscroll 90s linear infinite;will-change:transform}
+.gticker.paused .gticker-track{animation-play-state:paused}
+@keyframes gscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gt-item{display:inline-flex;align-items:center;gap:7px;padding:0 4px;font-size:.9rem}
+.gt-lg{color:var(--dim);font-size:.78rem;font-weight:700;letter-spacing:.05em}
+.gt-gm{font-weight:700}
+.gt-tm{color:var(--volt);font-weight:700}
+.gt-dot{color:var(--volt);padding:0 8px}
+/* glass bottom nav + raised centre Today button */
+.botnav{background:rgba(3,10,8,.78);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-top:1px solid rgba(184,241,53,.16)}
+.navbtn.nav-today{background:linear-gradient(180deg,var(--volt),var(--volt-deep));color:var(--volt-ink);
+  border-radius:20px;margin:-16px 7px 7px;min-height:60px;justify-content:center;
+  box-shadow:0 12px 26px rgba(184,241,53,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.navbtn.nav-today[aria-selected="true"]{color:var(--volt-ink)}
+.navbtn.nav-today[aria-selected="true"]::before{display:none}
+/* podium top-3 on the Board (DOM order stays 1-2-3; wide screens
+   place 1st in the middle, taller) */
+.podium{display:grid;gap:12px;margin-bottom:16px}
+.pod-slot .lb-card{margin-bottom:0}
+.pod-1 .lb-card{box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 34px rgba(246,196,83,.13)}
+.pod-1 .lb-bal .v{font-size:1.95rem}
+@media(min-width:700px){
+  .podium{grid-template-columns:1fr 1.2fr 1fr;align-items:end}
+  .pod-1{grid-column:2;grid-row:1}
+  .pod-2{grid-column:1;grid-row:1}
+  .pod-3{grid-column:3;grid-row:1}
+  .pod-1 .lb-card{padding-top:22px;padding-bottom:22px}
+}
+/* proving race lanes: rounded gradient bars with a soft glow */
+.race-track{height:20px;background:rgba(0,0,0,.38);border-color:rgba(184,241,53,.12)}
+.race-fill{border-radius:99px}
+.race-fill.p{background:linear-gradient(90deg,#14532d,#3ddc97 60%,#b8f135);box-shadow:0 0 14px rgba(61,220,151,.35)}
+.race-fill.n{background:linear-gradient(90deg,#ff6b7a,#8c3434)}
+.vrace-track{background:rgba(0,0,0,.38)}
+.vrace-fill{box-shadow:0 0 12px rgba(184,241,53,.3)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#06080f">
+<meta name="theme-color" content="#030a08">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -523,7 +605,7 @@ details.gamesdet .inner{padding:0 14px 10px}
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
   <button class="navbtn" data-navbtn="overview" aria-selected="true" onclick="showTab('overview')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
   <button class="navbtn" data-navbtn="leaderboard" aria-selected="false" onclick="showTab('leaderboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/><path d="M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z"/></svg>Board</button>
-  <button class="navbtn" data-navbtn="today" aria-selected="false" onclick="showTab('today')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>Today</button>
+  <button class="navbtn nav-today" data-navbtn="today" aria-selected="false" onclick="showTab('today')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>Today</button>
   <button class="navbtn" data-navbtn="proving" aria-selected="false" onclick="showTab('proving')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 18a2.4 2.4 0 0 0 2.1 3.5h10.2a2.4 2.4 0 0 0 2.1-3.5L14 8.5V3"/><path d="M7.5 15h9"/></svg>Proving</button>
   <button class="navbtn" data-navbtn="more" aria-selected="false" onclick="showTab('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
 </div></nav>
@@ -1246,10 +1328,26 @@ function statusLineHTML(){
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
       :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' · checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 2 · LOOK-3</span>'
+    +'<span class="buildstamp">New look · Dec 2 · LOOK-4</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
+}
+/* LOOK-4: today's games ticker — the hero slip's games, straight
+   from the feed (sport tag, league, both teams, Calgary start time),
+   gliding under the status line. Tap it to pause the scroll. */
+function gamesTickerHTML(){
+  const slip=(S.hero&&(S.slips||[]).find(x=>x.number===S.hero.slip))||null;
+  if(!slip||!slip.games_list||!slip.games_list.length) return "";
+  const games=slip.games_list.slice().sort((a,b)=>String(a.tip_at||"").localeCompare(String(b.tip_at||"")));
+  const items=games.map(g=>{
+    const t=g.tip_at?ccTime(g.tip_at):(g.time||"");
+    return '<span class="gt-item">'+sportChip(g.sport)+(g.league?' <span class="gt-lg">'+esc(g.league)+'</span>':"")
+      +' <span class="gt-gm">'+esc(g.game||"")+'</span>'
+      +(t?' <span class="gt-tm num">'+esc(t)+' Calgary</span>':"")+'</span>';
+  }).join('<span class="gt-dot">\u2022</span>');
+  const half=items+'<span class="gt-dot">\u2022</span>';
+  return '<div class="gticker" role="button" aria-label="Today\u2019s games \u2014 tap to pause the scroll" title="Tap to pause" onclick="this.classList.toggle(\'paused\')"><div class="gticker-track" style="animation-duration:'+Math.max(30,games.length*3.5)+'s">'+half+half+'</div></div>';
 }
 function heroWalletHTML(){
   const b=S.bankroll||{};
@@ -2063,6 +2161,8 @@ function bankrollChartHTML(){
     +'<path class="bc-line" pathLength="1" d="'+dAttr+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
     +'<circle class="bc-dot" cx="'+X(maxI).toFixed(1)+'" cy="'+Y(pts[maxI]).toFixed(1)+'" r="3.5" fill="#aeb8cc"/>'
     +'<circle class="bc-dot" cx="'+X(minI).toFixed(1)+'" cy="'+Y(pts[minI]).toFixed(1)+'" r="3.5" fill="#aeb8cc"/>'
+    +'<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="11" fill="'+col+'" opacity=".16"/>'
+    +'<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="7" fill="'+col+'" opacity=".24"/>'
     +'<circle class="bc-dot" cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="4.5" fill="'+col+'"/>'
     +'<text class="bc-dot" x="'+(W-PR)+'" y="'+Math.max(13,Y(last)-10).toFixed(1)+'" fill="'+col+'" font-size="15" font-weight="800" text-anchor="end">'+esc(usd(last))+'</text>'
     +'<text x="'+(W-PR)+'" y="'+Math.max(12,Y(pts[maxI])-8).toFixed(1)+'" fill="#aeb8cc" font-size="11" text-anchor="end">High '+esc(usd(pts[maxI]))+'</text>'
@@ -2248,7 +2348,16 @@ function leaderboardHTML(){
     +'<p class="sec-sub">Every wallet started at $100.00 and bets a flat $5.00 a game. Ranked by how much money is in the wallet. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear on this board.</p>';
   h+='<h3 style="margin:18px 0 10px">In play — ranked</h3>';
   if(!rows.length) h+='<div class="card"><div class="mut">No wallet has a graded game yet.</div></div>';
-  rows.forEach(function(r,i){ h+=lbRowHTML(r,i,70); });
+  if(rows.length>=3){
+    h+='<div class="podium">'
+      +'<div class="pod-slot pod-1">'+lbRowHTML(rows[0],0,70)+'</div>'
+      +'<div class="pod-slot pod-2">'+lbRowHTML(rows[1],1,70)+'</div>'
+      +'<div class="pod-slot pod-3">'+lbRowHTML(rows[2],2,70)+'</div>'
+      +'</div>';
+    rows.slice(3).forEach(function(r,i){ h+=lbRowHTML(r,i+3,70); });
+  }else{
+    rows.forEach(function(r,i){ h+=lbRowHTML(r,i,70); });
+  }
   if(start.length){
     h+='<h3 style="margin:20px 0 10px">At the start line — practice-money wallets</h3>'
       +'<p class="sec-sub" style="margin-top:0">Ideas being tested wait here at $100.00 with no new games yet. The moment an idea\u2019s first new games are graded, it joins the ranked board above by wallet size.</p>';
@@ -2448,7 +2557,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -2460,7 +2569,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())

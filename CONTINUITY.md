@@ -413,6 +413,34 @@ a live dashboard (PWA) the user follows on mobile.
   section, exactly 40 sport chips on Today's Slip and on Live Slate,
   jargon blocklist clean. Pages verified serving the LOOK-3 stamp and
   art/banner.jpg (HTTP 200). `index_prev.html` untouched.
+  **2026-12-02 (LOOK-4 "stadium night" facelift, user voice-call request
+  "You can do a website facelift yet?"):** plain summary: the site got a
+  new face again — a dark stadium-tunnel look with glassy cards, and
+  today's games now scroll across the home screen. New identity: deep
+  near-black blue-green ground, glass cards (soft borders, subtle glow,
+  rounded-2xl), volt accent and gold crowns unchanged, bigger bolder
+  numbers, more air. New art `art/banner4.jpg` (floodlit stadium tunnel
+  at night, volt-green spill, subtle gold crown in the glare) now sits
+  behind the Home wallet card and the kings banner; banner.jpg/emblem.png
+  stay in the repo. Home gains a **today's-games ticker** under the
+  status line: the hero slip's games in start order with sport chip,
+  league, both teams and Calgary start time, feed data only, tap to
+  pause, killed by prefers-reduced-motion like all page motion. The
+  wallet chart's latest point gained a glow halo. Bottom nav is glassy
+  with a **raised centre Today button** (volt pill). The Board's top 3
+  are now a **podium** (DOM order stays 1-2-3; wide screens place 1st
+  centre and taller, crown intact — tonight's podium: Totals Gap and
+  Totals Extreme Fade at $118.07, Anti Portfolio $116.85; the desk is
+  4th at $98.72). Proving race lanes got rounded gradient bars with a
+  soft glow. Presentation only — every number, anchor and gate value
+  byte-identical; sport chips on the Top Confidence tickets (the LOOK-3
+  fix) verified un-regressed. Build stamp now reads "New look · Dec 2 ·
+  LOOK-4" (meta `look4-2026-12-02`). Verified by a fresh node/jsdom
+  harness executing the page's own scripts against the real status.json:
+  53/53 across the Era 2 branch, the legacy branch, and both sick
+  variants (self-check banner and System-paused state appear only when
+  they should); jargon blocklist clean; ticker renders all 40 slip-50
+  games (×2 for the loop). `index_prev.html` untouched.
 - **Round-3 walk-away build (2026-12-02 night, user "Implement all" on
   the 30-item one-time-build list):** the site and board now check
   themselves. A nightly-style **self-checker**
