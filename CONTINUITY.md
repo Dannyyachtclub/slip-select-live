@@ -5,7 +5,31 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 5:09 AM Calgary (improvement loop run 27 —
+Last updated: 2026-12-02, 5:56 AM Calgary (improvement loop run 28 —
+FINAL-SCORE SPLITS REQUIRED AT GRADING + A GRADING CRASH FIXED
+BEFORE SLIP 50 (§8 item 19 #13): plain summary: tonight's grading
+can no longer lose each game's home/away score split, and the
+grading tool no longer crashes on the newest ideas. Named metric
+(§8 item 20): per-team final-score coverage in a consumable
+scores extension — fresh games 0/48 → slip 49's 8/8 emitted as
+proving/slip49_scores_extension.csv from its recorded scores file,
+and slip 50's intake now REFUSES any append without a validated
+home_pts/away_pts split for all 40 games (split must sum to the
+actual total and imply the supplied winner; a missing total is
+derived from the scores), writing proving/slip50_scores_extension
+.csv on append — this unblocks the margin-Elo model hypothesis,
+whose only named blocker was this field. Found + fixed the same
+run: intake_slip50.py --validate/--append crashed with KeyError
+'meta_follower' — its scorer-execution path never performed the
+round-2 lazy SCORERS merge the harness's run() does, so slip-50
+grading would have crashed since the round-2 registration; the
+merge is now identical in the intake and --validate PASSES again
+(all 37 candidates execute). Refusal tests: no-scores and
+inconsistent-score appends both refused, ledger byte-identical
+(616 rows). Self-check after: PASS on all 7 items. Slip 50 grading
+stays the next §1b act once its Dec 2 games are final — its
+results file must now carry "scores" alongside winners/totals.
+Prior 5:09 AM: run 27 —
 GHOST CAPTURE BUILT + FIRST PASS LIVE (§8 item 20): the system now
 records prices for the whole day's fixture board, not just the
 games on our slips — plain summary: we started filming every game
@@ -1565,7 +1589,14 @@ court_state.json. Rolling-double goal recorded in §1/§4.
       must carry per-team FINAL SCORES (actual_total_points exists;
       the split into home/away scores does not). No live model change
       on fitted evidence — promotion is a court act after a forward
-      calibration win.
+      calibration win. **BLOCKER REMOVED 2026-12-02 (run 28):**
+      intake_slip50.py now requires + cross-validates a per-team
+      score split at append and writes
+      proving/slip50_scores_extension.csv; slip 49's split was
+      emitted as proving/slip49_scores_extension.csv (8/8, from its
+      recorded scores file). Remaining: build the margin-Elo shadow
+      scorer itself and run it on forward games only once slip 50
+      grades (48 fresh games with splits).
     - **#16 pace-adjusted totals** — needs per-team pace and
       defensive-rating fields frozen at lock. Specified capture:
       pace (possessions/48) + def_rating for both teams, from the
