@@ -808,6 +808,59 @@ function weatherLatelyHTML(PB){
   const chips=wh.history.map(function(e){ return '<span class="cc-chip">'+esc(short[e.tag]||e.tag||"")+'</span>'; }).join(" ");
   return '<div class="card" style="margin-bottom:10px"><b>Weather lately</b> <span class="mut">— what kind of games have been winning lately, one tag per graded game, oldest first. Dog weather means the underdogs have been winning; favourite weather means the favourites have.</span><div class="cc-chips" style="margin-top:6px">'+chips+'</div></div>';
 }
+/* ---------- our prices: we grade ourselves as a book (round-7) ----------
+   From the board's round-7 studies: the three-way guessing race
+   (our own model vs our book vs the sharp book), the shadow
+   bookmaker (the kings betting into OUR prices), the book's
+   built-in cut by league, and the mistake file count. Everything
+   here is practice games unless it says otherwise — the race is
+   scored on the games all three prices exist for, and the page
+   says how many that is. Missing studies = the section renders
+   nothing, never a guess. */
+function ourPricesHTML(PB){
+  const R=PB&&PB.round7_studies;
+  if(!R) return "";
+  let h='<h3 class="sec" style="font-size:1.15rem;margin-top:22px">Our Prices — we grade ourselves as a book now</h3><p class="sec-sub">New this round: the desk also writes its OWN prices for games (from its frozen model, no cut added), so it can be graded as a bookmaker, not just as a bettor.</p>';
+  const race=R.our_opener_race;
+  if(race&&race.legs){
+    const names={us:"Us (our own model)",book:"Our book",sharp:"The sharp book"};
+    let bars="";
+    for(const k of ["us","book","sharp"]){
+      const leg=race.legs[k]||{};
+      if(typeof leg.guess_score_on_joint!=="number") continue;
+      const w=Math.max(4,Math.round((1-leg.guess_score_on_joint)*100));
+      bars+='<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:.88rem"><span>'+names[k]+'</span><b class="num">guess score '+num(leg.guess_score_on_joint)+'</b></div><div class="cc-bar"><div class="cc-fill" style="width:'+w+'%"></div></div></div>';
+    }
+    h+='<div class="card" style="margin-bottom:14px"><b>Who guesses best?</b><p class="mut" style="font-size:.9rem;margin:6px 0">On the '+num(race.joint_games||0)+' practice games where all three prices exist, whose chance for the favourite landed closest to what actually happened? Lower guess score is better. Our own model has only covered '+num((race.legs.us||{}).games_covered_overall||0)+' games so far, the book '+num((race.legs.book||{}).games_covered_overall||0)+', the sharp book '+num((race.legs.sharp||{}).games_covered_overall||0)+' — small numbers, early days.</p>'+bars+'</div>';
+  }
+  const sb=R.shadow_bookmaker;
+  if(sb&&sb.kings){
+    const disp={legacy:"Legacy",regime:"Regime",quantum:"Quantum",selector:"Selector",vanguard:"Vanguard"};
+    let lines="";
+    for(const k of Object.keys(sb.kings)){
+      const g=sb.kings[k];
+      if(!g.fires_into_us) continue;
+      const took=g.our_pnl_m<0;
+      lines+='<p class="mut" style="font-size:.9rem;margin:5px 0">'+(disp[k]||k)+': '+(took?('would have <b style="color:var(--ink)">taken '+m(-g.our_pnl_m)+' from us</b>'):('would have <b style="color:var(--ink)">paid us '+m(g.our_pnl_m)+'</b>'))+' over '+num(g.fires_into_us)+' bets at our prices</p>';
+    }
+    if(lines) h+='<div class="card" style="margin-bottom:14px"><b>If the kings bet with us as their book</b><p class="mut" style="font-size:.9rem;margin:6px 0">On practice games, we set the prices and the five kings bet into them. A king who takes money from us at our own fair prices is reading games better than our model does.</p>'+lines+'</div>';
+  }
+  const tax=R.margin_tax_map;
+  if(tax&&tax.by_league&&tax.by_league.length){
+    let bars="";
+    const top=tax.by_league.slice().sort(function(a,b){return b.games-a.games;}).slice(0,8);
+    for(const lg of top){
+      const w=Math.min(100,Math.round(lg.mean_cut_pct*8));
+      bars+='<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:.88rem"><span>'+esc(lg.league)+' ('+esc(lg.sport)+')</span><b class="num">cut '+num(lg.mean_cut_pct)+'%</b></div><div class="cc-bar"><div class="cc-fill" style="width:'+w+'%"></div></div></div>';
+    }
+    h+='<div class="card" style="margin-bottom:14px"><b>The book\u2019s built-in cut, by league</b><p class="mut" style="font-size:.9rem;margin:6px 0">Book prices always add up to more than 100% — the extra is the book\u2019s built-in edge, and it changes by league. The pricier the cut, the harder a league is to beat.</p>'+bars+'</div>';
+  }
+  const ef=R.bookmaker_error_file;
+  if(ef&&typeof ef.cases==="number"){
+    h+='<div class="card" style="margin-bottom:14px"><b>Bookmaker mistakes on file: '+num(ef.cases)+'</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">A mistake is a game where our book\u2019s price stood alone — better than both the sharp book and the prediction market by 5% or more. Each one becomes a named case the idea engine learns from. None found yet on the graded record: where both witnesses are recorded, our book has never stood that far alone.</p></div>';
+  }
+  return h;
+}
 function provingHTML(){
   const PB_LIVE=(typeof S!=="undefined" && S && S.proving && S.proving.candidates && S.proving.candidates.length)?true:false;
   const PB=PB_LIVE?S.proving:PROVING;
@@ -818,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -867,6 +920,13 @@ function provingHTML(){
       +'<p style="font-size:.85rem;font-weight:700;margin:4px 0 0">Next step: '+esc(mile)+'</p>'
       +'<p class="mut" style="font-size:.85rem">Real score: '+num(fr.W||0)+' won – '+num(fr.L||0)+' lost · profit/loss '+m(fr.pnl_m)+' · '+(fr.roi_pct==null?'profit % — no new games graded yet':('profit % '+num(fr.roi_pct)+'% ('+roiNote(fr.roi_pct)+')'))+extra+'</p>'
       +(typeof c.shrunk_roi_pct==="number"?'<p class="mut" style="font-size:.85rem">Careful score: <b class="num" style="color:var(--ink)">profit % '+num(c.shrunk_roi_pct)+'%</b> — its real profit % pulled toward zero for its small sample. This page ranks by this number.</p>':"")
+      /* Round-7 #3/#5/#12: the lay record (the other side of
+         every bet), what the book's built-in cut cost this idea,
+         and the two-ways-of-reading warning. All display-only
+         board fields; absent = the line simply doesn't render. */
+      +(typeof c.lay_roi_pct==="number"?'<p class="mut" style="font-size:.85rem">The other side every time: if you had bet <b class="num" style="color:var(--ink)">against</b> every one of its bets at the same prices, profit % '+num(c.lay_roi_pct)+'% ('+roiNote(c.lay_roi_pct)+').</p>':"")
+      +(c.margin_paid&&typeof c.margin_paid.margin_paid_m==="number"?'<p class="mut" style="font-size:.85rem">The book\u2019s built-in cut on its games averaged '+num(c.margin_paid.mean_overround_pct)+'% — with no cut at all its score would be '+m(c.margin_paid.pnl_after_margin_m)+' instead (the cut cost '+m(c.margin_paid.margin_paid_m)+').</p>':"")
+      +(c.shin_sign_flip?'<p class="mut" style="font-size:.85rem"><b style="color:var(--ink)">Two readings disagree:</b> worked out a second way, this idea\u2019s practice profit flips sign — treat its practice numbers with extra care.</p>':"")
       +(c.kill_line_plain?'<p class="mut" style="font-size:.85rem">Retirement rule: '+esc(c.kill_line_plain)+'</p>':"")
       +'<p class="mut" style="font-size:.85rem">Practice-money wallet <span class="num" style="color:var(--ink);font-weight:800">'+usd(walletOf(fr.pnl_m))+'</span> — started at $100.00, $5.00 a bet, no real money</p>'
       +(badges?'<div class="cc-badges">'+badges+'</div>':'')

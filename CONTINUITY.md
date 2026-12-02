@@ -5,28 +5,46 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:10 AM Calgary (improvement loop
-run 33 — SLIP-50 GRADING CRASH FOUND + FIXED BEFORE TONIGHT'S
-GRADING: plain summary: the tool that grades tonight's 40-game
-slip would have crashed on the newer idea batches — it only
-loaded the round-2 scorers while the scoring tool loads rounds
-2/4/5/6 — so we made it load them identically, and the dry run
-passes again. Named metric (§8 item 20): slip-50 intake
-validation — CRASH (KeyError 'anti_portfolio_2', a round-4 kind;
-the --append path calls the same validate(), so grading itself
-was blocked) → VALIDATION PASS (all 75 registered candidates:
-71 scorers execute end-to-end + 4 king stacks checked separately;
-locked picks reproduce; ledger byte-identical at 616 rows).
-Round 6 landed mid-run (registry 66 → 75): the fix was extended
-to merge round6_scorers in the same run, the board was
-regenerated to 75 candidates (new first reads on slip 49,
-direction only: ML-SHADOW-2 2-6 −63.02%, WEIGHTED-COIN 3-5
-−40.02%, the other seven zero), and self-check returned to PASS
-on all 7 items after the bridge published the 75-board
-(11:06 AM). Corrections entry added same-day (rule 10). No kill
-(≥60 priced), no challenger (≥100 priced). Slip 50 grading
-stays tonight's §1b act once its Dec 2 games are final — its
-results file must carry winners + totals + scores.
+Last updated: 2026-12-02, ~11:25 AM Calgary (ROUND 7 LANDED —
+"Be the book": plain summary: the desk now writes its OWN
+prices and grades itself as a bookmaker, not just a bettor.
+The overseer first ruled on the tester-budget breach (the
+60-cap displaces only a tester with ≥ 60 fresh priced games,
+or 0 fires in ≥ 200 fresh games; kings, FORWARD-1 and small
+samples are protected; no displacement owed today — §8
+item 25). Registry 75 → 82 candidates (7 market-structure
+testers: COHERENCE, FOLLOW-THE-BOOK, EXTREME-MOVE-FOLLOW,
+LONELY-PRICE, ANTI-BOOK, PRICE-RECENCY-FADE, DRAW-VALUE —
+all at honest zeros on the fresh 8; betting count 80, above
+the cap lawfully under the ruling). Board gains the lay
+record (the other side of every bet) and the margin-paid
+figure per candidate; the our-opener race on the practice
+games puts us first on the 8 games all three prices share
+(guess scores: us 0.2622, sharp 0.3129, book 0.3154); the
+shadow bookmaker shows every king picking us off at our own
+fair prices (Quantum worst, −$35.80 over 27 bets, mostly
+badminton). One correction, recorded in PROVING.md: the
+lonely-price census claimed during design (4 practice fires)
+does not reproduce — the sealed rule fires 0 on the 616;
+the prediction market is the binding witness. Site: a new
+"Our Prices" section on Proving (guessing race, kings-vs-us
+card, built-in cut by league, mistake-file count) + lay and
+cut lines on every candidate card, LOOK-6 stamp unchanged;
+jsdom harness 46/46, money anchors byte-identical. The
+real-browser 390px overflow check is OWED — this build ran
+in an environment with no live browser; the overseer's next
+browser pass must verify the Proving tab at phone width
+before the round is called fully landed (§8 item 25).
+Validation 44/44, self-check PASS on all 7 items incl. the
+liar test. Slip 50 NOT graded by this build — tonight's
+§1b act. Full record: PROVING.md round-7 section + §8
+item 25.
+Prior ~11:10 AM Calgary stamp: improvement loop run 33 —
+slip-50 grading crash found + fixed before tonight's grading
+(the intake validator only loaded round-2 scorers; made to
+load rounds 2/4/5/6 identically; dry run passes; all 75
+candidates validate; ledger byte-identical at 616 rows;
+self-check PASS after the bridge published the 75-board).
 Prior ~11:06 AM Calgary stamp: ROUND 6 LANDED —
 registry 66 → 75 candidates, tennis firehose live, per-sport
 crown machinery + selection lab on the board, drought law +
@@ -1280,6 +1298,28 @@ rule 10).**
   unbuilt round-4 remainder is §8 item 22, each with its named
   blocker.
 
+**Round-7 record (2026-12-02, §8 item 25):** the proving court
+now holds **82 registered candidates** (75 → 82; 80 of them place
+flat paper bets, above the round-5 tester cap of 60 — lawful
+under the overseer displacement ruling recorded FIRST in §8
+item 25: no candidate qualifies for displacement at a fresh
+count of 8, so none was owed or made). Settled truth is
+unchanged by the round: 19-25, −243.53 units on 920 (−$48.71 on
+$184.00); the fresh graded count is still **8** (slip 50 grades
+tonight through the improvement loop, not through this build).
+All seven round-7 testers read an honest zero on the fresh 8.
+The round's fitted first reads (practice games, never proof):
+the our-opener race's joint subset is 8 games (us 0.2622 beats
+sharp 0.3129 and book 0.3154 on guess score); the shadow
+bookmaker's worst king is Quantum (−178.98m at our fair prices,
+badminton −196.47m of it); FORWARD-1's lay record on the fresh
+8 is +42.85% and its margin paid 7.37m at a 4.17% mean cut; the
+Shin lens flips NO model-gap candidate's sign (SELECT-GAP10:
++87.80% plain → +12.93% Shin). Steam anatomy, closing auction
+and overtime risk are NOT_MEASURABLE with reasons stated;
+the bookmaker error file holds 0 cases. Full record:
+PROVING.md round-7 section.
+
 **Round-6 record (2026-12-02, §8 item 24):** the proving court
 now holds **75 registered candidates** (66 → 75; 73 of them place
 flat paper bets, against the round-5 tester cap of 60 — the
@@ -2305,7 +2345,45 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     arm). The cap binds future registrations only when a
     qualifying tester exists to displace; until then the
     registered count may sit above 60, recorded openly, never
-    silently. (Round-7 build record follows in this item.)
+    silently.
+    **ROUND 7 LANDED under the ruling (2026-12-02, same day):**
+    registry 75 → 82 (7 market-structure testers registered by
+    register_round7.py, originals byte-identical, seals
+    verify); betting count 80 — above the cap, lawful under
+    this ruling, no displacement owed or made. Board gains
+    lay_roi_pct + margin_paid per candidate and the round-7
+    studies (our-opener race, shadow bookmaker, margin tax
+    map, steam anatomy, closing auction, Shin lens, error
+    file, home shading, overtime risk, our-price signal,
+    fingerprinting — verdicts in PROVING.md's round-7
+    section). Builder note §9: our-opener capture at lock
+    from slip 51, the would_we_lay_it pre-lock sanity gate,
+    liquidity tiers, margin steering, and the frozen capture
+    fields (spread trio, receipt tip_utc, overtime flag).
+    Ghost replay batch mode landed (ghost_replay_batch.json).
+    Site: "Our Prices" section + lay/cut lines on candidate
+    cards, LOOK-6 stamp unchanged; jsdom harness 46/46, money
+    anchors byte-identical; validation 44/44; self-check PASS
+    7/7 incl. the liar test. **OWED: the real-browser render
+    check at ~390px on the Proving tab** (this build ran with
+    no live browser available — the VM's Chromium is gated by
+    the Hatch browser policy). The overseer's next browser
+    pass must load the page, open Proving at phone width, and
+    confirm zero horizontal overflow + the Our Prices section
+    visible, and record the result here; until then the round
+    is landed-but-uneyeballed, stated openly.
+    **RED-TEAM DRILL — CHARTERED (round-7 #26, 2026-12-02):**
+    once a quarter, a scheduled overseer act runs a red-team
+    drill against the proving court: plant a tampered spec, a
+    fake graded game, a doctored board figure and a stale
+    price in a SCRATCH copy of the programme, and verify the
+    seals, the self-checker's liar test, the corrections
+    machinery and the dead-man's brake each catch their plant.
+    The drill is chartered here and the FIRST DRILL IS QUEUED
+    as its own scheduled act — it is NOT run by the round-7
+    build, and no drill result exists yet. A drill that finds
+    a plant uncaught is a defect under the §5 protocol, fixed
+    before the next slip ships.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
