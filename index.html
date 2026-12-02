@@ -653,10 +653,18 @@ h3{font-family:var(--cond);letter-spacing:.03em}
   padding:14px 6px;border-right:2px dashed rgba(184,241,53,.3);background:rgba(0,0,0,.25)}
 .wp-stub .wp-w{font-size:.58rem;font-weight:900;letter-spacing:.16em;color:var(--dim)}
 .wpass .lb-main{padding:14px 4px 14px 14px}
-.wpass .lb-bal{padding:14px 16px 14px 8px;display:flex;flex-direction:column;justify-content:center;min-width:142px}
+.wpass .lb-bal{padding:14px 16px 14px 8px;display:flex;flex-direction:column;justify-content:center;flex:0 1 300px;min-width:0}
 .wpass .lb-bal .v{font-size:1.7rem}
 .medal{border-radius:10px}
-@media(max-width:560px){.wpass .lb-bal{min-width:120px}.wpass .lb-bal .v{font-size:1.38rem}.wp-stub{flex-basis:60px}}
+@media(max-width:560px){.wp-stub{flex-basis:60px}
+  /* phone: the balance block becomes a full-width stub strip under the
+     name/stats row — as a side column it sized to its longest label
+     (~320px), crushed the middle column and pushed the balance,
+     profit/loss and fill bar off the right edge of the card. */
+  .wpass{flex-wrap:wrap}
+  .wpass .lb-main{flex:1 1 0;min-width:0}
+  .wpass .lb-bal{flex:1 1 100%;min-width:0;text-align:left;border-top:2px dashed rgba(184,241,53,.3);padding:12px 16px 14px}
+  .wpass .lb-bal .v{font-size:1.6rem}}
 /* mini wallet passes (the wallets section on Home) */
 .wp-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
 @media(min-width:700px){.wp-grid{grid-template-columns:1fr 1fr}}
