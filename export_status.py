@@ -923,7 +923,18 @@ def parse_game_detail(number, bet_gids=()):
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports"
 SOCCER_SLUGS = [
     ("BRAZIL", "bra.1"), ("CHAMPIONS LEAGUE", "uefa.champions"),
-    ("EUROPA LEAGUE", "uefa.europa"), ("PREMIER LEAGUE", "eng.1"),
+    ("EUROPA LEAGUE", "uefa.europa"),
+    # Cup competitions (round-10 fix, 2026-12-02): these slugs are
+    # the halftime capture's verified ESPN board paths
+    # (data_core/halftime_capture.py SOCCER_PATH — the map that
+    # read S50-02/03's half-time scores live). Without them the
+    # overlay never attached to cup games at all: the war room
+    # read DFB Pokal / Copa del Rey games as "not started" while
+    # their game cards already showed the frozen half-time block.
+    ("DFB POKAL", "ger.dfb_pokal"),
+    ("COPA DEL REY", "esp.copa_del_rey"),
+    ("COPPA ITALIA", "ita.coppa_italia"),
+    ("PREMIER LEAGUE", "eng.1"),
     ("CHAMPIONSHIP", "eng.2"), ("LA LIGA", "esp.1"),
     ("BUNDESLIGA", "ger.1"), ("SERIE A", "ita.1"), ("LIGUE 1", "fra.1"),
     ("EREDIVISIE", "ned.1"), ("PRIMEIRA", "por.1"), ("LIGA MX", "mex.1"),

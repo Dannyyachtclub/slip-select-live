@@ -5,8 +5,32 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~12:57 PM Calgary (improvement loop
-run 34 — REAL-BROWSER CHECK for rounds 7+8+9, PARTIAL: a real
+Last updated: 2026-12-02, ~2:05 PM Calgary (ROUND 10 LANDED —
+"The portfolio era": plain summary: the testers now also bet
+as ONE TEAM — a $100 paper wallet that shares its money across
+the testers with the best careful scores, rebalanced every
+slip, no family of ideas allowed more than half the money.
+One new sealed tester (registry 87 → 88, betting 85 → 86):
+PORTFOLIO-TOP3, which holds the bets of the three best
+careful-score testers each slip — an honest zero today,
+because on the first fresh slip nobody yet had the 10 earlier
+bets its rules require. The four-ways money-spreading study
+and the portfolio bad-month simulator are wired and honestly
+waiting. The portfolio law is written (§5 rule 15). Site:
+Proving gains the Portfolio card, and the war-room lag run 34
+caught is FIXED — the cause was the exporter's league map
+missing the cup competitions (DFB Pokal / Copa del Rey games
+could never get a live score read), now mapped, plus a
+half-time fallback so the war room and the game cards can
+never disagree again; the "lay" wording question is settled
+(plain words stay, §8 item 28). Validation 31/31, site
+harness 19/19, self-check PASS 7/7 after the bridge published
+the 88-board. The real-browser 390px overflow check stays
+OWED for rounds 7–10 (§8 items 25–28). Slip 50 NOT graded by
+this build — tonight's §1b act. Full record: PROVING.md
+round-10 section + §8 item 28. Prior ~12:57 PM Calgary stamp:
+improvement loop run 34 — REAL-BROWSER CHECK for rounds
+7+8+9, PARTIAL: a real
 browser load of the live site verified the content — Proving's
 "Our Prices" section with its cut lines, Today's Player watch
 card showing real OUT names incl. "Duren, Jalen", the war-room
@@ -1402,6 +1426,21 @@ live standing of every chosen bet (winning / losing / level
 right now) and the halftime blocks; slip 50 NOT graded by
 this build.
 
+ROUND 10 LANDED 2026-12-02 (~2:05 PM Calgary, §8 item 28):
+registry now **88 total candidates (86 betting kinds** — one
+new sealed candidate, PORTFOLIO-TOP3, the 87 asserted
+byte-identical; cap status under the item-25 ruling — fresh
+count 8, no displacement owed). The round-5 syndicate
+graduated to a wallet-tracked shadow portfolio ($100 paper
+wallet, careful-score weights rebalanced per slip from slip
+50's grading onward, honest waiting state until then); the
+allocation study and the portfolio ruin simulator are wired
+as machinery with honest waiting/machinery-only states; the
+portfolio law is §5 rule 15. Site: a Portfolio card on
+Proving, and the war-room live-state defect found by run 34
+is fixed (cause: the exporter's soccer board map had no cup
+competitions — §8 item 28). Slip 50 NOT graded by this build.
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -1474,6 +1513,21 @@ this build.
     Strategy invention pauses; price discipline does not. (At the
     round-6 build the fresh count is 8 — the law is 192 games away
     and binds nobody today.)
+15. **The portfolio law (round-10, 2026-12-02).** The staked
+    syndicate (the testers betting as one $100 paper wallet,
+    PROVING.md round-10 section) lives under three rules.
+    (a) **Concentration cap:** no mechanism family may hold more
+    than 50% of the syndicate's staked exposure on one slip;
+    over-cap stakes scale down pro-rata until the family's share
+    is exactly half — the portfolio-level mirror of the slip
+    build gate. (b) **Drawdown line:** the syndicate wallet at
+    or under 60% of its peak balance is AT RISK — the same line
+    as every wallet (rules 8–9), and the circuit breaker applies
+    to it identically. (c) **Treasury note:** the portfolio is
+    paper only — no real money exists in this programme and
+    nothing in the portfolio machinery moves any; any future
+    proposal that touches real money is a new user decision,
+    never an overseer act.
 
 ## 6. Integrity gates
 
@@ -2624,6 +2678,97 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     browser tool has no viewport control; the 390px overflow
     question itself remains OPEN, and a standalone "lay" line was
     not found in the Proving text. Full record: overseer log run 34.
+28. **ROUND 10 LANDED (2026-12-02, user standing approval —
+    "The portfolio era": the testers bet as portfolios too;
+    full record in PROVING.md's round-10 section).**
+    Machinery: the round-5 syndicate graduated to a
+    WALLET-TRACKED shadow portfolio (board field
+    `staked_syndicate` — $100 paper wallet, per-slip rebalanced
+    careful-score weights from earlier slips only, stake =
+    weight x $5 per member fire, concentration cap applied per
+    slip, circuit breaker + 60%-of-peak AT RISK line like every
+    wallet); it scores from slip 50's grading onward and until
+    then carries an honest waiting state with the team it would
+    field next (18 members on slip 49's scores). Candidate
+    (registry 87 → 88, betting 85 → 86, the 87 asserted
+    byte-identical at registration, all seals verify; cap
+    status under the item-25 ruling — fresh count 8, no
+    displacement owed): PORTFOLIO-TOP3, kind `portfolio_top3`
+    — a meta-tester holding the fires of the three best
+    careful-score testers per slip (causal, >= 10 priced per
+    member, flat $5 per fire, identical fires collapse,
+    opposite sides cancel, judged per sport); the harness CAN
+    express it honestly via the META-FOLLOWER precedent, so it
+    is a registered candidate, not a board row. Its honest
+    zero today is structural: slip 49 is the first fresh slip,
+    so no member could yet hold 10 priced earlier-slip bets.
+    Plumbing honesty: per-game returns None by design (two
+    markets per game possible), receipts from a dedicated
+    per-fire derivation shared with the scorer, closing-line
+    lens honestly reports no pick-level lens for this kind.
+    Studies: the allocation study (board field
+    `allocation_study` — equal-weight vs careful-weighted vs
+    top-3-only vs kings-only per slip) is MACHINERY ONLY at
+    one graded slip (slip 49: equal +3.9m, careful-weighted
+    null until slip 50, top-3 0.0, kings-only -15.99m — no
+    verdict); the ruin simulator is extended to the portfolio
+    (board field `portfolio_ruin`, armed at 20 portfolio bets,
+    waiting at 0). Law: the portfolio law is §5 rule 15
+    (family concentration cap 50% of a slip's syndicate
+    exposure, drawdown line 60% of peak, treasury note — paper
+    only, no real money exists). Site (reflection law): a
+    Portfolio card on Proving beside the selection lab — the
+    team wallet vs its $100 start, the members it would field
+    next with share bars, the spread check in plain words
+    (biggest family totals projection gap at 25.9%, limit
+    half), the four-ways line, the bad-month simulator's
+    waiting line; LOOK-6 stamp unchanged, money anchors
+    byte-identical. **WAR-ROOM LAG DEFECT (run 34) — CAUSE
+    FOUND AND FIXED:** the exporter's live overlay maps
+    soccer leagues to ESPN boards by keyword (SOCCER_SLUGS),
+    and the map had NO cup competitions. S50-02 (Bayer
+    Leverkusen v RB Leipzig) and S50-03 (Kaiserslautern v SC
+    Freiburg) are DFB Pokal games, so no board was ever
+    fetched for them and their rows carried no live read —
+    the war room and the live companion read "not started"
+    while the game cards showed the frozen half-time block
+    (the halftime capture has its own, complete league map).
+    10 of slip 50's 20 soccer games were cup games (8 Copa
+    del Rey, 2 DFB Pokal) and could never carry a live read.
+    Fix, two layers: (1) the exporter map gains the three cup
+    slugs the halftime capture already verified live —
+    ger.dfb_pokal, esp.copa_del_rey, ita.coppa_italia (the FA
+    Cup slug was NOT added: unverified); verified against
+    today's real data — a fresh export now reads S50-02 final
+    5-4, S50-03 final 2-1 and live reads on the Copa del Rey
+    games. (2) Page fallback in BOTH surfaces (war room bet
+    rows and the live companion): a game with no live read but
+    a frozen half-time block shows its break score ("HALF-TIME
+    a — h at the break") and counts as under way, never "not
+    started" — the two surfaces now read the same live state
+    by construction. **LAY-LINE WORDING — DECISION RECORDED
+    (run 34 remainder 2 CLOSED):** the Proving page already
+    carries the lay record in plain words on every candidate
+    card — "The other side every time: if you had bet against
+    every one of its bets at the same prices, profit % …".
+    The jargon word "lay" is NOT added; plain words win under
+    the §2 plain-language rule. Future checkers: search for
+    "bet against every one", not "lay". Validation:
+    `validation/validate_round10.py` ALL PASS (31 checks —
+    registry 88/86, seals, 87 records identical to the
+    pre-round-10 snapshot, synthetic causality/collapse/cancel
+    for the meta-tester, cap helper both ways); site harness
+    `validation/site_harness/round10_harness.js` 19/19 on a
+    fresh export + fixture (war-room and companion half-time
+    fallbacks asserted on live-stripped games); intake dry run
+    PASS, ledger untouched at 616 rows; self-check PASS on all
+    7 items incl. the liar test (after the bridge published
+    the 88-board). Slip 50 NOT graded by this build.
+    **REAL-BROWSER CHECK OWED (rounds 7+8+9+10):** the 390px
+    phone-width overflow check now also covers the Proving
+    Portfolio card and the Today's half-time fallback lines;
+    rounds 7–10 stay landed-but-uneyeballed at phone width,
+    stated openly (run 34 verified content at 1920px only).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

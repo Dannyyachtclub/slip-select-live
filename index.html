@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -2710,11 +2710,16 @@ function liveCompanionHTML(slip){
   const gl=(slip&&slip.games_list)||[];
   const live=gl.filter(function(g){ return g.live&&g.live.state==="in"&&(typeof g.live.home_score==="number"); });
   const fin=gl.filter(function(g){ return g.live&&(g.live.state==="final"||g.live.state==="post")&&(typeof g.live.home_score==="number"); });
-  const left=gl.length-live.length-fin.length;
+  /* Round-10 fix: a game with a frozen half-time capture but no
+     live read has still started — it belongs in this card with
+     its break score, not in "still to start" (the same fix as
+     the war room; the two surfaces read the same live state). */
+  const ht=gl.filter(function(g){ return !(g.live&&typeof g.live.home_score==="number")&&g.halftime&&typeof g.halftime.home_pts==="number"; });
+  const left=gl.length-live.length-fin.length-ht.length;
   let fresh="";
   const stamps=gl.map(function(g){ return (g.live&&g.live.fetched_at)||""; }).filter(Boolean).sort();
   if(stamps.length) fresh=' Score feed last read '+esc(ccTime(stamps[stamps.length-1]))+' Calgary.';
-  if(!live.length&&!fin.length){
+  if(!live.length&&!fin.length&&!ht.length){
     return '<div class="card" style="margin:10px 0"><b>Live scores</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">No games under way yet — '+num(left)+' still to start.'+fresh+' Scores appear here the moment a game is being played.</p></div>';
   }
   let h='<div class="card" style="margin:10px 0"><b>Live scores — happening now</b>';
@@ -2725,7 +2730,12 @@ function liveCompanionHTML(slip){
     const lab=lv.state==="in"?("LIVE"+(lv.clock?(" · "+lv.clock):"")+(lv.period?(" · "+lv.period):"")):"FINAL";
     h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)"><span>'+esc(away)+' @ '+esc(home)+'</span><span class="num"><b>'+num(lv.away_score)+' — '+num(lv.home_score)+'</b> · '+esc(lab)+'</span></div>';
   }
-  h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">'+num(live.length)+' being played · '+num(fin.length)+' finished · '+num(left)+' still to start.'+fresh+'</p></div>';
+  for(const g of ht){
+    const det=g.detail||{};
+    const home=det.home||"Home", away=det.away||"Away";
+    h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)"><span>'+esc(away)+' @ '+esc(home)+'</span><span class="num"><b>'+num(g.halftime.away_pts)+' — '+num(g.halftime.home_pts)+'</b> · HALF-TIME (score at the break)</span></div>';
+  }
+  h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">'+num(live.length+ht.length)+' being played · '+num(fin.length)+' finished · '+num(left)+' still to start.'+fresh+'</p></div>';
   return h;
 }
 /* ---------- round-5 #39: the morning report card ----------
@@ -2767,6 +2777,16 @@ function warRoomHTML(slip){
       if(g&&g.live&&typeof g.live.home_score==="number"){
         state=(g.live.state==="in"?("LIVE "+num(g.live.away_score)+" — "+num(g.live.home_score)):"FINAL "+num(g.live.away_score)+" — "+num(g.live.home_score));
       }
+      else if(g&&g.halftime&&typeof g.halftime.home_pts==="number"){
+        /* Round-10 fix: no live read attached to this game, but
+           the frozen half-time capture proves it started — show
+           the break score, the same state its game card shows,
+           never "not started". (The exporter overlay used to
+           have no board for cup games at all; the leagues are
+           mapped now, and this fallback keeps the two surfaces
+           in step wherever a live read still cannot attach.) */
+        state="HALF-TIME "+num(g.halftime.away_pts)+" — "+num(g.halftime.home_pts)+" at the break";
+      }
       /* Round-9: the live standing of this bet on the current
          score (the exporter's live_standing field; the game
          row's own standing is the fallback when the picks
@@ -2792,7 +2812,8 @@ function warRoomHTML(slip){
       h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)"><span>'+esc(nm)+'</span><span class="num"><b>'+(g.clv.pick_move_pct>0?"+":"")+num(g.clv.pick_move_pct)+'%</b> · our '+num(g.clv.pick_locked_price)+' → last '+num(g.clv.pick_latest_price)+'</span></div>';
     }
   }
-  const live=gl.filter(function(g){ return g.live&&g.live.state==="in"; }).length;
+  const htOnly=gl.filter(function(g){ return !(g.live&&typeof g.live.home_score==="number")&&g.halftime&&typeof g.halftime.home_pts==="number"; }).length;
+  const live=gl.filter(function(g){ return g.live&&g.live.state==="in"; }).length+htOnly;
   const fin=gl.filter(function(g){ return g.live&&(g.live.state==="final"||g.live.state==="post"); }).length;
   h+='<p class="mut" style="font-size:.85rem;margin:8px 0 0">'+num(live)+' being played · '+num(fin)+' finished · '+num(gl.length-live-fin)+' still to start.</p></div>';
   return h;
@@ -2901,6 +2922,63 @@ function selectionLabHTML(PB){
     if(ru.simulations&&Object.keys(ru.simulations).length){ h+='running for '+num(Object.keys(ru.simulations).length)+' testers with 20+ priced bets.'; }
     else { const cl=(ru.closest||[])[0]; h+='waiting — it needs a tester with 20 priced bets on new games'+(cl?(', and the closest has '+num(cl.priced)):"")+'.</p>'; }
     if(ru.simulations&&Object.keys(ru.simulations).length) h+='</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-10: the portfolio card (Proving) ----------
+   The testers betting as one team: a $100 paper wallet that
+   shares its money across the testers with positive careful
+   scores, rebalanced every slip, no family over half the money.
+   All figures come straight from the board's staked-syndicate,
+   allocation-study and portfolio-ruin fields — paper only. */
+function portfolioHTML(PB){
+  const sy=(PB&&PB.staked_syndicate)||null;
+  if(!sy) return "";
+  const cands=(PB&&PB.candidates)||[];
+  const nameOf=function(id){ const c=cands.find(function(x){ return x.id===id; }); return c?String(c.name||id).replace(/-/g," "):String(id).replace(/-/g," "); };
+  const w=sy.wallet||{};
+  let h='<div class="card" style="margin-bottom:14px"><b>The portfolio — the testers betting as one team</b>';
+  if(sy.slips&&sy.slips.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">The testers also bet as <b style="color:var(--ink)">one team wallet</b>: it started at $100.00 and stands at <b style="color:var(--ink)">'+usd(w.balance_usd)+'</b> after '+num(sy.total_bets||0)+' bets. On every new slip it shares its money across the testers whose careful scores are positive — bigger shares for stronger careful scores — and no single family of ideas may hold more than half the money on one slip. Paper money only, like everything on this page.</p>';
+  }else{
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">The testers also bet as <b style="color:var(--ink)">one team wallet</b> of $100.00 — paper money only. It has not staked a slip yet: its first is slip 50, once that slip is graded. From then on, every new slip it shares its money across the testers whose careful scores are positive — bigger shares for stronger careful scores — and no single family of ideas may hold more than half the money on one slip.</p>';
+  }
+  if(w.at_risk){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Safety brake on:</b> this wallet has fallen to 60% or less of its best point ('+usd(w.peak_usd)+') — the same warning line every wallet on the desk carries.</p>';
+  }
+  const mem=sy.current_members||{};
+  const ids=Object.keys(mem).sort(function(a,b){ return mem[b]-mem[a]; });
+  if(ids.length){
+    const topShare=Math.max.apply(null,ids.map(function(id){ return mem[id]; }));
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 2px">THE TEAM IT WOULD FIELD NEXT — EACH TESTER\u2019S SHARE OF THE MONEY</p>';
+    for(const id of ids.slice(0,10)){
+      const pctv=Math.round(mem[id]*1000)/10;
+      h+='<div class="wrace-row"><div class="wrace-lab"><span class="who">'+esc(nameOf(id))+'</span><span class="num">'+num(pctv)+'%</span></div><div class="wrace-track"><div class="wrace-fill full" style="width:'+Math.max(1.5,pctv/topShare*100).toFixed(1)+'%"></div></div></div>';
+    }
+    if(ids.length>10) h+='<p class="mut" style="font-size:.85rem;margin:6px 0 0">And '+num(ids.length-10)+' more testers with smaller shares.</p>';
+  }
+  const cc=sy.concentration||{};
+  if(cc.top_family){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Spread check:</b> the biggest family is '+esc(String(cc.top_family).replace(/-/g," "))+' at '+num(cc.top_family_share_pct)+'% ('+esc(cc.basis||"")+'). The limit is half the money'+(cc.capped?' — on the last staked slip the biggest family went over the limit, so its bets were trimmed back to exactly half':'')+'.</p>';
+  }
+  const al=(PB&&PB.allocation_study)||null;
+  if(al&&al.totals_m){
+    const t=al.totals_m;
+    const line=function(label,v){ return v==null?(' '+label+': not started yet.'):(' '+label+': '+(v<0?("down "+usd(-v/5)):("up "+usd(v/5)))+'.'); };
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Four ways to spread the money, side by side:</b>'
+      +line("every tester given an equal share",t.equal_weight_all_m)
+      +line("shares by careful score (the team wallet)",t.careful_weighted_m)
+      +line("only the top three testers",t.top3_only_m)
+      +line("only the five pickers",t.kings_only_m)
+      +' '+esc(al.status||"")+'.</p>';
+  }
+  const ru=(PB&&PB.portfolio_ruin)||null;
+  if(ru){
+    if(ru.status==="MEASURED"){
+      h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">The bad-month simulator:</b> reshuffling the team wallet\u2019s own bets 2,000 times, its bad month (only 1 imagined year in 20 is worse) is '+usd(ru.worst_month_usd)+' in a month, and the wallet fell under $50 in '+num(ru.ruin_chance_pct)+'% of imagined years. Imagined futures only — not a prediction.</p>';
+    }else{
+      h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">The bad-month simulator</b> starts once the team wallet has 20 bets of its own — it has '+num(ru.portfolio_bets||0)+'.</p>';
+    }
   }
   return h+'</div>';
 }
