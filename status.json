@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:13:48.282630-06:00",
+  "generated_at": "2026-12-01T20:28:47.990609-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -404,25 +404,25 @@
   ],
   "events": [
     {
+      "at": "2026-12-01T20:13:46.145193-06:00",
+      "kind": "clv_capture",
+      "agent": "CLV Watcher",
+      "title": "CLV capture — Golden State Warriors v Utah Jazz (Slip #49)",
+      "detail": "Watcher capture via espn/draftkings: home 1.5236 / away 2.6 · 20 capture(s) on file"
+    },
+    {
+      "at": "2026-12-01T20:13:46.145193-06:00",
+      "kind": "clv_capture",
+      "agent": "CLV Watcher",
+      "title": "CLV capture — Portland Trail Blazers v Minnesota Timberwolves (Slip #49)",
+      "detail": "Watcher capture via espn/draftkings: home 1.7042 / away 2.2 · 20 capture(s) on file"
+    },
+    {
       "at": "2026-12-01T19:58:45.737622-06:00",
       "kind": "clv_capture",
       "agent": "CLV Watcher",
       "title": "CLV capture — Phoenix Suns v Los Angeles Clippers (Slip #49)",
       "detail": "Watcher capture via espn/draftkings: home 1.4016 / away 3.05 · 19 capture(s) on file"
-    },
-    {
-      "at": "2026-12-01T19:58:45.737622-06:00",
-      "kind": "clv_capture",
-      "agent": "CLV Watcher",
-      "title": "CLV capture — Golden State Warriors v Utah Jazz (Slip #49)",
-      "detail": "Watcher capture via espn/draftkings: home 1.5236 / away 2.6 · 19 capture(s) on file"
-    },
-    {
-      "at": "2026-12-01T19:58:45.737622-06:00",
-      "kind": "clv_capture",
-      "agent": "CLV Watcher",
-      "title": "CLV capture — Portland Trail Blazers v Minnesota Timberwolves (Slip #49)",
-      "detail": "Watcher capture via espn/draftkings: home 1.7042 / away 2.2 · 19 capture(s) on file"
     },
     {
       "at": "2026-12-01T19:28:43.001924-06:00",
@@ -14710,8 +14710,8 @@
       "games_status": {
         "games_total": 8,
         "games_ended": 0,
-        "games_live_final": 0,
-        "games_live_in": 5
+        "games_live_final": 2,
+        "games_live_in": 3
       },
       "games_list": [
         {
@@ -14729,18 +14729,18 @@
           "price": null,
           "outcome": null,
           "live": {
-            "state": "in",
-            "home_score": 104,
-            "away_score": 116,
-            "clock": "4:06",
+            "state": "final",
+            "home_score": 107,
+            "away_score": 124,
+            "clock": null,
             "period": 4,
-            "detail": "4:06 - 4th",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "detail": "Final",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
-          "display_state": "in",
-          "display_final_score": null,
+          "display_state": "final",
+          "display_final_score": "107-124",
           "detail": {
             "home": "Cleveland Cavaliers",
             "away": "Indiana Pacers",
@@ -14788,18 +14788,18 @@
           "price": null,
           "outcome": null,
           "live": {
-            "state": "in",
-            "home_score": 97,
+            "state": "final",
+            "home_score": 103,
             "away_score": 97,
-            "clock": "2:39",
+            "clock": null,
             "period": 4,
-            "detail": "2:39 - 4th",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "detail": "Final",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
-          "display_state": "in",
-          "display_final_score": null,
+          "display_state": "final",
+          "display_final_score": "103-97",
           "detail": {
             "home": "Philadelphia 76ers",
             "away": "Memphis Grizzlies",
@@ -14848,12 +14848,12 @@
           "outcome": null,
           "live": {
             "state": "in",
-            "home_score": 71,
-            "away_score": 65,
-            "clock": "6:03",
+            "home_score": 80,
+            "away_score": 76,
+            "clock": "0.0",
             "period": 3,
-            "detail": "6:03 - 3rd",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "detail": "End of 3rd",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -14908,11 +14908,11 @@
           "live": {
             "state": "in",
             "home_score": 62,
-            "away_score": 68,
-            "clock": "0.1",
-            "period": 2,
-            "detail": "Halftime",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "away_score": 72,
+            "clock": "10:52",
+            "period": 3,
+            "detail": "10:52 - 3rd",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -14966,12 +14966,12 @@
           "outcome": null,
           "live": {
             "state": "in",
-            "home_score": 36,
-            "away_score": 39,
-            "clock": "9:37",
+            "home_score": 50,
+            "away_score": 55,
+            "clock": "3:09",
             "period": 2,
-            "detail": "9:37 - 2nd",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "detail": "3:09 - 2nd",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15079,7 +15079,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 10:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15104,9 +15104,9 @@
           },
           "clv": {
             "source": "espn/draftkings",
-            "captures": 19,
+            "captures": 20,
             "first_captured_at": "2026-12-01T15:11:27.140648-06:00",
-            "latest_captured_at": "2026-12-01T19:58:45.737622-06:00",
+            "latest_captured_at": "2026-12-01T20:13:46.145193-06:00",
             "latest_prices": {
               "home": 1.5236,
               "away": 2.6,
@@ -15138,7 +15138,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 11:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15163,9 +15163,9 @@
           },
           "clv": {
             "source": "espn/draftkings",
-            "captures": 19,
+            "captures": 20,
             "first_captured_at": "2026-12-01T15:11:27.140648-06:00",
-            "latest_captured_at": "2026-12-01T19:58:45.737622-06:00",
+            "latest_captured_at": "2026-12-01T20:13:46.145193-06:00",
             "latest_prices": {
               "home": 1.7042,
               "away": 2.2,
@@ -15199,7 +15199,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 11:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15231,7 +15231,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 11:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15266,7 +15266,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 11:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -15299,7 +15299,7 @@
             "clock": null,
             "period": null,
             "detail": "12/1 - 11:00 PM EST",
-            "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+            "fetched_at": "2026-12-01T20:28:46.732099-06:00",
             "source": "ESPN",
             "official": false
           },
@@ -16381,7 +16381,7 @@
         "clock": null,
         "period": null,
         "detail": "12/1 - 11:00 PM EST",
-        "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+        "fetched_at": "2026-12-01T20:28:46.732099-06:00",
         "source": "ESPN",
         "official": false
       },
@@ -16410,7 +16410,7 @@
         "clock": null,
         "period": null,
         "detail": "12/1 - 11:00 PM EST",
-        "fetched_at": "2026-12-01T20:13:46.826289-06:00",
+        "fetched_at": "2026-12-01T20:28:46.732099-06:00",
         "source": "ESPN",
         "official": false
       },
