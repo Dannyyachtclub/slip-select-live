@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, 1:56 AM Calgary (improvement loop run 24 —
+Last updated: 2026-12-02, 2:56 AM Calgary (improvement loop run 25 —
+RECEIPTS COMPLETE, 37 of 37 (§8 item 21, first bullet DONE): the
+four candidates whose receipts honestly read null (TOTALS-GAP,
+TOTALS-EXTREME-FADE, STAKE-KELLY25, META-FOLLOWER) now expose
+their exact paths as harness helpers — totals_gap_pick /
+totals_extreme_fade_pick (the totals scorers refactored onto them,
+behaviour identical), staking_overlay_details (the overlay's own
+wallet path; its scorer now settles through it) and
+round2_scorers.meta_follower_pick_map — and board_extras builds
+their receipts through the same reproduce-exactly gate as every
+other kind (totals receipts carry line + actual total and settle
+by _settle_total incl. pushes; Kelly receipts carry the real
+variable stake per game). Named metric (§8 item 20): receipts
+coverage 33/37 (89.2%) → 37/37 (100%). Canonical re-run (totals
+extension only, the self-checker's own extras rule) changed NO
+forward record, wallet, by-sport or CLV figure; slip-49 receipts:
+totals pair 4 each (the identical 4-0 fires, now with receipts),
+STAKE-KELLY25 2 (its two losing dog bets, stakes 8.98m + 1.06m =
+−10.04m), META-FOLLOWER [] (honestly silent — no candidate yet
+holds 20 priced forward bets of history). Self-check PASS on all
+items incl. the liar test after the re-run. One find recorded for
+the slip-50 grading run: passing slip49's SLATE extension changes
+FADE-GRAND's record (0-0 → 0-1, −25.00m) — the published board and
+the self-checker both use the totals-only canonical extras, so the
+grading invocation for slip 50 must be fixed BEFORE it runs and
+the self-checker's canonical-extras rule extended to match, or
+the two will disagree. Slip 50 grading stays the next §1b act
+once its Dec 2 games are final. Prior
+1:56 AM: run 24 —
 Q4 LOSS AUTOPSY RECONNECTED on the forward scope (§8 item 11):
 data_core/proving/loss_autopsy.py classifies every priced losing
 pick by the six headline lines (five king candidates + FORWARD-1)
@@ -1642,15 +1670,18 @@ court_state.json. Rolling-double goal recorded in §1/§4.
 21. **Round-3 queue (2026-12-02, user "Implement all" — what the
     walk-away batch did NOT build, with blockers):**
     - **Per-candidate receipts for the totals pair, STAKE-KELLY25
-      and META-FOLLOWER** (brainstorm #3, partial). Receipts are
-      live for 33 of 37 candidates; these four scorers do not
-      expose a per-game pick map, so their receipts honestly read
-      null. **Blocker/gap: the harness must persist per-game picks
-      at grading time** — spec: each scorer returns, alongside its
-      record, a pick map {game_id: (pick, price)}; board_extras
-      then builds receipts for every kind through the same
-      reproduce-exactly gate. Until then the site shows the honest
-      "not kept for this kind of idea yet" note for those four.
+      and META-FOLLOWER** (brainstorm #3) — **DONE 2026-12-02
+      (improvement loop run 25): receipts coverage 37 of 37.** The
+      totals scorers and the staking overlay expose their exact
+      pick / wallet paths as harness helpers (totals_gap_pick,
+      totals_extreme_fade_pick, staking_overlay_details) and
+      META-FOLLOWER exposes meta_follower_pick_map; board_extras
+      builds every kind's receipts through the same
+      reproduce-exactly gate (a receipt set that disagrees with
+      its record still reads null — none did). The staking
+      overlay's lb_roi_pct / by_weather stay null honestly: a flat
+      per-unit return is not defined for variable stakes; its
+      receipts carry the real stake + pnl per game instead.
     - **Self-checker wiring into the nightly/refresh chain** (#2
       follow-through): the checker exists and passes; the overseer
       wires it into the loop cadence (or the server service at the
