@@ -5,7 +5,26 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-01, 11:56 PM Calgary (improvement loop run 22 —
+Last updated: 2026-12-02, 12:56 AM Calgary (improvement loop run 23 —
+SLIP 49 GRADED — THE PROVING BOARD'S FIRST FRESH GAMES (§4): all 8
+games final, winners + actual totals from two independent dated
+sources per game agreeing exactly; intake_slip49.py --append passed
+validation (locked picks reproduce 8/8 on all exact stacks) and the
+ledger grew 608 → 616; the harness scored the board's first forward
+evidence (37 candidates now registered after the brainstorm batch):
+Regime TIGHTENOVR93 the only king-line positive (+5.11%, 4-4);
+FORWARD-1 3-5, −12.00% on its first 8 fresh games (baseline proof
+unchanged — this is new forward data, far below any kill/challenger
+line); TOTALS-GAP-P5M1 and TOTALS-EXTREME-FADE both 4-0, +90.36%
+on 4 priced fires each (identical fires on this slate — a start,
+not proof); SELECT-GAP10/20 1-0 (+261.00% on the single S49-04
+fire); SHARP-FOLLOW-3 2-1 +23.50% vs SHARP-FADE-3 1-2 −16.67%;
+VGDOG-HOMEFAV and DRAW-CONSENSUS-4 fired 0 (as pre-registered for
+this slate). Forward calibration on the 8: model Brier 0.2622 vs
+market 0.3154 (n=8, tiny). No kill (≥60 priced), no challenger
+(≥100 priced) — nothing close. Slip 50 (40 games, tips Dec 2) is
+the next grading act once final. Prior
+11:56 PM: run 22 —
 SLIP-50 GRADING INTAKE BUILT + VALIDATED pre-tip (§4):
 data_core/intake_slip50.py is the single validated path from the
 three locked slip-50 partitions to ledger rows + the totals
@@ -736,6 +755,38 @@ a live dashboard (PWA) the user follows on mobile.
   `proving_harness.py --extra data_core/proving/slip50_totals_extension.csv`,
   then calibration.py. Evidence:
   `data_core/proving/validation/slip50_intake_validation.json`.
+- **Slip 49 GRADED (2026-12-02, improvement loop run 23; the Forward
+  Proving Loop's FIRST fresh evidence):** all 8 NBA games final —
+  Indiana 124-107, Philadelphia 103-97, Miami 105-100, Chicago
+  123-117, Houston 119-114, LA Clippers 104-94, Utah 114-110,
+  Minnesota 113-104 (winners: dog, fav, fav, dog, fav, dog, dog,
+  dog; totals 231/200/205/240/233/198/224/217) — each from two
+  independent dated sources agreeing exactly (score record:
+  `data_core/proving/validation/slip49_scores_2026-12-02.json`).
+  `intake_slip49.py --append` validation PASS (locked picks
+  reproduce 8/8 on Legacy/Regime/Vanguard/Quantum-lock stacks);
+  ledger 608 → 616. Harness run with the totals extension (actuals
+  filled): 37 candidates scored on 8 fresh games. Headlines:
+  Regime TIGHTENOVR93 4-4, +10.21m, +5.11% (only positive king
+  line); Legacy/Quantum-sitting/Selector/Vanguard all 4-4,
+  −22.54m, −11.27%; FORWARD-1 3-5, −24.00m, −12.00% (first fresh
+  slip negative — the rolling-double baseline itself is unchanged,
+  and 8 games is far below the 60-priced kill / 100-priced
+  challenger lines, so no verdict is owed or taken);
+  TOTALS-GAP-P5M1 and TOTALS-EXTREME-FADE both 4-0, +90.36m,
+  +90.36% on 4 priced fires (the two rules fired identical picks
+  on this slate — coincidence of the slate, tracked separately
+  from here); SELECT-GAP10/20 both 1-0, +65.25m, +261.00% (the
+  single pre-registered S49-04 dog fire at 3.61 won);
+  SHARP-FOLLOW-3 2-1, +23.50% vs SHARP-FADE-3 1-2, −16.67% on
+  their 3 fires; VGDOG-HOMEFAV 0 fires and DRAW-CONSENSUS-4 0
+  fires, both exactly as pre-registered for an all-basketball
+  slate. Forward calibration slice (n=8 joint): model Brier
+  0.2622 vs market 0.3154 — the model outscored the market on
+  the first forward slice, reversing the tiny fitted read; n=8
+  is a hint, not a result. Board generated 2026-12-02T00:58-06:00,
+  no challenger, no kill. Slip 50's 40 games tip Dec 2 — grading
+  them is the next §1b act and multiplies the fresh sample ~6×.
 
 ## 5. Standing rules (do not break)
 
