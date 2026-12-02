@@ -5,7 +5,49 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~2:50 PM Calgary (ROUND 13 LANDED —
+Last updated: 2026-12-02, ~2:50 PM Calgary (ROUND 14 LANDED —
+"The missing door": plain summary: the proving court finally
+has a way OUT at the top, not just a way down. A tester now
+graduates when it holds 100 or more priced bets on new games
+with both its real score and its careful score above zero
+AND a second, unrelated idea agreeing with at least half of
+its bets — from then on the desk lists its bets first when
+choosing its three, the team wallet's cap for it doubles (a
+quarter of the money becomes half), and the graduation goes
+into the permanent record with a site badge. Nobody
+qualifies today: the nearest testers are short exactly one
+thing — 92 more priced bets each — and the site says so.
+Two more laws are written down before they are needed: the
+flourishing law (the first graduation is adopted and
+reported as a milestone) and a 500-game stop-loss (at 500
+new graded games, if the team wallet is under water, the
+whole desk pivots to buying only prices that beat the sharp
+book by 3 points or more, whatever any tester says). The
+ghost camera's film is now a training league of its own —
+139 games filmed on Dec 2, 9 final scores kept so far (the
+rest had not finished; every one is named), kept in a ghost
+ledger that can NEVER count as proof. A first training
+study refit the margin ratings on those ghost games and
+read both versions on slip 49: the book's own line scored
+0.3154, the ledger-trained ratings 0.2622, the ghost-trained
+ratings 0.2586 — but the ghost version had never seen any of
+slip 49's teams, so that number is its starting guess
+talking, and the study says so. The team-of-18 wallet
+really bets like 3.93 separate ideas (their bets overlap
+that much). Two slips a day is now the standing target, and
+a stale check in the slip builder that could never pass
+again is fixed (it now checks the 608 games the crown was
+earned on, and passes 411-197). NO candidate was registered
+(registry stays 89, betting 87; every sealed spec
+byte-identical; every graded record byte-identical). Site:
+Proving gains a Graduates strip, The record gains the
+ghost-league lines, the Portfolio card gains the
+independence line. Validation 27/27, site harness 13/13,
+self-check PASS 7/7. The real-browser 390px overflow check
+stays OWED for rounds 7–14. Slip 50 NOT graded by this
+build — tonight's §1b act. The Dec 3 draft NOT locked by
+this build. Full record: PROVING.md round-14 section + §8
+item 32. Prior ~2:50 PM Calgary stamp: ROUND 13 LANDED —
 "Full automation": plain summary: the day now runs on
 commands, not on someone remembering steps. The whole
 grading chain is one command (benched on slip 49: every
@@ -1628,6 +1670,44 @@ Proving. Slip 50 NOT graded by this build.
     nothing in the portfolio machinery moves any; any future
     proposal that touches real money is a new user decision,
     never an overseer act.
+16. **The graduation law (round-14, 2026-12-02).** The court
+    now has a door at the top, not only a grave at the bottom.
+    A tester graduates when ALL hold on fresh games: **≥ 100
+    priced bets** in its frozen forward record, **real score
+    above zero**, **careful score above zero**, and the
+    **corroboration law met** (PROVING.md round-5 section: a
+    second, unrelated mechanism family agreeing with at least
+    50% of its fires, measured from the frozen pick maps).
+    Yardsticks, controls and the staking overlay can never
+    graduate; killed testers are out. The harness computes
+    the board's `graduates` field every run — standings,
+    blockers in plain words, the nearest five — never a
+    hand-kept list. Effects, all mechanical: (a) the desk's
+    chosen-three builder step lists the graduate's fires for
+    the slate FIRST, in writing, before other candidates
+    (builder notes carry a binding graduates-first section,
+    first written in BUILDER_NOTE_SLIP51.md §1A); (b) the
+    staked syndicate's per-tester weight cap — 25% of the
+    team's money — DOUBLES to 50% for a graduate; (c)
+    graduation is a permanent record entry (corrections.json,
+    written by the first board run that finds one, never
+    twice) plus a site badge. Nobody qualifies today (fresh
+    count 8): the nearest testers clear the score and
+    corroboration bars and are short exactly 92 priced bets
+    each.
+17. **The flourishing law + the 500-game stop-loss
+    (round-14, 2026-12-02) — written beside the drought law
+    (rule 14) so neither is improvised later.** (a) On the
+    first graduation, the desk adopts the graduate's fires
+    per rule 16 and the overseer reports the graduation to
+    the user as a milestone in the overseer log and the next
+    overseer report. (b) At **500 fresh graded games**, if
+    the staked syndicate's wallet is under water, the
+    programme pivots to the pure price-shop — bet only a
+    recorded price beating the sharp line by ≥ 3 points, the
+    drought law's rule — **regardless of individual
+    testers**. The pivot is an overseer act executed on the
+    numbers as they stand, not a fresh decision.
 
 ## 6. Integrity gates
 
@@ -3215,6 +3295,77 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     byte-identical. The real-browser 390px overflow check
     stays OWED for rounds 7–13 (jsdom + the no-fixed-width
     assertion stand in). Slip 50 NOT graded by this build.
+32. **ROUND 14 LANDED (2026-12-02, user standing approval —
+    "The missing door": the graduation law, the flourishing
+    law + 500-game stop-loss, the ghost league, the volume
+    law, effective independence).** Full method record:
+    PROVING.md round-14 section. Plain summary: (a) **The
+    graduation law** (§5 rule 16): a tester graduates at
+    ≥ 100 priced fresh bets with real score > 0, careful
+    score > 0 and the corroboration law met (an unrelated
+    family agreeing with ≥ 50% of its fires). Effects are
+    mechanical — graduates-first in the chosen-three builder
+    step (BUILDER_NOTE_SLIP51.md §1A), the syndicate's
+    per-tester weight cap (25%, new this round) doubling to
+    50% for a graduate, a permanent corrections-ledger entry
+    + a site badge. The board's `graduates` field is computed
+    every run; today it is honestly EMPTY — the nearest
+    testers (the anti-portfolio pair, inverse-vanguard) are
+    short exactly 92 priced bets each, every other bar
+    already cleared. (b) **The flourishing law + 500-game
+    stop-loss** (§5 rule 17): the first graduation is adopted
+    and reported as a milestone; at 500 fresh graded games an
+    under-water syndicate wallet pivots the whole programme
+    to the pure price-shop regardless of individual testers.
+    (c) **The ghost league**: `ghost_results.py` keeps final
+    scores for filmed fixtures from the scoreboard route —
+    Dec 2 film day: 139 filmed, **9 kept, 130 not found**
+    (98 not started, 27 still playing at the ~3:00 PM run,
+    5 MLS fixtures not on the route — all named in the day's
+    summary; kept results are frozen, later runs fill the
+    rest). The ghost ledger
+    (`data_core/ghost/ghost_ledger.jsonl`, every line stamped
+    TRAINING — never proof) is never merged into
+    ledger_games.csv and never counted in any fresh count —
+    asserted in validation. Training study (round14_studies):
+    margin-Elo on slip 49 — ledger arm Brier 0.2622 vs
+    market 0.3154; ghost arm 0.2586 trained on 3 kept ghost
+    basketball results with both teams rated on 0 of 8 test
+    games — its starting prior, not its training, and the
+    study's own verdict field says so; the goals model is
+    NOT_MEASURABLE on basketball-only slip 49 (ghost league
+    already holds 6 soccer results; the proving ledger holds
+    0 graded soccer splits; the arm wakes on slip 50).
+    (d) **The volume law**: two slips a day (morning +
+    evening) is the standing operating target whenever
+    fixtures allow, the auto-slip draft machinery as builder
+    (§12 carries it); **the Dec 3 draft on file is the
+    pattern's first artefact** (20 games, grand pick
+    Guadalajara; its basketball priced zero because the
+    route had not posted prices — a posting-schedule gap,
+    already in the §11 runbook). The lock stays an
+    overseer-signed act. Also fixed: the stale assert from
+    round 13 — `build_slip50.verify_selector_replication()`
+    now scopes to the 608 registration-baseline games and
+    verifies 411-197, so the slip-51 hand build can use it.
+    (e) **Effective independence**: the syndicate's 18
+    members bet like **3.93 independent ideas** on the 8
+    graded games (mean pairwise correlation 0.1433) —
+    machinery with a young number, labelled as such.
+    NO candidate registered (registry stays 89, betting 87;
+    every sealed spec byte-identical; every graded record
+    byte-identical — board hash unchanged). Site: Proving
+    gains a **Graduates** strip (the door's four bars, the
+    honest empty state, the nearest testers' distances);
+    The record gains the ghost-league lines; the Portfolio
+    card gains the independence line; candidate cards gain a
+    GRADUATE badge slot (empty today). LOOK-6 stamp
+    unchanged; money anchors byte-identical. Validation
+    27/27, site harness 13/13, self-check PASS 7/7. The
+    real-browser 390px overflow check stays OWED for rounds
+    7–14 (jsdom + the no-fixed-width assertion stand in).
+    Slip 50 NOT graded by this build — tonight's §1b act.
+    The Dec 3 draft NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
@@ -3384,6 +3535,15 @@ hash-verified) and in the court logs. A future overseer follows them exactly:
 - **Reporting habit:** full report to chat ONLY on a milestone (new king, a finish line
   falling, a clause decisively refuted, the set growing). Otherwise a single line:
   generation number, court, best variant tried and its line.
+- **The volume law (round-14, 2026-12-02):** two slips a day —
+  a morning slate and an evening slate — is the standing
+  operating target whenever fixtures allow, with the
+  auto-slip draft machinery as the builder and the lock an
+  overseer-signed act. Fresh games are the court's only
+  currency (the graduation door needs 100 priced bets a
+  tester; the constitution counts to 1,000), so the desk
+  drafts at the fixtures' pace, never below it. The Dec 3
+  draft on file is the pattern's first artefact (§8 item 32).
 
 ## 13. The Constitution and the round-3 charters (2026-12-02)
 

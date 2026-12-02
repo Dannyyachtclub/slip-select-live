@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -894,6 +894,7 @@ function provingHTML(){
     if(c.circuit_breaker) badges+='<span class="pbadge bad">SAFETY BRAKE — this wallet lost a lot, so it bets smaller</span>';
     if(c.wallet&&c.wallet.at_risk) badges+='<span class="pbadge bad">WALLET UNDER $50 — safety-brake territory</span>';
     if(c.challenger) badges+='<span class="pbadge ok">TOP CONTENDER — leading the court right now</span>';
+    if(PB.graduates&&PB.graduates.graduates&&PB.graduates.graduates.indexOf(c.id)>=0) badges+='<span class="pbadge ok">GRADUATE — earned its way out of the proving court</span>';
     let extra='';
     if(typeof c.lb_roi_pct==="number") extra+=' · careful profit % '+num(c.lb_roi_pct)+'% (the low end of its range)';
     if(typeof c.calibration_err==="number") extra+=' · its guesses are off by about '+num(c.calibration_err)+' on average';
@@ -2980,6 +2981,45 @@ function portfolioHTML(PB){
       h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">The bad-month simulator</b> starts once the team wallet has 20 bets of its own — it has '+num(ru.portfolio_bets||0)+'.</p>';
     }
   }
+  const ei=(PB&&PB.effective_independence)||null;
+  if(ei&&ei.effective_independent_bets!=null){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">How separate are they, really?</b> The team of '+num(ei.members)+' really bets like '+num(ei.effective_independent_bets)+' independent ideas — their bets overlap, so the team is less spread out than the headcount suggests. Counted from '+num(ei.games)+' graded games so far, so treat it as a young number, not a verdict.</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-14: the graduates strip (Proving) ----------
+   The door out of the proving court: the four bars in plain
+   words, who has walked through (nobody yet — said plainly),
+   and the nearest testers with their distances to the door.
+   Everything comes from the board's graduates field, which
+   the harness computes from the frozen records on every run
+   — nothing typed by hand. */
+function graduatesHTML(PB){
+  const G=(PB&&PB.graduates)||null;
+  if(!G) return "";
+  const cands=(PB&&PB.candidates)||[];
+  const nameOf=function(id){ const c=cands.find(function(x){ return x.id===id; }); return c?String(c.name||id).replace(/-/g," "):String(id).replace(/-/g," "); };
+  let h='<div class="card" style="margin-bottom:14px"><b>Graduates — the way out of the proving court</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">Until now an idea here could only be retired or lead — there was no way to <b style="color:var(--ink)">earn its way out</b>. Now there is. A tester graduates when it has <b style="color:var(--ink)">100 or more priced bets on new games</b>, its <b style="color:var(--ink)">real score</b> and its <b style="color:var(--ink)">careful score</b> are both above zero, and a <b style="color:var(--ink)">second, unrelated idea agrees with at least half of its bets</b>. From then on the desk lists its bets first when it picks its three for a slip, the team wallet may give it twice the usual share of the money, and the graduation goes into the permanent record.</p>';
+  const grads=G.graduates||[];
+  if(grads.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Through the door:</b> '+grads.map(function(id){ return esc(nameOf(id)); }).join(", ")+'.</p>';
+  }else{
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Nobody has graduated yet.</b> The door stands open — every tester is short of it somewhere, and the closest are named below with exactly where they stand.</p>';
+  }
+  const near=G.nearest||[];
+  if(near.length){
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 2px">CLOSEST TO THE DOOR</p>';
+    for(const r of near){
+      const parts=[];
+      if(r.priced_needed>0) parts.push('needs '+num(r.priced_needed)+' more priced bets (has '+num(r.priced)+' of 100)');
+      else parts.push('has its 100 priced bets');
+      parts.push('real score '+(r.roi_pct==null?'not started yet':(num(r.roi_pct)+'%')));
+      parts.push('careful score '+(r.shrunk_roi_pct==null?'not started yet':(num(r.shrunk_roi_pct)+'%')));
+      if(r.corroboration_share!=null) parts.push('an unrelated idea agrees with '+num(Math.round(r.corroboration_share*100))+'% of its bets');
+      h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">'+esc(nameOf(r.id))+'</b> — '+esc(parts.join("; "))+'.'+'</p>';
+    }
+  }
   return h+'</div>';
 }
 /* ---------- round-11: the record card (Proving) ----------
@@ -3035,6 +3075,10 @@ function recordHTML(PB){
   const v=st.vault2_progress||{};
   if(v.fresh_graded_games!=null){
     h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The second vault:</b> '+num(v.fresh_graded_games)+' of the '+big(v.opens_at||1000)+' new games needed are graded. It seals at '+num(v.seals_at||500)+' and opens at '+big(v.opens_at||1000)+' — never early.</p>';
+  }
+  const gl=(PB&&PB.round14_studies&&PB.round14_studies.ghost_league)||null;
+  if(gl&&gl.fixtures_filmed){
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The ghost league — practice film, never proof:</b> the camera filmed '+num(gl.fixtures_filmed)+' games it was not betting on, and '+num(gl.results_kept)+' of their final scores are kept so far (the rest had not finished when last checked — every one is named in the programme\u2019s record, and later checks keep the rest). Those scores live in their own practice file so the ideas can learn from them. They never count as proof of anything, and no tester\u2019s record ever includes them.</p>';
   }
   return h+'</div>';
 }
