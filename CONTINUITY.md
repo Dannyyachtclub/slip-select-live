@@ -488,6 +488,76 @@ a live dashboard (PWA) the user follows on mobile.
   — near-mirror lines on identical fires; neither is proof, and
   the pair is registered so forward scoring decides them on
   identical fresh games.**
+- **Brainstorm batch REGISTERED (2026-12-02, user directive
+  "Implement all!" over the 36-idea brainstorm; forward records start
+  at ZERO):** the proving loop now carries **THIRTY-FOUR frozen
+  candidates**. Twenty were registered in one batch
+  (`data_core/proving/register_brainstorm_batch.py`; specs frozen in
+  `brainstorm_batch_specs.py` BEFORE slip 50 graded, so slips 49/50
+  score every candidate whose inputs they carry; the original 14
+  verified byte-identical). Validation
+  (`validation/validate_brainstorm_batch.py`, ALL CHECKS PASSED):
+  synthetic tests per kind, fitted contexts on the 608, slip-49/50
+  fire derivations with NO outcome read, and a CLV-lens == scorer
+  equivalence lock for all 34 (below). The twenty: **PINN-GAP3**
+  (#2: bet the side whose book price beats the frozen reference
+  price for that side by ≥3.0%); **MIRROR-PINN** (#36: bet the
+  reference book's favourite at the book price when book ≥ ref);
+  **FADE-REGIME** (#7: bet against the sitting Grand King's pick;
+  fitted mirror line −44.76% on 452 priced — recorded whatever its
+  sign); **UNANIM-FOLLOW / UNANIM-FADE** (#8: the five pinned
+  sitting kings unanimous → follow it / fade it, fade 2-way only);
+  **DISSENT-VG** (#9: 4-1 split, Vanguard the lone dissenter → bet
+  Vanguard's side); **HOTKING-50** (#11: follow the king with the
+  best trailing-50 same-sport ROI, ≥20 games of history, tie = no
+  bet); **ENSEMBLE-7030** (#12: 0.7×market + 0.3×model blend; bet
+  the dog iff the blend stops favouring the favourite — 0 fires on
+  the 608, 11 derived on slip 50); **REST-EDGE** (#15: ≥2.0 more
+  rest days, per-sport judged; fields exist on 18 of the 608, life
+  starts slip 50); **INJURY-ADJ** (#14: a frozen OUT shifts that
+  team's model −4pp, then SELECT-GAP at 10pp; no OUT = no pick;
+  scores from slip 50, 9 fires derived); **CUPDOG** (#19: soccer
+  cup fixtures → the dog; 10 fires derived on slip 50's Copa del
+  Rey / DFB Pokal partition); **HOMEDOG-REST** (#20: NBA home dog,
+  visiting favourite on a back-to-back); **DRAW-BAND** (#18: soccer
+  draws priced [3.10, 3.40], regardless of consensus);
+  **LASTGAME-FADE** (#26), **BOREDOM-1** (#32), **FADE-GRAND**
+  (#31) — slate-level candidates reading kickoff / Grand-Pick side
+  from per-slip slate extension CSVs (`build_extensions.py`, from
+  the locked slips; grading runs must pass them — §8 item 6);
+  **CONF-BAND** (#28: favourites in [1.05, 1.15] with model
+  agreement); **STEAM-LATE** (#4, promoted from the queue after a
+  receipts assessment: ≥5.0pp de-vig move inside the FINAL HOUR
+  before tip, from CLV receipts, struck at the close — slip-49
+  derivation verified capture-by-capture: final-hour moves all
+  under the bar, correctly zero fires); **STAKE-KELLY25** (#30:
+  SHADOW quarter-Kelly overlay on FORWARD-1's picks only, sized by
+  the frozen model's claimed edge, $100 paper wallet, 10% cap,
+  judged pooled; the flat 25m scoreboard is untouched; fitted
+  wallet path on the 608: 9 priced, −15.71% on the wallet).
+  **GOALIE-BACKUP** (#22) is registered frozen and **AWAITING ITS
+  FIELD, honestly**: no goalie block records starter-vs-primary
+  (the goalie freeze never loaded the hockey partition), so its
+  scorer can never fire until that capture exists — the zero is
+  the honest state, not a result. **Bucket B built the same run:**
+  the **CLV lens** (#1/#6/#25 — every board candidate now carries
+  `clv_lens`: CLV-positive rate + record re-scored at closing
+  prices, display only; struck-at-close kinds report a null rate
+  with a note, totals report null — no closing totals prices are
+  recorded); **per-league draw slicing** (#10 — draw-consensus-4's
+  board entry carries `by_league`); **busted-wallet governance**
+  (#29 — every board candidate carries a `wallet` field; under $50
+  flags AT RISK; §5 rule 8); the **anti-correlation desk rule**
+  (#27 — `data_core/BUILDER_NOTE_SLIP51.md`: a slate's chosen
+  three may not all share one mechanism; overrides logged in the
+  lock file); and the **home-court decay analysis** (#17 —
+  `validation/home_court_decay.py/.json`: NO decay on the 608 —
+  basketball decisive home winrate RISES 59.5% → 73.8% across
+  ledger thirds; the live Elo home advantage of 65.0 points stands
+  unchanged; any change must earn itself forward). The remaining
+  brainstorm ideas are queued with named blockers in §8 item 19 —
+  none faked. Board regenerated: 34 active, all-zero forward
+  records (slips 49/50 not yet graded into the ledger).
 - **Per-sport proving policy (2026-12-01, user-directed; PROVING.md
   rule 7):** every candidate's record is now reported POOLED and PER
   SPORT on the board. Pure price-only candidates (FORWARD-1 class) are
@@ -680,7 +750,14 @@ a live dashboard (PWA) the user follows on mobile.
    deploy keys, sequential and light.
 7. The Hetzner server is shared with the DI Quantum Core project (main chat) — coordinate
    big disk writes / service restarts with that chat.
-8. **Time is Calgary time (America/Edmonton), 12-hour clock, displayed everywhere** —
+8. **Busted-wallet governance (2026-12-02, brainstorm #29):** every proving
+   candidate carries a $100 paper wallet on the board (`wallet` field:
+   start 500m, balance = start + forward pnl; the staking overlay reports
+   its own wallet path). A balance under **$50 flags AT RISK** on the
+   board data. The flag is governance/display only — it never changes a
+   candidate's status, and **retirement stays an overseer act**, taken
+   deliberately and recorded, never an automatic consequence of the flag.
+9. **Time is Calgary time (America/Edmonton), 12-hour clock, displayed everywhere** —
    site, app, exporter stamps, overseer reports (user rule, 2026-11-30). The programme
    historically stamped America/Regina; the display/export layer was converted to
    Edmonton on 2026-11-30. Note: in current tzdata Alberta stays on UTC−6 year-round
@@ -881,6 +958,18 @@ court_state.json. Rolling-double goal recorded in §1/§4.
    data_core/proving/slip50_totals_extension.csv, then
    calibration.py); see §4 for the validation record and the
    model_p_fav fidelity finding.**
+   **GRADING CONTRACT EXTENDED 2026-12-02 (brainstorm batch): from
+   slip 49/50 grading onward, the harness invocation must ALSO pass
+   the per-slip slate and news extensions, or the slate/news
+   candidates silently score nothing: `--extra
+   data_core/proving/slip49_slate_extension.csv` (and slip50's),
+   `--extra data_core/proving/slip50_news_extension.csv` (slip 49
+   has none — its availability was never captured, honestly). The
+   extensions are built by data_core/proving/build_extensions.py
+   from the LOCKED slip JSONs (fills-only merge; they can never
+   overwrite a recorded value). The same applies to every future
+   slip: build its extensions at lock, pass them at grading
+   (BUILDER_NOTE_SLIP51.md §2).**
 7. **Data-foundation reconnection (2026-12-01, user-directed)** — DONE today:
    freeze-block audit (§4; full text in the goal hidden_files), Pinnacle
    reference captured for slip 49 (8/8, pre-tip), totals candidates
@@ -1071,6 +1160,69 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slate also publishes the top challenger's shadow card alongside the
     champion's card (site + proving board), so challenger verdicts
     accumulate visibly on identical games.
+19. **Brainstorm residue — queued with named blockers (2026-12-02,
+    "Implement all!" batch; NOT built, NOT faked — each unblocks only
+    when its named capture exists):**
+    - **#3 stale-price + #24 news-window moves** — need a TIMESTAMPED
+      reference-price series, not just lock/close pairs. Specified
+      unblock: extend the CLV watcher to also capture the reference
+      (Pinnacle) pair on the same pre-tip cadence and write receipts
+      with source + captured_at (the clv_receipts.jsonl schema already
+      carries both fields); a candidate registers only once a slate's
+      receipts carry a ref series with ≥3 pre-tip points per game.
+      (STEAM-LATE, #4, was assessed expressible from the existing
+      book-price receipts and registered in the batch — §4.)
+    - **#5 reverse line movement** — needs public betting splits
+      (bet % vs handle % per side). Not captured anywhere in the
+      programme. Named source needed: a splits feed captured at lock
+      and at close per game (e.g. the DK Network splits pages the
+      price route already reads, frozen into the slip JSON); no
+      candidate until splits are frozen data, never scraped live at
+      scoring time.
+    - **#13 margin-Elo** — registered as a MODEL HYPOTHESIS, not a
+      candidate: shadow-score slip 50+ games with margin-of-victory-
+      updated Elo ratings alongside v1 and compare calibration
+      (Brier/log-loss) on forward games only. Blocker: intake rows
+      must carry per-team FINAL SCORES (actual_total_points exists;
+      the split into home/away scores does not). No live model change
+      on fitted evidence — promotion is a court act after a forward
+      calibration win.
+    - **#16 pace-adjusted totals** — needs per-team pace and
+      defensive-rating fields frozen at lock. Specified capture:
+      pace (possessions/48) + def_rating for both teams, from the
+      same dated standings/stats read the intake already performs,
+      recorded as pf/pa-style frozen fields; then a totals sibling
+      candidate may register.
+    - **#21 NCAAB conference totals** — checked at batch time and
+      QUEUED: slip 50's capture carries NCAAB totals lines and O/U
+      prices (40/40 on the slate) but NO conference tags (league is
+      recorded as plain "NCAAB"). Unblock: a conference field per
+      NCAAB game at intake (from the fixture source), then register
+      TOTALS-NCAAB-CONF.
+    - **#22 goalie field (feeds GOALIE-BACKUP, registered and
+      waiting)** — the goalie freeze steps must load the hockey
+      partition and record, per team, the confirmed starter and
+      whether he is the team's primary (goalie_backup_fav/dog).
+      Slip 50's goalie sidecars cover only non-hockey games as
+      OUT_OF_SCOPE; there is no NHL entry to derive from.
+    - **#23 tennis surface splits** — no tennis intake exists (tennis
+      sits in the ledger era only). Unblock: a tennis-bearing slate
+      whose intake freezes the surface per match; then a
+      surface-split candidate may register per sport rule 7.
+    - **#33 weather totals** — the roof block exists; weather capture
+      does not. Specified fields per outdoor game at lock: roof
+      status (already blocked), temperature, wind speed/direction,
+      precipitation — from a dated forecast read, frozen, never
+      back-filled.
+    - **#34 referee tendencies** — officials are not captured.
+      Specified fields: assigned referee/crew per game at lock (from
+      the league's dated officials listing) + a frozen historical
+      foul/penalty rate per official built only from graded games.
+    - **#35 motivation asymmetry** — standings context is partial
+      (playoff/elimination state is not frozen per game). Queue for
+      late-season slates: freeze each team's games-back / clinched /
+      eliminated state at lock; a candidate registers only when that
+      block exists on a full slate.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
