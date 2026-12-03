@@ -5,7 +5,30 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 49 —
+Last updated: 2026-12-03 (improvement loop run 50 —
+THE SLIP-FILE MAP IS NO LONGER HAND-WRITTEN:
+plain summary: the list of which files make up
+a slip — the list whose slip-50 stopping point
+silently killed slip 51's in-game captures in
+run 49 — is no longer written by hand in four
+places. One shared tool now works the list out
+from the files actually on disk (a slip's own
+file, its soccer file and its hockey file, and
+nothing else — sidecar files never count), so
+slip 52 and every slip after it are covered the
+moment they lock, with no edit anywhere. Slips
+49, 50 and 51 read back exactly as before in
+every tool that uses the list (bench: all cases
+pass, including a made-up slip 52 found with no
+code change and a pre-49 slip refused by name,
+as the old lists refused it), tonight's
+half-time capture ran clean on the new code
+while slip 51 was being played, and the full
+self-check passes 7 of 7 with the ledger
+byte-identical. The fresh forward count stays
+48 — slip 51 is being played tonight and grades
+when its games finish. Full record: §8
+item 55. Prior stamp: improvement loop run 49 —
 SLIP 51'S IN-GAME CAPTURES WERE SILENTLY
 DEAD AND ARE NOW RUNNING: plain summary: the
 three tools that record what happens while
@@ -5580,7 +5603,10 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     per slip in three files — slip 52's
     lock assembly must add its entry to
     all three (item 53 next step (b) now
-    carries this by name); (b) S51-29's
+    carries this by name) — CLOSED by
+    run 50 (item 55): the map is now
+    discovered from disk, not hand-
+    extended; (b) S51-29's
     sheet depends on the fixture appearing
     on ESPN's Dec 4 board before 02:30Z —
     if it never appears, its honest
@@ -5593,6 +5619,72 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     the map entries inside the assembly;
     after 04:00Z verify the CLV watcher's
     final tally and remove its job.
+55. **THE SLIP-FILE MAP IS NOW DISCOVERED,
+    NOT HAND-WRITTEN — RUN 49'S NAMED
+    RESIDUAL CLOSED (2026-12-03, improvement
+    loop run 50).** Plain summary: one shared
+    list-maker now works out which files make
+    up a slip from the files on disk, so no
+    future slip can silently lose its captures
+    the way slip 51 nearly did. New module
+    data_core/slip_partitions.py: a slip's
+    partitions are exactly slip<N>.json,
+    slip<N>_soccer.json, slip<N>_hockey.json
+    when present, in that order — sidecars
+    (bet layer, totals, status, research)
+    never count. The capture era floor is
+    named in the module: these tools only
+    ever covered slips 49+, and a pre-49 or
+    absent slip fails loud by name (through
+    .get() it returns the caller's default,
+    lineup_capture's standing behaviour).
+    The four hand-written copies
+    (halftime_capture, boxscore_capture,
+    props_capture, proving/build_extensions)
+    now all read the shared map; lineup and
+    live-trail follow through halftime as
+    before. Checked compatible, deliberately
+    untouched: auto_slip's draft override
+    (it re-points the props tool at the draft
+    folder with its own list — still works)
+    and the per-slip intake modules (each is
+    one slip's frozen record, not a shared
+    map). Bench data_core/test_slip_
+    partitions.py PASS on every case: slips
+    49/50/51 reproduce the old lists exactly
+    in all four tools; game counts unchanged
+    (halftime 8/37/17, box scores 8/17/9,
+    props 8/11/3, extensions 8/40/29); a
+    synthetic slip 52 is discovered with no
+    code edit and its sidecars excluded;
+    iteration over the map returns exactly
+    [49, 50, 51] (round8_studies' view).
+    Live proof the same run: halftime_
+    capture --slip 51 on the new code exited
+    0 during play (S51-01's break already
+    held, the other 16 refused by name as
+    not yet at half-time), and the in-window
+    arm (pid 2243) and live-trail writer
+    (pid 2244) stayed alive throughout.
+    Isolation: self-check PASS 7/7 after;
+    ledger byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium). Pre-fix copies of all
+    four edited files are in the goal's
+    hidden_files/partitions_dynamic_
+    2026-12-03/. Kind of act (§5 rule 19):
+    NON-COURT (capture/governance). Next
+    steps unchanged: grade slip 51 tonight
+    with its GRADED marker written in the
+    same act (fresh 48 → 77); build + lock
+    slip 52 Dec 4 with every lock step in
+    the assembly — the partitions step is
+    now automatic and is struck from that
+    checklist; after 2026-12-04T04:00Z
+    verify slip 51's watcher final tally
+    and remove the slip-clv-watch-slip51
+    job, and verify the in-window arm's
+    final tally at grading.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
