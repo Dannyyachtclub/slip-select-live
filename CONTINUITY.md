@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 42 —
+Last updated: 2026-12-03 (improvement loop run 43 —
+SLIP 51 GRADING INTAKE BUILT + FOLLOW-ALONG RUN,
+BEFORE THE FIRST TIP: plain summary: tonight's
+grading would have failed at its first step because
+no intake module existed for slip 51, and the
+follow-the-winners picks pass could not run either
+(it reads the intake's rows); both are now built and
+proven before any game tips — the intake reproduces
+all 29 locked picks exactly (in blank model mode:
+the slip carries a filled model number, but the lock
+picks were worked out with that field blank, the
+same pattern slip 49 proved), every one of the 98
+testers runs on its rows, and slip 51's follow-along
+picks are on file (29 games, 48 testers with fires)
+for the site's next publish. The fresh forward count
+stays 48 — slip 51 tips from 18:00Z today and grades
+tonight via auto_grade.py --slip 51. Full record:
+§8 item 47. Prior stamp: improvement loop run 42 —
 VENUE FORMAT NOW STAMPED AT BUILD: plain summary:
 the venue-day check restored in run 40 could not
 read any of slip 51's games because the slip builder
@@ -4859,6 +4876,58 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     registry untouched at 98 (moratorium), nothing
     published by this run. This run's act is
     NON-COURT (capture/governance) under §5 rule 19.
+47. **SLIP 51 GRADING INTAKE BUILT + FOLLOW-ALONG RUN
+    (2026-12-03, improvement loop run 43 — plain
+    English: the tool that turns slip 51's locked
+    games into graded record rows now exists and is
+    proven before the games are played, and the
+    follow-the-winners picks for slip 51 are on
+    file).** Found this run: `intake_slip51.py` did
+    not exist — `auto_grade.py` fails a slip at its
+    intake stage when the module is missing (its own
+    code says so), and `follow_along_picks.py`
+    imports the intake's build_rows, so slip 51 had
+    neither a grading path nor its §17 lock-time
+    follow-along pass (follow_along.json carried
+    slip 50 only). Built: `data_core/intake_slip51.py`,
+    adapted from the validated slip-50 path (slip 51
+    was built by auto_slip reusing build_slip50's
+    game_record/score_game; partitions slip51.json
+    9 basketball + slip51_soccer.json 8 +
+    slip51_hockey.json 12 = 29 games; the run-28
+    scores requirement carries over — no per-team
+    score split, no append). Validation (pre-tip,
+    ledger untouched): frozen-value cross-check
+    clean (de-vig + overround recompute vs the lock
+    files on all 29); FILLED model mode FAILS pick
+    reproduction exactly as slip 49's pattern
+    predicts (Legacy 22/29, Quantum lock stack
+    25/29, Selector replication 23/29 — the lock
+    picks were computed with model_p_fav blank even
+    though the slip records carry a filled value),
+    so the intake's recorded mode is BLANK, under
+    which every exact stack reproduces 29/29
+    (Legacy, Regime, Vanguard sitting, Quantum G761
+    lock stack, Selector G547 replication) and all
+    98 registered scorers execute end to end on the
+    rows. Follow-along: `follow_along_picks.py
+    --slip 51` ran clean — 29 locked games, 98
+    strategies read, 48 with fires, no lock-frozen
+    extension CSVs exist for slip 51 yet (merged:
+    none, named honestly; the totals extension is
+    written by the intake at grading). Isolation:
+    ledger unchanged (656 rows, sha256 e2701613…),
+    slip51.json byte-identical (sha256 4c3f1527…),
+    self-check PASS 7/7 after (06:00 CST), registry
+    untouched at 98 (moratorium), nothing published
+    by this run (the bridge publishes the new
+    follow-along section on its next cycle). Tonight:
+    grade slip 51 once all games are final via
+    `auto_grade.py --slip 51 --results …` (two-source
+    winners + totals + score splits) — fresh count
+    48 → 77, crossing the 60-priced burial line for
+    the pooled headline lines. This run's act is
+    NON-COURT (grading/governance) under §5 rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
