@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 39 —
+Last updated: 2026-12-03 (improvement loop run 41 —
+SHARP-PRICE CAPTURE REPAIRED BEFORE SLIP 51'S TIPS:
+plain summary: the sharp book's price file is so big
+that the old way of reading it choked on every soccer
+game, so slip 51 locked with no sharp price on any of
+its 8 soccer games; the capture now falls back to the
+second reading route that already worked elsewhere in
+the system, and a new guard refuses any captured pair
+whose favourite side disagrees with our own book (a
+wrong price is worse than no price — the guard caught
+two wrong-fixture matches on its first day, one of
+them on a capture this same run had just landed, which
+was reverted and re-stamped honestly). Slip 51's
+soccer sharp prices now stand 5 of 8 captured (all
+five checked against our own book), 3 honestly not
+captured with reasons. Self-check PASS 7/7; the fresh
+forward count stays 48 — slip 51 tips from 18:00Z
+today and grades tonight. Full record: §8 item 45.
+Prior stamp: improvement loop run 39 —
 SLIP 51 LOCKED + SELF-CHECK BACK TO FULL PASS: plain
 summary: the published 98-candidate board now verifies
 clean end to end (self-check PASS on all 7 items incl.
@@ -4710,6 +4728,70 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     bankroll, kings and vault sections byte-identical).
     No backtest data was touched; the defect was purely
     in the exporter's merge order.
+45. **REFERENCE-PRICE TRANSPORT FIXED + WRONG-FIXTURE
+    GUARD (2026-12-03, improvement loop run 41 — plain
+    English: the sharp book's prices for slip 51's
+    soccer games could not be read at all, and now
+    they can; and a captured price that names the
+    wrong favourite is refused, never kept).** Run 39
+    named the gap: at slip 51's lock the reference
+    (sharp-book) capture read 7 of 9 basketball games
+    and 0 of 8 soccer games — every soccer read died
+    with 'IncompleteRead (30935489 bytes read)' because
+    the sharp book's soccer file is ~31 MB and the
+    plain reader chokes on it from this machine (the
+    same failure the closing-price fallback route was
+    repaired for in run 30). Fix, transport only, in
+    data_core/ref_price_capture.py: fetch() now tries
+    the plain reader first and falls back to curl —
+    the identical pattern proven in clv_fallback_route
+    (run 30) and ghost_capture (run 27); parsing,
+    matching and prices unchanged. Measured effect on
+    slip 51's soccer partition (bench dry-run, then a
+    real pre-tip re-capture — the module's own standing
+    rule: safe to re-run, last pre-tip capture wins,
+    never back-filled after tip): captured 0 of 8 →
+    5 of 8 via Pinnacle (S51-02, 04, 06, 07, 29), each
+    verified favourite-side-consistent with the slip's
+    own book; the 3 honest misses are S51-01 and S51-05
+    (lower-division Copa del Rey fixtures the sharp
+    book does not list — 'fixture not found', the same
+    standing pattern as slip 50's cup games) and S51-03
+    (see the guard). Basketball bench: unchanged at
+    7 captured / 2 not — no false rejections; the
+    basketball partition file was NOT re-run (its 7
+    captures stand as locked). THE GUARD: this run's
+    first real capture landed a WRONG pair on S51-03
+    (Juventus vs Sassuolo: captured home 4.52 / away
+    1.6897 against our book's home 1.3226 — the name
+    matcher had landed on a different fixture carrying
+    the same team names inside its 36-hour window; an
+    S51-02 dry run flipped the same way, so the flip
+    is intermittent, driven by the source's own
+    listing order). The wrong pair was reverted by
+    hand under the slip lock with its reason written
+    on the game, then a favourite-side guard was added
+    to the capture itself: where the slip carries its
+    own moneylines, a reference pair whose favourite
+    side disagrees with our book is rejected with the
+    reason recorded — a wrong price is worse than a
+    miss. Bench: S51-03 rejected with that exact
+    reason; no other bench result changed. On the
+    final real run the matcher flipped S51-02 again —
+    the guard rejected the new pair and the module
+    kept the earlier verified capture (1.7874 / 4.8),
+    which is the designed outcome. Residual, named:
+    the guard reads only where the slip carries its
+    own moneylines (slip 51 carries them on every
+    game); a same-names fixture with the SAME
+    favourite side would still pass — the 36-hour
+    window and name rules are unchanged, and tightening
+    them is a separate, named question, not done here.
+    Self-check after: PASS 7/7 (04:02 CST); ledger
+    unchanged at 656 rows; registry untouched at 98
+    (moratorium); nothing published by this run (the
+    bridge publishes). This run's act is NON-COURT
+    (capture/governance) under §5 rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
