@@ -5,7 +5,36 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~10:00 PM Calgary (improvement
+Last updated: 2026-12-02, ~11:15 PM Calgary (ROUND 21
+LANDED — "The volume machine", the survival letter's
+first build, rounds 21+ approved by the user on the
+~10:50 PM voice call: plain summary: the court gets
+fed. The ghost camera's rhythm is fixed — a pass
+runner now films each game up to seven times a day
+(the day the board posts, morning, midday, lock
+hour, an hour before, five minutes before, at the
+off); on the last full film day 86 of 139 games had
+carried exactly one priced look, which is why the
+practice court's trail ideas starved. A per-team
+fixture memory now stands (1,082 fixtures, 951
+teams, back to August) so rest days can be asked;
+the tired-teams study re-ran on it — both teams'
+rest known on 31 of 105 practice games, only 1
+double-tired game, verdict still cannot-read with
+the counts printed, maturing around December 9.
+The sharp book's draw price is wired onto soccer
+frames (6 of 8 priced games on the first wired
+pass; the 2 misses are games the sharp book does
+not list at all, named) — the field whose absence
+faked a 71% winner in round 19. A weekly steering
+table ranks testers by beating the closing price
+(steering only — it crowns and buries nothing),
+and a focus list names the 25 testers fed first
+(a feeding order, not a cut; the registry is
+untouched at 94). Full record: PROVING.md round-21
+section; §8 item 39. Slip 50 NOT graded by this
+build — the improvement loop's act tonight. Prior
+~10:00 PM Calgary stamp: improvement
 loop run 36 — slip-50 grading PREPARED: 38 of 40 final
 scores banked, the 36 ESPN finals second-source verified
 36/36 agree from independent non-ESPN sources, hockey
@@ -4142,6 +4171,92 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     check stays OWED for rounds 7–20. Slip 50 NOT
     graded by this build — tonight's §1b act. The
     Dec 3 draft NOT locked by this build.
+39. **ROUND 21 LANDED (2026-12-02, the survival
+    letter's first build — "The volume machine":
+    the ghost film cadence + pass runner, the
+    per-team fixture history store, the sharp draw
+    price on the film, the beat-the-close steering
+    table, the focus-25 feeding order, the Volume
+    machine site card). Rounds 21+ were approved
+    by the user on the ~10:50 PM voice call
+    ("Okay. Implement that."); the letter's mapping
+    is recorded in ROUNDS_PROGRAM.md.** Full
+    record: PROVING.md round-21 section. Everything
+    lives in ghost_pass_runner.py +
+    fixture_history.py + round21_studies.py, rides
+    the board as round21_studies, and re-runs on
+    the grading chain (auto_grade.py gained a
+    "fixture history rebuild" stage and a "round-21
+    volume studies" stage). Sequencing guard held:
+    the ledger stood at 616 rows throughout; slip
+    50 was NOT graded by this build. (a) **Film
+    cadence**: the runner computes due passes from
+    the clock (dayopen from 18:00 the evening
+    before, opening, midday, lock, T-60, T-5,
+    closing sweep) and runs ghost_capture for
+    exactly those; ghost_capture gained the new
+    pass names and a --window-minutes filter.
+    Census on the last full film day (Dec 2): 86 of
+    139 fixtures carried exactly one priced pre-tip
+    pass, 21 none, 32 two — the starvation round 19
+    found, now measured on the board. Demonstrated
+    live: the Dec-3 dayopen pass ran on the evening
+    of Dec 2 (53 fixtures, 44 priced); Dec 3 is the
+    first multi-pass day, its later passes arming
+    as the overseer loops call the runner. (b)
+    **Fixture history**: 1,082 fixtures, 951 teams,
+    2026-08-14 .. 2026-12-03, built only from
+    records on file (slip files 491, ghost film
+    158, season captures 433); rest_days and
+    back-to-back answered per team per date,
+    unknown never estimated. The double-tired
+    re-run (TRAINING): 105 practice games carry a
+    filmed totals line and a kept result; both
+    rests known on 31; double-tired games 1 —
+    below the frozen bar of 5, so NOT_MEASURABLE
+    stands with counts printed; matures around
+    2026-12-09 on daily film. (c) **Draw price**:
+    GhostPinnacle.prices3 wires the sharp book's
+    three-way prices onto priced soccer frames as
+    ref_draw — VERIFIED LIVE on the Dec-3 dayopen
+    pass, 6 of 8 priced soccer frames (Premier
+    League 3.83; Copa del Rey 3.98, 4.37, 3.19;
+    Coppa Italia 5.90; Liga MX 3.39); the 2 misses
+    are fixtures the sharp book does not list at
+    all (Real Ávila v Getafe, Coria v Málaga —
+    named, never filled). No registration: the
+    GP-3 family re-tests in a later round on
+    accumulated wired film. (d) **Beat-the-close
+    steering**: 26 testers hold a recorded close on
+    slip 49's 8 graded games, 18 rank at 3+ closed
+    bets; BEAT-THE-CLOSE leads 4 of 4 with 1.75m
+    kept per bet — STEERING ONLY in frozen words:
+    it crowns nothing and buries nothing, sample
+    sizes printed on every row. (e) **Focus 25**:
+    frozen rule (careful score, then priced bets,
+    then real score; unscored testers below scored;
+    family cap 5 on the first walk, then fill in
+    score order) — first list headed by the totals
+    family (totals-extreme-fade, totals-gap,
+    totals-gap-p7, totals-gap-p3) with
+    anti-portfolio fifth; 25 of 92 betting testers.
+    THE REGISTRY IS UNTOUCHED (94 before and
+    after, sha unchanged) — a feeding order for
+    reports, syndicate weighting and overseer
+    attention, never a cut. Site: Proving gains
+    **The volume machine — feeding the court**
+    after The mirror and before The season — the
+    cadence line, the memory line, the tired-teams
+    verdict, the draw line with its named misses,
+    the steering top five, the focus list. LOOK-6
+    stamp unchanged; money anchors byte-identical.
+    Validation (validate_round21) and site harness
+    (round21_harness.js, 16/16); self-check PASS
+    7/7 at close. The real-browser 390px overflow
+    check stays OWED for rounds 7–21. Slip 50 NOT
+    graded by this build — the improvement loop's
+    act tonight. The Dec 3 draft NOT locked by
+    this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

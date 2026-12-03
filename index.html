@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3303,6 +3303,57 @@ function mirrorHTML(PB){
   const il=st.idea_ledger||{};
   if(il.line){
     h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The idea ledger:</b> '+esc(il.line)+'</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-21: the volume machine (Proving) ----------
+   The survival letter's first build: feed the court.
+   The camera now films each game up to seven times a
+   day, the per-team fixture memory is kept, the sharp
+   book's draw price is on the film, a weekly steering
+   table ranks testers by whether their price beat the
+   closing price, and a focus list of 25 says who gets
+   fed first — a feeding order, not a cut. All read
+   from the board's round-21 studies, nothing typed by
+   hand. */
+function volumeMachineHTML(PB){
+  const st=(PB&&PB.round21_studies)||null;
+  if(!st||!st.focus_25) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The volume machine — feeding the court</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(st.label||"")+'</p>';
+  if(st.film_cadence_line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">More looks at every game:</b> '+esc(st.film_cadence_line)+'</p>';
+  }
+  const fh=st.fixture_history||{};
+  if(fh.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">A memory for every team:</b> '+esc(fh.line)+'</p>';
+  }
+  if(st.double_tired_line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Tired teams:</b> '+esc(st.double_tired_line)+'</p>';
+  }
+  if(st.draw_price_line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The draw price, filmed:</b> '+esc(st.draw_price_line)+'</p>';
+    const nm=(st.draw_price||{}).named_missing||[];
+    if(nm.length){
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">Not listed by the sharp book: '+nm.map(function(x){return esc(x);}).join("; ")+'.</p>';
+    }
+  }
+  const bc=st.beat_the_close||{};
+  if(bc.label){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Beating the closing price (a steering look, not a score):</b> '+esc(bc.line||"")+'</p>';
+    const R=(bc.ranked||[]).slice(0,5);
+    for(const r of R){
+      const kept=(r.value_kept_per_bet_m===null||r.value_kept_per_bet_m===undefined)?"":(", and keeping about $"+(Math.abs(r.value_kept_per_bet_m)*0.2).toFixed(2)+" a bet by taking the early price");
+      h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(r.id)+': beat the closing price on '+num(r.beat_count)+' of '+num(r.picks_with_close)+' bets'+esc(kept)+'.</p>';
+    }
+  }
+  const fz=st.focus_25||{};
+  if(fz.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The focus 25 — fed first, nobody cut:</b> '+esc(fz.line)+'</p>';
+    const L=fz.list||[];
+    if(L.length){
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">'+L.map(function(c){return esc(c.focus_rank)+". "+esc(c.id);}).join(" · ")+'</p>';
+    }
   }
   return h+'</div>';
 }
