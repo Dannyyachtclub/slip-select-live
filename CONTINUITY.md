@@ -5,7 +5,41 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 47 —
+Last updated: 2026-12-03 (improvement loop run 48 —
+THE CHOSEN-BETS GATE PASSES AGAIN: plain
+summary: the gate that checks each slip's three
+chosen bets (the bets the site's money record
+counts) was failing on slips 45 and 49–51, and
+every failure turned out to be the gate speaking
+an older dialect than the builders, never a
+wrong bet: slips 49–51 write their slip number
+as a plain number while the gate expected the
+word form; slip 51's third chosen bet is a
+soccer draw that lives in the soccer partition
+file, which the gate never opened; that same
+bet's kind (a draw-consensus fire, swapped in
+under the anti-correlation rule) was not in the
+gate's list, though it matches the slip's own
+draw-desk fire exactly; and slip 45's file is a
+re-derivation from the frozen export whose
+original lock is lost, so its chosen layer
+exists in no restored source and cannot be
+rebuilt without inventing bets — it is now
+counted by name as excluded for that reason,
+the same way pre-39 slips are counted. The gate
+now reads all of these properly (its own test
+grew 23 → 32 cases, all passing, including new
+cases that still fail a wrong slip number, a
+wrong draw price, and a partition game that is
+truly absent), the slip builder now writes the
+word-form slip number so slip 52 onward speaks
+the old dialect again, and the gate's live run
+passes: 9 slips, 27 chosen bets, no failures.
+The full self-check passes 7 of 7 and the
+ledger is byte-identical. The fresh forward
+count stays 48 — slip 51 tips from 18:00Z today
+and grades tonight. Full record: §8 item 53.
+Prior stamp: improvement loop run 47 —
 SLIPS 49 AND 50 NOW READ GRADED EVERYWHERE —
 THE GRADING-LATENCY GATE PASSES AGAIN: plain
 summary: the state file the latency gate reads
@@ -5383,6 +5417,75 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     the chosen-bets gate dialect on slips
     49–51; (c) build + lock slip 52 Dec 4
     with every lock step in the assembly.
+
+53. **CHOSEN-BETS GATE DIALECT REPAIRED —
+    GATE FAIL (6 named failures) → PASS
+    (2026-12-03, improvement loop run 48).**
+    Item 52's named next step (b), executed.
+    Diagnosis, per failure, each checked
+    against the frozen record BEFORE any
+    change: (1) CHOSEN_SLIP_ID_MISMATCH_49/
+    50/51 — slips 39–48 write slip_id as the
+    string "slip<N>"; the auto_slip builder
+    (slips 49–51) writes the integer <N>. The
+    gate now accepts either form as the
+    file's identity and still fails any other
+    value by name. (2) CHOSEN_GAME_MISSING_
+    S51-07 + (3) CHOSEN_KIND_UNKNOWN_S51-07 —
+    slip 51's third chosen bet (the §1
+    anti-correlation swap, run 39) is the
+    draw desk's S51-07 Draw @ 3.35, a soccer
+    game frozen in slip51_soccer.json, which
+    the gate never read: it now merges the
+    slip's own _soccer/_hockey partition
+    games into its game map (the bet then
+    validates exactly: Draw, draw_price 3.35),
+    and the kind "draw_consensus" is accepted
+    ONLY when the entry matches the slip's
+    own bet_layer.draw_desk (game, pick,
+    price) exactly — new named failures
+    CHOSEN_DRAW_MISMATCH_<gid> /
+    CHOSEN_DRAW_DESK_MISSING_<n>; one-way
+    only (slip 50's unpromoted desk fire
+    stays legitimate). (4) CHOSEN_LAYER_
+    MISSING_45 — slip 45's file declares
+    itself RE-DERIVED (2026-11-30, from the
+    frozen export; original lock absent from
+    every backup, locked_at null) and the
+    export itself carries no chosen layer
+    for slip 45 (its site bets list only the
+    grand pick + a paper underdog-desk line):
+    the layer exists in NO restored source
+    and rebuilding it would fabricate the
+    very bets the gate exists to protect, so
+    a re-derived file with no chosen layer
+    is counted in the receipt as
+    scope_rederived_excluded (named: [45]),
+    the gate's existing pre-39 scope_excluded
+    treatment; a re-derived file WITH a layer
+    is judged normally. Builder fix so the
+    drift stops: auto_slip.py now writes
+    slip_id "slip<N>" (string) — slip 52
+    onward; locked slips 49–51 are NOT
+    rewritten. Measured: gate self-test
+    23/23 → 32/32 (9 new cases incl. the
+    three negative controls above); live run
+    FAIL [6 failures] → PASS, 9 slips / 27
+    chosen checked, failures []; self-check
+    PASS 7/7 after; ledger byte-identical
+    (656 rows, sha256 e2701613…). Pre-fix
+    copies of both edited files are in the
+    goal's hidden_files/chosen_gate_fix_
+    2026-12-03/. Kind of act (§5 rule 19):
+    NON-COURT (gate/governance). Next steps:
+    (a) grade slip 51 tonight (fresh 48 →
+    77) AND write its GRADED marker in the
+    same act (run 47's lesson); (b) build +
+    lock slip 52 Dec 4 with every lock step
+    in the assembly; (c) after 2026-12-04
+    T04:00Z, verify slip 51's watcher final
+    tally and remove the slip-clv-watch-
+    slip51 job.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
