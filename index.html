@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+betThePriceHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+betThePriceHTML(PB)+honestyPackHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3463,6 +3463,54 @@ function betThePriceHTML(PB){
   const sm=st.server_move||{};
   if(sm.state){
     h+='<p class="mut" style="font-size:.85rem;margin:10px 0 0"><b style="color:var(--ink)">Moving to the server:</b> '+esc(sm.state)+'.</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-23: the honesty pack (Proving) ----------
+   Four rules that keep the programme honest with itself:
+   the king courts' share of the work is capped while
+   every king is losing, no new testers may be added for
+   two weeks, the simple rule's verdict is written down
+   before its count reaches 100, and the practice court
+   can bar a new idea before it ever touches a real slip.
+   Every line is read from the board's round-23 studies,
+   nothing typed by hand. */
+function honestyPackHTML(PB){
+  const st=(PB&&PB.round23_studies)||null;
+  if(!st||!st.courts_cap) return "";
+  const per100=(v)=>((v>=0?"+$":"-$")+Math.abs(v).toFixed(2)+" for every $100 bet");
+  let h='<div class="card" style="margin-bottom:14px"><b>The honesty pack — rules that keep us honest</b>';
+  const cc=st.courts_cap||{};
+  const K=cc.kings_fresh||[];
+  if(cc.cap_active&&K.length){
+    let best=K[0];
+    for(const k of K){ if((k.roi_pct||-999)>(best.roi_pct||-999)) best=k; }
+    h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">The king courts are on a budget:</b> about one build in five goes to the five king courts until one of them turns a profit over 100 or more real bets. The cap is on — the best king line on new games right now is '+esc(best.name||"")+' at '+per100(best.roi_pct||0)+' over '+num(best.priced||0)+' bets, and the other four are worse.</p>';
+  }
+  const mo=st.moratorium||{};
+  if(mo.registry_candidates!==undefined){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">No new testers for two weeks:</b> from December 3 to December 17, 2026 the books stay frozen at '+num(mo.registry_candidates)+' testers. The ones already here keep being judged; the effort goes to more games and grading instead.</p>';
+  }
+  const fv=st.forward1_verdict||{};
+  const pv=fv.pooled||{};
+  if(pv.priced!==undefined){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The simple rule\'s verdict is written down in advance:</b> when it reaches 100 real bets we read the answer exactly as pre-written — as a whole, and sport by sport — and nobody can move the bars afterwards. Today it stands at '+num(pv.priced)+' bets: '+num(pv.W)+' won, '+num(pv.L)+' lost, '+per100(pv.roi_pct||0)+'.</p>';
+    const bs=fv.by_sport||{};
+    const parts=[];
+    if(bs.basketball) parts.push('Basketball: '+num(bs.basketball.priced||0)+' bets, '+per100(bs.basketball.roi_pct||0));
+    if(bs.soccer) parts.push('Soccer: '+num(bs.soccer.priced||0)+' bets, '+per100(bs.soccer.roi_pct||0)+' — it lost more games than it won and still made money, because its winners were priced big; the pre-written bars judge it on money made, not on games won');
+    if(bs.hockey) parts.push('Hockey: '+num(bs.hockey.priced||0)+' bets — too few to judge');
+    if(parts.length) h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">'+parts.map(esc).join('. ')+'.</p>';
+  }
+  const pk=st.ghost_prekill||{};
+  const pool=pk.pool||{};
+  if(pool.court_games_priced_with_results!==undefined){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The practice court can bar a new idea:</b> if an idea loses at least $15 for every $100 bet over at least 40 practice bets, and does worse than simply following the market on the same games, it is barred before it ever touches a real slip. Barred so far: <b style="color:var(--ink)">'+((pk.pre_killed&&pk.pre_killed.length)?esc(pk.pre_killed.join(", ")):"none")+'</b>.</p>';
+    const F=pk.families||[];
+    if(F.length){
+      const bits=F.map((f)=>esc(f.name||f.id)+' has '+num((f.line||{}).priced||0)+' practice bets ('+per100((f.line||{}).roi_pct||0)+')');
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">The four outside ideas are nowhere near the 40-bet bar yet: '+bits.join('; ')+'. The practice pool with known results stands at '+num(pool.court_games_priced_with_results)+' games.</p>';
+    }
   }
   return h+'</div>';
 }

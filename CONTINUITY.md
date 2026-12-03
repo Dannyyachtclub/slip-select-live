@@ -5,8 +5,21 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03, ~1:05 AM Calgary (user-directed
-display build — FOLLOW THE WINNERS: the site's featured
+Last updated: 2026-12-03 (ROUND 23 LANDED — THE
+HONESTY PACK: the courts budget cap is §5 rule 19
+(court work ~1 build in 5 until a king posts a
+positive 100+ priced fresh record; cap ON), FORWARD-1's
+per-sport verdict is PRE-REGISTERED and frozen in
+PROVING.md round-23 §2 with today's lines beside the
+bars, the ghost court holds pre-kill power over
+unregistered standalone ideas under three frozen bars
+(first run: NONE barred — every family stopped by the
+40-bet bar at 3 priced practice bets), and the tester
+moratorium is §5 rule 20 (no registrations
+2026-12-03 → 2026-12-17 Calgary). Registry untouched
+at 98. Full record: §8 item 42. Prior ~1:05 AM Calgary
+stamp: user-directed display build — FOLLOW THE
+WINNERS: the site's featured
 display now shows the in-profit strategies' own picks, each
 in its own block with up to 3 picks on the slip, for the
 user to follow by hand for fun, unproven ones included and
@@ -1961,6 +1974,22 @@ file's own labelled witness block; odds boosts chartered
 (no public feed verified). Site: a Price layer card on
 Proving. Slip 50 NOT graded by this build.
 
+FORWARD-1 VERDICT PRE-REGISTERED (round 23, 2026-12-03,
+§8 item 42): before FORWARD-1's count grows past 48
+priced fresh games, the exact bars for calling its edge
+real — (a) real overall, (b) real in a named sport
+only, or (c) not real — are frozen in PROVING.md's
+round-23 section, with today's board-verified lines
+recorded beside them: pooled 26W-22L, +18.54% on 48;
+basketball 15W-10L, +12.86% on 25; soccer 9W-11L,
++21.72% on 20 — price-driven, judged on return under
+the soccer clause written beside the bars; hockey
+2W-1L on 3, too few to judge. The read happens at the
+first grading that takes FORWARD-1 to 100 priced fresh
+games, or at its burial if that comes first. The
+criteria are frozen: a later change is a corrections
+entry, never a quiet edit.
+
 ## 5. Standing rules (do not break)
 
 1. **Out-of-sample beats fitted, always.** Never report fitted ROI as proof.
@@ -2106,6 +2135,35 @@ Proving. Slip 50 NOT graded by this build.
     Milestone reports (rounds landing, verdicts, the
     weekly letter) follow their own standing cadence and
     are not nudges under this rule.
+19. **The courts budget cap (round-23, 2026-12-03).**
+    Until a sitting king posts a POSITIVE forward record
+    over at least 100 priced fresh games, court
+    mutation/generation work is capped at roughly ONE
+    build act in five; the rest of the build budget goes
+    to volume, grading, captures and the forward evidence
+    itself. A build act is one dispatched build — a round,
+    a court generation, or a comparably sized piece of
+    work — and nobody may quietly re-define it to game
+    the share. The overseer log tracks the running share
+    of court vs non-court build acts from this rule
+    onward. This is a discipline rule, enforced by
+    judgement and the log — honestly labelled as such,
+    not code. State at writing (board-verified
+    2026-12-03): all five king lines are under water on
+    the 48 priced fresh games (Legacy −24.83%, Regime
+    −11.65%, Quantum −39.14%, Selector −24.08%, Vanguard
+    −32.70%), so the cap is ON.
+20. **The tester moratorium (round-23, 2026-12-03).**
+    No new candidate registrations from 2026-12-03
+    through 2026-12-17 (Calgary) — the registry stands
+    frozen at 98 candidates while the build budget goes
+    to volume (more graded games), the Round 24 adversary
+    work, and grading itself. The sole exception: a
+    safety-driven registration the overseer justifies IN
+    WRITING in this manual at the time it happens. The
+    moratorium binds registrations, not judging: burials,
+    graduations and verdicts proceed on the existing
+    registry exactly as chartered.
 
 ## 6. Integrity gates
 
@@ -4469,6 +4527,78 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     index.html/CONTINUITY — no other build's work was
     overwritten. The real-browser 390px overflow check stays
     OWED (now rounds 7–22 + this section).
+42. **ROUND 23 LANDED (2026-12-03, Rounds 23+ pool — the
+    second survival letter's first block, "The honesty
+    pack"; user approved the whole list "Do it all / full
+    send" 2026-12-03 ~1:25 AM Calgary):** four governance
+    builds; the registry is UNTOUCHED at 98 candidates
+    (sha256 7a948a3d…, byte-identical before and after —
+    this round is itself under the moratorium it writes).
+    (1) COURTS BUDGET CAP — §5 rule 19: court
+    mutation/generation work capped at roughly one build
+    act in five until a sitting king posts a positive
+    forward record over 100+ priced fresh games;
+    judgement-enforced and honestly labelled as such;
+    the overseer log tracks the running share (first
+    entry: 0 court acts of 1 build act since the rule).
+    State: cap ON — all five kings under water on the 48
+    fresh games (Legacy −24.83%, Regime −11.65%, Quantum
+    −39.14%, Selector −24.08%, Vanguard −32.70%).
+    (2) FORWARD-1 PER-SPORT VERDICT PRE-REGISTERED —
+    PROVING.md round-23 §2 (and the §4 note above): the
+    exact frozen bars for (a) real overall, (b) real in
+    a named sport only, (c) not real, written at 48
+    priced with today's board-verified lines recorded
+    beside them (pooled 26W-22L +18.54%; basketball
+    15W-10L +12.86% on 25; soccer 9W-11L +21.72% on 20 —
+    judged on return under the written soccer clause;
+    hockey 2W-1L on 3, too few to judge under the frozen
+    30-priced judgeable bar). The read happens at the
+    first grading taking FORWARD-1 to 100 priced, or at
+    its burial if that comes first; any later change to
+    the criteria is a corrections entry, never a quiet
+    edit. (3) GHOST PRE-KILL — PROVING.md round-23 §3
+    amends the round-19 charter: the ghost court may bar
+    an UNREGISTERED standalone idea family (today the
+    four ghost-native probes) under three bars frozen
+    before the first run — at least 40 priced practice
+    bets, practice return at or below −15%, and worse
+    than the pooled market model on the same games. It
+    can never crown, prove, enter the ledger or move the
+    fresh count, and NEVER applies to a registered
+    tester; king mutations are out of scope with the
+    reason written (a mutation's line is its registered
+    parent's line). Machinery: ghost_prekill.py +
+    ghost_prekill.json; ghost_court.py's report carries
+    the pre_killed block from its next run (wiring
+    verified on a scratch copy — the landed round-19
+    report is NOT rewritten by this round). FIRST RUN:
+    PRE-KILLED NONE — the pool stands at 105 court games
+    (one filmed day with results; the harvest outgrew
+    round 19's 46) and each family has only 3 priced
+    practice bets; GP-2 (−60.25%), GP-3 (−100.00%) and
+    GP-4 (−100.00%) already meet the return and
+    same-games bars and are stopped by the 40-bet bar
+    alone, exactly as that bar was written to do.
+    (4) TESTER MORATORIUM — §5 rule 20: no new candidate
+    registrations from 2026-12-03 through 2026-12-17
+    (Calgary), the sole exception a safety-driven
+    registration justified in writing in this manual at
+    the time; burials, graduations and verdicts proceed
+    on the existing registry as chartered. Board:
+    round23_studies rides display-only (round23_studies.py
+    + board_extras loader + a new auto-grade stage);
+    board regeneration diff = the new field + generated_at
+    only, every forward record byte-identical. Site:
+    "The honesty pack — rules that keep us honest" card on
+    Proving after Bet the price (site harness 16/16;
+    round-22 harness re-run 16/16; money anchors −$48.71 /
+    $184.00 and the LOOK-6 stamp untouched; jargon scan
+    clean). Validation: validate_round23.py 15/15 PASS;
+    self-check PASS 7/7 after the build. Slip files
+    untouched; no slip graded, built or locked by this
+    round. The real-browser 390px overflow check stays
+    OWED (now rounds 7–23).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
