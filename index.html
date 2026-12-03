@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+betThePriceHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3354,6 +3354,72 @@ function volumeMachineHTML(PB){
     if(L.length){
       h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">'+L.map(function(c){return esc(c.focus_rank)+". "+esc(c.id);}).join(" · ")+'</p>';
     }
+  }
+  return h+'</div>';
+}
+/* ---------- round-22: bet the price (Proving) ----------
+   The price-shop desk stood up as a standing desk: it
+   bets only when our book's price beats the sharp book's
+   fair view by the frozen margin. Beside it, the
+   market-anchored testers (start from the sharp book's
+   fair chance, move only for a named reason) and the
+   slow-window testers, each with its honest state, and
+   the soft-league steering line. All read from the
+   board's round-22 studies. */
+function betThePriceHTML(PB){
+  const st=(PB&&PB.round22_studies)||null;
+  if(!st||!st.price_shop) return "";
+  const ps=st.price_shop;
+  let h='<div class="card" style="margin-bottom:14px"><b>Bet the price — the bargain desk</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(ps.rule_plain||"")+'</p>';
+  const w=ps.wallet||{};
+  if(w.balance_usd!==undefined){
+    const pnl=(w.pnl_usd>=0?"+$":"-$")+Math.abs(w.pnl_usd).toFixed(2);
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Its wallet:</b> $'+Number(w.balance_usd).toFixed(2)+' of its $100 start ('+pnl+'), $5 a bet.</p>';
+  }
+  const f=ps.forward||{};
+  if(f.priced!==undefined){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">On new games:</b> '+num(f.priced)+' bet'+(f.priced===1?"":"s")+' placed, '+num(f.W)+' won and '+num(f.L)+' lost.</p>';
+  }
+  const cov=ps.coverage||{};
+  if(cov.games!==undefined){
+    h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">'+num(cov.games)+' new games checked; '+num(cov.on_offer)+' had both books\' prices on record.</p>';
+  }
+  const fc=ps.fitted_context||{};
+  if(fc.record){
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 0">On the old practice games it would have won '+num(fc.record.W)+' and lost '+num(fc.record.L)+' of '+num(fc.record.priced)+' bets — shown for honesty; practice scores never count as its record.</p>';
+  }
+  if(ps.pivot_note){
+    h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">'+esc(ps.pivot_note)+'</p>';
+  }
+  const an=st.anchored||{};
+  if(an.family){
+    h+='<p class="mut" style="font-size:.9rem;margin:12px 0 0"><b style="color:var(--ink)">Testers that start from the sharp book\'s price:</b> '+esc(an.family)+'.</p>';
+    for(const t of (an.testers||[])){
+      h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(t.id)+': '+esc(t.state||"")+(t.gate?(' — '+esc(t.gate)):'')+'.</p>';
+    }
+  }
+  const sw=st.slow_windows||{};
+  const lw=sw.lineup_window||{};
+  if(lw.id){
+    h+='<p class="mut" style="font-size:.9rem;margin:12px 0 0"><b style="color:var(--ink)">Slow windows:</b> '+esc(lw.id)+': '+esc(lw.state||"")+' — '+esc(lw.gate||"")+'.</p>';
+  }
+  const gb=sw.goalie_backup||{};
+  if(gb.id){
+    h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(gb.name||gb.id)+': '+num(gb.priced||0)+' bets on new games so far — '+esc(gb.gate||"")+'.</p>';
+    const gd=sw.goalie_demo||{};
+    if(gd.games!==undefined){
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">A practice join on Dec 2\'s hockey: '+num(gd.games)+' games, '+num(gd.games_with_a_confirmed_side)+' with a confirmed starter, '+num(gd.confirmed_backups)+' confirmed backups starting — so it would not have bet that day even wired.</p>';
+    }
+  }
+  const so=st.softness||{};
+  const s50=(so.per_slip||{}).slip50||{};
+  if(s50.games!==undefined){
+    h+='<p class="mut" style="font-size:.9rem;margin:12px 0 0"><b style="color:var(--ink)">Soft leagues first, between equals:</b> slip 50 carried '+num(s50.soft)+' of its '+num(s50.games)+' games in the soft leagues (the Spanish cup, college basketball) and '+num(s50.hardest)+' in the hardest (the Premier League). '+esc(so.note||"")+'.</p>';
+  }
+  const sm=st.server_move||{};
+  if(sm.state){
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 0"><b style="color:var(--ink)">Moving to the server:</b> '+esc(sm.state)+'.</p>';
   }
   return h+'</div>';
 }

@@ -5,8 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:12 PM Calgary (improvement
-loop run 37 — SLIP 50 GRADED: the ledger grew 616 → 656
+Last updated: 2026-12-03, ~12:56 AM Calgary (improvement
+loop run 38 — ROUND 22 COMPLETED: the staged "Bet the
+price" completion ran after slip 50's grading chain
+reproduced itself exactly (auto-grade re-run PASS,
+idempotent — ledger same, board same). The registry
+grew 94 → 98: the three testers that start from the
+sharp book's price (ANCHOR-PRICE, ANCHOR-NEWS,
+ANCHOR-REST) and LINEUP-WINDOW are registered and
+sealed; ANCHOR-PRICE's first record on new games is
+1 win from 1 bet (+84.03% — a single bet, named as
+such wherever it shows), the other three are honest
+zeros. The bargain desk's own wallet stands at
+$104.20. Proving gains the "Bet the price" card
+(site harness 16/16). No burial (needs 60 priced),
+no promotion (needs 100 priced); FORWARD-1 stays
+the only headline line in profit on the 48 new games
+(+18.54%), still no new baseline at half the
+baseline proof's count. Prior ~11:12 PM Calgary
+stamp: improvement loop run 37 — SLIP 50 GRADED: the ledger grew 616 → 656
 and the fresh forward count grew 8 → 48. Plain summary:
 the simple rule (back the outsider unless the favourite
 is strong, then back the favourite) is the only headline
@@ -4290,6 +4307,52 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     graded by this build — the improvement loop's
     act tonight. The Dec 3 draft NOT locked by
     this build.
+
+40. **ROUND 22 COMPLETED (2026-12-03, improvement
+    loop run 38 — "Bet the price": the survival
+    letter's price build, staged behind slip-50
+    grading at its Phase A close and completed the
+    same night the grading landed).** The completion
+    script (validation/complete_round22.py) ran
+    clean: every patch anchor asserted exact, the
+    ledger hash unchanged across its run (it grades
+    nothing), the round-22 scorers merged into the
+    harness, the self-checker, the results card,
+    board extras, the slip-50 intake validator and
+    the registration tool's module list (which also
+    gained the round-18/20 modules it was missing);
+    the grading chain gained the goalie-extension
+    pre-intake stage and the round-22 studies stage;
+    the construction grade gained its softness line.
+    Registrations (registry 94 → 98, the 94 asserted
+    byte-identical, all seals verify): ANCHOR-PRICE
+    (starts from the sharp book's fair chance, moves
+    only for our own recorded price beating it by
+    the frozen bar) — first forward record 1-0,
+    +21.01m, +84.03% on ONE priced bet (S49-03),
+    named as a single bet wherever it shows;
+    ANCHOR-NEWS and ANCHOR-REST (the same anchor,
+    moved only by the frozen news block / by both
+    teams' rest) — honest zeros, 48 no-picks each;
+    LINEUP-WINDOW (bets the slow window after the
+    T-60 team sheets land) — honest zero, its wiring
+    named in builder note §16.3. The bargain desk
+    (the price-shop rule as a standing desk, $100
+    wallet, $5 flat) stands at $104.20 on that same
+    single forward bet; on the old practice games it
+    would have gone 4-7 (−46.27%) — practice, never
+    its record. Site: Proving gains the **Bet the
+    price — the bargain desk** card after The volume
+    machine and before The season (round22_harness.js
+    16/16; money anchors byte-identical; LOOK-6
+    unchanged). Self-check at completion: every item
+    ok except published_board (the site still carried
+    the 94-board — the standing one-cycle bridge lag;
+    the bridge publishes the 98-board on its next
+    cycle and the next loop run verifies 7/7). The
+    real-browser 390px overflow check stays OWED for
+    rounds 7–22. Full record: PROVING.md round-22
+    section incl. the completion note.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
