@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 52 —
+Last updated: 2026-12-03 (improvement loop run 53 —
+ALL SEVEN TIPPED SOCCER FINALS BANKED TWO-SOURCE
++ SECOND CAPTURE AUDIT PASSED: plain summary:
+the six 20:00Z soccer games are final and every
+one is now banked for tonight's grading proven
+from two independent sources that agree to the
+half-time split (Tottenham 1–1 Fulham, Juventus
+2–1 Sassuolo, Amorebieta 0–3 Osasuna, Coria 0–2
+Málaga, Real Jaén 0–2 Valencia, Zaragoza 5–0
+Burgos) — with S51-01 that is 7 of 29 finals
+banked, every soccer game that has tipped. The
+capture arms were re-audited at 21:57Z: live
+trail 1,670 rows and writing, closing watcher
+at 15 of 17 covered games captured with S51-05
+newly stamped honestly MISSED beside S51-01,
+self-check 7 of 7. The fresh forward count
+stays 48 — slip 51 grades once its last games
+finish (~05:45Z). Full record: §8 item 58.
+Prior stamp: improvement loop run 52 —
 MID-WINDOW CAPTURE AUDIT PASSED AND SLIP 51'S
 FIRST FINAL IS BANKED, PROVEN TWICE: plain
 summary: an hour after the restart that killed
@@ -5866,6 +5884,61 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     GRADED marker in the same act); build +
     lock slip 52 Dec 4 with both capture
     arms AND their backstops in the assembly;
+    after 04:00Z verify the CLV watcher's
+    final tally and remove slip-clv-watch-
+    slip51; after 05:45Z verify the in-window
+    arm's final tally and remove slip-
+    inwindow-watch-slip51.
+58. **ALL SEVEN TIPPED SOCCER FINALS BANKED
+    TWO-SOURCE + SECOND CAPTURE AUDIT PASSED
+    (2026-12-03, improvement loop run 53).**
+    Plain summary: the six 20:00Z soccer games
+    finished and this run banked every final
+    for tonight's grading, proven from two
+    independent sources, extending run 52's
+    single banked final to all seven soccer
+    games that have tipped (7 of 29 finals).
+    Banked (grading prep file: goal
+    hidden_files/slip51_results_prep.json):
+    S51-02 Tottenham Hotspur 1–1 Fulham (HT
+    0–1, total 2, draw); S51-03 Juventus 2–1
+    Sassuolo (HT 2–1, total 3); S51-04
+    Amorebieta 0–3 Osasuna (HT 0–1, total 3);
+    S51-05 Coria 0–2 Málaga (HT 0–0, total 2);
+    S51-06 Real Jaén 0–2 Valencia (HT 0–0,
+    total 2); S51-07 Real Zaragoza 5–0 Burgos
+    (HT 3–0, total 5). Source 1 for each: the
+    programme's own ESPN live trail (final FT
+    rows, 21:50–21:55Z) plus the half-time
+    file; source 2: Sportradar match/team
+    pages, agreeing exactly on the final for
+    all six and on the half-time split for
+    S51-02/03/05/07 (for S51-04/06 the split
+    rests on the ESPN half-time file, named
+    as such in the prep file). Capture audit
+    at 21:57Z: live-trail writer alive (1,670
+    rows, latest 21:55Z; its done file lists
+    S51-01..07 final); in-window arm alive
+    (lineups 90 rows; S51-29's sheet still
+    honestly NOT_CAPTURED in its open window,
+    polling); closing-price watcher latest
+    per-game verdicts 15 CAPTURED / 2 MISSED
+    of 17 covered — S51-05 newly stamped
+    MISSED at 20:44Z beside S51-01 (sharp book
+    never listed either; closes ride the
+    ghost stand-in per rule 14, never
+    back-filled). Self-check PASS 7/7 at
+    21:58Z. Isolation: ledger byte-identical
+    (656 rows, sha256 e2701613…); registry
+    untouched at 98 (moratorium); nothing
+    published by this run. Kind of act (§5
+    rule 19): NON-COURT (grading prep /
+    capture verification). Next steps
+    unchanged: grade slip 51 once all games
+    are final (~05:45–06:00Z; fresh 48 → 77,
+    GRADED marker in the same act); build +
+    lock slip 52 Dec 4 with both capture arms
+    AND their backstops in the assembly;
     after 04:00Z verify the CLV watcher's
     final tally and remove slip-clv-watch-
     slip51; after 05:45Z verify the in-window
