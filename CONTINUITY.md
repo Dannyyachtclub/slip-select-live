@@ -5,7 +5,33 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 51 —
+Last updated: 2026-12-03 (improvement loop run 52 —
+MID-WINDOW CAPTURE AUDIT PASSED AND SLIP 51'S
+FIRST FINAL IS BANKED, PROVEN TWICE: plain
+summary: an hour after the restart that killed
+slip 51's in-game captures (run 51), this run
+checked every capture arm from its own files
+while the games are still live — and all three
+are writing: the live price trail (1,233 rows,
+latest on its 2-minute cycle), the team-sheet /
+half-time arm (half-time rows for all 7 soccer
+games that have reached a break), and the
+closing-price watcher (15 of 17 covered games
+captured; the 20:00Z closes landed exactly at
+the tip; the one 18:00Z game the sharp book
+never listed stands honestly stamped MISSED,
+as it has all day). Slip 51's first final is
+also banked for tonight's grading, proven from
+two independent sources that agree to the
+half-time split: Real Ávila beat Getafe 1–0
+(0–0 at the break) — the programme's own ESPN
+trail and Sportradar's match page, with a third
+read agreeing. The grading chain was re-verified
+before tonight (the slip-51 intake check passes;
+the full self-check passes 7 of 7). The fresh
+forward count stays 48 — slip 51 grades once
+its last games finish (~05:45Z). Full record:
+§8 item 57. Prior stamp: improvement loop run 51 —
 SLIP 51'S IN-GAME CAPTURES DIED IN A MACHINE
 RESTART AND ARE RUNNING AGAIN, NOW WITH A
 BACKSTOP: plain summary: this machine restarted
@@ -5780,6 +5806,66 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     lock slip 52 Dec 4 (its draft stands at
     9 priced games) with both capture arms
     AND their backstops in the assembly;
+    after 04:00Z verify the CLV watcher's
+    final tally and remove slip-clv-watch-
+    slip51; after 05:45Z verify the in-window
+    arm's final tally and remove slip-
+    inwindow-watch-slip51.
+57. **MID-WINDOW CAPTURE AUDIT PASSED +
+    SLIP 51'S FIRST FINAL BANKED TWO-SOURCE
+    (2026-12-03, improvement loop run 52).**
+    Plain summary: an hour after run 51
+    restarted the captures a machine restart
+    had killed, this run re-verified every
+    arm from its own files while slip 51's
+    games are live, and banked the slip's
+    first final score proven twice, so
+    tonight's grading starts warm. Evidence
+    (audit at 20:57Z): live-trail writer
+    alive (pid 3244; live_slip51_2026-12-03
+    .jsonl at 1,233 rows, latest 20:55Z);
+    in-window arm alive (shell loop + the
+    run-51 repeating-job backstop; 20:55Z
+    cycle exit 0); half-time rows 7 of 7
+    soccer games that have reached a break
+    (S51-01 plus all six 20:00Z games,
+    captured 20:54:30Z); team sheets 84 rows,
+    all 8 soccer sheets pre-kickoff, only
+    S51-29 (03:00Z) still in its window and
+    polling cleanly; closing-price watcher
+    latest cycle 15 CAPTURED / 2 NOT_CAPTURED
+    of 17 covered games, with S51-02/S51-03
+    closes CAPTURED at exactly their 20:00Z
+    tips via the fallback route and S51-01
+    stamped MISSED at 18:02Z (sharp book
+    never listed it — the standing honest
+    verdict; its close rides the ghost
+    stand-in per rule 14, never back-filled).
+    Banked final (grading prep file:
+    goal hidden_files/slip51_results_prep
+    .json, in the slip-50 run-36 form):
+    S51-01 Real Ávila 1–0 Getafe, half-time
+    0–0, total 1 — source 1 the programme's
+    own ESPN live trail (final row 1-0 FT;
+    halftime file 0-0), source 2 Sportradar's
+    match page (winner 1-0, period split
+    0-0 / 1-0, agreeing exactly), Footlive
+    as a third agreeing read. The six 20:00Z
+    half-time scores are banked in the same
+    file as not-final. Grading chain
+    re-verified: intake_slip51.py --validate
+    PASS; self-check PASS 7/7 at 20:58Z.
+    Isolation: ledger byte-identical (656
+    rows, sha256 e2701613…); registry
+    untouched at 98 (moratorium); nothing
+    published by this run. Kind of act
+    (§5 rule 19): NON-COURT (capture
+    verification / grading prep). Next steps
+    unchanged: grade slip 51 once all games
+    are final (~05:45–06:00Z; fresh 48 → 77,
+    GRADED marker in the same act); build +
+    lock slip 52 Dec 4 with both capture
+    arms AND their backstops in the assembly;
     after 04:00Z verify the CLV watcher's
     final tally and remove slip-clv-watch-
     slip51; after 05:45Z verify the in-window
