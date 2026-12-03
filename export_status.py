@@ -750,6 +750,25 @@ SPORT_WORDS = ["Basketball", "Soccer", "Tennis", "Handball", "Volleyball",
                "Baseball", "Ice Hockey", "Badminton"]
 
 
+def _lock_rank(number, rel):
+    """Merge preference for slip JSON consumers: trait/research sidecars
+    (venueday, totals, age, ...) may add games or fields, but they carry
+    no card pick or moneylines for the games they mirror, so the slip's
+    primary locks must be read LAST and win game-by-game: main lock
+    (slip<N>.json) rank 2, dedicated soccer lock rank 1, sidecars 0.
+    First diagnosed on slips 40-43; recurred 2026-12-03 on slip 51 when
+    the restored venueday step wrote slip51_venueday.json and its sparse
+    entries (no picks, no moneylines, no kickoff) overwrote the soccer
+    lock's frozen detail in every consumer that read files in
+    alphabetical order."""
+    base = os.path.basename(rel)
+    if base == f"slip{number}.json":
+        return 2
+    if base == f"slip{number}_soccer.json":
+        return 1
+    return 0
+
+
 def parse_slip_json_games(number, tracker_text):
     """game_id -> {league, pick, price, sport} from the locked slip JSONs.
 
@@ -767,26 +786,11 @@ def parse_slip_json_games(number, tracker_text):
     non_soccer = [s for s in title_sports if s != "Soccer"]
     default_sport = non_soccer[0] if non_soccer else (
         title_sports[0] if title_sports else None)
-    # Merge preference for the diagnosed trait-clobber slips (40-43):
-    # trait/research sidecars may add games or fields, but they carry no
-    # card pick or moneylines for the games they mirror. On those slips,
-    # read every sidecar first and the slip's primary locks last — the
-    # main lock (slip<N>.json) and, where a slip was locked in two parts,
-    # its dedicated soccer lock (slip<N>_soccer.json) — so the locks'
-    # frozen picks/prices win game-by-game instead of being overwritten
-    # by a later trait file's empty pick fields. Other slips keep their
-    # established merge order untouched.
-    def _lock_rank(rel):
-        if not 40 <= number <= 43:
-            return 0
-        base = os.path.basename(rel)
-        if base == f"slip{number}.json":
-            return 2
-        if base == f"slip{number}_soccer.json":
-            return 1
-        return 0
-
-    rels = sorted(SLIP_JSONS.get(number, []), key=_lock_rank)
+    # Merge preference (see _lock_rank): sidecars first, primary locks
+    # last, so the locks' frozen picks/prices win game-by-game instead
+    # of being overwritten by a later trait file's empty pick fields.
+    rels = sorted(SLIP_JSONS.get(number, []),
+                  key=lambda rel: _lock_rank(number, rel))
     for rel in rels:
         try:
             with open(os.path.join(BACKTEST, "data_core", rel),
@@ -844,7 +848,8 @@ def parse_game_detail(number, bet_gids=()):
     and — for games carrying a called bet — the frozen bet_call text
     (the named gap / screen numbers, exactly as locked)."""
     out = {}
-    for rel in SLIP_JSONS.get(number, []):
+    for rel in sorted(SLIP_JSONS.get(number, []),
+                      key=lambda rel: _lock_rank(number, rel)):
         try:
             with open(os.path.join(BACKTEST, "data_core", rel),
                       encoding="utf-8") as fh:

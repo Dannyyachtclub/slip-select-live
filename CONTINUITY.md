@@ -4676,6 +4676,40 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     no slip graded by this run. This run's build act is
     NON-COURT (restore/governance) under §5 rule 19 —
     court share unchanged.
+44. **TRAIT-CLOBBER EXPORT FIX (2026-12-03, overseer —
+    plain English: a sidecar file wrote over the locked
+    slips' own picks and prices in the site data; the
+    bridge caught it, held the publish, and the exporter
+    now always lets the locked slip files win).** Run
+    40's restored venue-day step wrote
+    slip51_venueday.json (17 games, venue fields only —
+    no picks, no prices). The exporter's two game
+    readers merged every slip file in alphabetical
+    order, each file overwriting the last, so the
+    sidecar's empty entries blanked slip 51's soccer
+    detail (picks/prices null, king lists empty) in the
+    02:58 export. The refresh bridge's regression check
+    caught it and did NOT publish — the site never
+    showed the broken version. Root cause is the old
+    trait-clobber disease (first diagnosed on slips
+    40–43, where the merge fix was applied to those
+    slips only). Fix in export_status.py: a shared
+    _lock_rank orders every slip's files sidecars-first,
+    main lock last, soccer lock second-last, in BOTH
+    parse_slip_json_games and parse_game_detail, for
+    every slip. Measured effect, verified against the
+    lock files themselves (e.g. slip31.json S31-01:
+    regime Draw @ 4.1 exactly as the fixed export now
+    reads): slip 51 detail fully restored (hero
+    court-agrees 25 games, slate risk 29/25 — the
+    02:16 publish had itself already lost slip 51's
+    basketball detail to an earlier sidecar, so the fix
+    restores MORE than the pre-incident state), and the
+    same silent blanking is repaired on slips 31–39,
+    49 and 50 (all changes null → the frozen value;
+    bankroll, kings and vault sections byte-identical).
+    No backtest data was touched; the defect was purely
+    in the exporter's merge order.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
