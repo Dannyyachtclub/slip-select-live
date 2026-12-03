@@ -5,7 +5,30 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 45 —
+Last updated: 2026-12-03 (improvement loop run 46 —
+SLIP 52'S VENUE FORMAT NOW REACHES THE RECORD:
+plain summary: the venue fix landed in run 42 had
+a missing middle link — the slip builder captured
+whether each game was a normal home game or a
+neutral-site event, and the record writer knew
+how to stamp it, but the middle step that reshapes
+each game for the writer dropped the flag, so a
+fresh slip 52 draft carried no venue format on
+any game and the venue-day check would have read
+'not captured' on all of them again. That middle
+step now carries the flag; a rebuilt slip 52 draft
+shows the stamp on both of its basketball games
+and the venue-day check reads a real 'no venue
+day' verdict on them. The soccer games honestly
+stay unstamped — the soccer feed carries no such
+flag at all, checked live, so nothing was invented
+for them. The draft is early and small (9 priced
+games so far; Dec 4 hockey and college prices are
+not posted yet) and stays a draft — slip 52 locks
+tomorrow morning on a fresh build. The fresh
+forward count stays 48 — slip 51 tips from 18:00Z
+today and grades tonight. Full record: §8 item 50.
+Prior stamp: improvement loop run 45 —
 SLIP 51'S CLOSING-PRICE WATCHER RE-ARMED BEFORE
 THE FIRST TIP: plain summary: tonight's slip was
 locked this morning and its closing-price watcher
@@ -5103,6 +5126,67 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     --slip 51 once all games are final — fresh
     count 48 → 77. This run's act is NON-COURT
     (capture/governance) under §5 rule 19.
+
+50. **VENUE FORMAT CHAIN REPAIRED END TO END
+    (2026-12-03, improvement loop run 46 — plain
+    English: run 42's venue stamp never actually
+    reached a built slip, because one middle step
+    dropped the flag; that step is fixed and a
+    fresh draft proves it).** Run 44's next-run
+    list carried: verify slip 52's build carries
+    `format` on its venue blocks end to end (the
+    first live consumer of run 42's fix). This run
+    built the slip 52 draft for Dec 4 (auto_slip,
+    dry run only — 9 priced games at 14:57Z: NBA 2,
+    soccer 7, hockey 0, college 0; 25 fixtures
+    dropped by name for incomplete price sets, the
+    Dec 4 hockey/college prices not yet posted —
+    the draft is NOT a lock and slip 52 is rebuilt
+    fresh at tomorrow's lock). Named metric (§8
+    item 20): games on a newly built slip whose
+    venue block carries `format` — 0 of 9 on the
+    first draft, exactly the slip-51 failure run 40
+    named, despite run 42's patch. Root cause, in
+    the code: auto_slip.build_games captures
+    `neutral_site` from the ESPN fixture (verified
+    in the draft's own research files: False on
+    both NBA games) and build_slip50.game_record
+    stamps venue.format from it — but
+    build_slip50.norm_game, the reshaping step
+    between them, never carried the field across,
+    so game_record always saw it missing. Fix: one
+    field added to norm_game's return
+    (`neutral_site: g.get('neutral_site')`), with
+    the chain written in a comment at the site.
+    Bench on the live path (the draft's real
+    research games through norm_game → game_record):
+    both NBA games False → home_and_away. Rebuilt
+    draft (14:59Z): semantic diff against the
+    pre-fix draft is ONLY venue.format added on
+    S52-08/S52-09 (plus a feed spelling change in
+    one price-source string, prices identical);
+    the venue-day assembly (lock_freeze_assembly
+    .build_venue_day) now reads NO_VENUE_DAY — a
+    real verdict — on both basketball games, where
+    every slip-51 game read NOT_CAPTURED. Named
+    limit, checked live on the ESPN feeds today:
+    soccer competitions carry NO neutralSite field
+    at all (basketball and hockey competitions do),
+    so slip 52's 7 soccer games honestly stay
+    unstamped and NOT_CAPTURED — no flag was
+    invented for them; a soccer venue format needs
+    a different source and is a separate named
+    question. Isolation: ledger unchanged (656
+    rows, sha256 e2701613…), slip 51 untouched,
+    its CLV watcher arm still running (receipts
+    14:55Z, CAPTURED), registry untouched at 98
+    (moratorium), self-check PASS 7/7 after
+    (09:01 CST), nothing published by this run.
+    Tonight's act is unchanged: grade slip 51 via
+    auto_grade.py --slip 51 once all games are
+    final — fresh count 48 → 77. This run's act is
+    NON-COURT (capture/governance) under §5
+    rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
