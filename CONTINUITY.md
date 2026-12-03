@@ -5,7 +5,27 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 44 —
+Last updated: 2026-12-03 (improvement loop run 45 —
+SLIP 51'S CLOSING-PRICE WATCHER RE-ARMED BEFORE
+THE FIRST TIP: plain summary: tonight's slip was
+locked this morning and its closing-price watcher
+ran once at lock, then nothing ran it again — no
+recurring job and no backstop loop existed for
+slip 51, unlike slips 49 and 50, so the early
+lock-time prices would have stood as the closes
+and the sharp-move testers would have graded on
+stale prices. Both arms from the slips 49/50
+pattern are now live (a backstop loop on this
+machine plus a 15-minute Muse job, both running
+the same watcher, which is built so overlaps are
+harmless), the first new cycle captured 15 of the
+17 games the watcher covers (the 2 misses are the
+lower-division cup games the sharp book does not
+list, retried every cycle), and the self-check
+passes 7/7. The fresh forward count stays 48 —
+slip 51 tips from 18:00Z today and grades tonight.
+Full record: §8 item 49. Prior stamp: improvement
+loop run 44 —
 SLIP 51'S NBA PLAYER NEWS CAPTURED BEFORE THE
 FIRST TIP: plain summary: the three NBA games on
 tonight's slip locked with their player news
@@ -5027,6 +5047,62 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     basketball — named, not hidden). This run's act
     is NON-COURT (capture/governance) under §5
     rule 19.
+49. **SLIP 51 CLV WATCHER RE-ARMED (2026-12-03,
+    improvement loop run 45 — plain English:
+    tonight's closing prices are now actually
+    being watched; this morning's lock ran the
+    watcher once and then nothing was set to run
+    it again).** Found this run: slip 51 locked at
+    08:05Z with a single watcher cycle at 08:10Z
+    (run 39: "armed (pid 6549)"), but at 13:58Z
+    there was NO slip-clv-watch-slip51 job in the
+    scheduler, NO clv_slip51_arm.sh backstop in
+    the goal's hidden_files, and no watcher
+    process running — slips 49 and 50 each had
+    BOTH arms. Without them, the 08:10Z reads
+    (up to 19 hours before the last tips) would
+    have stood as the closing prices by default,
+    and the SHARP-FOLLOW-3 / SHARP-FADE-3 testers
+    plus every CLV line on tonight's grading
+    would have scored on stale prices — a silent
+    capture failure, not a missed stamp. Named
+    metric (§8 item 20): newest slip-51 watcher
+    receipt age at first tip — on course for
+    ~10 hours stale (08:10Z cycle only) → a live
+    15-minute cadence from 14:05Z, ~4 hours before
+    the first tip (18:00Z). Executed, the exact
+    slips 49/50 pattern: (1) shell backstop
+    hidden_files/clv_slip51_arm.sh (pid 3745,
+    watcher every 15 min until 2026-12-04T04:00Z
+    — 1h past the last tip at 03:00Z); (2) Muse
+    cron slip-clv-watch-slip51 (goal-owned,
+    interval 15m UTC, first run 14:13Z; final run
+    after 04:00Z reports captured-vs-missed once
+    and flags itself for removal). The watcher is
+    single-instance (flock) and idempotent, so
+    the two arms' overlaps are harmless no-ops.
+    First new cycle verified in the watcher's own
+    receipts: 17 receipts at 14:06–14:07Z, watcher
+    exit 0 — basketball 9 of 9 CAPTURED, soccer 6
+    of 8 CAPTURED via the sharp-book fallback;
+    S51-01 and S51-05 NOT_CAPTURED with the
+    standing reason (lower-division Copa del Rey
+    fixtures the sharp book does not list — the
+    same pair run 41 named; they are retried every
+    cycle and stamp MISSED at their 18:00Z/20:00Z
+    tips if still unlisted, never back-filled).
+    The hockey partition (12 games) stays outside
+    the watcher's file pattern, as disclosed at
+    lock for every slip. Isolation: ledger
+    unchanged (656 rows, sha256 e2701613…),
+    registry untouched at 98 (moratorium),
+    self-check PASS 7/7 after (08:08 CST),
+    nothing published by this run (the bridge
+    publishes). Tonight's remaining act is
+    unchanged: grade slip 51 via auto_grade.py
+    --slip 51 once all games are final — fresh
+    count 48 → 77. This run's act is NON-COURT
+    (capture/governance) under §5 rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
