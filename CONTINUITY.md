@@ -5,7 +5,23 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 41 —
+Last updated: 2026-12-03 (improvement loop run 42 —
+VENUE FORMAT NOW STAMPED AT BUILD: plain summary:
+the venue-day check restored in run 40 could not
+read any of slip 51's games because the slip builder
+never wrote down whether each game was a normal
+home game or a neutral-site event; the builder now
+takes that fact from the fixture feed's own flag and
+writes it on every new slip, so from slip 52 the
+venue-day check reads real verdicts (a normal home
+game reads 'no venue day', a shared neutral venue
+can read 'recorded') instead of 'not captured' on
+every game. Slip 51 itself is locked and is NOT
+rewritten — its honest not-captured lines stand.
+Bench 4/4 scope cases; self-check PASS 7/7; the
+fresh forward count stays 48 — slip 51 tips from
+18:00Z today and grades tonight. Full record: §8
+item 46. Prior stamp: improvement loop run 41 —
 SHARP-PRICE CAPTURE REPAIRED BEFORE SLIP 51'S TIPS:
 plain summary: the sharp book's price file is so big
 that the old way of reading it choked on every soccer
@@ -4792,6 +4808,57 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     (moratorium); nothing published by this run (the
     bridge publishes). This run's act is NON-COURT
     (capture/governance) under §5 rule 19.
+46. **VENUE FORMAT STAMPED AT BUILD (2026-12-03,
+    improvement loop run 42 — plain English: new
+    slips now write down whether each game is a
+    normal home game or a neutral-site event, taken
+    from the fixture feed's own flag, so the
+    venue-day check can actually read them).** Run 40
+    restored the venue-day freeze step and found the
+    upstream gap: slip 51's venue blocks carry no
+    `format` field, so all 17 in-scope games read
+    NOT_CAPTURED ("P13 venue format None is not a
+    value the venue-day scope rule reads"). Root
+    cause, traced this run: the venue-day scope rule
+    (lock_freeze_assembly.build_venue_day) reads
+    format in {home_and_away, neutral_event, hosted};
+    the older hand-built slips (39–41) stamped it
+    from a research capture, but the current builder
+    chain never does — auto_slip.build_games reads
+    the ESPN fixture but drops its neutralSite flag,
+    and build_slip50.game_record (the record builder
+    auto_slip's lock path uses) writes the venue
+    block with no format key. Fix, at both layers:
+    (1) auto_slip.build_games now captures
+    neutral_site = the competition's neutralSite
+    value verbatim; (2) game_record's venue block
+    stamps format from it — True → neutral_event,
+    False → home_and_away — and stamps NOTHING when
+    the flag is absent or not a boolean, so the
+    scope rule keeps its honest NOT_CAPTURED rather
+    than a guessed format. Evidence the flag is
+    real: a live ESPN read this run (Dec 3 college
+    basketball board, 29 events) carried neutralSite
+    on every fixture, incl. slip 51's own Princeton
+    at Vermont = False (a true home game at Patrick
+    Gymnasium). Bench (the assembly's own
+    build_venue_day, synthetic blocks in the exact
+    shapes the builder emits): home_and_away →
+    NO_VENUE_DAY (a real verdict, not a miss);
+    no format → NOT_CAPTURED with the old reason
+    (legacy behaviour unchanged); neutral_event lone
+    game → NO_VENUE_DAY; neutral_event with 2 games
+    sharing venue+day → RECORDED with venue_name and
+    event_day. Slip 51 is LOCKED and was NOT
+    rewritten (locked slips are never back-filled;
+    its venue-day sidecar stands as run 40 left it) —
+    the fix takes effect from slip 52's build.
+    Isolation: ledger unchanged (656 rows, sha256
+    e2701613…), slip51.json byte-identical (sha256
+    4c3f1527…), self-check PASS 7/7 (04:59 CST),
+    registry untouched at 98 (moratorium), nothing
+    published by this run. This run's act is
+    NON-COURT (capture/governance) under §5 rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
