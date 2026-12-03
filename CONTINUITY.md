@@ -5,7 +5,47 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~3:20 PM Calgary (ROUND 15 LANDED —
+Last updated: 2026-12-02, ~4:35 PM Calgary (ROUND 16 LANDED —
+"Switch on the captures": plain summary: five kinds of
+writing-down the programme planned long ago and never wired
+are now wired — or honestly closed. Weather at lock is ON
+(a dated forecast read for the venue city, verified live;
+the Dec-3 draft's 8 soccer games captured 8 of 8) — the two
+weather testers stop starving the day slip 51 locks.
+Officials are ON for basketball (the league's own dated
+assignments page) and hockey (the game summaries carry the
+crew before the game); soccer's scores feed carries no
+officials field at all — checked live on four competitions
+— so soccer officials stay unwritten with the dead end
+named. Soccer team sheets are ON: the starting elevens are
+read in the game's final hour and frozen (a verification
+pass on today's games captured 20 of 20), and a new rule
+says no tester may use them until a full slip has carried
+them on every soccer game. The goalie file is CLOSED —
+solved: a public confirmation page names the day's
+starting goalies with a confirmed-or-likely stamp (only
+"confirmed" counts), the league's own season numbers say
+who each team's main goalie is, and the backup-goalie
+tester's missing input now exists (tonight: 3 of 6 sides
+confirmed, all main goalies; the "likely" sides stayed
+unwritten, as they should). Tennis is filming with prices
+from the sharp book's feed (Dec 3: 124 fixtures, 62 priced)
+even though the scores feed never prices it. Two studies
+answered honestly: whether prices are kinder in a season's
+first weeks — not provable from the record (the opening
+games on file are all college basketball, and the
+background numbers lean "a little softer early" on small
+counts); whether some officials' games score more — not
+measurable yet (soccer names don't exist; basketball's
+kept games are 3). NO candidate was registered (registry
+stays 90, betting 88; every sealed spec and every graded
+record byte-identical). Site: Proving gains a "Captures
+switched on" card. Validation and site harness in §8
+item 34; self-check PASS 7/7. The real-browser 390px
+overflow check stays OWED for rounds 7–16. Slip 50 NOT
+graded by this build — tonight's §1b act. Full record:
+PROVING.md round-16 section + §8 item 34. Prior ~3:20 PM
+Calgary stamp: ROUND 15 LANDED —
 "The price layer": plain summary: the programme learned to
 shop for the price, not just the pick. On the games the
 camera filmed but nobody bet, taking the best of the two
@@ -3493,6 +3533,87 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     rounds 7–15 (jsdom + the no-fixed-width assertion stand
     in). Slip 50 NOT graded by this build — tonight's §1b
     act. The Dec 3 draft NOT locked by this build.
+34. **ROUND 16 LANDED (2026-12-02, user standing approval —
+    "Switch on the captures": weather, referees, soccer
+    lineups, the goalie final verdict, the tennis ghost
+    league, season phase, league rotation).** Full method
+    record: PROVING.md round-16 section; slip-51 wiring:
+    BUILDER_NOTE_SLIP51.md §13. Plain summary: (a)
+    **Weather WIRED**: Open-Meteo verified live (geocoding
+    + kickoff-hour forecast, no key); `weather_capture.py`
+    freezes the forecast as read at lock (never the weather
+    that happened) with the scorer's wx_* fields + roof
+    from the slip's venue block; demonstration on the
+    Dec-3 draft's soccer games **8 of 8 CAPTURED**, its
+    extension CSV kept outside the proving merge. Slip-51
+    lock step written (§13.1). No retrospective weather
+    for slip 50 — frozen means at lock. (b) **Referees
+    VERIFIED (basketball + hockey), soccer NOT CARRIED**:
+    NBA crews from the league's own dated assignments
+    page (16 games read on build day); NHL crews from the
+    ESPN summary's officials, present before puck drop
+    (1 of 3 posted at the build-day read — the rest post
+    closer to the game); soccer's ESPN payloads carry NO
+    officials field (probed live: Premier League, La Liga,
+    Copa del Rey, Champions League) — soccer `referee`
+    stays NOT_CAPTURED with the dead end named. The
+    referee totals-lean study on the ghost league's kept
+    results is **NOT_MEASURABLE** (29 kept: 26 soccer with
+    no names anywhere, 3 basketball). (c) **Lineups
+    WIRED**: the ESPN summary's rosters carry the sheet
+    (starters flagged + formation) once it lands in the
+    T-60 window (empty shells a day out — verified);
+    `lineup_capture.py` runs in the game window beside
+    the live-trail writer; verification pass on slip 50's
+    soccer games **20 of 20 CAPTURED** (labelled a
+    verification demo in the file, never a slip input).
+    **Round-16 lineup rule frozen in PROVING.md: no
+    candidate registers against lineups until a full slip
+    has carried the field on every soccer game.** (d)
+    **Goalie FINAL VERDICT — VERIFIED, file CLOSED,
+    capture BUILT, GOALIE-BACKUP UNBLOCKED**: the last
+    route (a public starting-goalie confirmation page —
+    DailyFaceoff) verified live once: structured payload,
+    per-side Confirmed/Likely strength; only Confirmed
+    counts; primary/backup derived from the NHL's own
+    club-stats games-started read. Build-day: tonight's
+    3 games, 3 of 6 sides Confirmed (all primaries), 3
+    Likely honestly unwritten. Dead-end history complete
+    in PROVING.md (NHL schedule payload, gamecenter
+    landing, LeftWingLock redirect). T-60 wiring for
+    slip-51 hockey partitions (§13.4); slip 50's hockey
+    games keep their honest NOT_CAPTURED. (e) **Tennis
+    ghost league FILMING**: the sharp book's guest API
+    prices tennis (verified: 180 matchups, 79 open
+    moneylines at probe); the ghost arm films the day's
+    sharp-feed fixtures (Dec 3: 124 fixtures, 62 priced;
+    Dec 2: 53, 17 priced) and prices ESPN firehose rows
+    by player-name match — 0 matched on build day because
+    the two boards listed different tournaments (honest;
+    the match lands when both carry the same event).
+    Results stay on the ESPN route; surface still
+    NOT_CAPTURED. (f) **Season phase NOT_MEASURABLE as
+    proof**: 352 of 616 graded games are datable into a
+    season; the 62 opening-weeks games are all NCAAB;
+    inside NCAAB the background leans 'softer early'
+    (book's cut 3.86% weeks 1–3, n=61, vs 4.12% weeks
+    4–8, n=8; sharp-vs-book favourite gap +2.56%, n=22,
+    vs +1.07%, n=6) — background only; the fresh record
+    sits in one band and judges nothing. What builds it:
+    daily dated ghost film + every new slip dated by
+    construction. **League rotation**: the steering line
+    refreshed in builder note §13.6 (a note, never a
+    spec rule). (g) **Site**: Proving gains a **Captures
+    switched on** card after The record (each capture's
+    state word + demonstration counts, the season-phase
+    verdict, the referee line, the steering note — all
+    from the board's round-16 studies). LOOK-6 stamp
+    unchanged; money anchors byte-identical. Validation
+    (validate_round16) and site harness 16/16;
+    self-check PASS 7/7. The real-browser 390px overflow
+    check stays OWED for rounds 7–16. Slip 50 NOT graded
+    by this build — tonight's §1b act. The Dec 3 draft
+    NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

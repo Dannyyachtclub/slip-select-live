@@ -871,7 +871,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3125,6 +3125,39 @@ function recordHTML(PB){
    the board's round-12 studies — nothing typed by hand, and
    the gaps (markets the book did not offer, an exercise-only
    simulator) are printed, never hidden. */
+/* ---------- round-16: captures switched on (Proving) ----------
+   The record just got wider: five captures the programme had
+   planned for a long time but never wired — weather, officials,
+   team sheets, starting goalies, tennis prices — each with its
+   true state in plain words, read from the board's round-16
+   studies (nothing typed by hand), plus the season-phase
+   study's honest verdict and the referee study's. */
+function capturesHTML(PB){
+  const st=(PB&&PB.round16_studies)||null;
+  if(!st||!st.captures) return "";
+  const C=st.captures;
+  const ORDER=[["weather","Weather at the game"],["referees","The officials"],["lineups","Team sheets"],["goalie","Starting goalies"],["tennis_ghost","Tennis, filmed with prices"]];
+  let h='<div class="card" style="margin-bottom:14px"><b>Captures switched on — the record just got wider</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">A tester can only learn from what was written down before the game. Five kinds of writing-down were planned long ago and never wired up. This round wired them — or closed the file honestly where no source exists:</p>';
+  for(const [key,label] of ORDER){
+    const c=C[key]; if(!c) continue;
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">'+esc(label)+' — '+esc(c.word)+'.</b> '+esc(c.line)+'</p>';
+    if(c.demo) h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(c.demo)+'</p>';
+  }
+  const sp=st.season_phase||{};
+  if(sp.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Are prices kinder in a season\u2019s first weeks?</b> '+esc(sp.line)+'</p>';
+  }
+  const rt=st.referee_totals||{};
+  if(rt.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Do some officials\u2019 games score more?</b> '+esc(rt.line)+'</p>';
+  }
+  const lr=st.league_rotation||{};
+  if(lr.steering_note){
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Choosing between equal games:</b> '+esc(lr.steering_note)+'</p>';
+  }
+  return h+'</div>';
+}
 function seasonHTML(PB){
   const st=(PB&&PB.round12_studies)||null;
   const S12=st&&st.site;
