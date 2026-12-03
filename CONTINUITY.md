@@ -5,7 +5,15 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03, ~12:56 AM Calgary (improvement
+Last updated: 2026-12-03, ~1:05 AM Calgary (user-directed
+display build — FOLLOW THE WINNERS: the site's featured
+display now shows the in-profit strategies' own picks, each
+in its own block with up to 3 picks on the slip, for the
+user to follow by hand for fun, unproven ones included and
+tagged NOT PROVEN YET; the desk, the Grand Pick rule and
+the chosen-three machinery run exactly as before — display
+only. Full record: §2 follow-along display rule + §8
+item 41. Prior ~12:56 AM Calgary stamp: improvement
 loop run 38 — ROUND 22 COMPLETED: the staged "Bet the
 price" completion ran after slip 50's grading chain
 reproduced itself exactly (auto-grade re-run PASS,
@@ -1062,6 +1070,58 @@ a live dashboard (PWA) the user follows on mobile.
   77/77 in both branches plus a doctored "sick" variant proving all
   three health states appear only when they should. The rest of the
   round is chartered law in §13; the unbuilt remainder is §8 item 21.
+- **Follow-along display rule (2026-12-03, user-directed ~1:05 AM
+  Calgary):** the featured display on Home and Today's Slip is no
+  longer the desk's chosen three. A **"Follow the winners — their
+  own picks, for fun"** section leads both: every strategy whose
+  record on fresh graded games is in profit (real score above
+  zero on the latest proving board), sorted by the careful
+  (shrunk) score, best first, at most 10 shown — with a plain
+  line counting any further in-profit strategies and pointing at
+  the Proving tab. Each strategy gets its own block: plain name
+  (code only in small print, for the record), its fresh record
+  in plain words (wins–losses, bets so far, "made $X for every
+  $100 bet"), a **NOT PROVEN YET** tag whenever it has fewer
+  than 100 priced fresh bets (the user wants the unproven ones
+  shown anyway — the tag carries the honesty, the display
+  carries the fun), and up to 3 of its own picks on the featured
+  slip (team, price, Calgary 12-hour start, sport chip + league,
+  per the LOOK-6 row standard) — its strongest fires: distance
+  past its own firing bar where the frozen spec defines one,
+  else our price's gap to the sharp book's fair chance, else
+  earliest start. The section states plainly that these are the
+  strategies' own paper picks to follow by hand, **not the
+  desk's bets**. DISPLAY ONLY: the desk, the Grand Pick rule,
+  the chosen-three machinery, the registry, judging and staking
+  run exactly as before — the desk's chosen bets and the Grand
+  Pick still render on the slip below the new section, demoted
+  as the featured display, not deleted; status.json's hero and
+  grand-pick fields are unchanged, so the publish gate is
+  untouched. Picks come from a **lock-time picks pass**
+  (`data_core/proving/follow_along_picks.py`, builder note
+  §17): the frozen pick helpers (the board receipts' own
+  routing) run over the slip's locked files — intake
+  build_rows() plus the lock-frozen extensions, fills-only;
+  the scores and halftime extensions are refused by name, so
+  nothing from after the games can enter a pick. The exporter
+  (`parse_follow_along`) joins the pass's output to the latest
+  board's membership and emits status.json's `follow_along`
+  section; with no picks file the section is absent and the
+  page leads with the desk block again. First application:
+  slip 50 (slip 51 was still a draft at build time) — 29
+  strategies in profit, top 10 shown; every shown pick was
+  verified against the graded board's own receipts for those
+  games (side + price exact, 30 of 30). One named difference:
+  ANTI-PORTFOLIO-2 fires 12 times in the lock-time pass vs 15
+  in grading — its king-consensus reads the wider graded
+  universe, which does not exist yet at the lock; the shown
+  picks are the lock-time ones, stamped as such. Site harness
+  `follow_along_harness.js` 20/20 (anchors, stamp, 98
+  candidate cards, jargon scan on the new section, fallback);
+  the round-22 harness re-run against the edited page passes
+  16/16. The real-browser 390px overflow check stays OWED
+  (rounds 7–22 + this section; jsdom + no-fixed-width
+  assertions stand in).
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
@@ -4353,6 +4413,62 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     real-browser 390px overflow check stays OWED for
     rounds 7–22. Full record: PROVING.md round-22
     section incl. the completion note.
+41. **FOLLOW-ALONG DISPLAY LANDED (2026-12-03, user-directed
+    ~1:05 AM Calgary — "display the positive strats picks
+    separate from each other but they do like 3 chosen picks
+    for me to easily manually follow for fun... We let grand
+    picks run the way they do but for display id rather follow
+    the few positive pickers even if they dont have proven
+    amount of games"):** DISPLAY ONLY — nothing about the
+    desk, the Grand Pick rule, the chosen-three machinery,
+    the registry, judging or staking changed; status.json's
+    hero/grand-pick fields are byte-identical, so the bridge
+    gate is untouched. Built: (1) the lock-time picks pass
+    `data_core/proving/follow_along_picks.py` — frozen pick
+    helpers (the board receipts' own routing in
+    board_extras.per_game_picks; a staking overlay reads its
+    own placement path) over the slip's locked files
+    (intake build_rows + lock-frozen extensions fills-only;
+    scores + halftime extensions refused by name), each
+    strategy's strongest 3 fires kept (distance past its own
+    bar, else price gap to the sharp fair chance, else
+    earliest start), written to proving/follow_along.json;
+    builder note §17 makes the pass a required lock step for
+    every future slip. (2) The exporter's `follow_along`
+    section: membership from the latest board (in profit on
+    fresh games, careful-score order, at most 10, the rest
+    counted in a plain line), plain names (code in small
+    print), records in plain words, NOT PROVEN YET under 100
+    priced bets. (3) The site: "Follow the winners — their
+    own picks, for fun" leads Home and Today's Slip ahead of
+    the desk's chosen bets, which still render below it; the
+    Grand Pick ticket is untouched. Applied to slip 50 (slip
+    51 still a draft at build time; it gets the pass at its
+    lock via builder note §17). Membership at build: 29 in
+    profit; shown, in order — CUPDOG (6-4, 10 bets, +$102.50
+    per $100), INVERSE-VANGUARD (25-23, 48, +$40.85),
+    SELECT-GAP20 (6-5, 11, +$83.91), ANTI-PORTFOLIO-2
+    (13-10, 23, +$38.59), STEAM-LATE (3-0, 3, +$159.36),
+    STAKE-KELLY25 (9-14, 23, +$28.50), FORWARD-1 (26-22,
+    48, +$18.54), REST-EDGE (6-4, 10, +$45.38),
+    TOTALS-GAP-P5M1 (7-2, 9, +$48.55), TOTALS-GAP-P3
+    (9-4, 13, +$32.35); all 10 carry NOT PROVEN YET (none
+    has 100 priced bets); 19 more in profit, counted on the
+    section. Verification: every shown pick matches the
+    graded board's own slip-50 receipts exactly (side +
+    price, 30 of 30); fire counts match the board's slip-50
+    receipts for 9 of the 10 (ANTI-PORTFOLIO-2: 12 lock-time
+    vs 15 graded — its king-consensus reads the wider graded
+    universe, named in §2). Validation:
+    follow_along_harness.js 20/20 (money anchors −$48.71 /
+    $184.00, LOOK-6 stamp, 98 candidate cards, jargon scan
+    clean on the new section, no-feed fallback); round-22
+    harness re-run 16/16 against the edited page. Sequencing
+    note: this build waited for improvement-loop run 38 to
+    commit the Round 22 card (2841d9f) before touching
+    index.html/CONTINUITY — no other build's work was
+    overwritten. The real-browser 390px overflow check stays
+    OWED (now rounds 7–22 + this section).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

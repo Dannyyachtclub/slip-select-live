@@ -1675,6 +1675,49 @@ function betTicketHTML(b,slip,i){
     +'<div class="bbt-stub"><span>Starts <b>'+(tip?esc(ccTime(tip))+' Calgary':'—')+'</b></span>'
     +'<span class="bbt-bet">Bet <b>'+stakeTxt+'</b> to win <b class="win">'+(ret!=null?usd(ret):"—")+'</b></span></div></article>';
 }
+/* ---------- Follow the winners (user-directed 2026-12-03) ----------
+   The featured follow-along section: the strategies currently
+   in profit on new games, each in its own block with up to 3 of
+   its own picks on the featured slip — for following along by
+   hand, for fun. Data: the exporter's follow_along section
+   (membership + records from the proving board; picks from the
+   lock-time picks pass, frozen inputs only). DISPLAY ONLY: the
+   desk's chosen bets render below this, exactly as before, and
+   nothing here changes any bet. A strategy under 100 bets
+   carries its NOT PROVEN YET tag — the tag is the honesty, the
+   display is the fun. */
+function followAlongHTML(forSlip){
+  const fa=S.follow_along||null;
+  if(!fa||!fa.strategies||!fa.strategies.length) return "";
+  if(forSlip&&fa.slip!==forSlip.number) return "";
+  let h='<h2 class="sec">Follow the winners — their own picks, for fun</h2>'
+    +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
+  for(const st of fa.strategies){
+    h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(st.plain_name)+'</b>'
+      +(st.proven?'<span class="badge">PROVEN — 100+ bets</span>':'<span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>')
+      +'</div>'
+      +'<div class="mut" style="font-size:.78rem;margin-top:2px">Strategy code (for the record): '+esc(st.code_name||st.id||'')+'</div>'
+      +'<div style="font-size:.92rem;margin-top:6px">On new games: <b>won '+num(st.W)+' · lost '+num(st.L)+'</b> · '+num(st.priced)+' bets so far · <b>made '+usd(st.made_per_100_usd)+' for every $100 bet</b></div>';
+    if(!st.proven) h+='<div class="mut" style="font-size:.82rem;margin-top:2px">Not proven yet means exactly that: fewer than 100 bets on new games, so this could still be luck. Follow it for fun, sized small.</div>';
+    if(st.picks&&st.picks.length){
+      if(st.fires_on_slip>st.picks.length) h+='<div class="mut" style="font-size:.82rem;margin-top:8px">Its 3 strongest picks on this slip, of '+num(st.fires_on_slip)+' it made:</div>';
+      else h+='<div class="mut" style="font-size:.82rem;margin-top:8px">Its picks on this slip:</div>';
+      for(const p of st.picks){
+        h+='<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)">'
+          +(p.sport?'<span>'+sportChip(p.sport)+'</span> ':'')
+          +'<span class="mut" style="font-size:.72rem;font-weight:700;letter-spacing:.07em">'+esc(p.game_id||'')+(p.league?(' · '+esc(p.league)):'')+' · STARTS '+(p.tip_at?esc(ccTime(p.tip_at))+' CALGARY':'—')+'</span>'
+          +(p.fixture?'<div style="font-weight:600;margin-top:2px">'+esc(p.fixture)+'</div>':'')
+          +'<div style="margin-top:2px">Pick: <b>'+esc(p.label||'')+'</b> <span class="num">@ '+num(p.price)+'</span></div></div>';
+      }
+    } else {
+      h+='<div class="mut" style="font-size:.88rem;margin-top:8px">No picks on this slip — this strategy sat this one out.</div>';
+    }
+    h+='</article>';
+  }
+  const more=(fa.total_positive||0)-fa.strategies.length;
+  if(more>0) h+='<p class="sec-sub">'+num(more)+' more strateg'+(more===1?'y is':'ies are')+' also in profit on new games — see them all on the Proving tab. <button class="btn btn-ghost" onclick="showTab(\'proving\')">Open Proving</button></p>';
+  return h;
+}
 function betsToBetHTML(){
   const d=chosenBetsList();
   if(!d||!d.bets.length) return "";
@@ -3641,8 +3684,9 @@ function todaySlipHTML(){
   }
   const ORD={"GRAND PICK":0,"CONFIDENCE":1,"CHOSEN BET":2};
   betsSrc.sort(function(a,b){ const oa=(ORD[a.kind]!=null?ORD[a.kind]:3), ob=(ORD[b.kind]!=null?ORD[b.kind]:3); return oa-ob; });
+  h+=followAlongHTML(slip);
   if(betsSrc.length){
-    h+='<h3 style="margin:20px 0 4px;font-size:1.4rem">Bets to bet — the picks to follow first</h3><p class="sec-sub" style="margin-top:0">The desk\u2019s chosen bets on this slip, biggest first. Every bet is a flat $5. \u201CTo win\u201D is the full amount paid back if the pick lands, your $5 included.</p><div class="bbt-grid">';
+    h+='<h3 style="margin:20px 0 4px;font-size:1.4rem">Bets to bet — the desk\u2019s chosen bets</h3><p class="sec-sub" style="margin-top:0">The desk\u2019s chosen bets on this slip, biggest first. Every bet is a flat $5. \u201CTo win\u201D is the full amount paid back if the pick lands, your $5 included.</p><div class="bbt-grid">';
     betsSrc.forEach(function(b,i){ h+=betTicketHTML(b,slip,i); });
     h+='</div>';
   }
@@ -3792,7 +3836,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+followAlongHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -3804,7 +3848,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+followAlongHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())

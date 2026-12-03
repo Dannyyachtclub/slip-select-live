@@ -2318,6 +2318,206 @@ def parse_proving_board():
     return board if isinstance(board, dict) else None
 
 
+# Follow-along display (user-directed 2026-12-03, CONTINUITY SS2):
+# plain names for the strategy blocks. A name is a headline, so no
+# bare code-names — the code rides along in the block's small print
+# for the record. Any future strategy without an entry here falls
+# back to a spelled-out version of its code.
+FOLLOW_ALONG_PLAIN_NAMES = {
+    "forward-1": "The simple rule",
+    "inverse-vanguard": "Bet against Vanguard",
+    "cupdog": "Cup-game underdogs",
+    "select-gap20": "The model disagrees — big gap (20 points)",
+    "select-gap10": "The model disagrees — gap of 10 points",
+    "anti-portfolio": "Bet against the kings when 3 of 5 agree",
+    "anti-portfolio-2": "Bet against the kings when 4 or 5 agree",
+    "steam-late": "Late price surges",
+    "stake-kelly25": "The simple rule, stake sized by confidence",
+    "rest-edge": "The fresher team (more rest days)",
+    "totals-gap": "Score-total gap — middle bar (5 points)",
+    "totals-gap-p3": "Score-total gap — low bar (3 points)",
+    "totals-gap-p7": "Score-total gap — high bar (7 points)",
+    "totals-extreme-fade": "Fade extreme score totals",
+    "weather-fade-dog": "Fade the underdog in dog weather",
+    "longshot-fade-4": "Fade the huge outsiders (priced 4.0 or more)",
+    "injury-adj": "Adjusted for injury news",
+    "fade-late-drift": "Fade late price drift",
+    "ensemble-7030": "Model and market blended, 70/30",
+    "existence-1": "The existence gap",
+    "trap-fav-fade": "Fade trap favourites",
+    "unanim-fade": "Fade the pick everyone agrees on",
+    "confluence-2": "Two signals pointing the same way",
+    "anchor-price": "Start from the sharp price",
+    "anchor-news": "Sharp price, moved only for team news",
+    "anchor-rest": "Sharp price, moved only for rest",
+    "sharp-fade-3": "Fade sharp price moves (3% or more)",
+    "sharp-follow-3": "Follow sharp price moves (3% or more)",
+    "ml-shadow-2": "The learning model's shadow picks",
+    "ml-shadow": "The learning model's shadow picks (first version)",
+    "margin-elo": "The ratings-margin model",
+    "market-blend-8515": "Market blend — 85/15",
+    "market-blend-5050": "Market blend — half and half",
+    "vgdog-homefav": "Vanguard's underdog flips against home favourites",
+    "draw-hedge": "The draw hedge",
+    "draw-consensus-4": "The draw, when 4 kings agree",
+    "witness-calm": "Only when every price agrees",
+    "beat-the-close": "Beat the final price",
+    "stale-price-hunter": "Hunt stale prices",
+    "soccer-poisson": "The soccer score model",
+    "basketball-points": "Basketball points model",
+    "opener-value": "Opening-price value",
+    "market-selector": "Best market in the game",
+    "totals-line-gap": "Score-total lines that disagree",
+    "spread-line-gap": "Handicap lines that disagree",
+    "lineup-window": "The line-up window",
+    "goalie-backup": "Back-up goalie playing",
+    "meta-follower": "Follow the crowd of strategies",
+    "pinn-gap3": "Our price vs the sharp book (3 points)",
+    "mirror-pinn": "Copy the sharp book",
+    "fade-regime": "Bet against the Grand King",
+    "fade-grand": "Bet against the Grand Pick",
+    "hotking-50": "The in-form king",
+    "dissent-vg": "Where Vanguard disagrees",
+    "dissent-3": "Where 3 kings disagree",
+    "unanim-follow": "Follow the pick everyone agrees on",
+    "homedog-rest": "Rested home underdogs",
+    "draw-band": "Draws in the price band",
+    "draw-value": "Draw value",
+    "lastgame-fade": "Fade the last game of the day",
+    "boredom-1": "The boredom pick",
+    "conf-band": "The confidence band",
+    "letdown": "The let-down spot",
+    "cup-fav-fade": "Fade cup favourites",
+    "leftovers": "The leftovers",
+    "fade-all": "Fade everything",
+    "steam-violent": "Violent price surges, faded",
+    "weather-under": "Weather unders",
+    "travel-fade": "Fade the travelling team",
+    "pinn-leads": "The sharp book leads, we follow",
+    "marquee-fade": "Fade the marquee team",
+    "congestion-fade": "Fade the congested team",
+    "tz-fade": "Fade the time-zone traveller",
+    "draw-consensus-afcon": "The draw — Africa Cup games",
+    "draw-consensus-intl-friendly": "The draw — friendly games",
+    "coherence": "Prices that agree with each other",
+    "follow-the-book": "Follow the book's own move",
+    "extreme-move-follow": "Follow extreme price moves",
+    "lonely-price": "The lonely price",
+    "anti-book": "Bet against the book",
+    "price-recency-fade": "Fade the most recent price move",
+    "prop-value": "Player-prop value",
+    "star-out-fade": "Fade the team missing its star",
+    "halftime-value": "Half-time value",
+    "second-half-totals": "Second-half score totals",
+    "live-lag": "The live lag",
+    "portfolio-top3": "The top-3 portfolio",
+    "futures-value": "Season-long value",
+    "first-half-totals": "First-half score totals",
+    "weather-fade-dog": "Fade the underdog in dog weather",
+    "legacy-tightenovr93": "The Legacy king",
+    "regime-tightenovr93": "The Grand King (Regime)",
+    "quantum-sitting": "The Quantum king",
+    "selector-g456-r4": "The Selector king",
+    "vanguard-sitting": "The Vanguard king",
+    "nothing-portfolio": "The do-nothing portfolio",
+    "coinflip-ctrl": "The coin flip (control)",
+    "weighted-coin": "The weighted coin (control)",
+}
+
+
+def _follow_along_plain_name(cand):
+    cid = cand.get("id") or ""
+    if cid in FOLLOW_ALONG_PLAIN_NAMES:
+        return FOLLOW_ALONG_PLAIN_NAMES[cid]
+    words = cid.replace("-", " ").strip()
+    return words[:1].upper() + words[1:] if words else "Strategy"
+
+
+def parse_follow_along(proving, hero):
+    """The follow-along section (user-directed 2026-12-03):
+    the strategies currently IN PROFIT on fresh graded games,
+    best careful score first, at most 10, each with up to 3 of
+    its own picks on the featured slip — DISPLAY ONLY. The desk,
+    the Grand Pick and the chosen-three machinery are untouched;
+    this section reads the proving board (membership + records)
+    and proving/follow_along.json (the lock-time picks pass,
+    follow_along_picks.py) and invents nothing: a missing picks
+    file yields None and the page keeps its old lead block."""
+    if not isinstance(proving, dict):
+        return None
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "follow_along.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    slips = (doc or {}).get("slips") or {}
+    if not slips:
+        return None
+    hero_no = (hero or {}).get("slip")
+    if hero_no is not None and str(hero_no) in slips:
+        slip_key = str(hero_no)
+    else:
+        slip_key = max(slips, key=lambda k: int(k))
+    slip_doc = slips[slip_key]
+    games = slip_doc.get("games") or {}
+    cand_picks = slip_doc.get("candidates") or {}
+
+    members = []
+    for cand in proving.get("candidates") or []:
+        fr = cand.get("forward_record") or {}
+        roi = fr.get("roi_pct")
+        priced = fr.get("priced") or 0
+        if roi is None or roi <= 0 or priced <= 0:
+            continue
+        members.append((cand, fr))
+    total_positive = len(members)
+    members.sort(key=lambda cf: (
+        -(cf[0].get("shrunk_roi_pct")
+          if cf[0].get("shrunk_roi_pct") is not None else -1e9)))
+    strategies = []
+    for cand, fr in members[:10]:
+        entry = cand_picks.get(cand.get("id")) or {}
+        picks = []
+        for p in entry.get("picks") or []:
+            g = games.get(p.get("game_id")) or {}
+            fixture = ""
+            if g.get("home") and g.get("away"):
+                fixture = f"{g['away']} @ {g['home']}"
+            picks.append({
+                "game_id": p.get("game_id"),
+                "label": p.get("label"),
+                "price": p.get("price"),
+                "fixture": fixture,
+                "tip_at": g.get("kickoff_utc"),
+                "sport": g.get("sport"),
+                "league": g.get("league"),
+            })
+        roi = fr.get("roi_pct")
+        strategies.append({
+            "id": cand.get("id"),
+            "plain_name": _follow_along_plain_name(cand),
+            "code_name": cand.get("name") or cand.get("id"),
+            "W": fr.get("W") or 0,
+            "L": fr.get("L") or 0,
+            "priced": fr.get("priced") or 0,
+            "roi_pct": roi,
+            "made_per_100_usd": round(roi, 2) if roi is not None else None,
+            "proven": (fr.get("priced") or 0) >= 100,
+            "fires_on_slip": entry.get("fires") or 0,
+            "picks_status": entry.get("status") or "",
+            "picks": picks,
+        })
+    return {
+        "slip": slip_doc.get("slip"),
+        "date": slip_doc.get("date"),
+        "stamp": slip_doc.get("stamp"),
+        "total_positive": total_positive,
+        "strategies": strategies,
+    }
+
+
 def parse_graveyard():
     """The proving graveyard (round-2 brainstorm #1/#27): killed
     candidates and refuted families with their causes of death,
@@ -3071,6 +3271,9 @@ def main():
     }
     if proving is not None:
         status["proving"] = proving
+    follow_along = parse_follow_along(proving, status["hero"])
+    if follow_along is not None:
+        status["follow_along"] = follow_along
     graveyard = parse_graveyard()
     if graveyard is not None:
         status["graveyard"] = graveyard
