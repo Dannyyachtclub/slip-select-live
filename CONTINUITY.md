@@ -5,7 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 43 —
+Last updated: 2026-12-03 (improvement loop run 44 —
+SLIP 51'S NBA PLAYER NEWS CAPTURED BEFORE THE
+FIRST TIP: plain summary: the three NBA games on
+tonight's slip locked with their player news
+honestly missing (the league's own report file
+cannot be read from this machine), and that gap is
+now closed before any of those games tips — the
+league's official injury report for tonight (dated
+10:30 PM ET last night, read this morning through a
+word-for-word mirror of the official file) names 28
+players out or doubtful across the three games, and
+those names are now frozen on the slip, in the news
+checker's file, and in the grading extensions, so
+tonight's grading can test the injury ideas and the
+loss checker can tell a missed injury from plain bad
+luck on these games. Nothing else on the locked slip
+changed — every pick and price verified untouched,
+the grading intake still reproduces all 29 picks
+exactly, and the self-check passes 7/7. The fresh
+forward count stays 48 — slip 51 tips from 18:00Z
+today and grades tonight. Full record: §8 item 48.
+Prior stamp: improvement loop run 43 —
 SLIP 51 GRADING INTAKE BUILT + FOLLOW-ALONG RUN,
 BEFORE THE FIRST TIP: plain summary: tonight's
 grading would have failed at its first step because
@@ -4928,6 +4949,84 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     48 → 77, crossing the 60-priced burial line for
     the pooled headline lines. This run's act is
     NON-COURT (grading/governance) under §5 rule 19.
+48. **SLIP 51 NBA AVAILABILITY CAPTURED PRE-TIP
+    (2026-12-03, improvement loop run 44 — plain
+    English: tonight's three NBA games no longer go
+    into grading with their player news missing; the
+    official list of who is out is frozen on the slip
+    before the first tip).** Run 39's lock named the
+    gap and run 43 queued the follow-up: slip 51's
+    three NBA games (S51-17 Miami v Washington,
+    S51-19 Chicago v Cleveland, S51-25 Portland v
+    Utah) locked with availability NOT_CAPTURED —
+    the official NBA injury-report PDF host answers
+    403 from this machine and no scripted route
+    exists (§11 runbook: the overseer captures it by
+    hand; the draft does not fake it). This run made
+    that capture, pre-tip on every game (tips
+    00:30Z / 01:00Z / 03:00Z on Dec 4; the capture
+    read at 12:58Z Dec 3): the official report as of
+    12/02/26 10:30 PM ET (2026-12-03T03:30Z — before
+    every tip) read through the Swish News verbatim
+    mirror quoting the official PDF as filed (the
+    same mirror route class that verified the Dec 1
+    editions in run 16), cross-checked against two
+    independent dated aggregator reads (DK Network's
+    Dec 3 injury article and a Dec 3 5:20 AM ET
+    injury page agree on every shared name/status;
+    one aggregator conflict is named, not hidden:
+    Chris Youngblood reads Questionable on the
+    official file and 'Out' in one aggregator's
+    summary table — the official file governs, as
+    filed). The full edition (140 rows, all 14 games)
+    is saved verbatim at
+    data_core/news_report_2026-12-02_2230ET.json and
+    converted by the standing tool
+    (news_capture_nba.py, run 16's frozen status
+    mapping): 28 events over the 3 games (25 Out +
+    3 Questionable→DOUBTFUL), 109 foreign rows
+    counted, 3 Probable/Available excluded (Miller
+    Probable; Antetokounmpo + Larsson Available).
+    Filed: the three games' availability_news blocks
+    on slip51.json (RECORDED; events carry the filed
+    PARTIAL price leg — the moneyline pair at the
+    report moment was not observed and the lock pair
+    is never substituted), the news freeze step run
+    (sidecar slip51_news.json: 3 PARTIAL, 28 events;
+    the other partitions read exactly as slip 50's
+    did), and the grading extensions built
+    (build_extensions.py --slip 51: news extension —
+    S51-17 outs favourite 1 / outsider 5, S51-19
+    4 / 4, S51-25 4 / 7; news-names + 28 news items;
+    the slate extension's 29 rows were also built
+    this run — run 43 had found none on file).
+    Follow-along re-run with the extensions merged:
+    51 strategies with fires (was 48). ISOLATION,
+    verified field by field: the merge changed ONLY
+    the three games' availability_news blocks —
+    every pick, price and other field on the locked
+    slip is untouched (pre-merge sha256 4c3f1527… →
+    acc7ad8e…); intake_slip51.py --validate still
+    PASSES (blank mode reproduces 29/29 on every
+    exact stack, all 98 scorers execute); ledger
+    unchanged (656 rows, sha256 e2701613…); registry
+    untouched at 98 (moratorium); self-check PASS
+    7/7 after (07:02 CST); nothing published by this
+    run (the bridge publishes). What this buys
+    tonight: INJURY-ADJ and the news-reading testers
+    can fire on slip 51's NBA games at grading, and
+    the Loss Autopsy's missed-injury cause is
+    TESTABLE on these games (it was untestable on
+    slip 49 and only partly testable on slip 50).
+    Named limits: the capture is the Dec 2 10:30 PM
+    ET edition — a later edition before the tips
+    could move a Questionable name, and the filed
+    record is this edition, never silently updated;
+    the NCAAB games on the slip still carry no dated
+    availability feed (no source is wired for college
+    basketball — named, not hidden). This run's act
+    is NON-COURT (capture/governance) under §5
+    rule 19.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
