@@ -5,7 +5,15 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~9:11 PM Calgary (ROUND 20
+Last updated: 2026-12-02, ~10:00 PM Calgary (improvement
+loop run 36 — slip-50 grading PREPARED: 38 of 40 final
+scores banked, the 36 ESPN finals second-source verified
+36/36 agree from independent non-ESPN sources, hockey
+finals from the NHL's own API; grading itself waits on
+S50-39 and S50-40, both still live at last check — the
+next run grades via auto_grade.py --slip 50; prep file
+in the goal's hidden_files/slip50_results_prep.json.
+Prior ~9:11 PM Calgary stamp: ROUND 20
 LANDED — "The mirror", the final round of the approved
 programme: plain summary: the programme turned its
 instruments on the desk itself. A new scoreboard now
