@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3170,6 +3170,53 @@ function doorHTML(PB){
   const sp=st.stale_ping||{};
   if(sp.line){
     h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">A stuck page can\u2019t hide:</b> '+esc(sp.line)+'</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-18: every market (Proving) ----------
+   A game offers more than one bet: who wins, the total
+   goals or points, and winning by enough. This round the
+   prices for all of them start being written down at every
+   lock, and the court keeps score on each kind side by
+   side — all read from the board's round-18 studies. */
+function everyMarketHTML(PB){
+  const st=(PB&&PB.round18_studies)||null;
+  if(!st||!st.markets) return "";
+  const M=st.markets;
+  let h='<div class="card" style="margin-bottom:14px"><b>Every market — the other bets in a game</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">A game offers more than one bet: who wins, how many goals or points there are in total, and whether the favourite wins by enough. Until now the court only kept score on the first kind — and the prices for the others were not even written down. This round writes them all down at every lock and keeps score on each kind, side by side:</p>';
+  function marketLine(label, blk){
+    if(!blk) return "";
+    let s='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">'+label+':</b> ';
+    if(blk.priced>0){
+      s+=num(blk.priced)+' priced bets on new games across '+num(blk.testers)+' testers — '+num(blk.W)+' won, '+num(blk.L)+' lost; together they '+esc(roiNote(blk.roi_pct))+'.';
+    } else {
+      s+='no priced bets on new games yet ('+num(blk.testers)+' testers waiting).';
+    }
+    s+='</p>';
+    if(blk.line) s+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(blk.line)+'</p>';
+    return s;
+  }
+  h+=marketLine("Who wins", M.who_wins);
+  h+=marketLine("Total goals & points", M.totals);
+  h+=marketLine("Winning by enough (the spread)", M.spreads);
+  const sel=st.selector||{};
+  if(sel.line){
+    const r=sel.record||{};
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The judge inside each game:</b> ';
+    if(r.priced>0) h+='the new selector has placed '+num(r.priced)+' bets so far ('+num(r.W)+' won, '+num(r.L)+' lost). ';
+    h+=esc(sel.line)+'</p>';
+  }
+  const hz=st.hindsight||{};
+  if(hz.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The ceiling, in hindsight:</b> '+esc(hz.line)+'</p>';
+  }
+  const ca=st.capture_audit||{};
+  if(ca.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">What was missing:</b> '+esc(ca.line)+'</p>';
+  }
+  if(M.desk_line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">What the desk itself bets:</b> '+esc(M.desk_line)+'</p>';
   }
   return h+'</div>';
 }

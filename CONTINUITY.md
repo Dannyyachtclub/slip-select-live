@@ -5,17 +5,48 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~5:57 PM Calgary (improvement loop
-run 35 — GHOST LOCK PASS RUN for Dec 2: 134 fixtures filmed
-in the evening pass (44 priced, 90 honestly unpriced — most
-of the day's board had already tipped; the opening pass's
-118 priced reads stand as the day's priced film), 34 with a
-sharp-book pair. S50-08/10/12 closing verdicts confirmed
-MISSED at their tips from the watcher's own receipts (their
-closes ride the ghost stand-in at grading, per rule 14).
-Slip 50 NOT graded — its last games finish ~10:00 PM
-Calgary; grading stays tonight's §1b act. Self-check PASS
-7/7. Prior ~6:40 PM Calgary stamp: ROUND 17 LANDED —
+Last updated: 2026-12-02, ~8:10 PM Calgary (ROUND 18
+LANDED — "Every market": plain summary: the other bets in
+a game are now real citizens of the court. The audit found
+the spread was never written down at any lock (silent on
+all 37 priced games of today's slip — the form for it
+existed since round 7 and no builder ever filled it in),
+and the sharp book's totals and spread lines were not
+written down either; both books were read live today and
+serve everything. A new lock step now freezes our spread
+and the sharp book's totals + spread lines beside the
+moneyline (shown working on tomorrow's draft: 21 of 22
+spreads, 17 of 22 sharp markets, every miss named). Three
+new paper testers (registry 93, betting 91): one bets the
+totals when our book's line and the sharp book's line
+disagree by a full point or goal, one does the same on the
+spread, and the selector — the judge the user asked for —
+takes the single strongest bet inside each game and never
+two. Their first scores are honest: the two new market
+testers have no bets yet (no graded game has ever carried
+their prices), and the selector so far can only see its
+who-wins leg. The desk itself still only bets who wins —
+a totals or spread bet joins it only when its tester
+proves itself on new games. Site: Proving gains an "Every
+market" card with the three records side by side.
+Validation and site harness in §8 item 36; self-check
+PASS 7/7 once the bridge's next publish lands the new
+board (the standing one-cycle lag; the fresh export
+equals the board exactly). The real-browser 390px
+overflow check stays OWED for rounds 7–18. Slip 50 NOT
+graded by this build —
+tonight's §1b act. Prior ~5:57 PM Calgary stamp:
+improvement loop run 35 — GHOST LOCK PASS RUN for Dec 2:
+134 fixtures filmed in the evening pass (44 priced, 90
+honestly unpriced — most of the day's board had already
+tipped; the opening pass's 118 priced reads stand as the
+day's priced film), 34 with a sharp-book pair.
+S50-08/10/12 closing verdicts confirmed MISSED at their
+tips from the watcher's own receipts (their closes ride
+the ghost stand-in at grading, per rule 14). Slip 50 NOT
+graded — its last games finish ~10:00 PM Calgary;
+grading stays tonight's §1b act. Self-check PASS 7/7.
+Prior ~6:40 PM Calgary stamp: ROUND 17 LANDED —
 "The door, walked through": plain summary: the rules the
 desk lives by are now written down before they are needed.
 Basketball gets its own court view and its own clock
@@ -3739,6 +3770,62 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     390px overflow check stays OWED for rounds 7–17.
     Slip 50 NOT graded by this build — tonight's §1b
     act. The Dec 3 draft NOT locked by this build.
+36. **ROUND 18 LANDED (2026-12-02, user-directed on the
+    voice call — "Every market": the market capture, the
+    totals + spread market testers, the market selector,
+    the "Every market" site card).** Full record:
+    PROVING.md round-18 section. (a) **Capture audit +
+    build**: the moneyline and our totals prices were
+    already frozen at lock (slip 50 totals 37 of 37 per
+    the lock's own census); our spread was NEVER written
+    down (the census's handicap market SILENT on 37 of
+    37 — the §9.5 contract existed, no builder wrote the
+    fields) and the sharp book's totals/spread lines were
+    captured nowhere. Both routes verified live on build
+    day (our book's block serves spread + totals prices,
+    read in hand; the sharp book's straight markets serve
+    open main-line totals/spreads for basketball, soccer
+    AND hockey). `data_core/market_capture.py` is now a
+    lock step (builder note §14): it freezes our spread +
+    the sharp totals/spread lines at lock into
+    proving/slipNN_markets_extension.csv. Demonstration
+    on the Dec-3 draft: 22 games, our spread 21, sharp
+    markets 17, every miss named. The ghost film already
+    carried totals + spreads on all 162 priced Dec-2
+    rows — no new ghost machinery was needed. (b) **Three
+    testers REGISTERED, sealed** (registry 90 → 93,
+    betting 88 → 91; original 90 byte-identical;
+    graveyard checked): TOTALS-LINE-GAP and
+    SPREAD-LINE-GAP bet the side a full point/goal of
+    cross-book line difference favours, at our book's
+    recorded price (quarter lines sat out, whole-line
+    pushes honoured); MARKET-SELECTOR takes the single
+    strongest market per game (each market measured in
+    units of its own fire bar; ties who-wins → totals →
+    spread) — the user's "which bet in the game" judge.
+    All three price-only, judged pooled. First reads:
+    both arms at honest zero (no graded game carries a
+    markets extension yet); the selector sees only its
+    who-wins leg on slip 49 and matches PINN-GAP3's line
+    exactly (2 priced, 1-1, −7.98%) — its identity starts
+    at slip 51. Hindsight ceilings on the 8 graded games
+    (labelled, never scores): who-wins $130.85 per $100,
+    totals $89.33; spreads not measurable yet. (c)
+    **Desk law unchanged**: the desk bets who-wins/draw
+    only until a market tester proves itself on fresh
+    games; odd/even and novelty markets untouched (no
+    sharp price to compare against). Site: Proving gains
+    an **Every market** card after The door, walked
+    through. LOOK-6 stamp unchanged; money anchors
+    byte-identical. Validation (validate_round18) and
+    site harness (round18_harness.js) — see their own
+    counts; self-check PASS 7/7 (the published_board
+    lag at close is the standing one-cycle transient —
+    the fresh export equals the board exactly). The
+    real-browser 390px overflow check stays OWED for
+    rounds 7–18. Slip 50 NOT graded by this build —
+    tonight's §1b act. The Dec 3 draft NOT locked by
+    this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
