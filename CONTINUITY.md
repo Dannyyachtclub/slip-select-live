@@ -5,7 +5,44 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (ROUND 23 LANDED — THE
+Last updated: 2026-12-03 (improvement loop run 39 —
+SLIP 51 LOCKED + SELF-CHECK BACK TO FULL PASS: plain
+summary: the published 98-candidate board now verifies
+clean end to end (self-check PASS on all 7 items incl.
+the liar test — run 38's open verification item is
+CLOSED), and today's slip is locked and armed. Slip 51
+(Dec 3, 29 games: basketball 9, soccer 8, hockey 12,
+all priced) was built by auto_slip from this morning's
+prices and locked by the overseer at 08:05:36Z, ten
+hours before the first tip: lock gate PASS on all
+three partitions, existence gate PASS, pre-mortem +
+numbers on the slip (worst −$145.00, likely −$6.16,
+best +$210.72 at flat $5), the §5 concentration named
+on the slip (king-stack card family 72.4% — the desk's
+own design under the 2026-11-19 card ruling), the §1A
+graduates listing run (none yet), and the §1
+anti-correlation swap executed and recorded (the
+builder's all-one-mechanism chosen three — South
+Dakota grand pick, Binghamton gap, Grambling gap —
+had its weakest leg, Grambling, swapped for the draw
+desk's S51-07 Draw @ 3.35). The closing-price watcher
+is armed and capturing (9 receipts in its first
+cycle). Named gaps, none hidden: reference prices at
+lock went 7 of 9 on basketball and 0 of 8 on soccer
+(the sharp book's big file still breaks the capture
+route's read — the watcher's repaired route carries
+the closes); NBA availability stands NOT_CAPTURED
+with its reason (a dated crawl before the 00:30Z tips
+is the follow-up); the venue-day freeze step/gate
+files are ABSENT from the restored tree (a restore
+gap, found by this lock's assembly run — the reveal
+and path gates stand FLAGGED-reasoned, no FAIL).
+Grading is tonight's act once the games finish
+(auto_grade.py --slip 51; the extensions map now
+covers slip 51). Fresh forward count stays 48 until
+slip 51 grades — those 29 games are the next fuel
+toward the rolling-double's proof count. Prior stamp:
+ROUND 23 LANDED — THE
 HONESTY PACK: the courts budget cap is §5 rule 19
 (court work ~1 build in 5 until a king posts a
 positive 100+ priced fresh record; cap ON), FORWARD-1's
