@@ -5,7 +5,36 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (daily overseer —
+Last updated: 2026-12-03 (improvement loop run 47 —
+SLIPS 49 AND 50 NOW READ GRADED EVERYWHERE —
+THE GRADING-LATENCY GATE PASSES AGAIN: plain
+summary: the state file the latency gate reads
+still called slips 49 and 50 locked even though
+both were graded days ago (their 48 games are
+the fresh forward count), so the gate failed by
+name on a stale record — the same never-written
+marker defect the programme repaired on slips
+18–27 in 2026-11-19. The proof of grading was
+checked first (both slips' games stand in the
+ledger; both full grading chains re-ran and
+reproduced their records exactly), then each
+tracker's grading marker was restored with the
+repair note written on it, a grading section was
+added at the foot of each tracker, and the state
+file was refreshed to match: the latency gate
+now passes, naming only slip 51 as still
+pending (its deadline is tonight, as it should
+be), its own test still passes 16 of 16, the
+closing-price watcher gate passes, and the full
+self-check passes 7 of 7. One older failure is
+named, not hidden: the chosen-bets gate fails
+on slips 45 and 49–51 in exactly the same words
+before and after this fix — it was already
+failing, this run did not cause it, and it is a
+named next step. The fresh forward count stays
+48 — slip 51 tips from 18:00Z today and grades
+tonight. Full record: §8 item 52.
+Prior stamp: daily overseer —
 SLIP 51'S TOTALS FREEZE WAS MISSING AND IS NOW
 LANDED BEFORE THE FIRST TIP: plain summary: the
 daily gates check found slip 51 locked with no
@@ -5289,6 +5318,71 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     for slips 49/50; (c) build + lock slip 52
     Dec 4 with ALL lock steps (totals freeze +
     carry included) in the assembly, not after.
+52. **SLIP-STATE REPAIR SWEEP — SLIPS 49/50
+    GRADED MARKERS RESTORED, GRADING-LATENCY
+    GATE BACK TO PASS (2026-12-03, improvement
+    loop run 47).** Item 51's named next step
+    (b), executed. Root cause: status in this
+    programme comes ONLY from the explicit
+    marker in a slip's tracker (the state
+    file's own source rule), and the grading
+    acts for slips 49 (Dec 1 night) and 50
+    (Dec 2 night) never wrote the GRADED
+    marker — the trackers still read LOCKED,
+    so slip_state.json read LOCKED and the
+    latency gate named both overdue. This is
+    the exact defect class repaired on slips
+    18–27 on 2026-11-19 ("the slip was graded
+    at the time; the marker was never
+    written"). Proof checked BEFORE any edit:
+    ledger_games.csv holds S49-01…08 and
+    S50-01…40 (656 rows, sha256 e2701613…);
+    auto_grade reports for both slips stand
+    ok=True IDEMPOTENT (re-runs 2026-12-02 /
+    2026-12-03 reproduced ledger + board
+    exactly). Fix: each tracker's marker
+    restored to GRADED with the repair note
+    on the marker line (2026-11-19 wording),
+    a GRADE section appended at the foot of
+    each tracker naming the grading night and
+    the standing record, and slip_state.json
+    refreshed entry-by-entry (status, basis,
+    markers, grading line, tracker hashes in
+    both the entries and source_hashes;
+    summary graded 28 → 30, locked 3 → 1;
+    repair script + pre-repair backups in the
+    goal's hidden_files/slip_state_repair_
+    2026-12-03/). Measured: grading_latency_
+    gate live run FAIL [GRADING_OVERDUE_49,
+    GRADING_OVERDUE_50] → PASS (only finding
+    GRADING_PENDING_51 — slip 51 locked today,
+    deadline tonight 23:15 Regina, correctly
+    not due), self-test still 16/16;
+    clv_watcher_liveness_gate PASS; self-check
+    PASS 7/7 after; ledger byte-identical.
+    Named, not hidden: chosen_bets_gate FAILs
+    with the identical six failures
+    (CHOSEN_LAYER_MISSING_45, CHOSEN_SLIP_ID_
+    MISMATCH_49/50/51, CHOSEN_KIND_UNKNOWN_
+    S51-07, CHOSEN_GAME_MISSING_S51-07) on the
+    pre-repair backup state file AND after —
+    a pre-existing failure in the slips
+    49–51 chosen-layer dialect vs that gate,
+    NOT caused by this repair and NOT fixed
+    here; it is a named next step (S51-07 is
+    the anti-correlation swap pick from run
+    39 — the gate may not know the swap's
+    kind vocabulary). Slip 51's own marker
+    flips the same way when it grades tonight
+    — the grading act should write it this
+    time (auto_grade does not touch trackers;
+    whoever grades adds the marker + GRADE
+    section, per slip 49's own filed grading
+    instruction). Next steps: (a) grade slip
+    51 tonight (fresh 48 → 77); (b) diagnose
+    the chosen-bets gate dialect on slips
+    49–51; (c) build + lock slip 52 Dec 4
+    with every lock step in the assembly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
