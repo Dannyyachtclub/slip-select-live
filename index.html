@@ -745,6 +745,7 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 
 <div class="wrap">
   <div id="fatal"></div>
+  <div id="staleping"></div>
   <section class="banner" id="home-banner" aria-label="The five kings — our five picking systems">
     <div class="banner-kings" id="banner-kings"><p class="mut">Loading the desk…</p></div>
     <div class="ticker" id="ticker" aria-label="Key figures"><div class="ticker-track" id="ticker-track"></div></div>
@@ -871,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3125,6 +3126,53 @@ function recordHTML(PB){
    the board's round-12 studies — nothing typed by hand, and
    the gaps (markets the book did not offer, an exercise-only
    simulator) are printed, never hidden. */
+/* ---------- round-17: the door, walked through (Proving) ----------
+   The graduation door from round 14, walked through: basketball's
+   own clock toward 1,000 new games, the frozen no-bet-day signal
+   and its state, the frozen Grand Pick rule, the resurrection
+   races for buried families, and the overseer's own score — all
+   read from the board's round-17 studies, nothing typed by hand. */
+function doorHTML(PB){
+  const st=(PB&&PB.round17_studies)||null;
+  if(!st) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The door, walked through</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">Round 14 built the door out of the proving court. This round walks through it: the rules the desk lives by are now written down before they are needed, and the manager is on the scoreboard too.</p>';
+  const nba=st.nba_mastery||{};
+  if(nba.clock){
+    const pct=Math.min(100,Math.round(100*nba.clock.fresh_games/nba.clock.target));
+    h+='<p style="margin:10px 0 0"><b>Basketball\u2019s own clock</b> <span class="mut">— '+num(nba.clock.fresh_games)+' of '+num(nba.clock.target)+' new games graded ('+num(pct)+'% of the way)</span></p>';
+    h+='<div class="bar-row"><div class="bar-track"><div class="bar-fill p" style="width:'+Math.max(pct,1)+'%"></div></div></div>';
+    if(nba.line) h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(nba.line)+'</p>';
+    if(nba.stack_line) h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(nba.stack_line)+'</p>';
+    const tops=nba.top_lines||[];
+    if(tops.length){
+      h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0"><b style="color:var(--ink)">Busiest basketball lines so far:</b> '
+        +tops.map(function(r){ return esc(r.name)+' — '+num(r.W)+' won, '+num(r.L)+' lost on '+num(r.priced)+' priced bets'; }).join("; ")+'.</p>';
+    }
+  }
+  const nb=st.no_bet_day||{};
+  if(nb.state){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The no-bet day signal:</b> '+esc(nb.state)+'</p>';
+    if(nb.line) h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(nb.line)+'</p>';
+  }
+  const gp=st.grand_pick_rule||{};
+  if(gp.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The Grand Pick rule, frozen:</b> '+esc(gp.line)+'</p>';
+  }
+  const rs=st.resurrection||{};
+  if(rs.races&&rs.races.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Second chances, under strict rules:</b> '+num(rs.families)+' buried families each get exactly one possible way back — their single best ingredient, as a brand-new tester, judged on new games only. '+num(rs.heirs_running)+' already have an heir running; the rest wait for the overseer to name the ingredient in the open.</p>';
+  }
+  const os=st.overseer_score||{};
+  if(os.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The manager\u2019s own score:</b> '+esc(os.line)+'</p>';
+  }
+  const sp=st.stale_ping||{};
+  if(sp.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">A stuck page can\u2019t hide:</b> '+esc(sp.line)+'</p>';
+  }
+  return h+'</div>';
+}
 /* ---------- round-16: captures switched on (Proving) ----------
    The record just got wider: five captures the programme had
    planned for a long time but never wired — weather, officials,
@@ -3483,9 +3531,26 @@ async function load(){
   }catch(err){
     if(!S) document.getElementById("fatal").innerHTML = '<div class="err">The desk could not load status.json (' + esc(err.message) + "). It will retry automatically.</div>";
   }
+  stalePing();
+}
+/* ---------- round-17: the stale-board ping ----------
+   If the numbers on this page are over an hour old, the page
+   itself says so in a banner up top — a stuck feed must never
+   look live. Checked on every load and every minute, against
+   the status file's own timestamp. */
+function stalePing(){
+  const el=document.getElementById("staleping");
+  if(!el) return;
+  const ageH=(Date.now()-new Date((S&&S.generated_at)||"").getTime())/3600000;
+  if(S&&isFinite(ageH)&&ageH>1){
+    el.innerHTML='<div class="card" style="margin:10px 0 0;border:2px solid var(--gold-hi)"><b>These numbers are over an hour old</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">The feed may be stuck — the last update landed '+esc(when(S.generated_at))+'. Nothing on this page has moved since then, and the page will say so until it does.</p></div>';
+  }else{
+    el.innerHTML="";
+  }
 }
 load();
 setInterval(load, 60000);
+setInterval(stalePing, 60000);
 </script>
 <script>
 if ('serviceWorker' in navigator) {
