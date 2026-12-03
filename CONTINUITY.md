@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 46 —
+Last updated: 2026-12-03 (daily overseer —
+SLIP 51'S TOTALS FREEZE WAS MISSING AND IS NOW
+LANDED BEFORE THE FIRST TIP: plain summary: the
+daily gates check found slip 51 locked with no
+totals freeze sidecar at all — its totals gate
+failed by name for a silent absence, the same
+class of lock-step miss as the venue-day files
+in run 39. Both totals steps were run while the
+slip is still pre-tip (first tip 18:00Z), and
+both only copy down numbers already frozen in
+the locked slip — nothing live was read and
+nothing was invented: the soccer totals freeze
+now passes its gate with all 8 games complete,
+and the all-sport totals carry reads 11 complete
+and 6 line-only with the frozen reason on each.
+The three Dec 1 gates themselves stand: lock
+gate passes on slip 51, the grading-latency
+gate's own test passes 16 of 16, and the full
+self-check passes 7 of 7. One stale file is
+named, not hidden: the grading-latency gate's
+live run flags slips 49 and 50 as overdue
+because the state file it reads was last built
+on Dec 1 and still calls them locked — the
+ledger proves both are graded (their 48 games
+are the fresh forward count), so the gate is
+working and the state file is stale; refreshing
+that state file is a named next step. The vault
+stays as opened on Dec 1 — it is not opened
+again. FORWARD-1 stands at 26 wins, 22 losses,
++18.54% on the 48 fresh games; no new test can
+run honestly until slip 51 grades tonight.
+Full record: §8 item 51.
+Prior stamp: improvement loop run 46 —
 SLIP 52'S VENUE FORMAT NOW REACHES THE RECORD:
 plain summary: the venue fix landed in run 42 had
 a missing middle link — the slip builder captured
@@ -5187,6 +5219,76 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     final — fresh count 48 → 77. This run's act is
     NON-COURT (capture/governance) under §5
     rule 19.
+
+51. **DAILY OVERSEER GATES CHECK — SLIP 51
+    TOTALS FREEZE MISSING, LANDED PRE-TIP
+    (2026-12-03, daily overseer).** The scheduled
+    body for this run is the Dec 1 template
+    (gates audit → vault opening → FORWARD-1b);
+    all three were completed on 2026-12-01 and
+    are NOT repeated: gates audited PASS (§6),
+    vault opened once (ledger 239 → 608, kings
+    re-run, FORWARD-1b REJECTED at −2.64% vs
+    FORWARD-1's −0.29% on the opened games —
+    §4), and re-opening the vault would destroy
+    its out-of-sample meaning. Today's act was
+    the standing gates tracking on the current
+    slip. Results, in order: (1) self-check PASS
+    7/7 (09:48 CST, and again after the fix);
+    (2) lock_gate on slip 51 PASS (exit 0,
+    snapshot hash present); (3)
+    grading_latency_gate self-test 16/16 PASS —
+    its live run FAILs naming GRADING_OVERDUE_49
+    and GRADING_OVERDUE_50, traced to
+    slip_state.json (generated 2026-12-01T11:51,
+    42 slips, still counting 49/50 as locked):
+    the ledger (656 rows: S49 8 + S50 40 = the
+    48 fresh games) proves both graded, so this
+    is a STALE STATE FILE, not a broken gate and
+    not ungraded slips — refreshing slip_state
+    is a named next step, and no programme act
+    in this run relied on it; (4) totals_freeze_
+    gate on slip 51 FAILed at run start: "slip51_
+    totals.json absent with NO reason on record
+    (silent absence; 8 soccer game(s)
+    unaccounted for)" — slip 51's lock assembly
+    never ran the totals steps (slips 49/50 both
+    carry theirs). FIX, run pre-tip (first tip
+    18:00Z; steps ran 15:49Z): totals_freeze_
+    step.py 51 transcribes ONLY the locked slip's
+    frozen totals fields → slip51_totals.json,
+    8 soccer games, counts {COMPLETE: 8},
+    problems [] → totals gate PASS "8 soccer
+    game(s), all totals COMPLETE".
+    totals_carry_step.py 51 → 17 games, 11
+    COMPLETE + 6 LINE_ONLY (S51-01/03/04/05/06/
+    07, each carrying the frozen reason: the
+    registered totals-gap formula needs both
+    sides' scoring rates) → carry gate FLAGGED,
+    all reasoned, no FAIL. No price, line or
+    reason was invented; both steps read the
+    frozen lock file only. ROI work: no new
+    out-of-sample games exist today (fresh
+    count 48; slip 51 tips tonight), so no new
+    FORWARD-1 test was run — FORWARD-1 stands
+    26-22, +222.46m, +18.54% on 48 priced fresh
+    games, above the +5.16% first-double line at
+    half the baseline proof's count, NO new
+    baseline (round-23 pre-registered verdict
+    stands). Site: status.json fresh (generated
+    09:43 CST, bridge publishing CLV captures);
+    slip-51 CLV watcher live, latest cycle 15 of
+    17 covered games CAPTURED, S51-01/S51-05
+    honestly NOT_CAPTURED (fixtures not listed
+    on the sharp book — the pair named since
+    run 41). Next steps: (a) grade slip 51
+    tonight via auto_grade.py --slip 51 (fresh
+    48 → 77, pooled lines cross the 60-priced
+    burial bar); (b) refresh slip_state.json so
+    the grading-latency gate reads graded truth
+    for slips 49/50; (c) build + lock slip 52
+    Dec 4 with ALL lock steps (totals freeze +
+    carry included) in the assembly, not after.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
