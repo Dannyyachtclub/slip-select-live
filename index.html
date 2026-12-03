@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3217,6 +3217,66 @@ function everyMarketHTML(PB){
   }
   if(M.desk_line){
     h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">What the desk itself bets:</b> '+esc(M.desk_line)+'</p>';
+  }
+  return h+'</div>';
+}
+/* ---------- round-19: the ghost court (Proving) ----------
+   The practice league gets its own court: the five kings,
+   one generation of new ideas per court, and four ideas
+   from outside the usual playbook are all tried on filmed
+   practice games before any of them may touch a real slip.
+   Every number on this card is a PRACTICE score, labelled
+   as such in every line — read from the board's round-19
+   studies, nothing typed by hand. */
+function ghostCourtHTML(PB){
+  const st=(PB&&PB.round19_studies)||null;
+  if(!st||!st.pool) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The ghost court — practice games, real lessons</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(st.label||"")+'</p>';
+  if(st.pool.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The practice league:</b> '+esc(st.pool.line)+'</p>';
+  }
+  const K=(st.kings&&st.kings.lines)||[];
+  if(K.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The top strategies, on practice games:</b></p>';
+    for(const k of K){
+      h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+esc(k.court)+': '+num(k.W)+' won, '+num(k.L)+' lost in practice — '+esc(roiNote(k.roi_pct))+'.</p>';
+    }
+    if(st.kings.line){
+      h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(st.kings.line)+'</p>';
+    }
+  }
+  const ps=st.prescreen||{};
+  if(ps.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Ideas on trial:</b> '+esc(ps.line)+'</p>';
+  }
+  const pc=st.phantom_catch||{};
+  if(pc.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The mirage it caught:</b> '+esc(pc.line)+'</p>';
+  }
+  const vh=st.vanguard_hunt||{};
+  if(vh.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The hunt for the missing idea:</b> '+esc(vh.line)+'</p>';
+  }
+  const gr=st.graduation||{};
+  if(gr.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The door, on trial:</b> '+esc(gr.line)+'</p>';
+  }
+  const pl=st.pooled||{};
+  if(pl.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The simple model to beat:</b> '+esc(pl.line)+'</p>';
+  }
+  const dt=st.double_tired||{};
+  if(dt.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Tired teams:</b> '+esc(dt.line)+'</p>';
+  }
+  const fa=st.film_audit||{};
+  if(fa.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">What the film carries:</b> '+esc(fa.line)+'</p>';
+  }
+  const iso=st.isolation||{};
+  if(iso.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Practice stays practice:</b> '+esc(iso.line)+'</p>';
   }
   return h+'</div>';
 }

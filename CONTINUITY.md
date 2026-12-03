@@ -5,8 +5,40 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~8:10 PM Calgary (ROUND 18
-LANDED — "Every market": plain summary: the other bets in
+Last updated: 2026-12-02, ~8:51 PM Calgary (ROUND 19
+LANDED — "The ghost court": plain summary: the practice
+league now has its own court. The five top strategies,
+sixteen new twists on them, and four ideas from outside
+the usual playbook were all tried on the 46 practice
+games that carry both a price and a final score (one
+day of film: 32 soccer, 14 basketball) — every number a
+practice score, never proof. On the day, all five top
+strategies finished under water in practice and none
+beat the simple model of just backing the favourite
+(−$4.78 for every $100 bet); no new idea earned a pass
+to real slips, and none could be killed either — most
+barely moved or barely played on a one-day pool, which
+is the honest limit the round names. The round's real
+catch: one new idea seemed to make $71.58 for every
+$100 bet until the audit found its sums had quietly
+given the draw's chance to the two teams — a fake edge
+killed in practice for free, which is the whole point
+of the league. The graduation door was also put on
+trial against the practice games: its bars are
+coherent but unexercised at this size (its 100-bet bar
+cannot even be tested on 46 games). The tired-teams
+study cannot run yet — the film does not write down
+when each team last played; the missing piece is
+named. The totals/spread film audit holds (162 of 162
+priced rows carry both lines; the tennis film carries
+neither — named). Practice stays practice: zero games
+shared with the real record, the real fresh count
+unmoved at 8, the registry untouched at 93. Site:
+Proving gains a "Ghost court" card. Full record:
+PROVING.md round-19 section; §8 item 37. Slip 50 NOT
+graded by this build — tonight's §1b act. Prior
+~8:10 PM Calgary stamp: ROUND 18 LANDED — "Every
+market": plain summary: the other bets in
 a game are now real citizens of the court. The audit found
 the spread was never written down at any lock (silent on
 all 37 priced games of today's slip — the form for it
@@ -3826,6 +3858,118 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     rounds 7–18. Slip 50 NOT graded by this build —
     tonight's §1b act. The Dec 3 draft NOT locked by
     this build.
+37. **ROUND 19 LANDED (2026-12-02, Round 18+ pool
+    headliner #1 — "The ghost court": the kings and
+    mutation generations pre-screened on ghost
+    fixtures, the graduation-threshold backtest, the
+    pooled-model study, the double-tired verdict, the
+    ghost closing totals/spreads close-out, the Ghost
+    court site card).** Full record: PROVING.md
+    round-19 section + the ghost-court charter frozen
+    there before the first run. (a) **The court**:
+    `data_core/proving/ghost_court.py` builds engine
+    rows from the ghost film (first priced pre-tip
+    capture = the recorded view, per the replay bench)
+    joined to kept results — **46 court games** from
+    the one film day on file (2026-12-02: 139 fixtures,
+    55 results kept, 9 of them unpriced; soccer 32,
+    basketball 14). Kings' TRAINING lines: Legacy
+    16-30 −27.63%, Regime 13-33 −41.09%, Quantum 14-32
+    −33.65%, Selector 14-32 −33.65%, Vanguard 20-26
+    −32.11%; the pooled market model (the de-vig
+    market itself) 27-19, **−4.78% — no court beat it
+    on the day**. Clause liveness: only 3-6 of each
+    stack's 24-43 clauses ever moved a pick on ghost
+    rows (the rest read frozen fields the camera does
+    not carry); Quantum's ball fell back on all 14
+    basketball games, Vanguard's on all 46 — counted,
+    never silent. An Elo arm is NOT_MEASURABLE on a
+    one-day pool (no pre-day history; round-14 found
+    the ghost arm rating 0 of 8). (b) **Pre-screen**:
+    16 mutations (one appended clause per engine
+    court, mechanisms written before testing) + 4
+    ghost-native probes under the charter's frozen
+    bars — **SURVIVES: none; DIES: none; NO VERDICT:
+    all 20**. Mutations changed 0 picks in 15 of 16
+    cases (RG-G4 changed 1; the bar is >= 3): the
+    band census separates empty bands on this pool
+    (overround 8.0-8.7: 0 games; the exact 1.615
+    favourite price: 0 — exact-price clauses are
+    fitted to specific ledger rows and dead on any
+    other pool) from populated bands whose trigger
+    side the parent stacks had already vacated
+    (soccer fav-price 1.66-2.47: 21 games, 0 changes).
+    Probes: GP-1/GP-2 trail-drift had NO TRAIL to
+    read (every court game carries exactly one priced
+    pre-tip capture — the day's second pass came
+    after most had tipped); GP-4 fired once (0-1).
+    (c) **THE PHANTOM CATCH**: GP-3 REF-GAP as first
+    written read +71.58% on 27 bets — FALSE: it
+    de-vigged the sharp home/away pair over two
+    outcomes on three-outcome soccer games, crediting
+    the missing draw chance (~25-30 points) to the
+    two sides. Caught by the build-day audit before
+    publication; the corrected probe counts
+    three-way games NOT TESTABLE (the film's sharp
+    pair carries no draw price), leaving 4 two-way
+    games, 0 fires, NO VERDICT. The mirage read is
+    kept in ghost_court_report.json labelled a
+    mirage. **No candidate direction is named and
+    nothing was registered (registry stays 93)** —
+    the cross-book family re-tests when the film
+    carries a sharp draw price or the two-way pool
+    grows. Vanguard's recertification stays 4/5; the
+    hunt stays open and re-runs as the film grows.
+    (d) **Graduation backtest**: 26 entries scored;
+    as written the door admits nobody and there was
+    nothing to admit (every entry under water in
+    training, best the pooled model at −4.78%) —
+    separation vacuous on this pool. Findings: the
+    100-priced bar is NOT TESTABLE at 46 games (the
+    one bar with real gate force); the real-score
+    and careful-score bars share a sign on every
+    entry, so as gates they are one bar — careful's
+    work is ranking; corroboration never got a
+    winner to bite on; at pool scale (40) the door
+    still admits nobody. (e) **Double-tired totals:
+    NOT_MEASURABLE** — the ghost film carries no
+    per-team rest/congestion field and keeps no
+    fixture history; unblocks when consecutive film
+    days accumulate AND a per-team history is kept.
+    (f) **Closing totals/spreads close-out**: main
+    film 162 of 162 priced rows carry BOTH lines —
+    the round-18 verdict holds across all days on
+    file (one); the merged ghost ledger carries
+    neither field (the court joins film + results
+    itself); the tennis arm (Dec 2: 53 rows/17
+    priced; Dec 3: 124/62) carries neither — named
+    gap, nothing built. (g) **Isolation re-verified
+    after the build**: 0 ghost ids shared with the
+    616-row proving ledger and 0 with the
+    registration baseline; fresh count 8 before and
+    after; the harness re-run carrying the studies
+    reproduced every forward line exactly (no
+    burials, no challenger). Site: Proving gains a
+    **Ghost court** card after Every market — the
+    pool, the kings' practice lines, the trial
+    verdicts, the mirage, the hunt, the door's trial,
+    the simple model, the tired-teams verdict, the
+    film audit and the isolation line, every line
+    labelled practice. LOOK-6 stamp unchanged; money
+    anchors byte-identical. Validation
+    (validate_round19) and site harness
+    (round19_harness.js) — see their own counts;
+    self-check PASS 7/7 at close (published_board
+    already ok — the bridge had published the new
+    board inside the cycle). validate_round18
+    re-run: 33/34, its one failure being the
+    chain-adjacency assertion the Ghost court card's
+    insertion supersedes (the Every market card
+    itself still renders — verified by the round-19
+    harness). The real-browser 390px overflow check
+    stays OWED for rounds 7–19.
+    Slip 50 NOT graded by this build — tonight's §1b
+    act. The Dec 3 draft NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
