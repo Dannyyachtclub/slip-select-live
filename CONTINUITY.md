@@ -5,7 +5,32 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 53 —
+Last updated: 2026-12-03 (improvement loop run 54 —
+THE CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD
+AND IS RUNNING AGAIN, CAUGHT IN TIME FOR THE
+NORTH AMERICAN TIPS: plain summary: the mid-
+window audit taken as slip 51's North American
+games began found the closing-price watcher's
+shell loop dead — its 15-minute backstop job had
+been carrying every cycle alone, so no closing
+price was lost, but the second arm the system is
+meant to have was gone. The shell arm is running
+again and its first cycle, minutes before the
+first basketball tip, caught a real price move
+on that game (Vermont v Princeton: the close
+updated from 2.1 / 1.7692 to 2.42 / 1.5882).
+Every other capture arm verified alive from its
+own files (live trail 1,970 rows and writing on
+its 2-minute cycle; team-sheet / half-time arm
+cycling clean, 7 of 7 half-time rows; one named
+residual: Monterrey v Guadalajara's team sheet
+still cannot be found by the sheet lookup though
+the live trail tracks the game fine — its window
+runs to 02:35Z). The full self-check passes 7
+of 7. The fresh forward count stays 48 — slip
+51 grades once its last games finish (~05:45Z).
+Full record: §8 item 59. Prior stamp: improvement
+loop run 53 —
 ALL SEVEN TIPPED SOCCER FINALS BANKED TWO-SOURCE
 + SECOND CAPTURE AUDIT PASSED: plain summary:
 the six 20:00Z soccer games are final and every
@@ -5944,6 +5969,78 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip51; after 05:45Z verify the in-window
     arm's final tally and remove slip-
     inwindow-watch-slip51.
+
+59. **MID-WINDOW CAPTURE AUDIT — THE CLOSING-
+    PRICE WATCHER'S SHELL ARM WAS DEAD AND IS
+    RUNNING AGAIN (improvement loop run 54,
+    2026-12-03 ~23:01Z).** Taken as slip 51's
+    North American slate began (first basketball
+    tip S51-08 at 23:00Z; grading still waits
+    for all 29 final, ~05:45–06:00Z). Found:
+    no clv_slip51_arm.sh shell process existed —
+    the watcher's shell loop was dead, and the
+    15-minute Muse backstop job (slip-clv-
+    watch-slip51) had been carrying every cycle
+    alone (receipts current to 22:58Z, so NO
+    closing price was lost; what was lost was
+    the redundancy the slips 49/50 pattern
+    carries). Restarted detached 22:59Z
+    (pid 8846); its first cycle completed exit
+    0 at 23:00:22Z — watcher summary 15
+    CAPTURED / 2 MISSED of 17 covered (S51-01
+    and S51-05 MISSED, the sharp book never
+    listed either; closes ride the ghost
+    stand-in per rule 14) — and the cycle
+    caught a real pre-tip price move on
+    S51-08 (Vermont v Princeton): 2.1/1.7692
+    in earlier cycles → 2.42/1.5882 in the
+    22:59Z cycle, minutes before the tip.
+    Other arms verified from their own files:
+    live-trail writer alive (pid 1725, absolute
+    path; 1,970 rows, latest 23:00:35Z, 2-minute
+    cycle; done file S51-01..07 final; scope
+    named — the trail covers the same 17 games
+    as the watcher by design, the 12 hockey
+    games grade from the NHL route at grading
+    time as on slip 50); in-window arm alive
+    (pid 1724 + backstop; lineup and half-time
+    cycles exit 0 at 22:54Z; half-time rows
+    7 of 7; lineups 96 rows). Named residual:
+    S51-29 (Monterrey v Guadalajara, tip
+    03:00Z) team sheet still NOT_CAPTURED after
+    30 polls — the sheet/halftime lookup cannot
+    find the fixture on the day's board though
+    the live trail tracks it fine; window open
+    until 02:35Z, polling continues; if it
+    never captures, tonight's grading proceeds
+    honestly without a sheet / half-time row
+    for that game. The 21:43Z live-trail log
+    line citing a relative path was traced to
+    the already-fixed post-restart failure (the
+    backstop job body now mandates absolute
+    paths; pid 1725 runs on one) — not a live
+    defect. Audit block in the grading prep
+    file (capture_health_audit_2301Z; banked
+    finals unchanged at 7 of 29). Self-check
+    PASS 7/7 at 23:01Z. Isolation: ledger
+    byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (capture verification / repair). Next steps
+    unchanged, one sharpened: grade slip 51
+    once all games are final (~05:45–06:00Z;
+    fresh 48 → 77, GRADED marker in the same
+    act); bank North American finals two-source
+    as they land (from ~01:00Z); build + lock
+    slip 52 Dec 4 with both capture arms AND
+    their backstops in the assembly, verifying
+    each arm alive at lock rather than assuming
+    it (runs 51/54 lesson); after 04:00Z verify
+    the CLV watcher's final tally and remove
+    slip-clv-watch-slip51; after 05:45Z verify
+    the in-window arm's final tally and remove
+    slip-inwindow-watch-slip51.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
