@@ -5,7 +5,34 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 50 —
+Last updated: 2026-12-03 (improvement loop run 51 —
+SLIP 51'S IN-GAME CAPTURES DIED IN A MACHINE
+RESTART AND ARE RUNNING AGAIN, NOW WITH A
+BACKSTOP: plain summary: this machine restarted
+at 19:43Z tonight, sixteen minutes before slip
+51's 20:00Z soccer kick-offs, and every capture
+that lived only as a background process died
+with it — the team-sheet / half-time arm and
+the live price-trail writer. The closing-price
+watcher survived because it also has a repeating
+job behind it, and its 19:45Z cycle caught the
+20:00Z games in time. This run found the dead
+arms, restarted both before the kick-offs (the
+arm's first cycle was clean at 19:59Z, the
+trail was writing again at 20:00Z), and gave
+the in-window arm the same kind of repeating
+backstop job the closing-price watcher has, so
+a restart tonight can no longer silently end
+the captures. Nothing was lost that can still
+be named: all seven 20:00Z team sheets were
+already captured before the restart, and the
+only gap is about seventeen minutes of the
+live trail (19:42–20:00Z, while one game was
+in play). The full self-check passes 7 of 7
+and the ledger is byte-identical. The fresh
+forward count stays 48 — slip 51 grades when
+its games finish tonight. Full record: §8
+item 56. Prior stamp: improvement loop run 50 —
 THE SLIP-FILE MAP IS NO LONGER HAND-WRITTEN:
 plain summary: the list of which files make up
 a slip — the list whose slip-50 stopping point
@@ -5685,6 +5712,79 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     and remove the slip-clv-watch-slip51
     job, and verify the in-window arm's
     final tally at grading.
+56. **SLIP 51'S IN-GAME CAPTURES DIED IN A
+    MACHINE RESTART AND ARE RUNNING AGAIN,
+    NOW WITH A BACKSTOP (2026-12-03,
+    improvement loop run 51).** Plain summary:
+    a capture that lives only as a background
+    process dies silently when the machine
+    restarts; tonight that happened sixteen
+    minutes before a kick-off, and the fix is
+    both a restart and a backstop so it cannot
+    happen silently again. Evidence: the
+    machine's own boot record reads 19:43Z;
+    the in-window arm's log stopped at its
+    19:35Z cycle and the live trail's file
+    stopped at 19:42Z (816 rows); neither
+    process existed when this run looked. The
+    closing-price watcher kept working because
+    it has BOTH a shell arm and a repeating
+    Muse job (slip-clv-watch-slip51) — its
+    first post-restart cycle wrote receipts at
+    19:45Z and its 19:59–20:00Z cycle captured
+    every remaining game (the 20:00Z soccer
+    games CAPTURED except S51-05, whose fixture
+    the sharp book does not list — its standing
+    honest NOT_CAPTURED). Restarted this run:
+    the in-window arm (new pid 3146; first
+    cycle clean — sheet capture exit 0 at
+    19:59:20Z, half-time exit 0 at 19:59:29Z)
+    and the live-trail writer (pid 3244,
+    absolute path — the first relaunch failed
+    on a relative path after a shell split,
+    named here so it is not repeated; the
+    trail file grew 816 → 833 rows at
+    20:00:01Z and both processes verified
+    alive). Backstop landed: a new repeating
+    job, slip-inwindow-watch-slip51 (every
+    15 min, goal-owned), checks both processes
+    and the files' freshness until 05:45Z and
+    restarts either arm if it finds it dead —
+    the same pattern that saved the closing
+    prices tonight. Loss account, named not
+    hidden: NO team sheet was lost (all seven
+    20:00Z sheets stand captured — S51-01 at
+    17:58Z, S51-02 at 19:04Z, the rest at
+    19:24–19:35Z, all before the restart);
+    NO closing price was lost (see above);
+    S51-01's half-time row was already held;
+    the one real gap is the live trail
+    19:42–20:00Z (~17 min, S51-01 in play) —
+    the trail is a study input (LIVE-LAG and
+    the round-9 studies), never a grading
+    input, and the gap stands in the file as
+    missing minutes, never back-filled.
+    Isolation: self-check PASS 7/7 after
+    (20:01Z); ledger byte-identical (656
+    rows, sha256 e2701613…); registry
+    untouched at 98 (moratorium). Kind of
+    act (§5 rule 19): NON-COURT (capture/
+    governance). Standing lesson for every
+    future slip: an in-game capture arm is
+    not armed until it has BOTH a shell loop
+    AND a repeating-job backstop — slip 52's
+    lock assembly carries this by name.
+    Next steps unchanged: grade slip 51
+    tonight with its GRADED marker written
+    in the same act (fresh 48 → 77); build +
+    lock slip 52 Dec 4 (its draft stands at
+    9 priced games) with both capture arms
+    AND their backstops in the assembly;
+    after 04:00Z verify the CLV watcher's
+    final tally and remove slip-clv-watch-
+    slip51; after 05:45Z verify the in-window
+    arm's final tally and remove slip-
+    inwindow-watch-slip51.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
