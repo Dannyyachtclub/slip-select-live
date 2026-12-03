@@ -5560,13 +5560,13 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     retried every cycle). Armed the same
     run, slips 49/50 CLV pattern:
     hidden_files/inwindow_slip51_arm.sh
-    (pid 15235) runs the sheet capture every
+    (pid 2243, relaunched detached after the first launch was reaped with its shell) runs the sheet capture every
     10 min until 2026-12-04T02:35Z (S51-29's
     T-30, the last sheet window) and the
     half-time capture every 10 min until
     05:45Z; its first cycle exits 0 with the
     correct by-name refusals. The live-trail
-    writer runs in --watch mode (pid 15238,
+    writer runs in --watch mode (pid 2244,
     2-min passes) and its file
     live_slip51_2026-12-03.jsonl is writing
     (first pass 17:59Z, all 17 basketball +
