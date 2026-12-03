@@ -5,7 +5,51 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~4:35 PM Calgary (ROUND 16 LANDED —
+Last updated: 2026-12-02, ~5:57 PM Calgary (improvement loop
+run 35 — GHOST LOCK PASS RUN for Dec 2: 134 fixtures filmed
+in the evening pass (44 priced, 90 honestly unpriced — most
+of the day's board had already tipped; the opening pass's
+118 priced reads stand as the day's priced film), 34 with a
+sharp-book pair. S50-08/10/12 closing verdicts confirmed
+MISSED at their tips from the watcher's own receipts (their
+closes ride the ghost stand-in at grading, per rule 14).
+Slip 50 NOT graded — its last games finish ~10:00 PM
+Calgary; grading stays tonight's §1b act. Self-check PASS
+7/7. Prior ~6:40 PM Calgary stamp: ROUND 17 LANDED —
+"The door, walked through": plain summary: the rules the
+desk lives by are now written down before they are needed.
+Basketball gets its own court view and its own clock
+toward 1,000 new games (8 so far — every new game yet is
+basketball). A no-bet day is now defined in writing (a
+one-idea slip with the alarm on and nobody proven at the
+table — it advises, never blocks; read back on today's
+slip it would have fired, and it binds from the next
+slip). The Grand Pick rule is frozen before the next
+slip, exactly as practised — graduates first, then a
+confidence fire, then the biggest named gap between the
+frozen numbers and the price — so future Grand Picks are
+graded against a rule, not hindsight. Buried families
+get one strict way back (their single best ingredient
+as a brand-new tester, new games only; two heirs already
+run, five families name no ingredient, none registered).
+The manager's own score is published (4 calls on file,
+3 graded: 2 right, 1 mixed — a handful, labelled as
+such). The page itself now warns in a banner when its
+numbers pass an hour old. The weekly verdict letter has
+a generator and its first letter (week ending Sunday
+Dec 6) is written — it sends nowhere. The notification
+charter is §5 rule 18: the user hears about events
+(Grand Pick tip, grading landed, graduation, burial,
+gate failure), never about activity. NO candidate was
+registered (registry stays 90, betting 88; every sealed
+spec and every graded record byte-identical). Site:
+Proving gains a "The door, walked through" card + the
+stale-board ping. Validation and site harness in §8
+item 35; self-check PASS 7/7. The real-browser 390px
+overflow check stays OWED for rounds 7–17. Slip 50 NOT
+graded by this build — tonight's §1b act. Full record:
+PROVING.md round-17 section + §8 item 35. Prior ~4:35 PM
+Calgary stamp: ROUND 16 LANDED —
 "Switch on the captures": plain summary: five kinds of
 writing-down the programme planned long ago and never wired
 are now wired — or honestly closed. Weather at lock is ON
@@ -1797,6 +1841,26 @@ Proving. Slip 50 NOT graded by this build.
     drought law's rule — **regardless of individual
     testers**. The pivot is an overseer act executed on the
     numbers as they stand, not a fresh decision.
+18. **The notification charter (round-17, 2026-12-02).**
+    The user hears about EVENTS, not activity. A chat nudge
+    in the SLIP SELECT chat is earned ONLY by: (a) the Grand
+    Pick's game tipping off (with the pick and price);
+    (b) a grading landing (a slip's games graded into the
+    ledger — the fresh count and any record that moved);
+    (c) a graduation (a tester walking through the door,
+    rule 16 — always a milestone report); (d) a burial (a
+    tester or sport slice reaching its kill line, or a
+    family refuted at gate size); (e) a gate failure or a
+    stale site (the publish gate failing, or the published
+    board going stale — the health watch's alarm, now
+    backed by the site's own stale-board ping, round-17).
+    A nudge is NEVER earned by: routine publishes and
+    refresh commits, running scores (the site carries
+    them live), capture counts ticking up, a round build
+    starting, or any single tester's ordinary win or loss.
+    Milestone reports (rounds landing, verdicts, the
+    weekly letter) follow their own standing cadence and
+    are not nudges under this rule.
 
 ## 6. Integrity gates
 
@@ -3614,6 +3678,67 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     check stays OWED for rounds 7–16. Slip 50 NOT graded
     by this build — tonight's §1b act. The Dec 3 draft
     NOT locked by this build.
+35. **ROUND 17 LANDED (2026-12-02, user standing approval —
+    "The door, walked through": the NBA mastery track,
+    the no-bet day signal, the Grand Pick rule
+    pre-registered, resurrection races, the overseer's
+    own score published, the stale-board ping, the weekly
+    verdict letter, the notification charter).** Full
+    record: PROVING.md round-17 section. (a) **Basketball's
+    own court view**: its own fresh-game clock toward
+    1,000 (8 of 1,000 — every fresh game so far is
+    basketball), 37 testers holding a basketball bet on
+    fresh games, busiest basketball lines on the board —
+    display and bookkeeping only; judging rules and the
+    per-sport firewalls are unchanged. (b) **No-bet day
+    signal FROZEN** (PROVING.md round-17): slate-risk
+    alarm on (≥8 shared-mechanism games, the round-2
+    measure) AND no graduate and no top contender on the
+    slip → the lock note must answer it in words or the
+    chosen three stand down to paper; it advises, never
+    blocks, and never touches the court. Read back on
+    slip 50 it WOULD have fired (alarm at 22, nobody
+    proven at the table) — an illustration after the
+    fact, labelled as such; it binds from slip 51.
+    (c) **Grand Pick rule FROZEN before slip 51**
+    (PROVING.md round-17): graduates first (§1A), then a
+    confidence fire, then the Grand Pick = the named gap
+    (the Kim Rule as practised on slips 49–50 — the
+    underdog whose frozen scoring margin beats its
+    favourite's by the most while still priced the
+    underdog), then the best remaining card pick;
+    anti-correlation binds; from slip 51 every Grand
+    Pick is graded against this rule in the choice-edge
+    audit. (d) **Resurrection races**: one board line per
+    buried family (7) — a family's single best ingredient
+    may re-enter ONCE as a new sealed tester under rule
+    13, fresh games only; two heirs already run (the
+    kings' forward lines; VGDOG-HOMEFAV); the other five
+    families name no ingredient in their entries, so no
+    race is open and NONE was registered this round.
+    (e) **Overseer's score published**: counted from
+    overseer_record.json — 4 calls on file, 3 graded
+    (2 right, 1 mixed, 0 wrong), 1 open; small n labelled.
+    (f) **Stale-board ping LIVE**: the page warns in a
+    top banner when its own numbers pass one hour old.
+    (g) **Verdict letter**: generator built
+    (verdict_letter.py); first letter written to the
+    goal's files for the week ending Sunday 2026-12-06;
+    it sends nowhere — the standing Sunday run is the
+    daily overseer's act to schedule. (h) **Notification
+    charter** written as §5 rule 18. NO candidate
+    registered (registry stays 90, betting 88; sealed
+    specs and forward records byte-identical). Site:
+    Proving gains a **The door, walked through** card
+    after Captures switched on + the stale ping banner.
+    LOOK-6 stamp unchanged; money anchors byte-identical.
+    Validation (validate_round17) and site harness
+    (round17_harness.js) — see their own counts;
+    self-check PASS 7/7 (any published_board lag at
+    close is the standing transient). The real-browser
+    390px overflow check stays OWED for rounds 7–17.
+    Slip 50 NOT graded by this build — tonight's §1b
+    act. The Dec 3 draft NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
