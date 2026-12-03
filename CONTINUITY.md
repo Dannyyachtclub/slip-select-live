@@ -5,7 +5,34 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 48 —
+Last updated: 2026-12-03 (improvement loop run 49 —
+SLIP 51'S IN-GAME CAPTURES WERE SILENTLY
+DEAD AND ARE NOW RUNNING: plain summary: the
+three tools that record what happens while
+games are played — the soccer team sheets in
+the last hour before kick-off, the half-time
+capture, and the live price trail the builder
+was meant to start with this very slip — all
+read one shared list of which files make up a
+slip, and that list stopped at slip 50, so for
+slip 51 the team-sheet tool quietly recorded
+nothing at all and the other two would have
+failed or read nothing tonight. The list now
+covers slip 51 in all three places that keep
+one (the grading box-score tool kept its own
+copy and would have broken tonight's grading
+the same way). The first team sheet was
+captured minutes before the first kick-off
+(Real Ávila v Getafe, both elevens, 11 and
+11), a repeating arm now runs the sheet and
+half-time captures through every remaining
+window tonight, and the live trail writer is
+running and writing rows. The full self-check
+passes 7 of 7 and the ledger is byte-
+identical. The fresh forward count stays 48 —
+slip 51 is being played tonight and grades
+when its games finish. Full record: §8
+item 54. Prior stamp: improvement loop run 48 —
 THE CHOSEN-BETS GATE PASSES AGAIN: plain
 summary: the gate that checks each slip's three
 chosen bets (the bets the site's money record
@@ -5486,6 +5513,86 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     T04:00Z, verify slip 51's watcher final
     tally and remove the slip-clv-watch-
     slip51 job.
+54. **IN-WINDOW CAPTURE MAP REPAIRED +
+    ARMED FOR SLIP 51 — TEAM SHEETS,
+    HALF-TIME AND LIVE TRAIL WERE DEAD
+    FOR THIS SLIP (2026-12-03, improvement
+    loop run 49).** Found by checking the
+    last pre-tip capture still open: soccer
+    team sheets (round 16: read in the
+    game's final hour, frozen; no tester may
+    use sheets until a full slip carries the
+    field on every soccer game). No sheet
+    file existed for Dec 3 and no arm ran
+    the capture. Root cause, one defect in
+    three copies: the PARTITIONS map (which
+    files make up a slip) in
+    halftime_capture.py stopped at slip 50 —
+    and lineup_capture.py and
+    live_trail_capture.py both read THAT
+    map, so the sheet tool silently wrote
+    0 rows for slip 51 (its fallback reads
+    the same map), the half-time tool would
+    have KeyErrored, and the live-trail
+    writer (builder note SS11: starts with
+    slip 51's game windows) would have read
+    no games. boxscore_capture.py and
+    props_capture.py keep their own copies
+    of the same map, also stopping at 50 —
+    the box-score copy would have broken
+    tonight's grading chain the same way
+    (run 37's stage). Fix: slip 51's three
+    partitions added to all three maps
+    (build_extensions.py already carried
+    51 — the one copy that was right);
+    py_compile clean on all five tools;
+    pre-fix copies in the goal's
+    hidden_files/partitions_fix_2026-12-03/.
+    Measured: lineup_capture --slip 51 went
+    0 rows → 8 rows, S51-01 CAPTURED at
+    17:58Z, two minutes before its 18:00Z
+    kick-off (11 starters each side,
+    formations 3-4-3 / 4-4-2); the other
+    seven honestly NOT_CAPTURED with
+    reasons (six sheets not out yet — their
+    windows are 19:00Z and 02:00Z; S51-29
+    fixture not on the day's board yet,
+    retried every cycle). Armed the same
+    run, slips 49/50 CLV pattern:
+    hidden_files/inwindow_slip51_arm.sh
+    (pid 15235) runs the sheet capture every
+    10 min until 2026-12-04T02:35Z (S51-29's
+    T-30, the last sheet window) and the
+    half-time capture every 10 min until
+    05:45Z; its first cycle exits 0 with the
+    correct by-name refusals. The live-trail
+    writer runs in --watch mode (pid 15238,
+    2-min passes) and its file
+    live_slip51_2026-12-03.jsonl is writing
+    (first pass 17:59Z, all 17 basketball +
+    soccer games). Isolation: self-check
+    PASS 7/7 after; ledger byte-identical
+    (656 rows, sha256 e2701613…); registry
+    untouched at 98 (moratorium). Kind of
+    act (§5 rule 19): NON-COURT (capture/
+    governance). Named residuals: (a) the
+    PARTITIONS map is still hand-extended
+    per slip in three files — slip 52's
+    lock assembly must add its entry to
+    all three (item 53 next step (b) now
+    carries this by name); (b) S51-29's
+    sheet depends on the fixture appearing
+    on ESPN's Dec 4 board before 02:30Z —
+    if it never appears, its honest
+    NOT_CAPTURED stands and the round-16
+    full-slip sheet rule stays unmet for
+    slip 51, named not hidden. Next steps
+    unchanged: grade slip 51 tonight with
+    its GRADED marker written in the same
+    act; build + lock slip 52 Dec 4 with
+    the map entries inside the assembly;
+    after 04:00Z verify the CLV watcher's
+    final tally and remove its job.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
