@@ -5,8 +5,41 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~11:15 PM Calgary (ROUND 21
-LANDED — "The volume machine", the survival letter's
+Last updated: 2026-12-02, ~11:12 PM Calgary (improvement
+loop run 37 — SLIP 50 GRADED: the ledger grew 616 → 656
+and the fresh forward count grew 8 → 48. Plain summary:
+the simple rule (back the outsider unless the favourite
+is strong, then back the favourite) is the only headline
+name in profit on the new games: 26 wins, 22 losses,
++$44.49 on the $5-a-bet face (+18.54% on the flat
+measurement) — above the first double target line of
++5.16%, but on 48 priced games against the baseline
+proof's 92, so NO new baseline is declared; the count
+must grow first. All five king lines are under water
+on the new games (the quantum line worst, −39.14%).
+The draw-consensus idea's first real fires went 3 wins,
+17 losses (−46.00% on 20 soccer games) — a bad start,
+nowhere near its burial line yet. No tester is buried
+(burial needs 60 priced) and none can be promoted
+(promotion needs 100 priced). Grading itself broke
+three times on the way and was fixed three times, all
+in the grading tools, never in a sealed tester: the
+box-score capture could not see most college games
+(the full college board needs the same groups/limit
+route the rest of the programme already used), its
+totals cross-check wrongly demanded player sums for
+soccer and hockey games it never captures, and the
+board's careful-score maths crashed on the calm-
+witness tester's first real fires (its pick list was
+handed over where per-bet returns belonged). The
+chain now passes every stage except the two that
+compare against the published site, which still
+carries the 8-game board — the standing one-cycle
+publish lag; the next run re-runs the chain end to
+end once the bridge publishes, and Round 22's staged
+completion runs in that same next run (its trigger,
+a graded slip 50, is now met). Prior ~11:15 PM Calgary
+stamp: ROUND 21 LANDED — "The volume machine", the survival letter's
 first build, rounds 21+ approved by the user on the
 ~10:50 PM voice call: plain summary: the court gets
 fed. The ghost camera's rhythm is fixed — a pass
