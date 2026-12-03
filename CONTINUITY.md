@@ -4637,6 +4637,46 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     round. The real-browser 390px overflow check stays
     OWED (now rounds 7–23).
 
+43. **VENUE-DAY FREEZE RESTORED (2026-12-03, improvement
+    loop run 40 — plain English: two missing lock-time
+    checker files are back, verified byte-for-byte, so
+    future slips no longer lock with a silent hole in
+    their freeze checks).** Run 39's slip-51 lock named
+    the gap: `venueday_freeze_step.py` and
+    `venueday_freeze_gate.py` were ABSENT from the
+    restored tree (lock-freeze assembly exit 2 on both).
+    Both files were recovered from the backups clone's
+    snapshot_20261126-0249 — the newest snapshot carrying
+    them — and verified against that snapshot's manifest
+    hashes before copying: step sha256 73f551f8… (40,867
+    bytes), gate sha256 dea15dd4… (12,320 bytes); the
+    hashes are identical across every snapshot from
+    20261124-2050 onward, so there is no version choice
+    to argue about. Both compile clean. Measured effect:
+    before — no step, no gate, no slip-51 venue-day
+    sidecar at all (a silent absence). After — the step
+    runs on slip 51 (exit 0; sidecar + status written:
+    17 in-scope games, 0 captured, 17 NOT_CAPTURED, all
+    reasoned, 0 contradictions) and the gate returns
+    FLAGGED (exit 2, reasoned) instead of failing on a
+    missing file; on the historical slips the gate
+    reproduces its standing verdicts (slip 42 FLAGGED:
+    0 captured + 11 no-venue-day of 18, 7 reasoned;
+    slip 43 FLAGGED: 0 + 4 of 13, 9 reasoned). The
+    slip-51 reasons name a real upstream gap, not a
+    restore defect: the new intake's P13 venue blocks
+    carry no `format` field (the older slips' blocks
+    carry `neutral_event` / `home_and_away`), so the
+    scope rule honestly reads NOT_CAPTURED on every
+    game whose venue block lacks it — fixing the venue
+    block writer to stamp `format` is a named follow-up
+    for a later run, not hidden. Self-check after the
+    restore: PASS 7/7 (02:58 CST); ledger unchanged at
+    656 rows; no candidate registered (moratorium),
+    no slip graded by this run. This run's build act is
+    NON-COURT (restore/governance) under §5 rule 19 —
+    court share unchanged.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
