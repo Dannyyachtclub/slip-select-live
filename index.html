@@ -872,7 +872,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -3220,6 +3220,92 @@ function everyMarketHTML(PB){
   }
   return h+'</div>';
 }
+/* ---------- round-20: the one light (Home) ----------
+   One light at the top of Home: green, amber or red,
+   with the one reason, driven by the real board state
+   (the nightly self-check, the safety lines, the
+   newest slip's slate risk) — computed by
+   round20_studies.py, never typed by hand. */
+function oneLightHTML(){
+  const PB=(S&&S.proving)||null;
+  const st=(PB&&PB.round20_studies)||null;
+  if(!st||!st.one_light) return "";
+  const L=st.one_light;
+  const col=L.light==="green"?"#2ecc71":(L.light==="amber"?"#f5a623":"#e74c3c");
+  return '<div class="card" style="margin:10px 0;display:flex;align-items:center;gap:10px">'
+    +'<span style="flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:'+col+';box-shadow:0 0 8px '+col+'"></span>'
+    +'<span style="font-size:.95rem"><b>'+esc(L.light.toUpperCase())+'</b> — '+esc(L.reason)+'.</span></div>';
+}
+/* ---------- round-20: the mirror (Proving) ----------
+   The programme turns its instruments on the desk
+   itself: the scoreboard that fades the desk's own
+   chosen bets, a grade for each slip's mix, the
+   book-error map, the kings-agreement index, the
+   capture audit, the red team's fitted mining, the
+   idea ledger, the scouting rotation, the season
+   ladder and the drawdown diary — all read from the
+   board's round-20 studies, nothing typed by hand.
+   Fitted and hindsight numbers carry their labels in
+   every line that uses them. */
+function mirrorHTML(PB){
+  const st=(PB&&PB.round20_studies)||null;
+  if(!st||!st.anti_desk) return "";
+  let h='<div class="card" style="margin-bottom:14px"><b>The mirror — the desk, graded</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">'+esc(st.label||"")+'</p>';
+  const ad=st.anti_desk||{};
+  if(ad.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The anti-desk:</b> '+esc(ad.line)+' '+esc((ad.totals||{}).verdict||"")+'</p>';
+  }
+  const sc=st.slip_construction||{};
+  if(sc.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">How each slip was built:</b> '+esc(sc.line)+'</p>';
+  }
+  const be=st.book_error_index||{};
+  if(be.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Where the book was wrong:</b> '+esc(be.line)+'</p>';
+  }
+  const ka=st.kings_agreement||{};
+  if(ka.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">When the top strategies agree:</b> '+esc(ka.line)+'</p>';
+  }
+  const ut=st.utilization||{};
+  if(ut.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Written down but never read:</b> '+esc(ut.line)+'</p>';
+    if((ut.unused_fields||[]).length){
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">Never read: '+ut.unused_fields.map(function(f){return esc(f);}).join(", ")+'.</p>';
+    }
+    const un=ut.unmet_needs||{};
+    const unKeys=Object.keys(un);
+    if(unKeys.length){
+      h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">Still waiting to be written down: '+unKeys.map(function(k){return esc(k)+" ("+un[k].map(function(f){return esc(String(f).split(" (")[0]);}).join(", ")+")";}).join("; ")+'.</p>';
+    }
+  }
+  const rt=st.red_team||{};
+  if(rt.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The red team (practice hindsight, not proof):</b> '+esc(rt.line)+'</p>';
+  }
+  const eu=st.european_night||{};
+  if(eu.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Tired after Europe:</b> '+esc(eu.line)+'</p>';
+  }
+  const sr=st.scouting||{};
+  if(sr.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Scouting:</b> '+esc(sr.line)+'</p>';
+  }
+  const fl=st.futures_ladder||{};
+  if(fl.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The season bets:</b> '+esc(fl.line)+'</p>';
+  }
+  const dd=st.drawdown_diary||{};
+  if(dd.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The syndicate\u2019s worst days:</b> '+esc(dd.line)+'</p>';
+  }
+  const il=st.idea_ledger||{};
+  if(il.line){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">The idea ledger:</b> '+esc(il.line)+'</p>';
+  }
+  return h+'</div>';
+}
 /* ---------- round-19: the ghost court (Proving) ----------
    The practice league gets its own court: the five kings,
    one generation of new ideas per court, and four ideas
@@ -3589,7 +3675,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -3601,7 +3687,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())

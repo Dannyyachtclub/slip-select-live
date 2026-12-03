@@ -5,7 +5,42 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-02, ~8:51 PM Calgary (ROUND 19
+Last updated: 2026-12-02, ~9:11 PM Calgary (ROUND 20
+LANDED — "The mirror", the final round of the approved
+programme: plain summary: the programme turned its
+instruments on the desk itself. A new scoreboard now
+fades the desk's own chosen bets — on the 3 graded
+chosen bets so far the desk lost $4.05 while betting
+the other side of the same picks made $1.74, a tiny
+count that is named as such wherever it shows; the
+frozen verdict (the desk's picks are information-
+negative) needs 200 chosen bets. Each slip's mix now
+gets a grade before the lock: slip 49 grades D (one
+sport, every game on one shared idea), slip 50 grades
+B. The book-error map says the book's closing price
+admitted a 10-point-plus mistake in 4 of 131 graded
+games (3.1%). One new tester, WITNESS-CALM (registry
+94), bets only when our book, the sharp book, the
+exchange and the prediction markets all name the same
+favourite — born at an honest zero, its prices frozen
+for 12 of today's games, first fires on the first
+graded slip that carried them. The capture audit
+found 35 written-down fields nobody reads and 15
+testers waiting on fields not yet written down —
+both lists published in full. The red team's mining
+(fitted, labelled) names the weakest pockets as
+tomorrow's candidate ideas. The season bets ride a
+monthly ladder (all three HOLD, next check Jan 2);
+the European-tired-teams study cannot run — nothing
+writes down when a team played in Europe; the
+syndicate's worst-days diary is armed and empty;
+Home gains one light at its top — AMBER tonight,
+with the one reason. THE PROGRAMME IS COMPLETE:
+rounds 6–20 all landed; anything beyond round 20
+needs the user's new word. Full record: PROVING.md
+round-20 section; §8 item 38. Slip 50 NOT graded by
+this build — tonight's §1b act. Prior ~8:51 PM
+Calgary stamp: ROUND 19
 LANDED — "The ghost court": plain summary: the practice
 league now has its own court. The five top strategies,
 sixteen new twists on them, and four ideas from outside
@@ -3970,6 +4005,135 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     stays OWED for rounds 7–19.
     Slip 50 NOT graded by this build — tonight's §1b
     act. The Dec 3 draft NOT locked by this build.
+38. **ROUND 20 LANDED (2026-12-02, Round 18+ pool —
+    the remaining items — "The mirror": the
+    anti-desk, the slip-construction score, the
+    book-error index v2, the WITNESS-CALM tester, the
+    kings-agreement index, the utilization audit,
+    red-team failure mining, the idea ledger, the
+    scouting rotation, the European-night verdict,
+    the drawdown diary, the futures ladder, the
+    one-light morning status, the Mirror site card).
+    THE APPROVED ROUNDS 6–20 PROGRAMME IS COMPLETE
+    with this round.** Full record: PROVING.md
+    round-20 section. Everything lives in
+    round20_studies.py, rides the board as
+    round20_studies, and re-runs on the grading
+    chain (auto_grade.py gained a "round-20 mirror
+    studies" stage). (a) **The anti-desk** (frozen
+    rule written before scoring: the other side of
+    each chosen bet at the recorded prices, flat $5
+    paper, both other outcomes at half stake on a
+    three-way game; a lead over a rolling 200 chosen
+    bets publishes the verdict that the desk's picks
+    are information-negative): slip 49's 3 graded
+    chosen bets — desk −20.25m (−$4.05, exactly the
+    choice-edge audit's own figure), anti-desk
+    +8.70m (+$1.74), the mirror ahead by $5.79 on
+    n = 3, tiny and named; slip 50's 3 wait on
+    grading and score on the chain the day it
+    grades. (b) **Slip construction** (frozen
+    scorecard of 8 — sports, price bands, tip
+    spread, shared-mechanism share): slip 49 **D
+    (0 of 8)** — 1 sport, 100% shared; slip 50 **B
+    (5 of 8)** — 3 sports, 55% shared; from slip 51
+    the grade is written into the lock file before
+    locking (builder note §15.1). (c) **Book-error
+    index v2** (a close that moved 10+ implied
+    points toward the winner): **131 graded games
+    checked, 4 errors, 3.1%**; the map is
+    basketball-only today (closing prices live
+    there): NCAAB 4.0% (1 of 25), NBA 3.2% (1 of
+    31), EuroLeague 0.0% (0 of 7). (d)
+    **WITNESS-CALM registered** (registry 93 → 94,
+    betting 91 → 92; graveyard checked; original 93
+    byte-identical): bets the favourite only when
+    our book, the sharp book, the exchange and
+    every recorded prediction-market witness name
+    the same side; two-way games only. The witness
+    extension is built (build_witness_extension.py:
+    32 of 41 witness lines carry a slip game — 12
+    games, 11 with the exchange plus a prediction
+    market; 9 lines carry no slip game, named).
+    Forward record an honest zero (0 priced, 8
+    no-pick); scorer merged in all five paths;
+    intake validation PASSes with all 94 scorers.
+    (e) **Kings-agreement index**: slip 49 — 5 of 5
+    together on 6 games, the price drifted +1.4
+    points toward their side; 4 of 5 on 2 games,
+    +3.0. (f) **Utilization audit**: 90 captured
+    fields; **35 read by no tester or study** (the
+    prediction-market price columns, the halftime
+    prices, the social fields, the ledger's own
+    king-pick columns among them — full list on the
+    board); **15 testers wait on unwritten fields**
+    (GOALIE-BACKUP's backup-goalie fields among
+    them; the round-18 market family's wait ends
+    at slip 51's lock, where the market capture
+    now writes the spread fields); 68 of 94
+    candidates carry no field contract at all —
+    the audit's own gap, named. The briefed
+    suspicions VERIFIED with a correction: props
+    are captured but never reach the harness row
+    in the form PROP-VALUE's contract names;
+    standings are captured and read by the season
+    studies but no tester contract can read them
+    off the row. (g) **Red-team mining (FITTED /
+    HINDSIGHT everywhere)**: the chosen-bet sample
+    (3) is too small to mine, so the mining ran
+    over the recorded king picks (616 games, 101
+    cells at the floor): weakest pockets — regime
+    when only 3 of 5 kings agree (90 priced,
+    −18.57%), quantum same condition (−12.22%),
+    vanguard at 4 of 5 (−8.46% on 214), vanguard
+    in soccer (−4.41% on 158, the known fitted
+    weakness); four candidate mechanisms named,
+    none registered — future registrations judge
+    on fresh games only. (h) **Idea ledger**:
+    idea_ledger.py + idea_ledger.json, frozen
+    grading rule, this round's 10 ideas entered
+    pre-test, all OPEN, none graded yet. (i)
+    **Scouting rotation** chartered (one new
+    league films a week before it can earn slip
+    places, steered by the error map): first pick
+    **EuroLeague**, filming from 2026-12-07, named
+    by the frozen rule (every softer league
+    already slips; EuroLeague is the best-counted
+    league off slips at 7 games, book never caught
+    wrong). (j) **European-night letdown:
+    NOT_MEASURABLE** — no European fixture dates
+    exist anywhere on file (the season capture
+    holds only eng.1 / esp.1 / esp.2); the missing
+    field is named. (k) **Drawdown diary**: armed
+    and empty — no staking slip has graded yet;
+    opens at slip 50's grading. (l) **Futures
+    ladder**: futures_ladder.py + .json — the
+    three season bets (Brighton @ 23.0, Brentford
+    @ 126.0, Barcelona @ 1.25) re-checked monthly
+    under a frozen paper rule; opening-day baseline
+    recorded, all HOLD; next check 2027-01-02;
+    judged only at season settlement. (m) **One
+    light on Home** (first on the page, the real
+    board state, one reason in plain words): AMBER
+    at build time — its rule was refined during the
+    build so the known one-cycle publish lag reads
+    AMBER ("a fresh set of numbers is waiting for
+    the site to catch up"), never a false RED; a
+    real self-check failure or a tripped safety
+    line is RED. Site: Home gains the light;
+    Proving gains **The mirror** card after the
+    Ghost court — every block in plain words, both
+    utilization lists in full, the fitted labels on
+    the red-team line. LOOK-6 stamp unchanged;
+    money anchors byte-identical. Validation
+    (validate_round20) and site harness
+    (round20_harness.js, 24/24); self-check 6/7 at
+    close — only published_board lags, the standing
+    one-cycle transient the bridge clears on its
+    next publish. The real-browser 390px overflow
+    check stays OWED for rounds 7–20. Slip 50 NOT
+    graded by this build — tonight's §1b act. The
+    Dec 3 draft NOT locked by this build.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
