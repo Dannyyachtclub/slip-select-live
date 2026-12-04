@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 58 —
+Last updated: 2026-12-04 (improvement loop run 59 —
+FOUR MORE FINALS BANKED, PROVEN TWICE — 15 OF
+29 — AND THE CLOSING-PRICE WATCHER'S FINAL
+TALLY VERIFIED COMPLETE: plain summary: the
+four basketball games that tipped at 00:30Z
+and 01:00Z are final and banked for tonight's
+grading, each proven from two independent
+sources that agree to the half-time split:
+Miami beat Washington 125–121 (51–62 at the
+break), Cleveland beat Chicago 116–104
+(54–58), Arkansas State beat Missouri State
+89–69 (46–28) and Howard beat Grambling
+81–71 (35–30) — 15 of 29 finals banked. The
+closing-price watcher's final tally is
+verified from its own receipts: 15 of 17
+covered games captured, every capture before
+its tip, 2 honestly missed all day — its work
+for slip 51 is complete. The two 03:00Z games
+were still live at the audit and were NOT
+banked. The full self-check passes 7 of 7.
+The fresh forward count stays 48 — slip 51
+grades once its last games finish (~05:45Z).
+Full record: §8 item 64. Prior stamp: improvement loop run 58 —
 THE MACHINE RESTARTED A THIRD TIME TONIGHT, THE
 CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD AGAIN
 AND IS RUNNING AGAIN BEFORE THE LAST TIPS, AND
@@ -6453,6 +6475,76 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     all 29 are final (~05:45–06:00Z; fresh
     48 → 77, GRADED marker in the same act);
     build + lock slip 52 Dec 4.
+
+64. **FOUR MORE FINALS BANKED TWO-SOURCE —
+    15 OF 29; THE CLOSING-PRICE WATCHER'S
+    FINAL TALLY VERIFIED COMPLETE
+    (improvement loop run 59, 2026-12-04
+    ~04:00Z).** Proving board first: ledger vs
+    the registration baseline = 48 fresh games,
+    all already scored; slip 51 still in play
+    (the 03:00Z pair and the late hockey games
+    running) — no harness re-run due, no burial
+    (needs ≥60 priced pooled), no challenger
+    (needs ≥100). FORWARD-1 stands +18.54% on
+    the 48 priced fresh games, above the +5.16%
+    first-double line at half the baseline
+    proof's count — NO new baseline. Executed
+    run 58's standing chain: banked four newly
+    final basketball games into the prep file,
+    each proven from two independent sources
+    that agree exactly including the half-time
+    split — S51-17 Miami beat Washington
+    125–121, HT 51–62 (ESPN live-trail final
+    03:06:57Z + Sportradar quarters 28–25 /
+    23–37 / 32–26 / 42–33); S51-19 Cleveland
+    beat Chicago 116–104, HT 54–58 (ESPN final
+    03:32:03Z + Sportradar quarters 23–26 /
+    31–32 / 24–27 / 26–31); S51-23 Arkansas
+    State beat Missouri State 89–69, HT 46–28
+    (ESPN final 03:04:52Z + Sportradar split
+    46–28 / 43–41); S51-24 Howard beat
+    Grambling 81–71, HT 35–30 (ESPN final
+    03:27:54Z + Sportradar split 35–30 /
+    46–41) — banked finals now 15 of 29.
+    NOT banked: S51-25 (Portland v Utah, in
+    play, 2nd quarter) and S51-29 (Monterrey v
+    Guadalajara, 0–0 at half-time) — a live
+    score is never banked; the 12 hockey games
+    grade via the NHL route at grading time,
+    as on slip 50. Closing-price watcher's
+    final tally VERIFIED from its own receipts
+    file: 15 CAPTURED / 2 MISSED of 17 covered
+    (S51-01 and S51-05 standing MISSED — the
+    sharp book never listed either; their
+    closes ride the ghost stand-in per rule
+    14); every captured receipt is pre-tip,
+    the last two (S51-25 at 02:58:44Z, S51-29
+    at 02:59:03Z) minutes before the 03:00Z
+    tips; the watcher's 03:58:21Z cycle exit 0
+    touched no game — no covered game remains
+    pre-tip, so the watcher's work for slip 51
+    is complete (the slip-clv-watch-slip51
+    backstop job's removal is the next run's
+    housekeeping, named not hidden). Capture
+    audit: live trail ALIVE (2,983 rows; its
+    done file lists exactly the 15 banked
+    finals); in-window arm ALIVE (half-time
+    rows 16 / 15 unique games; the 03:00Z
+    pair's breaks still to come). Self-check
+    PASS 7/7 at 03:58:56Z. Isolation: ledger
+    byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (results banking + capture audit). Next:
+    bank S51-25 and S51-29 two-source when
+    final; grade slip 51 once all 29 are
+    final (~05:45–06:00Z; fresh 48 → 77,
+    GRADED marker in the same act); remove
+    the slip-51 backstop jobs at grading;
+    build + lock slip 52 Dec 4 with arms +
+    backstops in the assembly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
