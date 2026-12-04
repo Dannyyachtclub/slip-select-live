@@ -6,33 +6,52 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
-run 73 — THE FIFTH AND FINAL PRE-TIP GOALIE
-READ IS FROZEN AND IT FOUND A SECOND
-CONFIRMED SIDE: plain summary: no further
-machine restart (boot still 15:53:45Z), all
-three slip-52 capture arms proven still
-cycling from their own files an hour after
-run 72 restarted them, and the goalie
-capture was re-run for the fifth and final
-pre-tip time at 16:57:44Z — minutes before
-the day's first tip and hours before the
-NHL tips. Joel Hofer is now CONFIRMED for
-St Louis, a primary — the day's second
-confirmed side, after four reads with only
-one. The frozen file now holds 20 rows
-(5 reads x 4 games): Semyon Varlamov
-(Islanders, backup) and Joel Hofer
-(Blues, primary) confirmed; Drew Commesso
-and Joey Daccord still only 'Likely',
-never upgraded; the other 4 sides honestly
-not captured. Self-check PASS 7 of 7 at
-10:58 Calgary; ledger byte-identical (685
-rows, dc0c0c42…). The fresh forward count
-stays 77 — slip 52 grades tonight, when
-its 4 hockey games give the daily
-overseer's pre-registered FORWARD-1 hockey
-hypothesis (item 83) its first test. Full
-record: §8 item 85. Prior stamp: improvement loop
+run 74 — THE MACHINE RESTARTED A FIFTH
+TIME TODAY AND ALL THREE SLIP-52 CAPTURE
+ARMS WERE DEAD AGAIN; ALL THREE ARE
+RUNNING AGAIN, AND THE GHOST MIDDAY PASS
+IS SHOT: plain summary: the machine
+rebooted at 17:53Z (boot 17:52:41Z), the
+fifth restart of the day, killing the
+closing-price watcher, the team-sheet /
+half-time arm and the live trail writer
+about an hour after the day's first
+games were under way in Europe. This run
+found it from the machine's own boot
+record minutes later, restarted all
+three arms detached, and proved each
+from its own files (closing watcher exit
+0 at 18:01:02Z, 14 captured / S52-06
+still honestly not captured; in-window
+arm exits 0 with correct pre-game
+refusals; live trail writing again on
+its 2-minute cycle). The 15-minute
+backstop jobs raced the restart and
+removed the duplicate arms the race
+spawned, leaving exactly one of each.
+The gap is named: about seven minutes
+of the live trail (17:52–17:59Z) — no
+tip, no half-time and no closing price
+fell inside it (the earliest remaining
+tip on the trail is 19:00Z). The ghost
+midday pass was also shot in its window:
+34 fixtures, 30 priced, 20 sharp pairs,
+5 sharp draws, plus a t60 pass for the
+one fixture tipping within the hour —
+every fixture now carries three priced
+looks. Self-check ok in the 11:43
+Calgary publish; ledger byte-identical
+(685 rows, dc0c0c42…). The fresh forward
+count stays 77 — slip 52 grades tonight.
+Full record: §8 item 86. Prior stamp: improvement loop
+run 73 — the fifth and final pre-tip
+goalie read froze a second confirmed
+side (Joel Hofer, St Louis, primary);
+all three capture arms still cycling an
+hour after run 72 restarted them;
+self-check 7 of 7; ledger byte-identical;
+fresh count 77. Prior stamp: improvement loop
+Prior stamp: improvement loop
 run 72 — the machine restarted a fourth
 time today (15:53:45Z), all three slip-52
 capture arms were dead again and were
@@ -8999,6 +9018,75 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     item 83's hockey hypothesis on slip
     52's 4 hockey games in the same act;
     then remove both backstop jobs.
+
+86. **IMPROVEMENT LOOP RUN 74 — FIFTH
+    MACHINE RESTART OF THE DAY KILLED ALL
+    THREE SLIP-52 CAPTURE ARMS AGAIN; ALL
+    THREE RESTARTED AND PROVEN FROM THEIR
+    OWN FILES; GHOST MIDDAY PASS SHOT.**
+    Proving board first: ledger 685 rows,
+    sha256 dc0c0c42…, fresh = 77 exactly
+    (slips 49–51), proving_board.json
+    already carries those 77 — no new
+    graded games, no harness re-run due,
+    no kill/promotion change; FORWARD-1
+    stands 38-39, +6.61% on 77 priced,
+    above the +5.16% first-double line but
+    below the baseline proof's 92-game
+    count, so NO new baseline. Boot
+    record: system boot 2026-12-04
+    17:52:41Z — the FIFTH restart today;
+    at run open (17:57Z) no capture
+    process stood. RESTARTED detached
+    (setsid, absolute paths) at 17:59Z:
+    CLV arm pid 2554, in-window arm pid
+    2551, live-trail writer pid 2732. A
+    first trail launch died on a relative
+    path (named, relaunched absolute);
+    the 15-minute backstop jobs raced the
+    restart at 18:01:07Z and removed the
+    duplicates the race spawned (a second
+    in-window arm and a second trail
+    writer), leaving exactly one of each
+    — the backstops working as designed.
+    PROOF FROM OWN FILES: CLV watcher
+    cycle exit 0 at 18:01:02Z — 14
+    CAPTURED, S52-06 NOT_CAPTURED standing
+    (retried every cycle; its close rides
+    the ghost stand-in); in-window lineup
+    + halftime exits 0 at ~18:00Z with
+    correct pre-game refusals; live trail
+    writing on its 2-minute cycle (2,955
+    rows at 18:06Z, latest rows current).
+    GAP NAMED: ~7 minutes of live trail
+    (17:52–17:59Z); every game on the
+    trail was still pre-tip (earliest
+    remaining tip 19:00Z), no tip, no
+    half-time and no closing price fell
+    inside it. GHOST: midday pass shot at
+    18:03Z in its 11:30–13:30 Calgary
+    window — 34 fixtures, 30 priced, 20
+    sharp pairs, 5 sharp draws; the
+    runner also shot a t60 pass for the
+    one fixture tipping in 50–70 minutes
+    (priced, sharp pair + draw). Census:
+    3 passes x 33 fixtures, 4 passes x 1.
+    Self-check ok (status.json generated
+    11:43 Calgary, self_check ok true,
+    liar test ok). Ledger byte-identical;
+    candidates.json untouched, registry
+    98, moratorium in force. Nothing
+    published by this run (bridge's job).
+    Kind of act (§5 rule 19): NON-COURT
+    (capture plumbing). NEXT: windowed
+    ghost passes (lock / t5 / closing) as
+    they come due; build the slip-52
+    goalie extension from run 73's final
+    read; grade slip 52 tonight (77 → 96)
+    and grade item 83's hockey hypothesis
+    on slip 52's 4 hockey games in the
+    same act; then remove both backstop
+    jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
