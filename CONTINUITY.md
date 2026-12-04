@@ -5,32 +5,51 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 64 —
+Last updated: 2026-12-04 (improvement loop run 65 —
+DEC 4'S GHOST FILM WAS MISSING AND IS NOW
+SHOT, AND EVERY SLIP-52 CAPTURE ARM IS
+VERIFIED ALIVE EIGHT HOURS BEFORE THE FIRST
+TIP: plain summary: the practice court's
+camera had filmed nothing for today — no
+Dec 4 ghost file existed at all, though the
+day's first pass had been due since 6 PM
+Calgary last night — so the pass runner was
+run and today's board is now on film: 34
+fixtures, 30 with prices, 15 with the sharp
+book's pair and 6 with its draw price,
+covering every league slip 52 plays in. The
+one slip-52 game the sharp closing-price
+route has never found (Alavés v Espanyol)
+stands priced on the film (1.9524 / 4.2,
+draw 3.4), so tonight's grading holds the
+stand-in close for it. Every slip-52 capture
+arm was re-verified from its own files: the
+closing-price watcher cycling (14 of its 15
+covered games captured, that same game
+honestly not captured and retried every
+cycle), the team-sheet / half-time arm
+cycling with correct pre-game refusals, the
+live trail writing on its 2-minute cycle,
+and both 15-minute backstop jobs enabled.
+The self-check passes 7 of 7 and the ledger
+is byte-identical. The fresh forward count
+stays 77 — slip 52 tips from 17:00Z today
+and grades tonight. Full record: §8 item 75.
+Prior stamp: improvement loop run 64 —
 SLIP 52'S NBA PLAYER NEWS CAPTURED BEFORE THE
-FIRST TIP: plain summary: the two NBA games on
-today's slip (the Grand Pick game included)
-locked with their player news honestly missing,
-the one gap run 63 named and left open. It is
-now closed with hours to spare — the league's
-official injury report for tonight (dated
-11:30 PM ET last night, read this morning
-through a word-for-word snapshot of the
-official file) names 17 players out or doubtful
-across the two games, and those names are now
-frozen on the slip, in the news checker's file,
-and in the grading extensions, so tonight's
-grading can test the injury ideas on these
-games and the loss checker can tell a missed
-injury from plain bad luck. The follow-along
-pass re-ran with the news merged and five more
-strategies now fire on the slip (45, was 40).
-Nothing else on the locked slip changed —
-every pick and price verified untouched, the
-grading intake still reproduces all 19 picks
-exactly, every capture arm re-verified alive
-from its own files, and the self-check passes
-7/7. The fresh forward count stays 77 — slip
-52 tips from 17:00Z today and grades tonight.
+FIRST TIP: plain summary: the two NBA games
+on today's slip locked with their player
+news honestly missing; the league's official
+injury report for tonight (Dec 3, 11:30 PM ET
+edition, read through a word-for-word
+snapshot of the official file) names 17
+players out or doubtful across the two
+games, frozen on the slip, in the news
+checker's file and in the grading
+extensions; the follow-along pass re-ran
+with the news merged and five more
+strategies fire (45, was 40); every pick and
+price verified untouched; self-check 7/7.
 Full record: §8 item 74. Prior stamp:
 improvement loop run 63 —
 SLIP 52'S GRADING INTAKE BUILT AND VALIDATED
@@ -7999,6 +8018,108 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     under §5 rule 19. NEXT (unchanged
     from item 73): grade slip 52 tonight
     once all 19 are final — fresh
+    77 → 96; then remove both slip-52
+    backstop jobs.
+
+75. **DEC 4 GHOST FILM SHOT ON THE DAYOPEN
+    PASS + SLIP-52 PRE-TIP CAPTURE AUDIT
+    (2026-12-04, improvement loop run 65 —
+    plain English: the practice court's
+    camera had not filmed today's board at
+    all; it has now, hours before the first
+    tip, and every arm that records slip 52
+    while it is played is proven alive).**
+    STATE READ: CONTINUITY current (run 64,
+    §8 item 74); ledger 685 rows, sha256
+    dc0c0c42… = 608 baseline + 77 fresh
+    exactly, so NO proving-harness re-run
+    was due and no candidate verdict moved
+    (burial needs ≥60 priced pooled — the
+    two coin controls already stand buried;
+    promotion needs ≥100 priced — the fresh
+    count reaches only 96 after slip 52).
+    FORWARD-1 stands 38-39, +6.61% on the
+    77 fresh games (board of 2026-12-04
+    01:13 Calgary) — above the +5.16%
+    first-double line, still NO new baseline
+    (77 priced < the baseline proof's 92).
+    Site fresh: status.json generated
+    02:43 Calgary by the refresh bridge.
+    THE GAP: data_core/ghost/ held film for
+    Dec 2 and Dec 3 only — Dec 3's film
+    carries just its dayopen pass, and NO
+    ghost_2026-12-04 file existed, though
+    the Dec 4 dayopen window opened 18:00
+    Calgary Dec 3 (round-21 rhythm: the
+    runner is overseer-invoked; no job runs
+    it). Without the film the practice
+    court starves for a second day and
+    tonight's grading loses the ghost
+    stand-in close (rule 14) for any game
+    the sharp book never lists. EXECUTED:
+    ghost_pass_runner.py --date 2026-12-04
+    at 02:57 Calgary — dayopen pass DUE and
+    run clean (exit 0): 34 fixtures seen
+    (NBA 2, NCAAM 21, NHL 4, and one each
+    from La Liga, Serie A, Bundesliga,
+    Ligue 1, Eredivisie, Primeira Liga,
+    Super Lig — every league slip 52 plays
+    in), 34 rows written, 30 priced, 4
+    honestly unpriced, 15 with the sharp
+    book's pair, 6 with its draw price;
+    ghost_2026-12-04.jsonl + summary on
+    file. NAMED COVERAGE WIN: S52-06
+    Alavés v Espanyol — the one game the
+    CLV watcher's routes have never found
+    (NOT_CAPTURED on every receipt, reason
+    on file) — stands PRICED on the film
+    (home 1.9524 / away 4.2 / draw 3.4,
+    total 2.5), so its grading close rides
+    the labelled ghost stand-in instead of
+    nothing. CAPTURE AUDIT (each arm from
+    its own files, ~08:46–08:57Z, eight
+    hours before the 17:00Z first tip):
+    (a) CLV shell arm alive (pid 5517;
+    watcher exit 0 at 08:46Z, cadence hold
+    to 09:00:34Z named in its log; receipts
+    15 covered games, 14 CAPTURED at
+    08:30Z, S52-06 NOT_CAPTURED reasoned
+    and retried); (b) in-window shell arm
+    alive (pid 5518; lineup exit 0 at
+    08:50Z — all 7 soccer sheets honestly
+    not out yet, T-60 windows ahead;
+    halftime exit 0 at 08:51Z with correct
+    pre-game refusals on all 15 games);
+    (c) live-trail writer alive (pid 5522;
+    live_slip52 file writing at 08:57Z,
+    392 rows); (d) both backstop jobs
+    (slip-clv-watch-slip52,
+    slip-inwindow-watch-slip52) ENABLED on
+    their 15-minute cadence. No arm needed
+    a restart; the machine's last boot
+    (07:24Z) predates the arms' arming
+    (07:59Z), so no restart gap stands
+    today. ISOLATION: self-check PASS 7/7
+    after (03:00 Calgary); ledger
+    byte-identical (685 rows, dc0c0c42…);
+    registry untouched at 98 (moratorium
+    to 2026-12-17); nothing published by
+    this run (the bridge owns status.json).
+    NAMED NEXT ACTS, not done this run:
+    the slip-52 hockey goalie capture
+    (4 NHL games; the goalie file holds
+    only Dec 2 — confirmations land later
+    today, so a pre-tip run this afternoon
+    is the act, before the NHL tips);
+    the ghost opening pass (04:00–10:00
+    Calgary window) and the windowed
+    t60/t5/closing passes ride the runner
+    on later runs today. Kind of act
+    (§5 rule 19): NON-COURT (capture
+    plumbing). NEXT (unchanged): grade
+    slip 52 tonight once all 19 are final
+    (auto_grade.py --slip 52, GRADED
+    marker in the same act) — fresh
     77 → 96; then remove both slip-52
     backstop jobs.
 
