@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:28:42.808970-06:00",
+  "generated_at": "2026-12-04T00:43:46.428260-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -21228,7 +21228,7 @@
   },
   "proving": {
     "board": "SLIP SELECT — Forward Proving Loop board",
-    "generated_at": "2026-12-04T00:00:11.260255-06:00",
+    "generated_at": "2026-12-04T00:42:49.849534-06:00",
     "registered_on": "2026-12-01",
     "stake_m": 25.0,
     "fresh_games_available": 77,
@@ -21315,10 +21315,7 @@
     "kill_rule": "killed when priced >= 60 and ROI < 0",
     "challenger_rule": "challenger = active leader with priced >= 100 and ROI > 0",
     "challenger": null,
-    "burials_this_run": [
-      "coinflip-ctrl",
-      "weighted-coin"
-    ],
+    "burials_this_run": [],
     "per_sport_policy": "Records are reported pooled AND per sport. Pooled-judged (price-only, FORWARD-1 class): kill/challenger on the pooled record; per-sport lines always displayed. Per-sport-judged (feature-using): kill and challenger apply inside each sport; a killed sport slice freezes and stops scoring for that candidate; cross-sport transfer earns no credit — a mechanism needs a fresh record in each sport. Full policy: PROVING.md.",
     "challengers_by_sport": {
       "basketball": null,
@@ -22278,6 +22275,11 @@
           "margin_paid_m": 66.53,
           "method": "each fire re-scored at its fair price (recorded price x (1 + the game's recorded overround)); margin_paid_m = fair pnl - actual pnl over the same fires"
         },
+        "king_bust": {
+          "bust": false,
+          "balance_usd": 18.78,
+          "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet."
+        },
         "shin_sign_flip": null,
         "shin_profit_pct": null
       },
@@ -23233,6 +23235,11 @@
           "margin_paid_m": 73.26,
           "method": "each fire re-scored at its fair price (recorded price x (1 + the game's recorded overround)); margin_paid_m = fair pnl - actual pnl over the same fires"
         },
+        "king_bust": {
+          "bust": false,
+          "balance_usd": 51.97,
+          "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet."
+        },
         "shin_sign_flip": null,
         "shin_profit_pct": null
       },
@@ -24184,6 +24191,16 @@
           "pnl_after_margin_m": -613.61,
           "margin_paid_m": 55.33,
           "method": "each fire re-scored at its fair price (recorded price x (1 + the game's recorded overround)); margin_paid_m = fair pnl - actual pnl over the same fires"
+        },
+        "king_bust": {
+          "bust": true,
+          "shadow": true,
+          "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet.",
+          "frozen_balance_m": -168.95,
+          "frozen_balance_usd": -33.79,
+          "bust_date": "2026-12-04",
+          "fresh_games_at_bust": 77,
+          "priced_at_bust": 77
         },
         "shin_sign_flip": null,
         "shin_profit_pct": null
@@ -25141,6 +25158,11 @@
           "margin_paid_m": 62.71,
           "method": "each fire re-scored at its fair price (recorded price x (1 + the game's recorded overround)); margin_paid_m = fair pnl - actual pnl over the same fires"
         },
+        "king_bust": {
+          "bust": false,
+          "balance_usd": 0.74,
+          "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet."
+        },
         "shin_sign_flip": null,
         "shin_profit_pct": null
       },
@@ -26092,6 +26114,16 @@
           "pnl_after_margin_m": -556.57,
           "margin_paid_m": 57.12,
           "method": "each fire re-scored at its fair price (recorded price x (1 + the game's recorded overround)); margin_paid_m = fair pnl - actual pnl over the same fires"
+        },
+        "king_bust": {
+          "bust": true,
+          "shadow": true,
+          "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet.",
+          "frozen_balance_m": -113.7,
+          "frozen_balance_usd": -22.74,
+          "bust_date": "2026-12-04",
+          "fresh_games_at_bust": 77,
+          "priced_at_bust": 77
         },
         "shin_sign_flip": null,
         "shin_profit_pct": null
@@ -68649,6 +68681,49 @@
       "effective_independent_bets": 5.92,
       "mean_pairwise_correlation": 0.0818,
       "method": "each member's per-game returns over the graded fresh games (0 where it did not fire); pairwise Pearson correlations; effective bets = 1 / sum of weight x weight x correlation over all member pairs (a member correlates 1 with itself; a flat series correlates 0)"
+    },
+    "king_bust": {
+      "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet.",
+      "bust_kings": [
+        {
+          "id": "quantum-sitting",
+          "court": "Quantum",
+          "bust": true,
+          "frozen_balance_usd": -33.79,
+          "bust_date": "2026-12-04"
+        },
+        {
+          "id": "vanguard-sitting",
+          "court": "Vanguard",
+          "bust": true,
+          "frozen_balance_usd": -22.74,
+          "bust_date": "2026-12-04"
+        }
+      ],
+      "alive_kings": [
+        {
+          "id": "legacy-tightenovr93",
+          "court": "Legacy",
+          "bust": false,
+          "frozen_balance_usd": null,
+          "bust_date": null
+        },
+        {
+          "id": "regime-tightenovr93",
+          "court": "Regime",
+          "bust": false,
+          "frozen_balance_usd": null,
+          "bust_date": null
+        },
+        {
+          "id": "selector-g456-r4",
+          "court": "Selector",
+          "bust": false,
+          "frozen_balance_usd": null,
+          "bust_date": null
+        }
+      ],
+      "seat_note": "A bust king's seat passes to its opposite twin where one is registered: INVERSE-VANGUARD (bet against Vanguard) already leads the board in Vanguard's place. Quantum has no registered twin, so its seat stands empty until a brand-new strategy earns one."
     }
   },
   "follow_along": {
@@ -69519,9 +69594,9 @@
     "source": "the slip's own frozen availability record, captured at lock"
   },
   "system_health": {
-    "board_generated_at": "2026-12-04T00:00:11.260255-06:00",
-    "board_age_hours": 0.48,
-    "previous_publish_age_hours": 0.25
+    "board_generated_at": "2026-12-04T00:42:49.849534-06:00",
+    "board_age_hours": 0.02,
+    "previous_publish_age_hours": null
   },
   "research": {
     "agents": [
