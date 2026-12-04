@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (LOOK-8 SITE FACELIFT —
+Last updated: 2026-12-04 (CHOSEN-BETS RULING —
+THE QUALITY FLOOR WINS, CHOSEN BETS ARE UP TO 3
+(user ruling 2026-12-04 ~1:27 AM Calgary: "We
+go with what you suggest for best roi"): slip 52
+locked with TWO chosen bets because the third
+(the S52-02 draw) was king-bust-suppressed and
+no bet was invented to fill the slot, and the
+chosen-bets gate failed it by name on
+CHOSEN_COUNT_52. The user accepted the
+overseer's recommendation: the quality floor
+wins — chosen bets are UP TO 3, only picks that
+honestly clear the floor are chosen, 3 stays
+the target and the norm, and every shortfall
+carries its stamped reason on the bet layer.
+The 2026-11-19 exactly-3 wording is amended.
+Written at §5 rule 22; the gate now passes a
+stamped short slip and still fails an unstamped
+one (self-test 37/37; full gate PASS — 10 slips,
+29 chosen, slip 52 at 2 by its king-bust stamp);
+the builder stamps every shortfall from now on.
+Ledger and every candidate record
+byte-identical. Full record: §8 item 72. Prior
+stamp: LOOK-8 SITE FACELIFT —
 "THE COCKPIT" (user-ordered ~1:10 AM Calgary):
 the user found LOOK-7 still one long scroll of
 cards — no banners, no live movement, and not
@@ -2920,6 +2942,36 @@ entry, never a quiet edit.
     board. Legacy ($18.78), the Grand King
     ($51.97) and Selector ($0.74 — one loss from
     bust) stay alive.
+22. **The chosen-bets ruling — the quality floor
+    wins (user ruling, 2026-12-04).** Chosen bets
+    are UP TO 3: only picks that honestly clear the
+    quality floor are chosen, and a missing slot is
+    never filled with a weaker pick just to reach
+    3. Three remains the target and the norm, but
+    the count is however many honestly qualify.
+    Every shortfall must carry its stamped reason
+    on the slip's bet layer (a chosen_shortfall
+    entry per missing slot, or the stamp of the
+    rule that suppressed the pick, e.g. a §5 rule
+    21 king-bust suppression) — a short slip with
+    no stamp is a build failure, judged by the
+    chosen-bets gate. This AMENDS the exactly-3
+    wording of the 2026-11-19 rulings; everything
+    else in those rulings stands (the site ledger
+    counts chosen bets only; confidence fires
+    first, then the grand pick and the strongest
+    named-gap calls; total_real_called_m = 25 ×
+    the chosen count). First case: slip 52
+    (2026-12-04) locked with TWO chosen bets —
+    Atlanta Hawks @ 1.9901 (grand pick) and Brown
+    Bears @ 2.2 (named gap) — because the third
+    pick, the S52-02 draw, was suppressed under
+    rule 21 and no bet was invented to fill the
+    slot; the user was asked which rule wins and
+    answered "We go with what you suggest for
+    best roi" (~1:27 AM Calgary), accepting the
+    overseer's recommendation that the floor
+    wins. Full record: §8 item 72.
 
 ## 6. Integrity gates
 
@@ -7568,6 +7620,73 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     Next: slip 52 grading tonight re-runs
     the twin board on 96 fresh games as a
     matter of course.
+72. **CHOSEN-BETS RULING — THE QUALITY FLOOR
+    WINS, CHOSEN BETS ARE UP TO 3 (user ruling
+    2026-12-04 ~1:27 AM Calgary; §5 rule 22).**
+    THE COLLISION (item 69's named standing
+    failure): slip 52 locked with TWO chosen
+    bets, not three — the builder's quality
+    floor returned two, the only
+    different-mechanism alternative (the
+    S52-02 draw) was suppressed under §5 rule
+    21 (king bust: 3 living-king draw votes,
+    needs 4), no third bet was invented, and
+    the chosen-bets gate failed the slip by
+    name on CHOSEN_COUNT_52 alone. Both rules
+    were the user's own (the 2026-11-19
+    exactly-3 ruling and the quality floor),
+    so the overseer rewrote neither and put
+    the question to the user. THE RULING: the
+    user answered "We go with what you
+    suggest for best roi", accepting the
+    overseer's recommendation — THE QUALITY
+    FLOOR WINS. Chosen bets are UP TO 3; 3
+    stays the target and the norm; a missing
+    slot is never filled with a weaker pick;
+    every shortfall carries its stamped
+    reason on the bet layer. Written as §5
+    rule 22, amending the 2026-11-19
+    exactly-3 wording. THE MACHINERY:
+    (a) chosen_bets_gate.py — the count leg
+    now fails CHOSEN_COUNT_<n> only on MORE
+    than 3 chosen, or on fewer than 3 when
+    the stamped reasons on the bet layer
+    (chosen_shortfall entries with a reason,
+    plus a king-bust suppression stamp with
+    its suppression text — one per missing
+    slot) do not cover every missing slot;
+    every other leg unchanged. Gate
+    self-test 32/32 → 37/37 (five new cases:
+    stamped pass, king-bust-stamp pass,
+    empty-stamp fail, understamped fail,
+    over-count fail). Full gate over the
+    locked slips: BEFORE — FAIL, exactly
+    [CHOSEN_COUNT_52] (10 slips, 29 chosen);
+    AFTER — PASS, failures [] (slips 39–44
+    and 49–51 at 3 each, slip 52 at 2 by its
+    king-bust stamp, slip 45 re-derived-
+    excluded as before). (b) The builder —
+    build_slip50.compute_betlayer now stamps
+    chosen_shortfall (one reasoned entry per
+    missing slot) whenever it seats fewer
+    than 3, and its chosen_bets_rule text
+    carries the amendment; auto_slip's
+    king-bust gate stamps any remainder a
+    suppression leaves uncovered. Benched on
+    synthetic slates both ways; the real
+    slip-50 scan still reproduces its locked
+    chosen three exactly. Slip 52's locked
+    files were NOT modified — its bet layer
+    already carried the suppression stamp
+    and the anti-correlation finding, which
+    is what the amended gate reads. (c)
+    Proving self-check PASS 7 of 7 after the
+    build. Isolation: the ledger is
+    byte-identical (685 rows, sha256
+    dc0c0c42…), the registry stands at 98
+    with seals intact, and no candidate
+    record, wallet or status moved. Kind of
+    act (§5 rule 19): NON-COURT (governance).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
