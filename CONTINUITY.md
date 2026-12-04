@@ -5,7 +5,37 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 66 —
+Last updated: 2026-12-04 (improvement loop run 67 —
+DEC 4'S GHOST OPENING PASS IS SHOT AND EVERY
+SLIP-52 CAPTURE ARM IS VERIFIED ALIVE SIX
+HOURS BEFORE THE FIRST TIP: plain summary:
+the practice court's second look at today's
+board — the opening pass, due in the
+04:00–10:00 Calgary window — had not been
+shot when this run opened, so the pass runner
+was run and the opening film is now on file:
+34 fixtures, 30 with prices, 15 with the sharp
+book's pair and 6 with its draw price, so
+every fixture on today's board now carries
+two priced looks (dayopen + opening) instead
+of one. Every slip-52 capture arm was
+re-verified from its own files: the
+closing-price watcher cycling (latest cycle
+exit 0 at 11:01Z; 14 of its 15 covered games
+captured, Alavés v Espanyol honestly not
+captured and retried every cycle — its close
+rides the ghost stand-in), the team-sheet /
+half-time arm cycling with correct pre-game
+refusals (7 soccer lineups captured on its
+10:55Z cycle), the live trail writing on its
+2-minute cycle (1,120 rows), and both
+15-minute backstop jobs standing as the
+second arms. The self-check passes 7 of 7
+and the ledger is byte-identical. The fresh
+forward count stays 77 — slip 52 tips from
+17:00Z today and grades tonight. Full
+record: §8 item 77.
+Prior stamp: improvement loop run 66 —
 THE MACHINE RESTARTED AGAIN AND ALL THREE
 SLIP-52 CAPTURE ARMS WERE DEAD; ALL THREE ARE
 RUNNING AGAIN SEVEN HOURS BEFORE THE FIRST
@@ -8218,6 +8248,82 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     52, GRADED marker in the same act) —
     fresh 77 → 96; then remove both
     slip-52 backstop jobs.
+
+77. **DEC 4 GHOST OPENING PASS SHOT +
+    SLIP-52 CAPTURE ARMS VERIFIED ALIVE
+    (2026-12-04, improvement loop run 67 —
+    plain English: today's practice film now
+    has its second look at every fixture, and
+    every arm recording slip 52 is proven
+    alive six hours before the first tip).**
+    STATE READ: CONTINUITY current (run 66,
+    §8 item 76); ledger 685 rows, sha256
+    dc0c0c42… = 608 baseline + 77 fresh
+    exactly, so NO proving-harness re-run
+    was due and no candidate verdict moved.
+    FORWARD-1 stands 38-39, +6.61% on the 77
+    fresh games — above the +5.16%
+    first-double line, still NO new baseline
+    (77 priced < the baseline proof's 92).
+    Site fresh: status.json generated
+    04:59 Calgary by the refresh bridge.
+    SUGGESTION CHOSEN: run 66's named next
+    act — the ghost opening pass
+    (04:00–10:00 Calgary window) was due
+    and unshot; the practice court's trail
+    ideas starve on one priced look a day
+    (round 21's finding), and tonight's
+    grading holds the ghost film as the
+    rule-14 stand-in close for any game the
+    sharp book never lists. EXECUTED:
+    ghost_pass_runner.py --date 2026-12-04
+    (dry run first: dayopen already recorded
+    34/34, opening DUE and recorded 0) —
+    the real run shot the opening pass at
+    05:02 Calgary, exit 0: 34 fixtures seen
+    (NBA 2, NCAAM 21, NHL 4, and one each in
+    La Liga / Serie A / Bundesliga / Ligue 1
+    / Eredivisie / Primeira Liga / Super Lig
+    — every league slip 52 plays in), 34
+    rows written, 30 priced, 4 honestly
+    unpriced, 15 ref pairs, 6 ref draws;
+    the dayopen re-run inside the same act
+    wrote 0 new rows (already recorded, by
+    design). Passes-per-fixture census:
+    1 x 34 → 2 x 34. CAPTURE AUDIT, each
+    arm from its own files (~11:01Z, ~6h
+    before the 17:00Z first tip): CLV shell
+    arm alive (watcher exit 0 at 11:01:30Z;
+    receipts stand 15 covered, 14 CAPTURED,
+    S52-06 NOT_CAPTURED reasoned/retried —
+    its close rides the ghost stand-in per
+    run 65); in-window arm alive (lineup
+    exit 0 at 10:55Z with 7 new soccer
+    sheets captured; halftime exit 0 at
+    10:55Z with correct pre-game refusals
+    on all 15 games); live-trail writer
+    alive (1,120 rows, writing on its
+    2-minute cycle); both 15-minute
+    backstop jobs stand as second arms.
+    No arm needed a restart this run.
+    ISOLATION: self-check PASS 7/7 after
+    (05:04 Calgary); ledger byte-identical
+    (685 rows, dc0c0c42…); registry
+    untouched at 98 (moratorium to
+    2026-12-17); nothing published by this
+    run. NAMED NEXT ACTS (not done this
+    run): the windowed midday/lock and
+    t60/t5/closing ghost passes on later
+    runs today; the slip-52 hockey goalie
+    capture this afternoon once
+    DailyFaceoff confirmations land, before
+    the NHL tips. Kind of act (§5 rule
+    19): NON-COURT (capture plumbing).
+    NEXT (unchanged): grade slip 52 tonight
+    once all 19 are final (auto_grade.py
+    --slip 52, GRADED marker in the same
+    act) — fresh 77 → 96; then remove
+    both slip-52 backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
