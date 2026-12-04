@@ -6,33 +6,53 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
-run 76 — THE WINDOWED GHOST PASSES FOR THE
-EVENING TIPS ARE SHOT AND EVERY SLIP-52
-CAPTURE ARM IS STILL CYCLING MID-WINDOW:
-plain summary: no sixth restart (boot still
-17:52:41Z); all three capture arms proven
-from their own files mid-window — the
-closing watcher exit 0 at 19:53Z (14
-captured, S52-06 still honestly not
-captured), the in-window arm captured
-S52-02's half-time (1-0) at 19:57Z, the live
-trail writing on its 2-minute cycle (3,711
-rows, latest 20:02Z). The ghost dry run at
-19:57Z showed t60, t5 and closing passes
-due; the real run shot a third t60 row
-(Prairie View, honestly unpriced) and the
-closing pass for Sporting CP v Maritimo
-(priced, sharp pair + draw on file) —
-Alavés v Espanyol tipped during the
-sequential passes, so its t5/closing look
-was missed exactly as run 75's fixture was,
-and its last pre-tip look stays its t60
-pass; named, not hidden. Census now
-4 passes x 4 fixtures, 3 x 30. Self-check
-PASS 7 of 7 at 20:03Z; ledger byte-identical
-(685 rows, dc0c0c42…). The fresh forward
-count stays 77 — slip 52 grades tonight.
-Full record: §8 item 88. Prior stamp: improvement loop
+run 77 — THE MACHINE RESTARTED A SIXTH TIME
+AND THE BACKSTOPS — NOT THE OVERSEER —
+BROUGHT EVERY SLIP-52 CAPTURE ARM BACK:
+plain summary: the machine rebooted at
+20:36Z, the sixth restart today; this run
+found all three capture arms already
+running again, restarted by their own
+15-minute backstop jobs at 20:44:02Z (CLV
+arm pid 2191, in-window arm pid 2227, live
+trail pid 2229) — the first restart today
+the backstops healed without an overseer
+restart. Every arm is proven from its own
+files: CLV watcher exit 0 at 20:44:17Z
+(8 captured) and again at 20:59:29Z;
+in-window halftime exits 0 at 20:45:15Z
+and 20:56:20Z, the second capturing
+S52-06's half-time (Alavés 1-1 Espanyol);
+live trail writing on its 2-minute cycle
+(4,031 rows, latest 21:00Z). The gap is
+named: about nine minutes of live trail
+(20:35–20:44Z) — no tip fell inside it;
+the Bologna and Toulouse half-times that
+landed at its edge were recovered from the
+scoreboard linescores on the first
+post-restart cycle (rows on file, Bologna
+1-0 Roma, Toulouse 0-2 PSG), and S52-06's
+half-time was captured after it. One
+named miss, third occurrence of the same
+shape: the ghost dry run at 20:57Z showed
+a t5 pass due for Prairie View A&M v
+Jarvis Christian (21:00Z tip); the fixture
+tipped during the sequential passes, the
+closing pass at 21:00:50Z found an empty
+window, and no t5 row exists — its last
+pre-tip look stays its t60 pass (honestly
+unpriced). Census unchanged: 4 passes x 4
+fixtures, 3 x 30. Self-check PASS 7 of 7
+at 20:58Z; ledger byte-identical (685
+rows, dc0c0c42…). The fresh forward count
+stays 77 — slip 52 grades tonight.
+Full record: §8 item 89. Prior stamp: improvement loop
+run 76 — windowed ghost passes for the
+evening tips shot; every slip-52 capture
+arm still cycling mid-window; Alavés v
+Espanyol's t5/closing look missed as it
+tipped during the sequential passes.
+Prior stamp: improvement loop
 run 75 — EVERY SLIP-52 CAPTURE ARM VERIFIED
 ALIVE AN HOUR AFTER THE FIFTH RESTART, THE
 SLIP-52 GOALIE EXTENSION IS BUILT FROM THE
@@ -9280,6 +9300,80 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     tonight (77 → 96) and grade item 83's
     hockey hypothesis on its 4 hockey games
     in the same act; then remove both
+    backstop jobs.
+89. **IMPROVEMENT LOOP RUN 77 — THE MACHINE
+    RESTARTED A SIXTH TIME AND THE BACKSTOPS
+    HEALED EVERY CAPTURE ARM WITHOUT THE
+    OVERSEER; ONE GHOST T5 PASS MISSED AS ITS
+    FIXTURE TIPPED DURING THE SEQUENTIAL
+    PASSES.** Plain summary: boot record
+    2026-12-04 20:36Z — the sixth restart
+    today — killed all three slip-52 capture
+    arms again, but this run (opening
+    20:57Z) found all three already running:
+    both 15-minute backstop jobs fired at
+    20:44:02Z and restarted them (CLV arm
+    pid 2191, in-window arm pid 2227, live
+    trail pid 2229, each exactly one). That
+    is the first restart today healed by
+    the backstops alone (runs 66/68/72/74
+    each needed an overseer restart; run
+    74's backstops only de-duplicated).
+    Proving board first: ledger 685 rows,
+    sha256 dc0c0c42…, fresh = 77 exactly
+    (slips 49–51) — slip 52 in play, not
+    graded; no harness re-run due, no
+    kill/promotion change; FORWARD-1 stands
+    38-39, +6.61% on 77 priced, above the
+    +5.16% first-double line but below the
+    baseline proof's 92-game count, so NO
+    new baseline. ARMS FROM OWN FILES: CLV
+    watcher exit 0 at 20:44:17Z (8 captured
+    — the pre-tip US slate) and again at
+    20:59:29Z on its 15-minute cadence;
+    in-window halftime exit 0 at 20:45:15Z
+    and 20:56:20Z, the second capturing
+    S52-06's half-time (Alavés 1-1 Espanyol,
+    on file); live trail 4,031 rows, latest
+    21:00Z, 2-minute cycle. GAP NAMED:
+    about nine minutes of live trail
+    (20:35–20:44Z). No tip fell inside it.
+    The Bologna v Roma and Toulouse v PSG
+    half-times landed at its edge and were
+    recovered on the first post-restart
+    cycle from the scoreboard linescores
+    (halftime file rows captured 20:44:02Z:
+    Bologna 1-0, Toulouse 0-2 — on file, not
+    backfilled from memory). GHOST: dry run
+    at 20:57Z showed DUE t5 (1 fixture,
+    Prairie View A&M v Jarvis Christian,
+    21:00Z tip) and closing already recorded
+    for its 1 due fixture; the real run's
+    sequential passes reached the closing
+    pass at 21:00:50Z and found 0 fixtures
+    inside the window — the fixture had
+    tipped during the passes, so NO t5 row
+    exists for it and its last pre-tip look
+    stays its t60 pass (honestly unpriced).
+    Third occurrence of the sequential-pass
+    miss shape (runs 75, 76, 77) — named as
+    a recurring shape, not hidden; a fix
+    (windowed passes ordered by tip
+    proximity, or t5/closing shot first) is
+    a named candidate build, NOT landed
+    mid-window tonight. Census unchanged:
+    4 passes x 4 fixtures, 3 x 30.
+    Self-check PASS 7/7 at 20:58Z. Ledger
+    byte-identical; candidates.json
+    untouched, registry 98. Nothing
+    published by this run (bridge's job).
+    Kind of act (§5 rule 19): NON-COURT
+    (capture audit + ghost passes). NEXT:
+    windowed ghost passes for the later US
+    tips (23:00Z–03:00Z) as due; grade slip
+    52 tonight (77 → 96) and grade item
+    83's hockey hypothesis on its 4 hockey
+    games in the same act; then remove both
     backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
