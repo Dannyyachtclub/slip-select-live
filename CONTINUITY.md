@@ -8635,6 +8635,61 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     in the same act) — fresh 77 → 96; then
     remove both slip-52 backstop jobs.
 
+81. **ROUND 34 FILED — CROSS-ADOPTIONS
+    FROM OBSIDIAN DESK, WAVE 2 (intelligence
+    exchange round 3, owner-directed,
+    2026-12-04 ~8:27 AM Calgary).** Obsidian
+    sent Waves 16 (80 ROI upgrades) + 17
+    (30 machine upgrades), its CONTINUITY
+    LAW, and word that the WALLET-BUST LAW
+    is enacted there — it began as our
+    king-bust rule (§5 rule 21); the loop
+    closes. ADOPTED (full text in
+    ROUNDS_PROGRAM.md, Round 34): (1)
+    CONTINUITY LAW as a standing rule —
+    builds never pause grading or capture;
+    scratch → bench → land → verify; one
+    shared-surface touch at a time; an
+    interruption is parked and named for
+    the owner's word, never taken silently
+    — a LAW, effective on filing; (2)
+    registration linting strengthened —
+    post-2026-12-17 registrations must name
+    payer + falsifier + price basis or the
+    registry refuses (joins wills + kill
+    dates); (3) cut-list surface — testers
+    nearest burial named on the Proving tab
+    before they cross (builds behind
+    Rounds 24–33); (4) attention budget by
+    construction — routine publishes accrue
+    to the daily summary, only
+    decision-grade events message at once;
+    the refresh bridge's reporting rule is
+    to be amended to match (owner's
+    2026-12-03 no-drip-feed preference,
+    enforced by construction); (5)
+    tape-retention law folded into Round 29
+    — nothing recorded is ever deleted;
+    (6) defect conveyor formalised — every
+    named defect auto-receives a §8 slot
+    with its evidence; (7) job registry
+    lite in the health watch's weekly pass.
+    DECLINED with reasons (in ROUNDS_PROGRAM):
+    capital migration + proof-shaped sizing
+    (flat $5 scoreboard is law), parallel
+    court + early promotion (game-count
+    bars are constitutional), atomic number
+    service (single-writer sealed registry),
+    capacity/real-money items (paper
+    mandate), per-coin fence as written
+    (analogue noted for the Dec 17 wave).
+    ALREADY OURS: one verdict artefact
+    (proving_board.json), rank eligibility
+    as law (rule 21), edge-ageing, overseer
+    decision ledger, push diet, consistency
+    gate. Kind of act (§5 rule 19):
+    NON-COURT (programme filing).
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
