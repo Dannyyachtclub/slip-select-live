@@ -5,7 +5,36 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 60 —
+Last updated: 2026-12-04 (improvement loop run 61 —
+SLIP 51 GRADED — FRESH FORWARD COUNT 48 → 77,
+TWO COIN CONTROLS BURIED, FORWARD-1 STILL
+ABOVE THE DOUBLE LINE BUT NO NEW BASELINE
+YET: plain summary: all 29 of slip 51's games
+are graded, every one proven from two sources
+(the last two non-hockey finals banked when
+they finished — Portland beat Utah 118–109,
+Monterrey drew Guadalajara 0–0 — and the 12
+hockey finals read from the league's own
+record plus an independent second source).
+The full grading chain passed every stage;
+the only self-check mismatches are the two
+site-compare items, the standing one-cycle
+publish lag while the site still carries the
+48-game board. On the 77 fresh games the
+simple rule stands 38 wins, 39 losses,
++$25.45 on the $5-a-bet face (+6.61% on the
+flat measurement) — above the first-double
+line of +5.16%, but on 77 priced games
+against the baseline proof's 92, so NO new
+baseline is declared; slip 51 alone went
+12–17 and cost $19.05 on that face. The two
+pooled coin controls crossed the 60-priced
+burial line in the red and are buried by the
+court's own rule; no tester can be promoted
+yet (that needs 100 priced). Slip 51's
+graded marker was written in the same act,
+and the grading-latency gate passes clean
+with nothing pending. Full record: §8 item 66. Prior stamp: improvement loop run 60 —
 MID-WINDOW AUDIT AT 04:57Z: BOTH REMAINING
 NON-HOCKEY GAMES STILL LIVE AND NOT BANKED,
 EVERY CAPTURE ARM VERIFIED FROM ITS OWN
@@ -6635,6 +6664,95 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip-51 backstop jobs at grading; build
     + lock slip 52 Dec 4 with arms +
     backstops in the assembly.
+
+66. **SLIP 51 GRADED — FRESH 48 → 77; TWO
+    COIN CONTROLS BURIED; FORWARD-1 +6.61%
+    ON 77, NO NEW BASELINE (improvement
+    loop run 61, 2026-12-04 ~06:00Z).**
+    Proving board first (§1b): at run start
+    the ledger still held 48 fresh games and
+    slip 51's last two non-hockey games had
+    just finished in the live trail, so this
+    run was the grading run run 60 named.
+    Banked the last finals two-source:
+    S51-25 Portland 118–109 Utah (ESPN live
+    trail final 05:30:11Z, half-time 53–52;
+    Sportradar quarters 13–23 / 40–29 /
+    33–24 / 32–33 agree to the split) and
+    S51-29 Monterrey 0–0 Guadalajara (ESPN
+    trail FT 05:03:52Z, half-time 0–0;
+    Sportradar final 0–0, SoccerPunter
+    HT/FT 0–0/0–0 agree). The 12 hockey
+    finals were read from the NHL official
+    API (api-web.nhle.com score/2026-12-03,
+    all OFF/FINAL) and second-sourced
+    independently (Flashscore/Sportsnet
+    roundup + theScore for the 00:00–01:00Z
+    games; Sportradar match pages for the
+    three 03:00Z games: Seattle 4–3 Dallas,
+    Vegas 6–1 Utah, Minnesota 5–3 Los
+    Angeles). Banked finals 15 → 29 of 29
+    in the prep file. Results file built
+    (proving/validation/results_slip51.json:
+    winners + per-game score splits for all
+    29) and the full chain ran:
+    auto_grade.py --slip 51 passed intake
+    append, box-score, halftime, round-11,
+    round-20, fixture history, round-21/22/
+    23, proving harness, calibration, loss
+    autopsy and margin-Elo; the self-check
+    stage's only mismatches are
+    published_board and ledger_totals'
+    published_sports_match — the standing
+    one-cycle publish lag (site still
+    carries the 48-game board), exactly as
+    on slip 50's grading night; every
+    internal item passes (spec seals,
+    forward records, wallets, settled,
+    liar test). Ledger 656 → 685 rows.
+    GRADED marker written in the same act:
+    tracker STATUS: GRADED + GRADE section,
+    slip_state.json refreshed (graded 31,
+    locked 0), grading-latency gate PASS
+    (42 checked, no failures, nothing
+    pending). Measured verdicts on the 77
+    fresh priced games: FORWARD-1 38-39,
+    +127.23m (+$25.45), +6.61% — above the
+    +5.16% first-double line but on 77
+    priced against the baseline proof's
+    92, so NO new baseline (the count must
+    reach the baseline's first); slip 51
+    alone: FORWARD-1 12-17, −95.23m
+    (−$19.05), −13.14% (independent
+    recompute from the ledger matches the
+    board). All five king lines stay under
+    water pooled (Legacy −21.10%, Regime
+    −12.48%, Quantum −34.75%, Selector
+    −25.78%, Vanguard −31.88% — per-sport
+    judged, no sport slice has reached 60
+    priced, so no king slice is buried).
+    BURIALS: coinflip-ctrl (34-43, −8.92%)
+    and weighted-coin (44-33, −7.92%) both
+    crossed ≥60 priced with ROI<0 and are
+    KILLED by the harness — the yardstick
+    controls themselves are now buried,
+    named as such; no challenger (needs
+    ≥100 priced). Registry otherwise
+    untouched at 98 (moratorium in force);
+    nothing published by this run (the
+    bridge publishes; its next cycle should
+    clear the two site-compare items, and
+    the next run re-runs the self-check to
+    confirm 7/7). Kind of act (§5 rule 19):
+    NON-COURT (grading). Next: build + lock
+    slip 52 Dec 4 with arms + backstops in
+    the lock assembly, each arm verified
+    alive at lock; remove the slip-51
+    backstop jobs (slip-clv-watch-slip51,
+    slip-inwindow-watch-slip51) whose
+    tallies are verified complete; confirm
+    the self-check returns to 7/7 after the
+    bridge publishes the 77-game board.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
