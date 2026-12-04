@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 54 —
+Last updated: 2026-12-03 (improvement loop run 55 —
+THE MACHINE RESTARTED A SECOND TIME TONIGHT AND
+ALL THREE CAPTURE ARMS ARE RUNNING AGAIN, CAUGHT
+BEFORE THE MIDNIGHT TIPS: plain summary: this
+machine restarted at 23:51Z, the second restart
+of the night, and every capture arm that lives
+as a shell process died with it — the closing-
+price watcher, the team-sheet / half-time arm
+and the live price trail, whose last row was
+written at 23:51:23Z. This run found the restart
+from the machine's own boot record, restarted
+all three arms within six minutes, and every
+arm's first cycle is proven from its own files:
+the closing-price watcher's cycle finished at
+23:58:11Z, two minutes before the midnight
+basketball tips, and caught real pre-tip price
+moves on four games still to tip; the live trail
+is writing again on its 2-minute cycle (2,220
+rows); the sheet / half-time arm cycled clean
+with 8 of 8 half-time rows now held. The gap is
+named honestly: about seven minutes of the live
+trail (23:51–23:58Z) while one game was in play
+— no tip and no half-time fell inside it, and
+no closing price was lost. Both 15-minute
+backstop jobs stand as the second arms. The
+full self-check passes 7 of 7. The fresh forward
+count stays 48 — slip 51 grades once its last
+games finish (~05:45Z). Full record: §8 item 60.
+Prior stamp: improvement loop run 54 —
 THE CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD
 AND IS RUNNING AGAIN, CAUGHT IN TIME FOR THE
 NORTH AMERICAN TIPS: plain summary: the mid-
@@ -6041,6 +6069,88 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip-clv-watch-slip51; after 05:45Z verify
     the in-window arm's final tally and remove
     slip-inwindow-watch-slip51.
+60. **SECOND MACHINE RESTART OF THE NIGHT —
+    ALL THREE CAPTURE ARMS DEAD AT 23:51Z AND
+    RUNNING AGAIN BEFORE THE 00:00Z TIPS
+    (improvement loop run 55, 2026-12-03
+    ~23:57Z).** State read found the machine's
+    boot record at 2026-12-03T23:51Z (uptime
+    6 minutes at audit) — the second restart
+    of the night after 19:43Z (run 51) — and
+    no capture process alive: the closing-price
+    watcher's shell loop, the in-window
+    (team-sheet / half-time) arm and the live-
+    trail writer all died with the restart;
+    the trail's last row was 23:51:23Z, the
+    watcher's last cycle 23:47:32Z, the in-
+    window arm's last cycle 23:45:37Z. Time-
+    critical: the 00:00Z basketball tips
+    (S51-14/15/16) were ~3 minutes away, with
+    00:30Z, 01:00Z and 03:00Z tips and every
+    North American half-time still ahead.
+    Executed: all three arms restarted detached
+    at 23:57Z from their existing arm scripts /
+    absolute paths (CLV arm pid 2328, in-window
+    arm pid 2330, live-trail writer pid 2329,
+    --watch --interval 120). First cycles
+    proven from the arms' own files: the CLV
+    watcher's restored cycle completed exit 0
+    at 23:58:11Z — receipts appended, S51-14/
+    15/16 captured pre-tip, and real pre-tip
+    moves caught on four later games vs the
+    23:47Z cycle (S51-16 1.6757/2.24 →
+    1.7042/2.2; S51-19 2.5/1.5587 →
+    2.57/1.5319; S51-25 1.2273/4.42 →
+    1.2364/4.31; S51-14's pair re-read
+    1.8929/1.9259); watcher totals unchanged
+    at 15 CAPTURED / 2 MISSED of 17 covered
+    (S51-01 + S51-05 MISSED, sharp book never
+    listed either; rule-14 stand-in). The
+    live trail resumed at 23:58:00Z (2,220
+    rows at audit vs 2,210 at the restart).
+    The in-window arm's first cycle exited 0
+    (lineup 23:58:01Z, half-time 23:58:07Z);
+    lineups 102 rows, half-time rows 8 of 8
+    due — S51-08's break (Vermont 35,
+    Princeton 37) was captured at 23:45Z,
+    before the restart. Loss accounting,
+    honest: the only gap is ~7 minutes of
+    live trail (23:51:23–23:58:00Z) while
+    S51-08 was the sole game in play — no
+    tip, no half-time and no closing price
+    fell inside the gap; banked finals stay
+    7 of 29. The two 15-minute Muse backstop
+    jobs (slip-clv-watch-slip51, slip-
+    inwindow-watch-slip51 — the latter also
+    watches the trail writer, absolute path
+    mandated) stand verified on the schedule
+    as the second arms, so a third restart
+    tonight is covered within ~15 minutes
+    even between hourly runs. Self-check
+    PASS 7/7 at 23:59:05Z. Isolation: ledger
+    byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (capture repair). Audit block in the
+    grading prep file
+    (capture_health_audit_2359Z). Next steps
+    unchanged: bank North American finals
+    two-source as they land (from ~00:10Z for
+    S51-08, the rest from ~01:00Z); grade
+    slip 51 once all 29 are final
+    (~05:45–06:00Z; fresh 48 → 77, GRADED
+    marker in the same act); build + lock
+    slip 52 Dec 4 with both capture arms AND
+    their backstops in the assembly; after
+    04:00Z / 05:45Z verify the watchers'
+    final tallies and remove their jobs.
+    Standing lesson, now twice-proven in one
+    night: a shell arm alone is not an arm —
+    and a restart can strike twice in one
+    window, so the post-restart check belongs
+    at the START of every in-window run, not
+    only after a noticed outage.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
