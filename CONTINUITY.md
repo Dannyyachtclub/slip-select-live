@@ -6,6 +6,38 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 75 — EVERY SLIP-52 CAPTURE ARM VERIFIED
+ALIVE AN HOUR AFTER THE FIFTH RESTART, THE
+SLIP-52 GOALIE EXTENSION IS BUILT FROM THE
+FINAL FROZEN READ, AND A SECOND GHOST T60
+PASS IS SHOT: plain summary: no sixth
+restart (boot still 17:52:41Z); all three
+capture arms proven from their own files —
+the closing watcher exit 0 at 18:48Z (14
+captured, S52-06 still honestly not
+captured; its shell was backstop-respawned
+at 18:14Z, the backstop working as
+designed), the in-window arm cycling (5 new
+lineups, correct pre-game refusals), the
+live trail writing on its 2-minute cycle
+(3,291 rows). The goalie extension tonight's
+grading needs is built and verified from
+run 73's final read: S52-13 carries
+backup_fav=1 (Varlamov, confirmed backup,
+favourite side — the goalie-backup fire
+condition on file), S52-16 backup_fav=0
+(Hofer, confirmed primary), the other two
+games honestly blank. A ghost closing pass
+was due at the dry run but its fixture
+tipped during the sequential passes, so the
+closing pass ran to an empty window and
+that fixture's last look is its t60 pass —
+named, not hidden; a second t60 row was
+shot (census 4 passes x 2, 3 x 32).
+Self-check 7 of 7; ledger byte-identical
+(685 rows, dc0c0c42…). The fresh forward
+count stays 77 — slip 52 grades tonight.
+Full record: §8 item 87. Prior stamp: improvement loop
 run 74 — THE MACHINE RESTARTED A FIFTH
 TIME TODAY AND ALL THREE SLIP-52 CAPTURE
 ARMS WERE DEAD AGAIN; ALL THREE ARE
@@ -9087,6 +9119,79 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     on slip 52's 4 hockey games in the
     same act; then remove both backstop
     jobs.
+
+87. **IMPROVEMENT LOOP RUN 75 — ALL THREE
+    SLIP-52 CAPTURE ARMS VERIFIED ALIVE AN
+    HOUR AFTER THE FIFTH RESTART; SLIP-52
+    GOALIE EXTENSION BUILT FROM THE FINAL
+    FROZEN READ; SECOND GHOST T60 PASS SHOT,
+    CLOSING PASS RAN TO AN EMPTY WINDOW.**
+    Plain summary: the arms survived, the
+    goalie file tonight's grading grades on
+    is built and checked, and the ghost
+    camera added a look — with one honest
+    near-miss named. Proving board first:
+    ledger 685 rows, sha256 dc0c0c42…,
+    fresh = 77 exactly (slips 49–51) —
+    slip 52 in play, not graded; no harness
+    re-run due, no kill/promotion change;
+    FORWARD-1 stands 38-39, +6.61% on 77
+    priced, above the +5.16% first-double
+    line but below the baseline proof's
+    92-game count, so NO new baseline. Boot
+    record: still 17:52:41Z — no sixth
+    restart. ARMS FROM OWN FILES: CLV shell
+    pid 4461 (backstop-respawned 18:14Z —
+    run 74's shell died with its session
+    and the backstop replaced it, as
+    designed), watcher cycle exit 0 at
+    18:48:27Z, 14 CAPTURED / S52-06
+    NOT_CAPTURED standing; in-window arm
+    pid 4446, lineup +5 new rows exit 0 at
+    18:55:09Z, halftime exit 0 at 18:55:17Z
+    with correct pre-game refusals; live
+    trail pid 2732 writing on its 2-minute
+    cycle (3,291 rows, latest 18:55Z).
+    Exactly one of each arm. GOALIE
+    EXTENSION: build_goalie_extension.py
+    --slip 52 exit 0, 4 of 4 hockey games
+    matched to the 2026-12-04 capture,
+    stamped from the final read
+    (2026-12-04T16:57:42Z): S52-13
+    backup_fav=1 (Semyon Varlamov,
+    confirmed backup, home = favourite —
+    GOALIE-BACKUP's fire condition on file
+    for tonight), S52-16 backup_fav=0
+    (Joel Hofer, confirmed primary),
+    S52-17 / S52-19 honestly blank (no
+    confirmed side, 'Likely' never
+    upgraded). The harness's canonical-
+    extras rule excludes the file until
+    slip 52 grades; auto_grade rebuilds it
+    identically at grading. GHOST: dry run
+    12:58 Calgary showed a closing pass DUE
+    (1 fixture, 0–20 min, unrecorded); the
+    real run shot midday (already recorded,
+    0 new) and a second t60 (1 new priced
+    row, no sharp pair/draw), then the
+    closing pass ran at 13:01:38 Calgary
+    to an EMPTY window — that fixture
+    tipped during the ~3 minutes the
+    sequential passes took, so its last
+    pre-tip look is its t60 pass. Census:
+    4 passes x 2 fixtures, 3 x 32.
+    Self-check PASS 7/7 at 13:02 Calgary.
+    Ledger byte-identical; candidates.json
+    untouched, registry 98. Nothing
+    published by this run (bridge's job).
+    Kind of act (§5 rule 19): NON-COURT
+    (capture plumbing + grading prep).
+    NEXT: windowed ghost passes for the
+    evening US tips as due; grade slip 52
+    tonight (77 → 96) and grade item 83's
+    hockey hypothesis on its 4 hockey
+    games in the same act; then remove
+    both backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
