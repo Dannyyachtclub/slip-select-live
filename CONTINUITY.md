@@ -5,7 +5,38 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (CHOSEN-BETS RULING —
+Last updated: 2026-12-04 (improvement loop run 63 —
+SLIP 52'S GRADING INTAKE BUILT AND VALIDATED
+BEFORE THE FIRST TIP, FOLLOW-ALONG RUN, AND
+EVERY CAPTURE ARM ARMED WITH A BACKSTOP:
+plain summary: tonight's grading would have
+failed at its first step — no intake module
+existed for slip 52, the same break that hit
+slips 50 and 51 before their tips. The intake
+is now built from the proven slip-51 path and
+validates clean before any game tips: all 19
+locked picks reproduce exactly through the
+harness's own read path, in blank model mode
+(the filled mode fails on 5 games, exactly as
+slip 51's pattern predicts — the lock picks
+were worked out with that field blank). Slip
+52's follow-along picks are on file (19 games,
+40 strategies with fires). Every capture arm
+is armed and verified from its own files
+hours before the 17:00Z first tip: the
+closing-price watcher's first cycle captured
+14 of the 15 games it covers (S52-06 honestly
+not captured, retried every cycle), the
+team-sheet arm captured 7 soccer lineups on
+its first cycle, the live trail is writing,
+and both shell arms now carry repeating-job
+backstops so a machine restart cannot
+silently end them, as it did three times on
+slip 51's night. The full self-check passes
+7 of 7 and the ledger is byte-identical.
+Slip 52 grades tonight and takes the fresh
+count 77 → 96. Full record: §8 item 73. Prior
+stamp: CHOSEN-BETS RULING —
 THE QUALITY FLOOR WINS, CHOSEN BETS ARE UP TO 3
 (user ruling 2026-12-04 ~1:27 AM Calgary: "We
 go with what you suggest for best roi"): slip 52
@@ -7687,6 +7718,124 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     with seals intact, and no candidate
     record, wallet or status moved. Kind of
     act (§5 rule 19): NON-COURT (governance).
+
+73. **SLIP 52 GRADING INTAKE BUILT +
+    VALIDATED BEFORE THE FIRST TIP,
+    FOLLOW-ALONG RUN, CAPTURE ARMS ARMED
+    WITH BACKSTOPS (improvement loop
+    run 63, 2026-12-04 ~2:00 AM Calgary).**
+    §1b FIRST: no new graded games beyond
+    the 77 already scored (proving board
+    generated 2026-12-04T01:13 Calgary;
+    ledger 685 rows = 608 baseline + 77
+    fresh, sha256 dc0c0c42…), so no harness
+    re-run was due. THE BLOCKER: run 62's
+    named next step — slip 52 (locked
+    07:05:17Z, 19 games: soccer 7, basketball
+    8, hockey 4; first tip 17:00Z today) had
+    NO intake module, so tonight's
+    auto_grade chain would have failed at
+    its first stage, and the follow-along
+    pass (which imports the intake's rows)
+    could not run either — the exact break
+    repaired pre-tip for slips 50 (run 28
+    era) and 51 (run 43). BUILT:
+    data_core/intake_slip52.py, adapted
+    from the validated intake_slip51.py
+    (same frozen-input contract: rows only
+    from the three locked partitions,
+    de-vig recomputed with the builder's
+    own functions, basketball-only
+    differentials/trips, totals + scores
+    extensions, the run-28 per-team score
+    split required at append). VALIDATION
+    (before any tip): --validate PASS —
+    19 rows, model_p_mode BLANK (filled
+    mode fails pick reproduction on
+    S52-08/09/16/17/18, the slip-51
+    pattern: the lock picks were computed
+    with model_p_fav blank); in blank mode
+    every lock stack reproduces 19 of 19
+    (Legacy / Regime TIGHTENOVR93, Quantum
+    G761 lock stack, Vanguard sitting,
+    Selector G547 replication) and every
+    one of the 98 harness scorers executes
+    end-to-end on the rows. Ledger
+    untouched by validation. FOLLOW-ALONG:
+    follow_along_picks.py --slip 52 ran
+    clean — 19 games, 98 strategies read,
+    40 with fires, written to
+    proving/follow_along.json. CAPTURE
+    ARMS (each verified from its own
+    files, armed ~08:00Z, nine hours
+    before the first tip): (a) CLV shell
+    arm (hidden_files/clv_slip52_arm.sh,
+    15-min cadence to 2026-12-05T04:00Z) —
+    first watcher cycle: 15 receipts, 14
+    CAPTURED, S52-06 NOT_CAPTURED with its
+    reason on the receipt (no route found
+    the fixture; retried every cycle);
+    (b) in-window shell arm
+    (hidden_files/inwindow_slip52_arm.sh —
+    lineups to 20:15Z, half-times to
+    2026-12-05T05:45Z) — first cycle:
+    lineup_capture exit 0 with 7 new
+    soccer lineup rows, halftime_capture
+    exit 0 with correct pre-game refusals
+    on all 15 basketball/soccer games;
+    (c) live-trail writer (--slip 52
+    --watch --interval 120, absolute path)
+    — live_slip52_2026-12-04.jsonl writing
+    from its first pass. BACKSTOPS (the
+    run-51 standing lesson — an arm is not
+    armed until it has both a shell loop
+    and a repeating job): two new
+    goal-owned 15-minute jobs,
+    slip-clv-watch-slip52 and
+    slip-inwindow-watch-slip52, each
+    checking its arm and restarting it
+    detached if found dead, quiet
+    otherwise, self-expiring in effect at
+    their deadlines. NBA NEWS — NAMED
+    GAP, NOT CLOSED THIS RUN: the two
+    NBA games (S52-12 Atlanta v
+    Philadelphia, S52-18 Dallas v San
+    Antonio) stand NOT_CAPTURED on the
+    lock, the same gap run 44 closed for
+    slip 51. A dated official-report
+    snapshot for tonight exists (the
+    Dec 3, 9:00 PM ET edition, read this
+    run via a secondary snapshot page,
+    its Out lists agreeing with two
+    other sources), but the run-44 route
+    — the verbatim mirror of the official
+    report, converted with
+    news_capture_nba.py — was not
+    completed in this run, and no
+    availability was written from a
+    non-verbatim source. The capture
+    stays possible, honestly, until the
+    tips (00:00Z / 02:30Z Dec 5) and is
+    the next runs' named act; if it does
+    not land, those two games grade with
+    missed-injury UNTESTABLE, named. The
+    six college games carry the standing
+    unwired-sport NOT_CAPTURED (no dated
+    feed exists), as before. ISOLATION: proving
+    self-check PASS 7 of 7 after the
+    build (02:00 Calgary); ledger
+    byte-identical (685 rows, sha256
+    dc0c0c42…); registry untouched at 98,
+    seals intact; nothing published by
+    this run (the bridge owns status.json).
+    Kind of act (§5 rule 19): NON-COURT
+    (intake/capture plumbing). NEXT: grade
+    slip 52 tonight once all 19 are final
+    (auto_grade.py --slip 52, GRADED
+    marker in the same act) — fresh
+    77 → 96, four priced games short of
+    the 100-priced promotion bar; then
+    remove both slip-52 backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
