@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:43:46.428260-06:00",
+  "generated_at": "2026-12-04T00:46:30.985145-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -20,7 +20,10 @@
         "roi_pct": 84.2
       },
       "stamp": null,
-      "crowned_on": "2026-12-01"
+      "crowned_on": "2026-12-01",
+      "bust": false,
+      "bust_frozen_balance_usd": null,
+      "bust_date": null
     },
     {
       "court": "Regime",
@@ -41,7 +44,10 @@
         "roi_pct": 70.63
       },
       "stamp": null,
-      "crowned_on": "2026-12-01"
+      "crowned_on": "2026-12-01",
+      "bust": false,
+      "bust_frozen_balance_usd": null,
+      "bust_date": null
     },
     {
       "court": "Quantum",
@@ -62,7 +68,10 @@
         "roi_pct": 84.43
       },
       "stamp": null,
-      "crowned_on": "2026-12-01"
+      "crowned_on": "2026-12-01",
+      "bust": true,
+      "bust_frozen_balance_usd": -33.79,
+      "bust_date": "2026-12-04"
     },
     {
       "court": "Selector",
@@ -83,7 +92,10 @@
         "roi_pct": 87.35
       },
       "stamp": null,
-      "crowned_on": "2026-12-01"
+      "crowned_on": "2026-12-01",
+      "bust": false,
+      "bust_frozen_balance_usd": null,
+      "bust_date": null
     },
     {
       "court": "Vanguard",
@@ -104,7 +116,10 @@
         "roi_pct": 86.73
       },
       "stamp": null,
-      "crowned_on": "2026-11-23"
+      "crowned_on": "2026-11-23",
+      "bust": true,
+      "bust_frozen_balance_usd": -22.74,
+      "bust_date": "2026-12-04"
     }
   ],
   "agents": [
@@ -69098,6 +69113,77 @@
       }
     ]
   },
+  "king_bust": {
+    "rule": "CONTINUITY §5 rule 21 (king bust, user-approved 2026-12-04): a king whose $100 proving wallet stands at zero or below is bust — the wallet freezes at that balance forever, the king loses its seat at the leaders table and its picks stop feeding the desk's bets, and its record keeps updating in shadow. The only way back is a brand-new strategy with a fresh wallet.",
+    "seat_note": "A bust king's seat passes to its opposite twin where one is registered: INVERSE-VANGUARD (bet against Vanguard) already leads the board in Vanguard's place. Quantum has no registered twin, so its seat stands empty until a brand-new strategy earns one.",
+    "kings": [
+      {
+        "id": "legacy-tightenovr93",
+        "court": "Legacy",
+        "plain_name": "The Legacy king",
+        "bust": false,
+        "frozen_balance_usd": null,
+        "balance_usd": 18.78,
+        "bust_date": null,
+        "W": 28,
+        "L": 49,
+        "priced": 77,
+        "roi_pct": -21.1
+      },
+      {
+        "id": "regime-tightenovr93",
+        "court": "Regime",
+        "plain_name": "The Grand King (Regime)",
+        "bust": false,
+        "frozen_balance_usd": null,
+        "balance_usd": 51.97,
+        "bust_date": null,
+        "W": 32,
+        "L": 45,
+        "priced": 77,
+        "roi_pct": -12.48
+      },
+      {
+        "id": "quantum-sitting",
+        "court": "Quantum",
+        "plain_name": "The Quantum king",
+        "bust": true,
+        "frozen_balance_usd": -33.79,
+        "balance_usd": -33.79,
+        "bust_date": "2026-12-04",
+        "W": 26,
+        "L": 51,
+        "priced": 77,
+        "roi_pct": -34.75
+      },
+      {
+        "id": "selector-g456-r4",
+        "court": "Selector",
+        "plain_name": "The Selector king",
+        "bust": false,
+        "frozen_balance_usd": null,
+        "balance_usd": 0.74,
+        "bust_date": null,
+        "W": 28,
+        "L": 49,
+        "priced": 77,
+        "roi_pct": -25.78
+      },
+      {
+        "id": "vanguard-sitting",
+        "court": "Vanguard",
+        "plain_name": "The Vanguard king",
+        "bust": true,
+        "frozen_balance_usd": -22.74,
+        "balance_usd": -22.74,
+        "bust_date": "2026-12-04",
+        "W": 30,
+        "L": 47,
+        "priced": 77,
+        "roi_pct": -31.88
+      }
+    ]
+  },
   "graveyard": {
     "entries": [
       {
@@ -69595,8 +69681,8 @@
   },
   "system_health": {
     "board_generated_at": "2026-12-04T00:42:49.849534-06:00",
-    "board_age_hours": 0.02,
-    "previous_publish_age_hours": null
+    "board_age_hours": 0.06,
+    "previous_publish_age_hours": 0.05
   },
   "research": {
     "agents": [

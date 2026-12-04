@@ -2471,6 +2471,12 @@ def parse_follow_along(proving, hero):
 
     members = []
     for cand in proving.get("candidates") or []:
+        # King bust (§5 rule 21, 2026-12-04): a bust king's picks
+        # never feed the follow-along / Bet of the Day blocks, even
+        # if its shadow record later claws back into profit — the
+        # seat is gone until a brand-new strategy earns one.
+        if (cand.get("king_bust") or {}).get("bust"):
+            continue
         fr = cand.get("forward_record") or {}
         roi = fr.get("roi_pct")
         priced = fr.get("priced") or 0
@@ -2521,6 +2527,53 @@ def parse_follow_along(proving, hero):
         "total_positive": total_positive,
         "strategies": strategies,
     }
+
+
+KING_BUST_PLAIN_NAMES = {
+    "legacy-tightenovr93": "The Legacy king",
+    "regime-tightenovr93": "The Grand King (Regime)",
+    "quantum-sitting": "The Quantum king",
+    "selector-g456-r4": "The Selector king",
+    "vanguard-sitting": "The Vanguard king",
+}
+
+
+def parse_king_bust(proving):
+    """The king-bust section (§5 rule 21, user-approved
+    2026-12-04): read off the proving board's own king_bust
+    fields — computed by the harness from each king's wallet,
+    never hand-flagged here. A missing board yields None."""
+    if not isinstance(proving, dict):
+        return None
+    board_block = proving.get("king_bust")
+    if not isinstance(board_block, dict):
+        return None
+    kings = []
+    for cand in proving.get("candidates") or []:
+        kb = cand.get("king_bust")
+        if not isinstance(kb, dict):
+            continue
+        fr = cand.get("forward_record") or {}
+        kings.append({
+            "id": cand.get("id"),
+            "court": cand.get("court"),
+            "plain_name": KING_BUST_PLAIN_NAMES.get(
+                cand.get("id"), cand.get("id")),
+            "bust": bool(kb.get("bust")),
+            "frozen_balance_usd": kb.get("frozen_balance_usd"),
+            "balance_usd": (cand.get("wallet") or {}).get(
+                "balance_usd"),
+            "bust_date": kb.get("bust_date"),
+            "W": fr.get("W") or 0,
+            "L": fr.get("L") or 0,
+            "priced": fr.get("priced") or 0,
+            "roi_pct": fr.get("roi_pct"),
+        })
+    if not kings:
+        return None
+    return {"rule": board_block.get("rule"),
+            "seat_note": board_block.get("seat_note"),
+            "kings": kings}
 
 
 def parse_graveyard():
@@ -3279,6 +3332,19 @@ def main():
     follow_along = parse_follow_along(proving, status["hero"])
     if follow_along is not None:
         status["follow_along"] = follow_along
+    king_bust = parse_king_bust(proving)
+    if king_bust is not None:
+        status["king_bust"] = king_bust
+        # Annotate the kings cards with the same bust state, by
+        # court, so every surface tells the same story.
+        bust_by_court = {k["court"]: k for k in king_bust["kings"]}
+        for k in status["kings"]:
+            kb = bust_by_court.get(k.get("court"))
+            if kb is not None:
+                k["bust"] = kb["bust"]
+                k["bust_frozen_balance_usd"] = kb[
+                    "frozen_balance_usd"]
+                k["bust_date"] = kb["bust_date"]
     graveyard = parse_graveyard()
     if graveyard is not None:
         status["graveyard"] = graveyard

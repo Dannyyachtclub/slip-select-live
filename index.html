@@ -1615,7 +1615,7 @@ function statusLineHTML(){
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
       :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span> · this page checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 3 · LOOK-7</span>'
+    +'<span class="buildstamp">New look · Dec 3 · LOOK-7 · King bust rule added Dec 4</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
@@ -1882,6 +1882,8 @@ function leaderRows(){
       roi:(typeof fr.roi_pct==="number"?fr.roi_pct:null),
       careful:(typeof c.shrunk_roi_pct==="number"?c.shrunk_roi_pct:null),
       status:c.status||"active",streak:streakOf(c.receipts),
+      bust:!!(c.king_bust&&c.king_bust.bust),
+      bustFrozen:(c.king_bust&&typeof c.king_bust.frozen_balance_usd==="number")?c.king_bust.frozen_balance_usd:null,
       every:(fresh>0&&priced>=fresh)});
   }
   rows.sort(function(a,b){
@@ -1894,16 +1896,21 @@ function leaderRows(){
 }
 function leaderRowHTML(r,rank,fresh,extra){
   let tags="";
-  if(r.priced>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
+  if(r.bust) tags+=' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST — WALLET HIT ZERO</span>';
+  else if(r.priced>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
   else tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
-  if(extra&&extra.picks) tags+=' <span class="badge">Makes picks for the next slate</span>';
+  if(extra&&extra.picks&&!r.bust) tags+=' <span class="badge">Makes picks for the next slate</span>';
   if(r.status&&r.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
   const streak=(r.streak>=3)?'<div class="streak">🔥 Won its last '+num(r.streak)+' bets in a row</div>':"";
+  const bustLine=r.bust?'<div class="ld-line" style="color:#ff9db0"><b>Bust.</b> Its $100 wallet hit zero and is frozen'
+    +(r.bustFrozen!=null?(' at <b>'+usd(r.bustFrozen)+'</b>'):'')
+    +' — it no longer makes the picks, and its record keeps updating in the shadows so the loss is never hidden.</div>':"";
   return '<article class="card ld-row">'
     +'<div class="ld-rank">'+num(rank)+'</div>'
     +'<div class="ld-main"><div class="ld-name">'+esc(r.name)+tags+'</div>'
     +'<div class="ld-line"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> · '+num(r.priced)+' bets played · '
     +(r.every?'<b>Plays every game</b>':('<b>Picks its spots</b> — played '+num(r.priced)+' of '+num(fresh)+' games'))+'</div>'
+    +bustLine
     +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
     +streak+'</div>'
     +'<div class="ld-profit"><div class="ld-pv num '+cls(r.roi)+'">'+(r.roi==null?"—":((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"))+'</div>'
@@ -1916,7 +1923,16 @@ function leadersBoardHTML(){
   if(!L.rows.length) return "";
   let h='<h2 class="sec">The leaders — who is making money</h2>'
     +'<p class="sec-sub">The strategies ranked by profit on new games — games they had never seen before. The careful score breaks ties: it shrinks a small sample toward zero, so a short lucky run can\u2019t jump the queue. These leaders make the picks in the Bet of the Day block right below.</p>';
-  L.rows.slice(0,5).forEach(function(r,i){ h+=leaderRowHTML(r,i+1,L.fresh,null); });
+  /* King bust (§5 rule 21): a bust king has lost its seat — it
+     never appears in the leaders, whatever its shadow record
+     does later. */
+  L.rows.filter(function(r){ return !r.bust; }).slice(0,5).forEach(function(r,i){ h+=leaderRowHTML(r,i+1,L.fresh,null); });
+  const busts=L.rows.filter(function(r){ return r.bust; });
+  if(busts.length){
+    h+='<div class="card" style="border-color:#7a1220"><b>Bust kings — out of the leaders.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'
+      +busts.map(function(r){ return esc(r.name)+' — wallet frozen at '+(r.bustFrozen!=null?usd(r.bustFrozen):"zero"); }).join(' · ')
+      +'. A king whose $100 wallet hits zero is bust for good: the wallet is never refilled, its picks stop feeding the day\u2019s bets, and its record keeps updating in the shadows below so the loss stays on the record.</p></div>';
+  }
   h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">See the full leaderboard</button></p>';
   return h;
 }
@@ -1929,7 +1945,7 @@ function leadersTableHTML(){
   const faIds={};
   for(const st of ((S.follow_along||{}).strategies||[])) faIds[st.id]=1;
   let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slate.</p>';
-  const groups=[["Plays every game",L.rows.filter(function(r){ return r.every; })],["Picks its spots",L.rows.filter(function(r){ return !r.every; })]];
+  const groups=[["Plays every game",L.rows.filter(function(r){ return r.every&&!r.bust; })],["Picks its spots",L.rows.filter(function(r){ return !r.every&&!r.bust; })],["Bust kings — frozen, still tracked in the shadows",L.rows.filter(function(r){ return r.bust; })]];
   for(const gv of groups){
     if(!gv[1].length) continue;
     h+='<h3 style="margin:18px 0 10px">'+gv[0]+'</h3>';
@@ -2295,9 +2311,11 @@ function kingCard(k,practice){
   const d=k.dog_line||{};
   return '<div class="card king">'
     +'<div class="king-head"><img src="'+esc(COURT_IMG[k.court]||"")+'" alt="">'
-    +'<div><div class="king-name">'+esc(k.court)+(k.grand_king?' <span class="badge">GRAND KING</span>':"")+'</div>'
+    +'<div><div class="king-name">'+esc(k.court)+(k.grand_king?' <span class="badge">GRAND KING</span>':"")+(k.bust?' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST</span>':"")+'</div>'
     +'<div class="king-sub">Crowned '+esc(k.crowned_on||"")+(k.grand_king?' · the top king — its pick leads the card':'')+'</div></div></div>'
     +'<div class="king-body">'
+    +(k.bust?'<div class="linebox" style="border-color:#7a1220"><div class="t" style="color:#ff9db0">BUST — this king\u2019s $100 proving wallet hit zero</div>'
+      +'<div class="note">Wallet frozen at <b>'+usd(k.bust_frozen_balance_usd)+'</b>'+(k.bust_date?(' since '+esc(k.bust_date)):'')+' — never refilled, never reset. It no longer makes the desk\u2019s picks; its record keeps updating in the shadows so the loss stays visible.</div></div>':"")
     +'<div class="linebox live"><div class="t">Real score — live slips</div>'
     +'<div class="big num">'+rec(f.wins,f.losses)+' &nbsp;<span class="'+cls(f.pnl_m)+'">'+m(f.pnl_m)+'</span> &nbsp;<span class="'+cls(f.roi_pct)+'">profit % '+pct(f.roi_pct)+'</span></div>'
     +'<div class="note">'+esc(roiNote(f.roi_pct))+' · '+num(f.games)+' games · '+num(f.priced)+' with recorded prices</div></div>'
@@ -2780,9 +2798,11 @@ function king2Card(k){
   const u=e2Usd(e||{});
   return '<div class="card king">'
     +'<div class="king-head"><img src="'+esc(COURT_IMG[k.court]||"")+'" alt="">'
-    +'<div><div class="king-name">'+esc(k.court)+(k.grand_king?' <span class="badge">GRAND KING</span>':"")+'</div>'
+    +'<div><div class="king-name">'+esc(k.court)+(k.grand_king?' <span class="badge">GRAND KING</span>':"")+(k.bust?' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST</span>':"")+'</div>'
     +'<div class="king-sub">New count (Era 2) — from Slip #45'+(k.grand_king?' · the top king — its pick leads the card':'')+'</div></div></div>'
     +'<div class="king-body">'
+    +(k.bust?'<div class="linebox" style="border-color:#7a1220"><div class="t" style="color:#ff9db0">BUST — this king\u2019s $100 proving wallet hit zero</div>'
+      +'<div class="note">Wallet frozen at <b>'+usd(k.bust_frozen_balance_usd)+'</b>'+(k.bust_date?(' since '+esc(k.bust_date)):'')+' — never refilled, never reset. It no longer makes the desk\u2019s picks; its record keeps updating in the shadows so the loss stays visible.</div></div>':"")
     +'<div class="linebox live"><div class="t">Real score — new count, in dollars</div>'
     +'<div class="big num">'+rec(e?e.wins:null,e?e.losses:null)+' &nbsp;<span class="'+cls(u.pnl)+'">'+usdS(u.pnl)+'</span> &nbsp;<span class="'+cls(e?e.roi_pct:null)+'">profit % '+pct(e?e.roi_pct:null)+'</span></div>'
     +'<div class="note">'+esc(roiNote(e?e.roi_pct:null))+' · '+num(e?e.games:null)+' games · '+num(e?e.priced:null)+' with recorded prices · bet '+usd(u.staked)+' in total</div></div>'

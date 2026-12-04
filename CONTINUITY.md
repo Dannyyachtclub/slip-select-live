@@ -5,7 +5,31 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (LOOK-7 SITE FACELIFT —
+Last updated: 2026-12-04 (KING-BUST RULE
+LANDED — §5 RULE 21: plain summary: the user
+approved the king-bust rule on the voice call
+("Yes implement all", 2026-12-04 ~12:37 AM
+Calgary). A king whose $100 proving wallet
+stands at zero or below is bust: the wallet
+freezes at that balance forever (never
+refilled, never reset), the king loses its
+seat at the leaders table, its picks stop
+feeding the desk's bets and the Bet of the
+Day, and its record keeps updating in the
+shadows, marked BUST. On the first board
+under the rule the Quantum king is bust at
+−$33.79 and the Vanguard king is bust at
+−$22.74 (its seat held by Bet against
+Vanguard); Selector stays alive at $0.74.
+The state is computed from the wallets by
+the harness, the follow-along feed and the
+desk's draw desk now exclude bust kings,
+and the site shows BUST with the frozen
+balance on the leaders board, the full
+leaderboard and both king cards — verified
+by a real render and a 7-of-7 self-check,
+with every graded record unchanged. Full
+record: §8 item 68. Prior stamp: LOOK-7 SITE FACELIFT —
 LEADERS FIRST, BET OF THE DAY, THE OLD WALLET
 DEMOTED: plain summary: the user ordered a
 big facelift on a voice call — the leaders
@@ -2794,6 +2818,38 @@ entry, never a quiet edit.
     moratorium binds registrations, not judging: burials,
     graduations and verdicts proceed on the existing
     registry exactly as chartered.
+21. **The king-bust rule (user-approved 2026-12-04).**
+    Each king carries a $100 paper wallet on new games
+    ($5 a bet, the proving board's wallet). When a
+    king's wallet stands at zero or below on a graded
+    board, that king is BUST. A bust wallet freezes on
+    the record forever at the balance it bust at — it
+    is never refilled and never reset, so the loss
+    stays visible. A bust king loses its seat at the
+    leaders table, and its picks stop feeding the
+    desk's chosen bets and the Bet of the Day tickets.
+    The bust king is still tracked in the shadows: its
+    record keeps updating on every new graded game,
+    clearly marked BUST, so the full record is never
+    hidden. Where a king has an opposite twin, the
+    twin holds the seat in its place. The only way
+    back for a bust king is as a brand-new strategy
+    with a fresh $100 wallet, registered as a new
+    candidate — and registrations wait for the
+    moratorium (§5 rule 20) to lift on 2026-12-17.
+    The bust state is computed by the proving harness
+    from the wallet itself, never hand-flagged; the
+    first bust of each king is recorded in
+    data_core/proving/king_bust_registry.json with its
+    frozen balance, and a bust, once recorded, never
+    un-happens. At the rule's first board (77 fresh
+    games, 2026-12-04): the Quantum king is BUST,
+    frozen at −$33.79, and the Vanguard king is BUST,
+    frozen at −$22.74 — its seat is held by Bet
+    against Vanguard, the twin that already leads the
+    board. Legacy ($18.78), the Grand King
+    ($51.97) and Selector ($0.74 — one loss from
+    bust) stay alive.
 
 ## 6. Integrity gates
 
@@ -6994,6 +7050,87 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     66's next step) — its follow-along pass
     will point the Bet of the Day at the new
     card automatically.
+68. **KING-BUST RULE LANDED — §5 RULE 21
+    (user-approved on the 2026-12-03 late
+    voice call; "Yes implement all" in chat
+    2026-12-04 ~12:37 AM Calgary).** The rule
+    is written at §5 rule 21. Built the same
+    night, in four places. (a) THE BOARD:
+    board_extras.py computes each king's bust
+    state from its proving wallet at every
+    harness run (king_bust field per king +
+    a board-level king_bust block); the first
+    bust of a king is written to
+    data_core/proving/king_bust_registry.json
+    with its frozen balance and never
+    un-happens. First board under the rule
+    (77 fresh games): Quantum BUST frozen at
+    −$33.79, Vanguard BUST frozen at −$22.74;
+    Legacy $18.78, Grand King $51.97,
+    Selector $0.74 all alive. No candidate's
+    record, wallet arithmetic or status
+    changed — verified field-by-field against
+    the pre-build board, and no frozen spec
+    was touched (registry still 98, seals
+    intact). (b) THE FEED: the exporter's
+    follow-along membership now excludes a
+    bust king by name of the rule, even if
+    its shadow record later claws back into
+    profit (today's membership is unchanged —
+    no king was in profit — verified
+    identical before/after). The exporter
+    also publishes a king_bust section and
+    stamps the same state onto the kings
+    cards. (c) THE DESK: the chosen-bets
+    machinery was read end to end. The Grand
+    Pick is the Kim Rule's largest named gap
+    (frozen team differentials — no king's
+    pick is an input, so nothing changed
+    there); the card picks and the confidence
+    fire are the sitting SELECTOR king's own
+    picks, and Selector is alive (its frozen
+    mechanism reads the base kings' picks as
+    inputs — that is Selector's own sealed
+    spec, not a bust king feeding the desk,
+    and a frozen spec cannot be edited). The
+    one place a bust king's own pick fed a
+    desk product was the DRAW DESK, whose
+    trigger counted draw votes from all five
+    kings: auto_slip.py now applies a
+    king-bust gate after the bet layer is
+    computed — the draw desk fires only on
+    4+ draw votes from LIVING kings, a
+    suppression is stamped on the bet layer
+    (never silent), and with two kings bust
+    the draw desk cannot fire until a living
+    king count makes 4 reachable again. The
+    gate was bench-tested on synthetic slips
+    both ways. All five kings are still
+    computed and graded on every game — that
+    is the shadow tracking the rule keeps.
+    (d) THE SITE: bust kings show BUST with
+    their frozen balance on the Home leaders
+    board (a bust panel under the top five;
+    bust kings are filtered out of the top
+    five itself), in their own group on the
+    full Leaderboard ("Bust kings — frozen,
+    still tracked in the shadows"), and on
+    both king cards; the build stamp now
+    reads "King bust rule added Dec 4".
+    Verified by a node/jsdom render executing
+    the page's own scripts against the new
+    status.json (frozen balances −$22.74 /
+    −$33.79 on the panel, the BUST king-card
+    line, the leaderboard bust group all
+    present in the rendered page) and by the
+    full self-check PASS 7 of 7 after the
+    exporter published the new board; the
+    ledger is byte-identical (685 rows,
+    sha256 dc0c0c42…). Kind of act (§5 rule
+    19): NON-COURT (governance/display).
+    Next: slip 52's lock — the first slip
+    built with the king-bust gate in the
+    desk's path.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
