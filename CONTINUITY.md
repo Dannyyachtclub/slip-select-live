@@ -5,7 +5,31 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 65 —
+Last updated: 2026-12-04 (improvement loop run 66 —
+THE MACHINE RESTARTED AGAIN AND ALL THREE
+SLIP-52 CAPTURE ARMS WERE DEAD; ALL THREE ARE
+RUNNING AGAIN SEVEN HOURS BEFORE THE FIRST
+TIP: plain summary: the machine rebooted at
+09:54Z, killing the closing-price watcher,
+the team-sheet / half-time arm and the live
+trail writer — the same silent death that hit
+slip 51 three times. This run found it from
+the machine's own boot record minutes later,
+restarted all three arms detached, and proved
+each from its own files (closing watcher
+cycle exit 0, half-time arm cycling with
+correct pre-game refusals, live trail writing
+again — 756 to 770 rows). The gap is named:
+about six minutes of the live trail
+(09:52–09:58Z) while every game was still
+pre-tip — no tip, no half-time and no closing
+price fell inside it. Both 15-minute backstop
+jobs stand enabled as the second arms. The
+self-check passes 7 of 7 and the ledger is
+byte-identical. The fresh forward count stays
+77 — slip 52 tips from 17:00Z today and grades
+tonight. Full record: §8 item 76.
+Prior stamp: improvement loop run 65 —
 DEC 4'S GHOST FILM WAS MISSING AND IS NOW
 SHOT, AND EVERY SLIP-52 CAPTURE ARM IS
 VERIFIED ALIVE EIGHT HOURS BEFORE THE FIRST
@@ -8122,6 +8146,78 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     marker in the same act) — fresh
     77 → 96; then remove both slip-52
     backstop jobs.
+76. **MACHINE RESTARTED — ALL THREE SLIP-52
+    CAPTURE ARMS DEAD AND RESTARTED BEFORE
+    ANY TIP (2026-12-04, improvement loop
+    run 66 — plain English: the machine
+    rebooted and silently killed every arm
+    recording slip 52; all three are running
+    again, proven from their own files, seven
+    hours before the first tip).** STATE
+    READ: CONTINUITY current (run 65, §8
+    item 75); ledger 685 rows, sha256
+    dc0c0c42… = 608 baseline + 77 fresh
+    exactly, so NO proving-harness re-run
+    was due and no candidate verdict moved.
+    FORWARD-1 stands 38-39, +6.61% on the 77
+    fresh games — above the +5.16%
+    first-double line, still NO new baseline
+    (77 priced < the baseline proof's 92).
+    Site fresh: status.json generated
+    03:43 Calgary by the refresh bridge.
+    THE FIND: the machine's boot record
+    shows a reboot at 09:54Z — after run
+    65's audit closed at 08:57Z — and no
+    capture process survived it (no CLV arm,
+    no in-window arm, no live-trail writer
+    in the process list; last cycles: CLV
+    watcher exit 0 at 09:49Z, halftime exit
+    0 at 09:52:18Z, live trail last row
+    09:52:22Z). This is the slip-51 failure
+    pattern (runs 51/55/58) recurring on
+    slip 52's day, caught this time within
+    minutes and hours before any tip.
+    EXECUTED: all three arms restarted
+    detached (setsid, absolute paths) at
+    09:58Z — CLV arm pid 2238, in-window arm
+    pid 2237, live-trail writer pid 2239 —
+    and each verified from its own files:
+    (a) CLV watcher first cycle exit 0 at
+    09:58:28Z (cadence hold honoured — its
+    next polls were not due until 10:02Z,
+    so no closing price was missed);
+    (b) in-window arm: lineup + halftime
+    cycles exit 0 at 09:58:46Z with correct
+    pre-game refusals; (c) live trail
+    writing again, 756 → 770 rows, latest
+    row 09:58:37Z. Both backstop jobs
+    (slip-clv-watch-slip52,
+    slip-inwindow-watch-slip52) stand
+    ENABLED on their 15-minute cadence.
+    NAMED GAP: about six minutes of the
+    live trail (09:52–09:58Z) — every game
+    was still scheduled/pre-tip, no tip,
+    half-time or closing fell inside it.
+    ISOLATION: self-check PASS 7/7 after
+    (03:59 Calgary); ledger byte-identical
+    (685 rows, dc0c0c42…); registry
+    untouched at 98 (moratorium to
+    2026-12-17); nothing published by this
+    run. NAMED NEXT ACTS (unchanged, not
+    done this run): the ghost opening pass
+    (04:00–10:00 Calgary window — not yet
+    due at this run's 03:00 Calgary) and
+    the windowed t60/t5/closing passes on
+    later runs today; the slip-52 hockey
+    goalie capture this afternoon once
+    confirmations land, before the NHL
+    tips. Kind of act (§5 rule 19):
+    NON-COURT (capture plumbing). NEXT
+    (unchanged): grade slip 52 tonight once
+    all 19 are final (auto_grade.py --slip
+    52, GRADED marker in the same act) —
+    fresh 77 → 96; then remove both
+    slip-52 backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
