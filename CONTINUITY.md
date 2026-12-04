@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-03 (improvement loop run 55 —
+Last updated: 2026-12-04 (improvement loop run 56 —
+THE CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD
+A THIRD TIME AND IS RUNNING AGAIN, AND SLIP 51'S
+FIRST NORTH AMERICAN FINAL IS BANKED, PROVEN
+TWICE: plain summary: an hour after run 55
+restarted every capture arm, this run's opening
+check found the closing-price watcher's shell
+loop dead again — its log stops after the one
+cycle run 55 restored — while the 15-minute
+backstop job carried its cycles alone (receipts
+written at 00:44Z, so no closing price was
+lost). The arm is running again in its own
+session, and its first cycle finished at
+00:57:59Z, minutes before the 01:00Z tips,
+touching nine games. The other two arms stand
+alive from their own files (live trail 2,427
+rows and writing on its 2-minute cycle; the
+sheet / half-time arm holding 11 half-time
+rows, including all three midnight games at
+their breaks). Slip 51's first North American
+final is banked for tonight's grading, proven
+from two independent sources that agree to the
+half-time split: Princeton beat Vermont 78–73
+(35–37 at the break) — 8 of 29 finals banked.
+The full self-check passes 7 of 7. The fresh
+forward count stays 48 — slip 51 grades once
+its last games finish (~05:45Z). Full record:
+§8 item 61.
+Prior stamp: improvement loop run 55 —
 THE MACHINE RESTARTED A SECOND TIME TONIGHT AND
 ALL THREE CAPTURE ARMS ARE RUNNING AGAIN, CAUGHT
 BEFORE THE MIDNIGHT TIPS: plain summary: this
@@ -6151,6 +6179,83 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     window, so the post-restart check belongs
     at the START of every in-window run, not
     only after a noticed outage.
+61. **CLOSING-PRICE WATCHER'S SHELL ARM DEAD
+    A THIRD TIME — RESTARTED BEFORE THE 01:00Z
+    TIPS; SLIP 51'S FIRST NORTH AMERICAN FINAL
+    BANKED TWO-SOURCE (improvement loop run
+    56, 2026-12-04 ~00:57Z).** The run opened
+    with the post-restart arm check run 55's
+    standing lesson mandates. Finding: the
+    CLV watcher's shell loop was dead again —
+    its log ends after the single restored
+    cycle at 23:58:11Z (run 55), no process
+    alive — even though no third machine
+    restart occurred (uptime continuous from
+    the 23:51Z boot). The other two arms were
+    alive but on NEW processes (in-window arm
+    pid 3959 and live-trail writer pid 3974,
+    both started 00:14Z — the backstop job
+    restarted them; why the shell processes
+    from run 55 ended between 23:58Z and
+    00:14Z is not proven from the files and is
+    NOT guessed at here). No closing price
+    was lost: the 15-minute backstop job
+    (slip-clv-watch-slip51) carried the
+    watcher's cycles alone, receipts appended
+    at 00:44Z. Executed: the CLV shell arm
+    restarted at 00:57Z under setsid in its
+    own session (pid 7627, detached from any
+    launching shell); its first cycle
+    completed exit 0 at 00:57:59Z — watcher
+    summary 9 CAPTURED, receipts appended
+    (612,783 bytes) — minutes before the
+    01:00Z tips (S51-17/19/23/24). Remaining
+    covered tips after the restart: 03:00Z
+    (S51-25 basketball, S51-29 soccer). Arm
+    audit at 00:55–00:59Z, all from the arms'
+    own files: live trail 2,427 rows, latest
+    00:55:36Z on its 2-minute cycle; in-window
+    arm cycling, lineups 107 rows, half-time
+    rows 11 total — the three 00:00Z games'
+    breaks captured at 00:54:59Z (S51-14
+    North Florida 28, South Dakota 42; S51-15
+    Elon 37, James Madison 30; S51-16 Le
+    Moyne 26, Binghamton 26). S51-29's team
+    sheet still NOT_CAPTURED, window open to
+    02:35Z — standing residual, unchanged.
+    Banked: S51-08 (Vermont v Princeton, tip
+    23:00Z) final banked two-source — the
+    programme's own ESPN live trail final row
+    (Vermont 73, Princeton 78, captured
+    00:49:10Z) and Sportradar's match page
+    (Princeton 78–73, period split 35–37 /
+    38–41) agree exactly, including the
+    half-time split, which the half-time file
+    also reads 35–37. Banked finals now 8 of
+    29 in the grading prep file
+    (capture_health_audit_0057Z). Self-check
+    PASS 7/7 at 00:59:27Z. Isolation: ledger
+    byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (capture repair + results banking). Next
+    steps unchanged: bank the remaining North
+    American finals two-source as they land;
+    grade slip 51 once all 29 are final
+    (~05:45–06:00Z; fresh 48 → 77, GRADED
+    marker in the same act); build + lock
+    slip 52 Dec 4 with both capture arms AND
+    their backstops in the assembly, each arm
+    verified alive at lock; after 04:00Z /
+    05:45Z verify the watchers' final tallies
+    and remove their jobs. Standing lesson
+    sharpened: a shell arm can die WITHOUT a
+    machine restart too — the arm check at
+    the start of every in-window run stays,
+    and arms should be launched detached from
+    any launching shell (setsid), as this
+    restart was.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
