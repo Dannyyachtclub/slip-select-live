@@ -5,7 +5,33 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 56 —
+Last updated: 2026-12-04 (improvement loop run 57 —
+SLIP 51'S SECOND NORTH AMERICAN FINAL BANKED,
+PROVEN TWICE, AND EVERY CAPTURE ARM AUDITED
+ALIVE MID-WINDOW: plain summary: Le Moyne v
+Binghamton is final and banked for tonight's
+grading, proven from two independent sources
+that agree to the half-time split: Binghamton
+won 60–59 (26–26 at the break) — 9 of 29 finals
+banked. The two other midnight games were still
+live at the audit (North Florida trailing South
+Dakota 65–74 with 33 seconds left; Elon leading
+James Madison 72–67 in overtime) and were NOT
+banked — a live score is never banked. Every
+capture arm was re-audited from its own files
+while the games run: the live trail is writing
+(2,714+ rows; Binghamton's final landed in it
+this run), the half-time arm holds 15 rows
+including both 01:00Z games at their breaks,
+and the closing-price watcher's receipts are
+current to 01:58Z for the last 03:00Z tips. One
+named residual stands: Monterrey v Guadalajara's
+team sheet still cannot be found by the sheet
+lookup (its window runs to 02:35Z). The full
+self-check passes 7 of 7. The fresh forward
+count stays 48 — slip 51 grades once its last
+games finish (~05:45Z). Full record: §8 item 62.
+Prior stamp: improvement loop run 56 —
 THE CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD
 A THIRD TIME AND IS RUNNING AGAIN, AND SLIP 51'S
 FIRST NORTH AMERICAN FINAL IS BANKED, PROVEN
@@ -6256,6 +6282,61 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     and arms should be launched detached from
     any launching shell (setsid), as this
     restart was.
+62. **SLIP 51'S SECOND NORTH AMERICAN FINAL
+    BANKED TWO-SOURCE; MID-WINDOW CAPTURE AUDIT
+    PASSED (improvement loop run 57, 2026-12-04
+    ~02:10Z).** Proving board first: ledger vs
+    the registration baseline = 48 fresh games,
+    all already scored; slip 51's 29 games are
+    in play, none graded — no harness re-run
+    due, no burial (needs ≥60 priced pooled),
+    no challenger (needs ≥100). FORWARD-1
+    stands +18.54% on the 48 priced fresh games,
+    above the +5.16% first-double line at half
+    the baseline proof's count — NO new baseline.
+    Banked: S51-16 (Le Moyne v Binghamton, tip
+    00:00Z) — Binghamton won 60–59, half-time
+    26–26, proven from the programme's own ESPN
+    live trail final row (captured 02:06Z) and
+    Sportradar's match page (Winner Binghamton
+    60–59, split 26–26 / 33–34), agreeing
+    exactly including the half-time split, which
+    the half-time file also reads 26–26. Banked
+    finals now 9 of 29 in the grading prep file
+    (capture_health_audit_0210Z). NOT banked,
+    honestly: S51-14 (North Florida 65, South
+    Dakota 74, 0:33 left) and S51-15 (Elon 72,
+    James Madison 67, overtime 1:38 left) were
+    still live at every pass this run — a live
+    score is never banked; they bank on the
+    next run's passes once final. Capture audit
+    from the arms' own files: live trail ALIVE
+    (2,714+ rows; this run's passes at 01:58Z,
+    02:01Z and 02:06Z each wrote rows, and
+    S51-16's final landed in the trail this
+    run); half-time arm ALIVE (15 rows, incl.
+    S51-23 Arkansas State 46–28 and S51-24
+    Howard 35–30 at their breaks; one duplicate
+    S51-23 row — two captures 3 seconds apart,
+    identical scores, harmless and named);
+    closing-price watcher receipts current to
+    01:58:41Z on the 03:00Z games (S51-25,
+    S51-29) on its 15-minute cadence. Residual,
+    unchanged: S51-29's team sheet still
+    NOT_CAPTURED (fixture not found on the
+    day's board; window to 02:35Z). Self-check
+    PASS 7/7 at 02:07Z. Isolation: ledger
+    byte-identical (656 rows); registry
+    untouched at 98 (moratorium); nothing
+    published by this run. Kind of act (§5 rule
+    19): NON-COURT (results banking + capture
+    audit). Next steps unchanged: bank the
+    remaining finals two-source as they land;
+    grade slip 51 once all 29 are final
+    (~05:45–06:00Z; fresh 48 → 77, GRADED
+    marker in the same act); build + lock
+    slip 52 Dec 4 with both capture arms AND
+    their backstops in the assembly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
