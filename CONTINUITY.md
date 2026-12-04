@@ -6,6 +6,39 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 78 — THE GHOST PASS ORDERING FIX IS
+LANDED: THE SEQUENTIAL-PASS MISS SHAPE
+(RUNS 75/76/77) IS CLOSED AT ITS ROOT:
+plain summary: the ghost pass runner ran
+its passes in schedule order — clock
+passes first, then t60 before t5 and
+closing — and each capture sweep takes
+minutes, so a fixture due its t5/closing
+look tipped during the earlier passes
+three times in two days (Alavés v
+Espanyol, Prairie View A&M v Jarvis
+Christian). The runner now executes due
+passes in urgency order — closing first,
+then t5, then t60, then the clock passes
+(lock, midday, opening, dayopen) — with
+the due SET proven unchanged by a bench
+(5 of 5 cases: same set as the pre-fix
+logic, new order on every mixed case).
+This run also shot the evening t60 pass
+under the new code: 3 new rows, all
+priced, for the 23:00Z US tips — census
+now 4 passes x 7 fixtures, 3 x 27. All
+three slip-52 capture arms are proven
+cycling from their own files (CLV watcher
+exit 0 at 22:01:52Z, 8 captured; in-window
+arm exit 0 at 21:59Z; live trail 4,172
+rows, latest 22:01Z); no seventh restart
+(boot still 20:36Z). Self-check PASS 7
+of 7 at 16:03 Calgary; ledger
+byte-identical (685 rows, dc0c0c42…).
+The fresh forward count stays 77 — slip
+52 grades tonight. Full record: §8
+item 90. Prior stamp: improvement loop
 run 77 — THE MACHINE RESTARTED A SIXTH TIME
 AND THE BACKSTOPS — NOT THE OVERSEER —
 BROUGHT EVERY SLIP-52 CAPTURE ARM BACK:
@@ -9375,6 +9408,88 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     83's hockey hypothesis on its 4 hockey
     games in the same act; then remove both
     backstop jobs.
+
+90. **IMPROVEMENT LOOP RUN 78 — GHOST PASS
+    ORDERING FIX LANDED (THE SEQUENTIAL-PASS
+    MISS SHAPE CLOSED); EVENING T60 PASS
+    SHOT UNDER THE NEW CODE.** Plain
+    summary: runs 75, 76 and 77 each named
+    the same miss shape — a fixture due its
+    t5 or closing ghost look tipped while
+    the runner's earlier sequential passes
+    were still sweeping, so its last
+    pre-tip look stayed its t60 pass. The
+    cause was in ghost_pass_runner.py:
+    due_passes returned clock passes first
+    and the windowed passes in t60, t5,
+    closing order, and main() executed them
+    in that order. FIX: a PASS_PRIORITY
+    table (closing 0, t5 1, t60 2, lock 3,
+    midday 4, opening 5, dayopen 6) and
+    due_passes now sorts its result by it —
+    the pass whose window closes soonest
+    runs first; the due SET is untouched.
+    Mechanism written before testing
+    (urgency ordering; clock windows are
+    hours wide, windowed windows close at
+    the tip). BENCH (hidden_files/
+    ghost_pass_order_bench_2026-12-04.py):
+    5 of 5 cases PASS — the new due set
+    equals the pre-fix logic's set on every
+    case (mixed lock+t5+closing+t60,
+    midday+t60, t5/closing overlap, nothing
+    due, dayopen+opening), and the new
+    order is closing < t5 < t60 < clock on
+    every mixed case; the pre-fix order on
+    the mixed case was lock, t60, t5,
+    closing — the miss shape itself. LIVE
+    USE: dry run at 15:58 Calgary showed
+    DUE t60 (3 fixtures tipping 23:00Z);
+    the real run at 16:01 Calgary wrote 3
+    new t60 rows, all 3 priced (2 with the
+    sharp pair) — census 4 passes x 7
+    fixtures, 3 x 27 (was 4 x 4, 3 x 30).
+    Live proof of the ORDERING itself
+    awaits the first mixed windowed moment
+    (the t5/closing passes for these US
+    tips, due ~22:55Z onward tonight) —
+    graded then, not claimed now.
+    PROVING BOARD FIRST: ledger 685 rows,
+    sha256 dc0c0c42…, fresh = 77 exactly
+    (slips 49–51), all already scored
+    (board 2026-12-04T01:13 Calgary); slip
+    52 in play, not graded — no harness
+    re-run due, no kill/promotion change.
+    FORWARD-1 stands 38-39, +6.61% on 77
+    priced — above the +5.16% first-double
+    line, still NO new baseline (77 < the
+    baseline proof's 92). ARMS FROM OWN
+    FILES: no seventh restart (boot still
+    2026-12-04 20:36Z); CLV arm pid 2191,
+    watcher exit 0 at 22:01:52Z (8
+    captured, the pre-tip US slate);
+    in-window arm pid 2227, halftime exit 0
+    at 21:59:14Z (one named residual on
+    that cycle: S52-18 Dallas v San Antonio
+    matched no ESPN event — the lookup's
+    honest miss, not a dead arm); live
+    trail pid 2229, 4,172 rows, latest
+    22:01Z on its 2-minute cycle. Site
+    fresh via the bridge (status file
+    21:59Z). Self-check PASS 7/7 at 16:03
+    Calgary. Ledger byte-identical;
+    candidates.json untouched, registry
+    98, moratorium in force. Nothing
+    published by this run (bridge's job).
+    Kind of act (§5 rule 19): NON-COURT
+    (capture plumbing fix + ghost pass).
+    NEXT: t5/closing passes for the US
+    tips as due tonight (the ordering
+    fix's live proof); grade slip 52
+    tonight (77 → 96) and grade item 83's
+    hockey hypothesis on its 4 hockey
+    games in the same act; then remove
+    both slip-52 backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
