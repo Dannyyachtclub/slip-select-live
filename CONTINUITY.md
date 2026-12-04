@@ -5,31 +5,47 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (KING-BUST RULE
-LANDED — §5 RULE 21: plain summary: the user
-approved the king-bust rule on the voice call
-("Yes implement all", 2026-12-04 ~12:37 AM
-Calgary). A king whose $100 proving wallet
-stands at zero or below is bust: the wallet
-freezes at that balance forever (never
-refilled, never reset), the king loses its
-seat at the leaders table, its picks stop
-feeding the desk's bets and the Bet of the
-Day, and its record keeps updating in the
-shadows, marked BUST. On the first board
-under the rule the Quantum king is bust at
-−$33.79 and the Vanguard king is bust at
-−$22.74 (its seat held by Bet against
-Vanguard); Selector stays alive at $0.74.
-The state is computed from the wallets by
-the harness, the follow-along feed and the
-desk's draw desk now exclude bust kings,
-and the site shows BUST with the frozen
-balance on the leaders board, the full
-leaderboard and both king cards — verified
-by a real render and a 7-of-7 self-check,
-with every graded record unchanged. Full
-record: §8 item 68. Prior stamp: LOOK-7 SITE FACELIFT —
+Last updated: 2026-12-04 (improvement loop run 62 —
+SLIP 52 LOCKED FOR DEC 4, AND THE GRADED-WINNER
+DISCOVERY THAT EVERY NEW SLIP DEPENDS ON IS
+REPAIRED: plain summary: today's slip could not
+even be built this morning — the slip builder
+died because the graded slips 49, 50 and 51
+carried their GRADED markers but no
+machine-readable winner rows, and the board
+tool that reads those winners never looked in
+the hockey files at all. Both breaks are fixed
+from the proven record (the winners written
+into the three trackers match the ledger on
+all 77 games; the board tool now reads the
+hockey partition too), the fresh draft came
+back with 19 priced games, and slip 52 is
+LOCKED at 07:05:17Z, ten hours before its
+first tip: lock gate and existence gate pass,
+totals freeze 7 of 7, totals carry 15 of 15,
+self-check 7 of 7. Two honest namings ride on
+the slip: the desk's quality floor returned
+TWO chosen bets, not three (no bet was
+invented to fill the slot; the only
+different-mechanism alternative, the S52-02
+draw, was suppressed by the new king-bust
+rule), so the chosen-bets gate fails by name
+on CHOSEN_COUNT_52 alone — and the builder's
+hardcoded chosen total (75 no matter what)
+was fixed to 25 times the chosen count, in
+the builder and on this slip. Slip 52 grades
+tonight and takes the fresh count 77 → 96.
+Full record: §8 item 69. Prior stamp: KING-BUST RULE
+LANDED — §5 RULE 21 (user-approved, "Yes
+implement all", 2026-12-04 ~12:37 AM Calgary):
+a king whose $100 proving wallet stands at
+zero or below is bust — wallet frozen forever,
+seat lost, picks stop feeding the desk and
+the Bet of the Day, record keeps updating in
+the shadows marked BUST; Quantum bust at
+−$33.79, Vanguard bust at −$22.74 (seat held
+by Bet against Vanguard), Selector alive at
+$0.74. Full record: §8 item 68. Prior stamp: LOOK-7 SITE FACELIFT —
 LEADERS FIRST, BET OF THE DAY, THE OLD WALLET
 DEMOTED: plain summary: the user ordered a
 big facelift on a voice call — the leaders
@@ -7131,6 +7147,128 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     Next: slip 52's lock — the first slip
     built with the king-bust gate in the
     desk's path.
+69. **SLIP 52 LOCKED FOR DEC 4 + THE
+    GRADED-WINNER DISCOVERY REPAIRED
+    (improvement loop run 62, 2026-12-04).**
+    The run opened with the §1b check: the
+    board already carries the 77 fresh games
+    (slip 51 graded, run 61), the site is
+    fresh (status generated 2026-12-04T00:46Z,
+    77 games), and the full self-check passes
+    7 of 7 — run 61's standing publish-lag
+    item is CLOSED. The highest-leverage act
+    was slip 52 (run 61's candidate 1), and
+    its fresh build exposed a blocker first.
+    (a) THE BLOCKER: auto_slip's fresh build
+    for Dec 4 died FATAL — "S49-01 has no
+    graded winner in tracking_slip49_dec1.md".
+    Root cause, proven from the files: the
+    Elo walk inside the builder reads graded
+    winners through forward_leaderboard.
+    discover_slips, which parses winner rows
+    out of the slips' trackers. Slips 49, 50
+    and 51 all carry GRADED markers (restored
+    2026-12-03, run 47) but NO winner rows in
+    any parseable form — before the marker
+    restoration the discovery skipped them as
+    not-graded, so the break slept until the
+    first build after it. A second, older
+    break sat in the same function: it loaded
+    only slip<N>.json + slip<N>_soccer.json,
+    so a graded slip's hockey games (slip 50:
+    3, slip 51: 12) were silently absent from
+    every board built on this discovery — the
+    same partition-map defect class runs
+    49/50 fixed for the capture tools.
+    (b) THE REPAIR: winner tables were
+    appended to the three trackers,
+    transcribed from each slip's proven
+    grading record (data_core/proving/
+    validation/results_slip{49,50,51}.json)
+    and verified game-by-game against
+    ledger_games.csv BEFORE writing — 77 of
+    77 agree, and a repair note stands on
+    each tracker saying exactly that; no
+    winner was invented or changed.
+    discover_slips now loads the hockey
+    partition in canonical order (main,
+    soccer, hockey). After the repair the
+    discovery returns every graded slip
+    31–51 (slip 40 honestly pending LOCKED),
+    with slips 49/50/51 at 8/40/29 rows and
+    zero winner mismatches against the
+    ledger. (c) THE BUILD + LOCK: the fresh
+    auto_slip build for 2026-12-04 selected
+    19 priced games (basketball 8, soccer 7,
+    hockey 4; the Dec-3 draft's 9 stale games
+    superseded), Selector replication exact
+    on the 608 baseline, all three partition
+    gates content-PASS, and the king-bust
+    gate fired correctly in the desk's path:
+    the draw desk's S52-02 fire (4 of 5 kings)
+    was suppressed — only 3 living-king votes
+    — and the suppression is stamped on the
+    bet layer. Slip 52 was LOCKED by the
+    overseer at 2026-12-04T07:05:17Z, ~10
+    hours before the first tip (17:00Z):
+    lock gate PASS on all three partitions,
+    existence gate PASS, freeze assembly run
+    (soccer assembled via a staging dir and
+    merged back, as on slip 51 — its reveal
+    and venue blocks NOT_CAPTURED with
+    reasons; reveal/venue gates
+    FLAGGED-reasoned, path gate FLAGGED
+    LOW_COVERAGE, no FAIL), totals freeze
+    PASS 7 of 7 soccer, totals carry PASS 15
+    of 15, tracker written with STATUS:
+    LOCKED, slip_state registered (locked 1),
+    grading-latency gate PASS (slip 52
+    pending, deadline tonight), self-check
+    PASS 7 of 7. Pre-mortem on the slip:
+    worst −$95.00, likely −$4.45, best
+    +$214.31 at flat $5; concentration named
+    (king-stack card family 63.2%).
+    (d) TWO HONEST NAMINGS. First, the chosen
+    layer: the builder's quality floor
+    returned TWO chosen bets (S52-12 Atlanta
+    Hawks @ 1.9901 grand pick; S52-10 Brown
+    Bears @ 2.2 named gap), not the rule's
+    three — and both share the named-gap
+    mechanism, with no §1 swap available
+    because the only different-mechanism
+    alternative was the king-bust-suppressed
+    draw. No bet was invented to fill the
+    third slot. The chosen-bets gate
+    therefore FAILS by name on exactly one
+    item, CHOSEN_COUNT_52 (its self-test
+    still passes 32 of 32) — a standing named
+    failure, not hidden: either the
+    exactly-3 rule or the quality floor needs
+    a ruling, and both are the user's
+    2026-11-19 rulings, so the overseer does
+    not rewrite either alone. Second, the
+    total: the builder hardcoded
+    total_real_called_m at 75 (exactly-3
+    assumed); it is now 25 × the chosen
+    count in build_slip50.compute_betlayer,
+    and slip 52's locked layer was corrected
+    75 → 50 with the correction stamped on
+    the bet layer, in slip_state and on the
+    tracker — CHOSEN_TOTAL_MISMATCH_52
+    cleared, no bet changed. Isolation: the
+    ledger is byte-identical (685 rows,
+    sha256 dc0c0c42…); the registry is
+    untouched at 98 (moratorium); nothing
+    was published by this run. Kind of act
+    (§5 rule 19): NON-COURT (discovery repair
+    + intake/lock). Next: build slip 52's
+    grading intake + follow-along before the
+    first tip, capture its NBA news, and arm
+    its CLV watcher + in-window capture arms
+    with their backstops (the slip-51 pattern,
+    arms launched detached); remove the
+    finished slip-51 backstop jobs; grade
+    slip 52 tonight (fresh 77 → 96).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
