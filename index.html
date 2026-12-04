@@ -47,7 +47,22 @@
      panel shows what the system is gathering, the latest wins
      get a strip of their own, and the old settled wallet
      ($51.29) is demoted to one small line low on the page.
-     Build stamp: LOOK-7. -->
+     Build stamp: LOOK-7.
+     LOOK-8 "THE COCKPIT" (2026-12-04): the full facelift the user
+     ordered after LOOK-7 — "everything seems really scrolly, no
+     banners, no live movement, not clear which strategy picked
+     which bet." Home is now a cockpit, not a scroll of cards: a
+     slim sticky strip (health light, next game countdown, the
+     day's state, a ticking updated clock), the day's bets as the
+     hero with a named picker chip per strategy (each chip carries
+     that strategy's own profit line), an animated leaders race
+     with real wallet curves drawn from graded receipts, and a
+     live strip that only moves when a game is actually in play.
+     Every tab gets a banner header saying the one job it does.
+     Leaders gains the head-to-head panel: each strategy beside
+     its exact opposite (the shadow twins) when that board lands.
+     Same data, same numbers — reorganized, not rewritten.
+     Build stamp: LOOK-8. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -777,6 +792,60 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 .sys-tile{background:var(--inset);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px}
 .sys-v{font-size:1.3rem;font-weight:900}
 .sys-l{color:var(--mut);font-size:.8rem;margin-top:2px}
+/* ================= LOOK-8 "THE COCKPIT" (2026-12-04) =================
+   The sticky strip, tab banners, the leaders race with real
+   wallet curves, hero tickets with named picker chips, and the
+   head-to-head twin duels. Motion law holds: bars animate only
+   when the number behind them changed since the last render,
+   and the live pulse only exists while a game is in play.
+   No fixed widths over 390px — everything flexes or grids. */
+#cockpit{position:sticky;top:0;z-index:60;background:rgba(3,10,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -14px;padding:8px 14px}
+.ck-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.86rem}
+.ck-health{display:flex;align-items:center;gap:7px;font-weight:800}
+.ck-dot{width:11px;height:11px;border-radius:50%;background:var(--pos);flex:0 0 auto}
+.ck-dot.bad{background:#ff5470}
+.ck-dot.ok{animation:livepulse 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ck-dot.ok{animation:none}}
+.ck-item{color:var(--mut)}
+.ck-item b{color:var(--ink);font-weight:800}
+.ck-clock{margin-left:auto;color:var(--mut);font-size:.8rem}
+.ck-clock b{color:var(--ink)}
+.ck-stamp{font-size:.72rem;font-weight:800;letter-spacing:.05em;color:var(--gold-hi);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tabbanner{margin:18px 0 14px;padding:16px 16px 13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--card2),var(--card));position:relative;overflow:hidden}
+.tabbanner:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold-hi)}
+.tabbanner h2{margin:0;font-size:1.65rem;font-weight:900;letter-spacing:.01em}
+.tabbanner p{margin:5px 0 0;color:var(--mut);font-size:.95rem}
+.race{margin:6px 0 4px}
+.race-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-faint)}
+.race-row:last-child{border-bottom:none}
+.race-rank{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+.race-main{flex:1 1 auto;min-width:0}
+.race-name{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.race-sub{color:var(--mut);font-size:.82rem;margin-top:1px}
+.race-track{height:12px;border-radius:7px;background:var(--inset);border:1px solid var(--line-faint);margin-top:6px;position:relative;overflow:hidden}
+.race-fill{position:absolute;top:0;bottom:0;left:0;background:var(--pos);border-radius:7px;transition:width .9s ease}
+.race-fill.neg{left:auto;right:0;background:#ff5470}
+.race-fill.noanim{transition:none}
+.race-pv{flex:0 0 auto;text-align:right}
+.race-pv .v{font-size:1.25rem;font-weight:900;line-height:1.05}
+.race-pv .s{color:var(--mut);font-size:.74rem;max-width:150px}
+.spark{flex:0 0 auto}
+.picker-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pchip{display:inline-flex;flex-direction:column;gap:0;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:.82rem;line-height:1.3}
+.pchip b{font-size:.88rem}
+.pchip span{color:var(--mut);font-size:.76rem}
+.tk-first{border:2px solid var(--gold-hi)}
+.tk-first .bbt-teams{font-size:1.22rem}
+.tk-first .bbt-pick{font-size:1.6rem}
+.tk-live{border-color:#3ddc97}
+.livedot2{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc97;animation:livepulse 1.8s ease-in-out infinite;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){.livedot2{animation:none}}
+.duel{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.duel-side{flex:1 1 0;min-width:0;background:var(--inset);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px}
+.duel-side.win{border-color:var(--pos)}
+.duel-vs{flex:0 0 auto;align-self:center;font-weight:900;color:var(--gold-hi);font-size:.85rem}
+.duel-name{font-weight:800;font-size:.95rem}
+.duel-line{font-size:.85rem;margin-top:2px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -801,6 +870,7 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 </div>
 
 <main class="wrap" id="app">
+  <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
   <footer><img class="emblem-foot" src="art/emblem.png" alt="" aria-hidden="true"><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.</footer>
 </main>
@@ -921,7 +991,7 @@ function provingHTML(){
   if(PB.false_leaders&&typeof PB.false_leaders.expected_by_luck==="number"){
     h+='<div class="card" style="margin-bottom:14px"><b>How many of these leaders are just lucky?</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">With '+num(PB.false_leaders.active_betting_candidates)+' ideas betting so far, about <b>'+num(PB.false_leaders.expected_by_luck)+'</b> would show a profit by pure luck — and '+num(PB.false_leaders.showing_profit)+' are showing one. A profit alone is not proof; that is why this page ranks by the careful score below.</p></div>';
   }
-  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+betThePriceHTML(PB)+honestyPackHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
+  h+=familyTreeHTML(PB)+kingsBySportHTML(PB)+selectionLabHTML(PB)+graduatesHTML(PB)+priceLayerHTML(PB)+portfolioHTML(PB)+recordHTML(PB)+capturesHTML(PB)+doorHTML(PB)+everyMarketHTML(PB)+ghostCourtHTML(PB)+mirrorHTML(PB)+volumeMachineHTML(PB)+betThePriceHTML(PB)+honestyPackHTML(PB)+shadowTwinsHTML(PB)+seasonHTML(PB)+machineHTML(PB)+ourPricesHTML(PB);
   h+='<div class="cc-grid">';
   /* Round-5 #1: rank by the careful (shrunk) score — a small
      sample is pulled toward zero, so one lucky game cannot top
@@ -1615,7 +1685,7 @@ function statusLineHTML(){
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
       :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span> · this page checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 3 · LOOK-7 · King bust rule added Dec 4</span>'
+    +'<span class="buildstamp">New look · Dec 4 · LOOK-8 — The Cockpit · Shadow twins added Dec 4</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
@@ -3976,6 +4046,60 @@ function honestyPackHTML(PB){
   }
   return h+'</div>';
 }
+/* ---------- round-32: shadow twins (Proving) ----------
+   Every strategy's exact opposite, scored on the same new
+   games from the same frozen pick lists — the twin board the
+   harness computes (PB.shadow_twins). Twins beside their
+   originals, best twin first. Measurement only: no twin is
+   registered or bet; the ones worth betting join the list
+   for December 17, when new testers may be added again.
+   A draw pick has no single opposite, so the twin sits that
+   game out — the line under a twin says so when it happened. */
+function shadowTwinsHTML(PB){
+  const st=(PB&&PB.shadow_twins)||null;
+  if(!st||!st.twins) return "";
+  const per100=(v)=>((v>=0?"+$":"-$")+Math.abs(v).toFixed(2)+" for every $100 bet");
+  const twins=st.twins.filter(function(t){ return t.twin; });
+  let h='<div class="card" style="margin-bottom:14px"><b>Shadow twins — the opposite of every strategy</b>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">For every strategy we also score its shadow twin: the exact opposite bet, at the real recorded prices, on the same '+num(st.fresh_games||0)+' new games. Some strategies are so reliably wrong that their opposite is a winning strategy — that is how betting against Vanguard became our best line. Twins are measured, never bet: the ones worth betting join the list for December 17, when new testers may be added again.</p>';
+  const flips=twins.filter(function(t){ return t.flip_candidate; });
+  if(flips.length){
+    h+='<p style="font-size:.95rem;margin:10px 0 0"><b>The flips — the original loses, its opposite wins:</b></p>';
+    const bits=flips.slice(0,8).map(function(t){
+      const tw=t.twin, o=t.original;
+      return '<b style="color:var(--ink)">Opposite of '+esc(plainName(t.id))+'</b> — won '+num(tw.W)+'–'+num(tw.L)+' of '+num(tw.priced)+' bets, '+per100(tw.roi_pct||0)+' (made '+usd(tw.pnl_usd)+' in total), while the original made '+per100(o.roi_pct||0)
+        +(tw.no_bet_draw_picks?' · the twin sat out '+num(tw.no_bet_draw_picks)+' games where the original picked a draw — a draw has no single opposite':'')
+        +' <span class="pbadge warn">NOT PROVEN YET</span>';
+    });
+    h+='<p class="mut" style="font-size:.9rem;margin:4px 0 0">'+bits.join('<br>')+'</p>';
+    if(flips.length>8) h+='<p class="mut" style="font-size:.85rem;margin:4px 0 0">…and '+num(flips.length-8)+' more flips further down the board.</p>';
+  }
+  const bl=st.both_lose_families||[];
+  if(bl.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Both directions lose:</b> '+bl.map(function(id){ return esc(plainName(id)); }).join(', ')+' — the strategy loses and its opposite loses too, so there is no signal either way; the book\u2019s built-in cut eats both sides. These families are flagged for a burial review.</p>';
+  }
+  const kf=st.king_abdication_flags||[];
+  if(kf.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">King warning flag:</b> '+kf.map(function(f){ return 'the '+esc(f.court||"")+' king\u2019s opposite leads it by '+num(f.gap_points)+' points over '+num(f.priced)+' priced games'; }).join('; ')+'. A flag is only an early warning — no king loses its seat over a flag; the wallet rule decides that.</p>';
+  }
+  const res=((st.graveyard_inversion_audit||{}).resurrection_candidates)||[];
+  if(res.length){
+    const rbits=res.map(function(r){
+      let s='<b style="color:var(--ink)">Opposite of '+esc(plainName(r.id))+'</b> made '+per100(r.twin.roi_pct||0)+' on '+num(r.twin.priced)+' bets before the original was buried';
+      if(r.id==="coinflip-ctrl"||r.id==="weighted-coin") s+=' — but a coin flip\u2019s opposite is the same coin read the other way, so that is the luck line talking, not an idea to bring back; it sets the bar a real flip has to beat';
+      return s;
+    });
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">From the graveyard:</b> '+rbits.join('. ')+'. A winning opposite here is a name for the December 17 list, never proof — its games are the ones that buried the original.</p>';
+  }
+  const ni=st.not_invertible||[];
+  if(ni.length){
+    h+='<p class="mut" style="font-size:.9rem;margin:10px 0 0"><b style="color:var(--ink)">Can\u2019t be flipped:</b> '+num(ni.length)+' strategies ('+ni.map(function(e){ return esc(plainName(e.id)); }).join(', ')+') don\u2019t make single picks at recorded prices — their bets are sized stakes, bundles across markets, season-long positions, player props, or first-half lines that were never recorded — so there is no honest opposite to score. Nothing is invented for them.</p>';
+  }
+  if(st.reconciliation){
+    h+='<p class="mut" style="font-size:.85rem;margin:10px 0 0">Checked against the one twin that already exists as a real strategy: the computed opposite of the Vanguard king matches Bet against Vanguard exactly ('+num(st.reconciliation.twin_record.W)+' won – '+num(st.reconciliation.twin_record.L)+' lost, '+per100(st.reconciliation.twin_record.roi_pct||0)+').</p>';
+  }
+  return h+'</div>';
+}
 /* ---------- round-19: the ghost court (Proving) ----------
    The practice league gets its own court: the five kings,
    one generation of new ideas per court, and four ideas
@@ -4326,9 +4450,250 @@ function showTab(name){
   if(name==="overview") ccCountUps();
 }
 
+/* ---------- LOOK-8 "THE COCKPIT" ----------
+   The strip, the banners, the race, the hero tickets and the
+   head-to-head twins. Everything here reads the same status
+   file as the rest of the page — no new numbers, only a new
+   arrangement. Motion law: race bars animate only when the
+   profit behind them changed since the last render (the last
+   value per strategy is remembered in CK_LASTROI), and the
+   live pulse exists only while a game is actually in play. */
+const CK_BANNERS={
+  overview:["The Cockpit","Are we winning, is everything OK, and what should you place next — in that order."],
+  today:["Today\u2019s Slip","Every game on the card, who picked what, and when it starts."],
+  leaderboard:["Leaders","Every strategy ranked by profit on new games — plus the head-to-head races."],
+  kings:["The Kings","Our five picking systems, and the state of their wallets."],
+  compare:["Kings Side by Side","The five pickers on one page."],
+  slate:["Today\u2019s Games — Live","Every game on the card, with scores as they land."],
+  proving:["The Proving Ground","Strategies earning their place on new games. Nothing counts until it wins on games it has never seen."],
+  sports:["Sports","One system, every sport."],
+  vault:["The Vault","Games saved back as a fair exam — opened once, graded honestly."],
+  graveyard:["The Record","The settled desk record, and the ideas that failed their test and were retired."],
+  corrections:["Corrections","What we got wrong, and how it was fixed."],
+  slips:["Slips","Every day\u2019s card, past and present."],
+  bets:["Bets","Every pick we called, and how it did."],
+  activity:["Activity","What the desk did lately."],
+  history:["History","The first count, kept for the record."],
+  more:["Everything","Every section on the desk, one tap away."]
+};
+function tabBanner(name){
+  const b=CK_BANNERS[name]; if(!b) return "";
+  return '<div class="tabbanner"><h2>'+esc(b[0])+'</h2><p>'+esc(b[1])+'</p></div>';
+}
+function ckHeroSlip(){ return (S&&S.hero&&(S.slips||[]).find(function(x){ return x.number===S.hero.slip; }))||null; }
+function ckLiveGames(){
+  const sl=ckHeroSlip(); if(!sl||!sl.games_list) return [];
+  return sl.games_list.filter(function(g){ return g.live&&g.live.state==="in"&&typeof g.live.home_score==="number"; });
+}
+function ckStripHTML(){
+  if(!S) return "";
+  const ok=!!(S.self_check&&S.self_check.ok);
+  const genAgeH=(Date.now()-new Date(S.generated_at||"").getTime())/3600000;
+  const paused=isFinite(genAgeH)&&genAgeH>48;
+  let health;
+  if(paused) health='<span class="ck-dot bad"></span> System paused — no updates for over 2 days';
+  else if(ok) health='<span class="ck-dot ok"></span> All checks pass';
+  else health='<span class="ck-dot bad"></span> A check failed — the numbers are paused while we fix it';
+  const sl=ckHeroSlip();
+  const live=ckLiveGames();
+  let nextBit="";
+  if(live.length){
+    const g=live[0];
+    nextBit='<span class="ck-item"><span class="livedot2"></span> <b>Live now:</b> '+esc(g.game||"")+' — '+num(g.live.home_score)+'\u2013'+num(g.live.away_score)+'</span>';
+  }else if(sl&&sl.games_list&&sl.games_list.length){
+    const now=Date.now();
+    const fut=sl.games_list.filter(function(g){ return g.tip_at&&new Date(g.tip_at).getTime()>now; }).sort(function(a,b){ return String(a.tip_at).localeCompare(String(b.tip_at)); });
+    if(fut.length){
+      const g=fut[0];
+      nextBit='<span class="ck-item"><b>Next game:</b> '+esc(g.game||"")+' · starts '+esc(ccTime(g.tip_at))+' Calgary · <span class="cd" data-tip="'+esc(g.tip_at)+'">'+esc(cdText(g.tip_at))+'</span></span>';
+    }else{
+      nextBit='<span class="ck-item"><b>Slip #'+num(sl.number)+' is finished</b> — every game on the card has started</span>';
+    }
+  }
+  let dayBit="";
+  if(sl){
+    const total=(sl.games_list||[]).length;
+    dayBit='<span class="ck-item"><b>Slip #'+num(sl.number)+'</b> · '+num(total)+' games · '+esc(sl.status==="GRADED"?"all graded":String(sl.status||"").toLowerCase())+'</span>';
+  }
+  const upd=new Date(S.generated_at||"");
+  const updTxt=isNaN(upd)?"\u2014":upd.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",timeZone:"America/Edmonton"});
+  return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
+    +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
+    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4</span></div>';
+}
+/* A leader's wallet curve, drawn from its own graded receipts —
+   the $100 start, then the balance after every graded game, in
+   the order the games were graded. Real points only: a strategy
+   with fewer than two graded games gets no curve. */
+function sparkSVG(cand){
+  const rec=(cand&&cand.receipts)||[];
+  if(rec.length<2) return "";
+  let bal=100; const pts=[100];
+  for(const r of rec){ if(typeof r.pnl_m==="number"){ bal+=r.pnl_m*0.2; pts.push(Math.round(bal*100)/100); } }
+  if(pts.length<2) return "";
+  let P=pts;
+  if(P.length>40){ const step=(P.length-1)/39; P=[]; for(let i=0;i<40;i++) P.push(pts[Math.round(i*step)]); }
+  const all=P.concat([100]);
+  const min=Math.min.apply(null,all), max=Math.max.apply(null,all);
+  const span=(max-min)||1, W=96, H=28, pad=2;
+  const xy=P.map(function(v,i){ const x=(i/(P.length-1))*W; const y=H-pad-((v-min)/span)*(H-2*pad); return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
+  const up=pts[pts.length-1]>=100;
+  const y100=H-pad-((100-min)/span)*(H-2*pad);
+  return '<svg class="spark" width="96" height="28" viewBox="0 0 96 28" aria-hidden="true"><line x1="0" y1="'+y100.toFixed(1)+'" x2="96" y2="'+y100.toFixed(1)+'" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="'+xy+'" fill="none" stroke="'+(up?"var(--pos)":"#ff5470")+'" stroke-width="2"/></svg>';
+}
+const CK_LASTROI={};
+function raceHTML(limit){
+  const L=leaderRows();
+  const rows=L.rows.filter(function(r){ return !r.bust; }).slice(0,limit||5);
+  if(!rows.length) return "";
+  const cand={}; for(const c of ((S.proving||{}).candidates||[])) cand[c.id]=c;
+  const maxPos=Math.max(1,...rows.map(function(r){ return r.roi||0; }));
+  const maxNeg=Math.max(1,...rows.map(function(r){ return -(r.roi||0); }));
+  let h='<h2 class="sec">The leaders race</h2><p class="sec-sub">The top strategies, racing on profit from new games. The bar is the profit; the little curve beside each name is that wallet\u2019s real path — its balance after every graded game, from the $100 start, drawn from graded results only. A red bar runs the other way: that strategy is losing.</p><div class="race">';
+  rows.forEach(function(r,i){
+    const roi=r.roi||0;
+    const w=roi>=0?Math.max(3,Math.round(roi/maxPos*100)):Math.max(3,Math.round(-roi/maxNeg*100));
+    const changed=CK_LASTROI[r.id]!==roi; CK_LASTROI[r.id]=roi;
+    h+='<div class="race-row"><div class="race-rank">'+num(i+1)+'</div><div class="race-main">'
+      +'<div class="race-name">'+esc(r.name)+(cand[r.id]?sparkSVG(cand[r.id]):"")+'</div>'
+      +'<div class="race-sub"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> \u00b7 '+num(r.priced)+' bets \u00b7 '+(r.every?'<b>plays every game</b>':('<b>picks its spots</b> — '+num(r.priced)+' of '+num(L.fresh)+' games'))+(r.priced>=100?' \u00b7 <b>proven</b>':' \u00b7 not proven yet')+'</div>'
+      +'<div class="race-track"><div class="race-fill'+(roi<0?" neg":"")+(changed?"":" noanim")+'" style="width:'+(changed?0:w)+'%" data-race-w="'+w+'"></div></div></div>'
+      +'<div class="race-pv"><div class="v num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</div><div class="s">'+esc(roiNote(roi))+'</div></div></div>';
+  });
+  return h+'</div>';
+}
+function raceAnimate(){
+  if(typeof requestAnimationFrame!=="function") return;
+  const fills=document.querySelectorAll(".race-fill[data-race-w]");
+  for(const f of fills){
+    const w=f.getAttribute("data-race-w");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.width=w+"%"; }); });
+  }
+}
+/* The hero: today's bets. Same merge and confidence rule as the
+   Bet of the Day block (CONTINUITY §8 item 67) — picks merged by
+   game and side, rated High / Medium / Speculative in words —
+   but every picker is a chip carrying that strategy's own
+   profit line, so whose word you are taking is never hidden.
+   A ticket whose game is in play shows the live score and
+   pulses; nothing else moves. */
+function ckTicketsHTML(){
+  const fa=S.follow_along||null;
+  if(!fa||!fa.strategies||!fa.strategies.length) return "";
+  const byId={}; for(const st of fa.strategies) byId[st.id]=st;
+  const cand={}; for(const c of ((S.proving||{}).candidates||[])) cand[c.id]=c;
+  const merged={}, order=[];
+  for(const st of fa.strategies){
+    for(const p of (st.picks||[])){
+      const key=(p.game_id||"")+"|"+(p.label||"");
+      if(!merged[key]){ merged[key]={game_id:p.game_id,label:p.label,price:p.price,fixture:p.fixture,tip_at:p.tip_at,sport:p.sport,league:p.league,pickers:[]}; order.push(key); }
+      if(merged[key].pickers.indexOf(st.id)<0) merged[key].pickers.push(st.id);
+    }
+  }
+  const picks=order.map(function(k){ return merged[k]; });
+  if(!picks.length) return "";
+  for(const pk of picks){
+    let maxPriced=0, maxCareful=null;
+    for(const id of pk.pickers){
+      const c=cand[id]; if(!c) continue;
+      const fr=c.forward_record||{};
+      if((fr.priced||0)>maxPriced) maxPriced=fr.priced||0;
+      if(typeof c.shrunk_roi_pct==="number"&&(maxCareful===null||c.shrunk_roi_pct>maxCareful)) maxCareful=c.shrunk_roi_pct;
+    }
+    pk.agree=pk.pickers.length; pk.maxPriced=maxPriced; pk.maxCareful=maxCareful;
+    pk.tier=(pk.agree>=3||(pk.agree>=2&&maxPriced>=40))?3:((pk.agree>=2||(maxPriced>=40&&(maxCareful||0)>10))?2:1);
+  }
+  picks.sort(function(a,b){ return (b.tier-a.tier)||(b.agree-a.agree)||String(a.tip_at||"").localeCompare(String(b.tip_at||"")); });
+  const sl=ckHeroSlip();
+  const gamesById={}; if(sl&&sl.games_list) for(const g of sl.games_list) gamesById[g.game_id]=g;
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
+  const isToday=(fa.date===today);
+  let h='<h2 class="sec">Today\u2019s bets — what the leaders recommend</h2>';
+  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+' \u00b7 today. '):('The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' \u00b7 '+esc(fa.date)):'')+'. '))
+    +'Only strategies in profit on new games make these picks. Every ticket names who picked it — and each picker\u2019s own profit line rides on its chip, so you can see exactly whose word you are taking. Copy-ready: game, start time, pick, price.</p>';
+  const top=picks.slice(0,6);
+  top.forEach(function(pk,i){ h+=ckTicketHTML(pk,i,byId,gamesById); });
+  if(picks.length>top.length) h+='<p class="sec-sub">Plus '+num(picks.length-top.length)+' more leader picks on this slip — every leader with its own picks is on the Today tab.</p>';
+  return h;
+}
+function ckTicketHTML(pk,i,byId,gamesById){
+  const conf=(pk.tier===3)?{w:"High",bars:3}:((pk.tier===2)?{w:"Medium",bars:2}:{w:"Speculative",bars:1});
+  let bars='<span class="conf" aria-hidden="true">';
+  for(let n=1;n<=3;n++) bars+='<i class="'+(conf.bars>=n?"on":"")+'"></i>';
+  bars+='</span>';
+  const g=gamesById[pk.game_id];
+  const isLive=!!(g&&g.live&&g.live.state==="in"&&typeof g.live.home_score==="number");
+  const chips=pk.pickers.map(function(id){
+    const st=byId[id]||{};
+    const line=(typeof st.roi_pct==="number")?(((st.roi_pct>0?"+":"")+st.roi_pct.toFixed(2)+"% \u00b7 "+roiNote(st.roi_pct))):"";
+    return '<span class="pchip"><b>'+esc(plainName(id))+'</b><span>'+esc(line)+' \u00b7 '+num(st.W||0)+'-'+num(st.L||0)+((st.priced||0)>=100?' \u00b7 proven':' \u00b7 not proven yet')+'</span></span>';
+  }).join("");
+  const why=((pk.agree>=2)?(num(pk.agree)+' of the leaders agree on this pick'):('one leader\u2019s pick'))
+    +' \u00b7 the most-tested backer has '+num(pk.maxPriced)+' bets behind it'
+    +(pk.maxCareful!=null?(' \u00b7 best careful score among them: '+esc(roiNote(pk.maxCareful))):"");
+  return '<article class="bbt-ticket'+(i===0?" tk-first":"")+(isLive?" tk-live":"")+'" style="animation-delay:'+(i*80)+'ms">'
+    +(i===0?'<div class="bod-top">\u2605 The day\u2019s #1 pick</div>':"")
+    +'<div>'+(pk.sport?('<span>'+sportChip(pk.sport)+'</span> '):"")+(pk.league?'<span class="mut" style="font-size:.8rem">'+esc(pk.league)+'</span>':"")
+    +' <span class="bod-when">'+(pk.tip_at?('Tips '+esc(ccTime(pk.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
+    +(pk.fixture?'<div class="bbt-teams">'+esc(pk.fixture)+'</div>':"")
+    +'<div class="bbt-pick">'+esc(pk.label||"")+' <span class="num">@ '+num(pk.price)+'</span></div>'
+    +(isLive?('<div style="margin-top:4px"><span class="livedot2"></span> <b>Live now</b>'+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
+    +'<div class="bod-conf"><span class="bod-confw">Confidence: '+conf.w+'</span> '+bars+'</div>'
+    +'<div class="picker-chips">'+chips+'</div>'
+    +'<div class="mut" style="font-size:.82rem;margin-top:6px">Why: '+esc(why)+'.</div>'
+    +'</article>';
+}
+/* Head to head: every strategy beside its exact opposite (the
+   shadow twins board). The board lands in the proving data as
+   shadow_twins; until it does, this panel says so plainly and
+   fills itself in on the first refresh that carries it. */
+function twinsHTML(){
+  const TW=(S&&S.proving&&S.proving.shadow_twins)||null;
+  let h='<h2 class="sec">Head to head — every strategy against its opposite</h2>';
+  if(!TW||!TW.twins||!TW.twins.length){
+    return h+'<div class="card"><b>The shadow twin board is being built.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">Every strategy is getting an exact opposite — a shadow that bets the other side of every pick, scored on the same new games. When that board lands, this panel fills itself in: the pairs where the opposite is winning are the strategies worth flipping. Nothing here is guessed in the meantime.</p></div>';
+  }
+  h+='<p class="sec-sub">Every strategy, beside the shadow that bets the exact opposite of it on the same new games. When the shadow is winning and the original is losing, the idea works better backwards — those pairs lead the list. Shadows are measurement only: none of them is bet, and a shadow worth betting has to register and earn its own record on new games.</p>';
+  const byId={}; for(const t of TW.twins) byId[t.id]=t;
+  const flips=(TW.flip_candidates||[]).map(function(id){ return byId[id]; }).filter(Boolean).slice(0,6);
+  const show=flips.length?flips:TW.twins.filter(function(t){ return t.twin; }).slice(0,6);
+  for(const t of show) h+=duelHTML(t);
+  if(TW.reconciliation){
+    h+='<p class="sec-sub">Honesty check: the worked-out opposite of the Vanguard king '+(TW.reconciliation.matches?'<b>matches</b>':'<b>does NOT match</b>')+' the registered Bet against Vanguard record ('+num((TW.reconciliation.registered_record||{}).W)+'-'+num((TW.reconciliation.registered_record||{}).L)+') — the one shadow that already exists as a real strategy, so the two must agree.</p>';
+  }
+  if(TW.king_flags&&TW.king_flags.length){
+    h+='<div class="card" style="border-color:#7a5a12"><b>Early warning on the kings:</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'+TW.king_flags.map(function(f){ return esc(plainName(f.id))+'\u2019s opposite leads it by '+num(f.gap_points)+' points over '+num(f.priced)+' bets'; }).join(' \u00b7 ')+'. A flag only — no seat or status changes on a flag.</p></div>';
+  }
+  if(TW.both_lose&&TW.both_lose.length){
+    h+='<p class="sec-sub">'+num(TW.both_lose.length)+' strategies lose <b>both ways</b> — the original and its opposite both lose money, which means the book\u2019s built-in cut, not the idea, is what beats them. Those families are flagged for a burial review.</p>';
+  }
+  if(TW.resurrection&&TW.resurrection.length){
+    h+='<h3 style="margin:18px 0 10px">Buried ideas whose opposite would have won</h3>'+TW.resurrection.slice(0,6).map(function(r){
+      return '<div class="card" style="margin-bottom:8px"><b>'+esc(plainName(r.id))+'</b><div class="mut" style="font-size:.9rem;margin-top:2px">The original was buried; its opposite went '+num(r.twin.W)+'-'+num(r.twin.L)+' ('+esc(roiNote(r.twin.roi_pct))+') on the same games. That is history, not proof — if it comes back, it registers fresh and earns its record on new games only.</div></div>';
+    }).join("");
+  }
+  return h;
+}
+function duelHTML(t){
+  const o=t.original||{}, w=t.twin||{};
+  const side=function(name,rec,tag){
+    const win=typeof rec.roi_pct==="number"&&rec.roi_pct>0;
+    return '<div class="duel-side'+(win?" win":"")+'"><div class="duel-name">'+esc(name)+'</div>'
+      +'<div class="duel-line"><b>'+num(rec.W||0)+' wins, '+num(rec.L||0)+' losses</b> \u00b7 '+num(rec.priced||0)+' bets</div>'
+      +'<div class="duel-line num '+cls(rec.roi_pct)+'"><b>'+(typeof rec.roi_pct==="number"?((rec.roi_pct>0?"+":"")+rec.roi_pct.toFixed(2)+"%"):"\u2014")+'</b></div>'
+      +'<div class="duel-line mut">'+esc(roiNote(rec.roi_pct))+'</div>'
+      +'<div class="duel-line"><span class="badge">'+esc(tag)+'</span></div></div>';
+  };
+  return '<div class="duel">'+side(plainName(t.id),o,"The strategy")
+    +'<div class="duel-vs">VS</div>'
+    +side("The opposite of "+plainName(t.id),w,"The shadow")+'</div>';
+}
+
 /* ---------- render ---------- */
 function render(){
   document.getElementById("updated").textContent="Updated "+when(S.generated_at);
+  const ckEl=document.getElementById("cockpit");
+  if(ckEl) ckEl.innerHTML=ckStripHTML();
   /* LOOK-5: the kings banner no longer leads the page. The banner
      is one persistent node: park it before the panes are rebuilt
      (an innerHTML rebuild would destroy it), fill it while parked,
@@ -4346,26 +4711,26 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+leadersBoardHTML()+betOfDayHTML()+latestWinsHTML()+systemAtWorkHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
-      +pane("leaderboard", leaderboardHTML())
-      +pane("today", todaySlipHTML())
-      +pane("kings", kings2HTML())
-      +pane("compare", compare2HTML())
-      +pane("slips", slips2HTML())
-      +pane("bets", bets2HTML()+activityHTML())
-      +pane("history", historyHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("corrections", correctionsHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tucked2HTML());
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
+      +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
+      +pane("kings", tabBanner("kings")+kings2HTML())
+      +pane("compare", tabBanner("compare")+compare2HTML())
+      +pane("slips", tabBanner("slips")+slips2HTML())
+      +pane("bets", tabBanner("bets")+bets2HTML()+activityHTML())
+      +pane("history", tabBanner("history")+historyHTML())
+      +pane("slate", tabBanner("slate")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+leadersBoardHTML()+betOfDayHTML()+latestWinsHTML()+systemAtWorkHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
-      +pane("leaderboard", leaderboardHTML())
-      +pane("today", todaySlipHTML())
-      +pane("kings", kingsHTML())
-      +pane("compare", compareHTML())
-      +pane("slips", slipsHTML())
-      +pane("bets", betsHTML()+activityHTML())
-      +pane("slate", slateHTML())+pane("proving", provingHTML())+pane("sports", sportsHTML())+pane("vault", vaultHTML())+pane("graveyard", graveyardHTML())+pane("corrections", correctionsHTML())+pane("activity", activityHTML())+pane("more", moreIndexHTML()+tuckedHTML());
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
+      +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
+      +pane("kings", tabBanner("kings")+kingsHTML())
+      +pane("compare", tabBanner("compare")+compareHTML())
+      +pane("slips", tabBanner("slips")+slipsHTML())
+      +pane("bets", tabBanner("bets")+betsHTML()+activityHTML())
+      +pane("slate", tabBanner("slate")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
   }
   if(bn){
     const ov=document.querySelector('.tabpane[data-pane="overview"]');
@@ -4382,6 +4747,7 @@ function render(){
   ccCountUps();
   tickerStart();
   countdownStart();
+  raceAnimate();
 }
 
 /* ---------- loader: same contract as before — fetch status.json, re-check every 60s ---------- */

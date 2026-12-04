@@ -5,7 +5,61 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 62 —
+Last updated: 2026-12-04 (LOOK-8 SITE FACELIFT —
+"THE COCKPIT" (user-ordered ~1:10 AM Calgary):
+the user found LOOK-7 still one long scroll of
+cards — no banners, no live movement, and not
+clear which strategy picked which bet or which
+top-profit strategies recommend what. Home is
+now a cockpit: a sticky strip (health light,
+next-game countdown, the day's state, a ticking
+updated clock), the day's bets as hero tickets
+with a named picker chip per strategy carrying
+that strategy's own profit line, an animated
+leaders race with wallet curves drawn from the
+graded receipts, a banner header on every tab
+naming its one job, and head-to-head
+original-vs-opposite duels on Leaders fed by
+the shadow-twin board. No section was deleted
+and no number changed. Full record: §8 item 71.
+Prior stamp: SHADOW TWIN BOARD
+LANDED — ROUND 32 BLOCK A (user-approved
+2026-12-04 ~1:05 AM Calgary: "Build the
+shadow twin board now" / "Then build the
+rest"): plain summary: every one of the 98
+registered strategies now has its exact
+opposite scored on the same 77 fresh games,
+from the same frozen pick lists — a new
+proving module (twin_board.py) rides every
+harness run and publishes a shadow_twins
+block on the board, and the Proving tab
+carries a "Shadow twins" card. The sanity
+anchor holds exactly: the computed opposite
+of the Vanguard king reproduces the
+registered Bet against Vanguard line for
+line (42-35, +30.48%). 31 strategies are
+flip candidates (the original loses, the
+opposite wins); 5 families lose in both
+directions, the Grand King among them;
+the draw desk's opposite is empty by
+construction (a draw pick has no single
+opposite — the twin sits those games out).
+Vanguard is the only king flagged by the
+A20 early-warning line (its opposite leads
+it by 62.36 points over 77 priced games) —
+a flag only; no seat, status or bust state
+changed. The graveyard audit's only winning
+twins are the two buried coin controls,
+whose opposites are the same coin read the
+other way — the luck line, not a
+resurrection. Five strategies cannot be
+flipped from recorded data and say why.
+Nothing was registered (the moratorium
+binds until 2026-12-17), no record, wallet
+or status moved, the ledger is
+byte-identical, self-check 7 of 7.
+Full record: §8 item 70. Prior stamp:
+improvement loop run 62 —
 SLIP 52 LOCKED FOR DEC 4, AND THE GRADED-WINNER
 DISCOVERY THAT EVERY NEW SLIP DEPENDS ON IS
 REPAIRED: plain summary: today's slip could not
@@ -7269,6 +7323,251 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     arms launched detached); remove the
     finished slip-51 backstop jobs; grade
     slip 52 tonight (fresh 77 → 96).
+71. **LOOK-8 SITE FACELIFT — "THE COCKPIT"
+    (user-ordered 2026-12-04 ~1:10 AM Calgary,
+    after LOOK-7):** the user's words in
+    substance: everything is really scrolly, no
+    beautiful visuals, banners or separation, no
+    live-streamed charts or movement, unorganized
+    — and not clear which strategy picked which
+    bets for the day's slip, which highest-profit
+    strategies are recommending what, or how the
+    competition between strategies looks. LOOK-8
+    is a reorganization of the same data, not a
+    data change. (a) COCKPIT STRIP: a slim sticky
+    strip on every tab — the health light (green
+    "All checks pass" from the self-check; red
+    with plain words when a check fails or the
+    data is over 48h old), the next game's start
+    with the live countdown (or "Live now" + the
+    score while a game is in play), the current
+    slip's state, and an "Updated HH:MM:SS
+    Calgary" clock that re-stamps on every
+    successful fetch (the page already re-fetched
+    every 60s; the freshness is now visible, with
+    the seconds-ago line ticking). The old status
+    line's duties moved into the strip. (b) HERO
+    = TODAY'S BETS: the leaders' tickets (the
+    item-67 merge and confidence rule, unchanged)
+    lead Home, and every picker is now a chip
+    carrying that strategy's own profit line in
+    plain words — e.g. "Bet against Vanguard ·
+    +30.48% · made $30.48 for every $100 bet ·
+    42-35 · not proven yet" — so whose word a
+    ticket rests on is never hidden; the #1
+    ticket is visibly the biggest; a ticket whose
+    game is in play shows the live score and
+    pulses, and nothing else moves. (c) LEADERS
+    RACE: animated profit bars for the top
+    leaders (top 5 on Home, top 10 on Leaders),
+    sorted live from the board, red bars running
+    the losing way; a bar animates ONLY when the
+    profit behind it changed since the last
+    render (the last value per strategy is
+    remembered page-side). Beside each name, the
+    wallet curve: the $100 start, then the
+    balance after every graded game, drawn from
+    the candidate's own graded receipts already
+    in the feed — real points only; under two
+    graded games, no curve. No exporter change
+    was needed and no curve is invented. (d) TAB
+    BANNERS: every tab opens with a banner
+    header — big plain title + the one job the
+    tab does (Today: the card and who picked
+    what; Leaders: the ranking and the races;
+    Kings; The Record on the graveyard tab; The
+    Proving Ground for the system rooms). (e)
+    HEAD-TO-HEAD TWINS: Leaders carries duel
+    cards — each strategy beside its exact
+    opposite, from the proving board's
+    shadow_twins field (the twin build's own
+    full board renders on Proving as "Shadow
+    twins — the opposite of every strategy";
+    both read the same board and cannot
+    disagree). The mount renders the flip pairs
+    first, then the honesty check (the worked-out
+    opposite of Vanguard vs the registered Bet
+    against Vanguard — matching), the king
+    early-warning flags, the both-ways losers
+    count, and the buried ideas whose opposite
+    would have won, each labelled history, not
+    proof. NOTHING DELETED: every LOOK-7 section
+    still renders, reorganized — Home order is
+    now strip, morning light, hero tickets, race,
+    leaders board, latest wins, system at work,
+    games ticker, then the rest as before.
+    Verification: new harness
+    validation/site_harness/look8_harness.js
+    PASS 37/37 in jsdom against the exporter's
+    fresh output (hero slip 52, follow-along
+    slip 51): verbatim strip "All checks pass ·
+    Next game: Galatasaray v Caykur Rizespor ·
+    starts 11:00 AM Calgary · Starts in 9h 44m ·
+    Slip #52 · 19 games · locked · Updated
+    1:15:11 AM Calgary"; verbatim #1 ticket
+    "Burgos @ 2.9 · Confidence: High" with three
+    picker chips (Cup underdogs +75.00%, Bet
+    against Vanguard +30.48%, The price rule
+    +28.50%, each with its plain-words line);
+    verbatim first race row "Late price surges ·
+    3 wins, 0 losses · 3 bets · +159.36%"; 4
+    wallet-curve polylines on Home's race; 6
+    duel cards on Leaders; banners on all tabs
+    checked; jargon blocklist clean; no fixed
+    width over 390px; money anchors byte-
+    identical (−$48.71 / $184.00). The twin
+    build's Proving panel was render-checked in
+    the same pass (present, flips listed).
+    Proving self-check PASS 7/7 after the build.
+    Isolation: exporter untouched; ledger
+    byte-identical (685 rows); registry
+    untouched at 98; status.json not published
+    by this build (the bridge owns it). Kind of
+    act (§5 rule 19): NON-COURT (site).
+70. **SHADOW TWIN BOARD LANDED — ROUND 32
+    BLOCK A (user-approved 2026-12-04
+    ~1:05 AM Calgary in this chat: "Build
+    the shadow twin board now", then "Then
+    build the rest").** (a) THE BUILD: new
+    module data_core/proving/twin_board.py,
+    called from board_extras.enrich on
+    every harness run, publishes a
+    shadow_twins block on proving_board.json:
+    for every registered candidate, the
+    record its exact opposite would have
+    posted on the SAME fresh graded games,
+    computed by inverting the SAME frozen
+    pick maps the receipts use
+    (board_extras.per_game_picks) — picks
+    are inverted, never recomputed.
+    Semantics, written in the module and on
+    the site: moneyline fav↔dog at the
+    opposing side's recorded price (a game
+    whose opposite price was never recorded
+    counts as unpriced — no price is ever
+    invented); a DRAW pick has no single
+    opposite, so the twin sits that game
+    out (the convention INVERSE-VANGUARD's
+    own frozen spec uses); totals flip
+    over↔under at the same recorded line
+    and the opposing recorded price,
+    settled through the original's own
+    settle path (second-half totals through
+    round-9's halftime settle). TRUST RULE:
+    a twin is published only when
+    re-settling the candidate's own picks
+    through the twin paths reproduces its
+    forward record exactly — all 93
+    invertible candidates reproduced; none
+    was suppressed as unreproducible.
+    (b) THE SANITY ANCHOR: the computed
+    twin of vanguard-sitting reproduces
+    the registered inverse-vanguard
+    record EXACTLY (42-35, priced 77,
+    +30.48%, pnl identical to the cent) —
+    the reconciliation rides the board
+    block and the site card. The coin
+    control's twin mirrors it modulo the
+    5 drawn games among the 77, where a
+    picked side and its opposite both lose
+    to the book (twin 38-39, +7.52% vs the
+    control's 34-43, −8.92%).
+    (c) HEADLINES on 77 fresh games: 31
+    flip candidates (original losing, twin
+    winning) — the strongest honest lines
+    are the opposite of Copy the sharp book
+    (14-11, +54.69% on 25 priced) and, at
+    full sample, the three living kings'
+    opposites (Quantum's twin +32.23% on
+    49 priced, Selector's +18.14% on 49,
+    Legacy's +10.77% on 49 — the kings
+    picked a draw in the same 28 games, so
+    their twins price 49, not 77); the
+    tiny-sample flips (1–6 priced at
+    +50%…+241%) are named on the card with
+    NOT PROVEN YET and are luck until they
+    price more games. 5 families lose in
+    BOTH directions (round-32 A2 — flagged
+    for burial review): the Grand King
+    (original −12.48%, twin −2.77%),
+    VGDOG-HOMEFAV, SHARP-FOLLOW-3,
+    META-FOLLOWER, BEAT-THE-CLOSE.
+    TOTALS-GAP's twin loses −68.18% — the
+    family is right-way-round. The draw
+    desk's twin is EMPTY by construction:
+    all 28 of its fires are draw picks.
+    (d) A20 ABDICATION FLAG (measurement
+    only): Vanguard is flagged — its twin
+    leads it by 62.36 points over 77
+    priced games. Quantum's twin leads by
+    more in points but prices only 49
+    games (draw sit-outs), under the
+    60-priced bar, so it is NOT flagged;
+    the bar did its job. No king's status,
+    seat or bust state changed — §5 rule
+    21 is untouched by this build.
+    (e) A17 GRAVEYARD INVERSION AUDIT: the
+    only buried strategies whose twins
+    would have won are the two coin
+    controls (coinflip-ctrl twin +7.52%,
+    weighted-coin twin +6.52%) — a coin's
+    opposite is the same coin read the
+    other way, so this is the luck
+    baseline calibrating what a real flip
+    must beat, NOT a resurrection; the
+    board and the site say so in words.
+    The 7 pre-registry graveyard entries
+    (FORWARD-1b, the frozen-lineage kings
+    and the other 2026-12-01 burials) are
+    listed NOT INVERTIBLE: aggregate
+    records only, no frozen per-game pick
+    path, no per-game recorded prices.
+    (f) NOT INVERTIBLE (5, with reasons on
+    the board and the card): STAKE-KELLY25
+    (variable stakes — its opposite is a
+    staking rule, not a pick inversion),
+    PORTFOLIO-TOP3 (multi-market fires),
+    FUTURES-VALUE (season positions),
+    PROP-VALUE (props recorded outside the
+    graded rows), FIRST-HALF-TOTALS (its
+    first-half lines/prices were specced
+    but never recorded on the rows).
+    (g) SITE: the Proving tab gains a
+    "Shadow twins — the opposite of every
+    strategy" card (flips with the
+    original's line beside them, the
+    both-directions-lose families, the
+    king flag, the graveyard line, the
+    can't-be-flipped five, the Vanguard
+    reconciliation), and the build stamp
+    gains "Shadow twins added Dec 4".
+    Verified by a jsdom render executing
+    the page's own scripts against the new
+    status.json (the exporter carries the
+    board verbatim, so shadow_twins rides
+    status.json under proving): the card's
+    strings were read off the rendered
+    page. (h) STAGED, NOT BUILT: Block A
+    items A3–A16 and A18 need registered
+    testers or staking changes — twin
+    races, per-sport twins, inverse courts,
+    the inverse draw desk, ticket
+    confidence counts — they wait for the
+    moratorium lift on 2026-12-17 and join
+    the registration wave with the flip
+    shortlist above. Isolation: the
+    ledger is byte-identical (685 rows,
+    sha256 dc0c0c42…); the registry is
+    untouched at 98 with seals intact; a
+    field-by-field diff of every
+    candidate's forward record, wallet and
+    status against the pre-build board is
+    EMPTY; self-check PASS 7 of 7 after
+    the build. Kind of act (§5 rule 19):
+    NON-COURT (measurement/study surface).
+    Next: slip 52 grading tonight re-runs
+    the twin board on 96 fresh games as a
+    matter of course.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
