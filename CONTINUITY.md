@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 71 —
+Last updated: 2026-12-04 (daily overseer —
+ALL THREE DEC-1 GATES RE-VERIFIED PASS LIVE
+TODAY, AND THE FORWARD-1 BLOWUP ON THE 77
+FRESH GAMES IS NAMED AS ONE SLICE: SLIP 51
+HOCKEY: plain summary: lock gate PASS on
+slip 52, totals freeze gate PASS (7 of 7),
+grading-latency gate PASS (self-test 16 of
+16; only finding is slip 52 pending, not
+overdue, deadline tonight), self-check 7
+of 7, site fresh at 09:43 Calgary. The
+vault stays as opened on Dec 1 — it is not
+opened again. Today's one ROI test, run on
+the proving board's own receipts for the
+77 fresh games: FORWARD-1 stands 38-39,
++6.61%, but slip 51's hockey slice alone
+went 3-9 for −44.45% (−$133.35 on the 25m
+face) — bigger than the whole line's
+profit; hockey overall is 5-10, −26.63%,
+while basketball is +15.93% and soccer
++13.09%. Ex-hockey reads +14.65% on the
+same 77 — that number is FITTED on the
+games that suggested it and is NOT proof.
+Pre-registered hypothesis, frozen before
+slip 52 tips: FORWARD-1's hockey slice is
+judged on its own record from slip 52
+onward (4 hockey games tonight are its
+first true out-of-sample test); no rule
+changes today. Full record: §8 item 83.
+Prior stamp: improvement loop run 71 —
 GOALIE CAPTURE RE-RUN A THIRD TIME AND EVERY
 CAPTURE ARM STILL CYCLING TWO HOURS BEFORE
 THE FIRST TIP: plain summary: no further
@@ -8776,6 +8804,58 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     --slip 52, GRADED marker in the same act) —
     fresh 77 → 96; then remove both slip-52
     backstop jobs.
+
+83. **DAILY OVERSEER 2026-12-04 — GATES
+    RE-VERIFIED LIVE; FORWARD-1 BLOWUP NAMED
+    AS SLIP 51 HOCKEY; ONE PRE-REGISTERED
+    HYPOTHESIS, NO RULE CHANGE.** This run's
+    scheduled body still carried the Dec 1
+    snapshot (gates audit + vault opening as
+    today's work); both were completed on
+    Dec 1 and were NOT re-done — re-opening
+    the vault would double-count graduated
+    games. GATES, re-run live this run:
+    lock_gate PASS on slip 52 (pass true, no
+    hard failures); totals_freeze_gate PASS
+    slip 52 (7 soccer games, all totals
+    COMPLETE); grading_latency_gate self-test
+    16/16 and live PASS (checked 43, only
+    finding GRADING_PENDING_52, overdue
+    False, deadline 2026-12-04 23:15 Calgary);
+    published self-check 7 of 7 (08:59
+    Calgary); status.json fresh 09:43
+    Calgary; ledger byte-identical (685
+    rows, dc0c0c42…). NO programme loop is
+    blocked on gates. TODAY'S ONE ROI TEST
+    (proving-board receipts, 77 fresh games,
+    25m face): FORWARD-1 38-39, +127.23m,
+    +6.61%. Per slip: S49 3-5 −12.00%; S50
+    23-17 +24.64%; S51 12-17 −13.14%. Per
+    sport: basketball 22-12 +15.93%; soccer
+    11-17 +13.09% (profit despite a losing
+    record — dog prices); hockey 5-10
+    −26.63%. The blowup slice is slip 51
+    hockey alone: 3-9, −133.35m, −44.45% —
+    larger than the line's whole +127.23m
+    profit. Dog arm 23-34 +11.10%; favourite
+    arm 15-5 but −6.19% (short prices).
+    Diagnostic only (fitted on these 77,
+    never proof): ex-hockey 33-29 +14.65%.
+    PRE-REGISTERED before slip 52's first
+    tip (17:00Z today): FORWARD-1's hockey
+    slice is judged on its own fresh record
+    from slip 52 onward under the per-sport
+    policy; slip 52's 4 hockey games are
+    the first validation games. If the
+    hockey slice is again deeply negative
+    there while the pooled line holds, the
+    next daily test is a hockey-sit-out
+    variant scored ONLY on post-registration
+    games. No candidate, seat, status or
+    rule changed this run. NEXT: grade
+    slip 52 tonight (77 → 96) and grade
+    this hypothesis on its hockey slice in
+    the same act's reporting.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
