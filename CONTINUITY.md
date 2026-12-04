@@ -5,7 +5,36 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 70 —
+Last updated: 2026-12-04 (improvement loop run 71 —
+GOALIE CAPTURE RE-RUN A THIRD TIME AND EVERY
+CAPTURE ARM STILL CYCLING TWO HOURS BEFORE
+THE FIRST TIP: plain summary: no further
+machine restart (boot still 11:54:46Z); the
+goalie capture was re-run at 14:58Z and the
+dated file now holds a third frozen read —
+still no new confirmation (still one
+confirmed side, Semyon Varlamov for the
+Islanders, a backup; the other 7 sides
+honestly not captured, Drew Commesso still
+only 'Likely' and never upgraded), so a
+final pre-tip re-run stays a named next act
+as confirmations land closer to the tips.
+All three capture arms are proven still
+writing from their own files (closing
+watcher exit 0 at 14:50:32Z, 14 captured /
+1 not captured; half-time arm exit 0 at
+14:50:36Z with correct pre-game refusals;
+live trail 1,860 rows, latest 14:59Z). The
+ghost midday pass is not yet due (window
+11:30–13:30 Calgary; dry run at 08:58
+Calgary shows dayopen + opening recorded,
+2 passes × 34 fixtures). The full
+self-check passes 7 of 7 at 08:59 Calgary
+and the ledger is byte-identical (685
+rows, dc0c0c42…). The fresh forward count
+stays 77 — slip 52 tips from 17:00Z today
+and grades tonight. Full record: §8 item
+82. Prior stamp: improvement loop run 70 —
 GOALIE CAPTURE RE-RUN AN HOUR ON AND EVERY
 CAPTURE ARM STILL CYCLING THREE HOURS BEFORE
 THE FIRST TIP: plain summary: no further
@@ -8689,6 +8718,64 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     decision ledger, push diet, consistency
     gate. Kind of act (§5 rule 19):
     NON-COURT (programme filing).
+
+82. **GOALIE CAPTURE RE-RUN (THIRD READ) — NO NEW
+    CONFIRMATION YET, ARMS STILL CYCLING TWO HOURS
+    BEFORE THE FIRST TIP (2026-12-04, improvement
+    loop run 71 — plain English: the hockey goalie
+    read was refreshed a third time and honestly
+    changed nothing yet; every recording arm is
+    still writing).** STATE READ: CONTINUITY
+    current (run 70, §8 item 80; Round 34 filed as
+    item 81 by another run since); ledger 685 rows,
+    sha256 dc0c0c42… = 608 baseline + 77 fresh
+    exactly, so NO proving-harness re-run was due
+    and no candidate verdict moved. FORWARD-1
+    stands 38-39, +6.61% on the 77 fresh games —
+    above the +5.16% first-double line, still NO
+    new baseline (77 priced < the baseline proof's
+    92). Machine boot still 11:54:46Z — NO further
+    restart. SUGGESTION CHOSEN: run 70's named
+    further afternoon goalie re-run — the capture
+    is append-only with last-pre-game-read-wins, so
+    an extra frozen read costs nothing and any
+    confirmation gets banked before the tips rather
+    than discovered at grading; arm re-audit bundled
+    (arms died silently three times on slip 51's
+    night). EXECUTED: goalie_capture.py for
+    2026-12-04 (dry-run first, then real) at
+    14:58:00Z — the dated file now holds 12 rows
+    (three reads of all 4 games). RESULT, honest:
+    NO new confirmation — Varlamov (NYI) remains
+    the only CONFIRMED side (a backup for Sorokin);
+    Commesso (CHI) still 'Likely' only, never
+    upgraded; the other 6 sides still NOT_CAPTURED
+    with reasons. ARMS: closing watcher exit 0 at
+    14:50:32Z (14 CAPTURED, 1 NOT_CAPTURED — S52-06,
+    retried; its close rides the ghost stand-in),
+    half-time arm exit 0 at 14:50:36Z with correct
+    pre-game refusals, live trail 1,860 rows, latest
+    14:59Z — 3 of 3 writing. GHOST: dry run at
+    08:58 Calgary — midday pass NOT due (window
+    11:30–13:30 Calgary); dayopen + opening recorded,
+    census 2 passes × 34 fixtures, nothing written.
+    SELF-CHECK PASS 7 of 7 at 08:59 Calgary.
+    MEASURED: before — two goalie reads (13:58Z),
+    arms last proven ~13:57Z. After — three frozen
+    goalie reads, arms proven an hour further on,
+    self-check 7/7, ledger byte-identical, registry
+    untouched at 98, nothing published by this run.
+    NAMED NEXT ACTS (unchanged): the ghost midday
+    pass in its window (11:30–13:30 Calgary), a
+    final pre-tip goalie re-run as confirmations
+    land, and the slip-52 goalie extension built
+    from the final pre-game read before grading.
+    Kind of act (§5 rule 19): NON-COURT (capture
+    plumbing). NEXT (unchanged): grade slip 52
+    tonight once all 19 are final (auto_grade.py
+    --slip 52, GRADED marker in the same act) —
+    fresh 77 → 96; then remove both slip-52
+    backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
