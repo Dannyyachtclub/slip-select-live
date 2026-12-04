@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 57 —
+Last updated: 2026-12-04 (improvement loop run 58 —
+THE MACHINE RESTARTED A THIRD TIME TONIGHT, THE
+CLOSING-PRICE WATCHER'S SHELL ARM WAS DEAD AGAIN
+AND IS RUNNING AGAIN BEFORE THE LAST TIPS, AND
+TWO MORE FINALS ARE BANKED, PROVEN TWICE: plain
+summary: this machine restarted at 01:55Z, the
+third restart of the night; the repeating
+backstop job brought back the team-sheet /
+half-time arm and the live price trail at
+01:59Z, but the closing-price watcher's shell
+arm stayed dead (its last cycle was the one
+run 56 restored). The backstop carried its
+cycles alone, so no closing price was lost.
+The shell arm is running again under its own
+session, and its first cycle finished at
+02:58:19Z, minutes before the last 03:00Z tips,
+capturing both of those games (Portland v Utah
+and Monterrey v Guadalajara) — 15 of 17 covered
+games captured, 2 honestly missed all day. Two
+more finals are banked for tonight's grading,
+proven from two independent sources that agree
+to the half-time split: South Dakota beat North
+Florida 78–67 (42–28 at the break) and Elon beat
+James Madison 78–70 in overtime (37–30 at the
+break) — 11 of 29 finals banked. One residual
+is now final: Monterrey v Guadalajara's team
+sheet was never found by the sheet lookup (its
+window closed at 02:35Z), so that game grades
+honestly without a team sheet. The full
+self-check passes 7 of 7. The fresh forward
+count stays 48 — slip 51 grades once its last
+games finish (~05:45Z). Full record: §8 item 63.
+Prior stamp: improvement loop run 57 —
 SLIP 51'S SECOND NORTH AMERICAN FINAL BANKED,
 PROVEN TWICE, AND EVERY CAPTURE ARM AUDITED
 ALIVE MID-WINDOW: plain summary: Le Moyne v
@@ -6337,6 +6369,90 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     marker in the same act); build + lock
     slip 52 Dec 4 with both capture arms AND
     their backstops in the assembly.
+63. **THIRD VM REBOOT OF THE NIGHT (01:55Z);
+    CLV SHELL ARM DEAD AGAIN, RESTARTED UNDER
+    SETSID BEFORE THE 03:00Z TIPS; S51-14 AND
+    S51-15 BANKED TWO-SOURCE — 11 OF 29
+    (improvement loop run 58, 2026-12-04
+    ~02:59Z).** Proving board first: ledger vs
+    the registration baseline = 48 fresh games,
+    all already scored; slip 51 in play, none
+    graded — no harness re-run due, no burial
+    (needs ≥60 priced pooled), no challenger
+    (needs ≥100). FORWARD-1 stands +18.54% on
+    the 48 priced fresh games, above the +5.16%
+    first-double line at half the baseline
+    proof's count — NO new baseline. Found at
+    the state read, displacing everything else:
+    **the VM rebooted at 2026-12-04T01:55Z**
+    (uptime 1:02 at the 02:57Z audit) — the
+    third reboot of the night (19:43Z run 51,
+    23:51Z run 55). The 15-minute backstop job
+    restarted the in-window arm (pid 2190) and
+    the live-trail writer (pid 2212) at 01:59Z,
+    but the CLV shell arm did NOT come back —
+    its log ends at run 56's restored cycle
+    (00:57:59Z). No close was lost: the backstop
+    job carried watcher cycles alone (receipts
+    current to 02:44:16Z, incl. S51-29 read at
+    3.24/2.32). Restarted the CLV shell arm
+    under setsid at 02:57Z (pid 7675); its first
+    cycle exit 0 at 02:58:19Z, minutes before
+    the 03:00Z tips, captured BOTH remaining
+    covered games — S51-25 (Portland v Utah,
+    1.2364/4.31) and S51-29 (Monterrey v
+    Guadalajara, 3.14/2.41, draw 3.37, via the
+    Pinnacle fallback) — watcher summary 15
+    CAPTURED / 2 MISSED of 17 covered (S51-01
+    and S51-05 standing MISSED, the sharp book
+    never listed either; ghost stand-in per
+    rule 14). Banked two-source into the prep
+    file (capture_health_audit_0259Z): S51-14
+    South Dakota beat North Florida 78–67, HT
+    28–42 (ESPN live-trail final 02:09:59Z +
+    Sportradar split 28–42 / 39–36 agree
+    exactly); S51-15 Elon beat James Madison
+    78–70 in overtime, HT 37–30 (ESPN live-trail
+    final/OT 02:18:34Z + Sportradar split
+    37–30 / 26–33 / OT 15–7 agree exactly) —
+    banked finals now 11 of 29. NOT banked:
+    S51-17 (Miami 119, Washington 112, 39
+    seconds left at the last trail pass) and
+    S51-19/23/24 still in play; S51-25/29 tipped
+    03:00Z — a live score is never banked.
+    Capture audit from the arms' own files:
+    live trail ALIVE (2,890 rows at 02:58Z on
+    its 2-minute cycle; finals list S51-01..08,
+    14, 15, 16); in-window arm ALIVE (cycles
+    exit 0 every ~10 min, latest 02:49:31Z;
+    half-time rows 16 rows / 15 unique games —
+    S51-19's break newly held at 54–58; lineups
+    117 rows). Residual now FINAL: S51-29's
+    team sheet stayed NOT_CAPTURED and its
+    window closed at 02:35Z — the game grades
+    honestly without a team sheet (its closing
+    price and live trail are held fine).
+    Self-check PASS 7/7 at 02:59Z. Isolation:
+    ledger byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (capture repair + results banking). Lesson
+    sharpened a third time: a shell arm alone
+    is not an arm, and a reboot kills even a
+    setsid arm — the backstop job is what kept
+    every close tonight; slip 52's lock assembly
+    must carry arms + backstops AND verify each
+    arm alive at lock. Next: bank the remaining
+    finals two-source as they land (S51-17 next,
+    then 19/23/24, the 03:00Z pair, and the 12
+    hockey finals via the NHL route at
+    grading); after 04:00Z verify the CLV
+    watcher's final tally and remove
+    slip-clv-watch-slip51; grade slip 51 once
+    all 29 are final (~05:45–06:00Z; fresh
+    48 → 77, GRADED marker in the same act);
+    build + lock slip 52 Dec 4.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
