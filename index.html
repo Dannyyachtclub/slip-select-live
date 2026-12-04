@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look6-2026-12-02">
+<meta name="slip-makeover" content="look7-2026-12-03">
 <title>Slip Select — Live Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
@@ -36,7 +36,18 @@
      "Bets to bet" block high on Home and leading the Today tab,
      condensed shout headers, podium steps on the Board, chunkier
      race lanes, octagon king portraits. Same data, same numbers.
-     Build stamp: LOOK-6. -->
+     Build stamp: LOOK-6.
+     LOOK-7 (2026-12-03): the leaders-first facelift, ordered by
+     the user on a voice call — the leaders board leads Home with
+     the top strategies ranked by profit on new games, the Bet of
+     the Day block puts the leaders' own picks up front as
+     copy-ready tickets (who picked each one, start time, price,
+     an honest confidence word), the market weather is a plain
+     sentence with no code-labels anywhere, a "system at work"
+     panel shows what the system is gathering, the latest wins
+     get a strip of their own, and the old settled wallet
+     ($51.29) is demoted to one small line low on the page.
+     Build stamp: LOOK-7. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -729,6 +740,43 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 .gticker{border-radius:10px}
 .statusline{border-radius:10px}
 .buildstamp{border-radius:6px}
+
+/* ================= LOOK-7 (2026-12-03): leaders first =================
+   The Live strip's dot pulses while the feed is live (motion
+   reflects the live state, per the standing design law); the
+   leaders' rows, the Bet of the Day tickets, the wins strip and
+   the system-at-work tiles get their shapes here. No fixed
+   widths over 390px anywhere — rows flex and tiles grid-fit. */
+.statusline .dot{animation:livepulse 1.8s ease-in-out infinite}
+@keyframes livepulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}50%{box-shadow:0 0 0 6px rgba(61,220,151,0)}}
+@media (prefers-reduced-motion: reduce){.statusline .dot{animation:none}}
+.ld-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.ld-rank{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ld-main{flex:1 1 auto;min-width:0}
+.ld-name{font-size:1.08rem;font-weight:800}
+.ld-line{font-size:.9rem;margin-top:2px}
+.ld-profit{flex:0 0 auto;text-align:right}
+.ld-pv{font-size:1.45rem;font-weight:900;line-height:1.05}
+.ld-ps{color:var(--mut);font-size:.78rem;max-width:160px}
+.streak{color:#ffb35c;font-weight:700;font-size:.88rem;margin-top:3px}
+.bod-first{border:2px solid var(--gold-hi)}
+.bod-first .bbt-teams{font-size:1.18rem}
+.bod-first .bbt-pick{font-size:1.55rem}
+.bod-first .bod-by{font-size:1.14rem}
+.bod-top{color:var(--gold-hi);font-weight:900;letter-spacing:.04em;margin-bottom:4px}
+.bod-when{font-weight:800}
+.bod-by{margin-top:6px;font-size:1rem}
+.bod-conf{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bod-confw{font-weight:800}
+.conf{display:inline-flex;gap:3px}
+.conf i{width:20px;height:7px;border-radius:4px;background:var(--line);display:inline-block}
+.conf i.on{background:var(--pos)}
+.wins{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.win-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sys-tile{background:var(--inset);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px}
+.sys-v{font-size:1.3rem;font-weight:900}
+.sys-l{color:var(--mut);font-size:.8rem;margin-top:2px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -805,9 +853,10 @@ function slateHTML(){
 function weatherLatelyHTML(PB){
   const wh=PB&&PB.weather_history;
   if(!wh||!wh.history||!wh.history.length) return "";
-  const short={"DOG WEATHER":"Dog weather","FAVOURITE WEATHER":"Favourite weather","NEUTRAL":"Even weather"};
-  const chips=wh.history.map(function(e){ return '<span class="cc-chip">'+esc(short[e.tag]||e.tag||"")+'</span>'; }).join(" ");
-  return '<div class="card" style="margin-bottom:10px"><b>Weather lately</b> <span class="mut">— what kind of games have been winning lately, one tag per graded game, oldest first. Dog weather means the underdogs have been winning; favourite weather means the favourites have.</span><div class="cc-chips" style="margin-top:6px">'+chips+'</div></div>';
+  /* The feed's tag is recognised by its first word; only the
+     plain words are ever written to the page (LOOK-7). */
+  const chips=wh.history.map(function(e){ const t=String(e.tag||""); const lab=t.indexOf("DOG")===0?"Underdogs won":(t.indexOf("FAV")===0?"Favourites won":"Even"); return '<span class="cc-chip">'+esc(lab)+'</span>'; }).join(" ");
+  return '<div class="card" style="margin-bottom:10px"><b>Who has been winning lately</b> <span class="mut">— one mark per graded game, oldest first: whether the underdogs or the favourites won that game.</span><div class="cc-chips" style="margin-top:6px">'+chips+'</div></div>';
 }
 /* ---------- our prices: we grade ourselves as a book (round-7) ----------
    From the board's round-7 studies: the three-way guessing race
@@ -1342,10 +1391,13 @@ function bannerHTML(){
 function weatherBadgeHTML(){
   const w=(S&&S.proving&&S.proving.market_weather)||null;
   if(!w||!w.tag) return "";
-  const clsW=w.tag==="DOG WEATHER"?"wx-dog":(w.tag==="FAVOURITE WEATHER"?"wx-fav":"wx-neu");
-  const plain=w.tag==="DOG WEATHER"?"underdogs are winning lately":(w.tag==="FAVOURITE WEATHER"?"favourites are winning lately":"no side is hot lately");
-  const sub=(typeof w.trailing_fav_roi_pct==="number")?(' · last 100 games: favourites '+num(w.trailing_fav_roi_pct)+'% profit %'):'';
-  return '<span class="wx-badge '+clsW+'">MARKET WEATHER · '+esc(w.tag)+' <span class="wx-sub">— '+esc(plain)+esc(sub)+'</span></span>';
+  const tagW=String(w.tag||"");
+  const clsW=tagW.indexOf("DOG")===0?"wx-dog":(tagW.indexOf("FAV")===0?"wx-fav":"wx-neu");
+  /* LOOK-7: the badge IS the plain sentence — the code-label
+     itself never renders (the user: the tag meant nothing). */
+  const plain=tagW.indexOf("DOG")===0?"Underdogs are winning lately":(tagW.indexOf("FAV")===0?"Favourites are winning lately":"No side is winning lately — underdogs and favourites are even");
+  const sub=(typeof w.trailing_fav_roi_pct==="number")?(' — over the last '+num(w.window_games||100)+' graded games, favourites '+esc(roiNote(w.trailing_fav_roi_pct))):'';
+  return '<span class="wx-badge '+clsW+'">'+esc(plain)+'<span class="wx-sub">'+sub+'</span></span>';
 }
 
 /* ---------- ticker: real figures only, slow glide, drag to move ---------- */
@@ -1562,8 +1614,8 @@ function statusLineHTML(){
   return '<div class="statusline"><span class="dot" aria-hidden="true"></span>'
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
-      :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' · checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 2 · LOOK-6</span>'
+      :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span> · this page checks again every minute</span>')
+    +'<span class="buildstamp">New look · Dec 3 · LOOK-7</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
@@ -1675,6 +1727,394 @@ function betTicketHTML(b,slip,i){
     +'<div class="bbt-stub"><span>Starts <b>'+(tip?esc(ccTime(tip))+' Calgary':'—')+'</b></span>'
     +'<span class="bbt-bet">Bet <b>'+stakeTxt+'</b> to win <b class="win">'+(ret!=null?usd(ret):"—")+'</b></span></div></article>';
 }
+/* ================= LOOK-7 (2026-12-03): leaders first =================
+   The user ordered this look on a voice call: the leaderboard
+   must be easy to follow, the best strategies must visibly lead,
+   their picks for the next card must be the recommended bets up
+   front, code-labels (the market-weather tag above all) must
+   become plain sentences, the old settled wallet must stop
+   leading the page, and the page must show the system working.
+   Everything below reads status.json only — no number is typed
+   by hand, and nothing here changes a bet, a pick or a score. */
+
+/* Plain names for the strategies. This mirrors the exporter's
+   FOLLOW_ALONG_PLAIN_NAMES so the page and the follow-along
+   blocks can never disagree; where the user's own LOOK-7 names
+   differ ("The price rule", "Fade the longshot", "Cup
+   underdogs", "Rest edge", "Big price gap", "Fade the kings
+   together", the totals-gap wording), the user's names win. A
+   strategy code-name is never a headline on Home or the
+   Leaderboard — the code rides in small print, for the record,
+   only where a block already carried it. */
+const PLAIN_NAMES = {
+  "forward-1": "The price rule",
+  "inverse-vanguard": "Bet against Vanguard",
+  "cupdog": "Cup underdogs",
+  "select-gap20": "Big price gap",
+  "select-gap10": "The model disagrees — gap of 10 points",
+  "anti-portfolio": "Fade the kings together",
+  "anti-portfolio-2": "Fade the kings together — when 4 or 5 agree",
+  "steam-late": "Late price surges",
+  "stake-kelly25": "The price rule, stake sized by confidence",
+  "rest-edge": "Rest edge",
+  "totals-gap": "Totals gap — our projected score far from the book's line",
+  "totals-gap-p3": "Totals gap (small gap) — our projected score far from the book's line",
+  "totals-gap-p7": "Totals gap (big gap) — our projected score far from the book's line",
+  "totals-extreme-fade": "Fade extreme score totals",
+  "weather-fade-dog": "Fade the underdog when underdogs are winning",
+  "longshot-fade-4": "Fade the longshot",
+  "injury-adj": "Adjusted for injury news",
+  "fade-late-drift": "Fade late price drift",
+  "fade-steam-ghost": "Fade big price surges the cameras caught",
+  "ensemble-7030": "Model and market blended, 70/30",
+  "existence-1": "The existence gap",
+  "trap-fav-fade": "Fade trap favourites",
+  "unanim-fade": "Fade the pick everyone agrees on",
+  "confluence-2": "Two signals pointing the same way",
+  "anchor-price": "Start from the sharp price",
+  "anchor-news": "Sharp price, moved only for team news",
+  "anchor-rest": "Sharp price, moved only for rest",
+  "sharp-fade-3": "Fade sharp price moves (3% or more)",
+  "sharp-follow-3": "Follow sharp price moves (3% or more)",
+  "ml-shadow-2": "The learning model's shadow picks",
+  "ml-shadow": "The learning model's shadow picks (first version)",
+  "margin-elo": "The ratings-margin model",
+  "market-blend-8515": "Market blend — 85/15",
+  "market-blend-5050": "Market blend — half and half",
+  "vgdog-homefav": "Vanguard's underdog flips against home favourites",
+  "draw-hedge": "The draw hedge",
+  "draw-consensus-4": "The draw, when 4 kings agree",
+  "witness-calm": "Only when every price agrees",
+  "beat-the-close": "Beat the final price",
+  "stale-price-hunter": "Hunt stale prices",
+  "soccer-poisson": "The soccer score model",
+  "basketball-points": "Basketball points model",
+  "opener-value": "Opening-price value",
+  "market-selector": "Best market in the game",
+  "totals-line-gap": "Score-total lines that disagree",
+  "spread-line-gap": "Handicap lines that disagree",
+  "lineup-window": "The line-up window",
+  "goalie-backup": "Back-up goalie playing",
+  "meta-follower": "Follow the crowd of strategies",
+  "pinn-gap3": "Our price vs the sharp book (3 points)",
+  "mirror-pinn": "Copy the sharp book",
+  "fade-regime": "Bet against the Grand King",
+  "fade-grand": "Bet against the Grand Pick",
+  "hotking-50": "The in-form king",
+  "dissent-vg": "Where Vanguard disagrees",
+  "dissent-3": "Where 3 kings disagree",
+  "unanim-follow": "Follow the pick everyone agrees on",
+  "homedog-rest": "Rested home underdogs",
+  "draw-band": "Draws in the price band",
+  "draw-value": "Draw value",
+  "lastgame-fade": "Fade the last game of the day",
+  "boredom-1": "The boredom pick",
+  "conf-band": "The confidence band",
+  "letdown": "The let-down spot",
+  "cup-fav-fade": "Fade cup favourites",
+  "leftovers": "The leftovers",
+  "fade-all": "Fade everything",
+  "steam-violent": "Violent price surges, faded",
+  "weather-under": "Weather unders",
+  "travel-fade": "Fade the travelling team",
+  "pinn-leads": "The sharp book leads, we follow",
+  "marquee-fade": "Fade the marquee team",
+  "congestion-fade": "Fade the congested team",
+  "tz-fade": "Fade the time-zone traveller",
+  "draw-consensus-afcon": "The draw — Africa Cup games",
+  "draw-consensus-intl-friendly": "The draw — friendly games",
+  "coherence": "Prices that agree with each other",
+  "follow-the-book": "Follow the book's own move",
+  "extreme-move-follow": "Follow extreme price moves",
+  "lonely-price": "The lonely price",
+  "anti-book": "Bet against the book",
+  "price-recency-fade": "Fade the most recent price move",
+  "prop-value": "Player-prop value",
+  "star-out-fade": "Fade the team missing its star",
+  "halftime-value": "Half-time value",
+  "second-half-totals": "Second-half score totals",
+  "live-lag": "The live lag",
+  "portfolio-top3": "The top-3 portfolio",
+  "futures-value": "Season-long value",
+  "first-half-totals": "First-half score totals",
+  "legacy-tightenovr93": "The Legacy king",
+  "regime-tightenovr93": "The Grand King (Regime)",
+  "quantum-sitting": "The Quantum king",
+  "selector-g456-r4": "The Selector king",
+  "vanguard-sitting": "The Vanguard king",
+  "nothing-portfolio": "The do-nothing portfolio",
+  "coinflip-ctrl": "The coin flip (control)",
+  "weighted-coin": "The weighted coin (control)"
+};
+function plainName(id){
+  if(!id) return "Strategy";
+  if(PLAIN_NAMES[id]) return PLAIN_NAMES[id];
+  const fa=(S&&S.follow_along&&S.follow_along.strategies)||[];
+  for(const s of fa){ if(s.id===id&&s.plain_name) return s.plain_name; }
+  const words=String(id).replace(/-/g," ").trim();
+  return words?words.charAt(0).toUpperCase()+words.slice(1):"Strategy";
+}
+/* The trailing winning streak, counted off the candidate's own
+   graded receipts (they sit in game order on the board). No
+   receipts, no streak — never guessed. */
+function streakOf(receipts){
+  if(!receipts||!receipts.length) return 0;
+  let n=0;
+  for(let i=receipts.length-1;i>=0;i--){ if(receipts[i].result==="won") n++; else break; }
+  return n;
+}
+/* Every strategy with at least one priced bet on new games,
+   ranked by real profit; the careful score (the board's shrunk
+   score) breaks ties, exactly as the follow-along board ranks.
+   "every" marks the strategies that played every fresh game —
+   the rest pick their spots, and their rows say how many of the
+   fresh games they actually played. */
+function leaderRows(){
+  const PB=(S&&S.proving)||null;
+  if(!PB||!PB.candidates||!PB.candidates.length) return {rows:[],fresh:0};
+  const fresh=PB.fresh_games_available||0;
+  const rows=[];
+  for(const c of PB.candidates){
+    const fr=c.forward_record||{};
+    const priced=fr.priced||0;
+    if(!priced) continue;
+    rows.push({id:c.id,name:plainName(c.id),W:fr.W||0,L:fr.L||0,priced:priced,
+      roi:(typeof fr.roi_pct==="number"?fr.roi_pct:null),
+      careful:(typeof c.shrunk_roi_pct==="number"?c.shrunk_roi_pct:null),
+      status:c.status||"active",streak:streakOf(c.receipts),
+      every:(fresh>0&&priced>=fresh)});
+  }
+  rows.sort(function(a,b){
+    const ra=(a.roi==null?-1e9:a.roi), rb=(b.roi==null?-1e9:b.roi);
+    if(rb!==ra) return rb-ra;
+    const ca=(a.careful==null?-1e9:a.careful), cb=(b.careful==null?-1e9:b.careful);
+    return cb-ca;
+  });
+  return {rows:rows,fresh:fresh};
+}
+function leaderRowHTML(r,rank,fresh,extra){
+  let tags="";
+  if(r.priced>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
+  else tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
+  if(extra&&extra.picks) tags+=' <span class="badge">Makes picks for the next slate</span>';
+  if(r.status&&r.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
+  const streak=(r.streak>=3)?'<div class="streak">🔥 Won its last '+num(r.streak)+' bets in a row</div>':"";
+  return '<article class="card ld-row">'
+    +'<div class="ld-rank">'+num(rank)+'</div>'
+    +'<div class="ld-main"><div class="ld-name">'+esc(r.name)+tags+'</div>'
+    +'<div class="ld-line"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> · '+num(r.priced)+' bets played · '
+    +(r.every?'<b>Plays every game</b>':('<b>Picks its spots</b> — played '+num(r.priced)+' of '+num(fresh)+' games'))+'</div>'
+    +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
+    +streak+'</div>'
+    +'<div class="ld-profit"><div class="ld-pv num '+cls(r.roi)+'">'+(r.roi==null?"—":((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"))+'</div>'
+    +'<div class="ld-ps">'+esc(roiNote(r.roi))+'</div></div></article>';
+}
+/* Home: the top of the board — the five leaders, nothing else
+   above the fold but the Live strip and the games ticker. */
+function leadersBoardHTML(){
+  const L=leaderRows();
+  if(!L.rows.length) return "";
+  let h='<h2 class="sec">The leaders — who is making money</h2>'
+    +'<p class="sec-sub">The strategies ranked by profit on new games — games they had never seen before. The careful score breaks ties: it shrinks a small sample toward zero, so a short lucky run can\u2019t jump the queue. These leaders make the picks in the Bet of the Day block right below.</p>';
+  L.rows.slice(0,5).forEach(function(r,i){ h+=leaderRowHTML(r,i+1,L.fresh,null); });
+  h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">See the full leaderboard</button></p>';
+  return h;
+}
+/* The full Leaderboard table: every strategy with a graded game,
+   ranked by profit, split into the two honest groups — the ones
+   that play every game and the ones that pick their spots. */
+function leadersTableHTML(){
+  const L=leaderRows();
+  if(!L.rows.length) return '<p class="sec-sub">No strategy has a graded game yet.</p>';
+  const faIds={};
+  for(const st of ((S.follow_along||{}).strategies||[])) faIds[st.id]=1;
+  let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slate.</p>';
+  const groups=[["Plays every game",L.rows.filter(function(r){ return r.every; })],["Picks its spots",L.rows.filter(function(r){ return !r.every; })]];
+  for(const gv of groups){
+    if(!gv[1].length) continue;
+    h+='<h3 style="margin:18px 0 10px">'+gv[0]+'</h3>';
+    gv[1].forEach(function(r){ h+=leaderRowHTML(r,L.rows.indexOf(r)+1,L.fresh,{picks:!!faIds[r.id]}); });
+  }
+  return h;
+}
+/* ---------- LOOK-7: Bet of the Day ----------
+   The leaders' own picks, merged into copy-ready tickets.
+   CONFIDENCE RULE (auditable — recorded in CONTINUITY §8
+   item 67): the picks come only from the follow-along leaders —
+   the strategies with a positive real score on fresh graded
+   games. Membership is the exporter's, off the proving board;
+   this page adds nobody and invents no pick. Picks for the same
+   game and the same side are merged into one ticket.
+   AGREEMENT = how many of those leaders picked the same bet —
+   and agreement among the most profitable strategies is what
+   drives the rating. Confidence is words and bars only, never
+   a number:
+     High        — 3 or more leaders agree; or 2 agree and the
+                   most-tested agreeing leader has 40+ bets
+                   behind it
+     Medium      — 2 leaders agree; or 1 leader with 40+ bets
+                   and a careful score above +10
+     Speculative — everything else (one leader, small sample)
+   Every figure behind the rating — the agreement count, the
+   agreeing leaders' bet counts, their best careful score — is
+   printed on the ticket, so the rating can be checked at a
+   glance. Prices and start times ride on the picks themselves,
+   straight from the locked slip's own game data. */
+function betOfDayHTML(){
+  const fa=S.follow_along||null;
+  if(!fa||!fa.strategies||!fa.strategies.length) return "";
+  const cand={};
+  for(const c of ((S.proving||{}).candidates||[])) cand[c.id]=c;
+  const merged={}, order=[];
+  for(const st of fa.strategies){
+    for(const p of (st.picks||[])){
+      const key=(p.game_id||"")+"|"+(p.label||"");
+      if(!merged[key]){ merged[key]={game_id:p.game_id,label:p.label,price:p.price,fixture:p.fixture,tip_at:p.tip_at,sport:p.sport,league:p.league,pickers:[]}; order.push(key); }
+      if(merged[key].pickers.indexOf(st.id)<0) merged[key].pickers.push(st.id);
+    }
+  }
+  const picks=order.map(function(k){ return merged[k]; });
+  if(!picks.length) return "";
+  for(const pk of picks){
+    let maxPriced=0, maxCareful=null;
+    for(const id of pk.pickers){
+      const c=cand[id]; if(!c) continue;
+      const fr=c.forward_record||{};
+      if((fr.priced||0)>maxPriced) maxPriced=fr.priced||0;
+      if(typeof c.shrunk_roi_pct==="number"&&(maxCareful===null||c.shrunk_roi_pct>maxCareful)) maxCareful=c.shrunk_roi_pct;
+    }
+    pk.agree=pk.pickers.length; pk.maxPriced=maxPriced; pk.maxCareful=maxCareful;
+    pk.tier=(pk.agree>=3||(pk.agree>=2&&maxPriced>=40))?3:((pk.agree>=2||(maxPriced>=40&&(maxCareful||0)>10))?2:1);
+  }
+  picks.sort(function(a,b){ return (b.tier-a.tier)||(b.agree-a.agree)||String(a.tip_at||"").localeCompare(String(b.tip_at||"")); });
+  const top=picks.slice(0,6);
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
+  const isToday=(fa.date===today);
+  let h='<h2 class="sec">Bet of the day — the leaders\u2019 recommended bets</h2>';
+  if(isToday) h+='<p class="sec-sub">For Slip #'+num(fa.slip)+' · today. ';
+  else h+='<p class="sec-sub">The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+'. ';
+  h+='Only the strategies in profit on new games make these picks. Each ticket is copy-ready: the game, the start time, the pick, the price, who picked it, and how strong it rates. These are the leaders\u2019 own paper picks — follow them by hand if you like; the desk\u2019s chosen bets are further down the page, running exactly as before.</p>';
+  top.forEach(function(pk,i){ h+=bodTicketHTML(pk,i); });
+  if(picks.length>top.length) h+='<p class="sec-sub">Plus '+num(picks.length-top.length)+' more leader picks on this slip — every leader with its own picks is on the Today tab.</p>';
+  return h;
+}
+function bodTicketHTML(pk,i){
+  const conf=(pk.tier===3)?{w:"High",bars:3}:((pk.tier===2)?{w:"Medium",bars:2}:{w:"Speculative",bars:1});
+  let bars='<span class="conf" aria-hidden="true">';
+  for(let n=1;n<=3;n++) bars+='<i class="'+(conf.bars>=n?"on":"")+'"></i>';
+  bars+='</span>';
+  const names=pk.pickers.map(function(id){ return esc(plainName(id)); }).join(", ");
+  const why=((pk.agree>=2)?(num(pk.agree)+' of the leaders agree on this pick'):('one leader\u2019s pick'))
+    +' · the most-tested backer has '+num(pk.maxPriced)+' bets behind it'
+    +(pk.maxCareful!=null?(' · best careful score among them: '+esc(roiNote(pk.maxCareful))):"");
+  return '<article class="bbt-ticket bod'+(i===0?" bod-first":"")+'" style="animation-delay:'+(i*80)+'ms">'
+    +(i===0?'<div class="bod-top">★ The day\u2019s #1 pick</div>':"")
+    +'<div>'+(pk.sport?('<span>'+sportChip(pk.sport)+'</span> '):"")+(pk.league?'<span class="mut" style="font-size:.8rem">'+esc(pk.league)+'</span>':"")
+    +' <span class="bod-when">'+(pk.tip_at?('Tips '+esc(ccTime(pk.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
+    +(pk.fixture?'<div class="bbt-teams">'+esc(pk.fixture)+'</div>':"")
+    +'<div class="bbt-pick">'+esc(pk.label||"")+' <span class="num">@ '+num(pk.price)+'</span></div>'
+    +'<div class="bod-by">Picked by: <b>'+names+'</b></div>'
+    +'<div class="bod-conf"><span class="bod-confw">Confidence: '+conf.w+'</span> '+bars+'</div>'
+    +'<div class="mut" style="font-size:.82rem;margin-top:2px">Why: '+esc(why)+'.</div>'
+    +'</article>';
+}
+/* Latest wins: the winning picks on the most recent graded
+   slip, read off the leaders' own receipts and credited to the
+   highest-ranked leader that made each pick. Real results only —
+   a slip with no leader wins shows nothing here. */
+function latestWinsHTML(){
+  const L=leaderRows();
+  const pos=L.rows.filter(function(r){ return typeof r.roi==="number"&&r.roi>0; });
+  if(!pos.length) return "";
+  const cand={};
+  for(const c of ((S.proving||{}).candidates||[])) cand[c.id]=c;
+  let maxSlip="";
+  for(const r of pos){
+    const recs=(cand[r.id]||{}).receipts||[];
+    for(const x of recs){ const p=String(x.game_id||"").split("-")[0]; if(p>maxSlip) maxSlip=p; }
+  }
+  if(!maxSlip) return "";
+  const seen={}, wins=[];
+  for(const r of pos){
+    const recs=(cand[r.id]||{}).receipts||[];
+    for(const x of recs){
+      if(String(x.game_id||"").indexOf(maxSlip+"-")!==0) continue;
+      if(x.result!=="won") continue;
+      const k=x.game_id+"|"+(x.pick_team||x.pick||"");
+      if(seen[k]) continue;
+      seen[k]=1;
+      wins.push({game_id:x.game_id,team:x.pick_team||x.pick||"",price:x.price,by:r.name});
+    }
+  }
+  if(!wins.length) return "";
+  wins.sort(function(a,b){ return String(a.game_id).localeCompare(String(b.game_id)); });
+  const shown=wins.slice(-8);
+  let h='<h2 class="sec">Latest wins</h2><p class="sec-sub">Winning picks from the most recent graded games ('+esc(maxSlip.replace("S","Slip #"))+'), credited to the highest-ranked leader that made each pick.</p><div class="wins">';
+  for(const w of shown){
+    h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="mut" style="font-size:.76rem">'+esc(w.by)+'</div></div>';
+  }
+  return h+'</div>';
+}
+/* The system at work: what the system is gathering and checking,
+   with the feed's own counts wherever the feed carries them —
+   an activity with no count in the feed is named without one,
+   never given an invented number. */
+function systemAtWorkHTML(){
+  const PB=S.proving||null;
+  if(!PB) return "";
+  const fresh=PB.fresh_games_available;
+  const cands=PB.candidates||[];
+  const inProfit=cands.filter(function(c){ const fr=c.forward_record||{}; return (fr.priced||0)>0&&(fr.roi_pct||0)>0; }).length;
+  const hero=S.hero||{};
+  const slip=(S.slips||[]).find(function(x){ return x.number===hero.slip; })||null;
+  const gl=(slip&&slip.games_list)||[];
+  const clvN=gl.filter(function(g){ return g.clv; }).length;
+  const tiles=[];
+  if(typeof fresh==="number") tiles.push({v:num(fresh)+" of 1,000",l:"new games graded so far — the road to 1,000 before anything can be called proven"});
+  tiles.push({v:num(cands.length),l:"strategies being tested · "+num(inProfit)+" in profit right now"});
+  if(slip){
+    const stRaw=String(slip.status||hero.status||"");
+    const stTxt=stRaw?(stRaw.charAt(0).toUpperCase()+stRaw.slice(1).toLowerCase()):"";
+    tiles.push({v:"Slip #"+num(slip.number),l:"the latest slip · "+num(gl.length)+" games"+(stTxt?(" · "+esc(stTxt)):"")});
+  }
+  if(gl.length&&clvN) tiles.push({v:num(clvN)+" of "+num(gl.length),l:"games on the latest slip with a final price check captured before the start"});
+  const pw=S.player_watch||null;
+  if(pw&&pw.slip===hero.slip&&typeof pw.games_with_news==="number"&&typeof pw.games_total==="number")
+    tiles.push({v:num(pw.games_with_news)+" of "+num(pw.games_total),l:"games on the latest slip with team news and injury reports read"});
+  const cc=PB.capture_completeness||{};
+  const ckeys=Object.keys(cc).sort();
+  const lastKey=ckeys.length?ckeys[ckeys.length-1]:null;
+  if(lastKey){
+    const fam=(cc[lastKey]||{}).families||{};
+    const gms=(cc[lastKey]||{}).games;
+    const lab=esc(lastKey.replace("S","Slip #"));
+    if(typeof fam.totals==="number") tiles.push({v:num(fam.totals)+" of "+num(gms),l:"games with score totals frozen before the start ("+lab+")"});
+    if(typeof fam.slate==="number") tiles.push({v:num(fam.slate)+" of "+num(gms),l:"games with their full record frozen before the start ("+lab+")"});
+  }
+  let h='<h2 class="sec">The system at work</h2><p class="sec-sub">What the system is gathering and checking right now. This page checks for fresh numbers every minute.</p><div class="card" style="margin-bottom:14px"><div class="sys-grid">';
+  for(const t of tiles){ h+='<div class="sys-tile"><div class="sys-v num">'+t.v+'</div><div class="sys-l">'+t.l+'</div></div>'; }
+  h+='</div>';
+  const evs=(S.events||[]).slice().sort(function(a,b){ return String(b.at||"").localeCompare(String(a.at||"")); }).slice(0,3);
+  if(evs.length){
+    h+='<div style="margin-top:12px"><b style="font-size:.92rem">Latest activity</b>';
+    for(const e of evs){
+      const title=String(e.title||"").replace(/\bCLV\b/g,"Final price check");
+      h+='<div class="mut" style="font-size:.88rem;margin-top:4px">'+(e.at?(esc(ccTime(e.at))+' Calgary · '):"")+esc(title)+'</div>';
+    }
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+/* The old desk record, demoted (LOOK-7): the settled wallet no
+   longer leads the page. It only moves when a desk slip settles,
+   so it sits here as one small honest line, low on Home. */
+function oldDeskLineHTML(){
+  const b=S.bankroll||{};
+  if(typeof b.settled_pnl_m!=="number") return "";
+  const bal=walletOf(b.settled_pnl_m);
+  return '<div class="card" style="margin-bottom:14px"><b>The old desk record</b> <span class="mut">— the desk\u2019s chosen bets since tracking began:</span> <b class="num">'+usd(bal)+'</b> <span class="mut">(started at $100.00) · '+num(b.wins)+' wins, '+num(b.losses)+' losses · profit / loss</span> <b class="num '+cls(b.settled_pnl_m)+'">'+m(b.settled_pnl_m)+'</b><span class="mut">. It only moves when a desk slip settles, so it can sit at the same number for days — that is why it no longer leads this page.</span></div>';
+}
+
 /* ---------- Follow the winners (user-directed 2026-12-03) ----------
    The featured follow-along section: the strategies currently
    in profit on new games, each in its own block with up to 3 of
@@ -1693,7 +2133,7 @@ function followAlongHTML(forSlip){
   let h='<h2 class="sec">Follow the winners — their own picks, for fun</h2>'
     +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
   for(const st of fa.strategies){
-    h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(st.plain_name)+'</b>'
+    h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(plainName(st.id))+'</b>'
       +(st.proven?'<span class="badge">PROVEN — 100+ bets</span>':'<span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>')
       +'</div>'
       +'<div class="mut" style="font-size:.78rem;margin-top:2px">Strategy code (for the record): '+esc(st.code_name||st.id||'')+'</div>'
@@ -1743,7 +2183,7 @@ function lbRows(){
   for(const c of (PB.candidates||[])){
     const fr=c.forward_record||{};
     const g=fr.games||0, pr=fr.priced||0;
-    const row={name:String(c.id||"").replace(/-/g," ").toUpperCase(),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
+    const row={name:plainName(c.id),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
     if(g>0||pr>0) rows.push(row); else start.push(row);
   }
   rows.sort(function(a,b){ return (b.bal||0)-(a.bal||0); });
@@ -2700,7 +3140,9 @@ function leaderboardHTML(){
   const R=lbRows();
   const rows=R.rows, start=R.start;
   let h='<h2 class="sec">Leaderboard</h2>'
-    +'<p class="sec-sub">Every wallet, ranked by money. Every wallet started at $100.00 and bets a flat $5.00 a game. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear here.</p>';
+    +leadersTableHTML()
+    +'<h3 style="margin:24px 0 10px">Every wallet, ranked by money</h3>'
+    +'<p class="sec-sub">Every wallet started at $100.00 and bets a flat $5.00 a game. Profit % = how much the wallet made (or lost) for every $100 it bet. Only real, graded games count — practice scores never appear here.</p>';
   const NP=(S&&S.proving&&S.proving.candidates||[]).find(function(c){ return c.id==="nothing-portfolio"; });
   const npBal=(NP&&NP.wallet&&typeof NP.wallet.balance_usd==="number")?NP.wallet.balance_usd:100.00;
   h+='<div class="card" style="border-style:dashed;text-align:center;padding:12px 14px"><strong>Doing nothing: '+usd(npBal)+'</strong> — every wallet above this line is beating doing nothing. Every wallet below it would have been better off never betting at all.</div>';
@@ -3884,7 +4326,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+followAlongHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+leadersBoardHTML()+betOfDayHTML()+latestWinsHTML()+systemAtWorkHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kings2HTML())
@@ -3896,7 +4338,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+heroWalletHTML()+followAlongHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", oneLightHTML()+healthBannerHTML()+statusLineHTML()+gamesTickerHTML()+leadersBoardHTML()+betOfDayHTML()+latestWinsHTML()+systemAtWorkHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", leaderboardHTML())
       +pane("today", todaySlipHTML())
       +pane("kings", kingsHTML())
@@ -3953,6 +4395,20 @@ function stalePing(){
 load();
 setInterval(load, 60000);
 setInterval(stalePing, 60000);
+/* ---------- LOOK-7: the seconds-ago ticker on the Live strip ----------
+   The strip re-fetches every minute; this makes the freshness
+   visible between fetches, counting up from the status file's
+   own timestamp. Display only — it never touches the data. */
+function agoTick(){
+  const els=document.querySelectorAll("[data-ago-for]");
+  for(const el of els){
+    const t=new Date(el.getAttribute("data-ago-for")||"").getTime();
+    if(!isFinite(t)) continue;
+    const s=Math.max(0,Math.floor((Date.now()-t)/1000));
+    el.textContent=s<8?"just now":(s<60?(s+" seconds ago"):(s<3600?(Math.floor(s/60)+" min ago"):(Math.floor(s/3600)+" h ago")));
+  }
+}
+setInterval(agoTick, 1000);
 </script>
 <script>
 if ('serviceWorker' in navigator) {

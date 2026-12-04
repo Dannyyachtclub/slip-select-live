@@ -5,7 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 61 —
+Last updated: 2026-12-03 (LOOK-7 SITE FACELIFT —
+LEADERS FIRST, BET OF THE DAY, THE OLD WALLET
+DEMOTED: plain summary: the user ordered a
+big facelift on a voice call — the leaders
+board now leads Home (top strategies ranked
+by profit on new games, careful score as the
+tiebreak, every row saying whether the
+strategy plays every game or picks its
+spots), the Bet of the Day block puts the
+leaders' own picks up front as copy-ready
+tickets (who picked each one, Calgary start
+time, price, an honest confidence word), the
+market-weather code-label is gone from the
+page entirely — a plain sentence stands in
+its place — a "system at work" panel shows
+what the system is gathering, the latest
+wins have their own strip, and the old
+settled wallet ($51.29) is demoted to one
+small line low on Home. The graded
+77-game board is published, and the full
+self-check is back to 7 of 7. Full
+record: §8 item 67. Prior stamp: improvement loop run 61 —
 SLIP 51 GRADED — FRESH FORWARD COUNT 48 → 77,
 TWO COIN CONTROLS BURIED, FORWARD-1 STILL
 ABOVE THE DOUBLE LINE BUT NO NEW BASELINE
@@ -1720,6 +1741,30 @@ a live dashboard (PWA) the user follows on mobile.
   16/16. The real-browser 390px overflow check stays OWED
   (rounds 7–22 + this section; jsdom + no-fixed-width
   assertions stand in).
+- **LOOK-7 leaders-first facelift (2026-12-03, user voice-call
+  order; §8 item 67):** Home now opens with the Live strip
+  (pulsing dot, "Updated … Calgary" plus a ticking
+  seconds-ago count), then **The leaders** (top 5 strategies
+  by real profit score on fresh graded games, careful score
+  as tiebreak, record in words, "made $X for every $100 bet",
+  NOT PROVEN YET under 100 bets, and each row labelled
+  "Plays every game" or "Picks its spots — played X of N
+  games"), then the **Bet of the Day** block, a **Latest
+  wins** strip, and **The system at work** panel (the feed's
+  own counts only). The Leaderboard tab leads with the same
+  table for every strategy, split into the two groups, with
+  the pick-makers tagged; the wallet board sits below it.
+  The market-weather badge is now a plain sentence only —
+  the code-label strings appear nowhere in the page, not
+  even as script data keys. The old settled wallet is
+  demoted to a small line low on Home ("The old desk
+  record … it only moves when a desk slip settles"). Plain
+  names come from a page-side mirror of the exporter's
+  FOLLOW_ALONG_PLAIN_NAMES with the user's own LOOK-7 names
+  winning where they differ; no strategy code-name is a
+  headline on Home or the Leaderboard. Display only, as
+  ever: hero/grand-pick fields, the desk's chosen bets and
+  the publish gate are untouched.
 - **Programme:** `~/workspace/backtest` (data_core/, ledger_games.csv, mutation_loop_state.md,
   data_core/mutation_core.db, data_badminton/, vault/).
 - **Backups:** private repo `slip-select-backups` (same GitHub account, `Dannyyachtclub`) —
@@ -6753,6 +6798,202 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     tallies are verified complete; confirm
     the self-check returns to 7/7 after the
     bridge publishes the 77-game board.
+
+67. **LOOK-7 SITE FACELIFT — LEADERS FIRST,
+    BET OF THE DAY, PLAIN WEATHER, THE OLD
+    WALLET DEMOTED (user voice-call order,
+    2026-12-03 late evening Calgary).** The
+    user's words, in order: the leaderboard
+    must be easy to follow, with the best
+    strategies visibly leading and their
+    picks for the next card front and centre
+    as the recommended bets; "DOG WEATHER"
+    appears on the site and means nothing to
+    him; the homepage hero is a wallet stuck
+    at $51.29 forever and brings no
+    excitement; the site feels dead — he
+    wants to see the system working. Built
+    in index.html only (the one additive
+    data note is below); every number comes
+    from status.json at render time.
+    (a) LIVE STRIP: the status line now
+    reads "Live · Updated <time> Calgary ·
+    <seconds> ago · this page checks again
+    every minute" — the dot pulses while
+    live, a 1-second ticker counts the age
+    up from the file's own generated_at, and
+    the existing 60-second refetch is
+    unchanged. The paused/stale states keep
+    their wording. (b) THE LEADERS (Home top
+    5 + the Leaderboard tab's lead table):
+    every strategy with a priced bet on new
+    games, ranked by real profit score
+    (forward_record roi_pct), the careful
+    score (shrunk_roi_pct) as tiebreak and
+    shown on each row; record in words
+    ("42 wins, 35 losses"), profit as "made
+    $X for every $100 bet", bets played, a
+    NOT PROVEN YET tag under 100 bets, a
+    winning-streak flame at 3+ straight
+    wins counted off the strategy's own
+    receipts, and the label the user asked
+    for after seeing "6 games played" next
+    to 77: "Plays every game" when priced ==
+    the fresh total, else "Picks its spots
+    — played X of N games"; the Leaderboard
+    splits the table into those two groups
+    and tags the follow-along members
+    "Makes picks for the next slate". Plain
+    names throughout (page-side mirror of
+    the exporter's FOLLOW_ALONG_PLAIN_NAMES,
+    the user's LOOK-7 names winning:
+    forward-1 "The price rule",
+    inverse-vanguard "Bet against Vanguard",
+    the totals-gap family "Totals gap — our
+    projected score far from the book's
+    line", longshot-fade-4 "Fade the
+    longshot", cupdog "Cup underdogs",
+    rest-edge "Rest edge", select-gap20
+    "Big price gap", anti-portfolio "Fade
+    the kings together"; fade-steam-ghost,
+    the one id the exporter's map missed,
+    is named from its frozen mechanism,
+    "Fade big price surges the cameras
+    caught"). The wallet board (podium,
+    rows, start line, race) is kept below
+    the table, its candidate rows now
+    carrying the same plain names. On the
+    77-game board the top 5 read: Late price
+    surges +159.36% (3 bets), The live lag
+    +102.49% (7), Half-time value +90.91%
+    (1), Big price gap +83.91% (11), The
+    existence gap +80.50% (2) — small
+    samples, every one tagged NOT PROVEN
+    YET with its bet count in plain sight;
+    Bet against Vanguard (+30.48% on all
+    77) leads the plays-every-game group.
+    (c) BET OF THE DAY (the follow-up order
+    on the same call): the leaders' picks
+    for the next card as COPY-READY tickets,
+    strongest first, the day's #1 pick
+    biggest with a gold frame. Each ticket:
+    both teams (the fixture as locked), the
+    pick and its price, "Tips <12-hour time>
+    Calgary", WHO PICKED IT in plain names —
+    all of them when several leaders agree —
+    and a confidence word with bars.
+    CONFIDENCE RULE (auditable, also in the
+    page's code comments): picks come only
+    from the follow-along leaders (positive
+    real score on fresh graded games —
+    membership is the exporter's, off the
+    board; the page adds nobody); picks for
+    the same game and side are merged;
+    AGREEMENT = how many of those leaders
+    picked the same bet; High = 3+ agree, or
+    2+ agree with the most-tested agreeing
+    leader at 40+ bets; Medium = 2 agree, or
+    1 leader with 40+ bets and a careful
+    score above +10; Speculative =
+    everything else. Words and bars only —
+    never a confidence number — and the
+    figures behind each rating (agreement
+    count, most-tested backer's bet count,
+    best careful score) are printed on the
+    ticket. Prices and start times already
+    rode on the follow-along picks
+    themselves (price + tip_at from the
+    locked slip's own game data, verified
+    field by field), so NO exporter change
+    was needed and none was made. When the
+    next card isn't locked yet the block
+    says so plainly and shows the most
+    recent locked slip's picks (tonight:
+    Slip #51, whose #1 ticket is Burgos
+    @ 2.90, picked by Cup underdogs, Bet
+    against Vanguard and The price rule
+    stake-sized — High, 3 agree; 17 merged
+    leader picks in all). (d) LATEST WINS:
+    a strip of the winning picks from the
+    most recent graded slip, read off the
+    leaders' own receipts, credited to the
+    highest-ranked leader that made each
+    pick; streak flames as in (b). Motion
+    still only ever reflects a real state
+    change. (e) THE SYSTEM AT WORK: tiles
+    with the feed's own counts — games
+    graded 77 of 1,000, 98 strategies being
+    tested with 29 in profit, the latest
+    slip and its state, final price checks
+    captured on 15 of 29 games on the latest
+    slip, team news read on the player-watch
+    slip, capture-completeness lines for the
+    newest slip on record — plus the three
+    newest activity events with Calgary
+    times (event titles pass through a
+    plain-words filter). A count the feed
+    doesn't carry is shown as an activity
+    without a number, never invented.
+    (f) WEATHER: the badge is the plain
+    sentence alone ("Underdogs are winning
+    lately — over the last 100 graded
+    games, favourites lost $12.34 for every
+    $100 bet"); the Proving weather strip
+    chips read "Underdogs won" / "Favourites
+    won" / "Even"; and the two code-label
+    strings now appear NOWHERE in
+    index.html — the script recognises the
+    feed's tag by its first word and never
+    writes the label out. (g) THE OLD
+    WALLET: heroWalletHTML no longer
+    renders on Home; in its place low on
+    the page sits "The old desk record —
+    the desk's chosen bets since tracking
+    began: $51.29 (started at $100.00) · 19
+    wins, 25 losses · profit / loss −$48.71.
+    It only moves when a desk slip settles,
+    so it can sit at the same number for
+    days — that is why it no longer leads
+    this page." The desk's chosen bets
+    (Bets to bet), the Grand Pick ticket and
+    status.json's hero fields are untouched;
+    the follow-along per-leader blocks still
+    lead the Today tab, now under the same
+    plain names. Stamp: "New look · Dec 3 ·
+    LOOK-7" (meta look7-2026-12-03).
+    VERIFIED: the bridge's publish of the
+    graded 77-game board is in place
+    (slip-live commit 1bcc946; settled
+    triple, hero slip 51 and kings
+    unchanged, so the publish gate values
+    are byte-identical), an exporter re-run
+    in this session reproduced it, and the
+    full self-check is back to PASS 7 of 7 (spec seals, forward
+    records, wallets, ledger totals,
+    published board, settled, liar test),
+    closing the confirmation item 66 left
+    open. A node/jsdom harness executing
+    the page's own scripts against the real
+    status.json in BOTH render branches
+    passes 76 of 76: the two weather
+    code-labels absent from the whole
+    rendered page; the leaders board and
+    the Bet of the Day render with numbers
+    matching the board (top line, record in
+    words, the demoted $51.29 line present
+    and below the leaders); "Tips <time>
+    Calgary" on the tickets; no fixed pixel
+    widths over 390 in Home or the
+    Leaderboard; the jargon blocklist clean
+    on both panes. The standing 390px
+    real-browser check stays OWED (the
+    cloud browser has no viewport control;
+    the user's phone is the ground truth).
+    Kind of act (§5 rule 19): NON-COURT
+    (display). Next: slip 52's lock (item
+    66's next step) — its follow-along pass
+    will point the Bet of the Day at the new
+    card automatically.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
