@@ -5,7 +5,38 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 67 —
+Last updated: 2026-12-04 (improvement loop run 68 —
+THE MACHINE RESTARTED AGAIN AND ALL THREE
+SLIP-52 CAPTURE ARMS WERE DEAD; ALL THREE ARE
+RUNNING AGAIN FIVE HOURS BEFORE THE FIRST TIP:
+plain summary: the machine rebooted at 11:55Z,
+the second restart of the day, killing the
+closing-price watcher, the team-sheet /
+half-time arm and the live trail writer — the
+same silent death that hit slip 51 three times
+and slip 52 once already today. This run found
+it from the machine's own boot record two
+minutes after the reboot, restarted all three
+arms detached, and proved each from its own
+files (closing watcher cycle exit 0 at
+11:58:04Z with its cadence hold honoured,
+team-sheet / half-time arm cycling with
+correct pre-game refusals, live trail writing
+again — 1,456 to 1,470 rows). The gap is
+named: about four minutes of the live trail
+(11:54–11:58Z) while every game was still
+pre-tip — no tip, no half-time and no closing
+price fell inside it. Both 15-minute backstop
+jobs stand enabled and both succeeded on
+their first post-reboot cycle. The ghost
+dry run confirms no pass is due at this hour
+(dayopen + opening already recorded for all
+34 fixtures; midday is due 11:30 Calgary).
+The self-check passes 7 of 7 and the ledger
+is byte-identical. The fresh forward count
+stays 77 — slip 52 tips from 17:00Z today and
+grades tonight. Full record: §8 item 78.
+Prior stamp: improvement loop run 67 —
 DEC 4'S GHOST OPENING PASS IS SHOT AND EVERY
 SLIP-52 CAPTURE ARM IS VERIFIED ALIVE SIX
 HOURS BEFORE THE FIRST TIP: plain summary:
@@ -8324,6 +8355,100 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     --slip 52, GRADED marker in the same
     act) — fresh 77 → 96; then remove
     both slip-52 backstop jobs.
+
+78. **MACHINE RESTARTED AGAIN — ALL THREE
+    SLIP-52 CAPTURE ARMS DEAD AND RESTARTED
+    FIVE HOURS BEFORE THE FIRST TIP
+    (2026-12-04, improvement loop run 68 —
+    plain English: the second reboot of the
+    day silently killed every arm recording
+    slip 52; all three are running again and
+    proven from their own files).**
+    STATE READ: CONTINUITY current (run 67,
+    §8 item 77); ledger 685 rows, sha256
+    dc0c0c42… = 608 baseline + 77 fresh
+    exactly, so NO proving-harness re-run
+    was due and no candidate verdict moved.
+    FORWARD-1 stands 38-39, +6.61% on the 77
+    fresh games — above the +5.16%
+    first-double line, still NO new baseline
+    (77 priced < the baseline proof's 92).
+    SUGGESTION CHOSEN: the opening state
+    check found the machine had rebooted at
+    11:55Z (boot record; uptime 2 min at
+    11:57Z) — after run 67's all-alive audit
+    at ~11:01Z — and NO capture process
+    survived: no CLV shell arm, no in-window
+    arm, no live-trail writer in the process
+    list. Last cycles from their own files:
+    CLV watcher exit 0 at 11:48:55Z, lineup
+    exit 0 at 11:46:10Z, live trail last row
+    11:54Z (1,456 rows). This is the exact
+    slip-51 silent-death pattern (runs
+    51/55/58) and the second time today for
+    slip 52 (run 66). With slip 52's first
+    tip at 17:00Z, restoring the arms
+    immediately outranked every other act —
+    a dead CLV arm through the tips would
+    lose closing prices that can never be
+    recaptured. EXECUTED: restarted all
+    three arms detached (setsid, absolute
+    paths) at 11:58Z: CLV arm pid 2144
+    (clv_slip52_arm.sh), in-window arm pid
+    2145 (inwindow_slip52_arm.sh), live-trail
+    writer pid 2146 (live_trail_capture.py
+    --slip 52 --watch --interval 120).
+    Verified each from its own files: (a)
+    CLV watcher first cycle exit 0 at
+    11:58:04Z — 0 games touched, its cadence
+    hold honoured, so no closing price was
+    missed by the restart; receipts stand
+    15 covered, 14 CAPTURED, S52-06
+    NOT_CAPTURED reasoned/retried (its close
+    rides the ghost stand-in per run 65).
+    (b) In-window arm: lineup exit 0 at
+    11:58:26Z and halftime exit 0 at
+    11:58:43Z with correct pre-game refusals
+    on all games. (c) Live trail writing
+    again: 1,456 → 1,470 rows, latest row
+    11:58:04Z on its 2-minute cycle. Both
+    backstop jobs verified ENABLED on their
+    15-minute cadence (slip-clv-watch-slip52,
+    slip-inwindow-watch-slip52) and both
+    succeeded on their first post-reboot
+    cycle at 11:59Z — the second arms stand.
+    GHOST: dry run at 05:59 Calgary confirms
+    no pass due at this hour — dayopen +
+    opening already recorded for all 34
+    fixtures (census 2 x 34); midday is due
+    11:30–13:30 Calgary. MEASURED: before —
+    capture arms alive 0 of 3 (all killed by
+    the 11:55Z reboot), live trail stalled
+    at 1,456 rows / 11:54Z. After — arms
+    alive 3 of 3 plus 2 backstop jobs, each
+    first cycle proven from its own files;
+    self-check PASS 7/7 at 06:00 Calgary;
+    ledger byte-identical (685 rows,
+    dc0c0c42…); registry untouched at 98;
+    nothing published by this run. NAMED
+    GAP: about four minutes of the live
+    trail (11:54–11:58Z) — every game was
+    still scheduled/pre-tip; no tip, no
+    half-time and no closing price fell
+    inside it. NAMED NEXT ACTS (not done
+    this run): the ghost midday pass
+    (11:30–13:30 Calgary) and the windowed
+    lock/t60/t5/closing passes on later runs
+    today; the slip-52 hockey goalie capture
+    this afternoon once DailyFaceoff
+    confirmations land, before the NHL
+    tips. Kind of act (§5 rule 19):
+    NON-COURT (capture plumbing). NEXT
+    (unchanged): grade slip 52 tonight once
+    all 19 are final (auto_grade.py --slip
+    52, GRADED marker in the same act) —
+    fresh 77 → 96; then remove both
+    slip-52 backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
