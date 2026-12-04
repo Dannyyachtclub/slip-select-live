@@ -6,6 +6,46 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 79 — THE ORDERING FIX IS LIVE-PROVEN
+AND THE MACHINE RESTARTED A SEVENTH TIME:
+plain summary: the machine rebooted at
+22:36Z, the seventh restart today; the
+backstops — not the overseer — brought
+all three slip-52 capture arms back at
+22:43Z for the second restart in a row.
+This run then shot the mixed windowed
+moment run 78 named as the ordering fix's
+live proof: at 22:58Z closing, t5 and
+t60 were all due together; the runner
+executed closing FIRST and wrote 3 new
+closing rows, all priced, at 22:59:04Z —
+56 seconds before the 23:00Z tips
+(Bryant v Brown, Tennessee State v
+Grambling, New Haven v Columbia) — then
+t60 (12 new rows, 11 priced, for the
+00:00Z tips). That is the exact shape
+that missed three times in runs 75/76/77,
+now landed. One honest naming: no t5 row
+exists for those fixtures — by the time
+the real run computed its due set the
+fixtures sat under t5's 2-minute floor,
+so t5 was not due and the closing pass —
+the fresher, final look — superseded it;
+nothing was lost. Census now 5 passes x
+3 fixtures, 4 x 16, 3 x 15. Arms proven
+from their own files post-restart (CLV
+watcher exit 0 at 22:59:20Z, 8 captured;
+halftime exit 0 at 22:54:13Z with correct
+pre-game refusals; live trail 4,275 rows,
+latest 23:00Z). The restart gap is named:
+about 7 minutes of live trail
+(22:36–22:43Z) — no tip, half-time or
+closing price fell inside it. Self-check
+PASS 7 of 7 at 17:02 Calgary; ledger
+byte-identical (685 rows, dc0c0c42…).
+The fresh forward count stays 77 — slip
+52 grades tonight. Full record: §8
+item 91. Prior stamp: improvement loop
 run 78 — THE GHOST PASS ORDERING FIX IS
 LANDED: THE SEQUENTIAL-PASS MISS SHAPE
 (RUNS 75/76/77) IS CLOSED AT ITS ROOT:
@@ -9490,6 +9530,80 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     hockey hypothesis on its 4 hockey
     games in the same act; then remove
     both slip-52 backstop jobs.
+91. **IMPROVEMENT LOOP RUN 79 — SEVENTH
+    RESTART HEALED BY THE BACKSTOPS AGAIN;
+    GHOST PASS ORDERING FIX LIVE-PROVEN AT
+    THE 23:00Z TIPS.** Plain summary: the
+    machine rebooted at 22:36:32Z (seventh
+    restart today, after 20:36Z). The
+    15-minute backstop jobs restarted all
+    three slip-52 capture arms at 22:43Z
+    with no overseer hand — the second
+    consecutive restart healed this way
+    (run 77 was the first). Proven from
+    each arm's own files: CLV watcher exit
+    0 at 22:59:20Z (8 captured, 0 missed on
+    that cycle); in-window halftime arm
+    exit 0 at 22:54:13Z with correct
+    pre-game refusals (the 00:00Z games
+    still 'pre'); live trail writing on
+    its 2-minute cycle (4,275 rows, latest
+    23:00Z). GAP NAMED: about 7 minutes of
+    live trail (22:36–22:43Z) while games
+    were in play — no tip, no half-time
+    and no closing price fell inside it
+    (the next tips were 23:00Z). LIVE
+    PROOF OF THE RUN-78 ORDERING FIX: the
+    dry run at 22:57Z showed a mixed
+    windowed moment — DUE closing (3
+    fixtures, 0–20 min), DUE t5 (3, 2–12
+    min), DUE t60 (12, 50–70 min). The
+    real run (due set computed 22:58:20Z)
+    executed CLOSING FIRST under
+    PASS_PRIORITY and wrote 3 new closing
+    rows at 22:59:04Z, all priced (Bryant
+    Bulldogs v Brown Bears 1.7407/2.14,
+    ref pair present; Tennessee State
+    Tigers v Grambling Tigers 1.2817/3.8;
+    New Haven Chargers v Columbia Lions
+    4.2/1.2439, ref present) — 56 seconds
+    before their 23:00Z tips — then ran
+    t60 (12 new rows, 11 priced, 8 ref
+    pairs, for the 00:00Z tips). Under the
+    pre-fix order this same moment would
+    have swept t60 first and the closing
+    look would have raced the tip, as it
+    did in runs 75/76/77. T5 NAMED
+    HONESTLY: no t5 row exists for the
+    three fixtures — at the real run's
+    due computation they sat ~1.7 minutes
+    out, under t5's 2-minute floor, so t5
+    was not due; the closing pass is the
+    later, fresher look and superseded
+    it. No look was lost. Census after:
+    5 passes x 3 fixtures, 4 x 16, 3 x 15
+    (was 4 x 7, 3 x 27 at run 78's close —
+    the day's remaining fixtures each
+    gained their windowed looks).
+    PROVING BOARD FIRST: ledger 685 rows,
+    sha256 dc0c0c42…, fresh = 77 exactly,
+    all already scored — slip 52 in play,
+    not graded; no harness re-run due, no
+    kill/promotion change. FORWARD-1
+    stands 38-39, +6.61% on 77 — above the
+    +5.16% first-double line, still NO new
+    baseline (77 < 92). Self-check PASS
+    7/7 at 17:02 Calgary. Ledger
+    byte-identical; registry untouched at
+    98; nothing published by this run.
+    Kind of act (§5 rule 19): NON-COURT
+    (capture verification + ghost passes).
+    NEXT: windowed passes for the 00:00Z–
+    03:00Z tips as due; grade slip 52
+    tonight (77 → 96) with item 83's
+    hockey hypothesis graded in the same
+    act; then remove both slip-52
+    backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
