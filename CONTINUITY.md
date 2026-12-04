@@ -6,42 +6,39 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
-run 72 — THE MACHINE RESTARTED A FOURTH
-TIME TODAY AND ALL THREE SLIP-52 CAPTURE
-ARMS WERE DEAD AGAIN; ALL THREE ARE RUNNING
-AGAIN ONE HOUR BEFORE THE FIRST TIP, AND
-THE FOURTH GOALIE READ IS FROZEN: plain
-summary: the machine rebooted at 15:53:45Z
-(boots today: 09:54Z, 11:54Z, 15:53Z plus
-the overnight ones), killing the closing-
-price watcher, the team-sheet / half-time
-arm and the live trail writer — the same
-silent death as runs 66/68. This run found
-it from the boot record minutes later,
-restarted all three arms detached, and
-proved each from its own files: closing
-watcher exit 0 at 15:59:35Z, in-window
-lineup + half-time exits 0 at 15:58Z, live
-trail growing 2,129 → 2,157 rows. The gap
-is named: about five minutes of live trail
-(15:52–15:57Z), every game still pre-tip
-(first tip 17:00Z), no closing price lost
-(the watcher's prior cycle exited 15:48Z
-and its next captured on restart). The
-fourth goalie read is frozen at 15:58Z
-(16 rows): still one confirmed side,
-Semyon Varlamov for the Islanders, a
-backup; Drew Commesso and now Joey Daccord
-only 'Likely', never upgraded; the other
-sides honestly not captured. Self-check
-PASS 7 of 7 at 09:59 Calgary; ledger
-byte-identical (685 rows, dc0c0c42…). The
-fresh forward count stays 77 — slip 52
-tips from 17:00Z today and grades tonight,
-when its 4 hockey games give the daily
+run 73 — THE FIFTH AND FINAL PRE-TIP GOALIE
+READ IS FROZEN AND IT FOUND A SECOND
+CONFIRMED SIDE: plain summary: no further
+machine restart (boot still 15:53:45Z), all
+three slip-52 capture arms proven still
+cycling from their own files an hour after
+run 72 restarted them, and the goalie
+capture was re-run for the fifth and final
+pre-tip time at 16:57:44Z — minutes before
+the day's first tip and hours before the
+NHL tips. Joel Hofer is now CONFIRMED for
+St Louis, a primary — the day's second
+confirmed side, after four reads with only
+one. The frozen file now holds 20 rows
+(5 reads x 4 games): Semyon Varlamov
+(Islanders, backup) and Joel Hofer
+(Blues, primary) confirmed; Drew Commesso
+and Joey Daccord still only 'Likely',
+never upgraded; the other 4 sides honestly
+not captured. Self-check PASS 7 of 7 at
+10:58 Calgary; ledger byte-identical (685
+rows, dc0c0c42…). The fresh forward count
+stays 77 — slip 52 grades tonight, when
+its 4 hockey games give the daily
 overseer's pre-registered FORWARD-1 hockey
 hypothesis (item 83) its first test. Full
-record: §8 item 84. Prior stamp: daily
+record: §8 item 85. Prior stamp: improvement loop
+run 72 — the machine restarted a fourth
+time today (15:53:45Z), all three slip-52
+capture arms were dead again and were
+restarted and proven from their own files,
+and the fourth goalie read was frozen with
+still one confirmed side. Full record: §8 item 84. Prior stamp: daily
 overseer — ALL THREE DEC-1 GATES RE-VERIFIED PASS LIVE
 TODAY, AND THE FORWARD-1 BLOWUP ON THE 77
 FRESH GAMES IS NAMED AS ONE SLICE: SLIP 51
@@ -8949,6 +8946,59 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     grade item 83's hockey hypothesis on
     slip 52's 4 hockey games in the same
     act; then remove both backstop jobs.
+
+85. **IMPROVEMENT LOOP RUN 73 — FIFTH AND
+    FINAL PRE-TIP GOALIE READ FROZEN; A
+    SECOND SIDE CONFIRMED (JOEL HOFER,
+    ST LOUIS, PRIMARY); ALL THREE CAPTURE
+    ARMS STILL CYCLING.** Proving board
+    first: ledger 685 rows, sha256
+    dc0c0c42…, fresh = 77 exactly (slips
+    49–51), proving_board.json (2026-12-04
+    01:13 Calgary) already carries those
+    77 — no new graded games, no harness
+    re-run due, no kill/promotion change;
+    FORWARD-1 stands 38-39, +6.61% on 77
+    priced, above the +5.16% first-double
+    line but below the baseline proof's
+    92-game count, so NO new baseline.
+    Boot record: still 15:53:45Z — no
+    fifth restart. Arms proven from their
+    own files: CLV arm pid 2477 (last cycle
+    exit 0 at 16:49:30Z), in-window arm
+    pid 2478 (lineup + halftime exits 0 at
+    16:49Z, correct pre-game refusals),
+    live-trail writer pid 2479 writing on
+    its 2-minute cycle (2,535 rows, latest
+    16:57:40Z). GOALIE: fifth read frozen
+    16:57:44Z after a dry run showing the
+    new confirmation (goalies_2026-12-04
+    .jsonl now 20 rows, 5 reads x 4 games)
+    — TWO CONFIRMED sides: Semyon Varlamov
+    (NYI, backup for Ilya Sorokin) and,
+    NEW this read, Joel Hofer (STL,
+    CONFIRMED — PRIMARY). 'Likely' only,
+    never upgraded: Drew Commesso (CHI),
+    Joey Daccord (SEA); other 4 sides
+    honestly NOT_CAPTURED. This is the
+    final pre-game read the slip-52 goalie
+    extension is built from. Ghost film:
+    dayopen + opening passes stand (34
+    fixtures, 30 priced); the midday pass
+    is not due until its 11:30–13:30
+    Calgary window. Self-check PASS 7/7
+    at 10:58 Calgary. Ledger byte-
+    identical; candidates.json untouched,
+    registry 98. Nothing published by
+    this run (bridge's job). Kind of act
+    (§5 rule 19): NON-COURT (capture
+    plumbing). NEXT: ghost midday pass in
+    its window; build the slip-52 goalie
+    extension from this final read; grade
+    slip 52 tonight (77 → 96) and grade
+    item 83's hockey hypothesis on slip
+    52's 4 hockey games in the same act;
+    then remove both backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
