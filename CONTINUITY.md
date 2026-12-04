@@ -6,6 +6,33 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 76 — THE WINDOWED GHOST PASSES FOR THE
+EVENING TIPS ARE SHOT AND EVERY SLIP-52
+CAPTURE ARM IS STILL CYCLING MID-WINDOW:
+plain summary: no sixth restart (boot still
+17:52:41Z); all three capture arms proven
+from their own files mid-window — the
+closing watcher exit 0 at 19:53Z (14
+captured, S52-06 still honestly not
+captured), the in-window arm captured
+S52-02's half-time (1-0) at 19:57Z, the live
+trail writing on its 2-minute cycle (3,711
+rows, latest 20:02Z). The ghost dry run at
+19:57Z showed t60, t5 and closing passes
+due; the real run shot a third t60 row
+(Prairie View, honestly unpriced) and the
+closing pass for Sporting CP v Maritimo
+(priced, sharp pair + draw on file) —
+Alavés v Espanyol tipped during the
+sequential passes, so its t5/closing look
+was missed exactly as run 75's fixture was,
+and its last pre-tip look stays its t60
+pass; named, not hidden. Census now
+4 passes x 4 fixtures, 3 x 30. Self-check
+PASS 7 of 7 at 20:03Z; ledger byte-identical
+(685 rows, dc0c0c42…). The fresh forward
+count stays 77 — slip 52 grades tonight.
+Full record: §8 item 88. Prior stamp: improvement loop
 run 75 — EVERY SLIP-52 CAPTURE ARM VERIFIED
 ALIVE AN HOUR AFTER THE FIFTH RESTART, THE
 SLIP-52 GOALIE EXTENSION IS BUILT FROM THE
@@ -9192,6 +9219,68 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     hockey hypothesis on its 4 hockey
     games in the same act; then remove
     both backstop jobs.
+
+88. **IMPROVEMENT LOOP RUN 76 — WINDOWED
+    GHOST PASSES FOR THE EVENING TIPS SHOT;
+    EVERY SLIP-52 CAPTURE ARM STILL CYCLING
+    MID-WINDOW.** Plain summary: the ghost
+    camera took the evening looks that were
+    due and every capture arm is proven
+    alive from its own files while slip 52
+    plays. Proving board first: ledger 685
+    rows, sha256 dc0c0c42…, fresh = 77
+    exactly (slips 49–51) — slip 52 in play,
+    not graded; no harness re-run due, no
+    kill/promotion change; FORWARD-1 stands
+    38-39, +6.61% on 77 priced, above the
+    +5.16% first-double line but below the
+    baseline proof's 92-game count, so NO
+    new baseline. Boot record: still
+    17:52:41Z — no sixth restart. ARMS FROM
+    OWN FILES: CLV shell pid 4461, watcher
+    cycle exit 0 at 19:53:54Z, 14 CAPTURED /
+    S52-06 NOT_CAPTURED standing (retried
+    every cycle); in-window arm pid 4446,
+    lineup exit 0 at 19:56:05Z and halftime
+    exit 0 at 19:57:18Z with S52-02's
+    half-time CAPTURED (Telstar 1-0 FC
+    Groningen; second-half lines honestly
+    NOT_CAPTURED); live trail pid 2732
+    writing on its 2-minute cycle (3,711
+    rows, latest 20:02Z). Exactly one of
+    each arm. GHOST: dry run at 19:57Z
+    (13:57 Calgary file time) showed DUE
+    t60 (1 fixture), t5 (1) and closing (2);
+    the real run shot t60 at 19:59Z — 1 new
+    row, Prairie View A&M v Jarvis Christian
+    (21:00Z tip), honestly UNPRICED — and
+    the closing pass at 20:00Z — 1 new row,
+    Sporting CP v Maritimo (20:15Z tip),
+    priced 1.1538 / 15.0, draw 8.0, with the
+    sharp pair (1.1515 / 17.87) and sharp
+    draw (8.85) on file. NAMED MISS, same
+    shape as run 75: Alavés v Espanyol
+    (20:00Z tip) was the second closing-due
+    fixture and the t5-due fixture; it
+    tipped during the ~3.5 minutes the
+    sequential passes took, so no t5 or
+    closing row exists for it and its last
+    pre-tip look stays its t60 pass
+    (19:00Z, priced). Census: 4 passes x 4
+    fixtures, 3 x 30. Self-check PASS 7/7
+    at 20:03Z. Ledger byte-identical;
+    candidates.json untouched, registry 98.
+    Nothing published by this run (bridge's
+    job — the bridge's own publishes today
+    carry slip 52's live games). Kind of
+    act (§5 rule 19): NON-COURT (capture
+    plumbing). NEXT: windowed ghost passes
+    for the later US tips (23:00Z–03:00Z) as
+    due on later runs; grade slip 52
+    tonight (77 → 96) and grade item 83's
+    hockey hypothesis on its 4 hockey games
+    in the same act; then remove both
+    backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
