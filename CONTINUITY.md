@@ -5,8 +5,44 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (daily overseer —
-ALL THREE DEC-1 GATES RE-VERIFIED PASS LIVE
+Last updated: 2026-12-04 (improvement loop
+run 72 — THE MACHINE RESTARTED A FOURTH
+TIME TODAY AND ALL THREE SLIP-52 CAPTURE
+ARMS WERE DEAD AGAIN; ALL THREE ARE RUNNING
+AGAIN ONE HOUR BEFORE THE FIRST TIP, AND
+THE FOURTH GOALIE READ IS FROZEN: plain
+summary: the machine rebooted at 15:53:45Z
+(boots today: 09:54Z, 11:54Z, 15:53Z plus
+the overnight ones), killing the closing-
+price watcher, the team-sheet / half-time
+arm and the live trail writer — the same
+silent death as runs 66/68. This run found
+it from the boot record minutes later,
+restarted all three arms detached, and
+proved each from its own files: closing
+watcher exit 0 at 15:59:35Z, in-window
+lineup + half-time exits 0 at 15:58Z, live
+trail growing 2,129 → 2,157 rows. The gap
+is named: about five minutes of live trail
+(15:52–15:57Z), every game still pre-tip
+(first tip 17:00Z), no closing price lost
+(the watcher's prior cycle exited 15:48Z
+and its next captured on restart). The
+fourth goalie read is frozen at 15:58Z
+(16 rows): still one confirmed side,
+Semyon Varlamov for the Islanders, a
+backup; Drew Commesso and now Joey Daccord
+only 'Likely', never upgraded; the other
+sides honestly not captured. Self-check
+PASS 7 of 7 at 09:59 Calgary; ledger
+byte-identical (685 rows, dc0c0c42…). The
+fresh forward count stays 77 — slip 52
+tips from 17:00Z today and grades tonight,
+when its 4 hockey games give the daily
+overseer's pre-registered FORWARD-1 hockey
+hypothesis (item 83) its first test. Full
+record: §8 item 84. Prior stamp: daily
+overseer — ALL THREE DEC-1 GATES RE-VERIFIED PASS LIVE
 TODAY, AND THE FORWARD-1 BLOWUP ON THE 77
 FRESH GAMES IS NAMED AS ONE SLICE: SLIP 51
 HOCKEY: plain summary: lock gate PASS on
@@ -8856,6 +8892,63 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip 52 tonight (77 → 96) and grade
     this hypothesis on its hockey slice in
     the same act's reporting.
+
+84. **IMPROVEMENT LOOP RUN 72 — MACHINE
+    RESTARTED A FOURTH TIME TODAY (15:53:45Z);
+    ALL THREE SLIP-52 CAPTURE ARMS DEAD AND
+    RESTARTED, PROVEN FROM THEIR OWN FILES;
+    FOURTH GOALIE READ FROZEN.** Proving
+    board first: ledger 685 rows,
+    sha256 dc0c0c42…, fresh = 77 exactly
+    (slips 49–51) — no new graded games, no
+    harness re-run due, no kill/promotion
+    change; FORWARD-1 stands 38-39, +6.61%
+    on 77 priced, above the +5.16% first-
+    double line but below the baseline
+    proof's 92-game count, so NO new
+    baseline. Boot record: machine rebooted
+    15:53:45Z; all three shell arms' last
+    exits predate it (CLV 15:48:33Z,
+    in-window 15:44:56Z, live trail last row
+    15:52Z) and no arm process survived.
+    Restarted detached (setsid, absolute
+    paths) at 15:57Z: CLV arm pid 2477,
+    in-window arm pid 2478, live-trail
+    writer pid 2479. Proof: CLV watcher
+    exit 0 at 15:59:35Z (receipts appended);
+    in-window lineup exit 0 15:58:01Z and
+    halftime exit 0 15:58:09Z with correct
+    pre-game refusals; live trail 2,129 →
+    2,157 rows and writing on its 2-minute
+    cycle. Both 15-minute backstop jobs
+    (slip-clv-watch-slip52,
+    slip-inwindow-watch-slip52) stand
+    enabled. Gap named: ~5 minutes of live
+    trail (15:52–15:57Z), all pre-tip; no
+    tip, half-time or closing price fell
+    inside it. GOALIE: fourth read frozen
+    15:58:25Z (goalies_2026-12-04.jsonl now
+    16 rows, 4 reads × 4 games) — still one
+    CONFIRMED side, Semyon Varlamov (NYI,
+    backup for Ilya Sorokin); 'Likely' only:
+    Drew Commesso (CHI) and Joey Daccord
+    (SEA, new this read), never upgraded;
+    other 5 sides honestly NOT_CAPTURED.
+    Self-check PASS 7/7 at 09:59 Calgary
+    (15:59Z). Ledger byte-identical;
+    candidates.json untouched, registry 98.
+    Nothing published by this run (bridge's
+    job). Kind of act (§5 rule 19):
+    NON-COURT (capture plumbing). NEXT:
+    ghost midday pass in its 11:30–13:30
+    Calgary window; a further goalie re-run
+    only if new confirmations land before
+    the NHL tips; build the slip-52 goalie
+    extension from the final pre-game read;
+    grade slip 52 tonight (77 → 96) and
+    grade item 83's hockey hypothesis on
+    slip 52's 4 hockey games in the same
+    act; then remove both backstop jobs.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
