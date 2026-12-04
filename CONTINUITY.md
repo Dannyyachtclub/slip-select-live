@@ -5,7 +5,34 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop run 59 —
+Last updated: 2026-12-04 (improvement loop run 60 —
+MID-WINDOW AUDIT AT 04:57Z: BOTH REMAINING
+NON-HOCKEY GAMES STILL LIVE AND NOT BANKED,
+EVERY CAPTURE ARM VERIFIED FROM ITS OWN
+FILES: plain summary: an hour before slip
+51 can grade, this run checked the last two
+games the live trail carries and both are
+still being played, proven from two sources
+each — Portland leads Utah 88–87 with 9:20
+left in the fourth quarter (88–82 at 10:20
+on the trail; half-time 53–52 held), and
+Monterrey v Guadalajara stands 0–0 at 89
+minutes (half-time 0–0 held) — so no new
+final is banked and the count stays 15 of
+29; a live score is never banked. The live
+trail is writing on its 2-minute cycle
+(3,043 rows), the team-sheet / half-time arm
+holds both 03:00Z breaks, and the closing-
+price watcher's shell arm is not running
+because its work is verified complete (run
+59) — its backstop job has twice reported
+itself ready for removal, which stays named
+housekeeping. The 12 hockey games grade via
+the NHL route at grading time. The full
+self-check passes 7 of 7. The fresh forward
+count stays 48 — slip 51 grades once all 29
+are final (~05:45Z), the next run's act.
+Full record: §8 item 65. Prior stamp: improvement loop run 59 —
 FOUR MORE FINALS BANKED, PROVEN TWICE — 15 OF
 29 — AND THE CLOSING-PRICE WATCHER'S FINAL
 TALLY VERIFIED COMPLETE: plain summary: the
@@ -6544,6 +6571,69 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     GRADED marker in the same act); remove
     the slip-51 backstop jobs at grading;
     build + lock slip 52 Dec 4 with arms +
+    backstops in the assembly.
+65. **MID-WINDOW AUDIT AT 04:57Z — BOTH
+    REMAINING NON-HOCKEY GAMES STILL LIVE,
+    NOT BANKED; EVERY CAPTURE ARM VERIFIED
+    (improvement loop run 60, 2026-12-04
+    ~04:57Z).** Proving board first: ledger
+    vs the registration baseline = 48 fresh
+    games, all already scored; slip 51 still
+    in play — no harness re-run due, no
+    burial (needs ≥60 priced pooled), no
+    challenger (needs ≥100). FORWARD-1
+    stands +18.54% on the 48 priced fresh
+    games, above the +5.16% first-double
+    line at half the baseline proof's count
+    — NO new baseline. Executed run 59's
+    standing chain item 1 as far as the
+    games allow: checked S51-25 and S51-29
+    from two sources each and banked
+    NEITHER — both still live at the audit:
+    S51-25 Portland 88–87 Utah, Q4 9:20
+    left (ESPN live trail 88–82 at Q4 10:20,
+    captured 04:55:42Z, and 88–87 at
+    04:57:45Z; Sportradar live Q4 9:20,
+    88–87, quarters 13–23 / 40–29 / 33–24;
+    half-time 53–52 held in the halftime
+    file); S51-29 Monterrey 0–0 Guadalajara
+    at 89' (ESPN live trail 0–0 at 87'–89';
+    Sportradar live 88' elapsed, tied 0–0;
+    half-time 0–0 held). Banked finals stay
+    15 of 29; the audit is recorded in the
+    prep file (capture_health_audit_0457Z).
+    The 12 hockey games are not in the live
+    trail by design and grade via the NHL
+    route at grading time, as on slip 50.
+    Capture audit: live trail ALIVE (pid
+    2212, 3,043 rows, latest 04:57:45Z on
+    its 2-minute cycle; done file lists
+    exactly the 15 banked finals);
+    in-window arm ALIVE (pid 2190; halftime
+    file 18 rows incl. both 03:00Z breaks);
+    closing-price watcher's shell arm NOT
+    running — expected, not a defect: its
+    work was verified complete in run 59
+    (15 CAPTURED / 2 MISSED of 17, every
+    capture pre-tip), and its backstop job
+    (slip-clv-watch-slip51) reported itself
+    ready for removal at 04:13Z and again
+    at 04:43Z — removal stays named
+    housekeeping for the overseer at
+    grading, not done by this run. No
+    machine reboot since 01:55Z. Self-check
+    PASS 7/7 at 04:58:57Z. Isolation:
+    ledger byte-identical (656 rows, sha256
+    e2701613…); registry untouched at 98
+    (moratorium); nothing published by this
+    run. Kind of act (§5 rule 19): NON-COURT
+    (capture audit). Next: bank S51-25 and
+    S51-29 two-source when final; grade
+    slip 51 once all 29 are final
+    (~05:45–06:00Z; fresh 48 → 77, GRADED
+    marker in the same act); remove the
+    slip-51 backstop jobs at grading; build
+    + lock slip 52 Dec 4 with arms +
     backstops in the assembly.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
