@@ -6,6 +6,39 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 91 — SLIP 53'S NBA NEWS IS
+CAPTURED AND FROZEN BEFORE THE TIPS,
+AND EVERY CAPTURE ARM IS VERIFIED
+CYCLING: plain summary: the two NBA
+games on slip 53 (Boston @ Detroit
+and Memphis @ Portland) stood
+NOT_CAPTURED; the official injury
+report's Dec 5, 2:45 AM ET edition
+is now frozen on both — 17 events
+(14 out, 3 questionable) read from
+three cross-checked mirrors of the
+official report (the direct host
+still 403s from here), with two
+single-source fringe rows excluded
+by name. The freeze step files both
+games PARTIAL with 0 contradictions
+(the slip-52 shape), the grading
+extensions are built (outs: Detroit
+game 0 fav / 4 dog; Portland game
+4 fav / 6 dog), the follow-along
+re-run lifts strategies with fires
+41 → 49, and the intake re-validates
+clean with all 40 locked picks
+untouched. No new machine restart
+this hour (boot still 09:28Z); all
+three capture arms proven cycling
+from their own files (CLV exit 0
+11:03:38Z, halftime exit 0 11:02:18Z,
+live trail 1,232 rows). Self-check
+PASS 7/7; ledger byte-identical
+(704 rows, 68a51d65…); fresh count
+stays 96. Full record: §8 item 105.
+Prior stamp: 2026-12-05 (improvement
 loop run 90 — THE MACHINE RESTARTED
 AGAIN AT 09:28Z AND ALL THREE
 SLIP-53 CAPTURE ARMS WERE DEAD; ALL
@@ -10941,6 +10974,101 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip-52 backstop jobs. Kind of
     act (§5 rule 19): NON-COURT
     (capture recovery + ghost film).
+
+105. **RUN 91 — SLIP 53'S NBA NEWS
+    CAPTURED AND FROZEN BEFORE THE
+    TIPS (17 EVENTS, BOTH NBA GAMES);
+    ALL THREE CAPTURE ARMS VERIFIED
+    CYCLING (2026-12-05).** Run 90's
+    named next act (1), executed.
+    Slip 53's basketball partition is
+    6 NCAAB games (no dated feed —
+    honestly NOT_TESTABLE, unchanged)
+    and 2 NBA games: S53-36 Boston @
+    Detroit (00:30Z Dec 6) and S53-38
+    Memphis @ Portland (03:00Z Dec 6),
+    both standing NOT_CAPTURED at run
+    open. (1) SOURCE: the official
+    NBA injury report's 12/05/26
+    02:45 AM ET edition (07:45Z,
+    before both tips). Direct
+    ak-static read re-verified HTTP
+    403 from this VM (five edition
+    URLs probed ~10:58Z, all 403 —
+    the runs 16/44/64 pattern); the
+    SportsEdgePicks mirror did not
+    surface this run, so the rows
+    were read ~11:00Z from three
+    cross-checked verbatim mirrors
+    of the official report
+    (jayegger.com, Statsbench,
+    IsHePlayingTonight) — every
+    filed row agrees across at least
+    two mirrors. EXCLUDED BY NAME
+    (single-source, never filed):
+    Paul George (Boston, Questionable
+    — one mirror only, contradicted
+    by two mirrors stating Boston
+    lists no injuries) and Isaac
+    Jones (Detroit, Questionable —
+    one mirror only). Edition extract
+    saved verbatim:
+    data_core/news_report_2026-12-05_
+    0245ET.json (17 rows, 2 games).
+    (2) CAPTURE + FREEZE:
+    news_capture_nba.py (frozen
+    mapping) receipt — 17 events
+    (14 Out + 3 Questionable→
+    DOUBTFUL), 0 foreign, 0 excluded;
+    blocks merged into slip53.json
+    (S53-36 RECORDED 5 events, S53-38
+    RECORDED 12); news_freeze_step
+    files both PARTIAL, 17 events,
+    0 contradictions (the slip-52
+    shape: no price pair observed at
+    the report moment, lock pair
+    never substituted). (3)
+    EXTENSIONS + FOLLOW-ALONG:
+    build_extensions --slip 53 —
+    news outs S53-36 fav 0 / dog 4,
+    S53-38 fav 4 / dog 6; names and
+    17-item files on file.
+    Follow-along re-run: 49
+    strategies with fires (was 41).
+    Intake re-validated after the
+    merge (VALIDATION PASS, all 40
+    locked picks reproduce; picks
+    and prices untouched). (4) ARM
+    AUDIT: no new restart (boot
+    still 09:28:16Z); CLV watcher
+    exit 0 at 11:03:38Z (26 captured
+    / 2 not, 28 receipts); halftime
+    exit 0 at 11:02:18Z, correct
+    pre-game refusals; live trail
+    1,232 rows and writing. Ghost
+    dry run at 11:07Z: only dayopen
+    + opening due, both recorded —
+    no windowed pass due yet (t60
+    for the 12:30Z tip opens
+    ~11:30Z). Self-check PASS 7/7
+    at 05:03 Calgary; ledger
+    byte-identical (704 rows,
+    68a51d65…); fresh count 96.
+    NEXT: (1) windowed ghost passes
+    as due from ~11:30Z (urgency
+    order), ghost midday pass
+    17:30–19:30Z; (2) goalie reads
+    before the 18:00Z+ hockey tips
+    + goalie extension; (3) hourly
+    arm audits; (4) grade slip 53
+    tonight (96 → 136; first
+    challenger/graduation verdicts);
+    (5) live-trail fetch timeout +
+    staleness-aware backstop (runs
+    83/84); remove the spent slip-52
+    backstop jobs. Kind of act
+    (§5 rule 19): NON-COURT (news
+    capture/freeze + arm audit).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
