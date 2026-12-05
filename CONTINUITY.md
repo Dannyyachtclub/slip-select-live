@@ -6,6 +6,49 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 99 — THE CLV ARM DIED
+SILENTLY A FOURTH TIME AND THE
+IN-WINDOW ARM WITH IT, WITH NO NEW
+BOOT; BOTH RESTARTED AND PROVEN,
+S53-18/S53-19'S HALF-TIMES ARE
+PROVEN ON THE LIVE TRAIL, THE GHOST
+T60 FOR THE 20:00Z TIPS LANDED 11 OF
+11 PRICED, AND A TIMED RUNNER IS
+ARMED FOR THE 19:45Z CLOSING: plain
+summary: no seventh restart (boot
+still 17:39:38Z), but both shell
+arms restarted at 17:57Z completed
+exactly one cycle and died silently
+again — the CLV arm's fourth silent
+death. Both restarted detached at
+18:57Z and proven from their own
+files (CLV watcher exit 0 18:58:20Z,
+26 captured / 2 missed; lineup and
+halftime exits 0; live trail never
+stopped, 4,399 rows). S53-18
+(Baylor 41-34 Memphis) and S53-19
+(Florida State 51-48 Dayton)
+half-times fell in the dead window
+and are proven on the live trail
+(Halftime reads 18:00:36-18:15:04Z),
+not the halftime file — grading
+cites the trail. The ghost runner
+shot the t60 pass for the 20:00Z
+tips: 11 new rows, all priced; the
+closing pass added 1 priced row
+(New Mexico, 19:15Z tip). Ghost
+file 655 rows; census 3 x 97, 4 x
+48, 5 x 33, 6 x 1. NAMED MISS:
+S53-28/S53-29 (19:45Z tips) got no
+t60 look — its window fell in the
+dead gap; a timed runner is armed
+to fire their closing at 19:26Z
+and t5 at ~19:38Z. Self-check PASS
+7/7 at 13:01 Calgary; ledger byte-
+identical (704 rows, 68a51d65...);
+fresh count stays 96. Full record:
+section 8 item 114.
+Prior stamp: 2026-12-05 (improvement
 loop run 98 — THE CLV ARM DIED
 SILENTLY A THIRD TIME, IN ITS
 SLEEP, AND THE MACHINE RESTARTED
@@ -12426,6 +12469,122 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      of act (section 5 rule 19):
      NON-COURT (arm restarts + ghost
      film).
+
+114. **RUN 99 — THE CLV ARM DIED
+     SILENTLY A FOURTH TIME AND THE
+     IN-WINDOW ARM WITH IT, WITH NO
+     NEW BOOT; BOTH RESTARTED AND
+     PROVEN, S53-18/S53-19'S
+     HALF-TIMES ARE PROVEN ON THE
+     LIVE TRAIL, THE GHOST T60 FOR
+     THE 20:00Z TIPS LANDED 11 OF 11
+     PRICED, AND A TIMED RUNNER IS
+     ARMED FOR THE 19:45Z CLOSING
+     (2026-12-05).** Item 113's next
+     acts (1)(2), taken in their
+     window. (1) PROVING BOARD
+     FIRST: ledger vs baseline = 96
+     fresh exactly, all scored;
+     slip 53 in play, not graded;
+     no harness re-run due, no kill
+     / challenger change; FORWARD-1's
+     first rolling double stands
+     (baseline +6.66% on 96, next
+     target +13.32%). (2) ARM AUDIT
+     — BOTH SHELL ARMS DEAD AGAIN,
+     NO BOOT: boot still 17:39:38Z
+     (no seventh restart), but CLV
+     pid 3295 and in-window pid 3294
+     (run 98's 17:57Z restarts) each
+     completed exactly ONE cycle
+     (CLV watcher exit 0 17:59:40Z;
+     lineup 17:57:52Z / halftime
+     18:00:08Z) and then died with
+     no finish line — the silent-
+     death shape's FOURTH take of
+     the CLV arm. Cause NOT proven,
+     none asserted (memory tight at
+     audit: 244 MB free / 477 MB
+     available of 7,934 MB — a fact
+     only). The live-trail writer
+     (pid 3351) never stopped
+     (4,359 -> 4,399 rows). (3)
+     RESTARTS at 18:57Z (detached,
+     setsid, run-89 scripts): CLV
+     pid 8923, in-window pid 8924,
+     exactly one of each. PROVEN
+     FROM THEIR OWN FILES: CLV
+     watcher exit 0 18:58:20Z (26
+     captured / 2 missed, 4
+     receipts); lineup exit 0
+     (527 -> 529 rows; S53-28/29
+     sheets honestly NOT_CAPTURED,
+     not out yet); halftime exit 0
+     18:57:51Z. (4) S53-18/S53-19
+     HALF-TIMES PROVEN ON THE TRAIL
+     (the S53-10 shape): their
+     breaks fell ~18:00-18:03Z in
+     the dead window; the halftime
+     file stays 18 rows, but the
+     live trail read both at
+     Halftime repeatedly
+     (18:00:36Z-18:15:04Z) — S53-18
+     Baylor v Memphis 41-34, S53-19
+     Florida State v Dayton 51-48.
+     Grading cites the trail; no
+     input lost. (5) GHOST: real
+     runner launched 18:59Z, exit
+     0, urgency order — closing
+     judged at pass start 12:59:20
+     Calgary wrote 1 new priced row
+     (New Mexico v New Mexico
+     State, 19:15Z tip, 1.0278 /
+     16.0; the other due fixtures
+     already held rows); t60 shot
+     11 new rows, ALL priced, 8 ref
+     pairs, 3 ref draws, for the
+     20:00Z tips incl. Pittsburgh
+     Penguins v New Jersey Devils
+     (2.14 / 1.7407); midday no-op.
+     Ghost file 643 -> 655 rows;
+     census 3 x 97, 4 x 48, 5 x 33,
+     6 x 1. (6) NAMED MISS + ARMED
+     RECOVERY: S53-28 Napoli v Lecce
+     and S53-29 AS Monaco v Angers
+     (19:45Z tips) got NO t60 look —
+     the window (18:35-18:55Z) fell
+     inside the dead-arm gap. Both
+     carry three priced ghost looks
+     and a priced CLV capture from
+     17:59Z (Napoli 1.3534/8.33,
+     draw 5.77; Monaco 1.2695 /
+     11.32, draw 6.3). A TIMED
+     RUNNER (ghost_closing_1945z_
+     run99.sh, pid 9119) fires the
+     ghost runner at 19:26Z for
+     their closing and again
+     ~19:38Z for t5 — the next
+     hourly run lands after the
+     tip. Its result is graded next
+     run. Self-check PASS 7/7 at
+     13:01 Calgary; ledger byte-
+     identical (704 rows,
+     68a51d65...); fresh count
+     stays 96. NEXT: (1) verify the
+     timed 19:45Z closing/t5 result
+     + hourly arm audits until
+     grading; the staleness-aware
+     backstop build stays the top
+     owed build (four silent CLV
+     deaths); (2) ghost lock pass
+     17:30-18:30 Calgary + evening
+     hockey t60/closing (00:00-
+     03:00Z); (3) goalie re-read
+     for the late hockey games;
+     (4) grade slip 53 tonight
+     (96 -> 136). Kind of act
+     (section 5 rule 19): NON-COURT
+     (arm restarts + ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
