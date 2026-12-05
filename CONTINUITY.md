@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (SPECIALIST
+Last updated: 2026-12-05 (improvement
+loop run 88 — SLIP 53 LOCKED FOR
+DEC 5 AND SLIP 52'S GRADED MARKER
+REPAIRED: plain summary: slip 53 is
+locked with 40 priced games (chosen:
+Rhode Island @ 2.95, Werder Bremen
+@ 3.15, Memphis @ 2.36), all lock-time
+gates PASS; and the grading-latency
+gate was found FAILING on slip 52 —
+run 86 graded it but never wrote the
+GRADED marker — now repaired from the
+proven record and the gate PASSes
+again. Tonight's grading takes the
+fresh count 96 → 136 and carries
+INVERSE-VANGUARD and FORWARD-1 past
+the 100-priced challenger line. Full
+record: §8 item 102. Prior stamp:
+2026-12-05 (SPECIALIST
 SPOTLIGHT PANEL LANDED ON THE HOME
 TAB — owner-directed 2026-12-05
 ~1:49 AM Calgary: the owner asked
@@ -10631,6 +10648,82 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     bridge owns it). Kind of act
     (§5 rule 19): NON-COURT (site
     surface, owner-directed).
+
+102. **RUN 88 — SLIP 53 LOCKED FOR
+    DEC 5 (40 GAMES), AND SLIP 52'S
+    NEVER-WRITTEN GRADED MARKER
+    REPAIRED — THE GRADING-LATENCY
+    GATE PASSES AGAIN (2026-12-05).**
+    Two acts. (1) INTAKE: slip 53 built
+    fresh by auto_slip (DraftKings
+    prices read 2026-12-05T08:01:45Z;
+    Selector G547 replication exact on
+    the 608 baseline) and LOCKED at
+    2026-12-05T08:08:36Z, ~4.4h before
+    the first tip (12:30Z): 40 priced
+    games (basketball 8, soccer 20,
+    hockey 12), lock gate PASS on all
+    three partitions, totals freeze
+    PASS 20/20 soccer, totals carry
+    PASS 28/28, chosen-bets gate PASS
+    (11 slips / 32 chosen). Chosen
+    THREE at the full count: S53-20
+    Rhode Island Rams @ 2.95 (grand
+    pick, named gap +7.00), S53-24
+    Werder Bremen @ 3.15 (+0.91),
+    S53-38 Memphis Grizzlies @ 2.36
+    (+0.64) — all one mechanism
+    (differential named gap); the only
+    different-mechanism alternative,
+    the S53-22 draw, was king-bust
+    suppressed (2 living-king votes,
+    needs 4; Quantum, Selector and
+    Vanguard all BUST on the 96-game
+    board), so no §1 swap existed —
+    recorded on the slip, not hidden.
+    Pre-mortem on the slip (worst
+    −$200.00, likely −$10.05, best
+    +$405.29 at flat $5); concentration
+    counted (king-stack 20 / draw 20 =
+    50.0%, not above the naming line).
+    §1A graduates listing: none yet —
+    INVERSE-VANGUARD and FORWARD-1 are
+    each only 4 priced short of 100,
+    and this slate's 40 games carry
+    both past the challenger/graduation
+    line at tonight's grading (fresh
+    96 → 136). (2) GATE REPAIR: run 86
+    graded slip 52 into the ledger but
+    never flipped its tracker STATUS
+    marker or slip_state entry — the
+    run-47 defect class — so the
+    grading-latency gate FAILED on
+    GRADING_OVERDUE_52. Repaired from
+    the proven record (19 ledger rows,
+    results_slip52.json, auto_grade
+    report): tracker marker GRADED +
+    GRADE section appended, slip_state
+    GRADED (summary 32 graded / 1
+    locked); gate PASS again (only
+    finding GRADING_PENDING_53, not
+    overdue). Self-check PASS 7/7 at
+    02:16 Calgary; ledger byte-
+    identical (704 rows, 68a51d65…);
+    fresh count stays 96. NEXT: (1)
+    before the 12:30Z first tip —
+    build slip 53's grading intake +
+    follow-along, capture NBA news,
+    arm the CLV watcher + in-window
+    arms with backstops, freeze
+    assembly; (2) grade slip 53
+    tonight (96 → 136; first
+    challenger/graduation verdicts);
+    (3) live-trail fetch timeout +
+    staleness-aware backstop (runs
+    83/84); (4) remove the spent
+    slip-52 backstop jobs. Kind of act
+    (§5 rule 19): NON-COURT (intake/
+    lock + gate repair).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
