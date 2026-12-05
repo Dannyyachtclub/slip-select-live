@@ -846,6 +846,15 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 .duel-vs{flex:0 0 auto;align-self:center;font-weight:900;color:var(--gold-hi);font-size:.85rem}
 .duel-name{font-weight:800;font-size:.95rem}
 .duel-line{font-size:.85rem;margin-top:2px}
+.spot-card{position:relative;border-radius:14px;padding:16px 18px;margin-bottom:12px;background:linear-gradient(160deg,rgba(246,196,83,.14),rgba(246,196,83,.02) 55%),var(--card2);border:2px solid var(--gold-hi);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.spot-flag{display:inline-block;font-family:var(--cond);font-weight:800;letter-spacing:.12em;font-size:.74rem;padding:3px 10px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));color:#231a02;text-transform:uppercase}
+.spot-teams{font-size:1.06rem;font-weight:700;margin-top:9px;line-height:1.3}
+.spot-pick{font-size:1.45rem;font-weight:900;line-height:1.15;margin-top:2px}
+.spot-pick .num{color:var(--gold-hi)}
+.spot-backer{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(246,196,83,.4)}
+.spot-backer .sb-name{font-weight:800}
+.spot-backer .sb-line{font-size:.92rem;margin-top:1px}
+.spot-backer .sb-warn{color:var(--gold-hi);font-weight:700;font-size:.85rem;margin-top:2px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1685,7 +1694,7 @@ function statusLineHTML(){
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
       :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span> · this page checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 4 · LOOK-8 — The Cockpit · Shadow twins added Dec 4</span>'
+    +'<span class="buildstamp">New look · Dec 4 · LOOK-8 — The Cockpit · Shadow twins added Dec 4 · Specialist spotlight added Dec 5</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
@@ -4519,7 +4528,7 @@ function ckStripHTML(){
   const updTxt=isNaN(upd)?"\u2014":upd.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",timeZone:"America/Edmonton"});
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4</span></div>';
+    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4 \u00b7 SPECIALIST SPOTLIGHT DEC 5</span></div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -4643,6 +4652,65 @@ function ckTicketHTML(pk,i,byId,gamesById){
     +'<div class="mut" style="font-size:.82rem;margin-top:6px">Why: '+esc(why)+'.</div>'
     +'</article>';
 }
+/* The specialist spotlight (owner-directed 2026-12-05): the hero
+   ranks by agreement and careful score, so a big-profit strategy
+   with only a handful of bets behind it can sit low on the day's
+   card even when its percentage is the biggest on the page. This
+   panel lifts those picks out on their own — every game on the
+   current slip backed by a strategy showing profit of +40% or
+   more on fewer than 30 priced bets — so the owner can see them
+   at a glance and take the chance with their own bets if they
+   want it. The desk does not stamp these as chosen bets, and
+   every card says how few bets stand behind the number. Same
+   follow-along data as the hero; nothing new is worked out
+   about the games. Picks merge by game and side, exactly as
+   the hero merges them. */
+function spotlightHTML(){
+  const fa=S.follow_along||null;
+  if(!fa||!fa.strategies||!fa.strategies.length) return "";
+  const merged={}, order=[];
+  for(const st of fa.strategies){
+    if(typeof st.roi_pct!=="number"||st.roi_pct<40) continue;
+    if((st.priced||0)>=30) continue;
+    for(const p of (st.picks||[])){
+      const key=(p.game_id||"")+"|"+(p.label||"");
+      if(!merged[key]){ merged[key]={game_id:p.game_id,label:p.label,price:p.price,fixture:p.fixture,tip_at:p.tip_at,sport:p.sport,league:p.league,backers:[]}; order.push(key); }
+      if(!merged[key].backers.some(function(b){ return b.id===st.id; })) merged[key].backers.push(st);
+    }
+  }
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
+  const isToday=(fa.date===today);
+  let h='<h2 class="sec">Big-profit specialists — small samples, your call</h2>';
+  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+' · today. '):('The next card isn\u2019t locked yet, so these are from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+'. '))
+    +'These are the picks of strategies with the biggest profit percentages on the slip but only a handful of bets behind them. They are lifted out here so you can spot them at a glance and take the chance yourself if you want it — the desk does not stamp them as chosen bets, and every card says plainly how few bets stand behind the number.</p>';
+  const cards=order.map(function(k){ return merged[k]; });
+  if(!cards.length){
+    return h+'<div class="card"><b>No specialist chances on this slip.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">No strategy with a big profit percentage on a small run of bets has a pick on this slip. When one does, its game is highlighted here — nothing is padded in the meantime.</p></div>';
+  }
+  for(const c of cards){ c.best=Math.max.apply(null,c.backers.map(function(b){ return b.roi_pct; })); }
+  cards.sort(function(a,b){ return (b.best-a.best)||String(a.tip_at||"").localeCompare(String(b.tip_at||"")); });
+  const sl=ckHeroSlip();
+  const gamesById={}; if(sl&&sl.games_list) for(const g of sl.games_list) gamesById[g.game_id]=g;
+  cards.forEach(function(c,i){ h+=spotCardHTML(c,i,gamesById); });
+  return h;
+}
+function spotCardHTML(c,i,gamesById){
+  const g=gamesById[c.game_id];
+  const isLive=!!(g&&g.live&&g.live.state==="in"&&typeof g.live.home_score==="number");
+  const backers=c.backers.slice().sort(function(a,b){ return b.roi_pct-a.roi_pct; }).map(function(st){
+    return '<div class="spot-backer"><span class="sb-name">'+esc(plainName(st.id))+'</span>'
+      +'<div class="sb-line"><b class="num pos">+'+st.roi_pct.toFixed(2)+'%</b> · '+esc(roiNote(st.roi_pct))+' · '+num(st.W||0)+' wins, '+num(st.L||0)+' losses</div>'
+      +'<div class="sb-warn">Only '+num(st.priced||0)+' bets behind this — not proven yet</div></div>';
+  }).join("");
+  return '<article class="spot-card">'
+    +'<div><span class="spot-flag">Specialist chance</span> '+(c.sport?('<span>'+sportChip(c.sport)+'</span> '):"")+(c.league?'<span class="mut" style="font-size:.8rem">'+esc(c.league)+'</span>':"")
+    +' <span class="bod-when">'+(c.tip_at?('Tips '+esc(ccTime(c.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
+    +(c.fixture?'<div class="spot-teams">'+esc(c.fixture)+'</div>':"")
+    +'<div class="spot-pick">'+esc(c.label||"")+((typeof c.price==="number")?' <span class="num">@ '+num(c.price)+'</span>':'')+'</div>'
+    +(isLive?('<div style="margin-top:4px"><span class="livedot2"></span> <b>Live now</b>'+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
+    +backers
+    +'</article>';
+}
 /* Head to head: every strategy beside its exact opposite (the
    shadow twins board). The board lands in the proving data as
    shadow_twins; until it does, this panel says so plainly and
@@ -4711,7 +4779,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
@@ -4723,7 +4791,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())

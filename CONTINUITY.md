@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop
+Last updated: 2026-12-05 (SPECIALIST
+SPOTLIGHT PANEL LANDED ON THE HOME
+TAB — owner-directed 2026-12-05
+~1:49 AM Calgary: the owner asked
+that when a high-profit strategy
+with only a few bets behind it picks
+a game, that pick be highlighted
+clearly so they can take the chance
+with their own manual bets. New
+panel on Home, directly under the
+hero tickets: "Big-profit
+specialists — small samples, your
+call" — every game on the current
+slip backed by a strategy at +40%
+profit or more on fewer than 30
+priced bets, one gold card per pick
+(hero merge), sorted by the backer's
+profit, biggest first; each card
+names the backer, its profit line in
+plain words, its win-loss record,
+and "Only N bets behind this — not
+proven yet". On slip 52's data it
+renders 7 cards (Big price gap
++83.91% on 11 bets backs three;
+Where 3 kings disagree +53.61% on 7
+bets backs three; the middle-bar
+totals gap +46.99% on 13 bets backs
+one). Nothing else on the page
+moved; LOOK-8 harness PASS 37/37;
+self-check PASS 7/7; ledger byte-
+identical (704 rows, 68a51d65…).
+Full record: §8 item 101.
+Prior stamp: 2026-12-05 (improvement loop
 run 87 — THE GHOST CAPTURE'S WINDOW CHECK
 NOW RUNS AT PASS START, AND DEC 5'S
 DAYOPEN FILM IS SHOT: plain summary: the
@@ -10514,6 +10546,91 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     backstop jobs. Kind of act (§5 rule
     19): NON-COURT (capture plumbing fix
     + ghost pass).
+101. **SPECIALIST SPOTLIGHT PANEL
+    LANDED ON THE HOME TAB
+    (2026-12-05).** Owner-directed
+    2026-12-05 ~1:49 AM Calgary: when
+    the high-profit strategies choose
+    a bet, "we should have that also
+    highlighted easily viewed and
+    easily seen so that way I can also
+    take those chances as well." Build
+    (index.html only): a new panel
+    directly under the hero tickets on
+    Home — spotlightHTML() +
+    spotCardHTML(), fed by the SAME
+    follow_along data the hero
+    renders; no exporter change, no
+    new data, nothing LOOK-8 shows
+    was moved, deleted or restyled.
+    RULE: a pick (merged by game and
+    side, exactly as the hero merges)
+    qualifies when at least one
+    backing strategy shows profit
+    >= +40% AND fewer than 30 priced
+    bets; cards sort by the best
+    backer's profit %, biggest first;
+    one card per pick with every
+    qualifying backer listed. Each
+    card: sport/league, Calgary tip
+    time, fixture, pick and price,
+    then per backer its plain name,
+    "+X% · made $X for every $100 bet
+    · W wins, L losses", and the
+    honest label "Only N bets behind
+    this — not proven yet". No
+    qualifier on a slip earns one
+    honest line ("No specialist
+    chances on this slip."), never
+    padded. The desk's chosen bets
+    are untouched — this is the
+    owner's own-chance surface, and
+    the panel's intro says so.
+    RENDERED VERBATIM on slip 52's
+    follow_along data (7 cards):
+    heading "Big-profit specialists —
+    small samples, your call"; first
+    card "Specialist chance SOCCER
+    Ligue 1 Tips 1:45 PM Calgary
+    Paris Saint-Germain @ Toulouse
+    Toulouse @ 6.5 Big price gap
+    +83.91% · made $83.91 for every
+    $100 bet · 6 wins, 5 losses Only
+    11 bets behind this — not proven
+    yet"; the rest: New Haven
+    Chargers @ 4.2 and Dallas
+    Mavericks @ 3.76 (same backer);
+    Columbia Lions @ 1.2439, Tennessee
+    State Tigers @ 1.3356 and St.
+    Louis Blues @ 1.3597 (Where 3
+    kings disagree, +53.61%, 5-2,
+    only 7 bets); Over 153.5 on
+    Grambling @ Tennessee State
+    (middle-bar totals gap, +46.99%,
+    10-3, only 13 bets, no price on
+    record so none shown). Panel
+    order verified on the rendered
+    page: hero → spotlight → leaders
+    race. Build stamps: the
+    status-line build stamp gains
+    "· Specialist spotlight added
+    Dec 5" (noted honestly:
+    statusLineHTML is not rendered
+    by LOOK-8), and the VISIBLE
+    cockpit strip stamp now reads
+    "LOOK-8 · THE COCKPIT · DEC 4 ·
+    SPECIALIST SPOTLIGHT DEC 5" so
+    the owner's phone shows the new
+    build. LOOK-8 harness PASS 37/37
+    (jargon blocklist and the 390px
+    rule included); proving
+    self-check PASS 7/7 at 01:53
+    Calgary; ledger byte-identical
+    (704 rows, 68a51d65…);
+    status.json untouched (the
+    bridge owns it). Kind of act
+    (§5 rule 19): NON-COURT (site
+    surface, owner-directed).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
