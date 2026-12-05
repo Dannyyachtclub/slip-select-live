@@ -6,6 +6,107 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 98 — THE CLV ARM DIED
+SILENTLY A THIRD TIME, IN ITS
+SLEEP, AND THE MACHINE RESTARTED
+A SIXTH TIME AT 17:39:38Z KILLING
+ALL THREE CAPTURE ARMS; ALL THREE
+RESTARTED AND PROVEN, AND THE
+GHOST CLOSING PASS FOR THE 18:00Z
+TIPS LANDED 13 OF 15 PRICED BEFORE
+THE TIP, WITH THE MIDDAY PASS
+SHOT: plain summary: the CLV arm
+restarted at 16:58Z (pid 9946)
+never fired its ~17:13Z cycle —
+dead in its sleep, the silent-
+death shape's third take of this
+arm, cause not proven — and the
+machine then rebooted a sixth
+time today at 17:39:38Z, killing
+the in-window arm and the live-
+trail writer (last trail row
+17:38:50Z). This run restarted
+all three detached at 17:57Z and
+proved each from its own files
+(CLV watcher exit 0 17:59:40Z;
+lineup exit 0 17:57:52Z, halftime
+exit 0 18:00:08Z; live trail
+writing, 4,034 rows). The ghost
+runner launched at 17:58Z shot
+the closing pass judged at pass
+start 17:58:52Z (15 fixtures, 13
+priced) for the 18:00Z tips, the
+t60 pass (34 rows, 30 priced) and
+the midday pass (179 rows, 140
+priced); census 3 passes x 109,
+4 x 36, 5 x 33, 6 x 1; ghost file
+643 rows. GAP NAMED: ~19 minutes
+of live trail (17:38:50-17:58Z) —
+no tip fell inside it; the 17:30Z
+tips' closing CLV stands as the
+16:58Z watcher capture (S53-22 /
+23 / 24 priced), ~32 min pre-tip.
+Halftime file 13 -> 18 rows
+(S53-15/16/17/20/21 captured).
+Self-check PASS 7/7 at 12:04
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh
+count stays 96. Full record:
+section 8 item 113.
+Prior stamp: 2026-12-05 (improvement
+loop run 97 — THE CLV ARM DIED
+SILENTLY A SECOND TIME AND WAS
+RESTARTED AND PROVEN, THE 17:00Z
+GHOST CLOSING PASS LANDED ALL 7
+ROWS PRICED BEFORE THE TIP, AND
+SLIP 53'S GOALIE CAPTURE IS FROZEN
+AT T-57 WITH THREE CONFIRMED
+BACKUPS NAMED: plain summary: no
+sixth restart (boot still
+15:33:43Z); the in-window arm
+(pid 5077) and live-trail writer
+(pid 3220) never stopped, but the
+CLV arm restarted at 16:03Z was
+dead again by this run's audit —
+its log stops at its 16:05:54Z
+exit with no finish line, the
+silent-death shape's second take
+of this arm. Restarted detached
+at 16:58:01Z (pid 9946) and proven
+from its own files: watcher exit 0
+16:58:52Z, 26 captured / 2 missed,
+14 receipts; arm verified alive in
+its sleep (an early wrong-pattern
+grep briefly suggested a third
+death — re-checked, not claimed).
+The ghost runner launched at
+16:58Z shot the closing pass
+judged at pass start 16:58:45Z:
+7 fixtures, all priced, for the
+17:00Z tips (incl. chosen bet
+Rhode Island @ 3.2, locked 2.95);
+the t5 pass was not due at the
+due-check — named. The t60 pass
+then shot 15 rows (13 priced) for
+the ~18:00Z tips. Ghost file 415
+rows; census 2 x 143, 3 x 17,
+4 x 18, 5 x 1. Goalie capture
+frozen 17:03Z: all 12 hockey
+games on file, 8 confirmed sides,
+three confirmed BACKUPS (Schmid
+FLA, Cooley CGY, Stolarz TOR).
+S53-10's half-time was never
+written by the halftime arm (read
+at 68'/78'/88'/FT) but is proven
+on the live trail (HT, 0-3, reads
+16:01:50Z + 16:04:21Z; FT 3-3) —
+grading cites the trail, no input
+lost. Self-check PASS 7/7 at
+11:03 Calgary; ledger byte-
+identical (704 rows, 68a51d65...);
+fresh count stays 96. Full record:
+section 8 item 112.
+Prior stamp: 2026-12-05 (improvement
 loop run 96 — NO SIXTH RESTART, BUT
 THE TWO SHELL CAPTURE ARMS RESTARTED
 AT 15:48Z DIED SILENTLY AGAIN AFTER
@@ -12027,6 +12128,304 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      jobs. Kind of act (section 5
      rule 19): NON-COURT (arm restart
      + arm audit + census correction).
+
+112. **RUN 97 — THE CLV ARM DIED
+     SILENTLY A SECOND TIME AND WAS
+     RESTARTED AND PROVEN, THE 17:00Z
+     GHOST CLOSING PASS LANDED ALL 7
+     ROWS PRICED BEFORE THE TIP, AND
+     SLIP 53'S GOALIE CAPTURE IS
+     FROZEN AT T-57 (2026-12-05).**
+     Item 111's next acts (1)(2)(3),
+     taken in their window. (1)
+     PROVING BOARD FIRST: ledger vs
+     baseline = 96 fresh exactly, all
+     scored; slip 53 in play, not
+     graded; no harness re-run due,
+     no kill / challenger change;
+     FORWARD-1's first rolling double
+     stands (baseline +6.66% on 96,
+     next target +13.32%). (2) ARM
+     AUDIT: boot still 15:33:43Z (no
+     sixth restart); live-trail
+     writer pid 3220 writing
+     throughout (3,691 -> 3,742
+     rows); in-window arm pid 5077
+     cycling (lineup exit 0
+     16:57:14Z, halftime exit 0
+     16:57:28Z); CLV arm pid 5040
+     DEAD — log stops at its
+     16:05:54Z watcher exit 0, no
+     finish line, no new boot: the
+     silent-death shape's second
+     take of this arm generation
+     (15:48Z generation was the
+     first). Cause NOT proven:
+     memory tight at audit (130 MB
+     free / 142 MB available of
+     7,934 MB) — a fact, not an
+     asserted cause; no kernel-log
+     access from this seat. (3) CLV
+     RESTART (overseer, detached,
+     setsid, run-89 script) at
+     16:58:01Z, pid 9946, exactly one
+     CLV arm; PROVEN FROM ITS OWN
+     FILES: watcher exit 0
+     16:58:52Z (26 captured / 2
+     missed, 14 receipts appended);
+     arm verified alive in its sleep
+     at 17:02Z — an early grep with a
+     wrong pattern briefly suggested
+     a third death; re-checked with
+     the correct pattern, pid 9946
+     alive, and NO third death is
+     claimed. Next watcher cycle due
+     ~17:13Z. (4) GHOST: runner
+     launched 16:58Z, NO dry run,
+     urgency order. Closing pass
+     judged at pass start 16:58:45Z:
+     7 fixtures inside, 7 new rows,
+     ALL priced, 7 sharp pairs —
+     S53-15 Frosinone v Internazionale
+     5.5 / 1.4348, S53-16 St. John's
+     v Arizona 1.6173 / 2.36, S53-17
+     Michigan v Louisville 2.5 /
+     1.5556, S53-18 Baylor v Memphis
+     1.1739 / 5.25, S53-19 Florida
+     State v Dayton 1.16 / 5.55,
+     S53-20 Rhode Island v Providence
+     3.2 / 1.3704 (a chosen bet,
+     locked @ 2.95), S53-21 Oklahoma
+     v Arizona State 2.1 / 1.7692.
+     No ref pair on these rows
+     (ESPN/DraftKings board only) —
+     named. The t5 pass was NOT due
+     at the runner's due-check (tips
+     ~2 min out, at the window's
+     edge); the closing look is
+     these fixtures' final pre-tip
+     look — named, not hidden. The
+     t60 pass then shot 15 rows
+     (13 priced, 2 unpriced, 9 ref
+     pairs) for the ~18:00Z tips,
+     incl. both 18:00Z hockey games.
+     Ghost file now 415 rows; census
+     2 passes x 143 fixtures, 3 x 17,
+     4 x 18, 5 x 1. (5) GOALIE
+     CAPTURE frozen 17:03Z (T-57 to
+     the first puck drop):
+     goalies_2026-12-05.jsonl holds
+     all 12 slip-53 hockey games;
+     8 confirmed sides — Swayman
+     (BOS, primary), Gibson (DET,
+     primary), Fowler (MTL, primary),
+     Schmid (FLA, CONFIRMED BACKUP),
+     Talbot (CBJ, primary), Cooley
+     (CGY, CONFIRMED BACKUP),
+     Stolarz (TOR, CONFIRMED
+     BACKUP), Ullmark (OTT, primary);
+     Bussi (CAR) Likely only —
+     NOT_CAPTURED, never upgraded;
+     the other 15 sides honestly not
+     captured yet; a re-read before
+     the 00:00-03:00Z games' T-60
+     windows stays a named next act,
+     and the goalie extension is
+     built from this file at grading
+     (slip-52 pattern). (6) S53-10
+     HALF-TIME — CLOSED AS NAMED,
+     NOT RECOVERED BY THE ARM: the
+     in-window cycles read Aston
+     Villa v Crystal Palace at 68' /
+     78' / 88' / FT and wrote no row
+     (halftime file stays 11 rows),
+     but the break score is proven
+     on the programme's own live
+     trail — period 1, clock 45'+4',
+     detail HT, 0-3, read at
+     16:01:50Z and 16:04:21Z; final
+     FT 3-3. Tonight's grading cites
+     the trail rows; no grading
+     input is lost. S53-12 in play
+     (26', 2-0 at 17:03Z) after its
+     16:35Z reschedule. Self-check
+     PASS 7/7 at 11:03 Calgary
+     (fresh run this hour, liar test
+     included); ledger byte-identical
+     (704 rows, 68a51d65...); fresh
+     count stays 96; site fresh
+     (status 10:58 Calgary). NEXT:
+     (1) hourly arm audits until
+     grading — verify CLV pid 9946's
+     ~17:13Z cycle fired; the
+     staleness-aware backstop build
+     (runs 83/84), now also covering
+     no-boot shell-arm deaths,
+     remains owed; (2) windowed
+     ghost passes as due (17:30Z
+     S53-22/23/24 closing/t5, 18:00Z
+     hockey closing, then the midday
+     pass 17:30-19:30Z); (3) goalie
+     re-read this evening for the
+     00:00-03:00Z hockey games;
+     (4) grade slip 53 tonight once
+     all 40 are final (96 -> 136;
+     INVERSE-VANGUARD and FORWARD-1
+     each cross 100 priced). Kind of
+     act (section 5 rule 19):
+     NON-COURT (arm restart + ghost
+     film + goalie freeze).
+
+113. **RUN 98 — THE CLV ARM DIED
+     SILENTLY A THIRD TIME, IN ITS
+     SLEEP, AND THE MACHINE
+     RESTARTED A SIXTH TIME AT
+     17:39:38Z KILLING ALL THREE
+     CAPTURE ARMS; ALL THREE
+     RESTARTED AND PROVEN, AND THE
+     GHOST CLOSING PASS FOR THE
+     18:00Z TIPS LANDED 13 OF 15
+     PRICED BEFORE THE TIP, WITH
+     THE MIDDAY PASS SHOT
+     (2026-12-05).** Item 112's next
+     acts (1)(2), taken in their
+     window. (1) PROVING BOARD
+     FIRST: ledger vs baseline = 96
+     fresh exactly, all scored;
+     slip 53 in play, not graded;
+     no harness re-run due, no kill
+     / challenger change; FORWARD-1's
+     first rolling double stands
+     (baseline +6.66% on 96, next
+     target +13.32%). (2) ARM AUDIT
+     — TWO DEATHS, BOTH NAMED: (a)
+     CLV arm pid 9946 (restarted
+     16:58:01Z, watcher exit 0
+     16:58:52Z, verified alive in
+     its sleep at 17:02Z by run 97)
+     never fired its ~17:13Z cycle:
+     no log line after 16:58:52Z, no
+     receipts after 16:58:52Z, no
+     finish line and NO new boot at
+     that hour — dead in its sleep,
+     the silent-death shape's THIRD
+     take of this arm (15:48Z and
+     16:03Z generations were the
+     first two). Cause NOT proven;
+     no kernel-log access from this
+     seat, none asserted. (b) The
+     machine then REBOOTED A SIXTH
+     TIME TODAY at 17:39:38Z (PID 1
+     systemd start), killing the
+     in-window arm pid 5077 (last
+     cycles lineup exit 0 17:28:57Z
+     / halftime exit 0 17:30:06Z,
+     plus a final cycle completing
+     17:40:08Z at the boot's edge)
+     and the live-trail writer
+     (last row 17:38:50Z, 3,986
+     rows). COST OF THE CLV DEATH,
+     NAMED: the 17:30Z tips
+     (S53-22 Nottingham Forest v
+     Brighton, S53-23 Villarreal v
+     Real Sociedad, S53-24 Eintracht
+     Frankfurt v Werder Bremen — a
+     chosen bet, locked @ 3.15) got
+     no watcher cycle after 16:58Z;
+     their closing CLV stands as
+     that 16:58Z capture, priced
+     (3.27/2.38, 1.9434/3.68,
+     2.09/3.36 via Pinnacle
+     fallback), ~32 minutes pre-tip
+     — a kept pre-tip capture, not
+     a missed one. (3) RESTARTS
+     (overseer, detached, setsid,
+     run-89 scripts) at 17:57Z —
+     CLV pid 3295, in-window a
+     second shell, live-trail
+     writer relaunched by absolute
+     path (its first relaunch this
+     run died on the known relative-
+     path fault in the old log line;
+     the absolute-path launch is
+     the one that took). PROVEN
+     FROM THEIR OWN FILES: CLV
+     watcher exit 0 17:59:40Z
+     (receipts appended 17:57:52Z
+     and 17:59:39Z, incl. S53-28 /
+     S53-29 re-captured pre-tip);
+     lineup exit 0 17:57:52Z;
+     halftime exit 0 18:00:08Z;
+     live trail writing again
+     (3,986 -> 4,002 -> 4,034 rows,
+     latest 17:58Z onward). (4)
+     GHOST: runner launched 17:58Z,
+     NO dry run, urgency order.
+     Closing pass judged at pass
+     start 17:58:52Z: 15 fixtures
+     inside, 15 new rows, 13 priced,
+     9 ref pairs, 1 ref draw — for
+     the 18:00Z tips, landed before
+     the tip. The t60 pass (pass
+     start 18:00:54Z) shot 34 rows,
+     30 priced, 25 ref pairs. The
+     MIDDAY pass, due in its
+     11:30-13:30 Calgary window,
+     shot 179 rows, 140 priced, 100
+     ref pairs, 18 ref draws. Ghost
+     file now 643 rows; census
+     3 passes x 109 fixtures, 4 x
+     36, 5 x 33, 6 x 1. (5) GAP
+     NAMED: ~19 minutes of live
+     trail (17:38:50-17:58Z) — no
+     tip fell inside it (the 17:30Z
+     games were already in play;
+     their half-times fall ~18:15Z,
+     after the restart); the
+     in-window arm's post-restart
+     cycles captured five new
+     half-times — halftime file
+     13 -> 18 rows (S53-15
+     Frosinone v Internazionale,
+     S53-16, S53-17, S53-20,
+     S53-21). S53-18 / S53-19
+     half-times were not yet due
+     at the 18:00Z cycle (1st halves
+     still running at the 17:40Z
+     read) — pending the next
+     cycles, not lost. Self-check
+     PASS 7/7 at 12:04 Calgary
+     (fresh run this hour, liar test
+     included); ledger byte-
+     identical (704 rows,
+     68a51d65...); fresh count stays
+     96; site fresh (status 11:43
+     Calgary). NEXT: (1) hourly arm
+     audits until grading — the CLV
+     arm has now died silently
+     three times, twice with no
+     boot anywhere near it; the
+     staleness-aware backstop build
+     (runs 83/84) is now the desk's
+     top owed build, ahead of any
+     other queue item; (2) windowed
+     ghost passes as due (19:45Z
+     S53-28/29 closing, evening
+     hockey t60/closing for the
+     00:00-03:00Z pucks, lock pass
+     23:30-00:30Z); (3) goalie
+     re-read this evening for the
+     00:00-03:00Z hockey games
+     before their T-60 windows;
+     build the slip-53 goalie
+     extension at grading; (4) grade
+     slip 53 tonight once all 40
+     are final (96 -> 136;
+     INVERSE-VANGUARD and FORWARD-1
+     each cross 100 priced). Kind
+     of act (section 5 rule 19):
+     NON-COURT (arm restarts + ghost
+     film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
