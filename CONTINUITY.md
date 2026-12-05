@@ -6,6 +6,36 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 90 — THE MACHINE RESTARTED
+AGAIN AT 09:28Z AND ALL THREE
+SLIP-53 CAPTURE ARMS WERE DEAD; ALL
+THREE RESTARTED AND PROVEN, AND THE
+GHOST OPENING PASS IS SHOT: plain
+summary: the machine rebooted at
+09:28Z, ~30 min after run 89 armed
+the slip-53 arms, killing all three
+(the CLV watcher's last cycle was
+09:16Z). This run restarted all
+three detached and proved each from
+its own files (CLV exit 0 at
+09:58:46Z, 26 captured / 2 not, 28
+receipts; halftime exit 0 at
+09:58:10Z with correct pre-game
+refusals; live trail 364 → 392 rows
+and writing). The gap is named:
+~09:28–09:58Z of live trail while
+every game was still pre-tip — no
+tip, closing price or half-time fell
+inside it. The ghost opening pass,
+due in its 04:00–10:00 Calgary
+window, was then shot: 179 fixtures,
+170 priced, 108 ref pairs, 39 ref
+draws — every fixture now carries
+two priced looks (dayopen + opening).
+Self-check PASS 7/7; ledger
+byte-identical (704 rows,
+68a51d65…). Full record: §8 item
+104. Prior stamp: 2026-12-05 (improvement
 loop run 89 — SLIP 53'S GRADING
 INTAKE BUILT AND VALIDATED BEFORE
 THE FIRST TIP, FOLLOW-ALONG RUN,
@@ -10842,6 +10872,75 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     of act (§5 rule 19): NON-COURT
     (grading plumbing + capture
     arming).
+
+104. **RUN 90 — THE MACHINE
+    RESTARTED AGAIN AT 09:28Z AND
+    ALL THREE SLIP-53 CAPTURE ARMS
+    WERE DEAD; ALL THREE RESTARTED
+    AND PROVEN, AND THE GHOST
+    OPENING PASS IS SHOT
+    (2026-12-05).** Run 89's named
+    next acts (2)+(3), executed.
+    (1) RESTART FOUND FROM THE
+    MACHINE'S OWN BOOT RECORD: boot
+    2026-12-05 09:28Z, ~30 min after
+    run 89 armed the arms; CLV last
+    cycle 09:16Z, live trail last row
+    09:27Z, no arm process alive at
+    run open. (2) ALL THREE ARMS
+    RESTARTED DETACHED (setsid, the
+    run-89 scripts) and PROVEN FROM
+    THEIR OWN FILES: CLV watcher exit
+    0 at 09:58:46Z — 26 CAPTURED / 2
+    NOT_CAPTURED, 28 receipts
+    appended; in-window halftime exit
+    0 at 09:58:10Z with correct
+    pre-game refusals; live trail
+    writing again, 364 → 392 rows on
+    its 2-minute cycle. GAP NAMED:
+    ~09:28–09:58Z of live trail,
+    every game still pre-tip (first
+    tip 12:30Z) — no tip, closing
+    price or half-time fell inside
+    it. (3) GHOST OPENING PASS SHOT
+    in its window (04:00–10:00
+    Calgary): the runner's first
+    invocation at 03:59 Calgary found
+    only dayopen due (already
+    recorded, 0 new); the second, at
+    04:00:57 Calgary, shot opening —
+    179 fixtures, 170 priced, 9
+    honestly unpriced, 108 ref pairs,
+    39 ref draws; census now 2 passes
+    × 179 fixtures. Every fixture on
+    today's board carries two priced
+    looks. Self-check PASS 7/7 at
+    04:04 Calgary; ledger
+    byte-identical (704 rows,
+    68a51d65…); fresh count stays 96.
+    NEXT: (1) NBA news capture for
+    slip 53's basketball games before
+    their 17:00Z tips, then news
+    freeze + extensions + follow-
+    along re-run + intake re-validate;
+    (2) hourly arm audits through the
+    slate (the restart pattern makes
+    them load-bearing — this is the
+    second boot today); goalie reads
+    before the 18:00Z+ hockey tips;
+    (3) ghost midday pass in its
+    17:30–19:30Z window; (4) grade
+    slip 53 tonight once all 40 are
+    final (96 → 136; first
+    challenger/graduation verdicts);
+    (5) live-trail fetch timeout +
+    staleness-aware backstop (runs
+    83/84); slip-53 backstop jobs if
+    the hourly audits prove
+    insufficient; remove the spent
+    slip-52 backstop jobs. Kind of
+    act (§5 rule 19): NON-COURT
+    (capture recovery + ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
