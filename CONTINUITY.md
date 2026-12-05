@@ -5,7 +5,47 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-04 (improvement loop
+Last updated: 2026-12-05 (improvement loop
+run 86 — SLIP 52 GRADED, FRESH COUNT
+77 → 96, AND THE FIRST ROLLING DOUBLE
+LANDS: plain summary: the machine
+restarted a tenth time at 05:45:46Z,
+at the grading hour itself; every
+slip-52 game was already final, proven
+from two sources each (the programme's
+own ESPN live trail plus Sportradar /
+LiveScore / AP / NHL.com reads), and
+the full grading chain ran clean
+through the proving harness — ledger
+685 → 704 rows (new sha 68a51d65…),
+fresh forward count 77 → 96. FORWARD-1
+on the 96 fresh games stands 49-47,
++159.88m, +6.66% ROI — above the
++5.16% first-double line on a sample
+(96 priced) larger than the baseline
+proof's 92, so the FIRST ROLLING
+DOUBLE IS DECLARED: new baseline
++6.66% (49W-47L, 51.0%), next target
++13.32% on fresh evidence (§4).
+Slip 52 alone: FORWARD-1 11-8,
++32.63m, +6.87%; its two chosen bets
+both won (Brown 67-64 at 2.20,
+Atlanta 107-98 at 1.99). Item 83's
+hockey hypothesis, first true test:
+slip-52 hockey 2-2, -3.51m (-3.5%) —
+no blowup, inconclusive at n=4;
+cumulative fresh hockey 7-12, -21.76%.
+No candidate reached 100 priced, so
+no challenger; no new burial (the
+five king candidates are per-sport
+judged and no sport slice crossed its
+kill line this run). The chain halted
+at the self-check on published_board
+alone — the standing one-cycle publish
+lag (site still carried the 77-game
+board at the check); every other item
+PASS, liar test included. Full record:
+§8 item 98. Prior stamp: improvement loop
 run 85 — NO TENTH RESTART; EVERY CAPTURE
 ARM VERIFIED AT ITS HONEST END STATE AN
 HOUR BEFORE GRADING; S52-18 STILL LIVE IN
@@ -2474,6 +2514,14 @@ rule 10).**
   out-of-sample data** (new slips / future vault periods — never a re-score of the
   proof set itself). When a double lands on real forward evidence, record the new
   baseline here and push in the same run.
+- **FIRST ROLLING DOUBLE LANDED (2026-12-05, improvement loop run 86): FORWARD-1
+  on the 96 FRESH graded games (slips 49–52) stands 49W-47L (51.0%), +159.88m,
+  +6.66% ROI — above the +5.16% target on 96 priced games, a sample larger than
+  the baseline proof's 92. NEW BASELINE: +6.66% forward ROI (49W-47L). NEXT
+  DOUBLE TARGET: +13.32% on fresh out-of-sample evidence.** Per-sport on the
+  96: basketball 28-14, +16.42%; soccer 14-21, +10.38%; hockey 7-12, −21.76%
+  (the drag — item 83's pre-registered hockey judgment continues from slip 52:
+  its first 4 games went 2-2, −3.51m, no blowup, inconclusive).
 - **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
   kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
   Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
@@ -10211,6 +10259,81 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     fetch timeout with a staleness-
     aware backstop (runs 83/84).
 
+
+
+98. **IMPROVEMENT LOOP RUN 86 — SLIP 52
+    GRADED (FRESH 77 → 96) AND THE FIRST
+    ROLLING DOUBLE LANDS.** Plain summary:
+    a tenth machine restart landed at
+    05:45:46Z, at the grading hour; all
+    19 slip-52 games were already final
+    and were proven from two independent
+    sources each before any score was
+    written (programme ESPN live trail —
+    14 finals on file, S52-18 Dallas
+    122–129 San Antonio its last row —
+    plus Sportradar/LiveScore/AP/NHL.com
+    reads agreeing on every game,
+    including the five the trail never
+    covered: Galatasaray 3-2 Rizespor,
+    Islanders 2-3 Sharks, Blues 3-0
+    Blackhawks, Canucks 4-6 Sabres,
+    Ducks 7-4 Kraken). Results file:
+    proving/validation/results_slip52.json.
+    The full auto_grade chain passed
+    every stage through the proving
+    harness (intake, box scores, halftime
+    freeze, completeness, harness
+    --canonical, calibration, autopsy,
+    margin-Elo) and halted at the
+    self-check on published_board ALONE
+    — the standing one-cycle publish lag
+    (the site still carried the 77-game
+    board when the check ran at
+    00:00 Calgary); forward_records,
+    wallets, ledger_totals, settled and
+    the liar test all PASS. Ledger
+    685 → 704 rows, sha dc0c0c42… →
+    68a51d65…. BOARD ON 96 FRESH:
+    FORWARD-1 49-47, +159.88m, +6.66%
+    (slip 52 alone 11-8, +32.63m,
+    +6.87%) — FIRST ROLLING DOUBLE
+    DECLARED, new baseline +6.66%,
+    next target +13.32% (§4). Chosen
+    bets: both won (Brown 67-64,
+    Atlanta 107-98). Item 83 hockey
+    hypothesis, first test: slip-52
+    hockey FORWARD-1 2-2, -3.51m
+    (-3.5%) — no slip-51-style blowup,
+    inconclusive at n=4; cumulative
+    fresh hockey 7-12, -21.76%, still
+    the pooled line's only losing sport.
+    No challenger (best priced count
+    96 < 100) and no new burial this
+    run. Capture arms: the CLV arm had
+    reached its honest end (run 85) and
+    the tenth restart killed the shell
+    arms after every game was final —
+    no capture was lost; the two
+    slip-52 backstop jobs are now
+    spent and stand for removal.
+    Self-check will clear on the
+    bridge's next publish of the
+    96-game board (bridge's job, not
+    this run's). Kind of act (§5 rule
+    19): NON-COURT (grading + baseline
+    record). NEXT: (1) build/lock
+    slip 53 on the next real board —
+    intake is the double's only fuel
+    (96 → toward the 100-priced
+    challenger line and the +13.32%
+    target); (2) remove the spent
+    slip-52 backstop jobs; (3) the two
+    post-grading builds named in runs
+    83/84: closing-capture window check
+    at pass start, and a live-trail
+    fetch timeout with a staleness-
+    aware backstop.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
