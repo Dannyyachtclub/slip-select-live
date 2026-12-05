@@ -6,42 +6,33 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
-run 84 — THE NINTH RESTART CAME AT
-03:13:03Z AND THE BACKSTOPS — NOT THE
-OVERSEER — HEALED ALL THREE CAPTURE ARMS
-WITHIN A MINUTE; THE LAST OUTSTANDING
-HALF-TIME (S52-18, DALLAS 48–63 SAN
-ANTONIO) WAS CAPTURED ON THE RECOVERY
-CYCLES: plain summary: boot is now
-2026-12-05 03:13:03Z, the ninth restart
-today. All three arms were restarted by
-their own 15-minute backstop jobs at
-03:14Z (CLV arm, in-window arm, live-trail
-writer pid 1752) — exactly one of each —
-and every arm is proven cycling from its
-own files: CLV watcher exit 0 at
-03:44:10Z (summary {}, covered work
-complete); in-window arm exit 0 at
-03:54:18Z, its 03:44 cycle capturing
-S52-18's half-time (San Antonio 63,
-Dallas 48; second-half lines honestly
-NOT_CAPTURED) — halftime file now 13
-rows, the last outstanding break; live
-trail writing on its 2-minute cycle
-(4,837 rows, latest 03:56:33Z, S52-18 at
-its break). GAP NAMED: ~10 minutes of
-live trail (03:04–03:14Z) spanning a
-pre-restart stall and the restart itself
-— no tip and no half-time fell inside it
-(S52-18's break came at 03:54Z and was
-captured). Self-check PASS 7 of 7 at
-21:57 Calgary; ledger byte-identical
-(685 rows, dc0c0c42…). The fresh forward
-count stays 77 — slip 52's last games
-(S52-18, Loyola Marymount v Hawai'i,
-Anaheim v Seattle) are still in play;
-grading lands ~05:45Z (77 → 96). Full
-record: §8 item 96. Prior stamp: improvement loop
+run 85 — NO TENTH RESTART; EVERY CAPTURE
+ARM VERIFIED AT ITS HONEST END STATE AN
+HOUR BEFORE GRADING; S52-18 STILL LIVE IN
+THE FOURTH QUARTER AND NOT BANKED: plain
+summary: boot still 2026-12-05 03:13:03Z
+— no tenth restart. All three capture
+arms are proven from their own files:
+the live trail is writing on its
+2-minute cycle (4,867 rows, latest
+04:57Z, S52-18 Dallas 103–108 San
+Antonio, 6:27 left in the 4th — a live
+score, never banked); the in-window arm
+exit 0 at 04:54:23Z, 13 halftime rows
+held, only the two standing refusals
+(S52-01 no ESPN route, S52-07 final);
+the CLV arm reached its own deadline
+and finished at 04:14:10Z with its
+covered work complete (last watcher
+exit 0 at 03:59:10Z, summary {}) — an
+honest end, not a death. Self-check
+PASS 7 of 7 at 22:57 Calgary; ledger
+byte-identical (685 rows, dc0c0c42…).
+The fresh forward count stays 77 —
+slip 52's last games (S52-18 and the
+late hockey, S52-17/S52-19) are still
+in play; grading lands ~05:45Z
+(77 → 96). Full record: §8 item 97. Prior stamp: improvement loop
 run 83 — THE 03:00Z CLOSING PASS LANDED
 PRICED ~104 SECONDS BEFORE THE TIPS, THE
 FIRST CLOSING LANDING SINCE RUN 80; THE
@@ -10141,6 +10132,85 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     staleness-aware backstop (runs
     83/84 — the writer has now stalled
     or died in two consecutive hours).
+
+
+97. **IMPROVEMENT LOOP RUN 85 — NO TENTH
+    RESTART; EVERY CAPTURE ARM VERIFIED
+    AT ITS HONEST END STATE AN HOUR
+    BEFORE GRADING; S52-18 STILL LIVE IN
+    THE FOURTH QUARTER AND NOT BANKED.**
+    Plain summary: boot still
+    2026-12-05 03:13:03Z — no tenth
+    restart. STATE READ: CONTINUITY
+    current (run 84, §8 item 96); ledger
+    685 rows, sha256 dc0c0c42… = 608
+    baseline + 77 fresh exactly, so NO
+    proving-harness re-run was due and
+    no candidate verdict moved.
+    FORWARD-1 stands 38-39, +6.61% on
+    the 77 fresh games — above the
+    +5.16% first-double line, still NO
+    new baseline (77 priced < the
+    baseline proof's 92). Site fresh:
+    status.json generated 22:43 Calgary
+    by the refresh bridge. SUGGESTION
+    CHOSEN: the hourly arm audit in the
+    last hour before grading — the only
+    live work left tonight; every other
+    named act (grading, the two
+    post-grading builds) is gated on
+    slip 52's last games finishing.
+    EXECUTED — ARM AUDIT FROM OWN FILES:
+    live-trail writer (backstop pid
+    1752) writing on its 2-minute
+    cycle: 4,867 rows, latest 04:57:07Z
+    — S52-18 in play, Dallas Mavericks
+    103, San Antonio Spurs 108, 6:27
+    left in the 4th quarter; a live
+    score is never banked, and no other
+    trail game is still open (13 of the
+    14 trail-covered games stand
+    final). In-window arm (pid 1751)
+    exit 0 at 04:04, 04:14, 04:24,
+    04:34, 04:44 and 04:54:23Z — 13
+    halftime rows held, the only
+    refusals the two standing named
+    ones (S52-01 no ESPN route for
+    soccer/Super Lig; S52-07 final).
+    CLV arm: last watcher exit 0 at
+    03:59:10Z (summary {}, receipts
+    appended 0 — covered work complete)
+    and the arm loop reached its own
+    deadline and finished at 04:14:10Z
+    — an honest end state, verified
+    not mistaken for a death. No gap
+    named this hour: no restart, no
+    stall; the trail has written
+    continuously since the 03:14Z
+    backstop restart. Self-check PASS
+    7/7 at 22:57 Calgary
+    (self_check.json ok=true, re-run
+    this run). Ledger byte-identical
+    (685 rows, dc0c0c42…); registry
+    untouched; nothing published by
+    this run. Kind of act (§5 rule 19):
+    NON-COURT (capture verification in
+    the final pre-grading hour). NEXT:
+    (1) grade slip 52 tonight once its
+    last games finish (~05:45Z)
+    (auto_grade.py --slip 52; fresh
+    77 → 96) and grade item 83's
+    FORWARD-1 hockey hypothesis on its
+    4 hockey games in the same act,
+    then remove both slip-52 backstop
+    jobs; (2) candidate builds
+    (post-grading): the closing
+    capture's window check computed at
+    pass start, before its board fetch
+    (runs 81/82), and a live-trail
+    fetch timeout with a staleness-
+    aware backstop (runs 83/84).
+
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
