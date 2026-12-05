@@ -6,6 +6,39 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 101 — NO EIGHTH RESTART; ALL
+THREE CAPTURE ARMS VERIFIED CYCLING
+AN HOUR AFTER RUN 100 RESTARTED THEM,
+S53-28/S53-29 HALF-TIMES CAPTURED, AND
+THE GHOST CLOSING FOR THE 21:00Z TIPS
+LANDED 10 OF 10 PRICED BEFORE THE TIP:
+plain summary: boot still 19:44:06Z;
+all three arms proven from their own
+files (CLV watcher exit 0 20:43:21Z,
+2 captured incl. the two late NBA
+games; in-window halftime exit 0
+20:49:30Z, 20 rows held — S53-28
+Napoli 1-0 Lecce and S53-29 Monaco
+1-1 Angers half-times captured
+20:38-39Z, run 100's named test
+passed; live trail writing, 4,668
+rows). The ghost runner launched
+20:57Z shot the closing pass judged
+at pass start 20:58:12Z: 10 fixtures,
+all priced, 9 ref pairs, for the
+21:00Z tips, ~2 minutes before the
+tip; t5 then found 0 fixtures inside
+its window at its 20:59:06Z pass
+start (under a minute remained —
+named); t60 shot 7 rows (5 priced)
+for the 22:00Z tips. Ghost file 709
+rows; census 3 x 69, 4 x 50, 5 x 59,
+6 x 1. Self-check PASS 7/7 at 15:01
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh
+count stays 96. Full record:
+section 8 item 116.
+Prior stamp: 2026-12-05 (improvement
 loop run 100 — THE MACHINE RESTARTED
 A SEVENTH TIME AT 19:44:06Z, ~1
 MINUTE BEFORE THE 19:45Z TIPS, BUT
@@ -12734,6 +12767,91 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      priced). Kind of act (section 5
      rule 19): NON-COURT (arm
      restarts + ghost film).
+116. **RUN 101 — NO EIGHTH RESTART;
+     ALL THREE CAPTURE ARMS VERIFIED
+     CYCLING AN HOUR AFTER RUN 100
+     RESTARTED THEM, S53-28/S53-29
+     HALF-TIMES CAPTURED, AND THE
+     GHOST CLOSING FOR THE 21:00Z
+     TIPS LANDED 10 OF 10 PRICED
+     BEFORE THE TIP (2026-12-05).**
+     Item 115's next acts (1)+(2),
+     taken in their windows. (1)
+     PROVING BOARD FIRST: ledger vs
+     baseline = 96 fresh exactly, all
+     scored (board 2026-12-04
+     23:59 Calgary); slip 53 in play,
+     not graded; no harness re-run
+     due, no kill / challenger
+     change; FORWARD-1's first
+     rolling double stands (baseline
+     +6.66% on 96, next target
+     +13.32%). (2) ARM AUDIT: boot
+     still 19:44:06Z (seventh today,
+     no eighth); all three arms from
+     run 100 proven cycling from
+     their own files — CLV watcher
+     exit 0 20:43:21Z (8 touched, 2
+     captured: S53-36 Detroit v
+     Boston 2.81/1.4587, S53-38
+     Portland v Memphis 1.5208/2.6;
+     the six earlier games kept
+     their pre-tip captures);
+     in-window lineup exit 0
+     20:49:24Z, halftime exit 0
+     20:49:30Z with 20 rows held;
+     live trail writing on its
+     2-minute cycle (4,668 rows,
+     latest 21:00:13Z). (3) RUN 100'S
+     NAMED TEST PASSED: S53-28
+     (Napoli 1-0 Lecce) and S53-29
+     (AS Monaco 1-1 Angers)
+     half-times captured by the
+     in-window arm at 20:38-39Z
+     (halftime file 18 -> 20 rows);
+     second-half lines NOT_CAPTURED
+     on both, as recorded in the
+     file. (4) GHOST: real runner
+     launched 20:57:18Z, exit 0,
+     urgency order — closing judged
+     at pass start 20:58:12Z: 10
+     fixtures, ALL priced, 9 ref
+     pairs, for the 21:00Z tips,
+     ~2 minutes before the tip; t5
+     judged at pass start 20:59:06Z
+     found 0 fixtures inside its
+     [2,12] window (under a minute
+     remained after the closing
+     sweep) — NAMED, their priced
+     closing look stands; t60 judged
+     at pass start 20:59:53Z: 7
+     fixtures, 5 priced / 2
+     unpriced, 5 ref pairs, for the
+     22:00Z tips. Ghost file 692 ->
+     709 rows; census 3 x 69, 4 x 50,
+     5 x 59, 6 x 1. Self-check PASS
+     7/7 at 15:01 Calgary; ledger
+     byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) hourly arm audits
+     until grading (seven boots
+     today; the staleness-aware
+     backstop build stays the top
+     owed build); (2) ghost lock
+     pass 17:30-18:30 Calgary +
+     evening hockey/NBA t60/closing
+     (00:00-03:00Z tips); (3) goalie
+     re-read for the late hockey
+     games before their T-60
+     windows; build the slip-53
+     goalie extension at grading;
+     (4) grade slip 53 tonight once
+     all 40 are final (96 -> 136;
+     INVERSE-VANGUARD and FORWARD-1
+     each cross 100 priced). Kind
+     of act (section 5 rule 19):
+     NON-COURT (arm audit + ghost
+     film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
