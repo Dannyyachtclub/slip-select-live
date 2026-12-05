@@ -5,7 +5,36 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop
+Last updated: 2026-12-05 (Round 35 filed —
+CROSS-ADOPTIONS FROM OBSIDIAN DESK, WAVE 3
+(THE ACCELERATION PACKAGE): plain summary:
+Obsidian's owner approved an acceleration
+package there and relayed it here; judged
+under our laws — continuous gating
+ADOPTED in our form as a law effective on
+filing (the ghost pre-kill screen now
+runs on every ghost harvest as a standing
+practice-side screen; history-testing
+never gates promotion, and the harness
+already re-scores every candidate at
+every grading); litter quota DECLINED
+(moratorium, the 60-tester cap and 96
+fresh games forbid forced spawning);
+parallel testing ALREADY OURS (every
+candidate scored on every fresh game
+where its trigger honestly fires);
+inherited proof DECLINED (no parent
+discount against the graduation law; the
+vault verdict stands; zero graduates
+exist to inherit from); fast killing
+SPLIT — the family survival scoreboard
+ADOPTED as an advisory build item with
+Round 34 item 3, sub-60 futility kills
+DECLINED (game-count bars are
+constitutional). No data touched: ledger
+byte-identical (704 rows, 68a51d65…),
+fresh count stays 96. Full record:
+§8 item 99. Prior stamp: improvement loop
 run 86 — SLIP 52 GRADED, FRESH COUNT
 77 → 96, AND THE FIRST ROLLING DOUBLE
 LANDS: plain summary: the machine
@@ -10334,6 +10363,82 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     at pass start, and a live-trail
     fetch timeout with a staleness-
     aware backstop.
+
+99. **ROUND 35 FILED — CROSS-ADOPTIONS
+    FROM OBSIDIAN DESK, WAVE 3 (THE
+    ACCELERATION PACKAGE; intelligence
+    exchange round 4, owner-directed,
+    filed 2026-12-05).** Obsidian's owner
+    approved an acceleration package
+    there (continuous gating, a litter
+    quota, parallel testing, inherited
+    proof at a handicap, fast killing)
+    and relayed it here for assessment
+    under our laws. Verdicts (full text
+    in ROUNDS_PROGRAM.md, Round 35): (1)
+    CONTINUOUS GATING ADOPTED IN OUR
+    FORM as a LAW effective on filing —
+    the ghost pre-kill screen
+    (ghost_prekill.py, Round 23 charter)
+    runs on every ghost harvest as a
+    standing practice-side screen, not
+    ad hoc; history-testing never gates
+    promotion here (practice only, per
+    the vault verdict); the proving
+    harness already re-scores every
+    candidate at every grading, so no
+    weekly-court bottleneck exists to
+    remove; (2) LITTER QUOTA DECLINED —
+    the tester moratorium (§5 rule 20,
+    until 2026-12-17), the 60-tester
+    budget cap and fresh-game scarcity
+    (96 fresh games total) forbid forced
+    spawning; one-change children
+    already exist as mutation
+    generations under §12 habits, judged
+    against their parent, without a
+    quota; (3) PARALLEL TESTING ALREADY
+    OURS — every registered candidate is
+    scored on every fresh game where its
+    trigger honestly fires, in every
+    sport, at every grading; price-only
+    rules judged pooled with per-sport
+    lines shown, feature rules
+    sport-bound (§5 rule 12); proof
+    never transfers between sports; (4)
+    INHERITED PROOF, HANDICAPPED
+    DECLINED — a discounted
+    fresh-evidence bar for children
+    contradicts the fresh-record law and
+    the graduation law (§5 rule 16:
+    ≥100 priced fresh, real score > 0,
+    careful score > 0, corroboration —
+    no parent discount); the vault
+    verdict is the standing warning
+    (every frozen-lineage king was
+    negative out-of-sample); there are
+    also zero graduates to inherit from;
+    (5) FAST KILLING SPLIT — the
+    advisory half ADOPTED as a build
+    item behind the queue (a family
+    survival scoreboard: which families
+    of ideas survive, published on the
+    Proving tab, advisory only; it
+    joins/extends Round 34 item 3's
+    cut-list surface); the killing half
+    DECLINED — no sub-60 futility kill
+    on fresh records (game-count bars
+    are constitutional, §13); hopeless
+    cases are already handled on the
+    practice side by the pre-kill
+    charter, and displacement already
+    recycles dead slots (0 fires in
+    ≥200 games). Build order: the
+    scoreboard builds behind Rounds
+    24–34, with Round 34 item 3;
+    registrations still wait for
+    2026-12-17. Kind of act (§5 rule
+    19): NON-COURT (programme filing).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
