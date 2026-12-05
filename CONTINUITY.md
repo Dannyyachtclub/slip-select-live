@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (Round 35 filed —
+Last updated: 2026-12-05 (improvement loop
+run 87 — THE GHOST CAPTURE'S WINDOW CHECK
+NOW RUNS AT PASS START, AND DEC 5'S
+DAYOPEN FILM IS SHOT: plain summary: the
+post-grading build named in runs 81/82 is
+landed — ghost_capture.py judged window
+eligibility on a clock read AFTER its
+all-league board fetch, so a fixture due
+its closing/t5 look tipped during its own
+pass and was dropped (five named
+occurrences, runs 75–82). Eligibility is
+now judged at pass start (in_window()
+helper, pass_start_utc captured before
+any fetch); bench 5/5 twice, including
+both miss shapes reproduced against the
+old clock. Live use the same run: Dec 5's
+dayopen pass — the day's first ghost
+film, missing at run open — shot under
+the patched code: 179 fixtures, 169
+priced, 108 ref pairs, 39 ref draws.
+Self-check PASS 7/7; ledger byte-
+identical (704 rows, 68a51d65…); fresh
+count stays 96. Still open: slip 53
+build/lock on today's board (the dayopen
+film is its first input), the live-trail
+fetch-timeout/staleness backstop (runs
+83/84), and removal of the spent slip-52
+backstop jobs. Full record: §8 item 100.
+Prior stamp: 2026-12-05 (Round 35 filed —
 CROSS-ADOPTIONS FROM OBSIDIAN DESK, WAVE 3
 (THE ACCELERATION PACKAGE): plain summary:
 Obsidian's owner approved an acceleration
@@ -10439,6 +10467,53 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     registrations still wait for
     2026-12-17. Kind of act (§5 rule
     19): NON-COURT (programme filing).
+
+100. **RUN 87 — GHOST CAPTURE WINDOW
+    CHECK AT PASS START LANDED; DEC 5
+    DAYOPEN FILM SHOT (2026-12-05).**
+    The post-grading build named in runs
+    81/82: ghost_capture.py's windowed
+    passes (t60/t5/closing) filtered
+    fixtures on now_utc read AFTER the
+    fetch_day loop over every league —
+    the fetch takes minutes, so fixtures
+    tipped during their own pass and were
+    dropped (runs 81: five 01:00Z
+    fixtures; 82: Vancouver v Buffalo;
+    the shape's fifth occurrence). Fix:
+    pass_start_utc is captured at main()
+    entry, before any fetch, and the
+    filter is a pure helper in_window()
+    judged at pass start. Bench
+    (hidden_files/ghost_window_at_start_
+    bench_2026-12-05.py) 5/5, run twice:
+    both miss shapes reproduced (old
+    clock drops, new keeps), an outside
+    fixture still dropped by both, a
+    comfortably-inside fixture kept by
+    both, and a source check that the
+    start clock precedes the fetch and
+    feeds the filter. Live use: Dec 5
+    had NO ghost film at run open; the
+    dayopen pass was due and shot under
+    the patched code — 179 fixtures, 169
+    priced, 108 ref pairs, 39 ref draws
+    (ghost_2026-12-05.jsonl). Self-check
+    PASS 7/7 (00:58 Calgary); ledger
+    byte-identical (704 rows,
+    68a51d65…); fresh count 96; nothing
+    published by this run. LIVE PROOF
+    NAMED, NOT CLAIMED: the fix proves
+    itself at the first windowed pass
+    launched within ~5 minutes of a tip
+    on today's board. NEXT: (1) build/
+    lock slip 53 on today's board;
+    (2) live-trail fetch timeout +
+    staleness-aware backstop (runs
+    83/84); (3) remove the spent slip-52
+    backstop jobs. Kind of act (§5 rule
+    19): NON-COURT (capture plumbing fix
+    + ghost pass).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
