@@ -6,6 +6,59 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 94 — THE MACHINE RESTARTED
+A FOURTH TIME TODAY AT 13:39:56Z,
+~20 MINUTES BEFORE THE 14:00Z TIP,
+AND ALL THREE SLIP-53 CAPTURE ARMS
+WERE DEAD AGAIN; ALL THREE
+RESTARTED AND PROVEN, THE 13:00Z
+GAMES' HALF-TIME WAS RECOVERED FROM
+THE LINESCORES, AND THE GHOST
+CLOSING PASS FOR THE 14:00Z TIP
+LANDED PRICED ~51 SECONDS BEFORE
+THE TIP: plain summary: the machine
+rebooted at 13:39:56Z, the fourth
+boot today, killing all three
+capture arms ~18 minutes after run
+93 verified them cycling (live
+trail last row 13:39:44Z). This run
+restarted all three detached at
+13:57Z and proved each from its own
+files (CLV watcher exit 0 at
+14:01:34Z, 26 receipts appended;
+in-window lineup exit 0 13:58:33Z
+with 18 rows, halftime exit 0
+14:01:02Z; live trail writing
+again, 2,087 rows). GAP NAMED:
+~18 minutes of live trail
+(13:39:44-13:57:50Z) - no tip and
+no closing price fell inside it;
+S53-02's half-time (Racing
+Santander 1-1 Deportivo) fell
+inside it and was RECOVERED from
+the scoreboard linescores on the
+arm's first post-restart cycle
+(captured 13:58:33Z), so the gap
+cost no grading input. GHOST: the
+runner launched at 13:57:31Z shot
+the closing pass judged at pass
+start - Monza v Como (S53-03,
+14:00Z tip) written priced 6.5 /
+1.4167 with the sharp pair 7.43 /
+1.4484 at 13:59:09Z, ~51 seconds
+before the tip; the t5 pass then
+found the fixture already tipped
+and wrote no row - NAMED (its
+closing look is on file). The t60
+pass shot 8 priced rows for the
+15:00Z tips. Census now 2 passes x
+167 fixtures, 3 x 9, 4 x 3; ghost
+file 374 rows. Self-check PASS 7/7
+at 07:59 Calgary; ledger
+byte-identical (704 rows,
+68a51d65...); fresh count stays 96.
+Full record: section 8 item 108.
+Prior stamp: 2026-12-05 (improvement
 loop run 93 — NO FOURTH RESTART; ALL
 THREE SLIP-53 CAPTURE ARMS VERIFIED
 CYCLING, AND THE GHOST CLOSING PASS
@@ -11370,6 +11423,156 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      hourly audits prove insufficient.
      Kind of act (section 5 rule 19):
      NON-COURT (ghost film + arm
+     audit).
+
+108. **RUN 94 — THE MACHINE
+     RESTARTED A FOURTH TIME TODAY
+     AT 13:39:56Z, ~20 MINUTES BEFORE
+     THE 14:00Z TIP; ALL THREE
+     SLIP-53 CAPTURE ARMS RESTARTED
+     AND PROVEN, S53-02'S HALF-TIME
+     RECOVERED FROM THE LINESCORES,
+     AND THE GHOST CLOSING PASS FOR
+     THE 14:00Z TIP LANDED PRICED
+     ~51 SECONDS BEFORE THE TIP
+     (2026-12-05).** Run 93's named
+     next acts (1)+(3), overtaken at
+     run open by the restart. (1)
+     FOURTH RESTART: boot record
+     2026-12-05 13:39:56Z (boots
+     today: 07:31Z, 09:28Z, 11:29Z,
+     13:40Z); no capture process
+     survived — CLV last exit
+     13:29:29Z, in-window last exit
+     13:33:25Z, live trail last row
+     13:39:44Z (1,975 rows). Proving
+     board first: ledger vs baseline
+     = 96 fresh exactly, all already
+     scored (board 2026-12-04T23:59
+     Calgary) — slip 53 in play, not
+     graded; no harness re-run due,
+     no kill/challenger change;
+     FORWARD-1's first rolling double
+     stands (baseline +6.66% on 96,
+     next target +13.32%). (2) ARM
+     RESTART (overseer, detached,
+     setsid, run-89 scripts, absolute
+     paths) at 13:57Z: CLV arm pid
+     3482 (clv_slip53_arm.sh),
+     in-window arm pid 3483
+     (inwindow_slip53_arm.sh),
+     live-trail writer pid 3484
+     (live_trail_capture.py --slip
+     53 --watch --interval 120).
+     Exactly one of each. PROVEN
+     FROM OWN FILES: CLV watcher
+     exit 0 at 14:01:34Z — 26
+     receipts appended to
+     clv_receipts.jsonl; in-window
+     lineup exit 0 at 13:58:33Z (18
+     new rows, correct pre-game
+     refusals), halftime exit 0 at
+     14:01:02Z; live trail writing
+     again on its 2-minute cycle,
+     1,975 -> 2,087 rows, first
+     post-restart stamp 13:57:50Z.
+     (3) GAP NAMED: ~18 minutes of
+     live trail (13:39:44-13:57:50Z)
+     while S53-01 (Chelsea v
+     Liverpool, from 12:30Z) and
+     S53-02 (Racing Santander v
+     Deportivo, from 13:00Z) were in
+     play — no tip and no closing
+     price fell inside it (the next
+     tip, 14:00Z, came after the
+     restart, and its closing pass
+     was shot post-restart). S53-02's
+     half-time fell inside the gap
+     and was RECOVERED from the ESPN
+     scoreboard linescores on the
+     arm's first post-restart
+     halftime cycle — Racing
+     Santander 1-1 Deportivo,
+     captured 13:58:33Z, on file in
+     halftime_2026-12-05.jsonl
+     beside S53-01's pre-boot 1-0
+     (captured 13:30:43Z). Net
+     grading loss from the fourth
+     reboot: the ~18-minute
+     live-trail segment only. (4)
+     GHOST RUNNER (real, NO dry run,
+     urgency order), launch
+     13:57:31Z, exit 0: DUE closing
+     judged at pass start
+     13:57:50Z under the run-87
+     window-at-start code — 1
+     fixture inside [0,20], 1 new
+     row priced at 13:59:09Z, ~51
+     seconds before the 14:00Z tip:
+     Monza v Como (slip game S53-03)
+     6.5/1.4167, sharp pair
+     7.43/1.4484, sharp draw 4.84 —
+     the run-87 fix's live proof
+     under restart pressure. DUE t5
+     (1 fixture inside [2,12] at
+     pass start) wrote no row — the
+     fixture tipped during the
+     closing pass ahead of it;
+     NAMED, not hidden (Monza's
+     closing look is on file; the
+     t5 look is not — the same
+     tipped-during-the-pass shape,
+     now confined to the t5 pass by
+     the urgency order). DUE t60:
+     8 fixtures inside [50,70], 8
+     new rows, all priced, for the
+     15:00Z tips (Manchester United
+     v Coventry City, Leeds United v
+     Ipswich Town, Aston Villa v
+     Crystal Palace, AFC Bournemouth
+     v Hull City, Motherwell v
+     Kilmarnock, Dundee v Falkirk,
+     Celtic v St Johnstone, Aberdeen
+     v Dundee United). Opening/
+     dayopen sweeps no-op (179/179
+     already recorded). Census: 2
+     passes x 167 fixtures, 3 x 9,
+     4 x 3 (was 2 x 175, 3 x 2,
+     4 x 2); ghost file 374 rows.
+     Self-check PASS 7/7 at 07:59
+     Calgary (fresh run this hour,
+     self_check.json ok=true, liar
+     test included); ledger
+     byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) windowed ghost
+     passes as due through the slate
+     (t60/t5/closing for the
+     14:30Z-17:30Z+ tips, urgency
+     order), ghost midday pass in
+     its Calgary 11:30-13:30 window
+     (17:30-19:30Z); (2) goalie reads
+     before the 18:00Z+ hockey tips
+     + goalie extension for slip 53;
+     (3) hourly arm audits — four
+     boots today make them
+     load-bearing; slip-53 backstop
+     jobs are now the standing
+     answer if a fifth boot lands
+     (the slip-52 backstops healed
+     run 77's boot without an
+     overseer); remove the spent
+     slip-52 backstop jobs; (4)
+     grade slip 53 tonight once all
+     40 are final (96 -> 136; first
+     challenger/graduation verdicts:
+     INVERSE-VANGUARD and FORWARD-1
+     each cross 100 priced); (5)
+     live-trail fetch timeout +
+     staleness-aware backstop (runs
+     83/84). Kind of act (section 5
+     rule 19): NON-COURT (arm
+     restart + ghost film + arm
      audit).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
