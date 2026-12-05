@@ -6,6 +6,57 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 92 — THE MACHINE RESTARTED
+AGAIN AT 11:29Z, ~30 MINUTES BEFORE
+SLIP 53'S FIRST TIP, AND ALL THREE
+CAPTURE ARMS WERE DEAD; ALL THREE
+RESTARTED AND PROVEN, THE T60 PASS
+FOR THE 13:00Z TIP IS SHOT, AND THE
+CLOSING PASS FOR THE 12:30Z FIRST
+TIP LANDED PRICED BEFORE THE TIP:
+plain summary: the machine rebooted
+at 11:29Z, the third boot today,
+killing all three slip-53 capture
+arms ~28 minutes after run 91
+verified them cycling (live trail
+last row 11:28:16Z). This run
+restarted all three detached at
+11:57Z and proved each from its own
+files (CLV watcher exit 0 at
+12:00:17Z and again 12:17:12Z, 26
+captured / 2 not, 28 receipts;
+in-window lineup exit 0 11:58:43Z
+with 20 rows and correct pre-game
+refusals, halftime exit 0
+11:59:24Z; live trail writing
+again, 1,484 -> 1,708 rows). GAP
+NAMED: ~30 minutes of live trail
+(11:28-11:58Z) while every game was
+still pre-tip - no tip, closing
+price or half-time fell inside it.
+GHOST: the t60 pass shot at
+12:00:22Z pass start - 2 rows, both
+priced (Racing Santander v
+Deportivo, slip game S53-02, 2.35 /
+2.85 with the sharp pair; Amed SFK
+v Alanyaspor 1.5882 / 5.25); and
+the closing pass, launched at
+12:11:02Z for the 12:30Z tip, landed
+Chelsea v Liverpool (S53-01) priced
+3.35 / 2.05 with the sharp pair
+3.47 / 2.07 before the tip. ONE
+NAMED MISS: S53-01's t60 look - its
+window (11:20-11:40Z) straddled the
+reboot and no runner ran inside it;
+the fixture still carries three
+priced looks (dayopen, opening,
+closing). Census now 3 passes x 3
+fixtures, 2 x 176. Self-check PASS
+7/7 at 06:01 Calgary; ledger
+byte-identical (704 rows,
+68a51d65...); fresh count stays 96.
+Full record: section 8 item 106.
+Prior stamp: 2026-12-05 (improvement
 loop run 91 — SLIP 53'S NBA NEWS IS
 CAPTURED AND FROZEN BEFORE THE TIPS,
 AND EVERY CAPTURE ARM IS VERIFIED
@@ -11069,6 +11120,118 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     backstop jobs. Kind of act
     (§5 rule 19): NON-COURT (news
     capture/freeze + arm audit).
+
+106. **RUN 92 — THE MACHINE
+     RESTARTED AGAIN AT 11:29Z, ~30
+     MINUTES BEFORE SLIP 53'S FIRST
+     TIP, AND ALL THREE CAPTURE ARMS
+     WERE DEAD; ALL THREE RESTARTED
+     AND PROVEN, THE T60 PASS FOR
+     THE 13:00Z TIP IS SHOT, AND THE
+     CLOSING PASS FOR THE 12:30Z
+     FIRST TIP LANDED PRICED BEFORE
+     THE TIP (2026-12-05).** Run 91's
+     named next acts (1)+(3),
+     overtaken at run open by the
+     restart. (1) RESTART FOUND FROM
+     THE MACHINE'S OWN BOOT RECORD:
+     boot 2026-12-05 11:29Z (third
+     boot today, after 07:31Z and
+     09:28Z), ~28 min after run 91's
+     arm verification; CLV last cycle
+     exit 0 11:20:45Z, in-window last
+     exit 0 11:23:42Z, live trail
+     last row 11:28:16Z; no arm
+     process alive at run open.
+     Proving board first: ledger vs
+     baseline = 96 fresh exactly, all
+     already scored (board
+     2026-12-04T23:59 Calgary) - slip
+     53 in play, not graded; no
+     harness re-run due, no
+     kill/promotion change. (2) ALL
+     THREE ARMS RESTARTED DETACHED
+     (setsid, run-89 scripts,
+     absolute paths) at 11:57Z and
+     PROVEN FROM THEIR OWN FILES:
+     CLV arm pid 3890 - watcher exit
+     0 at 12:00:17Z, 26 CAPTURED / 2
+     NOT_CAPTURED, 28 receipts
+     appended, and exit 0 again at
+     12:17:12Z; in-window arm pid
+     3891 - lineup exit 0 at
+     11:58:43Z (20 new rows, correct
+     pre-game NOT_CAPTURED refusals),
+     halftime exit 0 at 11:59:24Z
+     and 12:11:07Z; live-trail writer
+     pid 3892 - writing again, 1,484
+     -> 1,708 rows, latest stamp
+     11:57:57Z on its first post-
+     restart pass. GAP NAMED: ~30
+     minutes of live trail
+     (11:28:16-11:57:57Z) while every
+     game was still pre-tip (first
+     tip 12:30Z) - no tip, closing
+     price or half-time fell inside
+     it. (3) GHOST WINDOWED PASSES,
+     real runner, NO dry run: launch
+     11:58:23Z - DUE t60 judged at
+     pass start 12:00:22Z (the run-87
+     window-at-start code): 2
+     fixtures inside [50,70], 2 new
+     rows, both priced - Racing
+     Santander v Deportivo (slip
+     game S53-02, 13:00Z tip) 2.35 /
+     2.85, sharp pair 2.56 / 2.14,
+     sharp draw on file; Amed SFK v
+     Alanyaspor 1.5882 / 5.25, no
+     sharp pair. Timed second launch
+     12:11:02Z - DUE closing first
+     (urgency order): Chelsea v
+     Liverpool (slip game S53-01,
+     12:30Z tip) written priced 3.35
+     / 2.05, sharp pair 3.47 / 2.07,
+     before the tip. Census: 3
+     passes x 3 fixtures, 2 x 176
+     (was 2 x 179). (4) NAMED MISS:
+     S53-01's t60 look - its window
+     (11:20-11:40Z) straddled the
+     11:29Z reboot and no ghost
+     runner ran inside it, so no t60
+     row exists for the 12:30Z
+     fixtures; S53-01 still carries
+     three priced looks (dayopen,
+     opening, closing), so tonight's
+     grading loses the t60 look only,
+     nothing else. Self-check PASS
+     7/7 at 06:01 Calgary (fresh run
+     this hour); ledger byte-
+     identical (704 rows, 68a51d65...);
+     fresh count stays 96. NEXT: (1)
+     windowed ghost passes as due
+     through the slate (t60/t5/
+     closing for the 13:00Z-15:00Z+
+     tips, urgency order), ghost
+     midday pass in its Calgary
+     11:30-13:30 window; (2) goalie
+     reads before the 18:00Z+ hockey
+     tips + goalie extension; (3)
+     hourly arm audits (the restart
+     pattern - three boots today -
+     makes them load-bearing); (4)
+     grade slip 53 tonight once all
+     40 are final (96 -> 136; first
+     challenger/graduation verdicts:
+     INVERSE-VANGUARD and FORWARD-1
+     each cross 100 priced); (5)
+     live-trail fetch timeout +
+     staleness-aware backstop (runs
+     83/84); remove the spent slip-52
+     backstop jobs; slip-53 backstop
+     jobs if the hourly audits prove
+     insufficient. Kind of act
+     (section 5 rule 19): NON-COURT
+     (capture recovery + ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
