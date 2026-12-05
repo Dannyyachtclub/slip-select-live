@@ -13098,6 +13098,36 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      rule 19): NON-COURT (arm audit
      + ghost film).
 
+118. **WAVE LOOP ADOPTED + WAVE 1 AUTHORED (owner-directed
+     2026-12-05 via the Obsidian Desk chat: "Implement this
+     wave loop to bet selector").** Plain summary: the desk now
+     runs in waves like Obsidian — one wave at a time, every
+     item naming the axis it moves and how it will be measured,
+     the next wave authored only when the current one is fully
+     landed, refuted, or parked with a reason. The charter
+     (hidden_files/WAVE_LOOP_CHARTER.md) binds the loop UNDER
+     every standing law: fresh out-of-sample evidence only,
+     per-sport firewalls, the king-bust freeze (rule 21),
+     chosen bets up to three with the quality floor (rule 22),
+     the kill rule, the tester moratorium, the constitution,
+     and the standing push permission; a standing kill/freeze
+     trigger halts the loop and it reports instead of building.
+     WAVE 1 "Hold the day together" (hidden_files/WAVE_01.md),
+     authored from today's measured record — eight reboots and
+     four silent arm deaths on Dec 5, the publish folder at
+     121.3 MB over its 100 MB cap, Selector's bust leaving the
+     card feed unverified: target axes STABILITY + ACCURACY;
+     items (1) staleness-aware capture-arm backstop, (2)
+     slip-live size governor (compaction only, git history
+     never touched), (3) living-king card feed verification,
+     (4) spent backstop cleanup. Tranche 1 (items 1 + 4)
+     dispatched into this queue; slip-53 grading tonight
+     outranks it. The two spent slip-52 backstop jobs were
+     removed at filing. Standing job slip-wave-loop checks
+     every ~6 hours, silent unless a wave completes or the
+     loop halts. Kind of act (section 5 rule 19): NON-COURT
+     (charter + queue).
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
