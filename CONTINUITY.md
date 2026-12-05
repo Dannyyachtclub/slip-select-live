@@ -6,6 +6,58 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 82 — NO NINTH RESTART; THE BACKSTOPS
+REPLACED ALL THREE CAPTURE ARMS BEFORE THIS
+RUN AND EVERY ARM IS PROVEN CYCLING; THE
+02:00Z CLOSING PASS IS NAMED MISSED FOR THE
+SECOND STRAIGHT HOUR ON FETCH LATENCY —
+ITS LAST LOOK STANDS AS RUN 81'S PRICED
+T60 — WHILE THE T60 PASS FOR THE 03:00Z
+TIPS LANDED BOTH ROWS PRICED: plain summary:
+no ninth restart (boot still 00:55:34Z).
+The arms run 81 restarted were replaced by
+their own backstops at 01:13–01:14Z and
+every arm is proven from its own files
+(CLV watcher exit 0 at 01:59:16Z, S52-18
+captured 3.71/1.2959; halftime exit 0 at
+01:54:31Z, S52-12 and S52-14 half-times
+captured on the 01:14Z recovery cycle;
+live trail 4,796 rows, latest 01:57:53Z).
+One gap is named: ~9 minutes of live
+trail (01:04–01:14Z) in the arm transition
+— no tip, closing price or half-time fell
+inside it. This run launched the ghost
+pass runner with NO dry run (run 81's
+lesson: the dry run's board fetch helped
+cost a closing pass): closing ran first
+at 01:57:26Z, then t5 (0 inside), then
+t60 — 2 new rows, both priced, for the
+03:00Z tips (Loyola Marymount v Hawai'i;
+Anaheim v Seattle 1.4878/2.7). Census now
+6 passes x 15 fixtures, 5 x 13, 4 x 6.
+NAMED MISS, fifth occurrence of the
+tipped-during-the-pass shape and the
+second straight closing miss caused by
+fetch latency rather than pass order:
+Vancouver v Buffalo (02:00Z tip) has no
+closing row — the closing capture's own
+board fetch crossed the tip before its
+window check ran; its last pre-tip look
+stands as run 81's priced t60 (2.64 /
+1.5051). Run 81's candidate — compute the
+window check at pass start, before the
+board fetch — is now the standing build,
+post-grading. Dallas v San Antonio's t60
+window (01:20–01:40Z) fell between
+overseer runs and is named missed on
+cadence; its closing pass, shot at the end of this run, LANDED priced at 02:13:31Z (3.63 / 1.3058, sharp pair present) sixteen minutes before the tip
+(census then 6 x 15, 5 x 13, 4 x 6). Self-check PASS
+7 of 7 at 20:00 Calgary; ledger
+byte-identical (685 rows, dc0c0c42…).
+The fresh forward count stays 77 — slip
+52 grades tonight once its last games
+finish (~05:45Z). Full record:
+§8 item 94. Prior stamp: improvement loop
 run 81 — THE EIGHTH RESTART CAME FIVE
 MINUTES BEFORE THE 01:00Z TIPS; THE
 OVERSEER — NOT THE BACKSTOPS — RESTARTED
@@ -9768,6 +9820,116 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     the closing capture's window check
     should be computed at pass start, not
     after its board fetch.
+
+94. **IMPROVEMENT LOOP RUN 82 — NO NINTH
+    RESTART; BACKSTOPS REPLACED ALL THREE
+    CAPTURE ARMS AND EVERY ARM IS PROVEN
+    CYCLING; THE 02:00Z CLOSING PASS IS
+    NAMED MISSED A SECOND STRAIGHT HOUR ON
+    FETCH LATENCY; T60 FOR THE 03:00Z TIPS
+    LANDED BOTH ROWS PRICED.**
+    Plain summary: boot still
+    2026-12-05 00:55:34Z — no ninth
+    restart. STATE READ: CONTINUITY
+    current (run 81, §8 item 93); ledger
+    685 rows, sha256 dc0c0c42… = 608
+    baseline + 77 fresh exactly, so NO
+    proving-harness re-run was due and no
+    candidate verdict moved. FORWARD-1
+    stands 38-39, +6.61% on the 77 fresh
+    games — above the +5.16% first-double
+    line, still NO new baseline (77 priced
+    < the baseline proof's 92). Site
+    fresh: status.json generated 19:43
+    Calgary by the refresh bridge.
+    SUGGESTION CHOSEN: run 81's named next
+    act — the windowed ghost passes for
+    the 02:00Z tip (closing due
+    ~01:40–02:00Z) and S52-18 Dallas v
+    San Antonio 02:30Z — bundled with the
+    hourly arm audit. EXECUTED — ARM
+    AUDIT FROM OWN FILES: the arms run 81
+    restarted were replaced by their own
+    backstop jobs at 01:13–01:14Z (CLV
+    arm pid 3807; in-window arm pid 3818,
+    backstop restart logged 01:14:00Z;
+    live-trail writer pid 3820) — exactly
+    one of each, all proven cycling: CLV
+    watcher exit 0 at 01:29:04Z,
+    01:44:14Z and 01:59:16Z (S52-18
+    CAPTURED 3.71/1.2959 at 01:59:14Z,
+    tip 02:30Z); halftime arm exit 0 at
+    01:14:12Z — capturing S52-12's
+    half-time (59-51) and S52-14's (35-49)
+    on the recovery cycle — then 01:24,
+    01:34, 01:44 and 01:54:31Z with
+    correct refusals (S52-18 pre-game);
+    live trail 4,796 rows, latest stamp
+    01:57:53Z. GAP NAMED: ~9 minutes of
+    live trail (01:04:35–01:14:01Z)
+    during the arm transition — no tip,
+    closing price or half-time fell
+    inside it (the 01:00Z tips preceded
+    it; the two half-times at its edge
+    were captured on the recovery cycle).
+    GHOST PASSES: the runner was launched
+    at 01:57:26Z with NO dry run (run
+    81's lesson — the dry run's ~81s
+    board fetch helped cost the 01:00Z
+    closing pass) and executed in the
+    run-78 urgency order, closing FIRST,
+    then t5, then t60, finishing
+    02:02:53Z. t60 wrote 2 new rows, both
+    priced, for the 03:00Z tips: Loyola
+    Marymount v Hawai'i and Anaheim Ducks
+    v Seattle Kraken (1.4878/2.7). t5
+    found 0 fixtures inside its window at
+    its check — no row, the same honest
+    naming as runs 79/80. Census after:
+    6 passes x 15 fixtures, 5 x 12, 4 x 7
+    (was 6 x 15, 5 x 10, 4 x 9).
+    NAMED MISS — fifth occurrence of the
+    tipped-during-the-pass shape, and the
+    second consecutive closing miss whose
+    cause is fetch latency, not pass
+    order: Vancouver Canucks v Buffalo
+    Sabres (02:00Z tip) carries NO
+    closing row — the runner started
+    only ~2.5 minutes before the tip
+    (this hourly run opened 01:56Z) and
+    the closing capture's own board fetch
+    crossed the tip before its window
+    check ran. Its last pre-tip look
+    stands as run 81's t60 pass (priced
+    2.64/1.5051). Nothing was fabricated
+    to fill the gap. Dallas v San
+    Antonio's t60 is also named missed:
+    its window (01:20–01:40Z) fell
+    between overseer runs (run 81 too
+    early, this run too late) — a cadence
+    gap, not a capture failure.
+    its closing pass, shot at the end of this run, LANDED priced at 02:13:31Z (3.63 / 1.3058, sharp pair present) sixteen minutes before the tip
+(census then 6 x 15, 5 x 13, 4 x 6). Self-check PASS 7/7
+    at 20:00 Calgary (self_check.json
+    ok=true). Ledger byte-identical (685
+    rows, dc0c0c42…); registry untouched
+    at 98; nothing published by this run.
+    Kind of act (§5 rule 19): NON-COURT
+    (capture verification + ghost
+    passes). NEXT: (1) grade slip 52
+    tonight once its last games finish
+    (~05:45Z) (auto_grade.py --slip 52;
+    fresh 77 → 96) and grade item 83's
+    FORWARD-1 hockey hypothesis on its 4
+    hockey games in the same act, then
+    remove both slip-52 backstop jobs;
+    (2) candidate build (post-grading):
+    the closing capture's window check
+    computed at pass start, before its
+    board fetch — the fetch latency is
+    now the proven binding term in the
+    tipped-during-the-pass shape (runs
+    81 and 82).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
