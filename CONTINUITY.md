@@ -5,7 +5,59 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (daily
+Last updated: 2026-12-05 (improvement
+loop run 96 — NO SIXTH RESTART, BUT
+THE TWO SHELL CAPTURE ARMS RESTARTED
+AT 15:48Z DIED SILENTLY AGAIN AFTER
+THEIR 15:51Z CYCLES; BOTH RESTARTED
+A SECOND TIME AT 16:03Z AND PROVEN,
+AND THE FIRST POST-RESTART HALF-TIME
+CYCLE RECOVERED S53-09 AND S53-13:
+plain summary: the machine stayed on
+the daily overseer's 15:33:43Z boot
+(fifth today) and the live-trail
+writer (pid 3220) never stopped, but
+the CLV and in-window shell arms the
+daily overseer restarted at 15:48Z
+were both dead by 16:02Z with no new
+boot and no finish line in either
+log — a silent arm death, cause not
+proven (memory was tight at audit:
+253 MB free; no kernel log access
+from here, so no cause is asserted).
+This run restarted both detached at
+16:03Z (CLV pid 5040, in-window pid
+5077) and proved each from its own
+files: lineup exit 0 16:03:34Z, half-
+time exit 0 16:05:46Z, CLV watcher
+exit 0 16:05:54Z; live trail writing
+(3,231 rows). The first post-restart
+halftime cycle recovered two breaks
+the dead window had covered:
+S53-09 (AFC Bournemouth 0-1 Hull
+City) and S53-13 (Rayo Vallecano
+1-0 Levante) — halftime file now 11
+rows. TWO NAMED ITEMS: S53-10's
+half-time (Aston Villa 0-3 Crystal
+Palace, trail read HT at 16:04:21Z)
+was read at 46' by the 16:05 cycle
+and is pending linescore recovery
+next cycle, not lost; S53-12
+(Manchester United v Coventry City)
+was rescheduled to 16:35Z (trail
+state pre, 11:35 AM EST) — not
+missed, its closing look is priced
+on file from run 95. Ghost census
+recounted from the file: 2 passes x
+158 fixtures, 3 x 9, 4 x 10, 5 x 2
+(item 110's 4 x 11 / 5 x 1 was a
+miscount; 393 rows stand).
+Self-check PASS 7/7 at 09:58
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh count
+stays 96. Full record: section 8
+item 111.
+Prior stamp: 2026-12-05 (daily
 overseer — ALL THREE GATES
 RE-VERIFIED PASS LIVE, THE MACHINE
 RESTARTED A FIFTH TIME AT 15:33:43Z
@@ -11856,6 +11908,125 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      (section 5 rule 19): NON-COURT
      (gates audit + arm restart +
      ghost film).
+
+111. **RUN 96 — NO SIXTH RESTART,
+     BUT THE TWO SHELL CAPTURE ARMS
+     RESTARTED AT 15:48Z DIED SILENTLY
+     AGAIN AFTER THEIR 15:51Z CYCLES;
+     BOTH RESTARTED A SECOND TIME AT
+     16:03Z AND PROVEN, AND THE FIRST
+     POST-RESTART HALF-TIME CYCLE
+     RECOVERED S53-09 AND S53-13
+     (2026-12-05).** The daily
+     overseer's item 110 next acts
+     (1) hourly arm audits, taken
+     early — and the audit found a
+     NEW failure shape. (1) PROVING
+     BOARD FIRST: ledger vs baseline
+     = 96 fresh exactly, all scored;
+     slip 53 in play, not graded; no
+     harness re-run due, no kill /
+     challenger change; FORWARD-1's
+     first rolling double stands
+     (baseline +6.66% on 96, next
+     target +13.32%). (2) THE SILENT
+     DEATH: boot still 15:33:43Z (no
+     sixth restart); live-trail
+     writer pid 3220 alive and
+     writing throughout; but at
+     16:02Z neither shell arm process
+     existed (pids 3171/3174 gone),
+     neither log carries a finish
+     line, and both logs stop at
+     their 15:51Z exits. Cause NOT
+     proven: free memory at audit
+     was 253 MB of 7,934 MB (341 MB
+     available) — tight, named as a
+     fact, not asserted as the cause;
+     no kernel-log access from this
+     seat. The 15-minute backstops
+     did not visibly re-fire before
+     this run acted. (3) RESTART
+     (overseer, detached, setsid,
+     run-89 scripts) at 16:03Z: CLV
+     arm pid 5040, in-window arm pid
+     5077 — exactly one of each, live
+     trail untouched. PROVEN FROM OWN
+     FILES: lineup exit 0 16:03:34Z;
+     halftime exit 0 16:05:46Z; CLV
+     watcher exit 0 16:05:54Z (26
+     captured / 2 missed summary
+     shape as before); live trail
+     3,231 rows and writing. (4)
+     HALF-TIME RECOVERIES on the
+     first post-restart cycle:
+     S53-09 AFC Bournemouth 0-1 Hull
+     City and S53-13 Rayo Vallecano
+     1-0 Levante, both from the ESPN
+     scoreboard linescores; halftime
+     file now 11 rows (S53-01 1-0,
+     S53-02 1-1, S53-03 1-0, S53-04
+     1-1, S53-05 0-1, S53-06 0-0,
+     S53-07 1-1, S53-08 1-1, S53-09
+     0-1, S53-11 1-0, S53-13 1-0).
+     (5) NAMED, NOT LOST: S53-10
+     (Aston Villa v Crystal Palace)
+     half-time — the live trail read
+     state HT, 0-3, at 16:04:21Z, but
+     the 16:05:46Z halftime cycle
+     read the game at 46' and wrote
+     no row; its linescore recovery
+     is expected on the next cycle
+     (the S53-11 shape) and stays a
+     named pending item until a row
+     lands. S53-12 (Manchester United
+     v Coventry City) did NOT tip at
+     15:00Z: the trail carries it
+     rescheduled to 16:35Z (11:35 AM
+     EST, state pre) — no capture is
+     owed yet and its priced closing
+     look from run 95 stands.
+     (6) GHOST CENSUS RECOUNTED from
+     ghost_2026-12-05.jsonl: 393
+     rows; 2 passes x 158 fixtures,
+     3 x 9, 4 x 10, 5 x 2 — item
+     110's tail census (4 x 11, 5 x
+     1) was a miscount and is
+     corrected here; the file itself
+     never changed. Self-check PASS
+     7/7 at 09:58 Calgary (fresh run
+     this hour, self_check.json
+     ok=true, liar test included);
+     ledger byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) S53-10 half-time
+     recovery check next cycle, then
+     hourly arm audits — the silent
+     shell-arm death (no boot) is now
+     a named shape alongside the
+     boot shape, and both arms get
+     checked every run until grading;
+     (2) windowed ghost passes as due
+     (17:00Z closing/t5 for the t60
+     fixtures shot in item 110, then
+     the midday pass 17:30-19:30Z);
+     (3) goalie reads before the
+     18:00Z+ hockey tips + goalie
+     extension for slip 53; (4) grade
+     slip 53 tonight once all 40 are
+     final (96 -> 136; INVERSE-
+     VANGUARD and FORWARD-1 each
+     cross 100 priced); (5) live-trail
+     fetch timeout + staleness-aware
+     backstop (runs 83/84) — now also
+     covering shell arms that die
+     WITHOUT a boot, which the
+     existence backstops were built
+     for and did not visibly catch;
+     remove the spent slip-52 backstop
+     jobs. Kind of act (section 5
+     rule 19): NON-COURT (arm restart
+     + arm audit + census correction).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
