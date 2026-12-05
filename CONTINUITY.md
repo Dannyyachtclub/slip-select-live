@@ -6,6 +6,48 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 102 — THE MACHINE RESTARTED
+AN EIGHTH TIME AT 21:37:43Z KILLING
+ALL THREE CAPTURE ARMS; ALL THREE
+RESTARTED AND PROVEN, AND THE GHOST
+CLOSING FOR THE 22:00Z TIPS LANDED
+6 OF 8 PRICED ~49 SECONDS BEFORE
+THE TIP: plain summary: boot
+21:37:43Z (eighth today) killed all
+three arms (live trail last row
+21:37:17Z, 4,740 rows); this run
+restarted all three detached at
+21:58Z and proved each from its own
+files (CLV watcher exit 0 21:58:07Z,
+2 captured — S53-36 Detroit v Boston
+2.71/1.4878, S53-38 Portland v
+Memphis 1.5882/2.42, six kept;
+lineup exit 0 21:58:02Z, halftime
+exit 0 21:58:12Z, 20 rows held; live
+trail writing, 4,748 rows). The
+ghost runner launched 21:58Z shot
+the closing pass judged at pass
+start 21:59:11Z: 8 fixtures, 6
+priced, 6 ref pairs, for the 22:00Z
+tips, ~49 seconds before the tip;
+no t5 pass was due at the due-check
+(under 2 minutes remained — named);
+t60 shot 3 priced rows for the
+23:00Z tips. Ghost file 720 rows;
+census 3 x 65, 4 x 47, 5 x 66, 6 x 1.
+GAP NAMED: ~21 min of live trail
+(21:37:17-21:58:02Z) — no slip tip,
+closing or half-time fell inside it
+(only the 20:00Z/20:30Z hockey games
+in play; next slip tips 00:00Z), and
+the 22:00Z closing landed after the
+restart, so no grading input lost.
+Self-check PASS 7/7 at 16:02
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh
+count stays 96. Full record:
+section 8 item 117.
+Prior stamp: 2026-12-05 (improvement
 loop run 101 — NO EIGHTH RESTART; ALL
 THREE CAPTURE ARMS VERIFIED CYCLING
 AN HOUR AFTER RUN 100 RESTARTED THEM,
@@ -12852,6 +12894,88 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      of act (section 5 rule 19):
      NON-COURT (arm audit + ghost
      film).
+
+117. **RUN 102 — THE MACHINE
+     RESTARTED AN EIGHTH TIME AT
+     21:37:43Z KILLING ALL THREE
+     CAPTURE ARMS; ALL THREE
+     RESTARTED AND PROVEN, AND THE
+     GHOST CLOSING FOR THE 22:00Z
+     TIPS LANDED 6 OF 8 PRICED ~49
+     SECONDS BEFORE THE TIP
+     (2026-12-05).** Item 116's next
+     act (1), taken as a rescue. (1)
+     PROVING BOARD FIRST: ledger vs
+     baseline = 96 fresh exactly, all
+     scored (board 2026-12-04 23:59
+     Calgary); slip 53 in play, not
+     graded; no harness re-run due,
+     no kill / challenger change;
+     FORWARD-1's first rolling double
+     stands (baseline +6.66% on 96,
+     next target +13.32%). (2) ARM
+     RESCUE: boot 21:37:43Z (eighth
+     today) killed all three arms —
+     live trail last row 21:37:17Z
+     (4,740 rows), CLV receipts last
+     21:28Z, halftime file last
+     20:39Z. All three restarted
+     detached at 21:58Z (CLV pid
+     3757, in-window pid 3758, live
+     trail pid 3759) and proven from
+     their own files: CLV watcher
+     exit 0 21:58:07Z (8 touched, 2
+     captured: S53-36 2.71/1.4878,
+     S53-38 1.5882/2.42; six kept;
+     receipts 3,174 -> 3,176);
+     lineup exit 0 21:58:02Z, halftime
+     exit 0 21:58:12Z with 20 rows
+     held; live trail writing
+     (4,748 rows, latest 22:02:10Z).
+     (3) GHOST: real runner launched
+     21:58:02Z, urgency order —
+     closing judged at pass start
+     21:59:11Z: 8 fixtures, 6 priced
+     / 2 unpriced, 6 ref pairs, for
+     the 22:00Z tips, ~49 seconds
+     before the tip; no t5 pass due
+     at the due-check (under 2
+     minutes remained) — NAMED, the
+     priced closing stands; t60 shot
+     3 rows, all priced, for the
+     23:00Z tips. Ghost file 709 ->
+     720 rows; census 3 x 65, 4 x 47,
+     5 x 66, 6 x 1. GAP NAMED: ~21
+     minutes of live trail
+     (21:37:17-21:58:02Z) — no slip
+     tip, closing price or half-time
+     fell inside it (only S53-30 /
+     S53-31 hockey in play; next slip
+     tips 00:00Z); the 22:00Z closing
+     landed after the restart, so no
+     grading input lost. Self-check
+     PASS 7/7 at 16:02 Calgary;
+     ledger byte-identical (704
+     rows, 68a51d65...); fresh count
+     stays 96. NEXT: (1) hourly arm
+     audits until grading (eight
+     boots today; the staleness-aware
+     backstop build stays the top
+     owed build); (2) ghost lock pass
+     17:30-18:30 Calgary + evening
+     hockey/NBA windowed passes
+     (00:00-03:00Z tips, S53-32 to
+     S53-40); (3) goalie re-read for
+     the late hockey games before
+     their T-60 windows; build the
+     slip-53 goalie extension at
+     grading; (4) grade slip 53
+     tonight once all 40 are final
+     (96 -> 136; INVERSE-VANGUARD and
+     FORWARD-1 each cross 100
+     priced). Kind of act (section 5
+     rule 19): NON-COURT (arm rescue
+     + ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
