@@ -6,6 +6,50 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 95 — NO FIFTH RESTART; ALL
+THREE SLIP-53 CAPTURE ARMS VERIFIED
+CYCLING, AND THE GHOST CLOSING PASS
+FOR THE 15:00Z TIPS LANDED PRICED
+~65 SECONDS BEFORE THE TIP, WITH
+S53-03'S HALF-TIME CAPTURED: plain
+summary: the machine stayed on run
+94's 13:39:56Z boot and every capture
+arm restarted there is proven cycling
+from its own files (CLV watcher exit
+0 at 14:51:34Z, 26 captured / 2 not;
+in-window lineup exit 0 15:04:51Z,
+halftime exit 0 14:54:43Z; live trail
+writing, 2,714 rows). The ghost
+runner launched at 14:57:53Z shot
+the closing pass judged at pass
+start 14:58:55Z: 9 fixtures, all
+priced, with sharp pairs and draws
+— Manchester United v Coventry City
+(S53-12), Leeds United v Ipswich
+Town (S53-11), Aston Villa v Crystal
+Palace, AFC Bournemouth v Hull City,
+Motherwell v Kilmarnock, Dundee v
+Falkirk, Celtic v St Johnstone,
+Aberdeen v Dundee United, and Rayo
+Vallecano v Levante (S53-13, 15:15Z
+tip). The t5 pass then found 0
+fixtures inside its window at its
+15:00:51Z pass start — the 15:00Z
+fixtures had just tipped; named, not
+hidden. The t60 pass shot Istanbul
+Basaksehir v Fenerbahce (16:00Z tip)
+priced with the sharp pair. S53-03's
+half-time (Monza 1-0 Como) was
+captured at 14:53:30Z; the halftime
+file now holds 3 rows. Census now
+2 passes x 165 fixtures, 3 x 3,
+4 x 11; ghost file 384 rows.
+Self-check PASS 7/7 at 09:01
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh count
+stays 96. Full record: section 8
+item 109.
+Prior stamp: 2026-12-05 (improvement
 loop run 94 — THE MACHINE RESTARTED
 A FOURTH TIME TODAY AT 13:39:56Z,
 ~20 MINUTES BEFORE THE 14:00Z TIP,
@@ -11574,6 +11618,104 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      rule 19): NON-COURT (arm
      restart + ghost film + arm
      audit).
+
+109. **RUN 95 — NO FIFTH RESTART;
+     ALL THREE SLIP-53 CAPTURE ARMS
+     VERIFIED CYCLING, THE GHOST
+     CLOSING PASS FOR THE 15:00Z TIPS
+     LANDED PRICED ~65 SECONDS BEFORE
+     THE TIP, AND S53-03'S HALF-TIME
+     IS CAPTURED (2026-12-05).** Run
+     94's named next acts (1)+(3).
+     (1) NO FIFTH RESTART: boot still
+     2026-12-05 13:39:56Z. Proving
+     board first: ledger vs baseline
+     = 96 fresh exactly, all already
+     scored (board 2026-12-04T23:59
+     Calgary) — slip 53 in play, not
+     graded; no harness re-run due,
+     no kill/challenger change;
+     FORWARD-1's first rolling double
+     stands (baseline +6.66% on 96,
+     next target +13.32%). (2) ARM
+     AUDIT: all three arms proven
+     cycling from their own files,
+     exactly one of each (pids
+     3482/3483/3484 from run 94) —
+     CLV watcher exit 0 at 14:51:34Z
+     (26 captured / 2 not, 20 receipts
+     appended); in-window lineup exit
+     0 at 15:04:51Z (7 new rows),
+     halftime exit 0 at 14:54:43Z;
+     live trail writing on its
+     2-minute cycle (2,714 rows).
+     (3) HALF-TIME: S53-03 (Monza v
+     Como) captured 14:53:30Z from
+     the ESPN scoreboard linescores —
+     Monza 1-0 Como; halftime file
+     now 3 rows (S53-01 1-0, S53-02
+     1-1, S53-03 1-0). (4) GHOST
+     RUNNER (real, NO dry run,
+     urgency order), launch 14:57:53Z,
+     exit 0: DUE closing judged at
+     pass start 14:58:55Z under the
+     run-87 window-at-start code — 9
+     fixtures inside [0,20], 9 new
+     rows, ALL priced, 9 sharp pairs,
+     9 sharp draws, ~65 seconds
+     before the 15:00Z tips
+     (Manchester United v Coventry
+     City S53-12, Leeds United v
+     Ipswich Town S53-11, Aston Villa
+     v Crystal Palace, AFC Bournemouth
+     v Hull City, Motherwell v
+     Kilmarnock, Dundee v Falkirk,
+     Celtic v St Johnstone, Aberdeen
+     v Dundee United, Rayo Vallecano
+     v Levante S53-13 for its 15:15Z
+     tip). DUE t5 at pass start
+     15:00:51Z found 0 fixtures inside
+     [2,12] — the 15:00Z fixtures had
+     just tipped; NAMED (closing look
+     on file, t5 look is not). DUE
+     t60: 1 fixture inside [50,70], 1
+     new row priced — Istanbul
+     Basaksehir v Fenerbahce (16:00Z
+     tip) with sharp pair and draw.
+     Opening/dayopen sweeps no-op
+     (179/179). Census: 2 passes x
+     165 fixtures, 3 x 3, 4 x 11 (was
+     2 x 167, 3 x 9, 4 x 3); ghost
+     file 384 rows. Self-check PASS
+     7/7 at 09:01 Calgary (fresh run
+     this hour, self_check.json
+     ok=true, liar test included);
+     ledger byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) windowed ghost
+     passes as due through the slate
+     (t60/t5/closing for the
+     15:15Z-17:30Z+ tips, urgency
+     order), ghost midday pass in its
+     Calgary 11:30-13:30 window
+     (17:30-19:30Z); (2) goalie reads
+     before the 18:00Z+ hockey tips +
+     goalie extension for slip 53;
+     (3) hourly arm audits — four
+     boots today make them
+     load-bearing; slip-53 backstop
+     jobs if a fifth boot lands;
+     remove the spent slip-52 backstop
+     jobs; (4) grade slip 53 tonight
+     once all 40 are final (96 -> 136;
+     first challenger/graduation
+     verdicts: INVERSE-VANGUARD and
+     FORWARD-1 each cross 100 priced);
+     (5) live-trail fetch timeout +
+     staleness-aware backstop (runs
+     83/84). Kind of act (section 5
+     rule 19): NON-COURT (ghost film +
+     arm audit).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
