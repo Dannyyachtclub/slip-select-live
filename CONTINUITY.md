@@ -5,7 +5,54 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement
+Last updated: 2026-12-05 (daily
+overseer — ALL THREE GATES
+RE-VERIFIED PASS LIVE, THE MACHINE
+RESTARTED A FIFTH TIME AT 15:33:43Z
+AND ALL THREE SLIP-53 CAPTURE ARMS
+WERE DEAD AGAIN; ALL THREE
+RESTARTED AND PROVEN, AND THE GHOST
+CLOSING + T5 PASSES FOR THE 16:00Z
+TIP LANDED PRICED BEFORE THE TIP:
+plain summary: the daily gates audit
+passes live (lock PASS on slip 53,
+totals freeze PASS, grading-latency
+PASS 16/16 self-test with slip 53
+pending not overdue, deadline
+tonight 23:15 Calgary; self-check
+7/7; site fresh 09:43 Calgary). The
+vault stays as opened on Dec 1 —
+not re-opened. No new out-of-sample
+ROI test exists today: fresh count
+stays 96, slip 53 in play and
+grading tonight (96 → 136); the
+hockey hypothesis's next test is
+slip 53's 12 hockey games. The fifth
+boot (15:33:43Z) killed all three
+capture arms ~25 minutes after run
+95 verified them; this run restarted
+all three at 15:48Z and proved each
+from its own files (lineup exit 0
+15:49:07Z, halftime exit 0
+15:51:30Z, CLV watcher exit 0
+15:51:58Z, live trail writing, 3,052
+rows). GAP NAMED: ~15:32–15:49Z of
+live trail, no tip or closing price
+inside it; S53-11's half-time was
+captured on the first post-restart
+cycle. The ghost runner shot the
+16:00Z closing (Istanbul Basaksehir
+v Fenerbahce priced 4.4 / 1.6667
+with the sharp pair, ~8 minutes
+before the tip) and its t5, plus 7
+priced t60 rows for the ~17:00Z
+tips; census now 2 passes x 158
+fixtures, 3 x 9, 4 x 11, 5 x 1;
+ghost file 393 rows. Ledger
+byte-identical (704 rows,
+68a51d65...); fresh count stays 96.
+Full record: section 8 item 110.
+Prior stamp: 2026-12-05 (improvement
 loop run 95 — NO FIFTH RESTART; ALL
 THREE SLIP-53 CAPTURE ARMS VERIFIED
 CYCLING, AND THE GHOST CLOSING PASS
@@ -11716,6 +11763,99 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      83/84). Kind of act (section 5
      rule 19): NON-COURT (ghost film +
      arm audit).
+110. **DAILY OVERSEER — ALL THREE
+     GATES RE-VERIFIED PASS LIVE; THE
+     FIFTH RESTART OF THE DAY
+     (15:33:43Z) KILLED ALL THREE
+     SLIP-53 CAPTURE ARMS AGAIN; ALL
+     THREE RESTARTED AND PROVEN, AND
+     THE GHOST CLOSING + T5 PASSES FOR
+     THE 16:00Z TIP LANDED PRICED
+     BEFORE THE TIP (2026-12-05).**
+     (1) GATES AUDIT: lock_gate PASS
+     on slip53.json ("pass": true);
+     totals_freeze_gate PASS (20
+     soccer games, all totals
+     COMPLETE); grading_latency_gate
+     self-test 16/16 PASS and live
+     PASS (checked 44, failures [];
+     only finding GRADING_PENDING_53,
+     deadline tonight 23:15 Calgary,
+     not overdue). Self-check PASS
+     7/7 at 09:01 Calgary; site fresh
+     (status.json 09:43 Calgary).
+     (2) VAULT: stays as opened on
+     Dec 1 — NOT re-opened (a second
+     opening would double-count the
+     369 graduated games). (3) ROI:
+     no new out-of-sample test exists
+     today — fresh count stays 96,
+     all scored; FORWARD-1's first
+     rolling double stands (+6.66%
+     on 96, next target +13.32%);
+     FORWARD-1b stays REJECTED. The
+     pre-registered hockey hypothesis
+     had its first test on slip 52
+     (2-2, −3.51m, inconclusive at
+     n=4; cumulative fresh hockey
+     7-12, −21.76%); its next test is
+     slip 53's 12 hockey games
+     tonight. No rule changes; no
+     fitted re-score run as proof.
+     (4) FIFTH RESTART: boot
+     2026-12-05 15:33:43Z, ~25 min
+     after run 95 verified the arms;
+     at run open no arm process was
+     alive (live trail last row
+     15:32Z, CLV last exit 15:24:15Z,
+     halftime last exit 15:27:37Z).
+     All three restarted detached at
+     15:48Z and proven from their own
+     files: lineup exit 0 15:49:07Z
+     (6 new rows), halftime exit 0
+     15:51:30Z, CLV watcher exit 0
+     15:51:58Z, live trail writing
+     (3,052 rows). GAP NAMED:
+     ~15:32–15:49Z of live trail, no
+     tip or closing price inside it;
+     S53-11's half-time captured on
+     the first post-restart cycle
+     (halftime file now 9 rows).
+     (5) GHOST RUNNER (real, NO dry
+     run, urgency order), launch
+     15:51:08Z, exit 0: closing —
+     Istanbul Basaksehir v Fenerbahce
+     (16:00Z tip) priced 4.4 / 1.6667,
+     sharp pair 4.65 / 1.6757, sharp
+     draw 4.49, captured 15:51:54Z
+     (~8 min before the tip); t5 —
+     same fixture priced, captured
+     15:53:50Z; t60 — 7 new rows, all
+     priced, for the ~17:00Z tips.
+     Census: 2 passes x 158 fixtures,
+     3 x 9, 4 x 11, 5 x 1 (Istanbul
+     the first 5-pass fixture); ghost
+     file 393 rows. Ledger
+     byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) hourly arm audits
+     through the slate (five boots
+     today); slip-53 backstop jobs if
+     a sixth boot lands; ghost midday
+     pass 17:30–19:30Z; (2) goalie
+     reads before the 18:00Z+ hockey
+     tips + goalie extension; (3)
+     grade slip 53 tonight (96 → 136;
+     INVERSE-VANGUARD and FORWARD-1
+     cross 100 priced; hockey
+     hypothesis second test); (4)
+     live-trail fetch timeout +
+     staleness-aware backstop (runs
+     83/84); remove the spent slip-52
+     backstop jobs. Kind of act
+     (section 5 rule 19): NON-COURT
+     (gates audit + arm restart +
+     ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
