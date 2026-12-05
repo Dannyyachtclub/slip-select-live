@@ -6,6 +6,54 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
+loop run 100 — THE MACHINE RESTARTED
+A SEVENTH TIME AT 19:44:06Z, ~1
+MINUTE BEFORE THE 19:45Z TIPS, BUT
+RUN 99'S TIMED RUNNER HAD ALREADY
+LANDED BOTH GAMES' CLOSING + T5
+PRICED; ALL THREE ARMS RESTARTED
+AND PROVEN, AND THE GHOST CLOSING
+FOR THE 20:00Z TIPS LANDED 12 OF 12
+PRICED: plain summary: the timed
+runner fired before the reboot —
+closing judged at pass start
+19:26:45Z wrote S53-28 Napoli v
+Lecce (1.2941/8.0, sharp pair
+1.3195/9.72) and S53-29 AS Monaco v
+Angers (1.2353/12.0) priced, and t5
+at 19:39:06Z wrote both priced
+again; run 99's named t60 miss is
+fully recovered. The seventh boot
+(19:44:06Z) then killed all three
+capture arms (live trail last row
+19:43:19Z, 4,544 rows); this run
+restarted all three detached at
+19:58Z and proved each from its own
+files (CLV watcher exit 0 19:58:10Z,
+8 captured; lineup exit 0 19:58:06Z;
+halftime exit 0 19:58:15Z; live
+trail writing, 4,552 rows). The
+ghost runner launched 19:58Z shot
+the closing pass judged at pass
+start 19:59:05Z: 12 fixtures, all
+priced, for the 20:00Z tips; t60
+shot 10 priced for the 21:00Z tips.
+Ghost file 692 rows; census 3 x 76,
+4 x 53, 5 x 49, 6 x 1. GAP NAMED:
+~15 min of live trail (19:43-19:58Z)
+— the 19:45Z tips fell inside it
+but their closing CLV + ghost
+closing/t5 were already on file
+priced, so no grading input lost;
+the 20:00Z fixtures' t5 window also
+fell inside it — their priced
+closing stands as their last look.
+Self-check PASS 7/7 at 14:02
+Calgary; ledger byte-identical
+(704 rows, 68a51d65...); fresh
+count stays 96. Full record:
+section 8 item 115.
+Prior stamp: 2026-12-05 (improvement
 loop run 99 — THE CLV ARM DIED
 SILENTLY A FOURTH TIME AND THE
 IN-WINDOW ARM WITH IT, WITH NO NEW
@@ -12585,6 +12633,107 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      (96 -> 136). Kind of act
      (section 5 rule 19): NON-COURT
      (arm restarts + ghost film).
+
+115. **RUN 100 — THE MACHINE
+     RESTARTED A SEVENTH TIME AT
+     19:44:06Z, ~1 MINUTE BEFORE THE
+     19:45Z TIPS, BUT RUN 99'S TIMED
+     RUNNER HAD ALREADY LANDED BOTH
+     GAMES' CLOSING + T5 PRICED; ALL
+     THREE ARMS RESTARTED AND PROVEN,
+     AND THE GHOST CLOSING FOR THE
+     20:00Z TIPS LANDED 12 OF 12
+     PRICED (2026-12-05).** Item 114's
+     next act (1), taken in its
+     window. (1) PROVING BOARD FIRST:
+     ledger vs baseline = 96 fresh
+     exactly, all scored; slip 53 in
+     play, not graded; no harness
+     re-run due, no kill / challenger
+     change; FORWARD-1's first
+     rolling double stands (baseline
+     +6.66% on 96, next target
+     +13.32%). (2) TIMED RUNNER
+     VERDICT: both firings completed
+     BEFORE the reboot — first runner
+     exit 0 19:30:55Z, closing judged
+     at pass start 19:26:45Z: S53-28
+     Napoli v Lecce priced 1.2941 /
+     8.0 (sharp pair 1.3195 / 9.72,
+     draw 5.85), S53-29 AS Monaco v
+     Angers priced 1.2353 / 12.0
+     (draw 6.5); second runner exit 0
+     19:40:38Z, t5 judged at pass
+     start 19:39:06Z: both priced
+     (Napoli 1.3125 / 8.0; Monaco
+     1.2222 / 12.0). Both games now
+     carry five priced ghost looks;
+     the run-99 t60 miss is recovered.
+     Their closing CLV also stands on
+     file (watcher capture 19:28:48Z:
+     Napoli 1.3195/9.72 draw 5.85;
+     Monaco 1.2445/12.37 draw 6.67).
+     (3) SEVENTH RESTART + RESTARTS:
+     boot 19:44:06Z killed all three
+     arms (CLV last watcher exit 0
+     19:29:42Z; in-window halftime
+     exit 0 19:38:28Z; live trail
+     last row 19:43:19Z, 4,544 rows).
+     Restarted detached at 19:58Z
+     (CLV pid 2949, in-window pid
+     2950, live-trail pid 2951) and
+     PROVEN from their own files:
+     CLV watcher exit 0 19:58:10Z (8
+     captured, 2 receipts); lineup
+     exit 0 19:58:06Z; halftime exit
+     0 19:58:15Z; live trail writing
+     (4,544 -> 4,552 rows, latest
+     20:00:10Z). (4) GHOST: real
+     runner launched 19:58:18Z, exit
+     0, urgency order — closing
+     judged at pass start 19:59:05Z:
+     12 fixtures, ALL priced, 8 ref
+     pairs, 3 ref draws, for the
+     20:00Z tips; t60 judged at pass
+     start 20:00:42Z: 10 fixtures,
+     ALL priced, 9 ref pairs, for
+     the 21:00Z tips. Ghost file
+     670 -> 692 rows; census 3 x 76,
+     4 x 53, 5 x 49, 6 x 1. (5) GAP
+     NAMED: ~15 minutes of live
+     trail (19:43:19-19:58Z) — the
+     19:45Z tips fell inside it but
+     every grading input for them
+     was already on file priced; the
+     20:00Z fixtures' t5 window
+     (19:48-19:58Z) also fell inside
+     it — no t5 row for them; their
+     priced closing look stands as
+     their last pre-tip look.
+     S53-28/29 half-times
+     (~20:35-20:45Z) are the
+     in-window arm's next test.
+     Self-check PASS 7/7 at 14:02
+     Calgary; ledger byte-identical
+     (704 rows, 68a51d65...); fresh
+     count stays 96. NEXT: (1) hourly
+     arm audits until grading (seven
+     boots today; the staleness-aware
+     backstop build stays the top
+     owed build); (2) ghost lock pass
+     17:30-18:30 Calgary + evening
+     hockey t60/closing (00:00-03:00Z
+     tips); (3) goalie re-read for
+     the late hockey games before
+     their T-60 windows; build the
+     slip-53 goalie extension at
+     grading; (4) grade slip 53
+     tonight once all 40 are final
+     (96 -> 136; INVERSE-VANGUARD and
+     FORWARD-1 each cross 100
+     priced). Kind of act (section 5
+     rule 19): NON-COURT (arm
+     restarts + ghost film).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
