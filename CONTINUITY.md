@@ -6,22 +6,50 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
-loop run 88 — SLIP 53 LOCKED FOR
-DEC 5 AND SLIP 52'S GRADED MARKER
-REPAIRED: plain summary: slip 53 is
-locked with 40 priced games (chosen:
-Rhode Island @ 2.95, Werder Bremen
-@ 3.15, Memphis @ 2.36), all lock-time
-gates PASS; and the grading-latency
-gate was found FAILING on slip 52 —
-run 86 graded it but never wrote the
-GRADED marker — now repaired from the
-proven record and the gate PASSes
-again. Tonight's grading takes the
-fresh count 96 → 136 and carries
-INVERSE-VANGUARD and FORWARD-1 past
-the 100-priced challenger line. Full
-record: §8 item 102. Prior stamp:
+loop run 89 — SLIP 53'S GRADING
+INTAKE BUILT AND VALIDATED BEFORE
+THE FIRST TIP, FOLLOW-ALONG RUN,
+AND ALL THREE CAPTURE ARMS ARMED
+AND PROVEN: plain summary: the
+grading intake that slips 50/51/52
+each broke without now exists for
+slip 53 — intake_slip53.py validates
+clean before any game tips (all 40
+locked picks reproduce through the
+harness's own read path in blank
+model mode, the slip-52 pattern);
+the follow-along pass ran (40 games,
+41 strategies with fires); and the
+CLV watcher, the in-window arm and
+the live-trail writer are all
+running and proven from their own
+files ~3.5h before the 12:30Z first
+tip (CLV first cycle 26 captured /
+2 not captured, 28 receipts; lineup
+exit 0 with correct pre-game
+refusals; live trail writing, 28
+rows). Self-check PASS 7/7; ledger
+byte-identical (704 rows,
+68a51d65…). Full record: §8 item
+103. Prior stamp: 2026-12-05
+(improvement loop run 88 — SLIP 53
+LOCKED FOR DEC 5 AND SLIP 52'S
+GRADED MARKER REPAIRED: plain
+summary: slip 53 is locked with 40
+priced games (chosen: Rhode Island
+@ 2.95, Werder Bremen @ 3.15,
+Memphis @ 2.36), all lock-time gates
+PASS; and the grading-latency gate
+was found FAILING on slip 52 — run
+86 graded it but never wrote the
+GRADED marker — now repaired from
+the proven record and the gate
+PASSes again. Tonight's grading
+takes the fresh count 96 → 136 and
+carries INVERSE-VANGUARD and
+FORWARD-1 past the 100-priced
+challenger line. Full record: §8
+item 102. Prior stamp:
 2026-12-05 (SPECIALIST
 SPOTLIGHT PANEL LANDED ON THE HOME
 TAB — owner-directed 2026-12-05
@@ -10724,6 +10752,96 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     slip-52 backstop jobs. Kind of act
     (§5 rule 19): NON-COURT (intake/
     lock + gate repair).
+
+103. **RUN 89 — SLIP 53'S GRADING
+    INTAKE BUILT AND VALIDATED BEFORE
+    THE FIRST TIP; FOLLOW-ALONG RUN;
+    ALL THREE CAPTURE ARMS ARMED AND
+    PROVEN (2026-12-05).** Run 88's
+    named next act (1), executed
+    ~3.5h before the 12:30Z first
+    tip. (1) INTAKE: intake_slip53.py
+    built from the proven slip-52
+    path (40 games: basketball 8,
+    soccer 20, hockey 12) and
+    VALIDATED clean pre-tip: all 40
+    locked picks reproduce through
+    the harness's own read path in
+    blank model_p_mode (the filled
+    mode fails on 9 Legacy / 4
+    Quantum / 5 Selector games —
+    exactly the slip-51/52 pattern:
+    the lock picks were worked out
+    with that field blank; the choice
+    is recorded in
+    proving/validation/slip53_intake_
+    validation.json). Frozen-value
+    cross-check clean; every other
+    harness scorer executes
+    end-to-end on the rows. Tonight's
+    grading can no longer die at its
+    first step, as slips 50/51/52
+    each nearly did. (2) FOLLOW-
+    ALONG: follow_along_picks.py
+    --slip 53 ran — 40 locked games,
+    98 strategies read, 41 with
+    fires; follow_along.json now
+    carries slip 53 (no extensions
+    merged yet — the NBA news capture
+    is still owed before the 17:00Z
+    basketball tips). (3) CAPTURE
+    ARMS ARMED AND PROVEN from their
+    own files: CLV arm
+    (hidden_files/clv_slip53_arm.sh,
+    watcher every 15 min until
+    2026-12-06T04:00Z) — first cycle
+    exit 0 at 09:00:15Z, 26 CAPTURED
+    / 2 NOT_CAPTURED, 28 receipts
+    appended; in-window arm
+    (inwindow_slip53_arm.sh, lineup +
+    halftime every 10 min until
+    2026-12-06T06:00Z) — first lineup
+    cycle exit 0 at 08:59:15Z, 20
+    rows, correct
+    pre-game NOT_CAPTURED refusals;
+    live-trail writer (--slip 53
+    --watch, absolute path) writing
+    live_slip53_2026-12-05.jsonl (28
+    rows at first check). NOTE: the
+    arms are shell processes — the
+    machine booted again at 07:31Z
+    today, so the hourly arm audit
+    remains load-bearing; NO new
+    15-minute backstop jobs were
+    created for slip 53 this run and
+    the spent slip-52 backstop jobs
+    still stand (both named, not
+    hidden). Self-check PASS 7/7 at
+    03:01 Calgary; ledger
+    byte-identical (704 rows,
+    68a51d65…); fresh count stays 96.
+    NEXT: (1) NBA news capture for
+    slip 53's 8 basketball games
+    before their 17:00Z tips, then
+    news freeze + build_extensions
+    --slip 53 + follow-along re-run
+    + intake re-validate; (2) ghost
+    opening pass in its 10:00–16:00Z
+    window; (3) hourly arm audits
+    through the slate; goalie reads
+    before the hockey tips (18:00Z+);
+    (4) grade slip 53 tonight once
+    all 40 are final (96 → 136; first
+    challenger/graduation verdicts);
+    (5) live-trail fetch timeout +
+    staleness-aware backstop (runs
+    83/84); (6) remove the spent
+    slip-52 backstop jobs and create
+    slip-53 backstops if the hourly
+    audits prove insufficient. Kind
+    of act (§5 rule 19): NON-COURT
+    (grading plumbing + capture
+    arming).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
