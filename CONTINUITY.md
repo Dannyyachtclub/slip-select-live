@@ -6,6 +6,42 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
+run 84 — THE NINTH RESTART CAME AT
+03:13:03Z AND THE BACKSTOPS — NOT THE
+OVERSEER — HEALED ALL THREE CAPTURE ARMS
+WITHIN A MINUTE; THE LAST OUTSTANDING
+HALF-TIME (S52-18, DALLAS 48–63 SAN
+ANTONIO) WAS CAPTURED ON THE RECOVERY
+CYCLES: plain summary: boot is now
+2026-12-05 03:13:03Z, the ninth restart
+today. All three arms were restarted by
+their own 15-minute backstop jobs at
+03:14Z (CLV arm, in-window arm, live-trail
+writer pid 1752) — exactly one of each —
+and every arm is proven cycling from its
+own files: CLV watcher exit 0 at
+03:44:10Z (summary {}, covered work
+complete); in-window arm exit 0 at
+03:54:18Z, its 03:44 cycle capturing
+S52-18's half-time (San Antonio 63,
+Dallas 48; second-half lines honestly
+NOT_CAPTURED) — halftime file now 13
+rows, the last outstanding break; live
+trail writing on its 2-minute cycle
+(4,837 rows, latest 03:56:33Z, S52-18 at
+its break). GAP NAMED: ~10 minutes of
+live trail (03:04–03:14Z) spanning a
+pre-restart stall and the restart itself
+— no tip and no half-time fell inside it
+(S52-18's break came at 03:54Z and was
+captured). Self-check PASS 7 of 7 at
+21:57 Calgary; ledger byte-identical
+(685 rows, dc0c0c42…). The fresh forward
+count stays 77 — slip 52's last games
+(S52-18, Loyola Marymount v Hawai'i,
+Anaheim v Seattle) are still in play;
+grading lands ~05:45Z (77 → 96). Full
+record: §8 item 96. Prior stamp: improvement loop
 run 83 — THE 03:00Z CLOSING PASS LANDED
 PRICED ~104 SECONDS BEFORE THE TIPS, THE
 FIRST CLOSING LANDING SINCE RUN 80; THE
@@ -10026,6 +10062,85 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     board fetch (runs 81/82), and a
     live-trail fetch timeout with a
     staleness-aware backstop (run 83).
+
+96. **IMPROVEMENT LOOP RUN 84 — THE
+    NINTH MACHINE RESTART CAME AT
+    03:13:03Z AND THE BACKSTOPS HEALED
+    ALL THREE CAPTURE ARMS WITHIN A
+    MINUTE; THE LAST OUTSTANDING
+    HALF-TIME WAS CAPTURED ON THE
+    RECOVERY CYCLES.** Plain summary:
+    boot is now 2026-12-05 03:13:03Z —
+    the ninth restart today, killing
+    the live-trail writer run 83 had
+    restarted (pid 14886) and both shell
+    arms. This run found every arm
+    already running again, restarted by
+    their own 15-minute backstop jobs at
+    03:14Z (backstop log line
+    03:14:06Z) — exactly one of each:
+    CLV arm (bash), in-window arm (bash),
+    live-trail writer python pid 1752.
+    PROVING BOARD FIRST: ledger 685
+    rows, sha256 dc0c0c42… = 608 baseline
+    + 77 fresh exactly, all already
+    scored — slip 52 in play, not
+    graded; no harness re-run due, no
+    kill/promotion change. FORWARD-1
+    stands 38-39, +6.61% on 77 — above
+    the +5.16% first-double line, still
+    NO new baseline (77 < 92). ARM PROOF
+    FROM OWN FILES: CLV watcher exit 0
+    at 03:44:10Z, summary {} — covered
+    work complete; in-window arm exit 0
+    at 03:34, 03:44 and 03:54:18Z — the
+    03:44 cycle captured S52-18's
+    half-time (Dallas Mavericks 48, San
+    Antonio Spurs 63; second-half lines
+    honestly NOT_CAPTURED, no open
+    period-2 market served), the last
+    outstanding break — halftime file
+    now 13 rows (was 12); the only
+    remaining refusals are the two named
+    standing ones (S52-01 no ESPN route,
+    S52-07 final). Live trail writing on
+    its 2-minute cycle: 4,837 rows,
+    latest 03:56:33Z (S52-18 at its
+    break, 48–63). GAP NAMED: ~10
+    minutes of live trail (03:04–03:14Z)
+    — the writer's rows stop at 03:04Z,
+    before the 03:13Z restart, so the
+    gap spans a pre-restart stall of
+    the run-83 writer (the run-83
+    hung-fetch shape is the standing
+    suspect, not proven) plus the
+    restart minute; no tip and no
+    half-time fell inside it (the
+    03:00Z games had tipped; S52-18's
+    break came at 03:54Z and was
+    captured). Self-check PASS 7/7 at
+    21:57 Calgary (self_check.json
+    ok=true, re-run this run). Ledger
+    byte-identical; registry untouched;
+    nothing published by this run.
+    Kind of act (§5 rule 19): NON-COURT
+    (capture verification after a
+    restart the backstops healed).
+    NEXT: (1) grade slip 52 tonight once
+    its last games finish (~05:45Z)
+    (auto_grade.py --slip 52; fresh
+    77 → 96) and grade item 83's
+    FORWARD-1 hockey hypothesis on its
+    4 hockey games in the same act, then
+    remove both slip-52 backstop jobs;
+    (2) candidate builds (post-grading):
+    the closing capture's window check
+    computed at pass start, before its
+    board fetch (runs 81/82), and a
+    live-trail fetch timeout with a
+    staleness-aware backstop (runs
+    83/84 — the writer has now stalled
+    or died in two consecutive hours).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
