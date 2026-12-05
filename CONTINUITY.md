@@ -6,40 +6,48 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-04 (improvement loop
-run 80 — THE 00:00Z CLOSING PASS LANDED
-72 SECONDS BEFORE THE TIP, CLOSING FIRST
-AGAIN; NO EIGHTH RESTART: plain summary:
-no further machine restart (boot still
-22:36:32Z, the seventh); all three slip-52
-capture arms proven cycling from their own
-files an hour after the backstop restart
-(CLV watcher exit 0 at 23:59:45Z, 8
-captured; halftime arm exit 0 at 23:55:00Z
-with 2 half-time rows and a correct
-pre-game refusal on S52-18; live trail
-4,491 rows, latest 23:58Z). This run shot
-the mixed windowed moment for the 00:00Z
-tips: dry run at 23:57Z showed DUE closing
-(12), t5 (12) and t60 (5) together; the
-real run executed CLOSING FIRST under the
-run-78 urgency order and wrote 12 new
-closing rows at 23:58:48Z — 11 priced, 8
-with the sharp pair, Duke v Harvard the
-one honestly unpriced — 72 seconds before
-the tips, then t60 (5 new rows, 3 priced)
-and the lock pass (34 rows, 19 priced).
-Census now 6 passes x 15 fixtures, 5 x 9,
-4 x 10 — every fixture carries at least
-four priced-era looks. Same honest naming
-as run 79: no t5 row for these fixtures —
-at the real run they sat under t5's
-2-minute floor, so t5 was not due and the
-closing pass, the fresher final look,
-superseded it; nothing was lost.
-Self-check PASS 7 of 7 at 18:01 Calgary;
+run 81 — THE EIGHTH RESTART CAME FIVE
+MINUTES BEFORE THE 01:00Z TIPS; THE
+OVERSEER — NOT THE BACKSTOPS — RESTARTED
+ALL THREE CAPTURE ARMS INSIDE FOUR
+MINUTES AND EVERY ARM IS PROVEN CYCLING
+FROM ITS OWN FILES; THE 01:00Z CLOSING
+PASS STILL TIPPED DURING ITS OWN BOARD
+FETCH AND IS NAMED MISSED: plain summary:
+the machine rebooted at 00:55:34Z, the
+eighth restart today, with no capture arm
+running at run open. All three arms were
+restarted detached (CLV pid 2072 at
+00:57:41Z, watcher exit 0 00:57:43Z;
+live trail pid 2076, writing again by
+00:59:54Z, 4,714 rows; in-window arm
+pid 2195 at 00:58Z, halftime exit 0 at
+00:58:25Z with correct refusals). The gap
+is named: ~2-3 minutes of live trail
+(00:55-00:57Z) — no tip, closing price or
+half-time fell inside it. The ghost real
+run started 00:59:25Z in the run-78
+urgency order (closing first): the t60
+pass for the 02:00Z tip wrote 1 new row,
+priced (Vancouver v Buffalo 2.64/1.5051).
+But the closing pass for the five 01:00Z
+fixtures found 0 fixtures inside its
+window — its own board fetch crossed the
+01:00Z tip first; fourth occurrence of
+the tipped-during-the-pass shape, this
+time restart-driven, not order-driven.
+Their last pre-tip look stands as run
+80's t60 pass (3 of 5 priced). Census now
+6 passes x 15 fixtures, 5 x 10, 4 x 9.
+Self-check PASS 7 of 7 at 19:04 Calgary;
 ledger byte-identical (685 rows,
 dc0c0c42…). The fresh forward count stays
-77 — slip 52 grades tonight. Full record:
+77 — slip 52 grades tonight once its last
+games finish (~05:45Z). Full record:
+§8 item 93. Prior stamp: improvement loop
+run 80 — THE 00:00Z CLOSING PASS LANDED
+72 SECONDS BEFORE THE TIP, CLOSING FIRST
+AGAIN; NO EIGHTH RESTART. Full record:
 §8 item 92. Prior stamp: improvement loop
 run 79 — seventh restart healed by the
 backstops; ghost pass ordering fix
@@ -9671,6 +9679,95 @@ court_state.json. Rolling-double goal recorded in §1/§4.
     hypothesis graded in the same act;
     then remove both slip-52 backstop
     jobs.
+93. **IMPROVEMENT LOOP RUN 81 — THE
+    EIGHTH MACHINE RESTART CAME FIVE
+    MINUTES BEFORE THE 01:00Z TIPS; THE
+    OVERSEER RESTARTED ALL THREE CAPTURE
+    ARMS INSIDE FOUR MINUTES; THE 01:00Z
+    CLOSING PASS TIPPED DURING ITS OWN
+    BOARD FETCH AND IS NAMED MISSED.**
+    Plain summary: the machine rebooted at
+    2026-12-05 00:55:34Z — the eighth
+    restart today — and at run open no
+    capture arm was running. ARM RESTART
+    (overseer, detached, absolute paths):
+    CLV arm pid 2072 started 00:57:41Z,
+    watcher exit 0 at 00:57:43Z with
+    receipts appended (S52-18 Dallas
+    Mavericks v San Antonio Spurs
+    CAPTURED, tip 02:30Z); live-trail
+    writer pid 2076 writing again by
+    00:59:54Z (4,699 rows at run open →
+    4,714); in-window arm pid 2195 at
+    00:58Z (a first compound launch did
+    not take and was relaunched alone —
+    named, not hidden), halftime exit 0
+    at 00:58:25Z with correct refusals.
+    Exactly one of each. GAP NAMED: ~2–3
+    minutes of live trail (≈00:55–00:57Z)
+    — no tip, closing price or half-time
+    fell inside it; the 00:00Z games'
+    half-times fall after the in-window
+    arm's first cycle. GHOST PASSES: dry
+    run 00:57:57Z showed DUE closing (5 —
+    the 01:00Z tips), DUE t5 (5), DUE t60
+    (1 — the 02:00Z tip). The real run
+    started 00:59:25Z in the run-78
+    urgency order, closing FIRST: t60
+    wrote 1 new row, priced (Vancouver
+    Canucks v Buffalo Sabres 2.64 /
+    1.5051 at 01:01:52Z). NAMED MISS —
+    fourth occurrence of the
+    tipped-during-the-pass shape (runs
+    75/76/77 were sequential-order; this
+    one is restart-driven): the closing
+    capture for the five 01:00Z fixtures
+    (Loyola Chicago v Augustana, North
+    Texas v Bradley, Northern Iowa v
+    Wartburg, Rice v Sam Houston,
+    St. Louis Blues v Chicago Blackhawks)
+    found 0 fixtures inside its [0,20]
+    window — its own board fetch crossed
+    the 01:00Z tip before its window
+    check ran. The ordering fix worked as
+    designed; the pass started too late
+    (restart 00:55–00:57Z + an ~81s dry
+    run). No t5 row either (fixtures
+    under t5's 2-minute floor at the real
+    run — same naming as runs 79/80).
+    Their last pre-tip look stands as run
+    80's t60 pass: 3 of 5 priced (North
+    Texas 1.2439/4.2, Rice 1.9524/1.8696,
+    St. Louis 1.3448/3.35; Loyola Chicago
+    and Northern Iowa honestly unpriced).
+    Census after: 6 passes x 15 fixtures,
+    5 x 10, 4 x 9 (was 6 x 15, 5 x 9,
+    4 x 10). PROVING BOARD FIRST: ledger
+    685 rows, sha256 dc0c0c42…, fresh =
+    77 exactly, all already scored — slip
+    52 in play, not graded; no harness
+    re-run due, no kill/promotion change.
+    FORWARD-1 stands 38-39, +6.61% on 77 —
+    above the +5.16% first-double line,
+    still NO new baseline (77 < 92).
+    Self-check PASS 7/7 at 19:04 Calgary
+    (self_check.json ok=true). Ledger
+    byte-identical; registry untouched at
+    98; nothing published by this run.
+    Kind of act (§5 rule 19): NON-COURT
+    (capture recovery + ghost passes).
+    NEXT: windowed passes for the 02:00Z
+    tip (closing ~01:40–02:00Z) and
+    S52-18 (02:30Z; t60 ~01:30Z, closing
+    ~02:10–02:30Z); grade slip 52 tonight
+    once its last games finish (~05:45Z)
+    (77 → 96) with item 83's hockey
+    hypothesis graded in the same act,
+    then remove both slip-52 backstop
+    jobs; named candidate (post-grading):
+    the closing capture's window check
+    should be computed at pass start, not
+    after its board fetch.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
