@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (wave loop — TENTH BOOT; THE
+Last updated: 2026-12-05 (improvement loop run 106 —
+TENTH RESTART HEALED BY THE OVERSEER IN ~8 MINUTES, BUT
+THE BACKSTOP'S LIVE RESTART TEST IS VOIDED, NOT PASSED,
+AND THE RENDER RE-CHECK PASSES 5/5: plain summary: the
+tenth reboot killed all three arms and the backstop's
+first post-boot cycle called them all-ok while every one
+was dead — its file-staleness-only judging cannot see a
+reboot for 10-18 minutes — so the overseer restarted
+them at 01:58Z and proved each from its own files, which
+pre-empted the backstop's staged ~02:03Z restart: its
+restart path is still never-fired-live and the gap stays
+unproven until the next real death. The 01:30Z closing
+landed pre-boot (3 of 3 priced), the 03:00Z t60 landed
+post-boot (5 priced), and the render repair is verified
+live on the rendered page — backstop line in the strip,
+living-king badges only, S53-01 Draw @ 3.85. Self-check
+PASS 7/7; ledger byte-identical (704 rows, 68a51d65...);
+fresh count stays 96. Full record: section 8 item 125.
+Prior stamp: 2026-12-05 (wave loop — TENTH BOOT; THE
 BACKSTOP'S FIRST LIVE RESTART TEST: plain summary: the
 machine rebooted for the tenth time today and all three
 capture arms died with it — the watcher built to restart
@@ -13812,6 +13830,98 @@ Kind of act (section 5
      check; removing the slip-arm-backstop-slip53 job at
      slip-53 grading. Kind of act (section 5 rule 19):
      NON-COURT (wave-loop check).
+
+125. **IMPROVEMENT LOOP RUN 106 — TENTH RESTART HEALED
+     BY THE OVERSEER IN ~8 MINUTES; THE BACKSTOP'S LIVE
+     RESTART TEST IS VOIDED, NOT PASSED; RENDER RE-CHECK
+     5/5 PASS (2026-12-05, ~8:03 PM Calgary).** Plain
+     summary: the tenth reboot killed all three arms and
+     the backstop called them all-ok while every one was
+     dead, so the overseer restarted them and proved each
+     from its own files — which pre-empted the backstop's
+     staged restart, so its restart path is still
+     never-fired-live; and the render repair is verified
+     live on the rendered page, all five checks passing.
+     (1) THE BOOT AND THE FALSE-OK: system boot
+     2026-12-06 01:50:43Z, the tenth today. At run open
+     (01:57:46Z, uptime 7 min) NO Python process was
+     running — CLV, in-window and live-trail arms all dead
+     with the reboot; last own-file signals all pre-boot
+     (CLV 01:42:44Z, in-window 01:48:54Z, trail
+     01:50:47Z). The backstop's 01:53:37Z cycle judged all
+     three "ok" with restarts_this_cycle 0 — a FALSE-OK:
+     file-staleness-only judging cannot see a reboot until
+     thresholds trip (CLV ~02:00:44Z, trail ~02:00:47Z,
+     in-window ~02:01:54Z). Measured blind window: ~10-18
+     minutes after a reboot the backstop reports all-ok
+     while every arm is dead, by design. (2) THE RESTART:
+     all three restarted detached at 01:58Z via the
+     backstop's own restart commands (pids 3095/3096/
+     3099) and proven from their own files — CLV watcher
+     exit 0 at 01:58:49Z (8 captured, new S53-38 receipt
+     1.5882/2.42); in-window halftime exit 0 at 01:58:54Z
+     with correct refusals (S53-24 FT, S53-38 pre-tip),
+     halftime file 21 rows held; live trail writing on its
+     2-minute cycle (4,968 -> 4,970 rows, latest 01:58:47Z
+     — S53-36 Detroit 59-55 Boston, in play; still writing
+     at 02:02:52Z). Death-to-overseer-restart ~8 min. GAP
+     NAMED: ~8 min of live trail (01:50:47-01:58:47Z) — no
+     tip and no closing price fell inside it; S53-36's
+     score is proven again at 01:58:47Z. (3) THE
+     PRE-EMPTION, RECORDED HONESTLY: this 01:58Z overseer
+     restart pre-empted the backstop's live restart that
+     item 124 had staged for ~02:03Z. The backstop's
+     restart path therefore remains NEVER-FIRED-LIVE, and
+     the death-to-restart gap stays UNPROVEN until the
+     next real arm death — this run grades item 124's test
+     as VOIDED, not passed. The hourly loop's standing
+     rescue duty (runs 90-104 precedent) was followed with
+     the information available at 01:58Z — item 124 was
+     committed at ~01:55Z and had not been read when the
+     restart was launched. The wave loop's next test design
+     must either stand the overseer down for the test
+     window or accept the overseer as the first responder;
+     the two loops' intents collided here and the collision
+     is named, not hidden. (4) GHOST: the 01:30Z closing
+     landed PRE-boot at 01:14:21Z (backstop's ~01:13Z
+     cycle), 3/3 priced. Post-boot, the backstop's ghost
+     check shot the 03:00Z t60 pass at 01:55:53Z — 5 rows,
+     all priced (incl. S53-38 Portland v Memphis
+     1.5882/2.42). CORRECTION to item 124: no closing rows
+     were written post-boot — the "closing pass in flight
+     01:54Z" was the t60 pass. Census: dayopen 179,
+     opening 179, t60 141, closing 112, t5 21, midday 179,
+     lock 179 — ghost file 990 rows. (5) RENDER RE-CHECK
+     (browser, 8:01-8:03 PM Calgary, fresh reload): 5/5
+     PASS — the 8ee7b16 repair IS live on the rendered
+     page. Strip "Updated 7:43:47 PM Calgary · 19 min ago"
+     (after the ~7:10 PM push); strip shows "Capture
+     backstop armed — all arms live as of Dec 5, 2026,
+     7:43 p.m."; hero empty state "None today — no game
+     has 4 or more kings on the same side"; slate-risk LOW,
+     "0 games where 4+ kings picked the same side, of 40
+     games counted · warning line is 8"; badges count
+     living kings only — "2 OF 2 LIVING KINGS PICKED THIS
+     TOO" (S53-01, S53-16), "1 OF 2 LIVING KINGS PICKED
+     THIS TOO" (S53-18), no "4 OF 5" found; S53-01 "OUR
+     PICK · Draw @ 3.85" (2.05 appears only as Vanguard's
+     separate Liverpool pick). Run 105's owed verification
+     is CLOSED. Still owed: the phone-width layout check
+     (same limitation as item 123 — browser window could
+     not narrow). (6) PROVING BOARD: fresh 96 on the
+     unchanged Dec-4 board, all scored; no harness re-run;
+     FORWARD-1's first double stands (+6.66% on 96, next
+     target +13.32%); slip-53 grading tonight 96 -> 136.
+     Self-check PASS 7/7 at 20:02:18 Calgary. Ledger
+     byte-identical (705 lines / 704 rows, 68a51d65...).
+     No §5 milestone — quiet; the log carries the hour.
+     Named next acts: (a) hourly arm audits until grading;
+     backstop live-restart test needs a redesign before the
+     next real death; (b) ghost 03:00Z closing pass due in
+     the [02:40,03:00Z] window; (c) grade slip 53 tonight
+     (96 -> 136; goalie extension from the 00:07Z final
+     read, 23 of 24 sides confirmed); (d) phone-width
+     layout check still owed.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
