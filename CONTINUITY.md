@@ -13432,7 +13432,8 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      scope; the backstop now covers its
      failure mode. Ledger byte-identical
      (704 rows, 68a51d65...); fresh count
-     stays 96.      (10) RENDER-CHECK REPAIR, same evening (~7:05 PM
+     stays 96.
+     (10) RENDER-CHECK REPAIR, same evening (~7:05 PM
      Calgary): the live-page render check of this tranche
      found two misses. (a) The backstop status line never
      rendered: tranche 1 had wired it into statusLineHTML(),
