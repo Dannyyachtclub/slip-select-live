@@ -4666,6 +4666,32 @@ function ckTicketHTML(pk,i,byId,gamesById){
     +'<div class="mut" style="font-size:.82rem;margin-top:6px">Why: '+esc(why)+'.</div>'
     +'</article>';
 }
+/* The proven-leader panel (owner-directed 2026-12-06): high on
+   Home, naming the tester with the best real score among those
+   with 100+ priced fresh games (the graduation volume bar) and
+   listing ALL of that tester's picks on the current slip with
+   prices, in plain English. It follows the board automatically —
+   the exporter reads proven_leader.json, which the lock-time
+   build works out from the board itself. Distinct from the
+   specialist spotlight below (small samples, unproven) and the
+   follow-along strip (for fun): this panel is the proven leader
+   only. */
+function provenLeaderHTML(){
+  const PL=S.proven_leader||null;
+  if(!PL||!PL.leader||!PL.picks||!PL.picks.length) return "";
+  const L=PL.leader;
+  let h='<h2 class="sec">Proven leader — the best record with real volume behind it</h2>';
+  h+='<p class="sec-sub">For Slip #'+num(PL.slip)+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
+  for(const p of PL.picks){
+    h+='<article class="spot-card">'
+      +'<div><span class="spot-flag">Proven leader pick</span> '+(p.sport?('<span>'+sportChip(p.sport)+'</span> '):"")+(p.league?'<span class="mut" style="font-size:.8rem">'+esc(p.league)+'</span>':"")
+      +' <span class="bod-when">'+(p.tip_at?('Tips '+esc(ccTime(p.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
+      +(p.fixture?'<div class="spot-teams">'+esc(p.fixture)+'</div>':"")
+      +'<div class="spot-pick">'+esc(p.label||"")+((typeof p.price==="number")?' <span class="num">@ '+num(p.price)+'</span>':'')+'</div>'
+      +'</article>';
+  }
+  return h;
+}
 /* The specialist spotlight (owner-directed 2026-12-05): the hero
    ranks by agreement and careful score, so a big-profit strategy
    with only a handful of bets behind it can sit low on the day's
@@ -4793,7 +4819,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
@@ -4805,7 +4831,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())

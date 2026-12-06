@@ -2541,6 +2541,26 @@ def parse_follow_along(proving, hero):
     }
 
 
+def parse_proven_leader():
+    """The proven-leader section (owner-directed 2026-12-06,
+    CONTINUITY §8 item 132): the tester with the best real score
+    among those with 100+ priced fresh games, with ALL of its
+    picks on the current slip. Reads proving/proven_leader.json
+    (built at lock by data_core/proving/proven_leader.py from the
+    board + frozen intake rows) and invents nothing: a missing
+    file yields None and the page simply has no panel."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "proven_leader.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not doc or not doc.get("leader") or not doc.get("picks"):
+        return None
+    return doc
+
+
 KING_BUST_PLAIN_NAMES = {
     "legacy-tightenovr93": "The Legacy king",
     "regime-tightenovr93": "The Grand King (Regime)",
@@ -3377,6 +3397,9 @@ def main():
     follow_along = parse_follow_along(proving, status["hero"])
     if follow_along is not None:
         status["follow_along"] = follow_along
+    proven_leader = parse_proven_leader()
+    if proven_leader is not None:
+        status["proven_leader"] = proven_leader
     king_bust = parse_king_bust(proving)
     if king_bust is not None:
         status["king_bust"] = king_bust
