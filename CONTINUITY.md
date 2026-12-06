@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop run 106 —
+Last updated: 2026-12-05 (improvement loop run 107 —
+SLIP-53 GOALIE EXTENSION PRE-BUILT AND VERIFIED FROM THE
+FINAL READ; THE FIVE "WRONG" PRIMARY NAMES ARE A REAL
+GOALIE CAROUSEL, NOT A DEFECT: plain summary: the
+grading input three runs named as due at grading is
+built and checked now, while the capture file is frozen
+— all 12 hockey games matched, every row stamped with
+the 00:06:45Z final read (23 of 24 sides) and not the
+17:03Z freeze, the six named backup confirmations all
+present, the only blank Lankinen on S53-40. Five primary
+names looked wrong-team until the NHL roster endpoint
+confirmed every one on that team's current roster, so no
+fix was made and none is owed. No eleventh restart; the
+03:00Z ghost closing landed 6 of 6 priced and the t5 6
+of 6; self-check PASS 7/7; ledger byte-identical (704
+rows, 68a51d65...); fresh count stays 96. Full record:
+section 8 item 127.
+Prior stamp: 2026-12-05 (improvement loop run 106 —
 TENTH RESTART HEALED BY THE OVERSEER IN ~8 MINUTES, BUT
 THE BACKSTOP'S LIVE RESTART TEST IS VOIDED, NOT PASSED,
 AND THE RENDER RE-CHECK PASSES 5/5: plain summary: the
@@ -14006,6 +14023,87 @@ Kind of act (section 5
      [02:40,03:00Z]; remove the slip-arm-backstop-slip53
      job at slip-53 grading; (d) phone-width layout
      check still owed.
+
+     127. 2026-12-05 (improvement loop run 107 — SLIP-53
+     GOALIE EXTENSION PRE-BUILT AND VERIFIED FROM THE
+     FINAL READ; THE FIVE "WRONG" PRIMARY NAMES ARE A
+     REAL GOALIE CAROUSEL, NOT A DEFECT). (1) CHOICE: the
+     grading input three runs named as due at grading —
+     the slip-53 goalie extension from the 00:06:45Z
+     final read, not the 17:03Z freeze. The capture file
+     is frozen (last write 00:07Z; no re-capture
+     scheduled), so building now is the same build
+     grading would do, and verifying it now leaves time
+     to act if it were wrong. (2) BUILD:
+     build_goalie_extension.py --slip 53 ->
+     proving/slip53_goalie_extension.csv, exit 0: 12
+     hockey games, 12 matched to the 2026-12-05 capture,
+     every row stamped 2026-12-06T00:06:45.179842+00:00
+     (the final read, 23 of 24 sides confirmed — never
+     the 17:03Z freeze at 8 of 24). Verified row by row:
+     all six run-104 backup confirmations present (Bussi
+     CAR fav, Wedgewood COL fav, Korpisalo NYR dog, Daws
+     WPG dog, Gustavsson MIN fav, Forsberg LAK fav); the
+     only blank field in the file is S53-40
+     goalie_backup_dog (Kevin Lankinen, Vancouver —
+     NOT_CAPTURED, honestly blank, never upgraded).
+     GOALIE-BACKUP fires on slip 53 grade off this file.
+     auto_grade.py rebuilds the extension at grading from
+     the same frozen file, so tonight's grading reproduces
+     this file; the pre-build's value is the verification.
+     (3) APPARENT ANOMALY, RESOLVED AS NOT A DEFECT: five
+     goalie_primary_name values looked wrong-team against
+     prior rosters — Markstrom as Florida's primary,
+     Hellebuyck as New Jersey's, Bobrovsky as Toronto's,
+     Skinner as Winnipeg's, Garand as the Rangers'. Before
+     touching anything, the live NHL roster endpoint
+     (api-web.nhle.com/v1/roster/<ABBR>/current) was
+     checked for all five teams plus EDM/WSH controls:
+     every one is confirmed on that team's current roster
+     (FLA: Markstrom + Schmid; NJD: Allen + Hellebuyck;
+     TOR: Bobrovsky + Stolarz; WPG: Daws + Skinner; NYR:
+     Garand + Korpisalo + Shesterkin). The club-stats and
+     roster endpoints agree exactly, and a live club-stats
+     read reproduces the capture's numbers (Markstrom 17
+     GS, Hellebuyck 14, Bobrovsky 16, Skinner 21). There
+     was a genuine goalie carousel; the capture is correct
+     and NO fix was made. This is recorded here so no
+     later run "corrects" the extension from stale rosters
+     — the same stale-prior trap applies to Woll on
+     Philadelphia and Fowler as Montreal's primary, both
+     confirmed by the same reads. (4) STATE: no eleventh
+     restart (boot still 01:50:43Z); backstop 02:53:27Z
+     all three arms ok, 0 restarts, its 02:13/02:18Z
+     backstop-restarted processes still alive (pids
+     5716/6438/6448); ghost 03:00Z closing 6 of 6 priced
+     (incl. S53-38/39/40) and t5 6 of 6 priced, ghost file
+     1,002 rows, census 4 x 24, 5 x 47, 6 x 86, 7 x 22;
+     site fresh via bridge (status.json generated
+     20:58:48 Calgary); self-check PASS 7/7 at ~21:02
+     Calgary; ledger byte-identical (705 lines / 704
+     rows, 68a51d65...); fresh count stays 96, no new
+     graded games, no proving-harness run; Wave 2 still
+     incomplete on item 3 only, still time-gated to the
+     slip-54 assembly. Minor note for later runs: ghost
+     JSONL captured_at stamps are America/Edmonton
+     local, not UTC — a UTC-string filter matches
+     nothing. Named next acts: (a) grade slip 53 tonight
+     (~05:45Z, 96 -> 136; first challenger verdicts past
+     the 100-priced line); (b) Tranche 2 (item 3) at the
+     slip-54 assembly; (c) overseer-restart survival fix
+     (Wave 3 candidate); (d) phone-width layout check
+     still owed; remove the slip-arm-backstop-slip53 job
+     at slip-53 grading. (5) PUSH STATUS: committed locally
+     as 776c73b, but the push did NOT land this run — HTTPS
+     has no credentials in this environment (gh not logged
+     in, no credential helper, no token) and SSH to
+     github.com is reset by the egress proxy on ports 22
+     and 443. The remote was verified current through
+     4b24876 by an anonymous fetch (local main ahead 1, the
+     run-107 commit only), so the commit rides with the next
+     authenticated push; the content is safe in the local
+     clone meanwhile. A later run with push credentials
+     should push before adding more commits.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
