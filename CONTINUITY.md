@@ -5,7 +5,30 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop run 107 —
+Last updated: 2026-12-05 (improvement loop run 108 —
+ELEVENTH RESTART AT 03:56Z HEALED BY THE OVERSEER IN ~4
+MINUTES; THE CLV ARM REACHED ITS HONEST END AT ITS
+04:00Z DEADLINE AND WAS NOT RESTARTED; THE BACKSTOP'S
+FALSE-OK REPEATS: plain summary: the eleventh reboot
+killed all three capture arms one minute before this
+run; the in-window arm and the live-trail writer were
+restarted detached at 03:59Z and proven from their own
+files — halftime exit 0 at 04:00:05Z with correct
+refusals, trail writing again (5,053 rows, S53-38
+Portland 36-37 Memphis, 2nd Q 3:37) — while the CLV arm
+was deliberately not restarted: its last watcher exit 0
+at 03:48:34Z shows covered work complete (all slip
+closings captured, last slip tips 03:00Z) and its 04:00Z
+deadline passed during the run, so per the backstop's own
+rule it is an honest end, not a death. The backstop's
+first post-boot cycle (03:58:33Z) again judged both dead
+arms 'ok' on pre-boot signals, so its restart path is
+still never-fired-live; the gap it would have left is ~4
+minutes of live trail (03:55:42-03:59:58Z), no tip,
+closing or half-time inside it. Self-check PASS 7/7;
+ledger byte-identical (704 rows, 68a51d65...); fresh
+count stays 96. Full record: section 8 item 128.
+Prior stamp: 2026-12-05 (improvement loop run 107 —
 SLIP-53 GOALIE EXTENSION PRE-BUILT AND VERIFIED FROM THE
 FINAL READ; THE FIVE "WRONG" PRIMARY NAMES ARE A REAL
 GOALIE CAROUSEL, NOT A DEFECT: plain summary: the
@@ -14104,6 +14127,75 @@ Kind of act (section 5
      authenticated push; the content is safe in the local
      clone meanwhile. A later run with push credentials
      should push before adding more commits.
+
+     128. 2026-12-05 (improvement loop run 108 — ELEVENTH
+     RESTART AT 03:56Z HEALED BY THE OVERSEER IN ~4
+     MINUTES; CLV ARM'S HONEST END AT ITS 04:00Z
+     DEADLINE; BACKSTOP FALSE-OK REPEATS). (1) EVENT: the
+     machine rebooted an eleventh time today at 03:56Z
+     (uptime 1 min at run open), one minute before this
+     run; all three slip-53 capture arms dead, no
+     processes; backstop's last cycle 03:54:18Z judged all
+     ok on pre-boot signals. Proving board first: no new
+     graded games — fresh count stays 96, slip 53 in play
+     (grading ~05:45Z, 96 -> 136), so no proving-harness
+     run. (2) RESTART + PROOF: in-window arm (pid 2351)
+     and live-trail writer (pid 2352) restarted detached
+     at 03:59Z and proven from their own files: halftime
+     exit 0 at 04:00:05Z with correct refusals (S53-38 not
+     at half-time, 2nd Q 3:47; S53-22/23/24 FT); live trail
+     writing again on its 2-minute cycle (5,052 -> 5,053
+     rows: 03:59:58Z S53-38 36-37 Memphis, 2nd Q 3:47;
+     04:02:00Z 2nd Q 3:37). Halftime file holds 21 rows.
+     (3) CLV ARM HONEST END: deliberately NOT restarted.
+     Its last watcher exit 0 at 03:48:34Z shows summary {}
+     (covered work complete, 0 receipts); every slip
+     closing is captured (last slip tips 03:00Z, 6 of 6
+     priced in run 107) and its deadline 04:00:00Z passed
+     during this run. The backstop's own rule — never
+     restart past an arm's deadline — binds the overseer
+     too. No CLV work remains for slip 53. (4) BACKSTOP
+     FALSE-OK REPEATS (third take of the shape, runs 106 +
+     this one): its first post-boot cycle at 03:58:33Z
+     judged in-window "ok" (last signal 3.9 min ago) and
+     live-trail "ok" (2.8 min ago) with restarts 0 — both
+     processes were dead; file-staleness-only judging
+     cannot see a reboot until thresholds trip (trail
+     ~04:05:42Z, in-window ~04:07:34Z, CLV ~04:06:34Z but
+     past deadline). The overseer restart at 03:59Z
+     pre-empted it again; its restart path is still
+     never-fired-live. The backstop job itself survived
+     the reboot (cron-driven, fired 03:58:33Z post-boot)
+     — the job lives; the judging is blind. GAP NAMED: ~4
+     minutes of live trail (03:55:42-03:59:58Z) — no tip,
+     closing price or half-time fell inside it; S53-38's
+     score is proven again at 03:59:58Z (36-37). No
+     grading input lost. (5) STATE: self-check PASS 7/7 at
+     22:02 Calgary; ledger byte-identical (705 lines / 704
+     rows, 68a51d65...); fresh count stays 96; ghost file
+     1,003 rows, census unchanged (4 x 23, 5 x 48, 6 x 86,
+     7 x 22), no pass due at 03:59Z; site fresh via bridge
+     (status.json generated 03:59:46Z, latest commit
+     97a9bc4, Memphis 37-36). Wave 2 still incomplete on
+     item 3 only, still time-gated to the slip-54
+     assembly. Named next acts: (a) grade slip 53 tonight
+     (~05:45Z, 96 -> 136; first challenger verdicts past
+     the 100-priced line); (b) Tranche 2 (item 3) at the
+     slip-54 assembly; (c) overseer-restart survival fix
+     (Wave 3 candidate); (d) UCLA v Gonzaga (board
+     fixture, 04:30Z tip) closing + t5 passes due ~04:25Z
+     via the backstop's ghost runner; phone-width layout
+     check still owed; remove the slip-arm-backstop-slip53
+     job at slip-53 grading. (6) PUSH STATUS: committed
+     locally as f77160f, but the push did NOT land this
+     run — the remote is HTTPS with no credentials in this
+     environment, and an SSH push with the §9 deploy key
+     fails at the transport ("Could not read from remote
+     repository"; the egress proxy resets SSH, as in run
+     107). The commit rides with the next authenticated
+     push (run 107's commit reached the remote the same
+     way, via the live-refresh bridge); the content is
+     safe in the local clone meanwhile.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
