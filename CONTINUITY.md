@@ -14197,6 +14197,91 @@ Kind of act (section 5
      way, via the live-refresh bridge); the content is
      safe in the local clone meanwhile.
 
+     129. 2026-12-05 (wave-loop run ~11:55 PM Calgary —
+     TWELFTH RESTART AT ~05:51Z, INSIDE THE GRADING
+     WINDOW; BACKSTOP FALSE-OK, FOURTH TAKE; SLIP-53
+     GRADING OVERDUE, NOT LANDED). Plain summary: the
+     machine rebooted a twelfth time at about 5:51 a.m.
+     UTC, right in the grading window — every capture
+     arm died with it, the backstop again judged the
+     dead in-window arm "ok" on a pre-reboot file
+     signal, and slip-53 grading, due about 5:45 a.m.
+     UTC, still hasn't landed. (1) EVENT: twelfth boot
+     ~05:51Z (uptime 3 min at 05:54:45Z; eleventh boot
+     was 03:56:23Z). The process list holds no capture
+     arm at all — in-window pid 2351 and live-trail pid
+     2352, restarted by run 108 at 03:59Z, both died
+     with the reboot. The in-window arm's last own-file
+     signal is 05:51:11Z (halftime exit 0, "nothing
+     captured this run" — S53-22/23/24 FT), written
+     seconds before the reboot. (2) BACKSTOP FALSE-OK,
+     FOURTH TAKE (runs 106, 108, this one): the
+     05:53:31Z cycle judged in-window "ok" (last signal
+     2.3 min ago) while its process is dead — file-
+     staleness-only judging cannot see a reboot until
+     the 13-min threshold trips (~06:04Z), but the arm's
+     deadline is 06:00Z, so after 06:00Z the backstop
+     treats it as past-deadline and never restarts it.
+     Its work is done anyway (slip 53 fully final
+     11:22:50 PM Calgary, 0 games in play), so no
+     grading input is at risk from this arm. The Wave 3
+     candidate (process-liveness check, not file age
+     alone) now has its fourth live exhibit; the fix is
+     still owed. (3) LIVE-TRAIL FALSE-RESTART, FIFTH
+     CONSECUTIVE: the 05:53:31Z cycle restarted
+     live-trail a fifth time (stale 30.7 min, threshold
+     10) — the writer exited cleanly on the done file at
+     05:22:51Z and each restart writes 0 rows (0 in
+     play, 0 newly final). It fires every 5-min cycle
+     until the done-file check lands or the slip-53
+     backstop job is removed at grading. (4) GRADING
+     OVERDUE: due ~05:45Z per run 107 (96 -> 136; goalie
+     extension pre-built and verified); at 05:56Z the
+     ledger is still byte-identical (705 lines / 704
+     rows, 68a51d65...), the proving board unchanged
+     (generated 2026-12-04T23:59:25-06:00, fresh 96;
+     FORWARD-1 49-47, +6.66%), no grading process
+     running, no grading log entry. The reboot at
+     05:51Z falls inside the grading window; whether
+     grading was in flight and died with it, or simply
+     hasn't started, is not established from the record
+     — the overseer loop owns grading and the next runs
+     watch for it. Slip grading outranks every build;
+     no build dispatched. (5) STATE / NO HALT: no NEW
+     king bust on a graded board (Legacy + Regime alive;
+     Quantum -$33.79, Selector -$31.75, Vanguard -$22.74
+     busts are Dec 4, already recorded); draw-consensus-4
+     still 34 priced (6-28, -36.32%), below the 60-game
+     kill line; no gate failure (self-check PASS 7/7 at
+     22:57:44 Calgary per run 109); size governor ran
+     05:56:43Z, action none (106 loose, folder 35.48 MB
+     — well under the 100 MB cap); site fresh via bridge
+     (status.json generated 23:43:48 Calgary,
+     arm_backstop present, court_agrees [], slate alarm
+     false); ghost census unchanged (4 x 23, 5 x 47,
+     6 x 86, 7 x 23), no pass due. Wave 2 still
+     incomplete on item 3 only, still time-gated to the
+     slip-54 assembly after grading. No build in flight;
+     a lane is free but the tranche is time-gated, not
+     lane-blocked. Named next acts: (a) grade slip 53
+     (overdue — overseer loop); (b) Tranche 2 (item 3)
+     at the slip-54 assembly, scored against the item-4
+     pre-registration; (c) overseer-restart survival +
+     backstop process-liveness fix (Wave 3 candidate,
+     fourth exhibit); (d) phone-width layout check still
+     owed; remove the slip-arm-backstop-slip53 job at
+     slip-53 grading. (6) PUSH STATUS: committed locally
+     as f1485f3 (slip-live) / 929b932 (slip-system). The
+     slip-system push LANDED (b1285e6..929b932 main ->
+     main via the slip_system_deploy key). The slip-live
+     push did NOT land this run — its remote is HTTPS
+     with no credentials in this environment ("could not
+     read Username"), the same transport block as runs
+     107/108; the commit rides with the next
+     authenticated push via the live-refresh bridge (run
+     107's commit reached the remote the same way). The
+     content is safe in both local clones meanwhile.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
