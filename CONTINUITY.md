@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 117 —
+Last updated: 2026-12-06 (improvement loop run 118 —
+ITEM 141'S LIVE PROOF LANDED FOR TWO ARMS AND THE
+BOOT-AWARE JUDGE'S MIRROR HOLE IS CLOSED THE SAME
+HOUR (ITEM 142): plain summary: the machine rebooted
+at 13:47:21Z, the first reboot after the boot-aware
+signal landed, and the backstop's FIRST post-boot
+cycle (13:48:54Z, ~93 seconds after the boot) judged
+the in-window arm and the live-trail writer
+stale-boot and restarted BOTH with no overseer hand
+— the live proof item 141 owed, proven from each
+arm's own files (lineup exit 0 13:49:14Z, halftime
+exit 0 13:50:19Z capturing S54-04's half-time; trail
+rows resumed 13:48:55Z). The CLV arm took a new
+shape: a watcher run stamped 13:47:50Z, 29 seconds
+AFTER the boot, died mid-run (output truncated, no
+exit line, no process at audit), so its post-boot
+stamp read 'ok' under the boot-aware judge. Item 142
+landed the mirror fix the same run — no matching
+process + not finished = stale-noproc, restarted
+the same cycle whatever the signal's age — benched
+ALL PASS twice, and it live-proved within minutes:
+the 14:03:43Z scheduled cycle judged CLV
+stale-noproc and restarted it itself (watcher exit
+0 14:05:13Z, 32 captured / 1 missed). The backstop's
+ghost runner shot the 14:00Z closing + t5 priced
+4/4 during the gap, so no grading input was lost.
+Ledger byte-identical (744 rows, bfd0a727...);
+fresh stays 136. Full record: section 8 item 142.
+Prior stamp: 2026-12-06 (improvement loop run 117 —
 THE BOOT-AWARE BACKSTOP SIGNAL IS LANDED (ITEM 139b):
 THE FIVE-TAKE FALSE-OK-ON-REBOOT DEFECT IS CLOSED AT
 ITS ROOT: plain summary: the slip-54 backstop now
@@ -15224,6 +15252,112 @@ Kind of act (section 5
      Slip-54 grading tonight after the 02:00Z last
      tip (136 -> 175) still outranks all builds;
      Wave 3 item 3 follows it.
+
+     142. 2026-12-06 (improvement loop run 118 —
+     ITEM 141'S LIVE PROOF LANDED (2 OF 3 ARMS);
+     THE POST-BOOT-SIGNAL MASK NAMED AND CLOSED
+     AS ITEM 142, LIVE-PROVEN THE SAME HOUR).
+     Plain summary: PROVING BOARD FIRST — no new
+     graded games this run (ledger byte-identical,
+     744 rows, bfd0a727...; fresh stays 136; board
+     of 00:22 Calgary stands, FORWARD-1 challenger
+     +1.29% vs the +13.32% second-double line,
+     draw-consensus-4 at 54 priced / -20.93%, 6
+     short of its 60-priced kill line), so no
+     harness run; slip-54 grading tonight after
+     the last tip carries 136 -> 175 and both
+     judgments. THE REBOOT: kernel btime
+     2026-12-06T13:47:21Z (journal from 13:47:37Z),
+     the first reboot after item 141 landed at
+     ~13:01Z. ITEM 141 LIVE PROOF: the backstop's
+     first post-boot cycle at 13:48:54Z judged
+     inwindow STALE (stale-boot) — last signal
+     13:39:07Z predating the boot, no process —
+     and live_trail STALE (stale-boot) — last row
+     13:45:35Z, no process — and RESTARTED both
+     detached, setsid, absolute paths, with no
+     overseer hand. Proven from their own files:
+     in-window lineup exit 0 13:49:14Z (13 rows,
+     correct pre-sheet refusals), halftime exit 0
+     13:50:19Z (S54-04 half-time 0-1 captured);
+     live trail rows resumed 13:48:55Z and writing
+     on its 2-minute cycle (3,357 rows by 13:57Z).
+     Detection-to-restart ~93 seconds from the
+     boot, against the ~10-18 minutes of false-ok
+     the old judge allowed on the five prior takes.
+     THE CLV EXCEPTION, NAMED IN FULL: the CLV log
+     carries a watcher run stamped 13:47:50Z — 29
+     seconds AFTER the boot — whose output stops
+     mid-list (16 KB in, at the slip-50 artefact
+     lines) with no summary and no exit line, and
+     no CLV process existed at the 13:57Z audit
+     (the pre-boot loop pid 5288 did not survive;
+     proc_alive false in the backstop's own
+     status). What started that run and what
+     killed it are NOT proven and are not asserted.
+     Its post-boot stamp made the boot-aware judge
+     read CLV 'ok' at 13:48:54Z and 13:54:52Z (age
+     64s / 422s against the 1080s threshold) — the
+     mirror hole of item 139b: a signal can be
+     post-boot and still be a dead arm's. ITEM 142
+     FIX (landed this run in arm_backstop_slip54.py,
+     header + arm_verdict): no matching process and
+     not finished (the DONE/finish check still runs
+     before the verdict) judges stale-noproc and
+     restarts within the same cycle, whatever the
+     signal's age or boot relation — the loop
+     process runs continuously from launch to
+     deadline, so its absence is proof of death
+     exactly as its presence was proof of life; the
+     age threshold remains the fallback for a live
+     process gone silent. BENCH: the run-117 bench
+     extended in place (backstop54_bootaware_bench_
+     2026-12-06.py) ALL PASS twice — every run-117
+     shape preserved (A1/A2 stale-boot, A3 proc-alive
+     exception, B-series fallbacks), D1 replaying
+     today's exact CLV shape at both real judgement
+     times (13:48:54Z and 13:54:52Z: old judge ok,
+     new judge stale-noproc), D2/D3 proc-alive
+     controls, and live checks (CLV stale-noproc;
+     in-window and live-trail ok, no false restart).
+     Dry run of the patched backstop 14:02:37Z: CLV
+     would-restart only, both other arms ok. LIVE
+     PROOF OF ITEM 142, MINUTES AFTER LANDING: the
+     14:03:43Z scheduled cycle judged CLV STALE
+     (stale-noproc, signal 15.9 min old) and
+     RESTARTED it itself — CLV loop pid 3818,
+     watcher exit 0 14:05:13Z (32 CAPTURED / 1
+     MISSED, 22 receipts appended, the standing
+     shape), loop alive in ps after. (The 13:58:47Z
+     cycle, already in flight with the old code when
+     the patch landed, read CLV ok at 11.0 min — the
+     last false-ok of the old shape.) GHOST: the
+     backstop's post-boot ghost runner shot the
+     14:00Z closing pass at 13:49:40Z and the t5
+     pass at 13:51:15Z, 4 of 4 priced (Newcastle
+     United v Sunderland 1.7407/5.0, Everton v
+     Fulham 2.25/3.35, Troyes v Lyon 3.8/2.0, Lazio
+     v Atalanta 1.8696/3.6) — during the reboot gap
+     itself. GAPS NAMED: live trail ~3 min 20 s
+     (13:45:35-13:48:55Z) and CLV receipts
+     13:47:50-14:05:13Z — no tip, closing or
+     half-time fell solely inside either (the
+     14:00Z closings stand on the ghost file priced,
+     S54-04's half-time was captured on the first
+     post-restart in-window cycle), so no grading
+     input lost. Self-check on file ok:true (07:01
+     Calgary; nothing it checks changed this run);
+     site fresh (status 07:58 Calgary, hero slip 54,
+     proven_leader present; its system_health
+     backstop block still shows the 13:58:47Z
+     pre-fix cycle — the standing one-cycle publish
+     lag, the next bridge publish refreshes it).
+     NEXT: slip-54 grading tonight after the 02:00Z
+     last tip (136 -> 175) still outranks all
+     builds; the no-process judge's remaining owed
+     proof is a full quiet day — zero false restarts
+     of live arms under stale-noproc (Wave 3 item 2's
+     measure carries it).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
