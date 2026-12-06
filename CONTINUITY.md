@@ -16029,6 +16029,42 @@ Kind of act (section 5
      the grading record, re-judging the item-146
      halt); then Wave 3 item 3.
 
+     150. 2026-12-06 (owner-directed in the SLIP
+     SELECT chat — LEADERS TAB CATEGORY BOARDS:
+     THE STRATEGIES RANKED BY CATEGORY, NOT JUST
+     OVERALL). The owner asked for leaderboards by
+     category, like the Obsidian Desk board, so the
+     better strategies are visible at a glance.
+     Owner direction outranks the item-146 wave-loop
+     halt for this build (the halt binds wave-loop
+     tranches, not a direct owner order). BUILT
+     (index.html only, commit 333eef0): a "Boards by
+     category" chip switcher inside the Leaders tab —
+     Overall (the existing board, unchanged) /
+     Basketball / Soccer / Hockey (each ranked on
+     that sport's own record, 10+ priced in the
+     sport) / Graduates (the rule-16 graduates on
+     their own badged board) / Most games (ranked by
+     priced count) / Careful score (ranked by the
+     shrunk score, 30+ priced) / Small-sample stars
+     (best profit under 60 priced, every row tagged
+     SMALL SAMPLE — NOT PROVEN YET per the owner's
+     2026-12-05 specialist-visibility rule). All
+     boards render client-side from the proving
+     candidates already in status.json — no exporter
+     or data change. VERIFIED before publish: JS
+     syntax check pass; jsdom render of the real page
+     against live status.json — chips switch, the
+     choice survives the 60-second re-render, other
+     tabs render, zero JS errors; Basketball top 3
+     hand-checked against an independent python3
+     ranking of the same status.json (exact match);
+     jargon scan clean on all new boards. NOT
+     verified: 390px phone-width layout (jsdom has
+     no layout engine) — joins the standing owed
+     phone-width render check. The item-146 halt is
+     untouched; grading tonight remains next.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
