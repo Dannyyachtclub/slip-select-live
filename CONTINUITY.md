@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement
+Last updated: 2026-12-05 (wave
+loop — WAVE 1 ITEM 1 LANDED: THE
+STALENESS-AWARE CAPTURE-ARM BACKSTOP
+IS ARMED FOR SLIP 53: plain summary:
+the arms that died silently all day
+now watch themselves — a watcher
+that judges each arm by its own
+files and restarts a silent one
+within one check cycle. The script
+(hidden_files/arm_backstop_slip53.py)
+plus a 5-minute goal-owned job
+(slip-arm-backstop-slip53, first
+firing 18:33 Calgary) cover CLV,
+in-window, live-trail and the ghost
+runner; thresholds calibrated on
+today's own cadences (CLV 18 min,
+in-window 13, trail 10). Benched
+against the recorded failure shapes
+(silent CLV death, run-83 hung
+trail writer) before landing. First
+live cycle 00:28-00:32Z: all three
+arms ok, 0 restarts — and the ghost
+runner shot the priced closing pass
+for the 00:30Z tips ~38 seconds
+before they tipped, a pass the
+hourly loop would have missed. The
+site's status line now says the
+backstop is armed. Self-check PASS
+7/7 at 18:05 Calgary; ledger
+byte-identical (704 rows,
+68a51d65...); fresh count stays 96.
+Full record: section 8 item 120.
+Prior stamp: 2026-12-05 (improvement
 loop run 104 — THE MACHINE RESTARTED
 A NINTH TIME AT 23:50:40Z, ~7 MINUTES
 BEFORE THE 00:00Z TIPS, KILLING ALL
@@ -13247,6 +13279,148 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      every ~6 hours, silent unless a wave completes or the
      loop halts. Kind of act (section 5 rule 19): NON-COURT
      (charter + queue).
+
+120. **WAVE LOOP — WAVE 1 ITEM 1 LANDED:
+     THE STALENESS-AWARE CAPTURE-ARM
+     BACKSTOP IS ARMED FOR SLIP 53
+     (2026-12-05).** Plain summary: the
+     arms that died silently all day now
+     watch themselves — a watcher that
+     restarts a silent arm within one
+     check cycle, judged by the arm's own
+     files. (1) HALT CHECK FIRST: no halt
+     stood — fresh count 96 exactly, all
+     scored (board 2026-12-04 23:59
+     Calgary); slip 53 in play, not
+     graded; self-check PASS 7/7 at 18:05
+     Calgary; no king bust on a graded
+     board (Selector's bust is Dec 4,
+     already recorded), no gate failure,
+     no kill-rule trigger. (2) WAVE STATE:
+     Wave 1 item 4 landed at filing (the
+     two spent slip-52 backstop jobs
+     removed); confirmed on the record
+     this run that NO slip-53 backstop
+     jobs exist on the schedule — run 89
+     armed shell loops only, which is why
+     runs 96-104 rescued the arms by hand
+     (four silent CLV deaths, nine
+     reboots). Item 1 was the next
+     unbuilt tranche; a build lane was
+     free (no build in flight, grading
+     not due — the 00:00-03:00Z games
+     are still in play). (3) THE BUILD:
+     hidden_files/arm_backstop_slip53.py
+     (stdlib only) + goal-owned cron
+     slip-arm-backstop-slip53 (5-minute
+     interval, 900s timeout, first
+     firing 18:33 Calgary). It judges
+     each arm by its OWN output files,
+     never by process lists or boot state:
+     CLV stale after 18 min without a
+     watcher-exit line (steady cadence
+     15.0-15.1 min on today's record),
+     in-window after 13 min without a
+     lineup/halftime exit (steady
+     10.0-10.1), live-trail after 10 min
+     without a new row (captured_at of
+     the last row — the run-83 hung-fetch
+     shape, process alive, no rows).
+     Ghost has no standing process, so
+     the watcher runs ghost_pass_runner.py
+     --date 2026-12-05 each cycle
+     (flock-guarded, idempotent — it
+     shoots exactly the passes due and
+     unrecorded, no-op otherwise). A
+     stale arm's processes and known
+     children are killed first, then the
+     arm is relaunched detached with
+     setsid and absolute paths (the
+     run-54 lesson); exactly one of each
+     arm; never past its deadline (CLV
+     2026-12-06T04:00Z, in-window and
+     trail 06:00Z); the whole script
+     no-ops after 06:00Z and the job is
+     removed at slip-53 grading. It never
+     touches the ledger, proving files,
+     candidates.json, index.html, or this
+     file. It writes
+     arm_backstop_slip53_status.json
+     every cycle. (4) BENCH (fix
+     discipline — corpus, not the latest
+     incident): synthetic fixtures of the
+     recorded failure shapes — silent CLV
+     death (last exit 45 min), run-83 hung
+     trail writer (last row 25 min),
+     healthy in-window (3 min) — dry-run
+     flagged exactly the two stale arms
+     and would have relaunched exactly
+     them; an all-healthy set gave 0
+     restarts. Two bench bugs caught and
+     fixed before landing: naive-vs-aware
+     timestamp subtraction, and trail
+     timestamps rendered with a Z suffix
+     while still in Calgary time. Live
+     dry-run: all ok, 0 restarts, arm
+     processes untouched. (5) FIRST LIVE
+     CYCLE 00:28:38-00:32:21Z, exit 0:
+     all three arms ok (CLV 1.1 min,
+     in-window 0.7, trail 0.9), 0
+     restarts, arm pids unchanged. The
+     ghost runner shot the closing pass
+     for the 00:30Z tips — 3 rows, all
+     priced, captured 00:29:22Z, ~38
+     seconds before the tips (Saint
+     Joseph's v Villanova, Detroit v
+     Boston S53-36, New England v
+     Columbus) — a pass the hourly loop
+     would have missed (its next run is
+     01:02Z); t60 shot 3 rows; ghost
+     film 944 -> 950 rows; t5 correctly
+     0 (the fixtures were under 2
+     minutes out). (6) SITE REFLECTION:
+     export_status.py parse_system_health
+     now reads the backstop status into
+     system_health.arm_backstop, and the
+     status line in index.html shows
+     "Capture backstop armed — all arms
+     live as of ..." while it is armed.
+     Benched to /tmp: the exporter output
+     differs only in the new key plus
+     live score movement (slip 53 only);
+     all bridge gates pass on it (slips
+     33-53, bankroll -243.53 / 19-25 /
+     920.0, hero 53 Rhode Island Rams @
+     2.95, vault 461, kings as expected).
+     The live-page render check is owed
+     to the next refresh publish (the
+     bridge picks the new key up on its
+     next 15-minute cycle). (7) MEASURE:
+     the death-to-restart gap is unproven
+     until the next real death (target
+     under 20 minutes). Calibration,
+     stated honestly: CLV's own 15-minute
+     sleep bounds its worst case at
+     ~18-23 minutes (death just after an
+     exit line); in-window ~13-18,
+     trail ~10-15. The first real death's
+     gap is the proof, whatever it is.
+     (8) NUMBERING NOTE: two section 8
+     items carry the number 118 (run 103
+     and the wave-loop adoption); left as
+     filed. (9) NEXT: Wave 1 Tranche 2
+     (items 2 + 3, size governor +
+     living-king card feed) is the next
+     dispatch. Follow-up, not this
+     tranche: the live-trail fetch timeout
+     (run-83 candidate's other half) goes
+     to the slip-54 assembly — changing
+     the writer mid-slate was out of
+     scope; the backstop now covers its
+     failure mode. Ledger byte-identical
+     (704 rows, 68a51d65...); fresh count
+     stays 96. Kind of act (section 5
+     rule 19): NON-COURT (wave build).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
