@@ -5,7 +5,31 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 111 —
+Last updated: 2026-12-06 (improvement loop run 112 —
+ALL THREE SLIP-54 CAPTURE ARMS FOUND DEAD ~6 MINUTES
+AFTER ARMING AND ALL THREE RESTARTED AND PROVEN;
+PROVEN-LEADER PANEL STILL NOT ON THE LIVE PAGE —
+PUSH TRANSPORT STILL BLOCKED: plain summary: at
+~08:22Z every arm armed at the slip-54 lock was gone
+(pids 3164/3165/3168, logs ending at their 08:16Z
+cycles, no new boot — the silent-arm-death shape,
+cause not proven). All three were restarted detached
+at 08:23-08:24Z and proven from their own files (CLV
+watcher exit 0 08:23:22Z; halftime exit 0 08:24:00Z
+with correct pre-game refusals; live trail 93 -> 124
+rows, writing on its 2-minute cycle). Gap named: the
+death window after 08:16Z and ~4 min of trail — every
+game still pre-tip (first tip 10:30Z), no grading
+input lost. The proven-leader panel is still NOT on
+the live page: live status is the 02:03 Calgary
+export (hero slip 53, no proven_leader); the bridge's
+local commit f9377bb carries it but the repo stands
+7 commits ahead of origin/main — the push transport
+block stands and is escalated by name. Self-check
+PASS (02:20 Calgary); ledger byte-identical (744
+rows); fresh count stays 136. Full record: section
+8 item 134.
+Prior stamp: 2026-12-06 (improvement loop run 111 —
 SLIP 54 ASSEMBLED AND LOCKED, GRADUATES-FIRST LIVE,
 PROVEN-LEADER PANEL BUILT: plain summary: the slip-54
 draft first FATALED on slip 52's tracker — its GRADE
@@ -14587,6 +14611,28 @@ Kind of act (section 5
      52/53 repair must not be repeated); the proven-
      leader panel's live-page render is verified after
      the bridge publishes it (health watch / next run).
+
+     134. 2026-12-06 (improvement loop run 112 — ALL
+     THREE SLIP-54 CAPTURE ARMS FOUND DEAD ~6 MINUTES
+     AFTER ARMING; ALL THREE RESTARTED AND PROVEN;
+     PROVEN-LEADER PANEL STILL NOT LIVE — PUSH
+     TRANSPORT BLOCKED). Full record in the overseer
+     log (run 112). Key facts: arms dead at ~08:22Z
+     (pids 3164/3165/3168 gone, no new boot, logs end
+     08:16Z); restarted detached 08:23-08:24Z (CLV
+     bash 4302, in-window bash 4299, writer 4519) and
+     proven from their own files (watcher exit 0
+     08:23:22Z; halftime exit 0 08:24:00Z; trail
+     93 -> 124 rows); no grading input lost (first
+     tip 10:30Z). If the arms die again, the shape is
+     repeat-escalated: a slip-54 backstop in the
+     slip-53 backstop's form is the shape-level build.
+     Live page still serves the 02:03 Calgary export
+     (hero slip 53, no proven_leader); local repo 7
+     commits ahead of origin/main (bridge commit
+     f9377bb included) — push transport block stands,
+     escalated by name; this run does not publish
+     (bridge's job).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
