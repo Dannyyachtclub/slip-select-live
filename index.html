@@ -900,22 +900,43 @@ const SPORT_COUNTS = {"badminton": 19, "basketball": 378, "hockey": 9, "soccer":
 const SPORT_ICON = {basketball:"🏀",soccer:"⚽",tennis:"🎾",badminton:"🏸",handball:"🤾",hockey:"🏒"};
 const SPORT_MARKETS = {basketball:"Winner · total points over/under · win-by-how-much bets",soccer:"Winner · draw · handicaps · total goals over/under",tennis:"Match winner · total sets over/under",badminton:"Match winner · total games over/under",handball:"Winner · total goals over/under · handicaps",hockey:"Winner · win-by-how-much (puck line) · total goals over/under · goalie watch"};
 function ccTime(iso){ try{ return new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Edmonton"}); }catch(e){ return esc(iso); } }
+/* Wave 1 item 3 (§5 rule 21): bust kings never vote in a visible
+   count and never supply the card pick. The feed carries each king's
+   bust flag (S.kings), so the page derives the living set from the
+   same source as the kings cards. A feed without a kings array keeps
+   the old behaviour (all five count) rather than inventing a bust. */
+function livingCourtSet(){
+  const ks=(S&&S.kings)||[];
+  if(!ks.length) return {Legacy:true,Regime:true,Quantum:true,Selector:true,Vanguard:true};
+  const out={};
+  for(const k of ks){ if(!k.bust&&k.court) out[k.court]=true; }
+  return out;
+}
+function kingAgreeLabel(agree, nk){
+  if(nk>=5) return agree+' OF 5 KINGS PICKED THIS';
+  return agree+' OF '+nk+' LIVING KINGS PICKED THIS';
+}
 function slateHTML(){
   if(!S || !S.hero) return '<p class="mut" style="margin-top:24px">No games today.</p>';
   const slip=(S.slips||[]).find(x=>x.number===S.hero.slip);
   if(!slip||!slip.games_list) return '<p class="mut" style="margin-top:24px">Today\u2019s games are not in the feed yet.</p>';
   const pend={}; for(const p of ((S.bankroll||{}).pending||[])) pend[p.game_id]=p;
-  let h='<h2 class="sec">Today\u2019s games — live</h2><p class="sec-sub">Every game on today\u2019s card (Slip #'+num(slip.number)+'), with the price we recorded for each side. \u201COur pick\u201D is the Selector king\u2019s pick — Selector is the king whose job is choosing between the other kings. The small squares show what each king picked. \u201CFair chance\u201D is the bookie\u2019s price turned into a percentage with the bookie\u2019s edge taken out.</p><div class="cc-grid">';
+  const living=livingCourtSet();
+  const pickCopy=living.Selector
+    ?'\u201COur pick\u201D is the Selector king\u2019s pick — Selector is the king whose job is choosing between the other kings.'
+    :'\u201COur pick\u201D is the desk\u2019s card pick for the game — the Selector king, whose job was choosing between the other kings, is bust, so it no longer picks. Bust kings\u2019 picks still show below, as the frozen record.';
+  let h='<h2 class="sec">Today\u2019s games — live</h2><p class="sec-sub">Every game on today\u2019s card (Slip #'+num(slip.number)+'), with the price we recorded for each side. '+pickCopy+' The small squares show what each king picked. \u201CFair chance\u201D is the bookie\u2019s price turned into a percentage with the bookie\u2019s edge taken out.</p><div class="cc-grid">';
   for(const g of slip.games_list){
     const det=g.detail||{}, kings=det.kings||[];
     const sel=kings.find(k=>k.court==="Selector");
-    const pick=sel?sel.pick:g.pick;
-    const agree=kings.filter(k=>k.pick===pick).length;
+    const pick=(living.Selector&&sel&&sel.pick)?sel.pick:g.pick;
+    const agree=kings.filter(k=>living[k.court]&&k.pick===pick).length;
+    const nk=Object.keys(living).length;
     const prices=det.prices||{};
-    const selPrice = pick===det.home ? prices.home : prices.away;
+    const selPrice = pick===det.home ? prices.home : pick===det.away ? prices.away : prices.draw;
     let badges='';
     if(pend[g.game_id]){ const p=pend[g.game_id]; badges+='<span class="cc-badge '+(p.kind==="GRAND PICK"?"grand":"chosen")+'">'+esc(pickKindLabel(p.kind))+' · '+esc(p.pick)+' @ '+num(p.price)+'</span>'; }
-    badges+='<span class="cc-badge">OUR PICK · '+esc(pick)+' @ '+num(selPrice)+'</span><span class="cc-badge ghost">'+agree+' OF 5 KINGS PICKED THIS</span>';
+    if(pick) badges+='<span class="cc-badge">OUR PICK · '+esc(pick)+' @ '+num(selPrice)+'</span><span class="cc-badge ghost">'+kingAgreeLabel(agree,nk)+'</span>';
     if(g.clv && g.clv.pick_latest_price!=null){ badges+='<span class="cc-badge ghost">FINAL PRICE CHECK · OUR '+num(g.clv.pick_locked_price)+' → LAST '+num(g.clv.pick_latest_price)+' · '+(g.clv.pick_move_pct>0?'+':'')+num(g.clv.pick_move_pct)+'% · CHECKED '+esc(ccTime(g.clv.latest_captured_at))+' CALGARY</span>'; }
     const splits=kings.map(k=>'<span class="cc-split '+(k.pick===det.away?"a":"")+'" title="'+esc(k.court)+' picked '+esc(k.pick)+'">'+esc(k.court.slice(0,2).toUpperCase())+'</span>').join("");
     h+='<article class="card cc-game"><div style="margin-bottom:6px">'+sportChip(g.sport)+'</div><div class="mut" style="font-size:.72rem;font-weight:700;letter-spacing:.07em">'+esc(g.game_id)+(g.league?' · '+esc(g.league):'')+' · STARTS '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
@@ -1671,47 +1692,10 @@ function todayHTML(){
 </script>
 <script>
 /* ---------- home blocks (makeover) ---------- */
-function statusLineHTML(){
-  let slateBit="";
-  const slip=(S.hero&&(S.slips||[]).find(x=>x.number===S.hero.slip))||null;
-  if(slip&&slip.games_list&&slip.games_list.length){
-    const tips=slip.games_list.map(g=>g.tip_at).filter(Boolean).sort();
-    slateBit='Slip #'+num(slip.number)+' · '+num(slip.games_list.length)+' games today'+(tips.length?' · first game '+esc(ccTime(tips[0]))+' Calgary':'');
-  }
-  /* Dead-man's brake, visible half: if this data file itself is
-     over 48 hours old, the updates have stopped — say the system
-     is paused instead of claiming to be live. */
-  const genAgeH=(Date.now()-new Date(S.generated_at||"").getTime())/3600000;
-  const paused=isFinite(genAgeH)&&genAgeH>48;
-  /* No silent zero: graded data over 48h old while a card is
-     still waiting to be graded gets said out loud. */
-  let staleBit="";
-  const health=S.system_health||{};
-  if(typeof health.board_age_hours==="number"&&health.board_age_hours>48&&outstandingSlip()){
-    staleBit='<span class="sl-s" style="color:var(--gold-hi);font-weight:700">· No new results since '+esc(when(health.board_generated_at))+'</span>';
-  }
-  /* Capture-arm backstop (Wave 1 item 1, slip 53): the watcher
-     judges each arm by its own files every 5 minutes and restarts
-     a silent one — say so on the status line while it is armed. */
-  let backstopBit="";
-  const bs=health.arm_backstop||null;
-  if(bs&&bs.checked_at){
-    const bsTxt=bs.arms_ok?'all arms live'
-      :(typeof bs.restarts_this_cycle==="number"&&bs.restarts_this_cycle>0
-        ?'restarted '+bs.restarts_this_cycle+' arm'+(bs.restarts_this_cycle>1?'s':'')+' — re-checking'
-        :'an arm is stale');
-    backstopBit='<span class="sl-s">· Capture backstop armed — '+bsTxt+' as of '+esc(when(bs.checked_at))+'</span>';
-  }
-  return '<div class="statusline"><span class="dot" aria-hidden="true"></span>'
-    +(paused
-      ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
-      :'<span class="sl-t">Live</span><span class="sl-s">Updated '+esc(when(S.generated_at))+' Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span> · this page checks again every minute</span>')
-    +'<span class="buildstamp">New look · Dec 4 · LOOK-8 — The Cockpit · Shadow twins added Dec 4 · Specialist spotlight added Dec 5</span>'
-    +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
-    +staleBit
-    +backstopBit
-    +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
-}
+/* NOTE: statusLineHTML() was deleted 2026-12-05 — it had been
+   uncalled since the LOOK-8 cockpit facelift, which is why the
+   capture-backstop line added to it in Wave 1 never rendered. The
+   live strip is ckStripHTML(); display bits belong there. */
 /* LOOK-4: today's games ticker — the hero slip's games, straight
    from the feed (sport tag, league, both teams, Calgary start time),
    gliding under the status line. Tap it to pause the scroll. */
@@ -3291,14 +3275,16 @@ function leaderboardHTML(){
 }
 function tdPickOf(g){
   const det=g.detail||{}, kings=det.kings||[];
+  const living=livingCourtSet();
   const sel=kings.find(function(k){ return k.court==="Selector"; });
-  let pick=g.pick||(sel?sel.pick:null);
+  let pick=g.pick||((living.Selector&&sel)?sel.pick:null);
   let price=(typeof g.price==="number")?g.price:null;
   if(price==null&&pick){
     const pr=det.prices||{};
     price=(pick===det.home)?pr.home:(pick===det.away)?pr.away:(pick==="Draw")?pr.draw:null;
   }
-  return {pick:pick,price:price,agree:pick?kings.filter(function(k){ return k.pick===pick; }).length:0,nk:kings.length};
+  const lk=kings.filter(function(k){ return living[k.court]; });
+  return {pick:pick,price:price,agree:pick?lk.filter(function(k){ return k.pick===pick; }).length:0,nk:lk.length};
 }
 /* ---------- round-5 #37: the live game-day companion ----------
    A strip at the top of Today's Slip built ONLY from the live
@@ -4355,7 +4341,7 @@ function todaySlipHTML(){
       const tp=tdPickOf(g);
       const fixture=(det.home&&det.away)?(det.away+' @ '+det.home):(g.game||"");
       let badges='';
-      if(tp.pick){ badges+='<span class="cc-badge">OUR PICK · '+esc(tp.pick)+' @ '+num(tp.price)+'</span>'; if(tp.nk>0) badges+='<span class="cc-badge ghost">'+tp.agree+' OF '+tp.nk+' KINGS PICKED THIS TOO</span>'; }
+      if(tp.pick){ badges+='<span class="cc-badge">OUR PICK · '+esc(tp.pick)+' @ '+num(tp.price)+'</span>'; if(tp.nk>0) badges+='<span class="cc-badge ghost">'+(tp.nk>=5?tp.agree+' OF 5 KINGS PICKED THIS TOO':tp.agree+' OF '+tp.nk+' LIVING KINGS PICKED THIS TOO')+'</span>'; }
       if(g.clv&&g.clv.pick_locked_price!=null){ badges+='<span class="cc-badge ghost">FINAL PRICE CHECK · OUR '+num(g.clv.pick_locked_price)+' → LAST '+num(g.clv.pick_latest_price)+' · '+(g.clv.pick_move_pct>0?'+':'')+num(g.clv.pick_move_pct)+'% · CHECKED '+esc(ccTime(g.clv.latest_captured_at))+' CALGARY</span>'; }
       else if(g.clv&&g.clv.captures){ badges+='<span class="cc-badge ghost">PRICE CHECKED '+num(g.clv.captures)+' TIME'+(g.clv.captures===1?"":"S")+' SO FAR</span>'; }
       let priceLine='';
@@ -4539,9 +4525,24 @@ function ckStripHTML(){
   }
   const upd=new Date(S.generated_at||"");
   const updTxt=isNaN(upd)?"\u2014":upd.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",timeZone:"America/Edmonton"});
+  /* Capture-arm backstop (Wave 1 item 1, slip 53 — wired here
+     2026-12-05 after the render check found the line missing: the
+     first version lived in statusLineHTML(), which LOOK-8 left
+     uncalled, so the line never rendered. The watcher judges each
+     arm by its own files every 5 minutes and restarts a silent one
+     — say so on the live strip while it is armed. */
+  let backstopBit="";
+  const bs=((S.system_health||{}).arm_backstop)||null;
+  if(bs&&bs.checked_at){
+    const bsTxt=bs.arms_ok?'all arms live'
+      :(typeof bs.restarts_this_cycle==="number"&&bs.restarts_this_cycle>0
+        ?'restarted '+bs.restarts_this_cycle+' arm'+(bs.restarts_this_cycle>1?'s':'')+' — re-checking'
+        :'an arm is stale');
+    backstopBit='<span class="ck-item">Capture backstop armed — '+bsTxt+' as of '+esc(when(bs.checked_at))+'</span>';
+  }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4 \u00b7 SPECIALIST SPOTLIGHT DEC 5</span></div>';
+    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4 \u00b7 SPECIALIST SPOTLIGHT DEC 5</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
