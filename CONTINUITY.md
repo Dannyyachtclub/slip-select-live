@@ -16195,6 +16195,49 @@ Kind of act (section 5
      judgment; totals absence named as no-input in
      the grading record, re-judging the item-146
      halt); then Wave 3 item 3.
+152. 2026-12-06 (owner-directed in this chat —
+     LOOK-9 "THE FACE-LIFT", a full
+     phone-first re-layout of index.html only, no
+     data or exporter change; owner direction
+     outranks the item-146 wave halt for this
+     build, same precedent as item 150): the owner
+     asked for the app to be redesigned from the
+     phone user's seat after the item-150 category
+     boards read as "looks the same" (they sat
+     under the kings race). Landed as slip-live
+     commit 73f390f, pushed and verified live on
+     Pages the same hour. What changed: slim
+     sticky header carrying Wallet and "X of
+     1,000 proven games"; Home order is now
+     Today's bets first (bigger leader tickets
+     with a colour standing badge — WINNING /
+     LOSING / LEVEL live, WON / LOST / LEVEL
+     final, computed from the ticket's own pick
+     against the game's score, shown only when
+     the pick names home/away/draw exactly),
+     then Grand Pick, proven leader, specialist
+     spotlight, today's games; Leaders tab now
+     opens with the category boards at the TOP
+     above the kings race; bottom tab bar labels
+     raised to 14px with 60px targets; cards
+     roomier (20px radius), type floors raised.
+     Owner add-on the same hour: the underdog /
+     market-weather visuals "ruin the look" —
+     no market-weather badge on Home or header,
+     and the per-game weather chip strip no
+     longer renders on the Proving tab (functions
+     and data kept in the file, unrendered).
+     A visible LOOK-9 tag sits in the footer,
+     the More tab, and the cockpit stamp so the
+     owner can tell the new build loaded (the
+     app caches hard). Verified: node --check on
+     all inline scripts, jsdom 73/73 checks both
+     era branches, chips switch and survive the
+     60s re-render, badge math unit-tested,
+     jargon scan clean on added/moved text. NOT
+     verified: true 390px phone layout (no
+     layout engine) — the owner's eyeball after
+     a full close/reopen is the test, as before.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
