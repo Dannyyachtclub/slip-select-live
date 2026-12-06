@@ -5,7 +5,15 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (wave loop — WAVE 2
+Last updated: 2026-12-05 (wave loop — TENTH BOOT; THE
+BACKSTOP'S FIRST LIVE RESTART TEST: plain summary: the
+machine rebooted for the tenth time today and all three
+capture arms died with it — the watcher built to restart
+them is now being tested for real, its first restart due
+~02:03Z; no halt stands, ledger byte-identical (704 rows,
+68a51d65...), fresh count stays 96. Full record: section 8
+item 124.
+Prior stamp: 2026-12-05 (wave loop — WAVE 2
 AUTHORED "PROVE THE FIXES HOLD"; TRANCHE 1 LANDED THE
 SIZE GOVERNOR + THE SLIP-53 GRADING PRE-REGISTRATION;
 RENDER RE-CHECK PASSED: plain summary: Wave 1 is
@@ -13746,6 +13754,64 @@ Kind of act (section 5
     Wave 2's remaining work is Tranche 2 (item 3, the
     slip-54 live-trail fetch timeout) at the slip-54
     assembly after slip-53 grading.
+
+124. **WAVE LOOP — TENTH BOOT; BACKSTOP'S FIRST LIVE
+     RESTART TEST (2026-12-05, ~7:55 PM Calgary).** Plain
+     summary: the machine rebooted for the tenth time today
+     and all three capture arms died with it — the watcher
+     built to restart them is now being tested for real.
+     (1) THE BOOT: system boot 2026-12-06 01:50:43Z (7:50
+     PM Calgary), ~2 minutes after the 7:48 PM check, which
+     still showed the ninth boot (23:50:40Z, uptime 1:58).
+     This is the TENTH boot of Dec 5; the "NO TENTH
+     RESTART" line in the run-105 stamp (item 122) is now
+     superseded. (2) THE ARMS: at the 7:55 PM check no
+     CLV, in-window or live-trail process was running —
+     they died with the reboot and nothing has restarted
+     them yet. The ghost runner IS running (backstop
+     01:53Z cycle; closing pass in flight 01:54Z), so the
+     backstop cron survived the reboot: it fired at
+     01:50:52Z (9 seconds after boot) and 01:53:37Z, both
+     cycles 0 restarts — correct, since no arm was stale
+     yet by file age. Last own-file signals: CLV
+     01:42:44Z (pre-reboot), in-window 01:48:54Z, trail
+     01:50:47Z. (3) THE LIVE PROOF, NOW IN PROGRESS: this
+     is Wave 1 item 1's death-to-restart gap, tested for
+     real for the first time — the restart path itself was
+     only ever benched and dry-run, never fired live. The
+     restart commands were re-verified wired this run
+     (setsid relaunches with absolute paths for all three
+     arms; deadlines CLV 04:00Z, in-window and trail
+     06:00Z). Staleness hits ~02:00:44Z (CLV), ~02:00:47Z
+     (trail), ~02:01:54Z (in-window); the ~02:03Z cycle
+     should restart all three, a ~12–13 minute gap from
+     death, inside the under-20-minute target. The next
+     runs grade it: if the arms are back by ~02:05Z with
+     no capture lost, the gap is proven; if any arm is
+     still down after its deadline passes, that is a
+     backstop failure to fix, not a quiet pass. (4) HALT
+     CHECK FIRST: no halt stands — ledger byte-identical
+     (705 lines / 704 rows, sha256 68a51d65...); proving
+     board unchanged (generated 2026-12-04T23:59:25-06:00,
+     fresh 96); no NEW king bust on a graded board
+     (Quantum, Selector, Vanguard busts are Dec 4, already
+     recorded); draw-consensus-4 still 34 priced, below
+     the 60-game kill line; no gate failure. Site fresh
+     (status.json generated 19:43:47 Calgary,
+     arm_backstop present, court_agrees [], slate alarm
+     false). Size governor armed (last run 01:19:43Z,
+     action none, 25 loose); its hourly cron fires on
+     schedule post-reboot. (5) WAVE STATE: Wave 2
+     incomplete on item 3 only (slip-54 live-trail fetch
+     timeout), still time-gated to the slip-54 assembly
+     after slip-53 grading (games in play until ~03:00Z);
+     grading not due; no build in flight; a lane is free
+     but the tranche is time-gated, not lane-blocked.
+     Carried owed verifications: the death-to-restart gap
+     (now in progress — see (3)); the phone-width layout
+     check; removing the slip-arm-backstop-slip53 job at
+     slip-53 grading. Kind of act (section 5 rule 19):
+     NON-COURT (wave-loop check).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
