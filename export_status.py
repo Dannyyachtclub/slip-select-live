@@ -2188,7 +2188,7 @@ def parse_agents(kings, challengers, stakehunter=None):
 # hero — the newest slip's card, derived from the slip data built above
 # --------------------------------------------------------------------------
 
-def build_hero(slips, contexts):
+def build_hero(slips, contexts, bust_courts=None):
     """Hero block for the newest slip, derived ONLY from that slip's own
     built data (never hardcoded): slip/date/status from the slip entry,
     grand_pick from its GRAND PICK top-3 row (falling back to the parsed
@@ -2200,6 +2200,13 @@ def build_hero(slips, contexts):
     slip carries one, so a source-less run emits no hero rather than a
     fabricated one, and an unlocked placeholder slip can never shadow
     the live hero.
+
+    Wave 1 item 3 (§5 rule 21, 2026-12-04): bust courts never vote —
+    court_agrees counts LIVING kings only, and "of" is the living
+    count. The frozen per-game detail keeps every court's pick as
+    record (the kings cards label the busts); only the agreement
+    count filters. A missing/empty bust set means no filter (old
+    behaviour), so a board-less run cannot invent a bust.
 
     best_king is deliberately None: the frozen example's best_king is
     keyed to the Era-2 board (basis "era2"), which this exporter does
@@ -2245,8 +2252,10 @@ def build_hero(slips, contexts):
     ctx = contexts.get(slip["number"]) or {}
     games_by_id = {g.get("game_id"): g for g in slip.get("games_list") or []}
     agrees = []
+    bust = bust_courts or set()
     for gid, det in (ctx.get("detail") or {}).items():
-        kings = (det or {}).get("kings") or []
+        kings = [k for k in (det or {}).get("kings") or []
+                 if k.get("court") not in bust]
         if len(kings) < 4:
             continue
         by_side = {}
@@ -2872,14 +2881,16 @@ def parse_system_health(proving, out_path):
     return health
 
 
-def parse_slate_risk(slips, hero):
+def parse_slate_risk(slips, hero, bust_courts=None):
     """Slate correlation alarm data (round-2 brainstorm #16) for the
     hero slip, computed from the exported games_list king picks.
     v1 proxy: a game is 'shared-mechanism' when >= 4 of the recorded
-    kings took the same side (same team, or the draw); the alarm
+    LIVING kings took the same side (same team, or the draw); the alarm
     fires at >= 8 such games on the slate. Games with fewer than 4
-    recorded king picks cannot qualify. Nothing is invented: a hero
-    slip with no games_list yields None."""
+    recorded living king picks cannot qualify. Nothing is invented: a
+    hero slip with no games_list yields None. Wave 1 item 3 (§5 rule
+    21): bust courts never vote — the same filter as build_hero, so a
+    TRUE alarm can never be carried by dead kings."""
     if not hero or not hero.get("slip"):
         return None
     slip = next((s for s in slips if s.get("number") == hero["slip"]),
@@ -2889,9 +2900,11 @@ def parse_slate_risk(slips, hero):
     shared = 0
     max_agree = 0
     counted = 0
+    bust = bust_courts or set()
     for g in slip["games_list"]:
         det = g.get("detail") or {}
-        kings = det.get("kings") or []
+        kings = [k for k in det.get("kings") or []
+                 if k.get("court") not in bust]
         if len(kings) < 4:
             continue
         counted += 1
@@ -2919,8 +2932,9 @@ def parse_slate_risk(slips, hero):
             "games_with_4plus_king_picks": counted,
             "shared_mechanism_games": shared, "max_agree": max_agree,
             "alarm": shared >= 8, "alarm_threshold": 8,
-            "method": ("v1 proxy: games where >= 4 recorded kings "
-                       "share one side (same team or the draw)")}
+            "method": ("v1 proxy: games where >= 4 recorded LIVING "
+                       "kings share one side (same team or the draw); "
+                       "bust kings (§5 rule 21) do not vote")}
 
 
 def parse_circuit_breaker(forward, proving):
@@ -3296,6 +3310,14 @@ def main():
     activity = parse_activity()
     proving = parse_proving_board()
     prev = _previous_status()
+    # Wave 1 item 3 (§5 rule 21): the bust set for the vote gates,
+    # read off the proving board itself (the same source
+    # parse_king_bust uses below) — bust courts never vote in the
+    # hero agreement counts or the slate-risk alarm. A missing board
+    # yields an empty set: no filter, old behaviour, nothing invented.
+    _kb_early = parse_king_bust(proving)
+    bust_courts = {k["court"] for k in (_kb_early or {}).get("kings")
+                   or [] if k.get("bust")} if _kb_early else set()
     # research: carried forward unchanged from the previous published
     # status while — and only while — its programme source (the source
     # path the section itself declares) is missing. Integrity is built
@@ -3348,7 +3370,7 @@ def main():
         "forward": forward,
         "vault": {"count": vault_count(), "next_opening": NEXT_VAULT_OPENING},
         "autopsy_challengers": challengers,
-        "hero": build_hero(slips, contexts),
+        "hero": build_hero(slips, contexts, bust_courts),
     }
     if proving is not None:
         status["proving"] = proving
@@ -3371,7 +3393,7 @@ def main():
     graveyard = parse_graveyard()
     if graveyard is not None:
         status["graveyard"] = graveyard
-    slate_risk = parse_slate_risk(slips, status["hero"])
+    slate_risk = parse_slate_risk(slips, status["hero"], bust_courts)
     if slate_risk is not None:
         status["slate_risk"] = slate_risk
     circuit_breaker = parse_circuit_breaker(forward, proving)

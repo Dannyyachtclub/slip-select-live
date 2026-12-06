@@ -5,7 +5,20 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (wave
+Last updated: 2026-12-05 (wave loop — WAVE 1 COMPLETE: TRANCHE 2
+LANDED THE SIZE GOVERNOR AND THE LIVING-KING CARD FEED
+FIX: plain summary: the publish folder is packed back
+under its cap — 124 MB down to 24 MB by git gc, no
+history removed; and dead kings no longer vote on the
+site — the hero's 'kings agree' list and the slate-risk
+alarm now count living kings only, so the false 36-game
+alarm is gone. The chosen bets and Bet of the Day
+layers were verified clean of bust-king picks. All four
+Wave 1 items are landed; the next wave is authored from
+a fresh state review. Self-check PASS 7/7 at 18:05
+Calgary; ledger byte-identical (704 rows, 68a51d65...);
+fresh count stays 96. Full record: section 8 item 121.
+Prior stamp: 2026-12-05 (wave
 loop — WAVE 1 ITEM 1 LANDED: THE
 STALENESS-AWARE CAPTURE-ARM BACKSTOP
 IS ARMED FOR SLIP 53: plain summary:
@@ -13421,6 +13434,98 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      (704 rows, 68a51d65...); fresh count
      stays 96. Kind of act (section 5
      rule 19): NON-COURT (wave build).
+
+121. **WAVE LOOP — WAVE 1 TRANCHE 2 LANDED: SIZE
+     GOVERNOR + LIVING-KING CARD FEED VERIFICATION
+     (2026-12-05).** Plain summary: the publish folder is
+     packed back under its cap, and dead kings no longer
+     vote on the site's agreement counts. (1) HALT CHECK
+     FIRST: no halt stood — fresh count 96 exactly, all
+     scored (board 2026-12-04 23:59 Calgary, unchanged);
+     slip 53 in play, not graded; self-check PASS 7/7 at
+     18:05 Calgary; no NEW king bust on a graded board
+     (Quantum, Selector and Vanguard all busted 2026-12-04,
+     already recorded); no gate failure, no kill-rule
+     trigger (draw-consensus-4 at 34 priced, below the
+     60-game kill line), no corruption-audit flicker. (2)
+     WAVE STATE: Wave 1 Tranche 1 complete (items 1 + 4
+     landed, §8 item 120); Tranche 2 (items 2 + 3) was the
+     next dispatch; a build lane was free (no build in
+     flight, grading not due — the 00:00-03:00Z games are
+     still in play) and the build touches no ledger or
+     proving file. (3) ITEM 2 — SIZE GOVERNOR, LANDED:
+     diagnosis first. The folder stood at 124,245,336 bytes
+     (118.5 MB), .git 110,624,874 bytes: 1,662 loose objects
+     holding 105,356 KiB (~102.9 MB) against packs of only
+     7.21 MB. The driver is the bridge itself — ~112 publish
+     commits today, each writing loose objects, and git gc's
+     auto threshold (6,700) never trips at 1,662, so nothing
+     ever packed them. The trim is plain git gc (default
+     prune — nothing in the history is removed, per the
+     never-delete law), 11 seconds, exit 0: folder now
+     24,820,416 bytes (23.7 MB), .git 11,199,954 bytes,
+     loose objects 0, in-pack 8,025 objects / 10.17 MB. HEAD
+     unchanged (838be13, 2,676 commits); working tree
+     untouched. Growth resumes at ~20 MB/day of loose
+     objects, so the folder crosses 100 MB again in ~4 days
+     without another gc — the 24-hour growth re-measure is
+     OWED to a later run, and if compaction ever cannot hold
+     the cap the item parks with the §11 server move as its
+     re-entry. (4) ITEM 3 — LIVING-KING CARD FEED, AUDITED
+     AND FIXED: the audit found bust kings voting in the
+     site's agreement counts. Three of the five courts
+     (Quantum, Selector, Vanguard) are BUST since
+     2026-12-04, yet the hero's court_agrees listed 36
+     agreements at '4 of 5' / '5 of 5' — every one of them
+     carried by bust votes, 4 of them with fewer than two
+     living voters — and slate_risk read 36 shared-mechanism
+     games with the alarm TRUE. With only Legacy and Regime
+     living, no 4-king agreement can exist on living kings.
+     Verified clean: the chosen-bets layer (slip 53's three
+     calls are named-gap / grand-pick basis from frozen
+     differentials, not from any king's pick — Rhode Island
+     Rams @ 2.95, Werder Bremen @ 3.15, Memphis @ 2.36) and
+     the Bet of the Day layer (follow_along's 10 strategies,
+     none a bust king; the bust filter landed 2026-12-04
+     already holds there). The fix, in export_status.py
+     only: build_hero and parse_slate_risk now take the bust
+     set from the proving board itself (parse_king_bust, the
+     same source as the kings cards) and count LIVING kings
+     only; 'of' is the living count; the threshold stays >=
+     4 and the frozen per-game detail keeps every court's
+     pick as record (the kings cards label the busts).
+     Benched to /tmp: hero court_agrees 36 -> 0, slate_risk
+     shared 36 -> 0, alarm TRUE -> FALSE, method text now
+     says living kings; every other diff is live score
+     movement, CLV captures 42 -> 43, or the tranche-1
+     arm_backstop key appearing; follow_along, kings, bets,
+     bankroll and proving unchanged. All bridge gates pass
+     on the benched output (slips 33-53, bankroll -243.53 /
+     19-25 / 920.0, hero 53 Rhode Island Rams @ 2.95, vault
+     461, kings as expected). NOT touched, by design: the
+     proving harness's draw-consensus-4 spec stays pinned to
+     its five registered king specs (a registered, scored
+     rule — changing it mid-flight would rewrite forward
+     evidence; its forward record stands 6-28, -36.32% on 34
+     priced, heading for the 60-game kill line, and the
+     constitution bars rule changes before 1,000 fresh games
+     except safety fixes — this exporter fix is a safety fix
+     in the Dec-4 follow_along pattern: it stops wrong
+     numbers on the site, and touches no candidate spec,
+     threshold, ledger or proving file). (5) SITE
+     REFLECTION: the next bridge publish carries the change
+     — the hero agreement section shows its empty state
+     ('None today — no game has 4 or more kings on the same
+     side.') and the risk gauge reads LOW (0 shared games);
+     the live-page render check, and reading the next
+     published status.json to confirm zero bust-king picks
+     in the chosen-bets and Bet of the Day layers, are OWED
+     to the next loop run after the bridge publishes. (6)
+     WAVE 1 COMPLETE: all four items landed. The loop next
+     authors Wave 2 from a fresh state review. Ledger byte-
+     identical (704 rows, 68a51d65...); fresh count stays
+     96. Kind of act (section 5 rule 19): NON-COURT (wave
+     build).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
