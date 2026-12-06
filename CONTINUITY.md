@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 115 —
+Last updated: 2026-12-06 (improvement loop run 116 —
+A REBOOT AT 11:54:24Z KILLED ALL THREE SLIP-54 CAPTURE
+ARMS AGAIN AND THE BACKSTOP'S FIRST POST-BOOT CYCLE
+JUDGED THEM OK ON PRE-BOOT SIGNALS (THE ITEM-138/139
+BOOT-BLIND DEFECT, FIFTH TAKE); THE OVERSEER RESTARTED
+ALL THREE DETACHED AT 11:57Z AND PROVED EACH FROM ITS
+OWN FILES BEFORE ANY TIP, CLOSING OR HALF-TIME FELL IN
+THE GAP: plain summary: boot Dec 6 11:54:24Z; no arm
+process survived. Backstop cycle 11:55:53Z read all
+three 'ok' (CLV age 906s vs 1080s threshold, in-window
+381s vs 780s, trail 76s vs 600s — all pre-boot signals).
+This run restarted all three at 11:57Z as session
+leaders (CLV pid 2326, in-window pid 2327, trail writer
+pid 2328) and proved each from its own files: live
+trail 2,666 -> 2,697 rows at 11:57:38Z (2,728 by
+12:01Z); lineup exit 0 11:58:21Z (18 rows, correct
+pre-sheet refusals); halftime exit 0 11:58:57Z (S54-02
+at 40', S54-03 at 27' — correctly not at half-time);
+CLV watcher exit 0 11:59:45Z. Backstop dry run
+12:00:35Z: all arms ok, 0 restarts. GAP NAMED: ~3 min
+of live trail (11:54:37-11:57:38Z) — no tip, closing
+or half-time fell inside it (next tips 13:00Z; the two
+in-play games were mid-first-half), so no grading
+input lost. The ghost t60 pass landed at 11:54:09Z
+(3 fixtures, 2 priced) seconds before the boot. The
+backstop's live death-to-restart proof from run 115
+stands — this restart pre-empts nothing owed; the
+boot-aware signal fix (item 139b) remains the wave
+loop's to author. Self-check PASS 7/7 at 06:01
+Calgary; ledger byte-identical (744 rows,
+bfd0a727...); fresh stays 136. Full record: section
+8 item 140.
+Prior stamp: 2026-12-06 (improvement loop run 115 —
 THE SLIP-54 BACKSTOP'S FIRST LIVE DEATH-TO-RESTART
 PROOF LANDED: ALL THREE ARMS DIED SILENTLY IN THEIR
 SLEEP WITH NO REBOOT AND THE BACKSTOP — NOT THE
@@ -15051,6 +15083,65 @@ Kind of act (section 5
      grading tonight after the 02:00Z last tip
      (136 -> 175) still outranks all builds; Wave 3
      item 3 (results-card sequencing) follows it.
+     140. 2026-12-06 (improvement loop run 116 — A
+     REBOOT AT 11:54:24Z KILLED ALL THREE SLIP-54
+     CAPTURE ARMS; THE BACKSTOP'S FIRST POST-BOOT
+     CYCLE JUDGED THEM OK ON PRE-BOOT SIGNALS FOR
+     THE FIFTH TIME; ALL THREE RESTARTED BY THE
+     OVERSEER AT 11:57Z AND PROVEN FROM THEIR OWN
+     FILES). Plain summary: system boot Dec 6
+     11:54:24Z killed the CLV arm (last watcher exit
+     0 11:40:48Z), the in-window arm (last halftime
+     exit 0 11:49:33Z) and the live-trail writer
+     (last row 11:54:37Z, 2,666 rows) — no arm
+     process survived the boot. The backstop's
+     11:55:53Z cycle judged all three 'ok' on
+     pre-boot file ages (CLV 906s against its 1080s
+     threshold, in-window 381s vs 780s, trail 76s vs
+     600s) — the boot-blind first-cycle defect named
+     in items 138/139, fifth take. This run
+     restarted all three detached at 11:57Z (setsid,
+     absolute paths, session leaders: CLV pid 2326,
+     in-window pid 2327, trail writer pid 2328) and
+     proved each from its own files: live trail
+     2,666 -> 2,697 rows at 11:57:38Z and 2,728 by
+     12:01Z, writing on its 2-minute cycle; lineup
+     exit 0 11:58:21Z (18 new rows, correct pre-sheet
+     refusals); halftime exit 0 11:58:57Z with
+     correct refusals (S54-02 Heerenveen v Cambuur
+     at 40', S54-03 Genoa v Torino at 27' — neither
+     at half-time yet; the rest pre-game); CLV
+     watcher exit 0 11:59:45Z. Backstop dry run
+     12:00:35Z: all three arms ok, 0 restarts.
+     GAP NAMED: ~3 minutes of live trail
+     (11:54:37-11:57:38Z) — no tip, closing price or
+     half-time fell inside it (the in-play games
+     were mid-first-half; next tips 13:00Z), so no
+     grading input was lost. Ghost: the backstop's
+     11:55Z runner cycle was in flight through the
+     restart; the t60 pass had landed at 11:54:09Z
+     (3 fixtures, 2 priced) seconds before the boot;
+     census 2 passes x 87, 5 passes x 3. MEASURED:
+     before — all three arms dead, backstop blind to
+     the boot for up to ~18 minutes; after — all
+     three proven cycling within ~3-5 minutes of the
+     boot, death-to-restart ~3 min (overseer), inside
+     the backstop's own 20-minute measure. The run
+     115 backstop live proof stands, so this
+     overseer restart pre-empts nothing owed; the
+     boot-aware signal fix (compare last-signal
+     against boot time) remains open for the wave
+     loop as a shape-level build, NOT an instance
+     patch. No strategy numbers changed; ledger
+     byte-identical (744 rows, bfd0a727...), fresh
+     stays 136, FORWARD-1 challenger +1.29% vs the
+     +13.32% second-double line; self-check PASS
+     7/7 at 06:01 Calgary; site fresh (status 05:58
+     Calgary, hero slip 54, proven_leader present).
+     Slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175) still outranks all builds;
+     Wave 3 item 3 (results-card sequencing) follows
+     it.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
