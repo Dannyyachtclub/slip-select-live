@@ -5,7 +5,29 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 125 —
+Last updated: 2026-12-06 (improvement loop run 126 —
+ITEM 153: REBOOT AT 21:51Z HEALED BY THE BACKSTOP
+ALONE IN ~2 MINUTES; TWO NEW SLIP-54 FINALS BANKED
+(25 FINALS NOW ON FILE)): plain summary: no new
+graded games (ledger byte-identical, 744 rows,
+bfd0a727...; fresh stays 136; slip 54 in play, last
+tip 02:00Z), so the proving board was not re-run.
+The machine rebooted at 21:51:18Z and the backstop's
+first post-boot cycle (21:53:31Z) judged all three
+arms stale-boot and restarted all three itself, no
+overseer hand — a further live proof of the item
+141/142 judge; each arm proven from its own files
+(CLV exit 0 21:53:40Z, in-window exits 0 21:53:32/
+38Z, live trail 7,398 rows writing). Two new trail
+finals banked into tonight's grading prep: S54-24
+AC Milan 1-0 Parma (fav), S54-25 Marseille 1-0 Nice
+(fav) — prep now 25 finals (3 two-source banked +
+22 trail-recorded), 14 pending. Self-check PASS
+(ok:true, 15:58 Calgary). Site fresh 15:43 Calgary,
+hero slip 54, proven_leader present. The item-146
+halt stands unchanged. Full record: section 8
+item 153.
+Prior stamp: 2026-12-06 (improvement loop run 125 —
 ITEM 152: THREE NEW SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (23 FINALS NOW ON FILE);
 CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
@@ -16238,6 +16260,65 @@ Kind of act (section 5
      verified: true 390px phone layout (no
      layout engine) — the owner's eyeball after
      a full close/reopen is the test, as before.
+
+     153. 2026-12-06 (improvement loop run 126 —
+     REBOOT AT 21:51:18Z HEALED BY THE BACKSTOP ALONE
+     IN ~2 MINUTES; TWO NEW SLIP-54 FINALS BANKED INTO
+     TONIGHT'S GRADING PREP, 25 FINALS NOW ON FILE).
+     Plain summary: the backstop restarted all three
+     capture arms itself after the reboot, and two
+     more slip-54 finals are banked for tonight's
+     grading. Ledger byte-identical (744 rows,
+     bfd0a727...); fresh stays 136; proving board not
+     re-run (no new graded games; slip 54 in play,
+     last tip 2026-12-07T02:00Z, grading tonight
+     136 -> 175). Boot 2026-12-06T21:51:18Z (from
+     /proc/stat btime). Backstop cycle 21:53:31Z:
+     all three arms STALE (stale-boot) — CLV last
+     signal 21:39:56Z, in-window 21:45:32Z, live
+     trail 21:51:09Z, all predating the boot with no
+     process running — RESTARTED all three (detached,
+     setsid, absolute paths), restarts_this_cycle 3.
+     Proven from own files: CLV watcher exit 0
+     21:53:40Z (6 captured — S54-29/31/32/33/34/39 —
+     7 kept); in-window lineup exit 0 21:53:32Z and
+     halftime exit 0 21:53:38Z with correct pre-game
+     refusals for the evening slate; live trail
+     7,398 rows, last row 21:55:41Z and writing
+     (7,398+ by audit; writer pid alive). GAP NAMED:
+     live trail ~2m23s (21:51:09-21:53:32Z) — no tip
+     fell inside it (next tips 22:00Z, after the
+     restart), and the backstop's ghost runner shot
+     the t5 pass for those 22:00Z fixtures at
+     21:51:38Z during the gap (census 6 passes x 72),
+     so no closing/t5 grading input was lost. Two
+     new trail finals banked into
+     hidden_files/slip54_results_prep.json as
+     trail-recorded (source 1 only; second source
+     owed at grading): S54-24 AC Milan 1-0 Parma
+     (FT read 21:40:40Z, winner fav — favourite home
+     AC Milan), S54-25 Marseille 1-0 Nice (FT read
+     21:42:48Z, winner fav — favourite home
+     Marseille). Prep now carries 25 finals (3
+     two-source banked + 22 trail-recorded), 14
+     pending: S54-26..S54-39, the evening basketball/
+     hockey slate in play or scheduled through the
+     02:00Z last tip; the six hockey games are not
+     trail-tracked and come from the NHL route at
+     grading. Self-check PASS (ok:true, 15:58
+     Calgary, fresh 136). Site fresh 15:43 Calgary
+     (status.json generated 2026-12-06T15:43:47-06:00),
+     hero slip 54, proven_leader present. The
+     item-146 wave-loop halt stands unchanged:
+     totals gate resolution is still tonight's
+     grading record. NEXT: slip-54 grading tonight
+     after the 02:00Z last tip (136 -> 175): proving
+     harness, items 144/145's pre-registrations
+     (FORWARD-1 hockey / ex-hockey read;
+     draw-consensus-4 kill-line judgment; totals
+     absence named as no-input in the grading
+     record, re-judging the item-146 halt); then
+     Wave 3 item 3.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
