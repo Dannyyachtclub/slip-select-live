@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look7-2026-12-03">
+<meta name="slip-makeover" content="look9-2026-12-06">
 <title>Slip Select — Live Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
@@ -62,7 +62,29 @@
      Leaders gains the head-to-head panel: each strategy beside
      its exact opposite (the shadow twins) when that board lands.
      Same data, same numbers — reorganized, not rewritten.
-     Build stamp: LOOK-8. -->
+     Build stamp: LOOK-8.
+     LOOK-9 "THE FACE-LIFT" (2026-12-06): designed from the
+     phone user's seat — a few glances a day, first screen
+     answers "am I winning, what's on, who's actually good".
+     The top bar is now the slim sticky header (brand, the
+     wallet figure, the proven-games count); Home opens with
+     Today's bets, then the Grand Pick, the proven leader,
+     the specialists, then the day's full game list. Leader
+     tickets carry a plain standing badge — WINNING / LOSING /
+     LEVEL live, WON / LOST / LEVEL final — worked out from
+     the ticket's own pick against the live score, shown only
+     when the pick names a side exactly. On Leaders, the
+     boards-by-category chips move to the TOP of the tab,
+     above the race (they were buried under it and the owner
+     read the tab as unchanged). Owner order the same day:
+     the market-weather clutter comes off the main views —
+     no weather badge in the header or on Home, and the
+     per-game weather chip strip no longer renders on the
+     Proving tab. weatherBadgeHTML() and weatherLatelyHTML()
+     stay in the file with their data untouched; they are
+     simply not called by the face-lifted views. Bigger type,
+     bigger tap targets, more air. Same data, same numbers.
+     Build stamp: LOOK-9. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -858,6 +880,48 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 .spot-backer .sb-name{font-weight:800}
 .spot-backer .sb-line{font-size:.92rem;margin-top:1px}
 .spot-backer .sb-warn{color:var(--gold-hi);font-weight:700;font-size:.85rem;margin-top:2px}
+
+/* ================= LOOK-9 "THE FACE-LIFT" (2026-12-06) =================
+   The phone-first pass: the top bar becomes the slim sticky
+   header (brand, wallet, proven-games count ride in .hdr-figs),
+   the cockpit strip keeps its content but scrolls away under it,
+   cards get more air and rounder corners, every tap target is
+   at least ~48px, nav labels are full-size, and the ticket
+   standing badge (.standbadge) carries the win/loss colour.
+   Dark cockpit identity kept — cleaner and airier, not new. */
+.topbar{position:sticky;top:0;z-index:80;padding:10px 14px 9px}
+#cockpit{position:static}
+.hdr-figs{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
+.hdr-wallet{font-size:1.02rem;font-weight:900;line-height:1.25}
+.hdr-fresh{font-size:.875rem;font-weight:700;color:var(--mut);line-height:1.3}
+.hdr-figs .updated{margin-left:0;font-size:.8rem;line-height:1.3}
+.brand-sub{font-size:.8rem}
+.card{border-radius:20px;padding:22px;margin-bottom:16px}
+.ticket{border-radius:20px;padding:20px}
+.bbt-ticket{border-radius:20px;padding:20px 20px 0}
+.bbt-stub{margin:14px -20px 0;padding:13px 20px 15px}
+h2.sec{margin:34px 0 6px}
+.sec-sub{font-size:1rem;margin-bottom:16px}
+.navbtn{font-size:.875rem;min-height:60px;padding:9px 2px 8px;gap:4px}
+.navbtn svg{width:26px;height:26px}
+.catchip{min-height:48px;padding:10px 16px;font-size:.95rem}
+.secbtn{min-height:56px}
+.ck-row{font-size:.9rem}
+.ck-clock{font-size:.85rem}
+.ck-stamp{font-size:.75rem}
+.pchip{font-size:.875rem;padding:6px 11px}
+.pchip b{font-size:.92rem}
+.pchip span{font-size:.8rem}
+.sportchip{font-size:.78rem;padding:4px 11px}
+.spot-flag{font-size:.8rem}
+.spot-card{border-radius:20px;padding:20px}
+.tabpane[data-pane="overview"] .bbt-pick{font-size:1.95rem}
+.tk-first .bbt-teams{font-size:1.18rem}
+.tk-first .bbt-pick{font-size:1.95rem}
+.standbadge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.85rem;font-weight:900;letter-spacing:.05em;vertical-align:2px}
+.standbadge.win{background:rgba(61,220,151,.18);color:var(--pos);border:1px solid rgba(61,220,151,.6)}
+.standbadge.lose{background:rgba(255,107,122,.16);color:#ff9aa6;border:1px solid rgba(255,107,122,.55)}
+.standbadge.level{background:rgba(255,180,84,.16);color:var(--amb);border:1px solid rgba(255,180,84,.55)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -869,7 +933,7 @@ h3{font-family:var(--cond);letter-spacing:.03em}
   <img class="brand-emblem" src="art/emblem.png" alt="" aria-hidden="true">
   <div><div class="brand-name">SLIP <em>SELECT</em></div><div class="brand-sub">Live Desk — plain numbers, updated every minute</div></div>
   <span class="dot" id="dot"></span>
-  <div class="updated" id="updated">Loading…</div>
+  <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
 <div class="wrap">
@@ -884,7 +948,7 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><img class="emblem-foot" src="art/emblem.png" alt="" aria-hidden="true"><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.</footer>
+  <footer><img class="emblem-foot" src="art/emblem.png" alt="" aria-hidden="true"><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:10px">LOOK-9 · The Face-Lift · Dec 6</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -1017,7 +1081,7 @@ function ourPricesHTML(PB){
 function provingHTML(){
   const PB_LIVE=(typeof S!=="undefined" && S && S.proving && S.proving.candidates && S.proving.candidates.length)?true:false;
   const PB=PB_LIVE?S.proving:PROVING;
-  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+weatherLatelyHTML(PB)+provingRaceHTML(PB)+verdictRaceHTML(PB);
+  let h='<h2 class="sec">Proving — strategies earning their place</h2><p class="sec-sub">Every idea here is frozen (its rules can\u2019t change) and judged only on new games it had never seen — that\u2019s its <strong>real score</strong>. Practice results never count here. An idea is <strong>retired</strong> if it is still losing after 60 priced games, and becomes the <strong>top contender</strong> if it leads after 100+ priced games.</p>'+provingRaceHTML(PB)+verdictRaceHTML(PB);
   /* Round-5 #2: the false-leaders line — with this many ideas
      testing at once, some leaders are just lucky. Plain words,
      straight from the board's own count. */
@@ -4585,7 +4649,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-9 · The Face-Lift · Dec 6</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -4720,7 +4784,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-8 \u00b7 THE COCKPIT \u00b7 DEC 4 \u00b7 SPECIALIST SPOTLIGHT DEC 5</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-9 \u00b7 THE FACE-LIFT \u00b7 DEC 6</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -4817,6 +4881,33 @@ function ckTicketsHTML(){
   if(picks.length>top.length) h+='<p class="sec-sub">Plus '+num(picks.length-top.length)+' more leader picks on this slip — every leader with its own picks is on the Today tab.</p>';
   return h;
 }
+/* LOOK-9: the standing badge on a leader ticket — WINNING,
+   LOSING or LEVEL while the game is live; WON, LOST or LEVEL
+   once it is final. Worked out from the ticket's own pick
+   against the game's live score. The pick must name the home
+   team, the away team or the draw exactly; anything else
+   (score totals, handicaps, combined labels) gets no badge —
+   a standing is never guessed. */
+function ckStandBadge(pk,g){
+  if(!g||!g.live||typeof g.live.home_score!=="number") return "";
+  const fin=g.live.state==="final";
+  if(!fin&&g.live.state!=="in") return "";
+  const det=g.detail||{};
+  const lab=String((pk&&pk.label)||"");
+  const hs=g.live.home_score, as=g.live.away_score;
+  let word=null, clsB="level";
+  if(lab==="Draw"){
+    if(hs===as){ word=fin?"WON":"WINNING"; clsB="win"; }
+    else { word=fin?"LOST":"LOSING"; clsB="lose"; }
+  }else if((det.home&&lab===det.home)||(det.away&&lab===det.away)){
+    const mine=(lab===det.home)?hs:as, opp=(lab===det.home)?as:hs;
+    if(mine>opp){ word=fin?"WON":"WINNING"; clsB="win"; }
+    else if(mine<opp){ word=fin?"LOST":"LOSING"; clsB="lose"; }
+    else { word="LEVEL"; clsB="level"; }
+  }
+  if(!word) return "";
+  return '<span class="standbadge '+clsB+'">'+word+'</span> ';
+}
 function ckTicketHTML(pk,i,byId,gamesById){
   const conf=(pk.tier===3)?{w:"High",bars:3}:((pk.tier===2)?{w:"Medium",bars:2}:{w:"Speculative",bars:1});
   let bars='<span class="conf" aria-hidden="true">';
@@ -4824,6 +4915,7 @@ function ckTicketHTML(pk,i,byId,gamesById){
   bars+='</span>';
   const g=gamesById[pk.game_id];
   const isLive=!!(g&&g.live&&g.live.state==="in"&&typeof g.live.home_score==="number");
+  const isFin=!!(g&&g.live&&g.live.state==="final"&&typeof g.live.home_score==="number");
   const chips=pk.pickers.map(function(id){
     const st=byId[id]||{};
     const line=(typeof st.roi_pct==="number")?(((st.roi_pct>0?"+":"")+st.roi_pct.toFixed(2)+"% \u00b7 "+roiNote(st.roi_pct))):"";
@@ -4838,7 +4930,8 @@ function ckTicketHTML(pk,i,byId,gamesById){
     +' <span class="bod-when">'+(pk.tip_at?('Tips '+esc(ccTime(pk.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
     +(pk.fixture?'<div class="bbt-teams">'+esc(pk.fixture)+'</div>':"")
     +'<div class="bbt-pick">'+esc(pk.label||"")+' <span class="num">@ '+num(pk.price)+'</span></div>'
-    +(isLive?('<div style="margin-top:4px"><span class="livedot2"></span> <b>Live now</b>'+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
+    +(isLive?('<div style="margin-top:4px"><span class="livedot2"></span> <b>Live now</b> '+ckStandBadge(pk,g)+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
+    +(isFin?('<div style="margin-top:4px"><b>Final</b> '+ckStandBadge(pk,g)+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
     +'<div class="bod-conf"><span class="bod-confw">Confidence: '+conf.w+'</span> '+bars+'</div>'
     +'<div class="picker-chips">'+chips+'</div>'
     +'<div class="mut" style="font-size:.82rem;margin-top:6px">Why: '+esc(why)+'.</div>'
@@ -4978,6 +5071,13 @@ function duelHTML(t){
 /* ---------- render ---------- */
 function render(){
   document.getElementById("updated").textContent="Updated "+when(S.generated_at);
+  /* LOOK-9: the sticky header carries the two glance numbers —
+     the wallet (the same settled figure the wallet card shows)
+     and the proven-games count, straight from the same feed. */
+  const hwEl=document.getElementById("hdr-wallet");
+  if(hwEl) hwEl.textContent="Wallet "+usd(walletOf((S.bankroll||{}).settled_pnl_m));
+  const hfEl=document.getElementById("hdr-fresh");
+  if(hfEl){ const fr=(S.proving||{}).fresh_games_available; hfEl.textContent=(typeof fr==="number")?(num(fr)+" of 1,000 proven games"):""; }
   const ckEl=document.getElementById("cockpit");
   if(ckEl) ckEl.innerHTML=ckStripHTML();
   /* LOOK-5: the kings banner no longer leads the page. The banner
@@ -4997,8 +5097,8 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
-      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+catBoardsHTML()+twinsHTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+provenLeaderHTML()+spotlightHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
@@ -5009,8 +5109,8 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
-      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+catBoardsHTML()+twinsHTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+provenLeaderHTML()+spotlightHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
