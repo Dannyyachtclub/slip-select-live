@@ -5,7 +5,40 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (wave loop — HALT
+Last updated: 2026-12-06 (improvement loop run 121 —
+ITEM 147: SLIP-54'S THREE GRADING-RISK FINALS BANKED
+TWO-SOURCE AHEAD OF TONIGHT'S GRADING): plain
+summary: no new graded games (ledger byte-identical,
+744 rows, bfd0a727...; fresh stays 136; slip 54 in
+play, last tip 02:00Z), so the proving board was not
+re-run. The run banked the finals tonight's grading
+cannot get from the live trail: S54-01 Erzurum BB
+2-2 Kocaelispor (draw) and S54-05 Genclerbirligi
+0-0 Eyupspor (draw) have ZERO trail rows — the
+in-window arm logs both NOT_CAPTURED every cycle
+(no ESPN path for Super Lig) — and both are now
+verified from independent web sources (Sportradar
++ thestatsapi/elbotola/lineupstoday). S54-02's
+trail final read 'Abandoned' with a 0-1 (74') ->
+2-1 jump: resolved, not corrupt — the Frisian
+derby was twice stopped for fireworks (ESPN's
+detail label), Heerenveen scored 79' and 82', and
+Sportradar + livescore confirm FT 2-1 (winner fav).
+Prep file hidden_files/slip54_results_prep.json
+carries these three two-source banked plus the
+eight other trail finals as trail-recorded (second
+source still owed at grading); S54-01 was the
+graduates-first chosen bet (Kocaelispor @ 2.85) —
+the draw means that pick does not win, recorded as
+prep only. Intake re-validated this run:
+intake_slip54.py --validate PASS (39 rows reproduce
+the locked picks; ledger untouched). Capture arms
+all ok at 16:53Z (backstop, 0 restarts); site fresh
+10:43 Calgary, proven_leader present. The item-146
+halt stands unchanged: totals gate resolution is
+still tonight's grading record. Full record:
+section 8 item 147.
+Prior stamp: 2026-12-06 (wave loop — HALT
 RECORDED (ITEM 146): the totals_freeze_gate FAIL on
 slip 54 (item 144) still stands on the record — item
 145 wired the freeze into future locks but slip 54
@@ -15776,6 +15809,83 @@ Kind of act (section 5
      (FORWARD-1 hockey / ex-hockey read; totals
      absence named), then the halt is re-judged
      and, if resolved, Wave 3 item 3 dispatches.
+
+     147. 2026-12-06 (improvement loop run 121 —
+     SLIP-54'S THREE GRADING-RISK FINALS BANKED
+     TWO-SOURCE AHEAD OF TONIGHT'S GRADING; INTAKE
+     RE-VALIDATED). PROVING BOARD FIRST: no new
+     graded games — ledger byte-identical (744
+     rows, sha256 bfd0a727...), fresh stays 136,
+     proving board of 00:22 Calgary stands
+     (FORWARD-1 challenger 63-73, +1.29% vs the
+     +13.32% second-double line); slip 54 in play
+     (last tip 2026-12-07T02:00Z), so no harness
+     re-run and no kill/challenger change.
+     SUGGESTION CHOSEN: with the totals gate's
+     resolution time-gated to tonight's grading
+     (item 146) and Wave 3 item 3 likewise, the
+     highest-leverage act available was de-risking
+     that grading — the run-107/run-109 pattern of
+     banking grading inputs while they are fresh.
+     FINDINGS: (1) S54-01 Erzurum BB v Kocaelispor
+     and S54-05 Genclerbirligi v Eyupspor have ZERO
+     rows in live_slip54_2026-12-06.jsonl — the
+     in-window arm has logged both NOT_CAPTURED on
+     every cycle since lock ('no ESPN path mapped
+     for league Super Lig'), so tonight's grading
+     cannot source them from the trail (the slip-53
+     hockey/NHL-route shape). (2) S54-02's trail
+     final row reads detail 'Abandoned', home 2 -
+     away 1, after a 74' in-play read of 0-1 — a
+     score jump that, taken alone, would fail a
+     two-source grading check. EXECUTED: all three
+     finals verified from independent web sources
+     and banked in hidden_files/
+     slip54_results_prep.json (slip-53 prep shape):
+     S54-01 = 2-2 DRAW (Sportradar final 2-2,
+     periods 0-0/2-2; thestatsapi Super Lig results
+     2-2; elbotola 2-2 FT; goals Aye 53', Tozlu 79'
+     pen, Gerxhaliu 83', Altunbas 90+2'); S54-05 =
+     0-0 DRAW (Sportradar final 0-0; elbotola 0-0;
+     lineupstoday finished 0-0); S54-02 = 2-1 FAV
+     (trail final 2-1 AGREES with Sportradar winner
+     2-1, periods 0-0/2-1, and the livescore report:
+     the derby was twice disrupted by fireworks —
+     the source of ESPN's 'Abandoned' detail — and
+     Heerenveen scored at 79' (Vente) and 82'
+     (Rivera) after the trail's last in-play read at
+     74', so the score stands and only the detail
+     label is anomalous). The prep file also carries
+     the eight other trail finals (S54-03 2-2 draw,
+     S54-04 2-0 fav, S54-06 4-0 fav, S54-07 2-2
+     draw, S54-08 0-1 dog, S54-09 2-2 draw, S54-10
+     1-2 fav, S54-11 0-1 fav) as TRAIL-RECORDED —
+     source 1 only, second source still owed at
+     grading, not marked banked. CHOSEN-BET NOTE:
+     S54-01 was the graduates-first chosen bet
+     (Kocaelispor @ 2.85, INVERSE-VANGUARD); the
+     2-2 draw means that pick does not win —
+     recorded as prep only, the desk line is graded
+     tonight with the full slip. INTAKE READINESS:
+     intake_slip54.py --validate re-run this run —
+     PASS (39 rows reproduce the locked picks
+     through the harness read path, ledger
+     untouched), so tonight's --append path is
+     proven before the last tip. LIVE STATE:
+     backstop status 16:53:31Z all three arms ok,
+     proc_alive true, 0 restarts; ghost ok; site
+     fresh (status.json 10:43 Calgary, hero slip
+     54, proven_leader present); self-check ok:true
+     (07:01 Calgary). No strategy numbers changed;
+     nothing published by this run. The item-146
+     wave-loop halt stands unchanged. NEXT:
+     slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175) using this prep for S54-01 /
+     02 / 05, with items 144/145's pre-registrations
+     (FORWARD-1 hockey / ex-hockey read; totals
+     absence named as no-input in the grading
+     record, re-judging the gate); then Wave 3
+     item 3.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
