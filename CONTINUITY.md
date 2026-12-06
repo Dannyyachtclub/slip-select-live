@@ -13923,6 +13923,90 @@ Kind of act (section 5
      read, 23 of 24 sides confirmed); (d) phone-width
      layout check still owed.
 
+126. **WAVE LOOP — BACKSTOP'S RESTART PATH FIRED LIVE
+     FOR THE FIRST TIME AND ALL THREE ARMS ARE BACK,
+     PROVEN (2026-12-05, ~8:13-8:22 PM Calgary).**
+     Plain summary: the three capture arms the overseer
+     restarted after the tenth reboot all died again
+     after one pass, and this time the capture backstop
+     itself caught each one and restarted it — all three
+     restarts are alive and proven from their own files,
+     with every death-to-restart gap inside the
+     20-minute target, so Wave 1 item 1's gap is proven
+     live at last. (1) THE SECOND DEATH: run 106
+     restarted all three arms detached at 01:58:46Z
+     (pids 3095/3096/3099). Each ran exactly one pass —
+     CLV watcher exit 0 at 01:58:49Z, in-window halftime
+     exit 0 at 01:58:54Z, trail last row 02:04:54Z — and
+     then every one of the three loop processes was gone
+     (no CLV/in-window/trail process in the 02:13:58Z
+     process list; no second pass in either arm log).
+     The pattern is the same for all three, so it is a
+     property of how run 106's exec-launched restarts
+     were detached, not of any one arm — most likely the
+     loops died with run 106's session (mechanism not
+     proven; recorded as the observed pattern). The
+     backstop's own cron-launched restarts survive: all
+     three are still running. (2) THE BACKSTOP FIRING,
+     ARM BY ARM: 02:13:28Z cycle — in-window STALE (last
+     signal 14.6 min, threshold 13), RESTARTED; first
+     pass exit 0 at 02:13:35Z with correct refusals (21
+     halftime rows held, 7 correctly refused). 02:18:28Z
+     cycle — CLV STALE (19.7 min, threshold 18),
+     RESTARTED, first pass exit 0 at 02:18:29Z (8 games,
+     1 captured, 7 kept, 1 receipt); live-trail STALE
+     (last row 13.6 min, threshold 10), RESTARTED, first
+     new rows 02:20:30Z (S53-36 Detroit, 3rd Q 2:01;
+     file 4,976 -> 4,980 rows). At 02:21:48Z all three
+     backstop-restarted processes are alive (pids
+     5716/6438/6448). (3) THE GAPS, JUDGED HONESTLY:
+     last-signal to restart — in-window 14.6 min, CLV
+     19.7 min, live-trail 13.6 min — all inside the
+     under-20-minute target, so Wave 1 item 1's
+     death-to-restart measure is now PROVEN LIVE, and
+     its owed verification (a) is CLOSED. CLV's 19.7 min
+     sits at the edge of the target, exactly as item 1's
+     own calibration warned (CLV's 15-min sleep bounds
+     its worst case at ~18-23 min); judge the number as
+     edge-passing, not comfortable. The trail gap
+     (02:04:54-02:20:30Z, ~15.6 min of missing rows)
+     held no tip and no closing price — S53-38 tips
+     03:00Z, ghost 03:00Z closing pass due in the
+     [02:40,03:00Z] window. No grading input lost on
+     any arm. (4) WHAT THIS CHANGES: item 124's staged
+     test is now superseded by a real one — the
+     backstop's restart path is no longer
+     never-fired-live. The overseer-restart death
+     pattern is a named defect for the overseer loop
+     (its restarts do not survive its own session) and a
+     Wave 3 candidate, alongside the backstop-test
+     redesign it replaces. The blind window measured in
+     item 125 (~10-18 min of false-ok after a reboot)
+     stands. (5) WAVE 2 STATE: still incomplete on item
+     3 only (slip-54 live-trail fetch timeout), still
+     time-gated to the slip-54 assembly after slip-53
+     grading; slip 53 games in play until ~03:00Z,
+     grading not due. No halt stands — ledger
+     byte-identical (705 lines / 704 rows, 68a51d65...),
+     proving board unchanged (generated
+     2026-12-04T23:59:25-06:00, fresh 96), no NEW king
+     bust (Quantum/Selector/Vanguard busts are Dec 4),
+     draw-consensus-4 still 34 priced (6-28), below the
+     60-game kill line; tenth boot 01:50:43Z still
+     current, no eleventh; size governor armed (last run
+     01:56:43Z, action none, 37 loose, folder 28.26 MB);
+     site fresh via bridge (status.json generated
+     20:13:46 Calgary). No build in flight; a lane is
+     free but the tranche is time-gated, not
+     lane-blocked. Named next acts: (a) Tranche 2 (item
+     3) at the slip-54 assembly after tonight's slip-53
+     grading, scored against the item-4 pre-registration;
+     (b) overseer-restart survival fix (Wave 3
+     candidate); (c) ghost 03:00Z closing pass due
+     [02:40,03:00Z]; remove the slip-arm-backstop-slip53
+     job at slip-53 grading; (d) phone-width layout
+     check still owed.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
