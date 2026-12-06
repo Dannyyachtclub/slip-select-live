@@ -5,7 +5,44 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 123 —
+Last updated: 2026-12-06 (improvement loop run 124 —
+ITEM 151: A REBOOT AT 19:50:37Z WAS HEALED BY THE
+BACKSTOP ALONE AGAIN, AND FOUR NEW SLIP-54 FINALS
+ARE BANKED INTO TONIGHT'S GRADING PREP (20 FINALS
+NOW ON FILE)): plain summary: no new graded games
+(ledger byte-identical, 744 rows, bfd0a727...; fresh
+stays 136; slip 54 in play, last tip 02:00Z), so the
+proving board was not re-run. The machine rebooted
+at 19:50:37Z; the backstop's first post-boot cycle
+(19:53:32Z) judged CLV + in-window stale-boot and
+live-trail stale-noproc and restarted all three
+itself, no overseer hand — a further live proof of
+the item 141/142 boot-aware judge. Arms proven from
+their own files: CLV watcher exit 0 19:54:12Z (32
+captured / 1 missed — S54-01's terminal MISSED,
+kept); halftime exit 0 19:53:38Z; live trail 6,840
+rows and writing (last row 19:55:46Z). Trail gap
+~2m46s (19:50:46-19:53:32Z); no tip, closing or
+half-time fell inside it (the 20:00Z closings were
+shot by the ghost at 19:45:39Z pre-boot, its t5 at
+19:51:11Z during the gap). Four new trail finals
+banked as trail-recorded into
+hidden_files/slip54_results_prep.json: S54-17 Ohio
+State 65-66 Maryland (dog), S54-18 South Carolina
+64-57 UT Martin (fav), S54-19 Getafe 0-3 Valencia
+(dog), S54-23 Northeastern 77-72 Princeton (dog) —
+prep now 20 finals (3 two-source banked + 17
+trail-recorded; second source still owed at grading
+for the 17), 19 pending. Prep-only chosen-bet note:
+S54-19 Valencia @ 3.0 was a graduates-first chosen
+bet (FORWARD-1's strongest ranked fire) and the
+0-3 away win means that pick wins; the desk line is
+graded tonight with the full slip. Self-check PASS
+(ok:true, 13:58 Calgary). Site fresh 13:43 Calgary,
+hero slip 54, proven_leader present. The item-146
+halt stands unchanged. Full record: section 8
+item 151.
+Prior stamp: 2026-12-06 (improvement loop run 123 —
 ITEM 149: FOUR NEW SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (16 FINALS NOW ON FILE);
 CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
@@ -16064,6 +16101,62 @@ Kind of act (section 5
      no layout engine) — joins the standing owed
      phone-width render check. The item-146 halt is
      untouched; grading tonight remains next.
+
+     151. 2026-12-06 (improvement loop run 124 —
+     REBOOT AT 19:50:37Z HEALED BY THE BACKSTOP
+     ALONE; FOUR NEW SLIP-54 FINALS BANKED, 20
+     FINALS NOW ON FILE FOR TONIGHT'S GRADING).
+     Ledger byte-identical (744 rows, bfd0a727...);
+     fresh stays 136; proving board not re-run (no
+     new graded games; slip 54 in play, last tip
+     2026-12-07T02:00Z, grading tonight 136 -> 175).
+     Boot 19:50:37Z killed all three capture arms;
+     the backstop's first post-boot cycle
+     (19:53:32Z) judged CLV + in-window stale-boot
+     and live-trail stale-noproc and restarted all
+     three detached itself — no overseer hand, a
+     further live proof of the item 141/142
+     boot-aware judge (prior proofs runs 118/122).
+     Arms proven from their own files: CLV watcher
+     exit 0 19:54:12Z (32 captured / 1 missed —
+     S54-01's terminal MISSED, kept verbatim);
+     halftime exit 0 19:53:38Z with correct pre-game
+     refusals; live-trail writer running, 6,840
+     rows, last row 19:55:46Z. GAP NAMED: ~2m46s of
+     live trail (19:50:46-19:53:32Z) — no tip,
+     closing or half-time fell inside it (the
+     20:00Z closings were shot by the ghost runner
+     at 19:45:39Z pre-boot and its t5 pass ran at
+     19:51:11Z during the gap), so no grading input
+     lost. Four new trail finals banked into
+     hidden_files/slip54_results_prep.json as
+     trail-recorded (source 1 only; second source
+     owed at grading): S54-17 Ohio State 65-66
+     Maryland (FT 19:11:16Z, winner dog), S54-18
+     South Carolina 64-57 UT Martin (FT 19:02:22Z,
+     fav), S54-19 Getafe 0-3 Valencia (FT read
+     19:26:39Z, dog), S54-23 Northeastern 77-72
+     Princeton (FT 19:55:46Z, dog). Prep now
+     carries 20 finals (3 two-source banked + 17
+     trail-recorded), 19 pending. PREP-ONLY
+     chosen-bet note: S54-19 Valencia @ 3.0 was a
+     graduates-first chosen bet (FORWARD-1's
+     strongest ranked fire, item 133); the 0-3
+     away win means that pick wins — recorded as
+     prep only, the desk line is graded tonight
+     with the full slip. Self-check PASS (ok:true,
+     13:58 Calgary, fresh 136). Site fresh 13:43
+     Calgary, hero slip 54, proven_leader present.
+     The item-146 wave-loop halt stands unchanged:
+     totals gate resolution is still tonight's
+     grading record. NEXT: slip-54 grading tonight
+     after the 02:00Z last tip (136 -> 175):
+     proving harness, items 144/145's
+     pre-registrations (FORWARD-1 hockey /
+     ex-hockey read; draw-consensus-4 kill-line
+     judgment; totals absence named as no-input in
+     the grading record, re-judging the item-146
+     halt); then Wave 3 item 3.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
