@@ -5,28 +5,26 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 126 —
-ITEM 153: REBOOT AT 21:51Z HEALED BY THE BACKSTOP
-ALONE IN ~2 MINUTES; TWO NEW SLIP-54 FINALS BANKED
-(25 FINALS NOW ON FILE)): plain summary: no new
-graded games (ledger byte-identical, 744 rows,
+Last updated: 2026-12-06 (improvement loop run 127 —
+ITEM 154: TWO NEW SLIP-54 FINALS BANKED INTO
+TONIGHT'S GRADING PREP (27 FINALS NOW ON FILE);
+CAPTURE ARMS ALL OK, NO NEW REBOOT): plain summary:
+no new graded games (ledger byte-identical, 744 rows,
 bfd0a727...; fresh stays 136; slip 54 in play, last
 tip 02:00Z), so the proving board was not re-run.
-The machine rebooted at 21:51:18Z and the backstop's
-first post-boot cycle (21:53:31Z) judged all three
-arms stale-boot and restarted all three itself, no
-overseer hand — a further live proof of the item
-141/142 judge; each arm proven from its own files
-(CLV exit 0 21:53:40Z, in-window exits 0 21:53:32/
-38Z, live trail 7,398 rows writing). Two new trail
-finals banked into tonight's grading prep: S54-24
-AC Milan 1-0 Parma (fav), S54-25 Marseille 1-0 Nice
-(fav) — prep now 25 finals (3 two-source banked +
-22 trail-recorded), 14 pending. Self-check PASS
-(ok:true, 15:58 Calgary). Site fresh 15:43 Calgary,
+Two new trail finals banked into tonight's grading
+prep: S54-27 Atlético Madrid 5-6 Real Betis (dog),
+S54-28 Houston Rockets 121-110 Phoenix Suns (fav)
+— prep now 27 finals (3 two-source banked + 24
+trail-recorded), 12 pending. Backstop 22:53Z: all
+three arms ok, proc_alive true, 0 restarts; CLV
+exit 0 22:54:57Z, halftime exit 0 22:55:11Z, live
+trail 7,512 rows writing (last row 22:56:20Z). No
+new reboot (boot still 21:51:18Z). Self-check PASS
+(ok:true, 15:58 Calgary). Site fresh 16:43 Calgary,
 hero slip 54, proven_leader present. The item-146
 halt stands unchanged. Full record: section 8
-item 153.
+item 154.
 Prior stamp: 2026-12-06 (improvement loop run 125 —
 ITEM 152: THREE NEW SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (23 FINALS NOW ON FILE);
@@ -16319,6 +16317,55 @@ Kind of act (section 5
      absence named as no-input in the grading
      record, re-judging the item-146 halt); then
      Wave 3 item 3.
+
+     154. 2026-12-06 (improvement loop run 127 —
+     TWO NEW SLIP-54 FINALS BANKED INTO TONIGHT'S
+     GRADING PREP, 27 FINALS NOW ON FILE; CAPTURE
+     ARMS ALL OK, NO NEW REBOOT). Plain summary:
+     two more slip-54 finals are banked for tonight's
+     grading and the capture layer is healthy with
+     no overseer hand. Ledger byte-identical (744
+     rows, bfd0a727...); fresh stays 136; proving
+     board not re-run (no new graded games; slip 54
+     in play, last tip 2026-12-07T02:00Z, grading
+     tonight 136 -> 175). No new reboot (boot still
+     2026-12-06T21:51:18Z). Backstop status
+     22:53:31Z: all three arms ok, proc_alive true,
+     0 restarts, ghost pending; proven from own
+     files — CLV watcher exit 0 22:54:57Z (5
+     captured, 8 kept), in-window lineup exit 0
+     22:54:42Z + halftime exit 0 22:55:11Z, live
+     trail 7,512 rows, last row 22:56:20Z and
+     writing. Two new trail finals banked into
+     hidden_files/slip54_results_prep.json as
+     trail-recorded (source 1 only; second source
+     owed at grading): S54-27 Atlético Madrid 5-6
+     Real Betis (FT read 22:04:47Z, winner dog —
+     favourite home Atlético Madrid @ 1.5714),
+     S54-28 Houston Rockets 121-110 Phoenix Suns
+     (FT read 22:56:20Z, winner fav — favourite
+     home Houston Rockets @ 1.2283). Prep now
+     carries 27 finals (3 two-source banked + 24
+     trail-recorded), 12 pending: S54-26, S54-29,
+     S54-30, S54-31, S54-32, S54-33, S54-34,
+     S54-35, S54-36, S54-37, S54-38, S54-39 — the
+     evening basketball/hockey slate in play or
+     scheduled through the 02:00Z last tip; the six
+     hockey games are not trail-tracked and come
+     from the NHL route at grading. Self-check PASS
+     (ok:true, 15:58 Calgary, fresh 136). Site fresh
+     16:43 Calgary (status.json generated
+     2026-12-06T16:43:55-06:00), hero slip 54,
+     proven_leader present. The item-146 wave-loop
+     halt stands unchanged: totals gate resolution
+     is still tonight's grading record. NEXT:
+     slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175): proving harness, items
+     144/145's pre-registrations (FORWARD-1 hockey /
+     ex-hockey read; draw-consensus-4 kill-line
+     judgment; totals absence named as no-input in
+     the grading record, re-judging the item-146
+     halt); then Wave 3 item 3.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
