@@ -14435,7 +14435,36 @@ Kind of act (section 5
      commit rides with the next authenticated push via
      the live-refresh bridge (run 107's commit reached
      the remote the same way). The content is safe in
-     the local clone meanwhile.
+     the local clone meanwhile. (9) ADDENDUM — FIRST
+     GRADUATIONS, recorded by the overseer after run
+     110's entry because that entry did not name them:
+     the slip-53 board carries the programme's first
+     graduates under §5 rule 16 — three testers, all at
+     136 priced fresh games with real score > 0,
+     careful (shrunk) score > 0 and corroboration ≥ 50%
+     from an unrelated family: INVERSE-VANGUARD +27.61%
+     (careful +22.62%, corroboration 50.74% via
+     FORWARD-1), MARGIN-ELO +1.95% (careful +1.60%,
+     corroboration 58.09% via ML-SHADOW-2), FORWARD-1
+     +1.29% (careful +1.06%, corroboration 51.47% via
+     ML-SHADOW-2). Effects are mechanical from slip 54:
+     graduates-first in the chosen-three builder and
+     the syndicate weight cap 25% -> 50% for a
+     graduate; the site badge + corrections-ledger entry
+     are owed build items, not yet landed. The milestone
+     report to the user follows in the same pass (rules
+     17/18). (10) ADDENDUM — RESULTS-CARD SEQUENCING
+     DEFECT, named: the harness embeds
+     results_card.json but the card stage runs AFTER the
+     harness in the auto_grade chain, so the board lags
+     the card by one run — that is the whole of the
+     reproduction's board-CHANGED idempotence verdict
+     (every forward record byte-identical across all
+     versions; the canonical hash is stable across
+     back-to-back harness runs once the card is in
+     place). Fix owed: run the card stage before the
+     harness, or exclude the card from the canonical
+     hash. Wave 3 candidate.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
