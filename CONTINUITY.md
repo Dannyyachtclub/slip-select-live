@@ -5,7 +5,20 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop run 105 — NO
+Last updated: 2026-12-05 (wave loop — WAVE 2
+AUTHORED "PROVE THE FIXES HOLD"; TRANCHE 1 LANDED THE
+SIZE GOVERNOR + THE SLIP-53 GRADING PRE-REGISTRATION;
+RENDER RE-CHECK IN FLIGHT: plain summary: Wave 1 is
+done, so the loop wrote Wave 2 — prove the fixes
+actually hold — and landed its first two builds: a
+watcher that packs the publish folder before it can
+burst its size cap again, and the slip-53 grading
+lines written down before any grade exists. The
+live-page re-check of the Wave 1 repair is in flight
+via the browser. Ledger byte-identical (704 rows,
+68a51d65...); fresh count stays 96. Full record:
+section 8 item 123.
+Prior stamp: 2026-12-05 (improvement loop run 105 — NO
 TENTH RESTART; THE BACKSTOP'S FIRST FULL AUTONOMOUS
 HOUR: plain summary: no arm died and no overseer restart
 was needed for a full hour — the 5-minute watcher shot
@@ -15,7 +28,7 @@ capture arms stayed alive from run 104's restart. Self-check
 PASS 7/7 at 19:02 Calgary; ledger byte-identical (704 rows,
 68a51d65...); fresh count stays 96. Full record: section 8
 item 122.
-Prior stamp: 2026-12-05 (wave loop — WAVE 1 COMPLETE: TRANCHE 2
+ 2026-12-05 (wave loop — WAVE 1 COMPLETE: TRANCHE 2
 LANDED THE SIZE GOVERNOR AND THE LIVING-KING CARD FEED
 FIX: plain summary: the publish folder is packed back
 under its cap — 124 MB down to 24 MB by git gc, no
@@ -13624,6 +13637,85 @@ Kind of act (section 5
      136; goalie extension from the 00:07Z final read, 23
      of 24 sides confirmed). Kind of act (section 5
      rule 19): NON-COURT (hourly protection run).
+
+123. **WAVE LOOP — WAVE 2 AUTHORED ("PROVE THE FIXES
+    HOLD"); TRANCHE 1 LANDED THE SIZE GOVERNOR + THE
+    SLIP-53 GRADING PRE-REGISTRATION; RENDER RE-CHECK
+    IN FLIGHT.** Plain summary: Wave 1 is done, so the
+    loop wrote Wave 2 — prove the fixes actually hold
+    — and landed its first two builds: a watcher that
+    packs the publish folder before it can burst its
+    size cap again, and the slip-53 grading lines
+    written down before any grade exists. The
+    live-page re-check of the Wave 1 repair is in
+    flight via the browser. (1) STATE READ: charter +
+    WAVE_01.md + overseer log read. Wave 1 COMPLETE
+    (items 1–4 landed, §8 items 120–121 + render
+    repair 8ee7b16). No halt stood: self-check PASS
+    7/7 at 19:02 Calgary (run 105); no NEW king bust
+    on a graded board; no gate failure;
+    draw-consensus-4 at 34 priced, below the 60-game
+    kill line; no build in flight; grading not due
+    (slip 53 games in play until ~03:00Z). Backstop
+    status 01:13:31Z — all three arms ok, 0 restarts;
+    ninth boot still 23:50:40Z, no tenth. Ledger
+    verified this run: 704 rows, sha256 68a51d65...,
+    byte-identical; fresh count stays 96. (2)
+    CORRECTION to Wave 1 item 2's estimate: folder
+    growth during live play is ~2.2 MB per 30 min
+    (~4.4 MB/hour at ~11 publishes/hour — status.json
+    alone is 2.47 MB per publish), NOT ~20 MB/day:
+    .git 11,199,954 bytes at gc (6:45 PM) ->
+    13,428,673 at 7:16 PM; loose objects 0 -> 25.
+    The 100 MB cap re-breaches in ~17 hours of live
+    play, not ~4 days — the standing governor is
+    urgent, not housekeeping. (3) ITEM 2 LANDED —
+    SIZE GOVERNOR: hidden_files/size_governor.py +
+    goal-owned cron slip-size-governor (hourly, first
+    run ~7:56 PM Calgary). Counts loose objects, runs
+    plain `git gc` (history intact) past 200, writes a
+    status JSON every cycle, skips cleanly on a held
+    git lock. Benched on scratch repos of the recorded
+    shapes before landing: over threshold 750 loose ->
+    gc -> 0 with HEAD + 250 commits unchanged; below
+    threshold -> action none; lock held -> skipped-lock
+    with loose unchanged (421), then gc 421 -> 0 once
+    cleared. Live first run 01:19:43Z: action none (25
+    loose <= 200), folder 27,056,537 bytes, .git
+    13,428,673, HEAD 3ca30ac + 2,684 commits unchanged
+    — the repo untouched, the governor armed; the
+    first real gc fires when loose passes 200 (~3–4
+    hours at tonight's publish rate). MEASURE STATUS:
+    armed and benched; the 7-day hold and the first
+    live gc are owed to later runs. (4) ITEM 4 LANDED
+    — SLIP-53 GRADING PRE-REGISTRATION, written in
+    WAVE_02.md before any slip-53 grade exists:
+    FORWARD-1 on the 136 fresh games vs the +13.32%
+    double target (cumulative fresh set, per §4);
+    hockey judged on the slip-52+53 combined fresh
+    slice against the 7-12 / -21.76% line on the 96
+    (slip 52's 4 went 2-2, -3.51m, inconclusive — if
+    the slice is again deeply negative while the
+    pooled line holds, the next daily test is a
+    hockey-sit-out variant on post-registration games
+    only); draw-consensus-4 reported against -36.32%
+    with no burial before 60 priced games. Tonight's
+    grading is scored against these lines with no
+    moved goalposts. (5) ITEM 1 — the live-page
+    render re-check of the Wave 1 repair (backstop
+    line in the live strip, living-kings badges, no
+    bust-Selector OUR PICK, Draw @ 3.85) was
+    dispatched to the browser this pass; its outcome
+    is recorded on the handoff. Wave 2 file:
+    hidden_files/WAVE_02.md. Tranche 2 (item 3, the
+    slip-54 live-trail fetch timeout) builds at the
+    slip-54 assembly after slip-53 grading. Carried
+    owed verifications: the death-to-restart gap (next
+    real arm death), the 24-hour growth re-measure
+    (now supplied daily by the governor's status
+    file), removing the slip-arm-backstop-slip53 job
+    at slip-53 grading. Kind of act (section 5 rule
+    19): NON-COURT (wave-loop tranche).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
