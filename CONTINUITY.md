@@ -6,38 +6,52 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-05 (improvement
-loop run 103 — NO NINTH RESTART; ALL
-THREE CAPTURE ARMS VERIFIED CYCLING
-AN HOUR AFTER RUN 102 RESTARTED
-THEM, AND THE GHOST CLOSING FOR THE
-23:00Z TIPS LANDED 3 OF 3 PRICED
-~104 SECONDS BEFORE THE TIP, WITH
-THE T60 PASS FOR THE 00:00Z TIPS
-SHOT 17 OF 17 PRICED: plain summary:
-boot still 21:37:43Z; all three arms
-proven from their own files (CLV
-watcher exit 0 22:58:18Z; lineup
-exit 0 22:58:46Z, halftime exit 0
-22:58:53Z, 20 rows held; live trail
-writing, 4,808 rows). The ghost
-runner launched 22:57Z shot the
-closing pass judged at pass start
-22:58:16Z: 3 fixtures, all priced,
-2 ref pairs, for the 23:00Z tips;
-t5 then found 0 fixtures inside its
-window at its 22:59:02Z pass start
-(under 2 minutes remained — named);
-t60 shot 17 rows, all priced, 9 ref
-pairs, for the 00:00Z tips. A second
-runner at 23:01Z found all 17 t60
-rows already recorded — idempotent,
-no duplicates. Ghost file 740 rows;
-census 3 x 48, 4 x 61, 5 x 69, 6 x 1.
-Self-check PASS 7/7 at 17:00
+loop run 104 — THE MACHINE RESTARTED
+A NINTH TIME AT 23:50:40Z, ~7 MINUTES
+BEFORE THE 00:00Z TIPS, KILLING ALL
+THREE CAPTURE ARMS; ALL THREE
+RESTARTED AND PROVEN, THE GHOST
+CLOSING FOR THE 00:00Z TIPS LANDED
+17 OF 17 PRICED ~104 SECONDS BEFORE
+THE TIP, AND THE LATE-GAME GOALIE
+RE-READ CONFIRMED 23 OF 24 SIDES:
+plain summary: boot 23:50:40Z
+(ninth today) killed all three arms
+(live trail last row 23:49:11Z,
+4,808 rows); this run restarted
+all three detached at 23:57Z and
+proved each from their own files
+(CLV watcher exit 0 23:57:28Z,
+S53-36/S53-38 captured, six kept;
+lineup exit 0 23:57:26Z, halftime
+exit 0 23:57:33Z, 20 rows held;
+live trail writing, 4,862 rows).
+The ghost runner launched 23:57Z
+shot the closing pass judged at
+pass start 23:58:16Z: 17 fixtures,
+all priced, 10 ref pairs, for the
+00:00Z tips, ~104 seconds before
+the tip; t5 found 0 fixtures inside
+its window at its 23:59:58Z pass
+start (under 2 minutes remained —
+named); t60 shot 8 rows, all
+priced, 7 ref pairs, for the 01:00Z
+tips; the lock pass shot 179 rows
+(40 priced). Ghost file 740 -> 944
+rows; census 4 x 40, 5 x 52, 6 x 86,
+7 x 1. The goalie re-read at
+~00:07Z confirmed 23 of 24 sides
+(was 8 at the 17:03Z freeze) — six
+new backup confirmations land
+before the late games' T-60
+windows; the slip-53 goalie
+extension at grading must use this
+final read, not the 17:03Z freeze.
+Self-check PASS 7/7 at 18:05
 Calgary; ledger byte-identical
 (704 rows, 68a51d65...); fresh
 count stays 96. Full record:
-section 8 item 118.
+section 8 item 119.
 Prior stamp: 2026-12-05 (improvement
 loop run 102 — THE MACHINE RESTARTED
 AN EIGHTH TIME AT 21:37:43Z KILLING
@@ -13097,6 +13111,112 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      priced). Kind of act (section 5
      rule 19): NON-COURT (arm audit
      + ghost film).
+
+119. **RUN 104 — THE MACHINE RESTARTED
+     A NINTH TIME AT 23:50:40Z KILLING
+     ALL THREE CAPTURE ARMS ~7 MINUTES
+     BEFORE THE 00:00Z TIPS; ALL THREE
+     RESTARTED AND PROVEN, THE GHOST
+     CLOSING FOR THE 00:00Z TIPS LANDED
+     17 OF 17 PRICED ~104 SECONDS BEFORE
+     THE TIP, AND THE LATE-GAME GOALIE
+     RE-READ CONFIRMED 23 OF 24 SIDES
+     (2026-12-05).** Item 118's next
+     acts (1)+(2)+(3), taken as a
+     rescue. (1) PROVING BOARD FIRST:
+     ledger vs baseline = 96 fresh
+     exactly, all scored (board
+     2026-12-04 23:59 Calgary); slip
+     53 in play, not graded; no harness
+     re-run due, no kill / challenger
+     change; FORWARD-1's first rolling
+     double stands (baseline +6.66% on
+     96, next target +13.32%). (2) ARM
+     RESCUE: boot 23:50:40Z (ninth
+     today) killed all three arms —
+     live trail last row 23:49:11Z
+     (4,808 rows), no arm process
+     alive at run open. All three
+     restarted detached at 23:57Z
+     (CLV pid 2379, in-window pid
+     2380, live trail pid 2381) and
+     proven from their own files: CLV
+     watcher exit 0 23:57:28Z
+     (S53-36 Detroit v Boston
+     2.71/1.4878, S53-38 Portland v
+     Memphis 1.5882/2.42 captured,
+     six kept; 2 receipts appended,
+     file now 3,192); lineup exit 0
+     23:57:26Z, halftime exit 0
+     23:57:33Z with 20 rows held and
+     correct refusals (S53-22/23/24
+     FT, S53-36/38 pre-tip); live
+     trail writing (4,862 rows,
+     latest 00:03:29Z). (3) GHOST:
+     real runner launched 23:57:25Z,
+     urgency order — closing judged
+     at pass start 23:58:16Z: 17
+     fixtures, all priced, 10 ref
+     pairs, 1 ref draw, for the
+     00:00Z tips, ~104 seconds before
+     the tip; t5 judged at pass start
+     23:59:58Z found 0 fixtures inside
+     its [2,12] window (under 2
+     minutes remained — named, their
+     priced closing stands); t60
+     judged at pass start 00:00:43Z
+     shot 8 rows, all priced, 7 ref
+     pairs, for the 01:00Z tips; the
+     lock pass (17:30-18:30 Calgary
+     window) shot 179 rows, 40 priced.
+     Ghost file 740 -> 944 rows;
+     census 4 x 40, 5 x 52, 6 x 86,
+     7 x 1. (4) GOALIE RE-READ at
+     ~00:07Z (exit 0): 23 of 24 sides
+     now CAPTURED on the latest read
+     (was 8 at the 17:03Z freeze) —
+     six new backup confirmations
+     (Bussi CAR, Wedgewood COL,
+     Korpisalo NYR, Daws WPG,
+     Gustavsson MIN, Forsberg LAK)
+     plus primaries Vasilevskiy, Woll,
+     Vejmelka, Oettinger, Saros,
+     Thompson, Allen, Silovs; only
+     Kevin Lankinen (Vancouver,
+     S53-40) stays NOT_CAPTURED. The
+     17:03Z "likely" names that never
+     confirmed (Wallstedt, Vladar)
+     are superseded — the slip-53
+     goalie extension at grading must
+     use this final read, not the
+     17:03Z freeze. GAP NAMED: ~8
+     minutes of live trail
+     (23:49:11-23:57:25Z) — no tip,
+     closing price or half-time fell
+     inside it; the 00:00Z tips fell
+     just after it and their closing
+     landed after the restart, so no
+     grading input lost. Self-check
+     PASS 7/7 at 18:05 Calgary;
+     ledger byte-identical (704 rows,
+     68a51d65...); fresh count stays
+     96. NEXT: (1) hourly arm audits
+     until grading (nine boots today;
+     the staleness-aware backstop
+     build stays the top owed build —
+     Wave 1 item 1); (2) 01:00-03:00Z
+     windowed ghost passes (closing/t5
+     for the 01:00Z tips next; S53-36 /
+     S53-38 NBA closings at 00:30Z /
+     03:00Z; late hockey); (3) grade
+     slip 53 tonight once all 40 are
+     final (96 -> 136; INVERSE-VANGUARD
+     and FORWARD-1 each cross 100
+     priced; goalie extension from the
+     00:07Z final read). Kind of act
+     (section 5 rule 19): NON-COURT
+     (arm rescue + ghost film + goalie
+     re-read).
 
 118. **WAVE LOOP ADOPTED + WAVE 1 AUTHORED (owner-directed
      2026-12-05 via the Obsidian Desk chat: "Implement this
