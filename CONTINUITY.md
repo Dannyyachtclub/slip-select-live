@@ -25,7 +25,11 @@ the live page: live status is the 02:03 Calgary
 export (hero slip 53, no proven_leader); the bridge's
 local commit f9377bb carries it but the repo stands
 7 commits ahead of origin/main — the push transport
-block stands and is escalated by name. Self-check
+block stands and is escalated by name. ADDENDUM:
+this run's push then SUCCEEDED (remote main =
+b531bd9) — transport CLEARED, and the panel is
+verified on the live page (status 02:24 Calgary,
+hero slip 54, proven_leader present). Self-check
 PASS (02:20 Calgary); ledger byte-identical (744
 rows); fresh count stays 136. Full record: section
 8 item 134.
@@ -14633,6 +14637,17 @@ Kind of act (section 5
      f9377bb included) — push transport block stands,
      escalated by name; this run does not publish
      (bridge's job).
+     ADDENDUM (same run): the push of this run's own
+     CONTINUITY commit (b531bd9) SUCCEEDED on the
+     deploy-key route (remote main verified = b531bd9)
+     — the transport block is CLEARED and the backlog
+     rode with it. Live verification: status generated
+     02:24 Calgary, hero slip 54, proven_leader PRESENT
+     (INVERSE-VANGUARD +27.61%, 70-66, 136 priced,
+     slip-54 picks attached) and the live page HTML
+     carries the panel — run 111's named next act 1 is
+     CLOSED, panel verified live. Arms re-verified
+     alive at addendum time; trail 155 rows.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
