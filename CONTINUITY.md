@@ -5,7 +5,33 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 112 —
+Last updated: 2026-12-06 (improvement loop run 113 —
+THE SLIP-54 BACKSTOP'S EXIT-ONLY SIGNAL WOULD HAVE
+KILLED HEALTHY ARMS; THE RUN-LINE SIGNAL FIX IS
+LANDED AND BENCHED 10/10, AND THE WAVE 3 TODAY-TAB
+LIVING-KINGS CHECK IS CLOSED: plain summary: the
+backstop judged the shell arms by their last exit
+line only, but an exit gap is sleep plus the next
+capture's runtime — CLV's designed worst gap
+1500s vs its 1080s stale threshold (today's typical
+gap already 16.3 min, a 1.7-min margin), in-window's
+1200s vs 780s — so a slow-but-healthy arm would have
+been killed and restarted as "stale". The signal now
+counts run lines too (the in-window arm logs them as
+of this run), capping designed inter-signal gaps at
+~910s / ~610s under unchanged thresholds; bench
+10/10 twice, dead shapes still restart; live proof:
+in-window arm restarted 09:00:23Z (pid 10033, first
+halftime exit 0 09:01:00Z), backstop dry run and
+first real cycle (09:03:28Z) all arms ok, 0 restarts.
+Today-tab check closed on the rendered page: "THE
+KINGS AGREE" badge on 0 of 39 cards, consistent with
+"None today" (badge needs 4+ kings, only 2 living
+kings vote); every card carries its living-kings
+line (32 at 2 of 2, 7 at 1 of 2). Ledger
+byte-identical (744 rows); fresh stays 136. Full
+record: section 8 item 137.
+Prior stamp: 2026-12-06 (improvement loop run 112 —
 ALL THREE SLIP-54 CAPTURE ARMS FOUND DEAD ~6 MINUTES
 AFTER ARMING AND ALL THREE RESTARTED AND PROVEN;
 PROVEN-LEADER PANEL STILL NOT ON THE LIVE PAGE —
@@ -14773,6 +14799,77 @@ Kind of act (section 5
      job's 5-minute cycles are now the standing guard;
      if this set dies too, its restart will be the
      item's first live death-to-restart measurement.
+
+     137. 2026-12-06 (improvement loop run 113 — THE
+     SLIP-54 BACKSTOP'S EXIT-ONLY SIGNAL WOULD HAVE
+     KILLED HEALTHY ARMS: THE RUN-LINE SIGNAL FIX IS
+     LANDED AND BENCHED 10/10, AND THE WAVE 3 TODAY-TAB
+     LIVING-KINGS CHECK IS CLOSED). Plain summary: the
+     backstop judged the two shell arms by their last
+     EXIT line only, but each arm's exit gap is its
+     sleep PLUS its next capture's runtime — CLV:
+     sleep 900s + watcher timeout 600s = a designed
+     worst exit gap of 1500s against an 1080s (18-min)
+     stale threshold, with today's observed typical
+     gap already 16.3 min (exits 08:39:05 ->
+     08:55:24Z, a 1.7-min margin); in-window: sleep
+     600s + two 300s capture timeouts = 1200s against
+     a 780s (13-min) threshold. A slow-but-healthy
+     capture would have read STALE and the backstop's
+     restart path KILLS the arm's processes first —
+     a false restart of a healthy arm, potentially
+     mid-closing-capture near a tip, against Wave 3
+     item 2's zero-false-restarts measure. FIX
+     (shape-level, both arms): the backstop signal
+     now counts RUN lines as well as exit lines — CLV
+     already logged them; inwindow_slip54_arm.sh now
+     logs "lineup run" / "halftime run" before each
+     capture — capping the designed inter-signal gap
+     at ~910s (CLV, threshold 1080s) and ~610s
+     (in-window, threshold 780s), with death
+     detection speed unchanged. BENCH
+     (hidden_files/backstop54_signal_bench_2026-12-06.py,
+     run twice, identical): 10/10 PASS — the old
+     worst gaps reproduce the defect from the arm
+     scripts' own constants; mid-run/mid-cycle shapes
+     read ok under the new regex and STALE under the
+     old; dead shapes still read STALE under the new
+     (restarts still fire); both real logs resolve.
+     LIVE PROOF: the in-window arm was restarted once
+     at 09:00:23Z to pick up the run lines (pid
+     10033, session leader; first cycle lineup run
+     09:00:23Z, halftime exit 0 09:01:00Z); a backstop
+     dry run at 09:01:27Z read all three arms ok, 0
+     restarts; the first real cycle under the new
+     code (09:03:28Z) read all three arms ok, 0
+     restarts, ghost ok. CLV needed no restart (its
+     run lines were already in its log; next watcher
+     run 09:10Z is the first signal the new regex
+     counts live). No grading input touched: every
+     slip-54 game still pre-tip (first tip 10:30Z);
+     trail writing (558 rows at 09:03Z). ALSO CLOSED
+     this run — the Wave 3 Tranche 1 carried Today-tab
+     verification, checked on the rendered live page
+     (Updated Dec 6, 2026, 2:43 a.m.): "THE KINGS
+     AGREE" badge on 0 of 39 Today cards, exactly
+     consistent with the Home indicator "THE KINGS
+     AGREE — None today" (the badge needs 4+ kings;
+     only 2 living kings vote), and every Today card
+     carries its per-card living-kings line (32 cards
+     "2 OF 2 LIVING KINGS PICKED THIS TOO", 7 at 1 of
+     2); the strip now reads "Capture backstop armed
+     — all arms live as of Dec 6, 2026, 2:43 a.m."
+     (the slip-53 line is gone). Proving board
+     first: no new graded games — ledger byte-
+     identical (744 rows, bfd0a727...), fresh stays
+     136, FORWARD-1 63-73 +1.29% vs the +13.32%
+     second-double line; slip-54 grading tonight
+     after the 02:00Z last tip remains the next
+     forward-evidence act and outranks all builds
+     (Wave 3 item 3 follows it). Self-check last
+     PASS 7/7 at 02:20 Calgary (runs 111/112); no
+     new king bust, no gate failure, no kill-rule
+     burial (draw-consensus-4 still 54 priced).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
