@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 120 —
+Last updated: 2026-12-06 (wave loop — HALT
+RECORDED (ITEM 146): the totals_freeze_gate FAIL on
+slip 54 (item 144) still stands on the record — item
+145 wired the freeze into future locks but slip 54
+was not retro-repaired and its gate verdict is
+unresolved — so under the wave-loop charter's halt
+conditions the WAVE LOOP HALTS building and
+authoring until slip-54 grading records the totals
+absence as no-input and the gate position is
+re-judged / closed on the record. This halt binds
+wave-loop builds only: capture and grading continue
+(backstop 16:48:33Z all three arms ok, 0 restarts;
+site fresh 10:43 Calgary, proven_leader present;
+ledger byte-identical, 744 rows, bfd0a727...; fresh
+stays 136). Wave 3 item 3 remains the next tranche,
+already time-gated to after slip-54 grading. Full
+record: section 8 item 146.
+Prior stamp: 2026-12-06 (improvement loop run 120 —
 ITEM 144'S ROOT CAUSE FOUND AND THE TOTALS FREEZE IS
 WIRED INTO THE LOCK (ITEM 145): plain summary: the
 slip-54 lock script ran NO freeze step at all — the
@@ -15704,6 +15721,61 @@ Kind of act (section 5
      item 144's pre-registered hockey read and
      the totals-absence named in the grading
      record; Wave 3 item 3 follows.
+
+
+     146. 2026-12-06 (wave loop — HALT RECORDED:
+     TOTALS_FREEZE_GATE FAIL ON SLIP 54 STANDS;
+     WAVE-LOOP BUILDING AND AUTHORING HALTED).
+     Plain summary: HALT CHECK FIRST on this run
+     re-verified the fresh state — ledger byte-
+     identical (745 lines / 744 rows, sha256
+     bfd0a727...), proving board fresh 136
+     (FORWARD-1 challenger 63-73, +1.29% vs the
+     +13.32% second-double line), draw-consensus-4
+     at 54 priced / -20.93% (below the 60-game kill
+     line, no burial), no NEW king bust (Legacy +
+     Regime alive; the Quantum/Selector/Vanguard
+     busts are Dec 4, already recorded), self-check
+     ok, site fresh (status.json generated 10:43
+     Calgary, proven_leader present), backstop
+     status 16:48:33Z all three arms ok with
+     proc_alive true and 0 restarts (done_check 39
+     games / 33 trail-eligible / 9 trail-done), no
+     build in flight on shared surfaces. The one
+     standing halt trigger is item 144's gate
+     verdict: totals_freeze_gate FAIL on slip 54 —
+     slip54_totals.json absent with NO reason on
+     record, 20 soccer games unaccounted for — and
+     item 145, while it root-caused the defect and
+     wired totals_freeze_at_lock.py into every
+     lock from slip 55 onward, expressly did NOT
+     resolve slip 54's own verdict (no retro
+     sidecar written; the FAIL stands named on the
+     real slips dir). A gate failure is a named
+     halt condition in the wave-loop charter, so
+     the WAVE LOOP HALTS: no wave tranche is built
+     and no new wave is authored while this halt
+     stands. RESOLUTION CONDITION (on the record):
+     slip-54 grading tonight (after the 02:00Z
+     last tip, fresh 136 -> 175) records the totals
+     absence as no-input for totals candidates —
+     never a silent zero — and re-judges / closes
+     the slip-54 gate position in the grading
+     record; the slip-55 lock calls the item-145
+     wrapper. SCOPE: this halt binds wave-loop
+     builds and authoring only. Slip grading
+     outranks every build and proceeds; the
+     capture day and its backstop continue. Wave 3
+     remains incomplete on item 3 ONLY (results-
+     card sequencing), which was already time-gated
+     to after slip-54 grading because it touches
+     proving_harness.py, a shared surface with
+     that grading — no tranche was dispatched this
+     run on either ground. NEXT: grading tonight
+     under items 144/145's pre-registrations
+     (FORWARD-1 hockey / ex-hockey read; totals
+     absence named), then the halt is re-judged
+     and, if resolved, Wave 3 item 3 dispatches.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
