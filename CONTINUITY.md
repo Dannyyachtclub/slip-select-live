@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 118 —
+Last updated: 2026-12-06 (improvement loop run 119 —
+THE GHOST RUNNER NO LONGER RE-SWEEPS FULLY-RECORDED
+CLOCK PASSES (ITEM 143): plain summary: all day the
+backstop's ghost runner re-ran the dayopen pass every
+cycle — a full-board sweep of minutes — although
+dayopen was already recorded for 90 of 90 board
+fixtures and ghost_capture records each fixture at
+most once per pass, so the sweep could record
+nothing; the same fetch-latency shape that cost
+closing passes in runs 81/82 and hit the 600s ghost
+timeout in item 141. The runner now skips a clock
+pass (dayopen/opening/midday/lock) recorded for
+every board fixture; windowed passes (closing/t5/
+t60) are never skipped. Bench ALL PASS twice (9/9,
+incl. windowed-never-skipped and partial-coverage
+controls). LIVE PROOF the same cycle it mattered:
+the 15:03Z patched cycle shot S54-12 Athletic Club
+v Real Madrid's closing priced at 14:59:20Z (5.5 /
+1.5405, from the pre-patch cycle in flight) and its
+t5 priced at 15:04:54Z — both before the 15:15Z
+tip, the fixture carrying all five priced looks —
+shot Rennes' t60 priced at 15:06:15Z, and at
+15:07:18Z logged 'SKIP dayopen: already recorded
+for every board fixture'. All three capture arms
+ok, 0 restarts; live trail 4,222 rows; halftime
+file 8 rows (S54-07/09/10 captured 14:53Z). Ledger
+byte-identical (744 rows, bfd0a727...); fresh
+stays 136. Full record: section 8 item 143.
+Prior stamp: 2026-12-06 (improvement loop run 118 —
 ITEM 141'S LIVE PROOF LANDED FOR TWO ARMS AND THE
 BOOT-AWARE JUDGE'S MIRROR HOLE IS CLOSED THE SAME
 HOUR (ITEM 142): plain summary: the machine rebooted
@@ -15358,6 +15386,86 @@ Kind of act (section 5
      proof is a full quiet day — zero false restarts
      of live arms under stale-noproc (Wave 3 item 2's
      measure carries it).
+
+     143. 2026-12-06 (improvement loop run 119 —
+     THE GHOST RUNNER'S FULLY-RECORDED CLOCK-PASS
+     SKIP LANDED AND LIVE-PROVED; S54-12 CARRIES ALL
+     FIVE PRICED LOOKS BEFORE ITS TIP). Plain
+     summary: PROVING BOARD FIRST — no new graded
+     games (ledger byte-identical, 744 rows,
+     bfd0a727...; fresh stays 136; board of 00:22
+     Calgary stands, FORWARD-1 challenger +1.29% vs
+     the +13.32% second-double line, draw-consensus-4
+     at 54 priced / -20.93%, 6 short of its kill
+     line), so no harness run; slip-54 grading
+     tonight after the 02:00Z last tip (136 -> 175)
+     still outranks all builds. THE DEFECT: the
+     backstop's ghost runner re-ran the dayopen pass
+     on every cycle all day (logged 12:15, 14:17,
+     14:25, 14:33, 14:42, 14:46, 14:51, 14:57Z),
+     each a full-board fetch sweep taking minutes,
+     although dayopen stood recorded for 90 of 90
+     board fixtures and ghost_capture is idempotent
+     per pass (a fixture is recorded at most once
+     per pass, never overwritten) — the sweep could
+     record nothing, and its fetch time is the same
+     latency that tipped fixtures during their own
+     closing passes in runs 81/82 and hit the
+     runner's 600s timeout in item 141. MECHANISM
+     (written before testing): a clock pass
+     (dayopen/opening/midday/lock) recorded for
+     every fixture on the runner's own board is a
+     pure no-op; skipping it changes no recorded
+     data and frees the cycle for the windowed
+     passes whose windows close at the tip.
+     Windowed passes are never skipped — their due
+     set is defined by the tip window, not coverage;
+     partial coverage and an empty board always run.
+     FIX: ghost_pass_runner.py gains fully_recorded()
+     and main() logs 'SKIP <pass>' and continues for
+     a fully-recorded clock pass. BENCH
+     (hidden_files/ghost_runner_skip_bench_
+     2026-12-06.py) ALL PASS twice: full dayopen/
+     opening skip; partial coverage, no records and
+     empty board run; closing/t5/t60 never skipped
+     even at full coverage; midday unrecorded runs;
+     live film check 90 fixtures, 90 carry dayopen.
+     LIVE PROOF: the backstop cycle in flight when
+     the patch landed (started 14:58Z, pre-patch
+     code, file mtime 14:58:48Z) shot S54-12
+     Athletic Club v Real Madrid's closing priced
+     at 14:59:20Z (5.5 / 1.5405); the first fully
+     patched cycle (15:03Z) then shot its t5 priced
+     at 15:04:54Z (5.5 / 1.5405) and Stade Rennais'
+     t60 priced at 15:06:15Z (2.05 / 3.35), and at
+     15:07:18Z logged 'SKIP dayopen: already
+     recorded for every board fixture — a re-run
+     records nothing (idempotent pass) and only
+     burns fetch time', ghost ok, census 5 passes
+     x 14 fixtures. S54-12 carries all five priced
+     looks (dayopen 5.5/1.5556, opening 5.0/1.6061,
+     t60 5.25/1.5714, closing, t5) before its
+     15:15Z tip. MEASURED: before — dayopen re-swept
+     every cycle at minutes per sweep, 90/90
+     recorded, zero rows written by any re-sweep
+     today; after — the fully-recorded clock pass
+     costs zero fetch time in the cycle, and the
+     same cycle landed closing + t5 + t60 priced.
+     Ghost file 224 -> 227 rows. Capture arms at
+     audit: all three ok, 0 restarts (backstop
+     status 15:03:31Z, proc_alive true on all);
+     in-window halftime captured S54-07 (1-1),
+     S54-09 (2-1), S54-10 (1-0) at 14:53Z — halftime
+     file 8 rows; live trail 4,222 rows and
+     writing. No strategy numbers changed; nothing
+     published by this run (bridge's job; site
+     fresh 08:58 Calgary, hero slip 54,
+     proven_leader present). NEXT: slip-54 grading
+     tonight after the 02:00Z last tip (136 -> 175)
+     still outranks all builds; Wave 3 item 3
+     (results-card sequencing) follows it; the
+     stale-noproc quiet-day proof (zero false
+     restarts) carries.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
