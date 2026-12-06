@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:10:36.404092-06:00",
+  "generated_at": "2026-12-06T00:17:29.371587-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -19443,7 +19443,7 @@
     },
     {
       "number": 53,
-      "status": "LOCKED",
+      "status": "GRADED",
       "games": null,
       "grand_pick": {
         "selection": "Rhode Island Rams",
@@ -19464,7 +19464,7 @@
       "games_status": {
         "games_total": 40,
         "games_ended": 0,
-        "games_live_final": 28,
+        "games_live_final": 0,
         "games_live_in": 0
       },
       "games_list": [
@@ -19482,71 +19482,10 @@
           "pick": "Draw",
           "price": 3.85,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 3,
-            "away_score": 0,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "3-0",
-          "detail": {
-            "home": "Chelsea",
-            "away": "Liverpool",
-            "prices": {
-              "home": 3.35,
-              "away": 2.05,
-              "draw": 3.85
-            },
-            "devig_pct": {
-              "home": 28.54,
-              "away": 46.63,
-              "draw": 24.83
-            },
-            "overround_pct": 4.61,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Liverpool",
-                "price": 2.05,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.12
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 9,
@@ -19561,12 +19500,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 3,
-            "opp_score": 0
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 0,
@@ -19601,71 +19535,10 @@
           "pick": "Draw",
           "price": 3.75,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 1,
-            "away_score": 2,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "1-2",
-          "detail": {
-            "home": "Racing Santander",
-            "away": "Deportivo",
-            "prices": {
-              "home": 2.3,
-              "away": 2.9,
-              "draw": 3.75
-            },
-            "devig_pct": {
-              "home": 41.56,
-              "away": 32.96,
-              "draw": 25.49
-            },
-            "overround_pct": 4.63,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Racing Santander",
-                "price": 2.3,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.39
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 11,
@@ -19680,12 +19553,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 1,
-            "opp_score": 2
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 1,
@@ -19720,71 +19588,10 @@
           "pick": "Draw",
           "price": 4.5,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 0,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-0",
-          "detail": {
-            "home": "Monza",
-            "away": "Como",
-            "prices": {
-              "home": 6.5,
-              "away": 1.4255,
-              "draw": 4.5
-            },
-            "devig_pct": {
-              "home": 14.28,
-              "away": 65.1,
-              "draw": 20.62
-            },
-            "overround_pct": 7.76,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.5,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.5,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.5,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.5,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Como",
-                "price": 1.4255,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.15
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 14,
@@ -19799,12 +19606,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 0
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 0,
@@ -19839,77 +19641,11 @@
           "pick": "Draw",
           "price": 3.25,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 1,
-            "away_score": 2,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "1-2",
-          "detail": {
-            "home": "1. FC Union Berlin",
-            "away": "Hamburg SV",
-            "prices": {
-              "home": 2.4,
-              "away": 2.8,
-              "draw": 3.25
-            },
-            "devig_pct": {
-              "home": 38.53,
-              "away": 33.02,
-              "draw": 28.45
-            },
-            "overround_pct": 8.15,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.25,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.25,
-                "reason": "Soccer ball sits on the draw — de-vig draw 28.45% >= 27% (favourite 1. FC Union Berlin de-vig 38.53%); no clause in the stack fires to…"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.25,
-                "reason": "Soccer ball sits on the draw — de-vig draw 28.45% >= 27% (favourite 1. FC Union Berlin de-vig 38.53%); no clause in the stack fires to…"
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.25,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "1. FC Union Berlin",
-                "price": 2.4,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 3.23
-            },
-            "bet_call": null
-          },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 1,
-            "opp_score": 2
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 1,
@@ -19944,71 +19680,10 @@
           "pick": "Draw",
           "price": 5.75,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 3,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "3-1",
-          "detail": {
-            "home": "Bayer Leverkusen",
-            "away": "Borussia Mönchengladbach",
-            "prices": {
-              "home": 1.303,
-              "away": 7.0,
-              "draw": 5.75
-            },
-            "devig_pct": {
-              "home": 70.78,
-              "away": 13.18,
-              "draw": 16.04
-            },
-            "overround_pct": 8.42,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 5.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 5.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 5.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 5.75,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Bayer Leverkusen",
-                "price": 1.303,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 4.0
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 15,
@@ -20023,12 +19698,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 3,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 0,
             "away_pts": 1,
@@ -20063,77 +19733,11 @@
           "pick": "Draw",
           "price": 3.85,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 0,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-0",
-          "detail": {
-            "home": "FC Augsburg",
-            "away": "FC Cologne",
-            "prices": {
-              "home": 1.9091,
-              "away": 3.35,
-              "draw": 3.85
-            },
-            "devig_pct": {
-              "home": 48.41,
-              "away": 27.59,
-              "draw": 24.0
-            },
-            "overround_pct": 8.21,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "FC Augsburg",
-                "price": 1.9091,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.59
-            },
-            "bet_call": null
-          },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 0
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
+          "live_standing": null,
           "halftime": {
             "home_pts": 0,
             "away_pts": 0,
@@ -20168,71 +19772,10 @@
           "pick": "Draw",
           "price": 4.6,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 1,
-            "away_score": 3,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "1-3",
-          "detail": {
-            "home": "RB Leipzig",
-            "away": "Mainz",
-            "prices": {
-              "home": 1.5263,
-              "away": 4.9,
-              "draw": 4.6
-            },
-            "devig_pct": {
-              "home": 60.85,
-              "away": 18.96,
-              "draw": 20.19
-            },
-            "overround_pct": 7.67,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "RB Leipzig",
-                "price": 1.5263,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 4.27
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 15,
@@ -20247,12 +19790,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 1,
-            "opp_score": 3
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 1,
@@ -20287,71 +19825,10 @@
           "pick": "Draw",
           "price": 3.9,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 1,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "1-1",
-          "detail": {
-            "home": "SC Freiburg",
-            "away": "TSG Hoffenheim",
-            "prices": {
-              "home": 1.8,
-              "away": 3.75,
-              "draw": 3.9
-            },
-            "devig_pct": {
-              "home": 51.51,
-              "away": 24.72,
-              "draw": 23.77
-            },
-            "overround_pct": 7.86,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.9,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.9,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.9,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.9,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "TSG Hoffenheim",
-                "price": 3.75,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.32
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 15,
@@ -20366,12 +19843,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "draw",
-            "pick_score": 1,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 1,
@@ -20406,71 +19878,10 @@
           "pick": "Draw",
           "price": 5.0,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 0,
-            "away_score": 2,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "0-2",
-          "detail": {
-            "home": "AFC Bournemouth",
-            "away": "Hull City",
-            "prices": {
-              "home": 1.3704,
-              "away": 8.0,
-              "draw": 5.0
-            },
-            "devig_pct": {
-              "home": 69.19,
-              "away": 11.85,
-              "draw": 18.96
-            },
-            "overround_pct": 5.47,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "AFC Bournemouth",
-                "price": 1.3704,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 2.54
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 17,
@@ -20485,12 +19896,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 0,
-            "opp_score": 2
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 0,
             "away_pts": 1,
@@ -20525,71 +19931,10 @@
           "pick": "Draw",
           "price": 4.0,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 3,
-            "away_score": 3,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "3-3",
-          "detail": {
-            "home": "Aston Villa",
-            "away": "Crystal Palace",
-            "prices": {
-              "home": 1.6897,
-              "away": 4.8,
-              "draw": 4.0
-            },
-            "devig_pct": {
-              "home": 56.36,
-              "away": 19.84,
-              "draw": 23.81
-            },
-            "overround_pct": 5.02,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.0,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Aston Villa",
-                "price": 1.6897,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 3.27
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 17,
@@ -20604,12 +19949,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "draw",
-            "pick_score": 3,
-            "opp_score": 3
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-11",
@@ -20625,71 +19965,10 @@
           "pick": "Draw",
           "price": 4.7,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-1",
-          "detail": {
-            "home": "Leeds United",
-            "away": "Ipswich Town",
-            "prices": {
-              "home": 1.4444,
-              "away": 7.0,
-              "draw": 4.7
-            },
-            "devig_pct": {
-              "home": 66.06,
-              "away": 13.63,
-              "draw": 20.3
-            },
-            "overround_pct": 4.8,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.7,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.7,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.7,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.7,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Leeds United",
-                "price": 1.4444,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 2.73
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 17,
@@ -20704,12 +19983,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 0,
@@ -20744,71 +20018,10 @@
           "pick": "Draw",
           "price": 4.6,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 3,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "3-1",
-          "detail": {
-            "home": "Manchester United",
-            "away": "Coventry City",
-            "prices": {
-              "home": 1.5714,
-              "away": 5.25,
-              "draw": 4.6
-            },
-            "devig_pct": {
-              "home": 60.94,
-              "away": 18.24,
-              "draw": 20.82
-            },
-            "overround_pct": 4.42,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.6,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Manchester United",
-                "price": 1.5714,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.19
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 17,
@@ -20823,12 +20036,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 3,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 3,
             "away_pts": 0,
@@ -20863,71 +20071,10 @@
           "pick": "Draw",
           "price": 3.85,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-1",
-          "detail": {
-            "home": "Rayo Vallecano",
-            "away": "Levante",
-            "prices": {
-              "home": 1.8,
-              "away": 4.4,
-              "draw": 3.85
-            },
-            "devig_pct": {
-              "home": 53.29,
-              "away": 21.8,
-              "draw": 24.91
-            },
-            "overround_pct": 4.26,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.85,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Levante",
-                "price": 4.4,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 3.0
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 18,
@@ -20942,12 +20089,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 0,
@@ -20982,71 +20124,10 @@
           "pick": "Draw",
           "price": 4.8,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 1,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "1-1",
-          "detail": {
-            "home": "Lille",
-            "away": "AJ Auxerre",
-            "prices": {
-              "home": 1.4167,
-              "away": 7.5,
-              "draw": 4.8
-            },
-            "devig_pct": {
-              "home": 67.38,
-              "away": 12.73,
-              "draw": 19.89
-            },
-            "overround_pct": 4.75,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.8,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.8,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.8,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.8,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Lille",
-                "price": 1.4167,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 2.75
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 19,
@@ -21061,12 +20142,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "draw",
-            "pick_score": 1,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 0,
             "away_pts": 1,
@@ -21101,71 +20177,10 @@
           "pick": "Draw",
           "price": 5.0,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 4,
-            "away_score": 4,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "4-4",
-          "detail": {
-            "home": "Frosinone",
-            "away": "Internazionale",
-            "prices": {
-              "home": 5.25,
-              "away": 1.4444,
-              "draw": 5.0
-            },
-            "devig_pct": {
-              "home": 17.59,
-              "away": 63.94,
-              "draw": 18.47
-            },
-            "overround_pct": 8.28,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw. (3 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Internazionale",
-                "price": 1.4444,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.88
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 20,
@@ -21180,12 +20195,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "draw",
-            "pick_score": 4,
-            "opp_score": 4
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 4,
             "away_pts": 1,
@@ -21220,70 +20230,10 @@
           "pick": "St. John's Red Storm",
           "price": 1.6452,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 64,
-            "away_score": 62,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "64-62",
-          "detail": {
-            "home": "St. John's Red Storm",
-            "away": "Arizona Wildcats",
-            "prices": {
-              "home": 1.6452,
-              "away": 2.3,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 58.3,
-              "away": 41.7
-            },
-            "overround_pct": 4.26,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "St. John's Red Storm",
-                "price": 1.6452,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "St. John's Red Storm",
-                "price": 1.6452,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              },
-              {
-                "court": "Quantum",
-                "pick": "St. John's Red Storm",
-                "price": 1.6452,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              },
-              {
-                "court": "Selector",
-                "pick": "St. John's Red Storm",
-                "price": 1.6452,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "St. John's Red Storm",
-                "price": 1.6452,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              }
-            ],
-            "totals": {
-              "line": 167.5,
-              "projection": 161.22
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21298,12 +20248,7 @@
             "pick_latest_price": 1.6173,
             "pick_move_pct": -1.7
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "home",
-            "pick_score": 64,
-            "opp_score": 62
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 28,
             "away_pts": 30,
@@ -21338,70 +20283,10 @@
           "pick": "Louisville Cardinals",
           "price": 1.4348,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 91,
-            "away_score": 74,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "91-74",
-          "detail": {
-            "home": "Michigan Wolverines",
-            "away": "Louisville Cardinals",
-            "prices": {
-              "home": 2.9,
-              "away": 1.4348,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 33.1,
-              "away": 66.9
-            },
-            "overround_pct": 4.18,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Louisville Cardinals",
-                "price": 1.4348,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "Louisville Cardinals",
-                "price": 1.4348,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Michigan Wolverines",
-                "price": 2.9,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Selector",
-                "pick": "Louisville Cardinals",
-                "price": 1.4348,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Louisville Cardinals",
-                "price": 1.4348,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
-              }
-            ],
-            "totals": {
-              "line": 164.5,
-              "projection": 161.33
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21416,12 +20301,7 @@
             "pick_latest_price": 1.5556,
             "pick_move_pct": 8.42
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "away",
-            "pick_score": 74,
-            "opp_score": 91
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 40,
             "away_pts": 29,
@@ -21456,70 +20336,10 @@
           "pick": "Memphis Tigers",
           "price": 5.25,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 90,
-            "away_score": 76,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "90-76",
-          "detail": {
-            "home": "Baylor Bears",
-            "away": "Memphis Tigers",
-            "prices": {
-              "home": 1.1739,
-              "away": 5.25,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 81.73,
-              "away": 18.27
-            },
-            "overround_pct": 4.23,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Baylor Bears",
-                "price": 1.1739,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "Memphis Tigers",
-                "price": 5.25,
-                "reason": "Differential-gap band flip — a differential gap in the 10-15 band flips the pick. (3 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Baylor Bears",
-                "price": 1.1739,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              },
-              {
-                "court": "Selector",
-                "pick": "Baylor Bears",
-                "price": 1.1739,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Baylor Bears",
-                "price": 1.1739,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
-              }
-            ],
-            "totals": {
-              "line": 158.5,
-              "projection": 155.41
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21534,12 +20354,7 @@
             "pick_latest_price": 5.25,
             "pick_move_pct": 0.0
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "away",
-            "pick_score": 76,
-            "opp_score": 90
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-19",
@@ -21555,70 +20370,10 @@
           "pick": "Dayton Flyers",
           "price": 5.1,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 95,
-            "away_score": 81,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "95-81",
-          "detail": {
-            "home": "Florida State Seminoles",
-            "away": "Dayton Flyers",
-            "prices": {
-              "home": 1.1818,
-              "away": 5.1,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 81.19,
-              "away": 18.81
-            },
-            "overround_pct": 4.22,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Florida State Seminoles",
-                "price": 1.1818,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "Dayton Flyers",
-                "price": 5.1,
-                "reason": "Differential-gap band flip — a differential gap in the 10-15 band flips the pick. (3 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Florida State Seminoles",
-                "price": 1.1818,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              },
-              {
-                "court": "Selector",
-                "pick": "Florida State Seminoles",
-                "price": 1.1818,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Florida State Seminoles",
-                "price": 1.1818,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
-              }
-            ],
-            "totals": {
-              "line": 153.5,
-              "projection": 153.33
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21633,12 +20388,7 @@
             "pick_latest_price": 5.55,
             "pick_move_pct": 8.82
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "away",
-            "pick_score": 81,
-            "opp_score": 95
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-20",
@@ -21654,70 +20404,10 @@
           "pick": "Providence Friars",
           "price": 1.4202,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 75,
-            "away_score": 71,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "75-71",
-          "detail": {
-            "home": "Rhode Island Rams",
-            "away": "Providence Friars",
-            "prices": {
-              "home": 2.95,
-              "away": 1.4202,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 32.5,
-              "away": 67.5
-            },
-            "overround_pct": 4.31,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Providence Friars",
-                "price": 1.4202,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "Providence Friars",
-                "price": 1.4202,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Providence Friars",
-                "price": 1.4202,
-                "reason": "Clause ball_dog_veto is the last to move the pick."
-              },
-              {
-                "court": "Selector",
-                "pick": "Providence Friars",
-                "price": 1.4202,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Providence Friars",
-                "price": 1.4202,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
-              }
-            ],
-            "totals": {
-              "line": 140.5,
-              "projection": 142.28
-            },
-            "bet_call": "LEDGER BET - Providence Friars 25m @ 1.4202. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21732,12 +20422,7 @@
             "pick_latest_price": 1.3704,
             "pick_move_pct": -3.51
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "away",
-            "pick_score": 71,
-            "opp_score": 75
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 33,
             "away_pts": 38,
@@ -21772,70 +20457,10 @@
           "pick": "Oklahoma Sooners",
           "price": 2.05,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 54,
-            "away_score": 59,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "54-59",
-          "detail": {
-            "home": "Oklahoma Sooners",
-            "away": "Arizona State Sun Devils",
-            "prices": {
-              "home": 2.05,
-              "away": 1.8,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 46.75,
-              "away": 53.25
-            },
-            "overround_pct": 4.34,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Arizona State Sun Devils",
-                "price": 1.8,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              },
-              {
-                "court": "Regime",
-                "pick": "Oklahoma Sooners",
-                "price": 2.05,
-                "reason": "Dog-price rule — the dog's price hits a named point, so the pick takes that side. (3 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Oklahoma Sooners",
-                "price": 2.05,
-                "reason": "Clause sport_venue_dogprice_range_flip is the last to move the pick. (3 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Selector",
-                "pick": "Oklahoma Sooners",
-                "price": 2.05,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Arizona State Sun Devils",
-                "price": 1.8,
-                "reason": "Differential-gap veto — the table gap is too wide for the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides…"
-              }
-            ],
-            "totals": {
-              "line": 141.5,
-              "projection": 145.44
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 20,
@@ -21850,12 +20475,7 @@
             "pick_latest_price": 2.1,
             "pick_move_pct": 2.44
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "home",
-            "pick_score": 54,
-            "opp_score": 59
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 19,
             "away_pts": 27,
@@ -21890,71 +20510,10 @@
           "pick": "Draw",
           "price": 3.35,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 0,
-            "away_score": 0,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "0-0",
-          "detail": {
-            "home": "Nottingham Forest",
-            "away": "Brighton & Hove Albion",
-            "prices": {
-              "home": 3.2,
-              "away": 2.3,
-              "draw": 3.35
-            },
-            "devig_pct": {
-              "home": 29.88,
-              "away": 41.57,
-              "draw": 28.54
-            },
-            "overround_pct": 4.58,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.35,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.35,
-                "reason": "Soccer ball sits on the draw — de-vig draw 28.54% >= 27% (favourite Brighton & Hove Albion de-vig 41.57%); no clause in the stack fires…"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.35,
-                "reason": "Soccer ball sits on the draw — de-vig draw 28.54% >= 27% (favourite Brighton & Hove Albion de-vig 41.57%); no clause in the stack fires…"
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.35,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Nottingham Forest",
-                "price": 3.2,
-                "reason": "Clause pricepair_ratio_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 2.5,
-              "projection": 2.58
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 20,
@@ -21969,12 +20528,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "draw",
-            "pick_score": 0,
-            "opp_score": 0
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-23",
@@ -21990,71 +20544,10 @@
           "pick": "Draw",
           "price": 4.1,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 3,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "3-1",
-          "detail": {
-            "home": "Villarreal",
-            "away": "Real Sociedad",
-            "prices": {
-              "home": 1.9524,
-              "away": 3.4,
-              "draw": 4.1
-            },
-            "devig_pct": {
-              "home": 48.77,
-              "away": 28.01,
-              "draw": 23.22
-            },
-            "overround_pct": 5.02,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 4.1,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 4.1,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 4.1,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 4.1,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Villarreal",
-                "price": 1.9524,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.3
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 22,
@@ -22069,12 +20562,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 3,
-            "opp_score": 1
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-24",
@@ -22090,71 +20578,10 @@
           "pick": "Draw",
           "price": 3.75,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-1",
-          "detail": {
-            "home": "Eintracht Frankfurt",
-            "away": "Werder Bremen",
-            "prices": {
-              "home": 2.0,
-              "away": 3.15,
-              "draw": 3.75
-            },
-            "devig_pct": {
-              "home": 46.12,
-              "away": 29.28,
-              "draw": 24.6
-            },
-            "overround_pct": 8.41,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 3.75,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Eintracht Frankfurt",
-                "price": 2.0,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 3.73
-            },
-            "bet_call": "LEDGER BET - Draw 25m @ 3.75. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 22,
@@ -22169,12 +20596,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 1
-          }
+          "live_standing": null
         },
         {
           "game_id": "S53-25",
@@ -22193,57 +20615,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Boston Bruins",
-            "away": "Detroit Red Wings",
-            "prices": {
-              "home": 1.5714,
-              "away": 2.45,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 60.92,
-              "away": 39.08
-            },
-            "overround_pct": 4.45,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Boston Bruins",
-                "price": 1.5714,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Boston Bruins",
-                "price": 1.5714,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Boston Bruins",
-                "price": 1.5714,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Boston Bruins",
-                "price": 1.5714,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Detroit Red Wings",
-                "price": 2.45,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 5.5,
-              "projection": 5.86
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22263,57 +20635,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Montreal Canadiens",
-            "away": "Florida Panthers",
-            "prices": {
-              "home": 1.8929,
-              "away": 1.9259,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 50.43,
-              "away": 49.57
-            },
-            "overround_pct": 4.75,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Montreal Canadiens",
-                "price": 1.8929,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Montreal Canadiens",
-                "price": 1.8929,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Montreal Canadiens",
-                "price": 1.8929,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Montreal Canadiens",
-                "price": 1.8929,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Florida Panthers",
-                "price": 1.9259,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 5.5,
-              "projection": 5.93
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22333,57 +20655,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Nashville Predators",
-            "away": "Columbus Blue Jackets",
-            "prices": {
-              "home": 1.7692,
-              "away": 2.1,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 54.27,
-              "away": 45.73
-            },
-            "overround_pct": 4.14,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Columbus Blue Jackets",
-                "price": 2.1,
-                "reason": "Dog-price band rule — the dog's price sits in the named band, so the pick takes the dog."
-              },
-              {
-                "court": "Regime",
-                "pick": "Nashville Predators",
-                "price": 1.7692,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Nashville Predators",
-                "price": 1.7692,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Nashville Predators",
-                "price": 1.7692,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Columbus Blue Jackets",
-                "price": 2.1,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 5.88
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22400,71 +20672,10 @@
           "pick": "Draw",
           "price": 5.0,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 0,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "0-1",
-          "detail": {
-            "home": "Napoli",
-            "away": "Lecce",
-            "prices": {
-              "home": 1.339,
-              "away": 7.0,
-              "draw": 5.0
-            },
-            "devig_pct": {
-              "home": 68.54,
-              "away": 13.11,
-              "draw": 18.35
-            },
-            "overround_pct": 8.97,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 5.0,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Napoli",
-                "price": 1.339,
-                "reason": "Dog-price band rule — the dog's price sits in the named band, so the pick takes the dog. (2 clauses moved the pick; the last one decides…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 2.81
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 26,
@@ -22479,12 +20690,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 0,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 0,
             "away_pts": 1,
@@ -22519,71 +20725,10 @@
           "pick": "Draw",
           "price": 6.0,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 2,
-            "away_score": 1,
-            "clock": null,
-            "period": 2,
-            "detail": "FT",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "2-1",
-          "detail": {
-            "home": "AS Monaco",
-            "away": "Angers",
-            "prices": {
-              "home": 1.2632,
-              "away": 10.5,
-              "draw": 6.0
-            },
-            "devig_pct": {
-              "home": 75.14,
-              "away": 9.04,
-              "draw": 15.82
-            },
-            "overround_pct": 5.35,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Draw",
-                "price": 6.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Regime",
-                "pick": "Draw",
-                "price": 6.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Draw",
-                "price": 6.0,
-                "reason": "Soccer draw rule — the stack's soccer clause sets the pick to the draw."
-              },
-              {
-                "court": "Selector",
-                "pick": "Draw",
-                "price": 6.0,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "AS Monaco",
-                "price": 1.2632,
-                "reason": "Vanguard ball falls back to the market favourite — the fragility screen was not frozen for this game, so there is no true-ball read; no…"
-              }
-            ],
-            "totals": {
-              "line": 3.5,
-              "projection": 2.88
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "pinnacle (fallback)",
             "captures": 24,
@@ -22598,12 +20743,7 @@
             "pick_latest_price": null,
             "pick_move_pct": null
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "draw",
-            "pick_score": 2,
-            "opp_score": 1
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 1,
             "away_pts": 1,
@@ -22641,57 +20781,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Pittsburgh Penguins",
-            "away": "New Jersey Devils",
-            "prices": {
-              "home": 2.24,
-              "away": 1.6757,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 42.79,
-              "away": 57.21
-            },
-            "overround_pct": 4.32,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "New Jersey Devils",
-                "price": 1.6757,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Pittsburgh Penguins",
-                "price": 2.24,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Pittsburgh Penguins",
-                "price": 2.24,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Selector",
-                "pick": "Pittsburgh Penguins",
-                "price": 2.24,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Pittsburgh Penguins",
-                "price": 2.24,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.65
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22711,57 +20801,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Calgary Flames",
-            "away": "Washington Capitals",
-            "prices": {
-              "home": 2.36,
-              "away": 1.6173,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 40.66,
-              "away": 59.34
-            },
-            "overround_pct": 4.2,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Calgary Flames",
-                "price": 2.36,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Regime",
-                "pick": "Calgary Flames",
-                "price": 2.36,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Calgary Flames",
-                "price": 2.36,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Selector",
-                "pick": "Calgary Flames",
-                "price": 2.36,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Calgary Flames",
-                "price": 2.36,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.42
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22781,57 +20821,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Ottawa Senators",
-            "away": "Tampa Bay Lightning",
-            "prices": {
-              "home": 1.7692,
-              "away": 2.1,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 54.27,
-              "away": 45.73
-            },
-            "overround_pct": 4.14,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Tampa Bay Lightning",
-                "price": 2.1,
-                "reason": "Dog-price band rule — the dog's price sits in the named band, so the pick takes the dog."
-              },
-              {
-                "court": "Regime",
-                "pick": "Ottawa Senators",
-                "price": 1.7692,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Ottawa Senators",
-                "price": 1.7692,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Ottawa Senators",
-                "price": 1.7692,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Tampa Bay Lightning",
-                "price": 2.1,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 5.5,
-              "projection": 6.21
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22851,57 +20841,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "New York Rangers",
-            "away": "Colorado Avalanche",
-            "prices": {
-              "home": 2.24,
-              "away": 1.6757,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 42.79,
-              "away": 57.21
-            },
-            "overround_pct": 4.32,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Colorado Avalanche",
-                "price": 1.6757,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "New York Rangers",
-                "price": 2.24,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Quantum",
-                "pick": "New York Rangers",
-                "price": 2.24,
-                "reason": "Away-band flip — the favourite's price sits in the flip band and the favourite is away."
-              },
-              {
-                "court": "Selector",
-                "pick": "New York Rangers",
-                "price": 2.24,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "New York Rangers",
-                "price": 2.24,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.3
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22921,57 +20861,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Carolina Hurricanes",
-            "away": "Toronto Maple Leafs",
-            "prices": {
-              "home": 1.3356,
-              "away": 3.4,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 71.8,
-              "away": 28.2
-            },
-            "overround_pct": 4.28,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Toronto Maple Leafs",
-                "price": 3.4,
-                "reason": "Venue de-vig flip — a favourite at this venue in this de-vig shape gets flipped."
-              },
-              {
-                "court": "Regime",
-                "pick": "Carolina Hurricanes",
-                "price": 1.3356,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Carolina Hurricanes",
-                "price": 1.3356,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Carolina Hurricanes",
-                "price": 1.3356,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - the…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Toronto Maple Leafs",
-                "price": 3.4,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.29
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -22991,57 +20881,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Vegas Golden Knights",
-            "away": "Winnipeg Jets",
-            "prices": {
-              "home": 1.6173,
-              "away": 2.36,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 59.34,
-              "away": 40.66
-            },
-            "overround_pct": 4.2,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Vegas Golden Knights",
-                "price": 1.6173,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Vegas Golden Knights",
-                "price": 1.6173,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Vegas Golden Knights",
-                "price": 1.6173,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Vegas Golden Knights",
-                "price": 1.6173,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Winnipeg Jets",
-                "price": 2.36,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.45
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -23058,70 +20898,10 @@
           "pick": "Boston Celtics",
           "price": 1.5405,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 103,
-            "away_score": 117,
-            "clock": null,
-            "period": 4,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "103-117",
-          "detail": {
-            "home": "Detroit Pistons",
-            "away": "Boston Celtics",
-            "prices": {
-              "home": 2.55,
-              "away": 1.5405,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 37.66,
-              "away": 62.34
-            },
-            "overround_pct": 4.13,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Boston Celtics",
-                "price": 1.5405,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Boston Celtics",
-                "price": 1.5405,
-                "reason": "Trips veto — the fragility count cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one decides it.)"
-              },
-              {
-                "court": "Quantum",
-                "pick": "Boston Celtics",
-                "price": 1.5405,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Boston Celtics",
-                "price": 1.5405,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Boston Celtics",
-                "price": 1.5405,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game. VG26 sitting Vanguard king (court_state.json) -…"
-              }
-            ],
-            "totals": {
-              "line": 206.5,
-              "projection": 215.52
-            },
-            "bet_call": null
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 42,
@@ -23136,12 +20916,7 @@
             "pick_latest_price": 1.5076,
             "pick_move_pct": -2.14
           },
-          "live_standing": {
-            "standing": "winning",
-            "side": "away",
-            "pick_score": 117,
-            "opp_score": 103
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 59,
             "away_pts": 51,
@@ -23179,57 +20954,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Minnesota Wild",
-            "away": "Philadelphia Flyers",
-            "prices": {
-              "home": 1.4348,
-              "away": 2.9,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 66.9,
-              "away": 33.1
-            },
-            "overround_pct": 4.18,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Minnesota Wild",
-                "price": 1.4348,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Minnesota Wild",
-                "price": 1.4348,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Minnesota Wild",
-                "price": 1.4348,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Minnesota Wild",
-                "price": 1.4348,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Philadelphia Flyers",
-                "price": 2.9,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.03
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -23246,70 +20971,10 @@
           "pick": "Portland Trail Blazers",
           "price": 1.6173,
           "outcome": null,
-          "live": {
-            "state": "final",
-            "home_score": 88,
-            "away_score": 102,
-            "clock": null,
-            "period": 4,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "88-102",
-          "detail": {
-            "home": "Portland Trail Blazers",
-            "away": "Memphis Grizzlies",
-            "prices": {
-              "home": 1.6173,
-              "away": 2.36,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 59.34,
-              "away": 40.66
-            },
-            "overround_pct": 4.2,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Portland Trail Blazers",
-                "price": 1.6173,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Portland Trail Blazers",
-                "price": 1.6173,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Portland Trail Blazers",
-                "price": 1.6173,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Portland Trail Blazers",
-                "price": 1.6173,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Portland Trail Blazers",
-                "price": 1.6173,
-                "reason": "Differential-dog veto — the dog's own differential cancels the dog pick; the favourite holds. (2 clauses moved the pick; the last one…"
-              }
-            ],
-            "totals": {
-              "line": 224.5,
-              "projection": 225.67
-            },
-            "bet_call": "LEDGER BET - Portland Trail Blazers 25m @ 1.6173. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings)."
-          },
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "detail": null,
           "clv": {
             "source": "espn/draftkings",
             "captures": 51,
@@ -23324,12 +20989,7 @@
             "pick_latest_price": 1.5882,
             "pick_move_pct": -1.8
           },
-          "live_standing": {
-            "standing": "losing",
-            "side": "home",
-            "pick_score": 88,
-            "opp_score": 102
-          },
+          "live_standing": null,
           "halftime": {
             "home_pts": 42,
             "away_pts": 51,
@@ -23367,57 +21027,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Los Angeles Kings",
-            "away": "Utah Mammoth",
-            "prices": {
-              "home": 1.8696,
-              "away": 1.9524,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 51.08,
-              "away": 48.92
-            },
-            "overround_pct": 4.71,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Los Angeles Kings",
-                "price": 1.8696,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Los Angeles Kings",
-                "price": 1.8696,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Los Angeles Kings",
-                "price": 1.8696,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Los Angeles Kings",
-                "price": 1.8696,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Utah Mammoth",
-                "price": 1.9524,
-                "reason": "Clause devig_range_flip is the last to move the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does not…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.6
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         },
         {
@@ -23437,57 +21047,7 @@
           "live": null,
           "display_state": null,
           "display_final_score": null,
-          "detail": {
-            "home": "Vancouver Canucks",
-            "away": "Dallas Stars",
-            "prices": {
-              "home": 3.7,
-              "away": 1.2941,
-              "draw": null
-            },
-            "devig_pct": {
-              "home": 25.91,
-              "away": 74.09
-            },
-            "overround_pct": 4.3,
-            "kings": [
-              {
-                "court": "Legacy",
-                "pick": "Dallas Stars",
-                "price": 1.2941,
-                "reason": "Legacy ball is market-only: the de-vig favourite holds; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Regime",
-                "pick": "Dallas Stars",
-                "price": 1.2941,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Quantum",
-                "pick": "Dallas Stars",
-                "price": 1.2941,
-                "reason": "The court's ball takes the market favourite; no clause in the stack fires on this game."
-              },
-              {
-                "court": "Selector",
-                "pick": "Dallas Stars",
-                "price": 1.2941,
-                "reason": "Selector G547 DV7080BBAWAY SUBSTITUTE-LAYER over g424.r1 (bases: Legacy G751 / Regime G817 / Quantum G761 TIGHTENOVR93 kings) - all…"
-              },
-              {
-                "court": "Vanguard",
-                "pick": "Vancouver Canucks",
-                "price": 3.7,
-                "reason": "Sport flip — this sport's standing rule flips the pick. VG26 sitting Vanguard king (court_state.json) - computed for grading; it does…"
-              }
-            ],
-            "totals": {
-              "line": 6.5,
-              "projection": 6.37
-            },
-            "bet_call": null
-          },
+          "detail": null,
           "live_standing": null
         }
       ],
@@ -23506,26 +21066,11 @@
           "pnl_m": null,
           "final_score": null,
           "tip_at": "2026-12-05T11:00:00-06:00",
-          "live": {
-            "state": "final",
-            "home_score": 75,
-            "away_score": 71,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "75-71",
-          "live_standing": {
-            "standing": "winning",
-            "side": "home",
-            "pick_score": 75,
-            "opp_score": 71
-          },
-          "reason": "LEDGER BET - Providence Friars 25m @ 1.4202. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "live_standing": null,
+          "reason": null,
           "user_bet": false,
           "user_stake_m": null,
           "user_price": null
@@ -23544,26 +21089,11 @@
           "pnl_m": null,
           "final_score": null,
           "tip_at": "2026-12-05T11:00:00-06:00",
-          "live": {
-            "state": "final",
-            "home_score": 75,
-            "away_score": 71,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "75-71",
-          "live_standing": {
-            "standing": "winning",
-            "side": "home",
-            "pick_score": 75,
-            "opp_score": 71
-          },
-          "reason": "LEDGER BET - Providence Friars 25m @ 1.4202. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "live_standing": null,
+          "reason": null,
           "user_bet": false,
           "user_stake_m": null,
           "user_price": null
@@ -23585,26 +21115,11 @@
           "pnl_m": null,
           "final_score": null,
           "tip_at": "2026-12-05T11:00:00-06:00",
-          "live": {
-            "state": "final",
-            "home_score": 75,
-            "away_score": 71,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "75-71",
-          "live_standing": {
-            "standing": "winning",
-            "side": "home",
-            "pick_score": 75,
-            "opp_score": 71
-          },
-          "reason": "LEDGER BET - Providence Friars 25m @ 1.4202. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "live_standing": null,
+          "reason": null,
           "user_bet": false,
           "user_stake_m": null,
           "user_price": null
@@ -23624,26 +21139,11 @@
           "pnl_m": null,
           "final_score": null,
           "tip_at": "2026-12-05T11:00:00-06:00",
-          "live": {
-            "state": "final",
-            "home_score": 75,
-            "away_score": 71,
-            "clock": null,
-            "period": 2,
-            "detail": "Final",
-            "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-            "source": "ESPN",
-            "official": false
-          },
-          "display_state": "final",
-          "display_final_score": "75-71",
-          "live_standing": {
-            "standing": "winning",
-            "side": "home",
-            "pick_score": 75,
-            "opp_score": 71
-          },
-          "reason": "LEDGER BET - Providence Friars 25m @ 1.4202. Per the user's instruction (2026-11-18), every choice pick on this slip registers to the billion-bankroll ledger at flat 25m; the pick is the card pick - the sitting Selector king's (G547 DV7080BBAWAY substitute-layer over the TIGHTENOVR93 base kings).",
+          "live": null,
+          "display_state": null,
+          "display_final_score": null,
+          "live_standing": null,
+          "reason": null,
           "user_bet": false,
           "user_stake_m": null,
           "user_price": null
@@ -24921,19 +22421,9 @@
       "fire": null,
       "final_score": null,
       "tip_at": "2026-12-05T11:00:00-06:00",
-      "live": {
-        "state": "final",
-        "home_score": 75,
-        "away_score": 71,
-        "clock": null,
-        "period": 2,
-        "detail": "Final",
-        "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-        "source": "ESPN",
-        "official": false
-      },
-      "display_state": "final",
-      "display_final_score": "75-71"
+      "live": null,
+      "display_state": null,
+      "display_final_score": null
     },
     {
       "slip": 53,
@@ -24950,19 +22440,9 @@
       "fire": null,
       "final_score": null,
       "tip_at": "2026-12-05T11:00:00-06:00",
-      "live": {
-        "state": "final",
-        "home_score": 75,
-        "away_score": 71,
-        "clock": null,
-        "period": 2,
-        "detail": "Final",
-        "fetched_at": "2026-12-06T00:10:29.670972-06:00",
-        "source": "ESPN",
-        "official": false
-      },
-      "display_state": "final",
-      "display_final_score": "75-71"
+      "live": null,
+      "display_state": null,
+      "display_final_score": null
     }
   ],
   "bankroll": {
@@ -25138,54 +22618,8 @@
     "losses": 25,
     "record": "19-25",
     "winrate_pct": 43.18,
-    "pending_m": 75,
-    "pending": [
-      {
-        "slip": 53,
-        "kind": "GRAND PICK",
-        "game_id": "S53-20",
-        "pick": "Rhode Island Rams",
-        "stake_m": 25,
-        "price": 2.95,
-        "status": "LOCKED",
-        "live_standing": {
-          "standing": "winning",
-          "side": "home",
-          "pick_score": 75,
-          "opp_score": 71
-        }
-      },
-      {
-        "slip": 53,
-        "kind": "CHOSEN BET",
-        "game_id": "S53-24",
-        "pick": "Werder Bremen",
-        "stake_m": 25,
-        "price": 3.15,
-        "status": "LOCKED",
-        "live_standing": {
-          "standing": "losing",
-          "side": "away",
-          "pick_score": 1,
-          "opp_score": 2
-        }
-      },
-      {
-        "slip": 53,
-        "kind": "CHOSEN BET",
-        "game_id": "S53-38",
-        "pick": "Memphis Grizzlies",
-        "stake_m": 25,
-        "price": 2.36,
-        "status": "LOCKED",
-        "live_standing": {
-          "standing": "winning",
-          "side": "away",
-          "pick_score": 102,
-          "opp_score": 88
-        }
-      }
-    ],
+    "pending_m": 0,
+    "pending": [],
     "ledger": [
       {
         "slip": 34,
@@ -26046,7 +23480,7 @@
         "price": 2.95
       }
     ],
-    "unsettled_m": 250,
+    "unsettled_m": 325,
     "note": "Chosen calls only — the grand pick, every confidence fire, and every additional named-gap chosen bet at their called stakes, on every slip dated from the start of tracking onward. The strategies' flat-25m measurement rows and the paper desks never enter this ledger."
   },
   "forward": {
@@ -26370,7 +23804,7 @@
   "hero": {
     "slip": 53,
     "date": "2026-12-05",
-    "status": "LOCKED",
+    "status": "GRADED",
     "grand_pick": {
       "game": "Rhode Island Rams v Providence Friars",
       "pick": "Rhode Island Rams",
@@ -26382,7 +23816,7 @@
   },
   "proving": {
     "board": "SLIP SELECT — Forward Proving Loop board",
-    "generated_at": "2026-12-06T00:08:18.542996-06:00",
+    "generated_at": "2026-12-06T00:15:46.487737-06:00",
     "registered_on": "2026-12-01",
     "stake_m": 25.0,
     "fresh_games_available": 136,
@@ -77587,7 +75021,7 @@
     "round11_studies": {
       "round": 11,
       "title": "The data empire — the record, measured",
-      "generated_at": "2026-12-06T00:07:40.000313-06:00",
+      "generated_at": "2026-12-06T00:15:07.341420-06:00",
       "capture_types": [
         [
           "lock_prices",
@@ -83067,7 +80501,7 @@
     },
     "round20_studies": {
       "round": 20,
-      "generated_at": "2026-12-06T00:07:40.610283-06:00",
+      "generated_at": "2026-12-06T00:15:07.836418-06:00",
       "label": "The mirror: the programme turns its instruments on the desk itself. Real scores are the desk's graded record; anything mined from old games is labelled as hindsight in its own line.",
       "anti_desk": {
         "rule": "frozen 2026-12-02: the other side of each chosen bet at the recorded prices, flat $5 paper (both other outcomes at half stake on a three-way game); if the anti-desk leads over a rolling 200 chosen bets, the desk's picks are information-negative and that verdict is published as-is",
@@ -83861,10 +81295,10 @@
       }
     },
     "round21_studies": {
-      "generated_at": "2026-12-06T00:07:41-06:00",
+      "generated_at": "2026-12-06T00:15:08-06:00",
       "label": "Round 21 — the volume machine: feed the court more games, more prices per game, and the fields it was missing.",
       "computed_from": {
-        "fresh_games_graded": 96,
+        "fresh_games_graded": 136,
         "note": "steering and focus are computed from the proving board as it stands when this runs, and re-computed at every grading"
       },
       "film_cadence": {
@@ -84085,17 +81519,17 @@
       },
       "beat_the_close": {
         "label": "STEERING ONLY — who is beating the closing price, and by how much money per bet. It steers the weekly look; it crowns nothing and buries nothing.",
-        "fresh_games_behind_it": 96,
+        "fresh_games_behind_it": 136,
         "ranked": [
           {
             "id": "beat-the-close",
             "name": "BEAT-THE-CLOSE",
             "family": "clv-filter-on-forward-1",
-            "picks_with_close": 29,
+            "picks_with_close": 38,
             "beat_rate_pct": 100.0,
-            "beat_count": 29,
-            "value_kept_m": 42.7,
-            "value_kept_per_bet_m": 1.47,
+            "beat_count": 38,
+            "value_kept_m": 71.97,
+            "value_kept_per_bet_m": 1.89,
             "fallback_priced": 0
           },
           {
@@ -84129,7 +81563,18 @@
             "beat_count": 2,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 12
+            "fallback_priced": 20
+          },
+          {
+            "id": "fade-grand",
+            "name": "FADE-GRAND",
+            "family": "fade-desk-grand-pick",
+            "picks_with_close": 5,
+            "beat_rate_pct": 60.0,
+            "beat_count": 3,
+            "value_kept_m": 0.0,
+            "value_kept_per_bet_m": 0.0,
+            "fallback_priced": 0
           },
           {
             "id": "pinn-gap3",
@@ -84165,37 +81610,26 @@
             "fallback_priced": 0
           },
           {
-            "id": "dissent-vg",
-            "name": "DISSENT-VG",
-            "family": "vanguard-lone-dissent",
-            "picks_with_close": 29,
-            "beat_rate_pct": 55.2,
-            "beat_count": 16,
+            "id": "unanim-follow",
+            "name": "UNANIM-FOLLOW",
+            "family": "king-unanimity-follow",
+            "picks_with_close": 27,
+            "beat_rate_pct": 51.9,
+            "beat_count": 14,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 17
-          },
-          {
-            "id": "unanim-fade",
-            "name": "UNANIM-FADE",
-            "family": "king-unanimity-fade",
-            "picks_with_close": 23,
-            "beat_rate_pct": 52.2,
-            "beat_count": 12,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 2
+            "fallback_priced": 3
           },
           {
             "id": "vanguard-sitting",
             "name": "VG26-OVR800870VETO-SPLIT23HOME",
             "family": "vanguard-stack",
-            "picks_with_close": 70,
-            "beat_rate_pct": 51.4,
-            "beat_count": 36,
+            "picks_with_close": 96,
+            "beat_rate_pct": 50.0,
+            "beat_count": 48,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 40
           },
           {
             "id": "coinflip-ctrl",
@@ -84209,6 +81643,17 @@
             "fallback_priced": 21
           },
           {
+            "id": "legacy-tightenovr93",
+            "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93",
+            "family": "legacy-stack",
+            "picks_with_close": 50,
+            "beat_rate_pct": 50.0,
+            "beat_count": 25,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 40
+          },
+          {
             "id": "select-gap20",
             "name": "SELECT-GAP20",
             "family": "model-gap-selectivity",
@@ -84220,37 +81665,48 @@
             "fallback_priced": 1
           },
           {
-            "id": "fade-grand",
-            "name": "FADE-GRAND",
-            "family": "fade-desk-grand-pick",
-            "picks_with_close": 4,
-            "beat_rate_pct": 50.0,
-            "beat_count": 2,
-            "value_kept_m": 0.0,
-            "value_kept_per_bet_m": 0.0,
-            "fallback_priced": 0
+            "id": "dissent-vg",
+            "name": "DISSENT-VG",
+            "family": "vanguard-lone-dissent",
+            "picks_with_close": 47,
+            "beat_rate_pct": 46.8,
+            "beat_count": 22,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 25
+          },
+          {
+            "id": "selector-g456-r4",
+            "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78",
+            "family": "selector-rule",
+            "picks_with_close": 50,
+            "beat_rate_pct": 46.0,
+            "beat_count": 23,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 40
           },
           {
             "id": "hotking-50",
             "name": "HOTKING-50",
             "family": "trailing-hot-king-rotation",
-            "picks_with_close": 70,
-            "beat_rate_pct": 48.6,
-            "beat_count": 34,
+            "picks_with_close": 90,
+            "beat_rate_pct": 45.6,
+            "beat_count": 41,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 15
+            "fallback_priced": 29
           },
           {
-            "id": "legacy-tightenovr93",
-            "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93",
-            "family": "legacy-stack",
-            "picks_with_close": 42,
-            "beat_rate_pct": 45.2,
-            "beat_count": 19,
+            "id": "unanim-fade",
+            "name": "UNANIM-FADE",
+            "family": "king-unanimity-fade",
+            "picks_with_close": 27,
+            "beat_rate_pct": 44.4,
+            "beat_count": 12,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 3
           },
           {
             "id": "cupdog",
@@ -84264,92 +81720,81 @@
             "fallback_priced": 6
           },
           {
-            "id": "unanim-follow",
-            "name": "UNANIM-FOLLOW",
-            "family": "king-unanimity-follow",
-            "picks_with_close": 23,
-            "beat_rate_pct": 43.5,
-            "beat_count": 10,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 2
-          },
-          {
-            "id": "fade-regime",
-            "name": "FADE-REGIME",
-            "family": "fade-grand-king",
-            "picks_with_close": 42,
-            "beat_rate_pct": 42.9,
-            "beat_count": 18,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 20
-          },
-          {
             "id": "regime-tightenovr93",
             "name": "ZEROTRIPFRAG-DEAP2-TRIPS1VETO-DOGGE10VETO-LGLEN227R17FLIP-REORDER33X39-TIGHTENOVR93",
             "family": "regime-stack",
-            "picks_with_close": 42,
-            "beat_rate_pct": 42.9,
-            "beat_count": 18,
+            "picks_with_close": 50,
+            "beat_rate_pct": 44.0,
+            "beat_count": 22,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
-          },
-          {
-            "id": "selector-g456-r4",
-            "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78",
-            "family": "selector-rule",
-            "picks_with_close": 42,
-            "beat_rate_pct": 42.9,
-            "beat_count": 18,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 40
           },
           {
             "id": "rest-edge",
             "name": "REST-EDGE",
             "family": "rest-differential",
-            "picks_with_close": 12,
-            "beat_rate_pct": 41.7,
-            "beat_count": 5,
+            "picks_with_close": 14,
+            "beat_rate_pct": 42.9,
+            "beat_count": 6,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
             "fallback_priced": 7
           },
           {
+            "id": "fade-regime",
+            "name": "FADE-REGIME",
+            "family": "fade-grand-king",
+            "picks_with_close": 50,
+            "beat_rate_pct": 42.0,
+            "beat_count": 21,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 32
+          },
+          {
+            "id": "quantum-sitting",
+            "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME",
+            "family": "quantum-stack",
+            "picks_with_close": 50,
+            "beat_rate_pct": 42.0,
+            "beat_count": 21,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 40
+          },
+          {
             "id": "forward-1",
             "name": "FORWARD-1",
             "family": "pfav-threshold",
-            "picks_with_close": 70,
-            "beat_rate_pct": 41.4,
-            "beat_count": 29,
+            "picks_with_close": 96,
+            "beat_rate_pct": 39.6,
+            "beat_count": 38,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 40
           },
           {
             "id": "margin-elo",
             "name": "MARGIN-ELO",
             "family": "margin-elo-model",
-            "picks_with_close": 70,
-            "beat_rate_pct": 41.4,
-            "beat_count": 29,
+            "picks_with_close": 96,
+            "beat_rate_pct": 39.6,
+            "beat_count": 38,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 40
           },
           {
             "id": "stake-kelly25",
             "name": "STAKE-KELLY25",
             "family": "kelly-overlay-on-forward-1",
-            "picks_with_close": 70,
-            "beat_rate_pct": 41.4,
-            "beat_count": 29,
+            "picks_with_close": 96,
+            "beat_rate_pct": 39.6,
+            "beat_count": 38,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 40
           },
           {
             "id": "market-blend-5050",
@@ -84358,28 +81803,6 @@
             "picks_with_close": 41,
             "beat_rate_pct": 39.0,
             "beat_count": 16,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 4
-          },
-          {
-            "id": "anti-portfolio-2",
-            "name": "ANTI-PORTFOLIO-2",
-            "family": "anti-consensus-fade-strong",
-            "picks_with_close": 36,
-            "beat_rate_pct": 38.9,
-            "beat_count": 14,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 15
-          },
-          {
-            "id": "draw-hedge",
-            "name": "DRAW-HEDGE",
-            "family": "draw-consensus-hedge",
-            "picks_with_close": 16,
-            "beat_rate_pct": 37.5,
-            "beat_count": 6,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
             "fallback_priced": 4
@@ -84407,80 +81830,101 @@
             "fallback_priced": 4
           },
           {
-            "id": "inverse-vanguard",
-            "name": "INVERSE-VANGUARD",
-            "family": "inverse-king",
-            "picks_with_close": 70,
-            "beat_rate_pct": 35.7,
-            "beat_count": 25,
-            "value_kept_m": null,
-            "value_kept_per_bet_m": null,
-            "fallback_priced": 26
-          },
-          {
-            "id": "quantum-sitting",
-            "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME",
-            "family": "quantum-stack",
-            "picks_with_close": 42,
-            "beat_rate_pct": 35.7,
+            "id": "anti-portfolio-2",
+            "name": "ANTI-PORTFOLIO-2",
+            "family": "anti-consensus-fade-strong",
+            "picks_with_close": 43,
+            "beat_rate_pct": 34.9,
             "beat_count": 15,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 26
+            "fallback_priced": 24
+          },
+          {
+            "id": "inverse-vanguard",
+            "name": "INVERSE-VANGUARD",
+            "family": "inverse-king",
+            "picks_with_close": 96,
+            "beat_rate_pct": 29.2,
+            "beat_count": 28,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 40
+          },
+          {
+            "id": "draw-hedge",
+            "name": "DRAW-HEDGE",
+            "family": "draw-consensus-hedge",
+            "picks_with_close": 34,
+            "beat_rate_pct": 26.5,
+            "beat_count": 9,
+            "value_kept_m": null,
+            "value_kept_per_bet_m": null,
+            "fallback_priced": 6
           },
           {
             "id": "live-lag",
             "name": "LIVE-LAG",
             "family": "live-price-lag",
-            "picks_with_close": 10,
-            "beat_rate_pct": 30.0,
-            "beat_count": 3,
+            "picks_with_close": 26,
+            "beat_rate_pct": 23.1,
+            "beat_count": 6,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 3
-          },
-          {
-            "id": "boredom-1",
-            "name": "BOREDOM-1",
-            "family": "slate-shortest-favourite",
-            "picks_with_close": 4,
-            "beat_rate_pct": 25.0,
-            "beat_count": 1,
-            "value_kept_m": -1.26,
-            "value_kept_per_bet_m": -0.32,
-            "fallback_priced": 0
+            "fallback_priced": 5
           },
           {
             "id": "stale-price-hunter",
             "name": "STALE-PRICE-HUNTER",
             "family": "stale-price",
-            "picks_with_close": 4,
-            "beat_rate_pct": 25.0,
+            "picks_with_close": 9,
+            "beat_rate_pct": 22.2,
+            "beat_count": 2,
+            "value_kept_m": -26.49,
+            "value_kept_per_bet_m": -2.94,
+            "fallback_priced": 0
+          },
+          {
+            "id": "boredom-1",
+            "name": "BOREDOM-1",
+            "family": "slate-shortest-favourite",
+            "picks_with_close": 5,
+            "beat_rate_pct": 20.0,
             "beat_count": 1,
-            "value_kept_m": -0.12,
-            "value_kept_per_bet_m": -0.03,
+            "value_kept_m": -1.25,
+            "value_kept_per_bet_m": -0.25,
             "fallback_priced": 0
           },
           {
             "id": "fade-steam-ghost",
             "name": "FADE-STEAM-GHOST",
             "family": "ghost-steam-fade",
-            "picks_with_close": 3,
-            "beat_rate_pct": 0.0,
-            "beat_count": 0,
+            "picks_with_close": 6,
+            "beat_rate_pct": 16.7,
+            "beat_count": 1,
             "value_kept_m": null,
             "value_kept_per_bet_m": null,
-            "fallback_priced": 1
+            "fallback_priced": 4
           }
         ],
         "testers_with_a_close_on_record": 40,
         "testers_ranked": 35,
-        "line": "35 testers have 3 or more bets with a recorded closing price on the 96 graded fresh games so far; the table grows teeth when slip 50 joins them."
+        "line": "35 testers have 3 or more bets with a recorded closing price on the 136 graded fresh games so far; the table grows teeth when slip 50 joins them."
       },
       "focus_25": {
         "label": "A FEEDING ORDER, NOT A CUT — these 25 testers get fed first in reports, in the syndicate's weighting order and in the overseer's attention. Nobody is removed, nobody is buried; the full court still scores every game.",
         "rule": "careful score first, then fresh priced bets, then real score; a tester with no careful score yet (no fresh priced bets) sorts below every scored tester; no family takes more than 5 of the 25 places on the first walk, then open places fill in score order (frozen before the list was computed)",
         "list": [
+          {
+            "id": "live-lag",
+            "name": "LIVE-LAG",
+            "family": "live-price-lag",
+            "careful_score_pct": 49.46,
+            "real_score_pct": 97.33,
+            "priced": 31,
+            "spec_kind": "live_lag",
+            "focus_rank": 1
+          },
           {
             "id": "cupdog",
             "name": "CUPDOG",
@@ -84489,7 +81933,27 @@
             "real_score_pct": 75.0,
             "priced": 15,
             "spec_kind": "cup_dog",
-            "focus_rank": 1
+            "focus_rank": 2
+          },
+          {
+            "id": "inverse-vanguard",
+            "name": "INVERSE-VANGUARD",
+            "family": "inverse-king",
+            "careful_score_pct": 22.62,
+            "real_score_pct": 27.61,
+            "priced": 136,
+            "spec_kind": "inverse_vanguard",
+            "focus_rank": 3
+          },
+          {
+            "id": "sharp-fade-3",
+            "name": "SHARP-FADE-3",
+            "family": "sharp-line-move-fade",
+            "careful_score_pct": 22.55,
+            "real_score_pct": 36.94,
+            "priced": 47,
+            "spec_kind": "sharp_move",
+            "focus_rank": 4
           },
           {
             "id": "select-gap20",
@@ -84499,17 +81963,37 @@
             "real_score_pct": 83.91,
             "priced": 11,
             "spec_kind": "model_gap_selective",
-            "focus_rank": 2
+            "focus_rank": 5
           },
           {
-            "id": "live-lag",
-            "name": "LIVE-LAG",
-            "family": "live-price-lag",
-            "careful_score_pct": 20.53,
-            "real_score_pct": 67.91,
-            "priced": 13,
-            "spec_kind": "live_lag",
-            "focus_rank": 3
+            "id": "draw-hedge",
+            "name": "DRAW-HEDGE",
+            "family": "draw-consensus-hedge",
+            "careful_score_pct": 22.43,
+            "real_score_pct": 39.25,
+            "priced": 40,
+            "spec_kind": "draw_hedge",
+            "focus_rank": 6
+          },
+          {
+            "id": "totals-gap",
+            "name": "TOTALS-GAP-P5M1",
+            "family": "totals-projection-gap",
+            "careful_score_pct": 17.65,
+            "real_score_pct": 52.95,
+            "priced": 15,
+            "spec_kind": "totals_gap",
+            "focus_rank": 7
+          },
+          {
+            "id": "portfolio-top3",
+            "name": "PORTFOLIO-TOP3",
+            "family": "portfolio-meta",
+            "careful_score_pct": 15.23,
+            "real_score_pct": 22.37,
+            "priced": 64,
+            "spec_kind": "portfolio_top3",
+            "focus_rank": 8
           },
           {
             "id": "steam-late",
@@ -84519,17 +82003,7 @@
             "real_score_pct": 159.36,
             "priced": 3,
             "spec_kind": "steam_late",
-            "focus_rank": 4
-          },
-          {
-            "id": "totals-gap",
-            "name": "TOTALS-GAP-P5M1",
-            "family": "totals-projection-gap",
-            "careful_score_pct": 14.21,
-            "real_score_pct": 46.99,
-            "priced": 13,
-            "spec_kind": "totals_gap",
-            "focus_rank": 5
+            "focus_rank": 9
           },
           {
             "id": "stake-kelly25",
@@ -84539,87 +82013,67 @@
             "real_score_pct": 28.5,
             "priced": 23,
             "spec_kind": "staking_overlay",
-            "focus_rank": 6
-          },
-          {
-            "id": "totals-gap-p3",
-            "name": "TOTALS-GAP-P3",
-            "family": "totals-projection-gap",
-            "careful_score_pct": 12.05,
-            "real_score_pct": 31.08,
-            "priced": 19,
-            "spec_kind": "totals_gap",
-            "focus_rank": 7
-          },
-          {
-            "id": "inverse-vanguard",
-            "name": "INVERSE-VANGUARD",
-            "family": "inverse-king",
-            "careful_score_pct": 11.38,
-            "real_score_pct": 14.93,
-            "priced": 96,
-            "spec_kind": "inverse_vanguard",
-            "focus_rank": 8
+            "focus_rank": 10
           },
           {
             "id": "dissent-3",
             "name": "DISSENT-3",
             "family": "dissent-chosen",
-            "careful_score_pct": 10.14,
-            "real_score_pct": 53.61,
-            "priced": 7,
+            "careful_score_pct": 11.63,
+            "real_score_pct": 46.53,
+            "priced": 10,
             "spec_kind": "dissent_3",
-            "focus_rank": 9
+            "focus_rank": 11
           },
           {
-            "id": "anti-portfolio-2",
-            "name": "ANTI-PORTFOLIO-2",
-            "family": "anti-consensus-fade-strong",
-            "careful_score_pct": 8.59,
-            "real_score_pct": 13.65,
-            "priced": 51,
-            "spec_kind": "anti_portfolio_2",
-            "focus_rank": 10
+            "id": "pinn-leads",
+            "name": "PINN-LEADS",
+            "family": "sharp-lead-lag",
+            "careful_score_pct": 10.49,
+            "real_score_pct": 45.46,
+            "priced": 9,
+            "spec_kind": "pinn_leads",
+            "focus_rank": 12
           },
           {
             "id": "unanim-fade",
             "name": "UNANIM-FADE",
             "family": "king-unanimity-fade",
-            "careful_score_pct": 7.79,
-            "real_score_pct": 17.13,
-            "priced": 25,
+            "careful_score_pct": 10.35,
+            "real_score_pct": 20.7,
+            "priced": 30,
             "spec_kind": "king_consensus",
-            "focus_rank": 11
+            "focus_rank": 13
           },
           {
-            "id": "anti-portfolio",
-            "name": "ANTI-PORTFOLIO",
-            "family": "anti-consensus-fade",
-            "careful_score_pct": 7.3,
-            "real_score_pct": 10.83,
-            "priced": 62,
-            "spec_kind": "anti_portfolio",
-            "focus_rank": 12
+            "id": "stale-price-hunter",
+            "name": "STALE-PRICE-HUNTER",
+            "family": "stale-price",
+            "careful_score_pct": 9.31,
+            "real_score_pct": 40.34,
+            "priced": 9,
+            "spec_kind": "stale_price_hunter",
+            "focus_rank": 14
           },
           {
             "id": "totals-gap-p7",
             "name": "TOTALS-GAP-P7",
             "family": "totals-projection-gap",
-            "careful_score_pct": 6.73,
-            "real_score_pct": 35.59,
-            "priced": 7,
+            "careful_score_pct": 8.95,
+            "real_score_pct": 42.51,
+            "priced": 8,
             "spec_kind": "totals_gap",
-            "focus_rank": 13
+            "focus_rank": 15
           },
           {
-            "id": "longshot-fade-4",
-            "name": "LONGSHOT-FADE-4",
-            "family": "price-band",
-            "careful_score_pct": 6.34,
-            "real_score_pct": 12.69,
-            "priced": 30,
-            "spec_kind": "price_band",
-            "focus_rank": 14
+            "id": "totals-gap-p3",
+            "name": "TOTALS-GAP-P3",
+            "family": "totals-projection-gap",
+            "careful_score_pct": 8.78,
+            "real_score_pct": 19.75,
+            "priced": 24,
+            "spec_kind": "totals_gap",
+            "focus_rank": 16
           },
           {
             "id": "injury-adj",
@@ -84629,7 +82083,17 @@
             "real_score_pct": 26.89,
             "priced": 9,
             "spec_kind": "injury_adj",
-            "focus_rank": 15
+            "focus_rank": 17
+          },
+          {
+            "id": "beat-the-close",
+            "name": "BEAT-THE-CLOSE",
+            "family": "clv-filter-on-forward-1",
+            "careful_score_pct": 5.69,
+            "real_score_pct": 10.19,
+            "priced": 38,
+            "spec_kind": "beat_the_close",
+            "focus_rank": 18
           },
           {
             "id": "ensemble-7030",
@@ -84639,17 +82103,7 @@
             "real_score_pct": 20.91,
             "priced": 11,
             "spec_kind": "ensemble_blend",
-            "focus_rank": 16
-          },
-          {
-            "id": "forward-1",
-            "name": "FORWARD-1",
-            "family": "pfav-threshold",
-            "careful_score_pct": 5.07,
-            "real_score_pct": 6.66,
-            "priced": 96,
-            "spec_kind": "pfav_threshold",
-            "focus_rank": 17
+            "focus_rank": 19
           },
           {
             "id": "existence-1",
@@ -84659,17 +82113,47 @@
             "real_score_pct": 80.5,
             "priced": 2,
             "spec_kind": "existence_gap",
-            "focus_rank": 18
+            "focus_rank": 20
           },
           {
-            "id": "goalie-backup",
-            "name": "GOALIE-BACKUP",
-            "family": "nhl-backup-goalie-fade",
-            "careful_score_pct": 4.84,
-            "real_score_pct": 150.0,
-            "priced": 1,
-            "spec_kind": "goalie_backup",
-            "focus_rank": 19
+            "id": "rest-edge",
+            "name": "REST-EDGE",
+            "family": "rest-differential",
+            "careful_score_pct": 4.78,
+            "real_score_pct": 11.6,
+            "priced": 21,
+            "spec_kind": "rest_edge",
+            "focus_rank": 21
+          },
+          {
+            "id": "anti-portfolio-2",
+            "name": "ANTI-PORTFOLIO-2",
+            "family": "anti-consensus-fade-strong",
+            "careful_score_pct": 4.27,
+            "real_score_pct": 6.18,
+            "priced": 67,
+            "spec_kind": "anti_portfolio_2",
+            "focus_rank": 22
+          },
+          {
+            "id": "anti-portfolio",
+            "name": "ANTI-PORTFOLIO",
+            "family": "anti-consensus-fade",
+            "careful_score_pct": 3.39,
+            "real_score_pct": 4.63,
+            "priced": 82,
+            "spec_kind": "anti_portfolio",
+            "focus_rank": 23
+          },
+          {
+            "id": "trap-fav-fade",
+            "name": "TRAP-FAV-FADE",
+            "family": "price-band",
+            "careful_score_pct": 3.29,
+            "real_score_pct": 12.27,
+            "priced": 11,
+            "spec_kind": "price_band",
+            "focus_rank": 24
           },
           {
             "id": "select-gap10",
@@ -84679,56 +82163,6 @@
             "real_score_pct": 6.66,
             "priced": 23,
             "spec_kind": "model_gap_selective",
-            "focus_rank": 20
-          },
-          {
-            "id": "rest-edge",
-            "name": "REST-EDGE",
-            "family": "rest-differential",
-            "careful_score_pct": 2.68,
-            "real_score_pct": 6.9,
-            "priced": 19,
-            "spec_kind": "rest_edge",
-            "focus_rank": 21
-          },
-          {
-            "id": "weather-fade-dog",
-            "name": "WEATHER-FADE-DOG",
-            "family": "weather-conditional-fade",
-            "careful_score_pct": 2.53,
-            "real_score_pct": 4.14,
-            "priced": 47,
-            "spec_kind": "weather_fade_dog",
-            "focus_rank": 22
-          },
-          {
-            "id": "market-blend-8515",
-            "name": "MARKET-BLEND-8515",
-            "family": "market-model-blend",
-            "careful_score_pct": 1.17,
-            "real_score_pct": 1.95,
-            "priced": 45,
-            "spec_kind": "market_blend",
-            "focus_rank": 23
-          },
-          {
-            "id": "draw-hedge",
-            "name": "DRAW-HEDGE",
-            "family": "draw-consensus-hedge",
-            "careful_score_pct": 0.5,
-            "real_score_pct": 1.25,
-            "priced": 20,
-            "spec_kind": "draw_hedge",
-            "focus_rank": 24
-          },
-          {
-            "id": "anchor-price",
-            "name": "ANCHOR-PRICE",
-            "family": "market-anchored",
-            "careful_score_pct": 0.08,
-            "real_score_pct": 0.91,
-            "priced": 3,
-            "spec_kind": "anchor_price",
             "focus_rank": 25
           }
         ],
@@ -84883,12 +82317,12 @@
           "id": "goalie-backup",
           "name": "GOALIE-BACKUP",
           "state": "registered",
-          "games": 1,
-          "priced": 1,
-          "W": 1,
-          "L": 0,
-          "pnl_m": 37.5,
-          "roi_pct": 150.0,
+          "games": 9,
+          "priced": 9,
+          "W": 4,
+          "L": 5,
+          "pnl_m": -34.31,
+          "roi_pct": -15.25,
           "gate": "its field is wired from slip 51 (the T-60 capture + this round's extension builder, run by the grading chain)"
         },
         "goalie_demo": {
@@ -84969,32 +82403,32 @@
           {
             "id": "legacy-tightenovr93",
             "name": "COINFLIP64-DEAP6-SPLIT26S15-LGLENMOD17FLIP-HBHOMEDV7590FLIP-DIFFFAVNEG2510FLIP-TIGHTENOVR93",
-            "priced": 96,
-            "roi_pct": -19.07
+            "priced": 136,
+            "roi_pct": -10.87
           },
           {
             "id": "regime-tightenovr93",
             "name": "ZEROTRIPFRAG-DEAP2-TRIPS1VETO-DOGGE10VETO-LGLEN227R17FLIP-REORDER33X39-TIGHTENOVR93",
-            "priced": 96,
-            "roi_pct": -15.36
+            "priced": 136,
+            "roi_pct": -13.03
           },
           {
             "id": "quantum-sitting",
             "name": "DEVIG538FLIP-DEAP4-DOGGE10VETO-GRID8090OVRHIXHOME-REORDER11X30-SPLIT17HOME",
-            "priced": 96,
-            "roi_pct": -32.37
+            "priced": 136,
+            "roi_pct": -21.18
           },
           {
             "id": "selector-g456-r4",
             "name": "ABLATION-BBDVGE80-TENNISTOP-DOGC719PAIR31262-DOGLEN23PAIR78",
-            "priced": 96,
-            "roi_pct": -27.45
+            "priced": 136,
+            "roi_pct": -19.83
           },
           {
             "id": "vanguard-sitting",
             "name": "VG26-OVR800870VETO-SPLIT23HOME",
-            "priced": 96,
-            "roi_pct": -24.97
+            "priced": 136,
+            "roi_pct": -31.68
           }
         ]
       },
@@ -85009,35 +82443,35 @@
         "criteria": "PROVING.md round-23 section 2, frozen 2026-12-03 before any further grading",
         "read_at_priced": 100,
         "pooled": {
-          "priced": 96,
-          "W": 49,
-          "L": 47,
-          "roi_pct": 6.66
+          "priced": 136,
+          "W": 63,
+          "L": 73,
+          "roi_pct": 1.29
         },
         "by_sport": {
           "basketball": {
-            "priced": 42,
-            "W": 28,
-            "L": 14,
-            "roi_pct": 16.42
+            "priced": 50,
+            "W": 32,
+            "L": 18,
+            "roi_pct": 13.02
           },
           "hockey": {
-            "priced": 19,
-            "W": 7,
-            "L": 12,
-            "roi_pct": -21.76
+            "priced": 31,
+            "W": 10,
+            "L": 21,
+            "roi_pct": -36.79
           },
           "soccer": {
-            "priced": 35,
-            "W": 14,
-            "L": 21,
-            "roi_pct": 10.38
+            "priced": 55,
+            "W": 21,
+            "L": 34,
+            "roi_pct": 12.09
           }
         }
       },
       "ghost_prekill": {
         "label": "PRACTICE ONLY — the ghost pre-kill judges unregistered ideas on filmed games that were never on a slip. It bars registration; it is never proof and never touches a registered tester.",
-        "generated_at": "2026-12-06T00:07:41.413365-06:00",
+        "generated_at": "2026-12-06T00:15:08.663106-06:00",
         "bars_frozen": {
           "min_priced_practice_bets": 40,
           "max_return_pct": -15.0,
@@ -88840,14 +86274,14 @@
     ]
   },
   "self_check": {
-    "ok": false,
-    "checked_at": "2026-12-06T00:10:29.321821-06:00",
+    "ok": true,
+    "checked_at": "2026-12-06T00:16:51.350607-06:00",
     "items": {
       "spec_seals": true,
       "forward_records": true,
       "wallets": true,
-      "ledger_totals": false,
-      "published_board": false,
+      "ledger_totals": true,
+      "published_board": true,
       "settled": true
     },
     "liar_test_ok": true
@@ -89079,9 +86513,9 @@
     "source": "the slip's own frozen availability record, captured at lock"
   },
   "system_health": {
-    "board_generated_at": "2026-12-06T00:08:18.542996-06:00",
-    "board_age_hours": 0.04,
-    "previous_publish_age_hours": 0.19,
+    "board_generated_at": "2026-12-06T00:15:46.487737-06:00",
+    "board_age_hours": 0.03,
+    "previous_publish_age_hours": 0.11,
     "arm_backstop": {
       "slip": 53,
       "checked_at": "2026-12-06T05:58:32Z",
