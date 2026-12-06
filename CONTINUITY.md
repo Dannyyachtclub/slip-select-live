@@ -8,14 +8,15 @@ that makes material progress must update this file and push it in the same run**
 Last updated: 2026-12-05 (wave loop — WAVE 2
 AUTHORED "PROVE THE FIXES HOLD"; TRANCHE 1 LANDED THE
 SIZE GOVERNOR + THE SLIP-53 GRADING PRE-REGISTRATION;
-RENDER RE-CHECK IN FLIGHT: plain summary: Wave 1 is
+RENDER RE-CHECK PASSED: plain summary: Wave 1 is
 done, so the loop wrote Wave 2 — prove the fixes
-actually hold — and landed its first two builds: a
+actually hold — and landed its first tranche: a
 watcher that packs the publish folder before it can
-burst its size cap again, and the slip-53 grading
-lines written down before any grade exists. The
-live-page re-check of the Wave 1 repair is in flight
-via the browser. Ledger byte-identical (704 rows,
+burst its size cap again, the slip-53 grading lines
+written down before any grade exists, and the
+live-page re-check of the Wave 1 repair — all five
+checks pass on the rendered page. Ledger
+byte-identical (704 rows,
 68a51d65...); fresh count stays 96. Full record:
 section 8 item 123.
 Prior stamp: 2026-12-05 (improvement loop run 105 — NO
@@ -13716,6 +13717,35 @@ Kind of act (section 5
     file), removing the slip-arm-backstop-slip53 job
     at slip-53 grading. Kind of act (section 5 rule
     19): NON-COURT (wave-loop tranche).
+
+    Addendum — ITEM 1 LANDED, live render re-check
+    (~7:25 PM Calgary; browser 7:21–7:25 PM): all
+    five checks PASS on the rendered live page (Home
+    + Today tabs, slip 53, 40 games), both extra
+    checks PASS. (1) "Updated Dec 5, 2026, 7:13 p.m."
+    — after the 7:10 PM repair push, no propagation
+    delay. (2) Live strip shows "Capture backstop
+    armed — all arms live as of Dec 5, 2026, 7:13
+    p.m." (3) All 40 cards show only "2 OF 2 LIVING
+    KINGS" (32) or "1 OF 2 LIVING KINGS" (8) — no "4
+    OF 5 KINGS" anywhere; living kings confirmed as
+    Legacy + Regime. (4) Every card's OUR PICK is
+    backed by at least one living king; the eight "1
+    OF 2" picks are all Regime's, never Selector-only
+    (Selector named a bust king on Home, wallet frozen
+    -$31.75). (5) Chelsea v Liverpool Draw @ 3.85 on
+    both tabs; the 2.05 away price appears only as
+    Vanguard's pick. Hero empty state and LOW
+    slate-risk gauge (0 of 40 shared, warning line 8)
+    confirmed. LIMITATION, recorded honestly: the
+    browser window rendered at 1536 px wide and could
+    not narrow to phone width, so content is verified
+    but phone-width layout was not separately tested —
+    a phone-width check is owed to a later run.
+    Tranche 1 is COMPLETE (items 1 + 2 + 4 landed).
+    Wave 2's remaining work is Tranche 2 (item 3, the
+    slip-54 live-trail fetch timeout) at the slip-54
+    assembly after slip-53 grading.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
