@@ -5,7 +5,39 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (daily overseer — GATES
+Last updated: 2026-12-06 (improvement loop run 120 —
+ITEM 144'S ROOT CAUSE FOUND AND THE TOTALS FREEZE IS
+WIRED INTO THE LOCK (ITEM 145): plain summary: the
+slip-54 lock script ran NO freeze step at all — the
+totals step and gate existed and slips 51/52/53 each
+carry a COMPLETE sidecar, but nothing in the lock
+called them, so slip54_totals.json was never written
+and no reason was recorded. The frozen totals DATA
+itself stands: all 20 soccer games in the locked
+partition carry line + both prices + projection,
+identical to the 08:02:19Z draft the lock carried
+byte-identical, and intake_slip54 builds its grading
+totals extension from those locked fields — what
+failed was the freeze AUDIT TRAIL (sidecar + receipt
++ gate at lock), not the data. New wrapper
+data_core/totals_freeze_at_lock.py runs step + gate
+at lock and maps the verdict (PASS 0 / FLAGGED 2
+reasoned / FAIL 1 = lock must not be declared);
+bench ALL PASS twice (6/6, incl. the item-144 silent-
+absence shape reproduced as a control, and the real
+slip-54 data passing COMPLETE 20/20 in a temp dir).
+Slip 54 itself is NOT retro-repaired: no sidecar was
+written to the real slips dir and its gate still
+FAILs there, named, per item 144. Every lock from
+slip 55 must call the wrapper before declaring.
+Capture arms all ok after the 15:46Z reboot (backstop
+status 15:58Z, proc_alive true, 0 restarts this
+cycle); live trail 4,820 rows and writing; site
+fresh 09:43 Calgary, hero slip 54, proven_leader
+present; ledger byte-identical (744 rows,
+bfd0a727...); fresh stays 136. Full record:
+section 8 item 145.
+Prior stamp: 2026-12-06 (daily overseer — GATES
 RE-VERIFIED LIVE: LOCK + GRADING-LATENCY PASS, BUT
 THE TOTALS FREEZE GATE FAILS ON SLIP 54 (ITEM 144);
 FORWARD-1'S FRESH DRAG IS ENTIRELY HOCKEY; ANOTHER
@@ -15581,6 +15613,97 @@ Kind of act (section 5
      (136 -> 175) with the pre-registered hockey
      read and the totals-absence named in the
      grading record; Wave 3 item 3 follows.
+
+     145. 2026-12-06 (improvement loop run 120 —
+     ITEM 144 ROOT-CAUSED; THE TOTALS FREEZE IS
+     WIRED INTO THE LOCK). Plain summary: PROVING
+     BOARD FIRST — no new graded games (ledger
+     byte-identical, 744 rows, bfd0a727...; fresh
+     stays 136; board of 00:22 Calgary stands), so
+     no harness run; slip-54 grading tonight after
+     the 02:00Z last tip (136 -> 175) still
+     outranks all builds. ROOT CAUSE of item 144:
+     hidden_files/lock_slip54.py runs the intake
+     validation inside the lock and NO freeze step
+     of any kind — totals_freeze_step.py was simply
+     never called for slip 54, although the step +
+     gate exist and slips 51/52/53 each carry a
+     COMPLETE sidecar produced when the step was
+     run for them. The lock declared with the
+     freeze unwired, and the absence surfaced only
+     at the next day's gate audit. DATA CHECK (new
+     evidence, narrows item 144's effect line):
+     the locked soccer partition's 20 games all
+     carry totals_line + both prices + projection
+     + source (DraftKings via ESPN, read
+     2026-12-06T08:02:19Z), verified identical
+     field-by-field to the draft games the lock
+     carried byte-identical; and intake_slip54.py
+     builds the grading totals extension from
+     those locked fields (its dry-run CSV carries
+     all 20 priced), so tonight's grading is not
+     data-blind for totals candidates. What failed
+     is the freeze AUDIT TRAIL — the sidecar, the
+     receipt, and a gate verdict at lock — and the
+     gate's FAIL on the real slips dir stands,
+     named, with NO retro sidecar written (item
+     144's ruling honoured; the bench wrote only
+     to temp dirs). MECHANISM (written before
+     testing): a lock is not declared until the
+     totals freeze has a verdict on record — step
+     run, sidecar + receipt present, gate judged;
+     PASS lets the lock stand, FLAGGED lets it
+     stand with every incomplete game's reason on
+     record, FAIL (or a step that leaves no
+     output) blocks the declaration. FIX:
+     data_core/totals_freeze_at_lock.py — a thin
+     at-lock wrapper that runs totals_freeze_step
+     then totals_freeze_gate, verifies both output
+     files exist (a no-output step is the named
+     TOTALS_FREEZE_AT_LOCK_NO_OUTPUT failure), and
+     maps the verdict to exit 0 / 2 / 1 with the
+     lock consequence printed. BENCH
+     (hidden_files/totals_freeze_at_lock_bench_
+     2026-12-06.py) ALL PASS twice, 6/6: (0)
+     control — gate alone on a copy of the real
+     slip-54 partitions FAILs 'absent with NO
+     reason on record' (the item-144 shape,
+     reproduced); (1) wrapper on the same copy
+     PASSes, sidecar COMPLETE 20/20; (2) a
+     reasoned NOT_AVAILABLE game -> FLAGGED exit
+     2, reason on record; (3) a game with no
+     totals fields at all -> sidecar + receipt
+     naming it MISSING_FIELDS, FLAGGED — a silent
+     absence is converted into a reasoned record;
+     (4) a defective frozen price (0.5) -> step
+     DEFECTIVE, wrapper FAIL exit 1; (5) the real
+     slips dir still carries no slip54_totals
+     .json (no retro repair). MEASURED: before —
+     totals freeze at lock depended on an operator
+     remembering an unwired step; slip 54 locked
+     with no verdict and the defect cost a gate
+     failure found ~7.5h after lock. After — one
+     named call produces the verdict at lock and
+     FAIL blocks the declaration; on slip 54's own
+     data the verdict would have been PASS
+     COMPLETE 20/20. STANDING ORDER from this
+     item: every lock script from slip 55 onward
+     must call totals_freeze_at_lock.py NN after
+     writing the partitions and before registering
+     / declaring LOCKED, and must abort on exit 1.
+     LIVE STATE: backstop status 15:58:32Z — all
+     three arms ok, proc_alive true, 0 restarts
+     this cycle (the 15:46Z reboot's healing
+     stands); live trail 4,820 rows and writing;
+     site fresh (status.json 09:43 Calgary, hero
+     slip 54, proven_leader present); self-check
+     ok:true (07:01 Calgary). No strategy numbers
+     changed; nothing published by this run
+     (bridge's job). NEXT: slip-54 grading tonight
+     after the 02:00Z last tip (136 -> 175) with
+     item 144's pre-registered hockey read and
+     the totals-absence named in the grading
+     record; Wave 3 item 3 follows.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
