@@ -5,7 +5,17 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (wave loop — WAVE 1 COMPLETE: TRANCHE 2
+Last updated: 2026-12-05 (improvement loop run 105 — NO
+TENTH RESTART; THE BACKSTOP'S FIRST FULL AUTONOMOUS
+HOUR: plain summary: no arm died and no overseer restart
+was needed for a full hour — the 5-minute watcher shot
+every due ghost pass priced before its tip (01:00Z closing
+8 of 8, t5 8 of 8, 02:00Z t60 4 of 4) while all three
+capture arms stayed alive from run 104's restart. Self-check
+PASS 7/7 at 19:02 Calgary; ledger byte-identical (704 rows,
+68a51d65...); fresh count stays 96. Full record: section 8
+item 122.
+Prior stamp: 2026-12-05 (wave loop — WAVE 1 COMPLETE: TRANCHE 2
 LANDED THE SIZE GOVERNOR AND THE LIVING-KING CARD FEED
 FIX: plain summary: the publish folder is packed back
 under its cap — 124 MB down to 24 MB by git gc, no
@@ -13556,6 +13566,64 @@ Kind of act (section 5
      identical (704 rows, 68a51d65...); fresh count stays
      96. Kind of act (section 5 rule 19): NON-COURT (wave
      build).
+
+122. **IMPROVEMENT LOOP RUN 105 — NO TENTH RESTART; THE
+     BACKSTOP'S FIRST FULL AUTONOMOUS HOUR (2026-12-05).**
+     Plain summary: for the first full hour since the
+     staleness-aware backstop was armed (Wave 1 item 1,
+     18:33 Calgary), no capture arm died and no overseer
+     restart was needed — the 5-minute watcher did the
+     hourly loop's rescue work on its own cycle. (1)
+     PROVING BOARD FIRST: fresh count 96 exactly, all
+     already scored (board 2026-12-04 23:59 Calgary);
+     slip 53 in play, not graded; no harness re-run due,
+     no kill/challenger change. FORWARD-1's first rolling
+     double stands (baseline +6.66% on 96 priced, next
+     target +13.32%); tonight's slip-53 grading takes the
+     count 96 -> 136 and carries INVERSE-VANGUARD and
+     FORWARD-1 past the 100-priced challenger line. (2)
+     ARM AUDIT: all three slip-53 arms alive (pids
+     2379/2380/2381, run 104's restart) and proven from
+     their own files — CLV watcher exit 0 at 00:57:39Z
+     (S53-38 Portland v Memphis captured 1.5882/2.42;
+     S53-36 Detroit v Boston pre-tip capture kept
+     2.65/1.5076); in-window halftime exit 0 at 00:58:16Z
+     with correct refusals (S53-36 in 1st quarter, S53-38
+     pre-tip, S53-23/24 FT); live trail writing on its
+     2-minute cycle (4,920 rows, latest 01:02:08Z —
+     S53-36 Detroit 17-18 Boston, 1st quarter 3:10).
+     Halftime file holds 20 rows, all S53, latest
+     S53-28/29 at 20:38Z. Boot still 23:50:40Z — no tenth
+     restart. (3) BACKSTOP (its own log + status): status
+     00:58:33Z all arms ok (CLV 0.9 min, in-window 0.3,
+     trail 0.5), 0 restarts; cycles at 00:57/00:58/01:00Z
+     all 'cycle done — restarts 0, ghost ok'. The
+     death-to-restart gap stays UNPROVEN until the next
+     real arm death — owed verification, Wave 1 item 1.
+     (4) GHOST, all shot by the backstop's cycles, none by
+     this run: closing for the 00:30Z tips 3/3 priced at
+     00:29:22Z (~38 s before tip); closing for the 01:00Z
+     tips 8/8 priced at 00:44:11Z (~16 min before tip);
+     t5 for the 01:00Z tips 8/8 priced at 00:50:07Z; t60
+     for the 02:00Z tips 4/4 priced at 00:56:08Z. The
+     00:58Z runner found nothing due and wrote 0 rows —
+     idempotent, correct. Ghost file 950 -> 970 rows;
+     census 4 x 30, 5 x 54, 6 x 86, 7 x 9 (179 fixtures;
+     the standing single extra row vs the census sum
+     persists from run 104, unchanged). (5) SELF-CHECK
+     PASS 7/7 at 19:02 Calgary; site status.json
+     18:58:48 Calgary carries arm_backstop (all arms ok,
+     ghost pending). Ledger byte-identical (704 rows,
+     68a51d65...); fresh count stays 96. No milestone by
+     the §5 reporting rule — quiet; the log carries the
+     hour. Next: hourly arm audits until grading; ghost
+     01:30Z closing window [01:10,01:30Z] and 03:00Z
+     t60/closing (S53-38); the live-page browser re-check
+     of the render-check repair is owed to the wave loop;
+     grade slip 53 tonight once all 40 are final (96 ->
+     136; goalie extension from the 00:07Z final read, 23
+     of 24 sides confirmed). Kind of act (section 5
+     rule 19): NON-COURT (hourly protection run).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
