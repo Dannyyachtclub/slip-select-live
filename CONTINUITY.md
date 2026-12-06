@@ -5,7 +5,26 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-05 (improvement loop run 108 —
+Last updated: 2026-12-06 (improvement loop run 110 —
+SLIP 53 GRADED, FRESH 96 -> 136; FORWARD-1 +1.29% — THE
+SECOND DOUBLE IS NOT REACHED; THE HOCKEY HYPOTHESIS IS
+ANSWERED: plain summary: all 40 slip-53 games graded
+two-source (the last two hockey games went final ~06:28Z,
+after the twelfth reboot hit the grading window); the
+ledger grew 704 -> 744 rows and the fresh count 96 -> 136.
+FORWARD-1 stands 63-73, +43.92m, +1.29% ROI — the +13.32%
+second-double line is not reached, the line fell from
++6.66% on 96. Slip 53 alone was 14-26, -11.60%. The
+pre-registered hockey judgment is answered: FORWARD-1
+hockey on slips 52+53 is 5-11, -46.32%. Chosen bets 2 of 3
+won (Rhode Island, Memphis; Werder lost), desk +$11.55.
+draw-consensus-4 stands 54 priced, -20.93%, below the
+60-game kill line — no burial; no new king busts; FORWARD-1
+stays challenger. The chain halted once at self-check on
+the standing one-cycle publish lag and completed in
+reproduction mode after the bridge published; self-check
+PASS 7/7. Full record: section 8 item 130.
+Prior stamp: 2026-12-05 (improvement loop run 108 —
 ELEVENTH RESTART AT 03:56Z HEALED BY THE OVERSEER IN ~4
 MINUTES; THE CLV ARM REACHED ITS HONEST END AT ITS
 04:00Z DEADLINE AND WAS NOT RESTARTED; THE BACKSTOP'S
@@ -3457,6 +3476,19 @@ rule 10).**
   96: basketball 28-14, +16.42%; soccer 14-21, +10.38%; hockey 7-12, −21.76%
   (the drag — item 83's pre-registered hockey judgment continues from slip 52:
   its first 4 games went 2-2, −3.51m, no blowup, inconclusive).
+- **SECOND DOUBLE NOT REACHED (2026-12-06, improvement loop run 110): FORWARD-1
+  on the 136 FRESH graded games (slips 49–53) stands 63W-73L (46.3%), +43.92m,
+  +1.29% ROI — below the +13.32% second-double target; the line fell from +6.66%
+  on 96. Slip 53 alone: 14-26, −115.96m, −11.60%. BASELINE UNCHANGED: +6.66%
+  (49W-47L on 96); next double target stays +13.32%.** Per-sport on the 136:
+  basketball 32-18, +13.02%; soccer 21-34, +12.09%; hockey 10-21, −36.79% (the
+  drag — item 83's pre-registered hockey judgment is now ANSWERED: FORWARD-1
+  hockey on slips 52+53 is 5-11, −185.27m, −46.32%). draw-consensus-4: 54 priced,
+  11-43, −20.93% — below the 60-game kill line, no burial. No new king busts
+  (same three Dec-4 busts, frozen); FORWARD-1 stays challenger (INVERSE-VANGUARD
+  leads the board at +27.61% on 136 but is per-sport judged, so it cannot take
+  the pooled challenger flag). Chosen bets 2 of 3 won (Rhode Island 75-71 at
+  2.95, Memphis 102-88 at 2.36; Werder lost 1-2 at 3.15), desk +$11.55.
 - **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
   kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
   Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
@@ -14281,6 +14313,129 @@ Kind of act (section 5
      authenticated push via the live-refresh bridge (run
      107's commit reached the remote the same way). The
      content is safe in both local clones meanwhile.
+
+     130. 2026-12-06 (improvement loop run 110 — SLIP 53
+     GRADED, FRESH 96 -> 136; FORWARD-1 +1.29% — THE
+     SECOND DOUBLE IS NOT REACHED; THE HOCKEY HYPOTHESIS
+     IS ANSWERED; TWELFTH REBOOT HEALED BY GRADING, NOT
+     BY RESTART). Plain summary: the grading item 129
+     left overdue is landed in this run. All 40 slip-53
+     games are graded two-source and the ledger grew 704
+     -> 744 rows (fresh 96 -> 136); FORWARD-1 stands
+     63-73, +43.92m, +1.29% ROI, so the +13.32%
+     second-double line is not reached and the line fell
+     from +6.66% on 96 — the baseline stays +6.66% and
+     the target stays +13.32%. Slip 53 alone was 14-26,
+     -11.60%. The pre-registered hockey judgment (item
+     83) is answered: FORWARD-1 hockey on slips 52+53 is
+     5-11, -46.32%. (1) PROVING BOARD FIRST: at run open
+     no new graded games existed (ledger byte-identical,
+     704 rows, 68a51d65...; fresh 96) and grading was due
+     ~05:45Z; the twelfth reboot (05:51Z, item 129) had
+     killed every arm minutes before it. The two late
+     hockey games (S53-39 LAK v UTA, S53-40 VAN v DAL,
+     03:00Z tips) were still in the 3rd period at 06:01Z
+     — the wave loop's "slip 53 FULLY FINAL" at 11:28 PM
+     was wrong for those two: the done file tracks only
+     the 28 trail games (soccer + basketball); hockey was
+     never on the trail. Grading was therefore blocked
+     until they went final (~06:28Z), not by the reboot.
+     (2) TWO-SOURCE BANK: 38 finals banked before the
+     last two landed — trail finals for the 28 (ESPN
+     live trail final rows) cross-checked against DFB
+     data center (all 6 Bundesliga), Premier League
+     roundups (all 6), Sportradar/AFP (all 3 Serie A,
+     both Ligue 1), alfathnews (all 3 La Liga),
+     deepchamp/realtimesportsapi (all 6 CBB), Sportradar/
+     AP (both NBA); the 10 decided hockey games from the
+     official NHL score API + AP/HockeyPool/SportAPI.
+     Banked to hidden_files/slip53_results_prep.json (38,
+     then 40). S53-39 LAK 4-1 UTA and S53-40 DAL 5-2 VAN
+     confirmed final two-source (Sportradar period splits
+     + NHL.com recap / edgehalla / VAVEL). (3) GRADING
+     CHAIN: auto_grade.py --slip 53 ran at ~06:08Z; its
+     intake cross-check REFUSED the first attempt —
+     S53-03 had been banked as a favourite win, but Monza
+     2-0 Como is a dog win (favourite was away Como) —
+     and the correction was applied to both the results
+     file and the prep bank before the append (the
+     cross-check doing its job; the same error is
+     corrected in the tracker's GRADE section, which was
+     first written with Werder/Memphis swapped and fixed
+     the same run). Second attempt: all 16 stages ok
+     through the harness (81.3s), then HALT at
+     self-check — ledger_totals + published_board
+     MISMATCH, both the standing one-cycle publish lag
+     (site still carried the 96-game board; the raw
+     counts themselves checked out, 744 = 608 + 136).
+     (4) MARKER + GATE: the run-47 defect class was not
+     repeated — the tracker was flipped LOCKED -> GRADED
+     with a GRADE section in the same act and slip_state
+     updated (33 graded / 0 locked); the
+     grading-latency gate had been FAILING
+     GRADING_OVERDUE_53 at run open (deadline Dec 5
+     23:15 Calgary) and now PASSES. (5) PUBLISH +
+     COMPLETION: the live-refresh bridge published the
+     136-game board at 00:10:36 Calgary (commit 7c30166;
+     published FORWARD-1 63-73, +1.29%; sports counts
+     match the recomputation exactly). Self-check re-run
+     PASS 7/7 at 00:17:31 Calgary. The chain then re-ran
+     in reproduction mode (already graded: validate only,
+     append skipped): all 16 stages ok including
+     self-check and the nightly results card (slip 53:
+     desk 2W-1L, +$11.55; best SHARP-FADE-3 +171.31% on
+     14 priced; worst STEAM-VIOLENT -100% on 2).
+     Idempotence verdict NOT IDEMPOTENT — ledger same,
+     board CHANGED — is explained, not corruption: the
+     only change is the results card, slip 50 -> slip 53,
+     which the halted first run never wrote; every
+     forward record is byte-identical to the first run
+     (FORWARD-1 63-73 +43.92; draw-consensus-4 54 priced
+     11-43 -20.93%; INVERSE-VANGUARD 70-66 +938.7m
+     +27.61%). Self-check re-run after the reproduction
+     PASS 7/7 at 00:22:05 Calgary; ledger sha
+     bfd0a727... (745 lines / 744 rows). (6) VERDICTS
+     vs the Wave 2 item-4 pre-registration: FORWARD-1 on
+     136 vs +13.32% — NOT reached; hockey on the
+     slip-52+53 combined slice 5-11, -46.32% — the
+     hypothesis is answered, hockey bleeds; draw-
+     consensus-4 vs -36.32% — improved to -20.93% on 54
+     priced (slip 53: 20 priced, 5-15, +26.25m), still
+     below the 60-game kill line, no burial. No new king
+     busts; no burials; FORWARD-1 stays challenger —
+     INVERSE-VANGUARD cannot take the pooled flag (it is
+     per-sport judged; no sport slice reaches 100
+     priced, so challengers_by_sport stays all null). No
+     challenger promotion milestone. Kings on 136:
+     Legacy -10.87%, Regime -13.03%, Quantum -21.18%,
+     Selector -19.83%, Vanguard -31.68% (all negative;
+     the three Dec-4 busts stay frozen). (7) STATE: no
+     thirteenth restart (boot still 05:51Z); all arms
+     dead/past deadline and none restarted — their work
+     is done and grading is landed, so no restart is
+     owed. The backstop's window closed at 06:00Z and it
+     now no-ops each cycle ("remove the
+     slip-arm-backstop-slip53 job at grading" — removal
+     is a named act for the wave loop/daily overseer,
+     not this run's to take). Size governor: folder
+     ~35 MB, well under the cap. Wave 2 still incomplete
+     on item 3 only, still time-gated to the slip-54
+     assembly — now unblocked by grading. Named next
+     acts: (a) slip 54 assembly + Tranche 2 (item 3) at
+     that assembly, scored against the item-4
+     pre-registration; (b) overseer-restart survival +
+     backstop process-liveness fix (Wave 3 candidate,
+     fifth exhibit counting item 129's fourth take);
+     (c) phone-width layout check still owed; remove the
+     slip-arm-backstop-slip53 job. (8) PUSH STATUS:
+     committed locally as 8dc17f4. The push did NOT land
+     this run — the remote is HTTPS with no credentials
+     in this environment ("could not read Username"),
+     the same transport block as runs 107/108/129; the
+     commit rides with the next authenticated push via
+     the live-refresh bridge (run 107's commit reached
+     the remote the same way). The content is safe in
+     the local clone meanwhile.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
