@@ -14466,6 +14466,42 @@ Kind of act (section 5
      harness, or exclude the card from the canonical
      hash. Wave 3 candidate.
 
+     131. 2026-12-06 (owner orders — PROJECT STOPPED,
+     THEN RESTARTED; THE HOCKEY SIT-OUT IS CANCELLED
+     BY THE OWNER). Plain summary: the owner stopped
+     the whole project just after midnight, turned it
+     back on about an hour later, and ordered hockey
+     back in — the pre-registered hockey-sit-out test
+     does not run. (1) STOP: at 12:28 AM Calgary the
+     owner ordered all bet-selector Muse usage
+     cancelled; the six surviving jobs were disabled
+     (wave loop, live refresh, improvement loop,
+     health watch, daily overseer, size governor; the
+     slip-53 arm backstop had already been removed
+     after grading, its work done) and in-flight runs
+     were stopped. A self-running rebuild on the
+     Hetzner server with an open-source model was
+     requested at 12:42 AM and cancelled at 12:45 AM
+     before any server change was made. (2) RESTART:
+     at 1:47 AM Calgary, after moving to the Power
+     plan and judging it enough for all three systems
+     at full steam, the owner ordered the bet selector
+     back on; the six jobs were re-enabled the same
+     minute. (3) HOCKEY: the Wave 2 item-4
+     pre-registration (item 123) provided that if the
+     slip-52+53 hockey slice was again deeply negative
+     while the pooled line held, the next daily test
+     would be a hockey-sit-out variant. The slice WAS
+     deeply negative (5-11, -46.32%) and the pooled
+     line held (+1.29%), so the variant stood armed.
+     At 1:48 AM Calgary the owner overruled it ("Why
+     we sitting out hockey?? Get it back on"). The
+     sit-out variant is CANCELLED and does not run;
+     slip 54 assembles with hockey included as normal.
+     The measured hockey record stands as fact — only
+     the sit-out consequence is cancelled. No other
+     pre-registration term changes.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
