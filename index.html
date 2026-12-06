@@ -773,6 +773,9 @@ h3{font-family:var(--cond);letter-spacing:.03em}
 .ld-profit{flex:0 0 auto;text-align:right}
 .ld-pv{font-size:1.45rem;font-weight:900;line-height:1.05}
 .ld-ps{color:var(--mut);font-size:.78rem;max-width:160px}
+.catbar{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 18px}
+.catchip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit}
+.catchip[aria-selected="true"]{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
 .streak{color:#ffb35c;font-weight:700;font-size:.88rem;margin-top:3px}
 .bod-first{border:2px solid var(--gold-hi)}
 .bod-first .bbt-teams{font-size:1.18rem}
@@ -1234,6 +1237,7 @@ const COURT_IMG = {Legacy:"assets/legacy.jpg",Regime:"assets/regime.jpg",Quantum
 const AGENT_IMG = {Legacy:"assets/legacy.jpg",Regime:"assets/regime.jpg",Quantum:"assets/quantum.jpg",Selector:"assets/selector.jpg",Vanguard:"assets/vanguard.jpg",Arena:"assets/arena.jpg",Discovery:"assets/discovery.jpg","Edge Finder":"assets/edgefinder.jpg","Loss Autopsy":"assets/autopsy.jpg",Stakehunter:"assets/stakehunter.jpg","Research Director":"assets/director.jpg",Vault:"assets/vault.jpg"};
 let S = null;
 let activeTab = "overview";
+let catBoard = "overall";
 const RM = (typeof matchMedia === "function") ? matchMedia("(prefers-reduced-motion: reduce)").matches : false;
 const NAV_TABS = ["overview","leaderboard","today","proving","more"];
 
@@ -3273,6 +3277,180 @@ function leaderboardHTML(){
   h+=walletRaceHTML();
   return h;
 }
+/* ---------- Boards by category (owner-directed 2026-12-06) ----------
+   The same strategies, ranked different ways, inside the Leaders
+   tab: by sport, by proof (graduates), by games played, by the
+   careful score, and the small-sample stars. Everything reads the
+   proving board already on the page — no new numbers. The chosen
+   board is remembered in catBoard, so the 60-second refresh keeps
+   the reader on the board they picked. Plain language only: real
+   score, careful score, "made $X for every $100 bet", new games. */
+const CAT_BOARDS=[["overall","Overall"],["basketball","Basketball"],["soccer","Soccer"],["hockey","Hockey"],["graduates","Graduates"],["mostgames","Most games"],["careful","Careful score"],["smallstars","Small-sample stars"]];
+function showCatBoard(key){
+  catBoard=key;
+  const wraps=document.querySelectorAll("[data-catboard]");
+  for(const w of wraps){ w.style.display = w.getAttribute("data-catboard")===key ? "" : "none"; }
+  const chips=document.querySelectorAll("[data-catchip]");
+  for(const ch of chips){ ch.setAttribute("aria-selected", ch.getAttribute("data-catchip")===key ? "true" : "false"); }
+}
+function catCand(){
+  const PB=(S&&S.proving&&S.proving.candidates&&S.proving.candidates.length)?S.proving:PROVING;
+  return (PB&&PB.candidates)||[];
+}
+function catWallet(c){
+  const w=c.wallet;
+  if(w&&typeof w.balance_usd==="number"&&isFinite(w.balance_usd)) return w.balance_usd;
+  return walletOf((c.forward_record||{}).pnl_m);
+}
+function catEmpty(){
+  return '<div class="card"><div class="mut">Not enough games yet — this board fills in as more new games are graded.</div></div>';
+}
+function catWrap(key,inner){
+  return '<div data-catboard="'+key+'"'+(catBoard===key?"":' style="display:none"')+'>'+(inner||catEmpty())+'</div>';
+}
+function catRowHTML(o,i){
+  const medal=i===0?' style="background:#f6c453;color:#231a02;border-color:#f6c453"':(i===1?' style="background:#cfd6e4;color:#141a26;border-color:#cfd6e4"':(i===2?' style="background:#e09a5a;color:#26160a;border-color:#e09a5a"':""));
+  const pv=(o.pvText!=null)?o.pvText:((typeof o.score==="number")?((o.score>0?"+":"")+o.score.toFixed(2)+"%"):"—");
+  return '<article class="card ld-row">'
+    +'<div class="ld-rank"'+medal+'>'+(i+1)+'</div>'
+    +'<div class="ld-main"><div class="ld-name">'+esc(o.name)+(o.tags||"")+'</div>'
+    +'<div class="ld-line">'+o.main+'</div>'
+    +(o.sub?'<div class="ld-line mut">'+o.sub+'</div>':"")
+    +'</div>'
+    +'<div class="ld-profit"><div class="ld-pv num '+cls(o.score)+'">'+pv+'</div>'
+    +'<div class="ld-ps">'+esc(o.scoreNote||"")+'</div></div></article>';
+}
+function catBustTag(c){
+  return (c.king_bust&&c.king_bust.bust)?' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST — WALLET HIT ZERO</span>':"";
+}
+function catByRoi(a,b){
+  const ra=(typeof a._score==="number")?a._score:-1e9, rb=(typeof b._score==="number")?b._score:-1e9;
+  if(rb!==ra) return rb-ra;
+  const ca=(typeof a.shrunk_roi_pct==="number")?a.shrunk_roi_pct:-1e9, cb=(typeof b.shrunk_roi_pct==="number")?b.shrunk_roi_pct:-1e9;
+  if(cb!==ca) return cb-ca;
+  return ((b.forward_record||{}).priced||0)-((a.forward_record||{}).priced||0);
+}
+function catSportHTML(sport,label){
+  const list=[];
+  for(const c of catCand()){
+    const bs=(c.by_sport||{})[sport];
+    if(!bs||(bs.priced||0)<10||typeof bs.roi_pct!=="number") continue;
+    list.push(Object.assign({},c,{_score:bs.roi_pct}));
+  }
+  list.sort(catByRoi);
+  if(!list.length) return catEmpty();
+  let h='<h3 style="margin:18px 0 10px">'+label+' board</h3>'
+    +'<p class="sec-sub">Ranked by profit on '+label.toLowerCase()+' games only. A strategy needs at least 10 priced '+label.toLowerCase()+' bets on new games to appear here.</p>';
+  list.slice(0,15).forEach(function(c,i){
+    const bs=c.by_sport[sport];
+    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+      main:'<b>'+num(bs.W||0)+' wins, '+num(bs.L||0)+' losses</b> · '+num(bs.priced||0)+' priced '+label.toLowerCase()+' bets on new games',
+      sub:'Wallet stands at '+usd(catWallet(c))+' (all sports together)',
+      score:bs.roi_pct,scoreNote:roiNote(bs.roi_pct)},i);
+  });
+  return h;
+}
+function catGraduatesHTML(){
+  const list=[];
+  for(const c of catCand()){
+    const fr=c.forward_record||{};
+    if((fr.priced||0)>=100&&(typeof fr.roi_pct==="number"&&fr.roi_pct>0)&&(typeof c.shrunk_roi_pct==="number"&&c.shrunk_roi_pct>0))
+      list.push(Object.assign({},c,{_score:fr.roi_pct}));
+  }
+  list.sort(catByRoi);
+  if(!list.length) return catEmpty();
+  let h='<h3 style="margin:18px 0 10px">Graduates</h3>'
+    +'<p class="sec-sub"><b>Graduated — proven on 100+ new games.</b> These are the only strategies that have cleared the full proof bar: at least 100 priced bets on new games, a real score above zero, and a careful score above zero after the luck haircut.</p>';
+  list.slice(0,15).forEach(function(c,i){
+    const fr=c.forward_record||{};
+    h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge">GRADUATED — PROVEN ON 100+ NEW GAMES</span>'+catBustTag(c),
+      main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
+      sub:'Careful score: '+esc(roiNote(c.shrunk_roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
+      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct)},i);
+  });
+  return h;
+}
+function catMostGamesHTML(){
+  const list=[];
+  for(const c of catCand()){
+    const fr=c.forward_record||{};
+    if((fr.priced||0)>0) list.push(c);
+  }
+  list.sort(function(a,b){
+    const pa=(a.forward_record||{}).priced||0, pb=(b.forward_record||{}).priced||0;
+    if(pb!==pa) return pb-pa;
+    return catByRoi(Object.assign({},a,{_score:(a.forward_record||{}).roi_pct}),Object.assign({},b,{_score:(b.forward_record||{}).roi_pct}));
+  });
+  if(!list.length) return catEmpty();
+  let h='<h3 style="margin:18px 0 10px">Most games</h3>'
+    +'<p class="sec-sub">Ranked by how many priced bets each strategy has on new games — the longest records first, with both scores side by side. More games behind a score means less room for luck to hide in it.</p>';
+  list.slice(0,15).forEach(function(c,i){
+    const fr=c.forward_record||{};
+    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+      main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> on new games',
+      sub:'Real score: '+esc(roiNote(fr.roi_pct))+(typeof c.shrunk_roi_pct==="number"?(' · Careful score: '+esc(roiNote(c.shrunk_roi_pct))):"")+' · Wallet stands at '+usd(catWallet(c)),
+      score:(typeof fr.roi_pct==="number"?fr.roi_pct:null),pvText:num(fr.priced||0),scoreNote:"priced bets on new games"},i);
+  });
+  return h;
+}
+function catCarefulHTML(){
+  const list=[];
+  for(const c of catCand()){
+    const fr=c.forward_record||{};
+    if((fr.priced||0)>=30&&typeof c.shrunk_roi_pct==="number")
+      list.push(Object.assign({},c,{_score:c.shrunk_roi_pct}));
+  }
+  list.sort(catByRoi);
+  if(!list.length) return catEmpty();
+  let h='<h3 style="margin:18px 0 10px">Careful score board</h3>'
+    +'<p class="sec-sub">Ranked by the careful score — the score after the luck haircut. A small sample is shrunk toward zero, so a short lucky run cannot top this board. A strategy needs at least 30 priced bets on new games to appear here.</p>';
+  list.slice(0,15).forEach(function(c,i){
+    const fr=c.forward_record||{};
+    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+      main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
+      sub:'Real score: '+esc(roiNote(fr.roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
+      score:c.shrunk_roi_pct,scoreNote:roiNote(c.shrunk_roi_pct)},i);
+  });
+  return h;
+}
+function catSmallStarsHTML(){
+  const list=[];
+  for(const c of catCand()){
+    const fr=c.forward_record||{};
+    if((fr.priced||0)>=10&&(fr.priced||0)<60&&typeof fr.roi_pct==="number")
+      list.push(Object.assign({},c,{_score:fr.roi_pct}));
+  }
+  list.sort(catByRoi);
+  if(!list.length) return catEmpty();
+  let h='<h3 style="margin:18px 0 10px">Small-sample stars</h3>'
+    +'<p class="sec-sub">The biggest profits on the fewest games — between 10 and 59 priced bets on new games. These are chances worth watching, not proof: every row is tagged, and a strategy only loses the tag by reaching 100 priced bets and graduating.</p>';
+  list.slice(0,15).forEach(function(c,i){
+    const fr=c.forward_record||{};
+    h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge" style="background:#5a4512;color:#ffd97a">SMALL SAMPLE — NOT PROVEN YET</span>'+catBustTag(c),
+      main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · only '+num(fr.priced||0)+' priced bets on new games',
+      sub:'Small sample — not proven yet · Wallet stands at '+usd(catWallet(c)),
+      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct)},i);
+  });
+  return h;
+}
+function catBoardsHTML(){
+  let h='<h2 class="sec">Boards by category</h2>'
+    +'<p class="sec-sub">The same strategies, ranked different ways — by sport, by proof, by how many games sit behind the score, and by the careful score after the luck haircut. Tap a board to see it.</p>'
+    +'<div class="catbar">';
+  for(const b of CAT_BOARDS){
+    h+='<button class="catchip" data-catchip="'+b[0]+'" aria-selected="'+(catBoard===b[0]?"true":"false")+'" onclick="showCatBoard(\''+b[0]+'\')">'+b[1]+'</button>';
+  }
+  h+='</div>';
+  h+=catWrap("overall",leaderboardHTML());
+  h+=catWrap("basketball",catSportHTML("basketball","Basketball"));
+  h+=catWrap("soccer",catSportHTML("soccer","Soccer"));
+  h+=catWrap("hockey",catSportHTML("hockey","Hockey"));
+  h+=catWrap("graduates",catGraduatesHTML());
+  h+=catWrap("mostgames",catMostGamesHTML());
+  h+=catWrap("careful",catCarefulHTML());
+  h+=catWrap("smallstars",catSmallStarsHTML());
+  return h;
+}
 function tdPickOf(g){
   const det=g.detail||{}, kings=det.kings||[];
   const living=livingCourtSet();
@@ -4820,7 +4998,7 @@ function render(){
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
       pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+todayHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
-      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+catBoardsHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
@@ -4832,7 +5010,7 @@ function render(){
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
       pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+provenLeaderHTML()+spotlightHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+bankrollChartHTML()+homeSportsHTML()+grandTicketHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+todayHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
-      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+leaderboardHTML()+twinsHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+raceHTML(10)+catBoardsHTML()+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
