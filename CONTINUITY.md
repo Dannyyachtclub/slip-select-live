@@ -14502,6 +14502,37 @@ Kind of act (section 5
      the sit-out consequence is cancelled. No other
      pre-registration term changes.
 
+     132. 2026-12-06 (owner orders — SLIP 54 TODAY;
+     A PROVEN-LEADER PANEL FOR THE SITE). Plain
+     summary: today's slip starts now, and the site
+     gains a panel that shows every pick of whichever
+     tester holds the best proven record with real
+     volume behind it — today that is
+     INVERSE-VANGUARD. (1) SLIP 54: assembly starts
+     today, Dec 6, hockey included (item 131),
+     graduates-first in the chosen-three builder
+     (rule 16 effects, first live slip for them).
+     (2) PROVEN-LEADER PANEL, owner-directed site
+     feature: a standing panel, high on Home, naming
+     the tester with the best real score among those
+     with 100+ priced fresh games (the graduation
+     volume bar) and listing ALL of that tester's
+     picks on the current slip with prices, in plain
+     English. It follows the board automatically —
+     when another tester takes the lead at that
+     volume, the panel follows. Today: INVERSE-
+     VANGUARD, +27.61% on 136 priced, careful
+     +22.62%. This is distinct from the specialist
+     spotlight (small samples, unproven) and the
+     follow-along strip (for fun): this panel is the
+     proven leader only. Build order: after slip 54
+     locks, so the panel's first showing carries a
+     full pick list; verify by real render before
+     calling it live (site reflection law). Data path
+     exists: follow-along/twin pick computation from
+     frozen inputs; INVERSE-VANGUARD's picks are the
+     inversion of Vanguard's frozen picks.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
