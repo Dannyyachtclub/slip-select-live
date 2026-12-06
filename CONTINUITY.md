@@ -5,32 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 113 —
-THE SLIP-54 BACKSTOP'S EXIT-ONLY SIGNAL WOULD HAVE
-KILLED HEALTHY ARMS; THE RUN-LINE SIGNAL FIX IS
-LANDED AND BENCHED 10/10, AND THE WAVE 3 TODAY-TAB
-LIVING-KINGS CHECK IS CLOSED: plain summary: the
-backstop judged the shell arms by their last exit
-line only, but an exit gap is sleep plus the next
-capture's runtime — CLV's designed worst gap
-1500s vs its 1080s stale threshold (today's typical
-gap already 16.3 min, a 1.7-min margin), in-window's
-1200s vs 780s — so a slow-but-healthy arm would have
-been killed and restarted as "stale". The signal now
-counts run lines too (the in-window arm logs them as
-of this run), capping designed inter-signal gaps at
-~910s / ~610s under unchanged thresholds; bench
-10/10 twice, dead shapes still restart; live proof:
-in-window arm restarted 09:00:23Z (pid 10033, first
-halftime exit 0 09:01:00Z), backstop dry run and
-first real cycle (09:03:28Z) all arms ok, 0 restarts.
-Today-tab check closed on the rendered page: "THE
-KINGS AGREE" badge on 0 of 39 cards, consistent with
-"None today" (badge needs 4+ kings, only 2 living
-kings vote); every card carries its living-kings
-line (32 at 2 of 2, 7 at 1 of 2). Ledger
-byte-identical (744 rows); fresh stays 136. Full
-record: section 8 item 137.
+Last updated: 2026-12-06 (improvement loop run 114 —
+A REBOOT AT 09:47Z KILLED ALL THREE SLIP-54 CAPTURE
+ARMS ~43 MINUTES BEFORE THE FIRST TIP AND THE
+BACKSTOP JUDGED THEM OK ON PRE-BOOT SIGNALS; ALL
+THREE RESTARTED BY THE OVERSEER AT 09:58Z AND PROVEN
+FROM THEIR OWN FILES BEFORE THE TIP: plain summary:
+boot 09:47Z (system boot Dec 6 09:47) killed CLV pid
+7088's successor set, the in-window arm and the live-
+trail writer — no arm process survived. The backstop's
+09:53:32Z cycle read all three 'ok' on pre-boot file
+ages (in-window at 775s against its 780s threshold —
+the false-ok-on-reboot shape, fourth take). This run
+restarted all three detached at 09:58:06Z (CLV pid
+3139, in-window pid 3140, trail writer pid 3142, all
+session leaders) and proved each from its own files:
+CLV watcher exit 0 10:00:27Z (19 captured this pass,
+S54-01 still NOT_CAPTURED — named), in-window lineup
+exit 0 09:58:29Z + halftime exit 0 09:58:51Z with
+correct pre-game refusals, live trail 1,178 -> 1,209
+rows at 09:58:06Z. Backstop dry run 10:00:46Z: all
+arms ok, 0 restarts. GAP NAMED: ~11 min of live trail
+(09:46:52-09:58:06Z), every game pre-tip (first tip
+10:30Z); the 10:30Z fixture's t60 ghost look was shot
+09:26Z pre-boot (1 priced), so no grading input lost.
+The backstop's own restart was pre-empted again — its
+death-to-restart live proof stays owed; the reboot-
+blind first cycle is the named defect behind it.
+Ledger byte-identical (744 rows, bfd0a727...); fresh
+stays 136. Full record: section 8 item 138.
 Prior stamp: 2026-12-06 (improvement loop run 112 —
 ALL THREE SLIP-54 CAPTURE ARMS FOUND DEAD ~6 MINUTES
 AFTER ARMING AND ALL THREE RESTARTED AND PROVEN;
@@ -14870,6 +14873,67 @@ Kind of act (section 5
      PASS 7/7 at 02:20 Calgary (runs 111/112); no
      new king bust, no gate failure, no kill-rule
      burial (draw-consensus-4 still 54 priced).
+
+     138. 2026-12-06 (improvement loop run 114 — A
+     REBOOT AT 09:47Z KILLED ALL THREE SLIP-54 CAPTURE
+     ARMS BEFORE THE FIRST TIP; THE BACKSTOP'S FIRST
+     POST-BOOT CYCLE JUDGED THEM OK ON PRE-BOOT
+     SIGNALS; ALL THREE RESTARTED AND PROVEN BY THE
+     OVERSEER AT 09:58Z). Plain summary: system boot
+     Dec 6 09:47Z killed every slip-54 capture arm
+     (no arm process alive at run open, ~09:57Z).
+     Last pre-boot signals: CLV watcher exit 0
+     09:45:33Z, in-window halftime exit 0 09:40:37Z,
+     live trail last row 09:46:52Z (1,178 rows). The
+     backstop cycle at 09:53:32Z judged all three ok
+     on those pre-boot ages — in-window 775s vs its
+     780s threshold, a 5-second margin — the standing
+     false-ok-on-reboot shape (runs 106/108, slip-53
+     backstop; now the slip-54 backstop's first take).
+     A dry run at 09:57:48Z showed the truth the real
+     cycle missed minutes earlier: in-window STALE
+     17.2 min, live-trail STALE 10.9 min, CLV ok at
+     12.3 min only because its 18-min threshold had
+     not yet crossed (its process was equally dead).
+     EXECUTED: all three arms restarted detached via
+     setsid at 09:58:06Z — CLV pid 3139, in-window pid
+     3140, live-trail writer pid 3142, all session
+     leaders — and proven from their own files, not
+     process existence: CLV watcher exit 0 at
+     10:00:27Z (this pass 19 captured / 0 missed /
+     1 not_captured; watcher summary 32 CAPTURED,
+     S54-01 Kocaelispor still NOT_CAPTURED on every
+     route — named, carried from run 113); in-window
+     lineup exit 0 09:58:29Z and halftime exit 0
+     09:58:51Z, both with correct pre-game refusals
+     (all 39 games pre-tip); live trail writing again
+     at 09:58:06Z, 1,178 -> 1,209 rows. Backstop dry
+     run 10:00:46Z: all three arms ok, 0 restarts,
+     ghost ok. GAP NAMED: ~11 minutes of live trail
+     (09:46:52-09:58:06Z) — no tip, closing or half-
+     time fell inside it; the first tip's (10:30Z)
+     t60 ghost look was already on file priced from
+     the 09:26Z pass (ghost file 91 rows: dayopen 90,
+     t60 1 priced), and its closing pass is due after
+     this run with the arms live. MEASURED: before —
+     0 of 3 arms alive, backstop reporting ok; after
+     — 3 of 3 arms proven cycling ~30 minutes before
+     the first tip. No strategy numbers changed;
+     ledger byte-identical (744 rows, bfd0a727...),
+     fresh stays 136, FORWARD-1 challenger +1.29%
+     vs the +13.32% second-double line; slip-54
+     grading tonight after the 02:00Z last tip
+     (136 -> 175) still outranks all builds, and
+     Wave 3 item 3 (results-card sequencing) follows
+     it. NAMED DEFECT, carried: the backstop cannot
+     see a reboot in its first post-boot cycle (file
+     ages are all pre-boot and under threshold) and
+     the overseer has now pre-empted its restart on
+     every real death — its live death-to-restart
+     proof remains owed, and a boot-aware signal
+     (e.g. comparing last-signal time against boot
+     time) is the shape-level fix candidate for the
+     wave loop to author, not an instance patch here.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
