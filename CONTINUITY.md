@@ -14752,6 +14752,27 @@ Kind of act (section 5
      shapes; the death-to-restart gap on the next real
      death and zero false restarts after slip 54 goes
      fully final are owed to later runs.
+     ADDENDUM (same run, minutes later — THIRD ARM
+     DEATH, CAUSE NOT PROVEN): at ~08:37Z all three
+     arms were found dead again — the healed CLV
+     6098 and in-window 6099 AND the trail writer
+     4519, which had survived since 08:24Z — with NO
+     reboot (boot still 08:00Z, uptime continuous).
+     The writer's last row was 08:31:33Z; the 08:33:48Z
+     backstop cycle had judged all arms ok on file
+     ages, the standing file-staleness blindness, so
+     the exact death time inside 08:32–08:37Z is not
+     established and no cause is asserted. All three
+     relaunched detached at 08:38:03Z (CLV 7088,
+     in-window 7089, writer 7090, all session leaders
+     parented to init) and proven across separate
+     checks: trail rows resumed 08:38:03Z (217 -> 248
+     rows). Trail gap 08:31:33–08:38:03Z is ~6.5
+     minutes, every game still pre-tip (first tip
+     10:30Z) — no grading input lost. The backstop
+     job's 5-minute cycles are now the standing guard;
+     if this set dies too, its restart will be the
+     item's first live death-to-restart measurement.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
