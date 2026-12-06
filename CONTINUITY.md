@@ -5,32 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 122 —
-ITEM 148: THE 17:45Z REBOOT WAS HEALED BY THE
-BACKSTOP ALONE — ALL THREE ARMS JUDGED STALE-BOOT
-AND RESTARTED ON ITS FIRST POST-BOOT CYCLE, A
-FURTHER LIVE PROOF OF THE ITEM 141/142 JUDGE;
-S54-12'S FINAL BANKED INTO THE GRADING PREP):
+Last updated: 2026-12-06 (improvement loop run 123 —
+ITEM 149: FOUR NEW SLIP-54 FINALS BANKED INTO
+TONIGHT'S GRADING PREP (16 FINALS NOW ON FILE);
+CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
 plain summary: no new graded games (ledger
 byte-identical, 744 rows, bfd0a727...; fresh stays
 136; slip 54 in play, last tip 02:00Z), so the
-proving board was not re-run. The machine rebooted
-at 17:45:10Z; the backstop's 17:48:31Z cycle judged
-CLV, in-window and live-trail all stale-boot and
-restarted all three detached itself — no overseer
-hand. Each arm is proven from its own files: CLV
-watcher exit 0 17:49:51Z (32 captured / 1 missed —
-S54-01's terminal MISSED, kept verbatim), halftime
-exit 0 17:49:57Z (2 rows), live trail resumed
-17:48:31Z (5,938 rows at audit). Trail gap 204s
-(17:45:07-17:48:31Z); no tip, closing or half-time
-fell inside it. S54-12 Athletic Club 1-1 Real
-Madrid (final 17:15Z, pre-boot) is added to
-hidden_files/slip54_results_prep.json as
-trail-recorded (12 finals now on file; second
-source still owed at grading). Site fresh 11:43
-Calgary, proven_leader present. The item-146 halt
-stands unchanged. Full record: section 8 item 148.
+proving board was not re-run. The live trail's
+done file grew 12 -> 14 trail finals since run 122
+and the trail itself carries two more: S54-13
+Rennes 4-3 Brest (fav), S54-14 Tottenham 1-1
+Arsenal (draw), S54-15 Elversberg 5-2 Stuttgart
+(dog), S54-16 Juventus 4-0 Udinese (fav) are added
+to hidden_files/slip54_results_prep.json as
+trail-recorded (16 finals now on file: 3 two-source
+banked + 13 trail-recorded; second source still
+owed at grading for the 13). Backstop 18:53Z: all
+three arms ok, proc_alive true, 0 restarts; live
+trail 6,438 rows and writing; site fresh 12:43
+Calgary, hero slip 54, proven_leader present. The
+item-146 halt stands unchanged. Full record:
+section 8 item 149.
 Prior stamp: 2026-12-06 (improvement loop run 121 —
 ITEM 147: SLIP-54'S THREE GRADING-RISK FINALS BANKED
 TWO-SOURCE AHEAD OF TONIGHT'S GRADING): plain
@@ -15980,6 +15976,55 @@ Kind of act (section 5
      tip (136 -> 175): proving harness, items
      144/145's pre-registrations (FORWARD-1 hockey
      / ex-hockey read; draw-consensus-4 kill-line
+     judgment; totals absence named as no-input in
+     the grading record, re-judging the item-146
+     halt); then Wave 3 item 3.
+
+     149. 2026-12-06 (improvement loop run 123 —
+     FOUR NEW SLIP-54 FINALS BANKED INTO TONIGHT'S
+     GRADING PREP; CAPTURE ARMS ALL OK). PROVING
+     BOARD FIRST: no new graded games — ledger
+     byte-identical (744 rows, sha256 bfd0a727...),
+     fresh stays 136, proving board stands
+     (FORWARD-1 challenger 63-73, +1.29% vs the
+     +13.32% second-double line); slip 54 in play
+     (last tip 2026-12-07T02:00Z), so no harness
+     re-run and no kill/challenger change.
+     SUGGESTION CHOSEN: gates first per the leverage
+     order — the totals gate (item 146) and Wave 3
+     item 3 are both time-gated to tonight's grading
+     record, so the highest-leverage act was banking
+     the newest finals into tonight's grading prep
+     while verifying the capture layer needs no hand.
+     EXECUTED / FOUND: live_slip54_done.json now
+     lists 14 trail finals (was 12 at run 122) and
+     the trail's own final rows add S54-15/S54-16:
+     S54-13 Stade Rennais 4-3 Brest (FT 18:16:44Z,
+     winner fav — Rennes home favourite), S54-14
+     Tottenham Hotspur 1-1 Arsenal (FT 18:23:46Z,
+     draw), S54-15 SV Elversberg 5-2 VfB Stuttgart
+     (FT 18:28:20Z, winner dog — Stuttgart away
+     favourite), S54-16 Juventus 4-0 Udinese (FT
+     18:48:45Z, winner fav). All four added to
+     hidden_files/slip54_results_prep.json as
+     TRAIL-RECORDED (source 1 only; second source
+     still owed at grading, not marked banked) —
+     prep now carries 16 finals (3 two-source banked
+     S54-01/02/05 + 13 trail-recorded), 23 games
+     pending (basketball in play, rest scheduled
+     through the 02:00Z last tip; hockey finals via
+     the NHL route at grading). LIVE STATE: backstop
+     status 18:53:27Z all three arms ok, proc_alive
+     true, 0 restarts, ghost ok; live trail 6,438
+     rows and writing; site fresh (status.json 12:43
+     Calgary, hero slip 54, proven_leader present);
+     self-check ok:true on file. No strategy numbers
+     changed; nothing published by this run. The
+     item-146 wave-loop halt stands unchanged. NEXT:
+     slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175): proving harness, items
+     144/145's pre-registrations (FORWARD-1 hockey /
+     ex-hockey read; draw-consensus-4 kill-line
      judgment; totals absence named as no-input in
      the grading record, re-judging the item-146
      halt); then Wave 3 item 3.
