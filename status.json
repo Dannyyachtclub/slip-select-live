@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:17:29.371587-06:00",
+  "generated_at": "2026-12-06T02:03:37.975020-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -23816,7 +23816,7 @@
   },
   "proving": {
     "board": "SLIP SELECT — Forward Proving Loop board",
-    "generated_at": "2026-12-06T00:15:46.487737-06:00",
+    "generated_at": "2026-12-06T00:22:21.299971-06:00",
     "registered_on": "2026-12-01",
     "stake_m": 25.0,
     "fresh_games_available": 136,
@@ -72423,54 +72423,54 @@
     },
     "results_card": {
       "card": "SLIP SELECT nightly results card",
-      "slip": 50,
-      "generated_at": "2026-12-03T01:03:48-06:00",
+      "slip": 53,
+      "generated_at": "2026-12-06T00:20:14-06:00",
       "games_graded": 40,
-      "fresh_games_total": 48,
+      "fresh_games_total": 136,
       "desk_chosen": {
         "W": 2,
         "L": 1,
-        "pnl_usd": 2.52,
+        "pnl_usd": 11.55,
         "picks": [
           {
-            "kind": "confidence",
-            "pick": "Memphis Tigers",
-            "price": 1.005,
-            "result": "W"
-          },
-          {
             "kind": "grand_pick",
-            "pick": "New Hampshire Wildcats",
-            "price": 2.5,
+            "pick": "Rhode Island Rams",
+            "price": 2.95,
             "result": "W"
           },
           {
             "kind": "named_gap",
-            "pick": "Memphis Grizzlies",
-            "price": 3.16,
+            "pick": "Werder Bremen",
+            "price": 3.15,
             "result": "L"
+          },
+          {
+            "kind": "named_gap",
+            "pick": "Memphis Grizzlies",
+            "price": 2.36,
+            "result": "W"
           }
         ]
       },
       "best_tester": {
-        "id": "steam-late",
-        "name": "STEAM-LATE",
-        "W": 3,
-        "L": 0,
-        "priced": 3,
-        "roi_pct": 159.36,
-        "pnl_usd": 23.9
+        "id": "sharp-fade-3",
+        "name": "SHARP-FADE-3",
+        "W": 7,
+        "L": 7,
+        "priced": 14,
+        "roi_pct": 171.31,
+        "pnl_usd": 119.92
       },
       "worst_tester": {
         "id": "steam-violent",
         "name": "STEAM-VIOLENT",
         "W": 0,
-        "L": 1,
-        "priced": 1,
+        "L": 2,
+        "priced": 2,
         "roi_pct": -100.0,
-        "pnl_usd": -5.0
+        "pnl_usd": -10.0
       },
-      "testers_priced": 58,
+      "testers_priced": 44,
       "note": "One slip is direction, never proof. The desk line is its chosen bets at flat $5; tester lines are that slip alone, settled from the frozen rules."
     },
     "round7_studies": {
@@ -75021,7 +75021,7 @@
     "round11_studies": {
       "round": 11,
       "title": "The data empire — the record, measured",
-      "generated_at": "2026-12-06T00:15:07.341420-06:00",
+      "generated_at": "2026-12-06T00:17:53.353728-06:00",
       "capture_types": [
         [
           "lock_prices",
@@ -80501,7 +80501,7 @@
     },
     "round20_studies": {
       "round": 20,
-      "generated_at": "2026-12-06T00:15:07.836418-06:00",
+      "generated_at": "2026-12-06T00:17:53.843785-06:00",
       "label": "The mirror: the programme turns its instruments on the desk itself. Real scores are the desk's graded record; anything mined from old games is labelled as hindsight in its own line.",
       "anti_desk": {
         "rule": "frozen 2026-12-02: the other side of each chosen bet at the recorded prices, flat $5 paper (both other outcomes at half stake on a three-way game); if the anti-desk leads over a rolling 200 chosen bets, the desk's picks are information-negative and that verdict is published as-is",
@@ -81295,7 +81295,7 @@
       }
     },
     "round21_studies": {
-      "generated_at": "2026-12-06T00:15:08-06:00",
+      "generated_at": "2026-12-06T00:17:54-06:00",
       "label": "Round 21 — the volume machine: feed the court more games, more prices per game, and the fields it was missing.",
       "computed_from": {
         "fresh_games_graded": 136,
@@ -82471,7 +82471,7 @@
       },
       "ghost_prekill": {
         "label": "PRACTICE ONLY — the ghost pre-kill judges unregistered ideas on filmed games that were never on a slip. It bars registration; it is never proof and never touches a registered tester.",
-        "generated_at": "2026-12-06T00:15:08.663106-06:00",
+        "generated_at": "2026-12-06T00:17:54.598209-06:00",
         "bars_frozen": {
           "min_priced_practice_bets": 40,
           "max_return_pct": -15.0,
@@ -86275,7 +86275,7 @@
   },
   "self_check": {
     "ok": true,
-    "checked_at": "2026-12-06T00:16:51.350607-06:00",
+    "checked_at": "2026-12-06T00:22:05.024518-06:00",
     "items": {
       "spec_seals": true,
       "forward_records": true,
@@ -86513,9 +86513,9 @@
     "source": "the slip's own frozen availability record, captured at lock"
   },
   "system_health": {
-    "board_generated_at": "2026-12-06T00:15:46.487737-06:00",
-    "board_age_hours": 0.03,
-    "previous_publish_age_hours": 0.11,
+    "board_generated_at": "2026-12-06T00:22:21.299971-06:00",
+    "board_age_hours": 1.69,
+    "previous_publish_age_hours": null,
     "arm_backstop": {
       "slip": 53,
       "checked_at": "2026-12-06T05:58:32Z",
