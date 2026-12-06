@@ -5,7 +5,34 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 116 —
+Last updated: 2026-12-06 (improvement loop run 117 —
+THE BOOT-AWARE BACKSTOP SIGNAL IS LANDED (ITEM 139b):
+THE FIVE-TAKE FALSE-OK-ON-REBOOT DEFECT IS CLOSED AT
+ITS ROOT: plain summary: the slip-54 backstop now
+judges a last signal that predates the current system
+boot (from /proc/stat btime) with no matching process
+as stale IMMEDIATELY — no capture arm survives a
+reboot and none is system-restarted, so the pre-boot
+signal itself is proof of death, instead of the old
+age-only judge that read dead arms 'ok' for up to ~18
+minutes after each of today's reboots (items 138/139/
+140, five takes). A matching process necessarily
+started post-boot, so a live arm holding only a
+pre-boot signal judges ok and is never restarted.
+Bench ALL PASS twice, replaying run 116's exact
+shapes (CLV exit 11:40:48Z judged ok by the old judge
+at 906s < 1080s, stale-boot by the new one; in-window
+381s < 780s likewise), plus the proc-alive exception
+and live checks on all three real arms. Live patched
+cycle 13:01:55Z: all arms ok, 0 restarts, status now
+carries boot_time + proc_alive. Self-check PASS 7/7
+at 07:01 Calgary; ledger byte-identical (744 rows,
+bfd0a727...); fresh stays 136. Live proof owed: the
+first post-landing reboot — the backstop's first
+cycle must restart any dead arm within one cycle
+with no overseer hand. Full record: section 8
+item 141.
+Prior stamp: 2026-12-06 (improvement loop run 116 —
 A REBOOT AT 11:54:24Z KILLED ALL THREE SLIP-54 CAPTURE
 ARMS AGAIN AND THE BACKSTOP'S FIRST POST-BOOT CYCLE
 JUDGED THEM OK ON PRE-BOOT SIGNALS (THE ITEM-138/139
@@ -15142,6 +15169,61 @@ Kind of act (section 5
      tip (136 -> 175) still outranks all builds;
      Wave 3 item 3 (results-card sequencing) follows
      it.
+
+     141. 2026-12-06 (improvement loop run 117 — THE
+     BOOT-AWARE BACKSTOP SIGNAL LANDED, ITEM 139b:
+     THE FALSE-OK-ON-REBOOT DEFECT CLOSED AT ITS
+     ROOT). Plain summary: arm_backstop_slip54.py
+     now carries boot_time() (/proc/stat btime, with
+     a SLIP_BACKSTOP_BTIME bench override) and a pure
+     arm_verdict() judge: a last signal predating the
+     current boot with NO matching process is stale
+     immediately (state stale-boot, restart within
+     one backstop cycle, ~5 min); a matching process
+     necessarily started post-boot, so an arm alive
+     with only a pre-boot signal judges ok and is
+     never restarted; age judging is unchanged
+     otherwise, and the DONE/deadline checks still
+     run first. Status entries now record boot_time
+     and proc_alive. MEASURED: before — five
+     consecutive post-boot first cycles judged dead
+     arms ok on pre-boot signals (worst case CLV
+     undetected ~18 min, in-window ~13, trail ~10,
+     until an age threshold or an overseer intervened;
+     runs 114/116 both needed overseer restarts at
+     ~11 and ~3 min). After — detection is bounded by
+     one backstop cycle from the boot itself. BENCH:
+     hidden_files/backstop54_bootaware_bench_
+     2026-12-06.py ALL PASS twice — run 116's exact
+     shapes reproduced against the old judge and
+     judged stale-boot by the new one, the proc-alive
+     exception, post-boot fresh/old signals, the
+     no-signal and unknown-boot fallbacks, and live
+     checks on all three real arms (boot_time() =
+     the recorded 11:54:24Z boot; all ok). Live
+     dry run 12:59:17Z and the first real patched
+     cycle 13:01:55Z both: all three arms ok, 0
+     restarts — no false restart of the arms run 116
+     relaunched. Ghost note: the 12:50Z backstop
+     cycle's ghost runner hit its own 600s timeout
+     guard at 13:00:09Z while the t60/closing work
+     for the 13:00Z tips was in flight (closing had
+     landed 12:44Z, 3 fixtures 2 priced; t60 12:55Z,
+     4 priced — per the ghost summary); a fresh
+     runner cycle started 13:01Z. Self-check PASS
+     7/7 at 07:01 Calgary; ledger byte-identical
+     (744 rows, bfd0a727...); fresh stays 136,
+     FORWARD-1 challenger +1.29% vs the +13.32%
+     second-double line; site fresh (status 06:59
+     Calgary, hero slip 54, proven_leader present).
+     LIVE PROOF OWED (named, per fix discipline):
+     the first reboot after this landing — the
+     backstop's first cycle must show stale-boot
+     restarts with no overseer hand; until then the
+     fix is landed-and-benched, not live-proven.
+     Slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175) still outranks all builds;
+     Wave 3 item 3 follows it.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
