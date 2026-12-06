@@ -14649,6 +14649,110 @@ Kind of act (section 5
      CLOSED, panel verified live. Arms re-verified
      alive at addendum time; trail 155 rows.
 
+     135. 2026-12-06 (wave loop — WAVE 3 AUTHORED:
+     "SHOW THE PROOF, KEEP THE ARMS ALIVE"; TRANCHE 1
+     VERIFIED LIVE). Plain summary: Wave 2 is complete
+     (item 3, the live-trail fetch timeout, landed and
+     benched at the slip-54 assembly, item 133), and
+     Wave 3 is authored from the fresh record — target
+     axes STABILITY (primary) and ACCURACY (secondary).
+     Four items: (1) proven-leader panel live render
+     verification; (2) slip-54 capture-arm backstop,
+     done-state aware; (3) results-card sequencing fix
+     (after slip-54 grading; touches
+     proving_harness.py); (4) push-transport repair.
+     TRANCHE 1 (item 1) RESULT, verified on the real
+     rendered page ~1:27 AM Calgary: page "Updated
+     Dec 6, 2026, 2:24 a.m." at the f9377bb publish;
+     the PROVEN LEADER panel high on Home with every
+     figure exact (INVERSE-VANGUARD +27.61%, careful
+     +22.62%, 70-66 on 136 priced — named on the page
+     by its plain-English display name "Bet against
+     Vanguard", the registry id appears nowhere, which
+     matches the plain-English law); all 39 slip-54
+     pick cards render. Phone-width layout NOT TESTED
+     (the browser cannot narrow below 1536px) — carried
+     as an owed verification, not a blocker. Side
+     observations recorded for item 2: the live strip
+     still showed the SLIP-53 backstop line and no
+     slip-54 backstop existed. This entry was deferred
+     one run under the shared-surface sequencing law
+     (run 112 was the active CONTINUITY writer when
+     Wave 3 was authored) and is landed by the next
+     wave-loop run alongside item 136. Full record:
+     WAVE_03.md in the goal's hidden_files.
+
+     136. 2026-12-06 (wave loop — WAVE 3 TRANCHE 2
+     LANDED: SLIP-54 CAPTURE-ARM BACKSTOP, DONE-STATE
+     AWARE; THE ARM-DEATH SHAPE REPEAT-ESCALATED AND
+     ANSWERED THE SAME MORNING). Plain summary: slip
+     54's capture arms died a SECOND time today — the
+     CLV and in-window arms run 112 restarted at
+     08:23Z were gone again by ~08:30Z, while the one
+     arm launched as a session leader (the trail
+     writer, pid 4519) survived — so the shape-level
+     build item 134 pre-named is landed, not another
+     instance restart. (1) HEAL FIRST: both dead arms
+     relaunched at 08:31Z with setsid and absolute
+     paths; proven alive as session leaders parented
+     to init (CLV pid 6098, in-window pid 6099), first
+     signals in their own logs within the minute; no
+     grading input lost (first tip 10:30Z). (2) BUILD:
+     hidden_files/arm_backstop_slip54.py + goal-owned
+     job slip-arm-backstop-slip54 (every 5 minutes) —
+     the slip-53 backstop's form (file-staleness
+     judging per arm: CLV 18 min, in-window 13 min,
+     live-trail 10 min; ghost runner every cycle) PLUS
+     the two priced-in lessons: (a) a DONE-state check
+     that counts ALL partitions — the status records
+     39 games across basketball 13 + soccer 20 +
+     hockey 6, the 33 trail-eligible games, and names
+     the 6 hockey ids (S54-26/30/35/36/37/38) as not
+     trail-tracked, so a complete trail done file
+     reads DONE and is never restarted, yet is never
+     misread as the whole slip being final (run 110's
+     28-of-40 lesson); a partial done file never
+     suppresses a restart; (b) every restart launches
+     detached via setsid with absolute paths, so it
+     survives the launcher's session. (3) BENCH:
+     scratch-tree fixtures of the recorded shapes, 6
+     of 6 PASS — stale CLV+in-window restarted while
+     fresh trail untouched; relaunched stubs alive
+     after the launcher exited; complete done file ->
+     DONE with zero restarts despite a 60-minute-old
+     last row; partial done file -> restart fires;
+     healthy set -> zero restarts; finished arm loop
+     -> DONE. (4) FIRST LIVE CYCLE 08:33:48Z, exit 0:
+     all three arms ok from their own files (CLV
+     signal 1.7 min old, in-window 2.0, trail 2.2),
+     0 restarts, ghost ok (dayopen pass run, census
+     1 x 90), done_check counts exact (39 / 33 / 0).
+     (5) SITE REFLECTION: export_status.py now reads
+     arm_backstop_slip54_status.json (was slip 53) and
+     counts a DONE arm as healthy; benched to /tmp —
+     the test export carries system_health.arm_
+     backstop slip 54, arms_ok true, all arms ok,
+     proven_leader present. The live strip's backstop
+     line switches from the stale slip-53 line (Dec 5,
+     11:58 p.m.) to slip 54 on the bridge's next
+     publish. (6) ITEM 4 STATE: the two repos'
+     CONTINUITY files are byte-identical again at
+     this landing (verified by diff before this
+     edit), and run 112's addendum cleared the
+     slip-live deploy-key push; this run's own pushes
+     to both repos are the item's remaining direct-
+     push proof, recorded in the wave file. No halt
+     stands: ledger byte-identical (744 rows), fresh
+     136, no new king bust, draw-consensus-4 still 54
+     priced (below the 60-game kill line), self-check
+     PASS per runs 111/112. Slip-54 grading tonight
+     after the 02:00Z last tip outranks all builds;
+     Tranche 4 (item 3) follows it. MEASURE STATUS for
+     item 2: armed and cycling, benched on all bench
+     shapes; the death-to-restart gap on the next real
+     death and zero false restarts after slip 54 goes
+     fully final are owed to later runs.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

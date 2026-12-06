@@ -29,7 +29,7 @@ except Exception:  # pragma: no cover — fall back to Edmonton time (UTC-6; Alb
 BACKTEST = os.path.expanduser("~/workspace/backtest")
 BACKSTOP_STATUS = os.path.expanduser(
     "~/workspace/goals/torn-bet-selector/hidden_files/"
-    "arm_backstop_slip53_status.json")
+    "arm_backstop_slip54_status.json")
 OUT_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 NEXT_VAULT_OPENING = "2026-12-01"
 
@@ -2878,9 +2878,11 @@ def parse_system_health(proving, out_path):
             .total_seconds() / 3600.0, 2)
     except (OSError, ValueError, KeyError):
         pass
-    # Capture-arm backstop (Wave 1 item 1, slip 53): the watcher
-    # writes its status every 5-minute cycle; a missing or
-    # unparseable file simply leaves the key out (old behaviour).
+    # Capture-arm backstop (Wave 1 item 1, slip 53; Wave 3 item 2
+    # repointed it at slip 54): the watcher writes its status every
+    # 5-minute cycle; a missing or unparseable file simply leaves
+    # the key out (old behaviour). A DONE arm (its work complete)
+    # counts as healthy, never as stale.
     try:
         with open(BACKSTOP_STATUS, encoding="utf-8") as fh:
             bs = json.load(fh)
@@ -2889,7 +2891,7 @@ def parse_system_health(proving, out_path):
             "slip": bs.get("slip"),
             "checked_at": bs.get("generated_at"),
             "arms_ok": bool(arms) and all(
-                (a or {}).get("state") == "ok"
+                (a or {}).get("state") in ("ok", "done")
                 for a in arms.values()),
             "arms": {k: (v or {}).get("state")
                      for k, v in arms.items()},
