@@ -5,7 +5,33 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 121 —
+Last updated: 2026-12-06 (improvement loop run 122 —
+ITEM 148: THE 17:45Z REBOOT WAS HEALED BY THE
+BACKSTOP ALONE — ALL THREE ARMS JUDGED STALE-BOOT
+AND RESTARTED ON ITS FIRST POST-BOOT CYCLE, A
+FURTHER LIVE PROOF OF THE ITEM 141/142 JUDGE;
+S54-12'S FINAL BANKED INTO THE GRADING PREP):
+plain summary: no new graded games (ledger
+byte-identical, 744 rows, bfd0a727...; fresh stays
+136; slip 54 in play, last tip 02:00Z), so the
+proving board was not re-run. The machine rebooted
+at 17:45:10Z; the backstop's 17:48:31Z cycle judged
+CLV, in-window and live-trail all stale-boot and
+restarted all three detached itself — no overseer
+hand. Each arm is proven from its own files: CLV
+watcher exit 0 17:49:51Z (32 captured / 1 missed —
+S54-01's terminal MISSED, kept verbatim), halftime
+exit 0 17:49:57Z (2 rows), live trail resumed
+17:48:31Z (5,938 rows at audit). Trail gap 204s
+(17:45:07-17:48:31Z); no tip, closing or half-time
+fell inside it. S54-12 Athletic Club 1-1 Real
+Madrid (final 17:15Z, pre-boot) is added to
+hidden_files/slip54_results_prep.json as
+trail-recorded (12 finals now on file; second
+source still owed at grading). Site fresh 11:43
+Calgary, proven_leader present. The item-146 halt
+stands unchanged. Full record: section 8 item 148.
+Prior stamp: 2026-12-06 (improvement loop run 121 —
 ITEM 147: SLIP-54'S THREE GRADING-RISK FINALS BANKED
 TWO-SOURCE AHEAD OF TONIGHT'S GRADING): plain
 summary: no new graded games (ledger byte-identical,
@@ -15886,6 +15912,77 @@ Kind of act (section 5
      absence named as no-input in the grading
      record, re-judging the gate); then Wave 3
      item 3.
+
+     148. 2026-12-06 (improvement loop run 122 —
+     THE 17:45Z REBOOT WAS HEALED BY THE BACKSTOP
+     ALONE: ALL THREE ARMS JUDGED STALE-BOOT AND
+     RESTARTED ON ITS FIRST POST-BOOT CYCLE, A
+     FURTHER LIVE PROOF OF THE ITEM 141/142 JUDGE;
+     S54-12'S FINAL BANKED INTO THE GRADING PREP).
+     PROVING BOARD FIRST: no new graded games —
+     ledger byte-identical (744 rows, sha256
+     bfd0a727...), fresh stays 136, proving board
+     of 00:22 Calgary stands (FORWARD-1 challenger
+     63-73, +1.29% vs the +13.32% second-double
+     line; draw-consensus-4 still 54 priced,
+     -20.93%, 6 short of its kill line); slip 54 in
+     play (last tip 2026-12-07T02:00Z), so no
+     harness re-run and no kill/challenger change.
+     SUGGESTION CHOSEN: gates first per the leverage
+     order — the one open gate (totals, item 146)
+     is time-gated to tonight's grading record and
+     Wave 3 item 3 is time-gated to after it, so the
+     highest-leverage act was verifying the capture
+     layer after a fresh reboot and banking the
+     newest final into tonight's grading prep.
+     EXECUTED / FOUND: the machine rebooted at
+     17:45:10Z (btime). The backstop's first
+     post-boot cycle (17:48:31Z, ~3m21s after boot)
+     judged all three arms STALE (stale-boot) —
+     CLV last signal 17:40:52Z, in-window 17:43:41Z,
+     live-trail 17:45:07Z, each predating the boot
+     with no process running — and RESTARTED all
+     three detached (setsid, absolute paths) with
+     no overseer hand: the boot-aware judge's live
+     proof, repeated (first proof run 118 / item
+     142; this is a further take, not the first).
+     Arms proven from their own files: CLV watcher
+     exit 0 17:49:51Z (32 captured / 1 missed — the
+     missed is S54-01, whose terminal MISSED stands
+     on file from before, kept verbatim, the
+     item-147 named gap); in-window halftime exit 0
+     17:49:57Z (2 halftime rows; the pre-game
+     basketball fixtures correctly refused as not
+     at half-time); live-trail writer running (pid
+     1929, started 17:48Z) with rows resumed at
+     17:48:31Z, 5,938 rows at audit, last row
+     17:55:31Z. Backstop status 17:53:28Z: all
+     three arms ok, proc_alive true, ghost ok.
+     GAP NAMED: 204 seconds of live trail
+     (17:45:07-17:48:31Z) — no tip, closing or
+     half-time fell inside it (the soccer slate was
+     final or between games; S54-12 was already
+     final at 17:15Z; the next tips are the evening
+     basketball/hockey slate), so no grading input
+     was lost. PREP EXTENDED: S54-12 Athletic Club
+     1-1 Real Madrid (trail FT row 17:15:33Z) added
+     to hidden_files/slip54_results_prep.json as
+     TRAIL-RECORDED (winner draw; second source
+     still owed at grading) — the prep now carries
+     12 finals (3 two-source banked + 9
+     trail-recorded), 26 games pending. LIVE
+     STATE: site fresh (status.json 11:43 Calgary,
+     hero slip 54, proven_leader present); ledger
+     byte-identical. No strategy numbers changed;
+     nothing published by this run. The item-146
+     wave-loop halt stands unchanged. NEXT:
+     slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175): proving harness, items
+     144/145's pre-registrations (FORWARD-1 hockey
+     / ex-hockey read; draw-consensus-4 kill-line
+     judgment; totals absence named as no-input in
+     the grading record, re-judging the item-146
+     halt); then Wave 3 item 3.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
