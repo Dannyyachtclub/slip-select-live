@@ -13432,7 +13432,36 @@ court_state.json. Rolling-double goal recorded in §1/§4.
      scope; the backstop now covers its
      failure mode. Ledger byte-identical
      (704 rows, 68a51d65...); fresh count
-     stays 96. Kind of act (section 5
+     stays 96.      (10) RENDER-CHECK REPAIR, same evening (~7:05 PM
+     Calgary): the live-page render check of this tranche
+     found two misses. (a) The backstop status line never
+     rendered: tranche 1 had wired it into statusLineHTML(),
+     which the LOOK-8 cockpit facelift left uncalled (zero
+     call sites) — the line existed in the file and in the
+     commit but no page ever ran it. Fixed by moving the
+     line into the live strip ckStripHTML() and deleting the
+     dead statusLineHTML() so the miss cannot recur. (b) The
+     render check also caught the page contradicting itself:
+     the hero said no game has 4+ kings on one side while
+     the game cards showed '4/5 OF 5 KINGS PICKED THIS' in
+     36 of 40 games — and the 'Today's games — live' OUR
+     PICK was the BUST Selector king's pick. Same shape as
+     item 3, fixed the same way: agreement badges and
+     tdPickOf now count LIVING kings only ('2 OF 2 LIVING
+     KINGS' while three courts are bust; the old 'OF 5
+     KINGS' label is kept when none are bust), and the card
+     pick falls back to the desk's lock pick when Selector
+     is bust, with the copy saying so. A pre-existing wrong
+     number found by the same harness was fixed in passing:
+     a Draw pick showed the away price (Draw @ 3.4 instead
+     of 3.85). Verified by node --check on all five script
+     blocks plus a node harness running the real page code
+     against a stub feed (three bust kings): strip shows
+     'Capture backstop armed — all arms live as of Dec 5,
+     2026, 6:43 p.m.', badges read 2 OF 2 LIVING KINGS, no-
+     bust fallback keeps '4 OF 5 KINGS'. The live-page re-
+     check is owed to the browser after this push.
+Kind of act (section 5
      rule 19): NON-COURT (wave build).
 
 121. **WAVE LOOP — WAVE 1 TRANCHE 2 LANDED: SIZE
