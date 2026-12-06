@@ -1690,6 +1690,18 @@ function statusLineHTML(){
   if(typeof health.board_age_hours==="number"&&health.board_age_hours>48&&outstandingSlip()){
     staleBit='<span class="sl-s" style="color:var(--gold-hi);font-weight:700">· No new results since '+esc(when(health.board_generated_at))+'</span>';
   }
+  /* Capture-arm backstop (Wave 1 item 1, slip 53): the watcher
+     judges each arm by its own files every 5 minutes and restarts
+     a silent one — say so on the status line while it is armed. */
+  let backstopBit="";
+  const bs=health.arm_backstop||null;
+  if(bs&&bs.checked_at){
+    const bsTxt=bs.arms_ok?'all arms live'
+      :(typeof bs.restarts_this_cycle==="number"&&bs.restarts_this_cycle>0
+        ?'restarted '+bs.restarts_this_cycle+' arm'+(bs.restarts_this_cycle>1?'s':'')+' — re-checking'
+        :'an arm is stale');
+    backstopBit='<span class="sl-s">· Capture backstop armed — '+bsTxt+' as of '+esc(when(bs.checked_at))+'</span>';
+  }
   return '<div class="statusline"><span class="dot" aria-hidden="true"></span>'
     +(paused
       ?'<span class="sl-t" style="color:var(--gold-hi)">System paused</span><span class="sl-s">No updates for over 2 days — last update '+esc(when(S.generated_at))+'</span>'
@@ -1697,6 +1709,7 @@ function statusLineHTML(){
     +'<span class="buildstamp">New look · Dec 4 · LOOK-8 — The Cockpit · Shadow twins added Dec 4 · Specialist spotlight added Dec 5</span>'
     +(slateBit?'<span class="sl-s">· '+slateBit+'</span>':"")
     +staleBit
+    +backstopBit
     +'<span style="margin-left:auto">'+weatherBadgeHTML()+'</span></div>';
 }
 /* LOOK-4: today's games ticker — the hero slip's games, straight

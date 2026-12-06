@@ -27,6 +27,9 @@ except Exception:  # pragma: no cover — fall back to Edmonton time (UTC-6; Alb
     EDMONTON = timezone(timedelta(hours=-6))
 
 BACKTEST = os.path.expanduser("~/workspace/backtest")
+BACKSTOP_STATUS = os.path.expanduser(
+    "~/workspace/goals/torn-bet-selector/hidden_files/"
+    "arm_backstop_slip53_status.json")
 OUT_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 NEXT_VAULT_OPENING = "2026-12-01"
 
@@ -2845,6 +2848,26 @@ def parse_system_health(proving, out_path):
             (now - prev_at.astimezone(timezone.utc))
             .total_seconds() / 3600.0, 2)
     except (OSError, ValueError, KeyError):
+        pass
+    # Capture-arm backstop (Wave 1 item 1, slip 53): the watcher
+    # writes its status every 5-minute cycle; a missing or
+    # unparseable file simply leaves the key out (old behaviour).
+    try:
+        with open(BACKSTOP_STATUS, encoding="utf-8") as fh:
+            bs = json.load(fh)
+        arms = bs.get("arms") or {}
+        health["arm_backstop"] = {
+            "slip": bs.get("slip"),
+            "checked_at": bs.get("generated_at"),
+            "arms_ok": bool(arms) and all(
+                (a or {}).get("state") == "ok"
+                for a in arms.values()),
+            "arms": {k: (v or {}).get("state")
+                     for k, v in arms.items()},
+            "restarts_this_cycle": bs.get("restarts_this_cycle", 0),
+            "ghost": (bs.get("ghost") or {}).get("state"),
+        }
+    except (OSError, ValueError, AttributeError):
         pass
     return health
 
