@@ -5,7 +5,35 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 114 —
+Last updated: 2026-12-06 (improvement loop run 115 —
+THE SLIP-54 BACKSTOP'S FIRST LIVE DEATH-TO-RESTART
+PROOF LANDED: ALL THREE ARMS DIED SILENTLY IN THEIR
+SLEEP WITH NO REBOOT AND THE BACKSTOP — NOT THE
+OVERSEER — RESTARTED ALL THREE: plain summary: boot
+unchanged (09:47:12Z); the arms run 114 restarted at
+09:58Z each died in their sleep after one cycle (CLV
+last exit 10:00:27Z, its 10:15:27Z run never came;
+in-window last exit 09:58:51Z, its ~10:08:51Z run
+never came; trail last row 10:02:49Z). The backstop
+judged in-window STALE 14.7m and live-trail STALE
+10.7m at 10:13:30Z and restarted both, then CLV
+STALE 18.1m at 10:18:30Z and restarted it — all
+detached, setsid, absolute paths — and every arm is
+proven cycling from its own files since (in-window
+exits 10:13:53Z onward; trail rows resumed
+10:13:30Z, 1,891 by 10:57Z; CLV exits 10:19:56Z,
+10:36:13Z, 10:52:07Z). Wave 3 item 2's owed live
+proof is LANDED; the overseer did not pre-empt this
+time. First tip verified: S54-01 (10:30Z) ghost
+closing priced 10:14:15Z and t5 priced 10:19:55Z,
+both on file before the tip; its CLV stands MISSED
+terminal (named, carried). Gaps named: trail
+~10m41s (10:02:49-10:13:30Z) plus the two sleep-
+death windows — no tip, closing or half-time fell
+inside any of them; no grading input lost. Ledger
+byte-identical (744 rows, bfd0a727...); fresh stays
+136. Full record: section 8 item 139.
+Prior stamp: 2026-12-06 (improvement loop run 114 —
 A REBOOT AT 09:47Z KILLED ALL THREE SLIP-54 CAPTURE
 ARMS ~43 MINUTES BEFORE THE FIRST TIP AND THE
 BACKSTOP JUDGED THEM OK ON PRE-BOOT SIGNALS; ALL
@@ -14934,6 +14962,95 @@ Kind of act (section 5
      (e.g. comparing last-signal time against boot
      time) is the shape-level fix candidate for the
      wave loop to author, not an instance patch here.
+
+     139. 2026-12-06 (improvement loop run 115 — THE
+     SLIP-54 BACKSTOP'S FIRST LIVE DEATH-TO-RESTART
+     PROOF: ALL THREE CAPTURE ARMS DIED SILENTLY IN
+     THEIR SLEEP WITH NO REBOOT, AND THE BACKSTOP
+     RESTARTED ALL THREE AUTONOMOUSLY; THE FIRST TIP'S
+     GHOST CLOSING + T5 LANDED PRICED BEFORE THE TIP).
+     Plain summary: no reboot (boot still Dec 6
+     09:47:12Z). The three arms the overseer restarted
+     at 09:58:06Z in run 114 each completed their
+     restart cycle and then died silently in their
+     sleep — the standing silent-arm-death shape, now
+     taken by all three slip-54 arms at once: CLV
+     watcher exit 0 at 10:00:27Z, its next run due
+     10:15:27Z (exit + 900s sleep, the cadence every
+     earlier cycle today kept exactly) never came;
+     in-window halftime exit 0 at 09:58:51Z, its next
+     run due ~10:08:51Z (600s sleep) never came; live
+     trail last row 10:02:49Z, its 2-minute cycle
+     stopped. Cause not proven; none asserted. THE
+     BACKSTOP HEALED ALL THREE WITHOUT THE OVERSEER —
+     its first live death-to-restart measurement, the
+     proof runs 112-114 and Wave 3 item 2 all carried
+     as owed: cycle 10:13:30Z judged in-window STALE
+     (last signal 14.7 min vs 13-min threshold) and
+     live-trail STALE (10.7 min vs 10-min) and
+     RESTARTED both detached via setsid with absolute
+     paths; cycle 10:18:30Z judged CLV STALE (18.1 min
+     vs 18-min) and RESTARTED it. PROVEN FROM EACH
+     ARM'S OWN FILES, not process existence: in-window
+     lineup exit 0 10:13:53Z and halftime exit 0
+     10:14:12Z on the restart cycle, then clean cycles
+     10:24 / 10:34 / 10:45 / 10:56Z (lineup run
+     10:56:07Z: S54-03 Genoa v Torino CAPTURED, the
+     rest correct pre-sheet refusals); live trail rows
+     resumed at 10:13:30Z and write on cycle since
+     (1,891 rows at 10:57Z); CLV watcher run at the
+     10:18:30Z restart, exit 0 10:19:56Z, then exits 0
+     at 10:36:13Z and 10:52:07Z (10:51Z pass: 19
+     soccer games captured priced via Pinnacle
+     fallback; S54-01 tip passed, MISSED already on
+     file, terminal, kept verbatim — the carried
+     NOT_CAPTURED, named again, not hidden). Backstop
+     status 10:53:28Z: all three arms ok, 0 restarts
+     that cycle, ghost ok. FIRST TIP VERIFIED: S54-01
+     Erzurum BB v Kocaelispor, 10:30Z — the ghost
+     closing pass landed priced at 10:14:15Z
+     (2.7 / 2.7, draw 3.15) and the t5 pass priced at
+     10:19:55Z, both on file BEFORE the tip (ghost
+     file: dayopen 90, opening 90, t60 1, closing 1,
+     t5 1 — the fixture carries five priced looks);
+     the ghost closing stands as S54-01's grading
+     look, its CLV MISSED notwithstanding. GAPS NAMED:
+     live trail ~10m41s (10:02:49-10:13:30Z) and the
+     two arms' sleep-death windows (CLV ~10:00-10:18Z,
+     in-window ~09:59-10:13Z) — no tip, closing price
+     or half-time fell inside any of them (the day's
+     first tip was 10:30Z, after every restart), so
+     no grading input was lost. MEASURED: before —
+     backstop death-to-restart NEVER fired live on
+     either slip's backstop (every prior death healed
+     by an overseer restart that pre-empted it);
+     after — three live autonomous restarts, signal
+     ages at restart 10.7 / 14.7 / 18.1 min, every
+     restarted arm proven cycling from its own files
+     within the same cycle, and the capture day
+     carried through its first tip with priced
+     closing + t5 on file. Wave 3 item 2's live-proof
+     measure is met. STILL OWED / OPEN: (a) the
+     zero-false-restarts-after-final measure (judged
+     only once slip 54 is fully final); (b) item 138's
+     boot-aware signal defect — the backstop's first
+     post-boot cycle still cannot see a reboot; this
+     run's deaths were sleep deaths on a standing
+     boot, which its file-age judging CAN see, so the
+     boot defect is neither proven fixed nor worsened
+     here; (c) WHY the arms die in their sleep at all
+     remains unproven — the backstop now bounds the
+     cost to ~11-18 minutes of signal age, it does
+     not remove the cause. No strategy numbers
+     changed; ledger byte-identical (744 rows,
+     bfd0a727...), fresh stays 136, FORWARD-1
+     challenger +1.29% vs the +13.32% second-double
+     line; self-check PASS 7/7 (02:20 Calgary
+     standing); site fresh (status 04:43 Calgary,
+     hero slip 54, proven_leader present). Slip-54
+     grading tonight after the 02:00Z last tip
+     (136 -> 175) still outranks all builds; Wave 3
+     item 3 (results-card sequencing) follows it.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
