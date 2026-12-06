@@ -5,7 +5,44 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 119 —
+Last updated: 2026-12-06 (daily overseer — GATES
+RE-VERIFIED LIVE: LOCK + GRADING-LATENCY PASS, BUT
+THE TOTALS FREEZE GATE FAILS ON SLIP 54 (ITEM 144);
+FORWARD-1'S FRESH DRAG IS ENTIRELY HOCKEY; ANOTHER
+REBOOT HEALED BY THE BACKSTOP ALONE): plain summary:
+lock_gate PASS on slip 54 (no hard failures) and
+grading_latency_gate PASS live (self-test 16/16;
+slip 54 pending, deadline tonight 23:15 Calgary),
+but totals_freeze_gate FAILS slip 54 — slip54_totals
+.json absent with NO reason on record, 20 soccer
+games unaccounted for (the same gate PASSes slip
+53). No totals file exists anywhere and slip_state
+carries no reason: a silent-absence defect; slip
+54's first tip was 10:30Z, so no honest lock-time
+freeze can be created now — named, not fabricated;
+totals candidates have no frozen input for slip
+54's soccer games. TODAY'S ONE ROI TEST (proving-
+board receipts, 136 fresh): FORWARD-1 pooled
+63-73, +1.29%; per sport — basketball +13.02%
+(32-18), soccer +12.09% (21-34), hockey -36.79%
+(10-21, -285.12m); FORWARD-1 ex-hockey = 53-52,
++329.01m, +12.53% on 105 priced — the whole gap
+to the +13.32% second-double line is hockey
+(slips 51 -133.35m and 53 -181.76m do the damage).
+No rule change (pooled judging is charter; a
+post-hoc exclusion would be fitted). PRE-
+REGISTERED: at tonight's slip-54 grading
+(136 -> 175), FORWARD-1's slip-54 hockey line
+(6 games) is the fresh read on the drag, ex-hockey
+reported beside pooled. The machine rebooted
+again at 15:46:43Z; the backstop's first post-boot
+cycle (15:48:30Z) restarted all three capture arms
+itself (stale-boot), verified running after (live
+trail 4,715 rows, writing) — a further live proof
+of the item 141/142 judge. Self-check PASS 7/7;
+ledger byte-identical (744 rows, bfd0a727...);
+fresh stays 136. Full record: section 8 item 144.
+Prior stamp: 2026-12-06 (improvement loop run 119 —
 THE GHOST RUNNER NO LONGER RE-SWEEPS FULLY-RECORDED
 CLOCK PASSES (ITEM 143): plain summary: all day the
 backstop's ghost runner re-ran the dayopen pass every
@@ -15466,6 +15503,84 @@ Kind of act (section 5
      (results-card sequencing) follows it; the
      stale-noproc quiet-day proof (zero false
      restarts) carries.
+
+     144. 2026-12-06 (daily overseer — TOTALS
+     FREEZE GATE FAILS ON SLIP 54; FORWARD-1'S
+     FRESH DRAG IS ENTIRELY HOCKEY; THE 15:46Z
+     REBOOT WAS HEALED BY THE BACKSTOP ALONE).
+     Plain summary: PROVING BOARD FIRST — no new
+     graded games since run 119 (ledger byte-
+     identical, 744 rows, bfd0a727...; fresh stays
+     136), so no harness run. GATES, re-run live
+     this run: lock_gate PASS on slip 54 (pass
+     true, exit 0, no hard failures);
+     grading_latency_gate self-test 16/16 PASS and
+     live PASS (slip 54 locked 2026-12-06T08:13:
+     48Z, deadline tonight 23:15 Calgary, overdue
+     False, only finding GRADING_PENDING_54);
+     totals_freeze_gate FAIL on slip 54 —
+     'slip54_totals.json absent with NO reason on
+     record (silent absence; 20 soccer game(s)
+     unaccounted for)' — while the same gate
+     PASSes slip 53 (20 soccer, all COMPLETE). No
+     slip54 totals file exists anywhere in
+     backtest and slip_state.json carries no
+     reason for it. Slip 54's first tip was
+     10:30Z, so a lock-time freeze cannot be
+     honestly created after the fact: the absence
+     is named, not repaired retroactively. Effect:
+     totals-family candidates have no frozen totals
+     input for slip 54's 20 soccer games and must
+     score them as no-input at grading, never as a
+     silent zero; the freeze step must be wired
+     into the slip-55 lock so the absence cannot
+     repeat silently. The vault stays as opened
+     Dec 1 (not re-opened — re-opening would
+     double-count graduated games); FORWARD-1b
+     stays rejected. TODAY'S ONE ROI TEST
+     (evidence-backed, proving-board receipts,
+     136 fresh games, 25m flat, recomputed this
+     run and matching the board exactly):
+     FORWARD-1 pooled 63-73, +43.92m, +1.29% ROI;
+     basketball 32-18, +162.79m, +13.02% (50
+     priced); soccer 21-34, +166.24m, +12.09%
+     (55 priced); hockey 10-21, -285.12m, -36.79%
+     (31 priced). FORWARD-1 EX-HOCKEY = 53-52,
+     +329.01m, +12.53% ROI on 105 priced — within
+     ~0.8 points of the +13.32% second-double
+     line; the pooled line's whole shortfall is
+     the hockey slice. Hockey by slip: S50 2-1
+     +33.50m; S51 3-9 -133.35m; S52 2-2 -3.51m;
+     S53 3-9 -181.76m — slips 51 and 53 carry the
+     damage. NO RULE CHANGE: FORWARD-1 is pooled-
+     judged by charter and a post-hoc sport
+     exclusion fitted on these same 136 games
+     would be fitted, not proof. PRE-REGISTERED
+     NEXT TEST: slip 54 carries 6 hockey games;
+     at tonight's grading (136 -> 175) FORWARD-1's
+     slip-54 hockey line alone is the fresh
+     out-of-sample read on whether the drag
+     persists, with the ex-hockey line reported
+     beside the pooled line. LIVE STATE: the
+     machine rebooted again at 15:46:43Z; the
+     boot-aware backstop's first post-boot cycle
+     (15:48:30Z) judged all three slip-54 capture
+     arms stale-boot and restarted ALL THREE
+     itself — no overseer hand — and each arm is
+     verified running from its own processes
+     afterwards (live trail 4,715 rows and
+     writing, up from 4,222 at run 119): a further
+     live proof of the item 141/142 boot-aware
+     judge. No tip, closing or half-time is known
+     to have fallen in the ~2-minute gap.
+     Self-check PASS 7/7 (07:01 Calgary); site
+     fresh (status.json 09:43 Calgary, hero slip
+     54, proven_leader present); nothing published
+     by this run (bridge's job). NEXT: slip-54
+     grading tonight after the 02:00Z last tip
+     (136 -> 175) with the pre-registered hockey
+     read and the totals-absence named in the
+     grading record; Wave 3 item 3 follows.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
