@@ -5,33 +5,40 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 128 —
+Last updated: 2026-12-06 (improvement loop run 129 —
+ITEM 156: S54-29'S FINAL BANKED INTO TONIGHT'S
+GRADING PREP (28 FINALS NOW ON FILE); CAPTURE ARMS
+ALL OK, NO OVERSEER HAND NEEDED): plain summary:
+no new graded games (ledger byte-identical, 744
+rows, bfd0a727...; fresh stays 136; slip 54 in
+play, last tip 02:00Z), so the proving board was
+not re-run. One new trail final since run 128:
+S54-29 Utah Jazz 136-109 Milwaukee Bucks (FT read
+00:27:20Z; home was the locked favourite @ 1.6757,
+winner fav) is banked into
+hidden_files/slip54_results_prep.json as
+trail-recorded (28 finals now on file: 3 two-source
+banked + 25 trail-recorded; second source still
+owed at grading for the 25), 11 pending — evening
+basketball in play, S54-39 tips 02:00Z, and the six
+hockey games (S54-26/30/35/36/37/38) are not
+trail-tracked and come from the NHL route at
+grading. Backstop 00:53:31Z: all three arms ok,
+proc_alive true, 0 restarts; live trail writing.
+Self-check PASS (ok:true). Site fresh 18:58
+Calgary, hero slip 54, proven_leader present. The
+item-146 halt stands unchanged. Full record:
+section 8 item 156.
+Prior stamp: 2026-12-06 (improvement loop run 128 —
 ITEM 155: A REBOOT AT 23:51:37Z KILLED ALL THREE
 SLIP-54 CAPTURE ARMS AND THE BACKSTOP RESTARTED
 ALL THREE ITSELF WITHIN ONE CYCLE, NO OVERSEER
 HAND — A FURTHER LIVE PROOF OF THE ITEM 141/142
-BOOT-AWARE JUDGE): plain summary: no new graded
-games (ledger byte-identical, 744 rows,
-bfd0a727...; fresh stays 136; slip 54 in play, last
-tip 02:00Z), so the proving board was not re-run,
-and no new finals were banked (prep stays 27
-finals, 12 pending; S54-29 was still in play at
-the last trail read, 96-88 in the 4th). Boot
-2026-12-06T23:51:37Z; backstop cycle 23:53:28Z
-judged all three arms stale-boot and restarted
-all three itself (restarts_this_cycle 3). Arms
-proven from own files: CLV watcher exit 0
-23:53:33Z (captured S54-33/34/39, 10 kept),
-in-window lineup exit 0 23:53:29Z + halftime exit
-0 23:53:34Z, live trail resumed 23:53:29Z, 7,564
-rows and writing (last row 23:57:42Z). Trail gap
-150s (23:50:59-23:53:29Z); no tip, closing or
-half-time fell inside it (next tips 00:00Z), so
-no grading input lost. Self-check PASS (ok:true,
-15:58 Calgary). Site fresh 17:43 Calgary, hero
-slip 54, proven_leader present. The item-146
-halt stands unchanged. Full record: section 8
-item 155.
+BOOT-AWARE JUDGE): the backstop's first post-boot
+cycle (23:53:28Z) judged all three arms stale-boot
+and restarted all three itself; arms proven from
+own files; trail gap 150s, no grading input lost.
+Full record: section 8 item 155.
 Prior stamp: 2026-12-06 (improvement loop run 125 —
 ITEM 152: THREE NEW SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (23 FINALS NOW ON FILE);
@@ -16426,6 +16433,52 @@ Kind of act (section 5
      judgment; totals absence named as no-input in
      the grading record, re-judging the item-146
      halt); then Wave 3 item 3.
+
+
+     156. 2026-12-06 (improvement loop run 129 —
+     S54-29'S FINAL BANKED INTO TONIGHT'S GRADING
+     PREP (28 FINALS NOW ON FILE); CAPTURE ARMS ALL
+     OK, NO OVERSEER HAND NEEDED). Plain summary:
+     one more final banked ahead of tonight's
+     grading; the capture layer needed no overseer
+     hand this hour. Ledger byte-identical (744
+     rows, bfd0a727...); fresh stays 136; proving
+     board not re-run (no new graded games; slip 54
+     in play, last tip 2026-12-07T02:00Z, grading
+     tonight 136 -> 175). The live trail's done
+     file grew 25 -> 26 trail finals since run 128:
+     S54-29 Utah Jazz 136-109 Milwaukee Bucks (FT
+     read 2026-12-07T00:27:20Z) is added to
+     hidden_files/slip54_results_prep.json as
+     trail-recorded — the locked favourite was home
+     Utah @ 1.6757, so the winner is fav. Prep now
+     carries 28 finals (3 two-source banked + 25
+     trail-recorded; second source still owed at
+     grading for the 25), 11 pending: S54-31/32/33/
+     34 in play, S54-39 tips 02:00Z, and the six
+     hockey games (S54-26/30/35/36/37/38) are not
+     trail-tracked (backstop done_check names them)
+     and come from the NHL route at grading, as on
+     slip 53. Backstop status 00:53:31Z: all three
+     arms ok, proc_alive true, 0 restarts this
+     cycle (boot still 2026-12-06T23:51:37Z); live
+     trail writing (last reads 00:56Z, S54-33/34 in
+     the 2nd quarter, S54-39 scheduled). Self-check
+     PASS (ok:true, in the 18:58 Calgary export).
+     Site fresh 18:58 Calgary (status.json generated
+     2026-12-06T18:58:32-06:00), hero slip 54,
+     proven_leader present. The item-146 wave-loop
+     halt stands unchanged: totals gate resolution
+     is still tonight's grading record. NEXT:
+     slip-54 grading tonight after the 02:00Z last
+     tip (136 -> 175): complete the remaining 11
+     games two-source, intake --append, proving
+     harness, items 144/145's pre-registrations
+     (FORWARD-1 hockey / ex-hockey read;
+     draw-consensus-4 kill-line judgment; totals
+     absence named as no-input in the grading
+     record, re-judging the item-146 halt); then
+     Wave 3 item 3.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
