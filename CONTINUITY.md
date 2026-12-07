@@ -6,6 +6,26 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (wave loop —
+ITEM 172: WAVE 5 ITEM 3 LANDED, WAVE 5
+COMPLETE — THE PROVEN-LEADER PANEL'S STALE
+FIGURES ARE DIAGNOSED AND FIXED: THE BREAK
+WAS AT THE FIRST LINK (PROVEN_LEADER.PY RUNS
+ONLY AT LOCK AND THE GRADING CHAIN NEVER
+RE-RUNS IT), SO THE EXPORTER NOW REFRESHES
+THE PANEL'S FIGURES FROM THE CURRENT BOARD
+FOR THE SAME LEADER, LOCK-TIME PICKS AND
+FIGURES PRESERVED ON THE RECORD; ITEM 173:
+WAVE 6 AUTHORED AND ITS READINESS RE-BENCH
+PASSES CLEAN): plain summary: the panel
+beside the leaderboard now reads the same
+board the leaderboard reads (+20.15% on 175,
+not the lock-time +27.61% on 136), Wave 5
+("Make the page prove the record") is
+complete, and Wave 6 ("Keep the page honest
+until slip 55") opens with both slip-55
+templates re-benched clean (7/7 and 12/12).
+Full record: section 8 items 172-173.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 171: WAVE 5 ITEM 4 LANDED — THE SLIP-55
 LIVE-PROOF PRE-REGISTRATION IS FILED BEFORE
 ANY SLIP-55 FILE EXISTS: THE REAL LOCK MUST
@@ -17821,6 +17841,115 @@ Kind of act (section 5
      and its lock, first death and
      first post-completion hour are
      graded against this item.
+172. 2026-12-07 (wave loop — WAVE 5
+     TRANCHE 4, ITEM 3 LANDED: PROVEN-LEADER
+     PANEL FIGURES DIAGNOSIS AND FIX; WAVE 5
+     COMPLETE). Plain summary: the panel's
+     figures were stale because the file
+     behind it is a lock-time snapshot that
+     grading never refreshes — the exporter
+     now refreshes the figures from the
+     current board, and the panel and the
+     leaderboard finally read the same
+     numbers. HALT CHECK FIRST: no halt
+     stands — self-check ok:true on the
+     current publish, no NEW king bust
+     (Legacy + Regime alive), no gate
+     failure or regression on record, no
+     build in flight on shared surfaces,
+     slip grading not due (no slip-55 file
+     exists). DIAGNOSIS (the named break
+     point, with evidence): the chain is
+     proven_leader.py -> proven_leader.json
+     -> export_status.parse_proven_leader()
+     -> index.html provenLeaderHTML(). The
+     break is the FIRST link: proven_leader
+     .py's own docstring says "Run at every
+     lock"; its slip-54 file was generated
+     2026-12-06T02:17:46-06:00, BEFORE
+     slip-54 grading, carrying the 136
+     board (+27.61%, 70-66, 136 priced,
+     shrunk +22.62%). Nothing re-runs it
+     after grading — auto_grade.py's chain
+     (box-score, halftime, completeness,
+     studies, results card, harness,
+     calibration, autopsy, margin-Elo,
+     self-check) contains no proven-leader
+     stage (grep-verified this run). The
+     current board (proving_board.json,
+     2026-12-07T00:42:39-06:00) reads the
+     same leader, inverse-vanguard, at
+     +20.15%, 84-91, 175 priced, shrunk
+     17.2. The exporter copied the stale
+     file verbatim and the page rendered
+     it faithfully — neither is the break.
+     FIX (smallest, publish-chain only):
+     parse_proven_leader(proving) refreshes
+     ONLY the leader's figures from the
+     proving board the exporter already
+     parses, for the same leader id —
+     roi_pct, shrunk_roi_pct, W, L, priced,
+     plus figures_board_generated_at —
+     while the lock-time picks (39, slip
+     54), slip and leader identity stay
+     exactly as locked, and the lock-time
+     figures are preserved on the record
+     as leader.lock_time_figures. A
+     missing board, or a leader no longer
+     on the board, leaves the file's
+     figures untouched — nothing invented.
+     BENCH: hidden_files/wave5_item3_
+     proven_leader_bench_2026-12-07.py,
+     7/7 PASS twice (refresh to 20.15 /
+     84-91 / 175 / shrunk 17.2; board stamp
+     carried; lock-time 27.61 / 70-66 /
+     136 preserved; picks byte-identical;
+     both no-refresh cases untouched).
+     SITE REFLECTION: exporter re-run
+     2026-12-07T01:15:30-06:00 — status
+     .json's proven_leader now reads
+     +20.15% on 175 with lock_time_figures
+     on record, self_check ok:true
+     carried; the rendered-page check of
+     the refreshed panel is Wave 6 item 1
+     (Pages must serve this publish
+     first). WAVE 5 IS COMPLETE (item 1
+     VERIFIED, items 2-4 LANDED). Carried:
+     phone-width render; items 166/168
+     live proof at slip 55 under item 171.
+     NEXT: Wave 6 (item 173).
+173. 2026-12-07 (wave loop — WAVE 6
+     AUTHORED, "KEEP THE PAGE HONEST UNTIL
+     SLIP 55"; TRANCHE 1 LANDED: SLIP-55
+     READINESS RE-BENCH, NO DRIFT). Plain
+     summary: Wave 6 (hidden_files/
+     WAVE_06.md; ACCURACY primary,
+     STABILITY secondary) takes the owed
+     verifications from item 172's fix as
+     its work: item 1 proven-leader
+     refresh render verification, item 2
+     board-to-page consistency sweep,
+     item 3 slip-55 readiness re-bench,
+     item 4 slip-55 live-proof watch
+     (PARKED at authoring, re-entry = the
+     slip-55 lock stamp, graded under
+     item 171). TRANCHE 1 (item 3, scratch
+     re-bench this pass) — LANDED, NO
+     DRIFT: slip55_lock_path_bench re-run
+     7/7 PASS and done_aware_backstop_
+     bench re-run 12/12 PASS, both at
+     their landed counts, real slips dir
+     untouched, ledger byte-identical —
+     the item-166/168 templates stand
+     exactly as landed, ready for slip
+     55. NEXT: Wave 6 Tranche 2 (item 1,
+     render verification once Pages
+     serves the item-172 publish), then
+     Tranche 3 (the consistency sweep);
+     slip-55 intake remains the proving
+     loop's fuel, and its grading applies
+     item 167 mechanically and item 171
+     per event.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

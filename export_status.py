@@ -2651,14 +2651,27 @@ def parse_follow_along(proving, hero):
     }
 
 
-def parse_proven_leader():
+def parse_proven_leader(proving=None):
     """The proven-leader section (owner-directed 2026-12-06,
     CONTINUITY §8 item 132): the tester with the best real score
     among those with 100+ priced fresh games, with ALL of its
     picks on the current slip. Reads proving/proven_leader.json
     (built at lock by data_core/proving/proven_leader.py from the
     board + frozen intake rows) and invents nothing: a missing
-    file yields None and the page simply has no panel."""
+    file yields None and the page simply has no panel.
+
+    Wave 5 item 3 fix (2026-12-07, CONTINUITY §8 item 172): the
+    lock-time file's leader FIGURES are a lock-time snapshot —
+    proven_leader.py runs only at lock and the grading chain
+    never re-runs it, so after grading the panel kept reading
+    the pre-grading board (+27.61% on 136) while the leaderboard
+    beside it read the graded board (+20.15% on 175). The picks
+    and the leader identity stay exactly as locked; only the
+    figures are refreshed here from the CURRENT proving board
+    for the same leader id, with the lock-time figures preserved
+    on the record as leader.lock_time_figures. A missing board
+    or a leader no longer on the board leaves the file's figures
+    untouched — nothing is invented."""
     path = os.path.join(BACKTEST, "data_core", "proving",
                         "proven_leader.json")
     try:
@@ -2668,6 +2681,29 @@ def parse_proven_leader():
         return None
     if not doc or not doc.get("leader") or not doc.get("picks"):
         return None
+    if isinstance(proving, dict):
+        leader = doc["leader"]
+        for cand in proving.get("candidates") or []:
+            if cand.get("id") != leader.get("id"):
+                continue
+            fr = cand.get("forward_record") or {}
+            if fr.get("priced") is None:
+                break
+            leader["lock_time_figures"] = {
+                "roi_pct": leader.get("roi_pct"),
+                "shrunk_roi_pct": leader.get("shrunk_roi_pct"),
+                "W": leader.get("W"), "L": leader.get("L"),
+                "priced": leader.get("priced"),
+                "as_of": doc.get("generated_at"),
+            }
+            leader["roi_pct"] = fr.get("roi_pct")
+            leader["shrunk_roi_pct"] = cand.get("shrunk_roi_pct")
+            leader["W"] = fr.get("W")
+            leader["L"] = fr.get("L")
+            leader["priced"] = fr.get("priced")
+            leader["figures_board_generated_at"] = (
+                proving.get("generated_at"))
+            break
     return doc
 
 
@@ -3518,7 +3554,7 @@ def main():
     follow_along = parse_follow_along(proving, status["hero"])
     if follow_along is not None:
         status["follow_along"] = follow_along
-    proven_leader = parse_proven_leader()
+    proven_leader = parse_proven_leader(proving)
     if proven_leader is not None:
         status["proven_leader"] = proven_leader
     king_bust = parse_king_bust(proving)
