@@ -5,7 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (improvement loop —
+Last updated: 2026-12-07 (daily overseer —
+ITEM 193: GATES RE-VERIFIED LIVE ON
+SLIP 55, ALL THREE PASS (LOCK PASS ON
+THE REAL LOCK FILE, TOTALS PASS 5/5
+COMPLETE, GRADING-LATENCY SELF-TEST
+16/16); THE 15:42:49Z REBOOT WAS
+HEALED BY THE BACKSTOP ALONE — ALL
+THREE SLIP-55 ARMS RESTARTED IN THE
+SAME CYCLE AND READ OK / PROC_ALIVE
+BY 15:48:28Z, PRE-TIP, NO GRADING
+INPUT LOST; FORWARD-1 STAYS KILLED
+(ITEM 163) AND TODAY'S ROI TEST IS
+ITEM 192'S PRE-REGISTERED VERDICT
+SET, GRADED TONIGHT): plain summary:
+the daily check finds no gate blocking
+anything, a fresh reboot the system
+healed without a hand, and tonight's
+grading carrying the day's only
+out-of-sample test — verdicts written
+down before the first tip.
+Full record: section 8 item 193.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 192: SLIP-55 PROVING VERDICTS
 PRE-REGISTERED BEFORE THE FIRST TIP
 — LONGSHOT-FADE-4'S KILL IS MATHEMATICALLY
@@ -19798,6 +19819,62 @@ Kind of act (section 5
      tonight; Wave 6 item 4 OPEN. This
      commit rides the bridge's next
      HTTPS push (item 189 route).
+
+193. 2026-12-07 (daily overseer —
+     ITEM 193: GATES RE-VERIFIED LIVE
+     ON SLIP 55, ALL THREE PASS; THE
+     15:42:49Z REBOOT HEALED BY THE
+     BACKSTOP ALONE). Plain summary:
+     the scheduled daily run re-ran the
+     three run-#85 gates against slip
+     55 itself: lock_gate PASS on the
+     real lock file (slip55.json, exit
+     0, no hard failures, 10 basketball
+     games checked; slip55_LOCKED.json
+     is the lock receipt, not a gate
+     input), totals_freeze_gate PASS
+     (5 soccer games, all COMPLETE —
+     the slip-54 silent-absence shape
+     does not recur; lock-time verdict
+     file PASS, wrapper exit 0,
+     09:25:06Z), grading_latency_gate
+     self-test PASS 16/16 (slip 55
+     pending, not due; first tip
+     17:30Z). No loop is blocked on
+     gates. VAULT: opening #1 was
+     performed 2026-12-01 and is NOT
+     re-opened — no second opening is
+     scheduled; re-grading graduated
+     games would double-count. ROI:
+     FORWARD-1 stays KILLED (item 163,
+     pooled -2.15% on 175) and
+     FORWARD-1b stays rejected (Dec 1
+     vault verdict); today's one
+     out-of-sample test is item 192's
+     pre-registered slip-55 verdict
+     set, graded at tonight's grading
+     — no new graded games today
+     (ledger 783 data rows, zero S55
+     rows, fresh 175, harness not
+     re-run, none due). NEW LIVE
+     PROOF: the machine rebooted at
+     15:42:49Z; the backstop's
+     15:43:41Z status caught all three
+     slip-55 arms restarted
+     (restarts_this_cycle 3), and by
+     15:48:28Z all three read ok with
+     proc_alive true and 0 restarts
+     that cycle — healed with no
+     overseer hand, pre-tip, no
+     grading input lost. Site fresh
+     (status 09:44 Calgary, self-check
+     ok:true, hero slip 55). Event C
+     still owed tonight; Wave 6 item 4
+     OPEN. Full record: goal
+     hidden_files/overseer_log.md,
+     2026-12-07 daily overseer entry.
+     This commit rides the bridge's
+     next HTTPS push (item 189 route).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
