@@ -6,6 +6,23 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (wave loop —
+ITEM 170: WAVE 5 ITEM 2 LANDED — THE SLIP-54
+BACKSTOP DEATH-TO-RESTART GAPS ARE MEASURED
+FOR ALL THREE ARMS FROM THE RECORDED FILES:
+EVERY PROVABLE (REBOOT) DEATH WAS RESTARTED
+IN 1.3-3.4 MINUTES, FAR INSIDE THE 20-MINUTE
+STANDARD; NON-REBOOT DEATHS ARE BOUNDED ONLY
+(THEIR DEATH INSTANT IS STAMPED NOWHERE);
+THE 16 POST-COMPLETION TRAIL RESTARTS ARE
+FALSE RESTARTS, NOT DEATHS — THE ITEM-166
+JUDGE'S LIVE PROOF STILL RIDES ON SLIP 55):
+plain summary: Wave 4's carried verification
+(a) closes on the record — the backstop
+never left a dead slip-54 arm down for
+long; where the files cannot prove an exact
+gap, item 170 says so instead of inventing
+one. Full record: section 8 item 170.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 168: WAVE 4 ITEM 3 LANDED, WAVE 4
 COMPLETE; ITEM 169: WAVE 5 AUTHORED AND ITS
 FIRST TRANCHE VERIFIED THE SITE REFLECTION —
@@ -17577,6 +17594,76 @@ Kind of act (section 5
      slip-55 intake remains the proving
      loop's fuel, and its grading applies
      item 167 mechanically.
+170. 2026-12-07 (wave loop — WAVE 5
+     TRANCHE 2, ITEM 2 LANDED: SLIP-54
+     BACKSTOP GAP MEASUREMENT; WAVE 4
+     CARRIED VERIFICATION (a) CLOSED).
+     Plain summary: the death-to-restart
+     gaps for all three slip-54 arms are
+     now measured from the recorded arm
+     and backstop files — every provable
+     death was restarted in under three
+     and a half minutes. MEASUREMENT:
+     hidden_files/wave5_item2_backstop_
+     gap_measurement_2026-12-07.py (read-
+     only) parsed arm_backstop_slip54.log
+     (43 RESTARTED events) against each
+     arm's own signal file (clv watcher
+     run/exit stamps, inwindow lineup/
+     halftime run/exit stamps, live-trail
+     rows' captured_at). GENUINE DEATHS:
+     27 restarts (clv 8, inwindow 10,
+     live_trail 9). Where the death
+     instant is provable — the stale-boot
+     events, where the reboot IS the
+     death — boot-to-restart gaps are:
+     clv 1.9/1.9/2.2/2.9/3.4 min (5
+     events; read per event in the
+     measurement output), inwindow
+     1.3-3.4 min (7 events), live_trail
+     1.3-3.4 min (6 events) — every one
+     far inside the <20-minute standard.
+     Restart-to-first-signal is ~0 min
+     on every genuine event (the arm
+     writes its first signal in the
+     restart minute). WHAT THE FILES
+     CANNOT PROVE: for the 9 stale-age /
+     stale-noproc genuine deaths the
+     death instant itself is stamped
+     nowhere — only bounds exist:
+     last-signal-to-restart max 21.4 min
+     (clv), 17.5 min (inwindow), 15.0
+     min (live_trail), each bound
+     including the judge's own stale
+     threshold (18/13/10 min). No exact
+     gap is claimed for those events.
+     NOT DEATHS: 16 live_trail restarts
+     at/after the 04:20:08Z last final
+     are the item-162 post-completion
+     false restarts (the writer was
+     done-idle, not dead) — counted
+     separately, never as gaps; the
+     done-aware judge that ends them is
+     item 166, whose live proof remains
+     owed at slip 55's first post-
+     completion hour (Wave 5 item 4's
+     pre-registration). HALT CHECK
+     FIRST: no halt stands — self-check
+     PASS on the current publish, no NEW
+     king bust, no gate failure or
+     regression on record, no build in
+     flight on shared surfaces (this
+     tranche is read-only and touches
+     none), slip grading not due (no
+     slip-55 file exists, so item 4 does
+     not jump the queue). NEXT: Wave 5
+     Tranche 3 (item 4, slip-55 live-
+     proof pre-registration), then
+     Tranche 4 (item 3, proven-leader
+     panel figures diagnosis); slip-55
+     intake remains the proving loop's
+     fuel, and its grading applies item
+     167 mechanically.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
