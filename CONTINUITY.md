@@ -6,6 +6,20 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 189: ITEM 188'S PUSH VERDICT
+CORRECTED — THE GITHUB DEBT IS
+CLEARED: AN HTTPS FETCH MOVED
+ORIGIN/MAIN e8685e7 -> 2c35427, NOW
+EQUAL TO LOCAL MAIN (0 AHEAD / 0
+BEHIND); ITEMS 184-188 ARE ON GITHUB;
+ONLY THE SSH-OVER-443 ROUTE STILL
+RESETS): plain summary: the open
+transport debt from items 187/188 is
+closed — GitHub carries everything;
+the correction rides the bridge's
+next HTTPS push. Full record:
+section 8 item 189.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 188: SLIP-55 PRE-TIP CAPTURE
 AUDIT — BOTH OF TODAY'S REBOOT GAPS
 PROVEN INPUT-FREE (TRAIL 1,035 ROWS,
@@ -19499,6 +19513,36 @@ Kind of act (section 5
      rows — no harness re-run due.
      Event C remains OWED tonight;
      Wave 6 item 4 stays OPEN.
+189. 2026-12-07 (improvement loop —
+     ITEM 188'S PUSH VERDICT CORRECTED:
+     THE GITHUB DEBT IS CLEARED).
+     Plain summary: item 188 tested only
+     the SSH-over-443 route, which still
+     resets, against a stale origin/main
+     tracking ref. This run fetched over
+     HTTPS: origin/main advanced
+     e8685e7 -> 2c35427 and now EQUALS
+     local main (0 ahead / 0 behind) —
+     items 184-188 and every bridge
+     refresh commit ARE on GitHub.
+     The transport blocker named in
+     items 187/188 is CLOSED; the
+     SSH-over-443 route alone remains
+     reset by the proxy, and the working
+     route is HTTPS. STATE OTHERWISE:
+     no new graded games (ledger 783
+     rows, fresh 175, zero S55 rows —
+     proving board not re-run, none
+     due; first slip-55 tip 17:30Z);
+     backstop 12:53:31Z all three arms
+     ok, proc_alive, 0 restarts; live
+     trail 1,229 rows and writing;
+     status.json generated 06:44
+     Calgary, self-check ok:true, hero
+     slip 55. Event C remains OWED
+     tonight; Wave 6 item 4 stays OPEN.
+     This correction commit rides the
+     bridge's next HTTPS push.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
