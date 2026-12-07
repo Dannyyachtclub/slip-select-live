@@ -6,24 +6,31 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
-ITEM 201: SLIP-55 SOCCER COHORT
-COMPLETE IN GRADING PREP — S55-05
-HIBERNIAN 1-2 RANGERS AND S55-06
-ALVERCA 4-2 MOREIRENSE BANKED
-TRAIL-RECORDED (TRAIL DONE 5/15),
-AND S55-02 COLORADO 2-1 AT NY
-ISLANDERS BANKED TWO-SOURCE VIA
-THE NHL ROUTE (CHOSEN BET COLORADO
-@ 1.6452 WINS ON PREP); PREP NOW
-6/19, 13 PENDING TONIGHT;
-BACKSTOP 22:58:31Z ALL OK, 0
-RESTARTS, TRAIL 3,787 ROWS):
-plain summary: every soccer game
-on slip 55 and the first hockey
-final are on file for tonight's
-grading, including the chosen
-Colorado win. Full record: section
-8 item 201.
+ITEM 202: SLIP-55 SEVENTH REBOOT
+(23:48:07Z) HEALED BY THE BACKSTOP
+ALONE IN 5M21S MINUTES BEFORE THE
+00:00Z BASKETBALL/HOCKEY TIPS — ALL
+THREE ARMS JUDGED STALE-BOOT AND
+RESTARTED AT 23:53:28Z, AND THE CLV
+ARM'S FIRST POST-RESTART RUN (EXIT 0
+23:53:44Z) CAPTURED THE CLOSING
+PRICES FOR ALL TEN 00:00-01:00Z
+BASKETBALL GAMES BEFORE THEIR TIPS;
+TRAIL GAP 356s WITH NO TIP, CLOSING
+OR HALF-TIME INSIDE IT (THE CLOSINGS
+WERE RE-CAPTURED POST-RESTART); GHOST
+CLOSING (23:44:15Z) AND T5 (23:54:55Z,
+POST-RESTART) PRICED FOR THE COHORT;
+TRAIL 4,047 ROWS, PREP STILL 6/19,
+13 PENDING NOW IN PLAY):
+plain summary: the day's seventh
+reboot landed twelve minutes before
+the evening tips and cost nothing —
+the backstop healed all three arms
+itself and the closing prices the
+reboot interrupted were captured
+again before the first tip. Full
+record: section 8 item 202.
 Prior stamp: 2026-12-07 (improvement loop —
 ITEM 200: SLIP-55 LATE-PLAY CAPTURE
 AUDIT — THE DAY'S SIXTH REBOOT
@@ -20505,6 +20512,71 @@ Kind of act (section 5
      goal hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 201).
+
+202. **SLIP-55 SEVENTH REBOOT HEALED
+     BY THE BACKSTOP ALONE, CLOSING
+     CAPTURE COMPLETE PRE-TIP
+     (2026-12-07, improvement loop —
+     ITEM 202). Plain summary: the
+     23:48:07Z reboot killed all three
+     capture arms twelve minutes before
+     the 00:00Z tips; the backstop's
+     first post-boot cycle (23:53:28Z,
+     5m21s after boot) judged each
+     stale-boot and restarted all three
+     with no overseer hand, and every
+     grading input for the evening
+     cohort is on file.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., fresh 175 — board
+     current, harness not re-run, none
+     due; item 192's pre-registered
+     verdicts ride on tonight's
+     grading). Arms proven from their
+     own files post-restart: CLV
+     watcher exit 0 23:53:44Z capturing
+     all ten basketball games (S55-07,
+     S55-10..S55-18) at 23:53:28Z —
+     the closing capture for the
+     00:00Z cohort, minutes before
+     tip (e.g. S55-13 Seton Hall
+     1.0125/23.0, S55-07 Miami
+     1.6211/2.36); in-window lineup
+     exit 0 23:53:28Z and halftime
+     exit 0 23:53:37Z with correct
+     pre-game refusals for all ten;
+     live trail resumed 23:53:28Z and
+     stands 4,047 rows at 23:58Z over
+     exactly the 15 eligible games,
+     all ten pending basketball games
+     scheduled. Trail gap 356s
+     (23:47:32Z -> 23:53:28Z): no tip,
+     closing or half-time fell inside
+     it — the 00:00Z closings were
+     re-captured post-restart pre-tip,
+     so no grading input lost. Ghost:
+     closing pass priced 23:44:15Z
+     (pre-boot) and t5 pass priced
+     23:54:55Z (post-restart) for the
+     cohort fixtures (Seton Hall and
+     Miami sampled in full: dayopen /
+     opening / midday / t60 / lock /
+     closing / t5 all priced). Hockey
+     S55-08/S55-09 tip 00:00Z and
+     S55-19 02:00Z come from the NHL
+     route at grading (ids on file,
+     item 187). Prep stays 6/19, 13
+     pending now in play. Backstop
+     status 23:53:28Z: 3 restarts that
+     cycle, ghost ok; the following
+     cycles judge the restarted arms
+     from their new post-boot signals.
+     Self-check PASS (status generated
+     17:43 Calgary, ok:true). Full
+     record: goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop entry (item 202).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
