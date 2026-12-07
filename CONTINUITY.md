@@ -6,6 +6,23 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 187: SLIP-55 GRADING PREP BUILT
+BEFORE THE FIRST TIP — ALL FOUR
+HOCKEY FIXTURES VERIFIED AGAINST THE
+NHL OFFICIAL SCHEDULE WITH GAME IDS
+RECORDED (S55-02 = 2026020482,
+S55-08 = 2026020483, S55-09 =
+2026020484, S55-19 = 2026020485),
+AND THE FULL 19-GAME GRADING MAP
+FILED IN slip55_results_prep.json):
+plain summary: tonight's grading
+routes are proven in advance — trail
+plus a second source for the 15
+eligible games, the NHL route for
+the 4 hockey games, one of which is
+the Colorado chosen bet.
+Full record: section 8 item 187.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 186: SLIP-55 EVENT C READINESS
 BENCHED 9/9 BEFORE COMPLETION — THE
 LIVE SLIP-55 BACKSTOP AND WRITER
@@ -19349,6 +19366,58 @@ Kind of act (section 5
      due. Event C remains OWED and
      Wave 6 item 4 stays OPEN; this
      bench is readiness, not the event.
+
+187. 2026-12-07 (improvement loop —
+     SLIP-55 GRADING PREP BUILT BEFORE
+     THE FIRST TIP: ALL FOUR HOCKEY
+     FIXTURES VERIFIED AGAINST THE NHL
+     OFFICIAL SCHEDULE WITH GAME IDS
+     RECORDED, AND THE FULL 19-GAME
+     GRADING MAP FILED). Plain summary:
+     tonight's grading no longer has to
+     discover its routes under time
+     pressure — the prep file
+     (hidden_files/slip55_results_
+     prep.json) records, per game, the
+     grading route (live trail + second
+     source owed for the 15 trail-
+     eligible games; NHL route for the
+     4 hockey games), the tip times,
+     the chosen bets and grand pick,
+     and the pre-registered grading
+     lines (fresh 175 -> 194, item-167
+     succession, item-171 Event C).
+     NHL VERIFICATION: the NHL official
+     API schedule for 2026-12-07, read
+     2026-12-07T10:59Z, carries exactly
+     four games and all four match
+     slip 55's hockey partition on
+     home/away and date — S55-02
+     Colorado @ NY Islanders, NHL game
+     2026020482, 18:00Z, UBS Arena;
+     S55-08 Columbus @ Tampa Bay,
+     2026020483, 2026-12-08T00:00Z;
+     S55-09 New Jersey @ NY Rangers,
+     2026020484, 00:00Z; S55-19
+     Washington @ Vancouver, 2026020485,
+     02:00Z. Chosen bet S55-02 (Colorado
+     Avalanche @ 1.6452) is one of these
+     — its result comes from the NHL
+     route, not the trail. STATE AT
+     FILING: backstop status 10:53Z all
+     three arms ok, proc_alive, 0
+     restarts; live trail 645 rows over
+     exactly the 15 eligible games, all
+     scheduled; ghost dayopen + opening
+     passes recorded (34 fixtures, 26
+     priced); status.json generated
+     04:43 Calgary, self-check ok:true,
+     hero slip 55. Proving board
+     unchanged: ledger 783 graded rows,
+     fresh 175, zero S55 rows — no
+     harness re-run due (first tip
+     17:30Z). Event C remains OWED;
+     Wave 6 item 4 stays OPEN.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
