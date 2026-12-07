@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (wave loop —
+Last updated: 2026-12-07 (improvement loop —
+ITEM 186: SLIP-55 EVENT C READINESS
+BENCHED 9/9 BEFORE COMPLETION — THE
+LIVE SLIP-55 BACKSTOP AND WRITER
+PROVE DONE ON SLIP 55'S OWN UNIVERSE
+(19 GAMES, 15 TRAIL-ELIGIBLE, 0
+NOT-TRACKABLE AMONG THEM); THE LIVE
+STATE CORRECTLY READS NOT COMPLETE;
+EVENT C ITSELF STILL OWED TONIGHT):
+plain summary: the last Wave 6 gate
+can now only fail on live behaviour,
+not on an untested judge — the
+writer's own sidecar proves DONE to
+the live backstop, and a full
+dry-run cycle reads live_trail DONE
+with no restart offered.
+Full record: section 8 item 186.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 185: WAVE 6 ITEM 4 / ITEM 171
 EVENT B GRADED PASS — ALL THREE
 SLIP-55 ARMS DIED AT THE 09:39:55Z
@@ -19240,6 +19257,98 @@ Kind of act (section 5
      regression on record, grading
      not due (slip 55 games are
      upcoming).
+
+
+186. 2026-12-07 (improvement loop —
+     SLIP-55 EVENT C READINESS BENCHED
+     9/9 BEFORE COMPLETION; EVENT C
+     ITSELF STILL OWED). Plain summary:
+     item 171's Event C — the first
+     post-completion hour, zero false
+     live_trail restarts, the trail arm
+     reading DONE in that hour — is the
+     only event left on Wave 6 item 4,
+     and it can only occur after slip
+     55's last trail-eligible game goes
+     final tonight. The done-aware judge
+     was benched on the slip-54 TEMPLATE
+     (done_aware_backstop_bench_
+     2026-12-07.py); the LIVE slip-55
+     instance (arm_backstop_slip55.py)
+     and the live writer
+     (live_trail_capture.py) had never
+     been benched together against slip
+     55's own universe. This run built
+     and ran that bench BEFORE
+     completion, so a DONE-read failure
+     would be found now, not as
+     post-completion churn tonight (the
+     item-162 shape). BENCH:
+     hidden_files/slip55_eventc_
+     readiness_bench_2026-12-07.py —
+     9/9 PASS, run twice, scratch trees
+     in /tmp only, the real tree
+     untouched (no live_slip55_done.json
+     exists on the real tree after the
+     bench, verified). Cases: (1) the
+     LIVE state reads correctly NOT
+     complete — no sidecar yet,
+     accounted False, 0 finals; (2) a
+     simulated completion (new-format
+     sidecar, all 15 eligible finals,
+     the REAL trail file with tracked =
+     exactly the 15) reads DONE; (3)
+     14 of 15 finals does not; (4) an
+     old-format sidecar (the slip-54
+     shape, no not_trackable field)
+     with all 15 finals does not —
+     absent accounting is not
+     completion; (5) the writer's own
+     universe on the real slip-55 games
+     is exactly the 15 eligible,
+     not_trackable_ids is the EMPTY set
+     (every basketball/soccer game on
+     slip 55 has an ESPN board path —
+     unlike slip 54's S54-01/S54-05),
+     writer_complete True at 15 finals
+     and False at 14; (6) the writer's
+     own _save_done (TRAILS_DIR
+     redirected to scratch) writes a
+     sidecar the live backstop reads as
+     accounted True with all 15 finals
+     — the writer-to-judge contract is
+     proven end to end; (7) a full
+     dry-run cycle of the real
+     arm_backstop_slip55.py against the
+     completed scratch tree reads
+     "live_trail: DONE — done sidecar
+     accounts for all 15 trail-eligible
+     games (15 final, 0 named
+     not-trackable; of 19 games across
+     all partitions)" and offers no
+     live_trail restart. UNIVERSE, for
+     the record: 19 games across all
+     partitions, 15 trail-eligible
+     (basketball 10 + soccer 5); the 4
+     hockey games (S55-02/S55-08/
+     S55-09/S55-19) are not trail-
+     tracked and their finality is NOT
+     proven by the trail — they grade
+     from the NHL route, as on slip 54.
+     STATE AT FILING: backstop status
+     2026-12-07T09:58:28Z — all three
+     arms ok, proc_alive, 0 restarts;
+     live trail 210 rows, all 15
+     eligible games tracked as
+     scheduled; status.json self-check
+     ok:true, hero slip 55. Proving
+     board unchanged this run: ledger
+     783 graded rows, fresh 175, no
+     slip-55 game graded (first tip
+     17:30Z) — no harness re-run was
+     due. Event C remains OWED and
+     Wave 6 item 4 stays OPEN; this
+     bench is readiness, not the event.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
