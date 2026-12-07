@@ -18224,6 +18224,43 @@ Kind of act (section 5
      fuel; the wave loop's next
      dispatch is item 4 at the
      slip-55 lock.
+177. 2026-12-07 (improvement loop —
+     ITEM 176'S CARRIED STRIP-STAMP NOTE
+     CLOSED: THE SYSTEM STRIP NOW BRANDS
+     LOOK-13). Plain summary: the one
+     remaining LOOK-12 branding on the
+     page — the system strip's build
+     stamp (index.html ck-stamp, still
+     reading "LOOK-12 · ELECTRIC · DEC 7"
+     after LOOK-13 landed everywhere
+     else) — now reads LOOK-13, matching
+     the header, footer and system-pane
+     stamps. Before: grep found the
+     LOOK-12 stamp at the strip's single
+     render site; after: zero LOOK-12
+     stamps remain in index.html and all
+     five inline scripts pass node
+     --check. The rendered-page proof
+     rides on the next bridge publish
+     (this run does not publish). The
+     second item-176 note (Today
+     scoreboard listing 8 graded slip-54
+     games as PENDING) is a live-feed
+     display state, not a board figure,
+     and stays carried. Proving board
+     unchanged this run: ledger 783 rows
+     (232e8ec0…), fresh 175, board
+     generated 2026-12-07T00:42:39-06:00
+     already carries slip 54 — no new
+     graded games, no harness re-run.
+     Slip-55 intake remains the proving
+     loop's fuel and Wave 6 item 4 stays
+     PARKED at its lock stamp; no
+     slip-55 file exists yet — the
+     stalled intake is recorded here as
+     the standing blocker to the
+     rolling-double's next evidence.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
