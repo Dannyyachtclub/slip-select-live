@@ -6,25 +6,19 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (wave loop —
-ITEM 172: WAVE 5 ITEM 3 LANDED, WAVE 5
-COMPLETE — THE PROVEN-LEADER PANEL'S STALE
-FIGURES ARE DIAGNOSED AND FIXED: THE BREAK
-WAS AT THE FIRST LINK (PROVEN_LEADER.PY RUNS
-ONLY AT LOCK AND THE GRADING CHAIN NEVER
-RE-RUNS IT), SO THE EXPORTER NOW REFRESHES
-THE PANEL'S FIGURES FROM THE CURRENT BOARD
-FOR THE SAME LEADER, LOCK-TIME PICKS AND
-FIGURES PRESERVED ON THE RECORD; ITEM 173:
-WAVE 6 AUTHORED AND ITS READINESS RE-BENCH
-PASSES CLEAN): plain summary: the panel
-beside the leaderboard now reads the same
-board the leaderboard reads (+20.15% on 175,
-not the lock-time +27.61% on 136), Wave 5
-("Make the page prove the record") is
-complete, and Wave 6 ("Keep the page honest
-until slip 55") opens with both slip-55
-templates re-benched clean (7/7 and 12/12).
-Full record: section 8 items 172-173.
+ITEM 174: WAVE 6 ITEM 1 VERIFIED — THE
+REFRESHED PROVEN-LEADER FIGURES ARE LIVE
+ON THE RENDERED PAGE: THE PANEL READS
++20.15%, 84-91, 175 PRICED, CAREFUL +17.2%,
+MATCHING THE LEADERBOARD'S TOP WALLET CARD
+AND STATUS.JSON; THE PAGE IS SERVING THE
+01:15 PUBLISH, STRIP READS ALL CHECKS PASS,
+WALLET $51.29, RESULTS CARD SLIP 54 / 39 /
+DESK 1-2 $0.00 / FRESH 175): plain summary:
+item 172's exporter fix is now proven on
+the live page, not just in status.json —
+the panel and the leaderboard agree.
+Full record: section 8 item 174.
 Prior stamp: 2026-12-07 (wave loop —
 ITEM 171: WAVE 5 ITEM 4 LANDED — THE SLIP-55
 LIVE-PROOF PRE-REGISTRATION IS FILED BEFORE
@@ -17950,6 +17944,41 @@ Kind of act (section 5
      loop's fuel, and its grading applies
      item 167 mechanically and item 171
      per event.
+174. 2026-12-07 (wave loop — WAVE 6
+     TRANCHE 2, ITEM 1 VERIFIED: PROVEN-
+     LEADER REFRESH LIVE ON THE RENDERED
+     PAGE). Browser render check
+     2026-12-07 ~1:19 AM Calgary,
+     read-only. The page serves the
+     01:15 publish (header Updated
+     Dec 7, 2026, 1:15 a.m.; strip
+     Updated 1:15:30 AM Calgary).
+     Proven-leader panel body: Bet
+     against Vanguard, +20.15% profit,
+     84 wins / 91 losses over 175
+     priced bets, careful score
+     +17.2% — exactly status.json.
+     Leaderboard match: Top of the
+     leaderboard wallet card shows
+     Won 84 / Lost 91 / 175 games,
+     Profit % 20.15%; careful score
+     corroborated in leader-pick
+     chips ($17.20 per $100). Strip:
+     All checks pass. Wallet $51.29.
+     Results card: slip 54, 39 games
+     graded, desk 1-2 / $0.00, fresh
+     175. Naming note (not a
+     mismatch): INVERSE-VANGUARD does
+     not appear on the page; the
+     leader is shown as Bet against
+     Vanguard only. Item 1 VERIFIED;
+     Wave 6 items 2 open, 3 landed,
+     4 parked (re-entry = slip-55
+     lock stamp). NEXT: Wave 6
+     Tranche 3 (item 2, board-to-page
+     consistency sweep); slip-55
+     intake remains the proving
+     loop's fuel.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
