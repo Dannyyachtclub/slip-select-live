@@ -6,6 +6,25 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 201: SLIP-55 SOCCER COHORT
+COMPLETE IN GRADING PREP — S55-05
+HIBERNIAN 1-2 RANGERS AND S55-06
+ALVERCA 4-2 MOREIRENSE BANKED
+TRAIL-RECORDED (TRAIL DONE 5/15),
+AND S55-02 COLORADO 2-1 AT NY
+ISLANDERS BANKED TWO-SOURCE VIA
+THE NHL ROUTE (CHOSEN BET COLORADO
+@ 1.6452 WINS ON PREP); PREP NOW
+6/19, 13 PENDING TONIGHT;
+BACKSTOP 22:58:31Z ALL OK, 0
+RESTARTS, TRAIL 3,787 ROWS):
+plain summary: every soccer game
+on slip 55 and the first hockey
+final are on file for tonight's
+grading, including the chosen
+Colorado win. Full record: section
+8 item 201.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 200: SLIP-55 LATE-PLAY CAPTURE
 AUDIT — THE DAY'S SIXTH REBOOT
 (21:43:33Z) COST NOTHING (TRAIL GAP
@@ -20428,6 +20447,64 @@ Kind of act (section 5
      record: goal hidden_files/
      overseer_log.md, 2026-12-07
      improvement-loop entry (item 200).
+
+201. **SLIP-55 SOCCER COHORT COMPLETE
+     IN GRADING PREP (2026-12-07,
+     improvement loop — ITEM 201:
+     S55-05 AND S55-06 BANKED
+     TRAIL-RECORDED; S55-02 BANKED
+     TWO-SOURCE VIA THE NHL ROUTE).
+     Plain summary: every soccer game
+     on slip 55 and the first hockey
+     final are on file for tonight's
+     grading, including the chosen
+     Colorado win.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., zero S55 rows, fresh
+     175 — board generated 2026-12-07
+     00:42 Calgary is current, harness
+     not re-run, none due; slip 55 in
+     play, basketball/hockey tips
+     00:00-02:00Z still ahead).
+     Proving-board-first check done:
+     no graded games beyond the
+     175-game fresh set, so no kill or
+     challenger milestone is due this
+     run; item 192's pre-registered
+     verdicts ride on tonight's
+     grading. Banked into
+     slip55_results_prep.json:
+     S55-05 Hibernian 1-2 Rangers
+     (trail FT read 21:59:58Z, away
+     favourite won) and S55-06 Alverca
+     4-2 Moreirense (trail FT read
+     22:12:53Z, home favourite won),
+     both trail-recorded with second
+     source owed at grading — the
+     trail done file stands 5/15 and
+     the soccer cohort (5/5) is now
+     complete in prep. S55-02 banked
+     TWO-SOURCE: NHL official API
+     gamecenter 2026020482 (read
+     ~22:59Z, gameState OFF, New York
+     Islanders 1 — Colorado Avalanche
+     2, shootout) with web reports
+     (NHL.com/TSN/Sportradar) agreeing
+     — chosen bet Colorado Avalanche
+     @ 1.6452 WINS on prep (prep only,
+     not grading). Prep now 6/19;
+     13 pending (10 basketball +
+     S55-08/S55-09/S55-19 hockey).
+     Backstop 22:58:31Z: all three
+     arms ok, proc_alive, 0 restarts;
+     trail 3,787 rows over exactly
+     the 15 eligible games. Self-check
+     PASS (status generated 16:43
+     Calgary, ok:true). Full record:
+     goal hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 201).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
