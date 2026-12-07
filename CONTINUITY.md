@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (owner ruling —
+Last updated: 2026-12-07 (wave loop —
+ITEM 185: WAVE 6 ITEM 4 / ITEM 171
+EVENT B GRADED PASS — ALL THREE
+SLIP-55 ARMS DIED AT THE 09:39:55Z
+BOOT AND THE DONE-AWARE BACKSTOP
+RESTARTED EACH IN 3.6 MINUTES WITH
+A POST-RESTART SIGNAL FROM EACH;
+EVENT C NOT YET, ITEM 4 STAYS
+OPEN): plain summary: the second
+of item 171's three live-proof
+events is proven on its own
+stamps — the arms did not survive
+the reboot, the judge named each
+stale-boot and restarted it well
+inside the 20-minute standard;
+only the post-completion hour
+remains owed.
+Full record: section 8 item 185.
+Prior stamp: 2026-12-07 (owner ruling —
 ITEM 184: CHOSEN-BETS MINIMUM PRICE
 FLOOR 1.20 — NO CHOSEN BET BELOW 1.20
 WHATEVER ITS KIND; SLIP 55'S SETON
@@ -19157,6 +19175,71 @@ Kind of act (section 5
      grand leg would name the layer
      for the overseer rather than the
      desk silently seating it.
+185. 2026-12-07 (wave loop —
+     WAVE 6 ITEM 4 / ITEM 171 EVENT B
+     GRADED PASS; EVENT C NOT YET;
+     ITEM 4 STAYS OPEN). Plain summary:
+     the wave loop's independent grade
+     of slip 55's first real arm death
+     passes — all three capture arms
+     died when the machine rebooted
+     at 2026-12-07T09:39:55Z, the
+     done-aware backstop named each
+     one stale-boot and restarted it
+     at 09:43:29Z, 3.6 minutes later
+     and far inside the 20-minute
+     standard, and each arm posted
+     its own first signal at or after
+     the restart; only the post-
+     completion hour (Event C) remains
+     owed. GRADE (from the named
+     files' own stamps):
+     arm_backstop_slip55.log at
+     2026-12-07T09:43:29Z reads all
+     three arms STALE (stale-boot) —
+     clv last signal 09:26:55Z,
+     inwindow 09:37:07Z, live_trail
+     09:39:51Z, each predating boot
+     09:39:55Z with no process
+     running — followed by RESTARTED
+     (detached, setsid, absolute
+     paths) for each arm; the
+     09:43:29Z backstop status reads
+     restarts this cycle 3. For
+     stale-boot the death instant is
+     the boot itself (item 170's
+     honesty rule: boot-to-restart
+     gaps are exact), so the death-
+     to-restart gap is 3.57 minutes,
+     inside the pre-registered
+     < 20 minutes. POST-RESTART
+     SIGNALS (each arm's own file):
+     clv watcher run 09:43:29Z, exit
+     0 at 09:43:30Z; inwindow lineup
+     exit 0 at 09:43:36Z, halftime
+     exit 0 at 09:43:47Z; live_trail
+     rows in live_slip55_2026-12-07
+     .jsonl captured at 09:43:29Z.
+     All three restarted processes
+     were verified alive after the
+     restart. This grades item 166's
+     done-aware judge on a real
+     death, not a bench. EVENT C
+     (first post-completion hour):
+     NOT YET — done_check on the same
+     status reads trail done 0 of 15
+     trail-eligible games, no
+     completion; the first slip-55
+     game starts 17:30Z. Wave 6 item
+     4 therefore stays OPEN and Wave
+     6 is NOT complete; no Wave 7 is
+     authored. Halt check at this
+     filing: none stands — status.json
+     self-check ok:true, no new king
+     bust, no gate failure or
+     regression on record, grading
+     not due (slip 55 games are
+     upcoming).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
