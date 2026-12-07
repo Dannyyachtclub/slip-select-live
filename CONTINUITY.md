@@ -16530,6 +16530,57 @@ Kind of act (section 5
      the test. One correction to the LOOK-9
      record: the file renders 16 panes, not 17
      (true before LOOK-10 too); nothing was lost.
+158. 2026-12-06 (owner-directed in this chat —
+     LOOK-11, a ground-up makeover of index.html,
+     superseding LOOK-10 the same evening: the
+     owner rejected LOOK-10 — everything should
+     be minimised, easy navigation and visuals,
+     and the requested banners, visuals and
+     moving images were not felt on his phone;
+     LOOK-10 also scrolled sideways on some tabs
+     (Home was fine). Owner direction outranks
+     the item-146 wave halt, same precedent as
+     items 150/152/157): landed as slip-live
+     commit 75ce132, pushed the same hour. The
+     five stacked LOOK stylesheets were replaced
+     by ONE ground-up sheet (+242/-1,068 lines;
+     file 391,489 -> 359,687 bytes). COMPACT by
+     owner order: root font 14px, scores clamp-
+     capped at 1.8rem, slim sticky top strip and
+     a 52px bottom nav. Every pane opens with a
+     real artwork banner (layered SVG scene —
+     animated floodlight beams, drifting skyline,
+     pitch arc, floating trophy/ball), headline
+     over a legibility gradient; the Grand Pick
+     is a gold banner card with a watermark
+     trophy. Motion is real and visible: drifting
+     beams, floating motifs, pulsing LIVE dots,
+     scrolling tickers, the wallet chart line
+     drawing itself in each render, bars growing
+     from zero, live chosen rows breathing —
+     pure CSS/SVG, prefers-reduced-motion
+     honoured, re-render-safe. Images: zero
+     raster <img> in the rendered DOM (was 28);
+     253 inline SVGs — sport glyphs per
+     scoreboard row, SVG medals on the podium,
+     monogram tiles for kings/leaders. All
+     LOOK-10 features survive (old-vs-new jsdom
+     render diff: same 16 panes, per-pane text
+     identical apart from Home's intended
+     reorder, banner kickers and LOOK-11 stamps;
+     podium hand-check matches LOOK-10's
+     verified podium; chips survive a full
+     re-render; badges untouched). Width safety
+     by construction + static audit: no fixed
+     container widths, no 100vw, global
+     min-width:0, wide tables scroll inside
+     their cards, overflow-x:hidden backstop. A
+     true 390px render was NOT achievable from
+     the builder session (Chromium shell launch
+     refused); a live-browser 390px measurement
+     was commissioned by the overseer at push
+     time and its result, plus the owner's phone
+     eyeball, close the question.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
