@@ -16479,6 +16479,57 @@ Kind of act (section 5
      absence named as no-input in the grading
      record, re-judging the item-146 halt); then
      Wave 3 item 3.
+157. 2026-12-06 (owner-directed in this chat —
+     LOOK-10 "ELECTRIC", a full theme overhaul of
+     index.html only, superseding LOOK-9 the same
+     day: the owner judged LOOK-9 a tidy-up, not a
+     face-lift, and chose the new theme himself —
+     "Electric sportsbook: dark with neon green
+     and gold, huge numbers" — plus his own
+     ingredient list: charts, moving visuals,
+     banners, images, graphs, expanding buttons,
+     live feeds. Owner direction outranks the
+     item-146 wave halt for this build, same
+     precedent as items 150/152): landed as
+     slip-live commit a626dab, pushed and verified
+     live on Pages the same hour. The look: near-
+     black green-tinted ground (#030604), neon
+     green #00ff87 primary, gold #ffd21f reserved
+     for the Grand Pick, chosen bets and first
+     place; display numerals (hero 4.6rem,
+     scoreboard scores 2.7rem). Scoreboard slip
+     rows on Home and Today (39/39 games, chosen
+     pinned under a gold glow, WON/LOST/LEVEL
+     stamps on finals, standing badges untouched);
+     Leaders Overall opens with a stepped podium
+     (1st Bet against Vanguard $287.74, 2nd The
+     live lag $250.87, 3rd Fade sharp price moves
+     $186.82 — hand-checked against an independent
+     ranking); category rows gained money bars,
+     recent-form blocks and expanding detail
+     (per-sport splits, latest graded games);
+     wallet chart line/area neon; new road-to-
+     1,000 gauge on Home (136 of 1,000, 13.6%);
+     CSS motion (pulsing LIVE dots, animated bar
+     fills, glow pulse on live chosen bets,
+     prefers-reduced-motion honoured); Grand Pick
+     as a gold banner; all art inline SVG, zero
+     external image URLs; expanding scoreboard
+     rows (lock prices, kings' picks, half-time,
+     final price check — kings' pick reasons NOT
+     rendered, their raw strings carry jargon);
+     a Live feed panel on Home fed from the
+     existing events array, newest first, nothing
+     invented. Verified: node --check clean, jsdom
+     37/37 on the live branch, chips survive the
+     60s re-render, accordions work, badge math
+     untouched, jargon scan clean on added text.
+     NOT verified: true 390px phone layout and
+     real-device animation smoothness — the
+     owner's eyeball after a full close/reopen is
+     the test. One correction to the LOOK-9
+     record: the file renders 16 panes, not 17
+     (true before LOOK-10 too); nothing was lost.
 
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
