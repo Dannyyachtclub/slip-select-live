@@ -118,7 +118,24 @@
      follow-along strip now carry a WATCH ONLY tag to match. The
      exporter now carries the hero slip's full chosen set from
      its lock files (hero.chosen_bets). Same LOOK-11 theme.
-     Build stamp: LOOK-12. -->
+     Build stamp: LOOK-12.
+     LOOK-13 "FOLLOW A STRATEGY" (2026-12-07): the owner wants
+     to follow a strategy he believes in 100% — so every strategy
+     row on the leaderboard now opens that strategy's own view:
+     every bet it made on the proving slips, slip by slip, newest
+     first — the match, what it backed, the price, the day and
+     start time (Calgary), and how each bet finished, with the
+     final score where the grading record carries one. The
+     newest slip sits pinned at the top in full; a locked slip
+     that has not been graded yet shows its bets as TO BET. The
+     bets are the proving board's own graded receipts — the same
+     list behind the "games behind this score" expanders — and
+     the exporter adds only the per-game facts beside them
+     (status.strategy_history: kickoff, home/away, final score,
+     all read from the locked slip files and the grading record;
+     nothing computed, nothing invented). A strategy whose rules
+     expose no pick-by-pick list says so plainly in its view.
+     Same LOOK-11 theme. Build stamp: LOOK-13. -->
 <style>
 /* ================= LOOK-11 "MAKEOVER" (2026-12-06) =================
    Ground-up presentation: compact 14px type, slim chrome, phone-first
@@ -334,6 +351,26 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
 .standbadge.tobet{color:var(--mut)}
 .yb-note{color:var(--mut);font-size:.84rem;line-height:1.4;margin:8px 0 4px}
 .watchtag{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.07em;border:1px solid var(--line);color:var(--mut);vertical-align:middle;margin-left:7px;white-space:nowrap}
+/* ================= LOOK-13 "FOLLOW A STRATEGY" (2026-12-07) =================
+   Leaderboard rows open the strategy view: one strategy, every
+   bet it made on the proving slips, slip by slip. Rows that open
+   the view get the pointer and a green "see every bet" line; the
+   view itself is a compact list — one slim block per bet, the
+   newest slip pinned at the top inside a gold-edged card. */
+.strat-tap{cursor:pointer}
+.strat-hint{color:var(--volt);font-weight:750;font-size:.76rem;margin-top:3px}
+.strat-head{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.strat-name{font-size:1.25rem;font-weight:950;line-height:1.2;overflow-wrap:anywhere}
+.strat-code{font-size:.7rem;color:var(--mut);letter-spacing:.04em;margin-top:2px;overflow-wrap:anywhere}
+.strat-line{font-size:.86rem;margin-top:5px;line-height:1.4}
+.strat-latest{border:1px solid rgba(255,211,77,.55);border-radius:12px;padding:10px 12px;background:linear-gradient(150deg,rgba(255,211,77,.08),rgba(255,211,77,.01) 60%),var(--card)}
+.strat-slip{margin-top:20px}
+.strat-bet{padding:7px 0;border-top:1px solid var(--line-soft)}
+.strat-bet:first-of-type{border-top:none;padding-top:2px}
+.strat-bet-main{font-weight:820;line-height:1.3;overflow-wrap:anywhere}
+.strat-bet-pick{font-size:.93rem;margin-top:2px;overflow-wrap:anywhere}
+.strat-bet-meta{font-size:.78rem;color:var(--mut);margin-top:3px;line-height:1.45}
+.strat-bet-meta .standbadge{margin-right:5px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -345,7 +382,7 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">SLIP <em>SELECT</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-12</span>
+  <span class="buildstamp">LOOK-13</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -358,7 +395,7 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-12 · Your bets first · Dec 7</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-13 · Follow a strategy · Dec 7</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -732,6 +769,10 @@ const AGENT_IMG = {Legacy:"assets/legacy.jpg",Regime:"assets/regime.jpg",Quantum
 let S = null;
 let activeTab = "overview";
 let catBoard = "overall";
+/* LOOK-13: the strategy opened from a leaderboard row. Kept
+   across the 60-second re-render, so a refresh never throws the
+   reader out of the strategy they are following. */
+let stratId = null;
 const RM = (typeof matchMedia === "function") ? matchMedia("(prefers-reduced-motion: reduce)").matches : false;
 const NAV_TABS = ["overview","leaderboard","today","proving","more"];
 
@@ -1589,14 +1630,15 @@ function leaderRowHTML(r,rank,fresh,extra){
   const bustLine=r.bust?'<div class="ld-line" style="color:#ff9db0"><b>Bust.</b> Its $100 wallet hit zero and is frozen'
     +(r.bustFrozen!=null?(' at <b>'+usd(r.bustFrozen)+'</b>'):'')
     +' — it no longer makes the picks, and its record keeps updating in the shadows so the loss is never hidden.</div>':"";
-  return '<article class="card ld-row">'
+  return '<article class="card ld-row'+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'">'
     +'<div class="ld-rank">'+num(rank)+'</div>'
     +'<div class="ld-main"><div class="ld-name">'+esc(r.name)+tags+'</div>'
     +'<div class="ld-line"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> · '+num(r.priced)+' bets played · '
     +(r.every?'<b>Plays every game</b>':('<b>Picks its spots</b> — played '+num(r.priced)+' of '+num(fresh)+' games'))+'</div>'
     +bustLine
     +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
-    +streak+'</div>'
+    +streak
+    +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")+'</div>'
     +'<div class="ld-profit"><div class="ld-pv num '+cls(r.roi)+'">'+(r.roi==null?"—":((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"))+'</div>'
     +'<div class="ld-ps">'+esc(roiNote(r.roi))+'</div></div></article>';
 }
@@ -1865,6 +1907,10 @@ function betsToBetHTML(){
   d.bets.forEach(function(b,i){ h+=betTicketHTML(b,d.slip,i); });
   return h+'</div>';
 }
+/* LOOK-13: the king wallets on the money board are the five king
+   strategies — their rows open the same strategy view as every
+   other leaderboard row, under the king's proving-board id. */
+const KING_CAND_ID = {"Legacy":"legacy-tightenovr93","Regime":"regime-tightenovr93","Quantum":"quantum-sitting","Selector":"selector-g456-r4","Vanguard":"vanguard-sitting"};
 function lbRows(){
   const pnlD=function(pm){ return (typeof pm==="number"&&isFinite(pm))?Math.round(pm*0.2*100)/100:null; };
   const rows=[], start=[];
@@ -1872,18 +1918,18 @@ function lbRows(){
   if(e){
     const cb=e.chosen_bets;
     if(cb){ const u=e2Usd(cb); rows.push({name:"The Desk — Chosen Bets",tag:"The desk\u2019s own wallet · new count (Era 2) · from Slip #"+num(e.starts_slip),img:"",bal:u.bal,pnl:u.pnl,w:cb.wins||0,l:cb.losses||0,roi:cb.roi_pct,games:(cb.wins||0)+(cb.losses||0),brake:brakeFlag("The Desk — Chosen Bets")}); }
-    for(const k of (e.kings||[])){ const u=e2Usd(k); rows.push({name:k.court,tag:"King wallet · real slips, new count (Era 2) · from Slip #"+num(e.starts_slip),img:COURT_IMG[k.court]||"",bal:u.bal,pnl:u.pnl,w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0)),brake:brakeFlag(k.court)}); }
+    for(const k of (e.kings||[])){ const u=e2Usd(k); rows.push({id:KING_CAND_ID[k.court]||null,name:k.court,tag:"King wallet · real slips, new count (Era 2) · from Slip #"+num(e.starts_slip),img:COURT_IMG[k.court]||"",bal:u.bal,pnl:u.pnl,w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0)),brake:brakeFlag(k.court)}); }
   }else{
     const f=S.forward||{};
     const cb=f.chosen_bets;
     if(cb&&(cb.wins||cb.losses)){ const g=(cb.wins||0)+(cb.losses||0); rows.push({name:"The Desk — Chosen Bets",tag:"The desk\u2019s own wallet · real-slip record",img:"",bal:walletOf(cb.pnl_m),pnl:pnlD(cb.pnl_m),w:cb.wins||0,l:cb.losses||0,roi:(g>0&&typeof cb.pnl_m==="number")?Math.round(cb.pnl_m/(g*25)*1000)/10:null,games:g,brake:false}); }
-    for(const k of (f.kings||[])){ rows.push({name:k.court,tag:"King wallet · real-slip record",img:COURT_IMG[k.court]||"",bal:walletOf(k.pnl_m),pnl:pnlD(k.pnl_m),w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0)),brake:false}); }
+    for(const k of (f.kings||[])){ rows.push({id:KING_CAND_ID[k.court]||null,name:k.court,tag:"King wallet · real-slip record",img:COURT_IMG[k.court]||"",bal:walletOf(k.pnl_m),pnl:pnlD(k.pnl_m),w:k.wins||0,l:k.losses||0,roi:k.roi_pct,games:(typeof k.games==="number")?k.games:((k.wins||0)+(k.losses||0)),brake:false}); }
   }
   const PB=(S.proving&&S.proving.candidates&&S.proving.candidates.length)?S.proving:PROVING;
   for(const c of (PB.candidates||[])){
     const fr=c.forward_record||{};
     const g=fr.games||0, pr=fr.priced||0;
-    const row={name:plainName(c.id),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
+    const row={id:c.id,name:plainName(c.id),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
     if(g>0||pr>0) rows.push(row); else start.push(row);
   }
   rows.sort(function(a,b){ return (b.bal||0)-(a.bal||0); });
@@ -1895,13 +1941,14 @@ function lbRowHTML(r,i,delayStep){
   const bal=(typeof r.bal==="number")?r.bal:100;
   const fillW=Math.max(2,Math.min(100,bal)).toFixed(1);
   const fillCls=bal>=100?"":(bal>=60?" mid":" low");
-  return '<div class="card lb-card wpass'+(i===0?" first":"")+'" style="animation-delay:'+((i*(delayStep||70)))+'ms">'
+  return '<div class="card lb-card wpass'+(i===0?" first":"")+(r.id?" strat-tap":"")+'" style="animation-delay:'+((i*(delayStep||70)))+'ms"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'>'
     +'<div class="wp-stub"><div class="'+medalCls+'">'+(i===0?"♛":(i+1))+'</div><div class="wp-w">WALLET</div></div>'
     +'<div style="display:flex;align-items:center;padding-left:12px">'+port+'</div>'
     +'<div class="lb-main"><div class="lb-name">'+esc(r.name)+(i===0?' <span class="badge">LEADER</span>':"")+'</div>'
     +'<div class="lb-tag">'+esc(r.tag)+'</div>'
     +'<div class="lb-stats num">Won <b>'+num(r.w)+'</b> · Lost <b>'+num(r.l)+'</b> · '+num(r.games)+' games played · won '+lbWinrate(r.w,r.l)+' of them</div>'
     +'<div class="lb-stats">Profit % <b class="num '+cls(r.roi)+'">'+pct(r.roi)+'</b> — '+esc(roiNote(r.roi))+'</div>'
+    +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
     +(r.brake?BRAKE_HTML:"")
     +(r.receipts?lxFormHTML(r.receipts):"")
     +receiptsHTML(r.receipts)
@@ -2923,11 +2970,12 @@ function catWrap(key,inner){
 function catRowHTML(o,i){
   const medal=i===0?' style="background:#f6c453;color:#231a02;border-color:#f6c453"':(i===1?' style="background:#cfd6e4;color:#141a26;border-color:#cfd6e4"':(i===2?' style="background:#e09a5a;color:#26160a;border-color:#e09a5a"':""));
   const pv=(o.pvText!=null)?o.pvText:((typeof o.score==="number")?((o.score>0?"+":"")+o.score.toFixed(2)+"%"):"—");
-  return '<article class="card ld-row">'
+  return '<article class="card ld-row'+(o.id?" strat-tap":"")+'"'+(o.id?(' onclick="stratTap(event,\''+esc(o.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'">'
     +'<div class="ld-rank"'+medal+'>'+(i+1)+'</div>'
     +'<div class="ld-main"><div class="ld-name">'+esc(o.name)+(o.tags||"")+'</div>'
     +'<div class="ld-line">'+o.main+'</div>'
     +(o.sub?'<div class="ld-line mut">'+o.sub+'</div>':"")
+    +(o.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
     /* LOOK-11: the money bar (wallet size against the fullest
        wallet on this board), the recent-form blocks and the
        tap-to-expand splits — all from the candidate's own
@@ -2963,7 +3011,7 @@ function catSportHTML(sport,label){
   list.slice(0,15).forEach(function(c,i){
     const bs=c.by_sport[sport];
     const ex=catExtras(c,list);
-    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+    h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(bs.W||0)+' wins, '+num(bs.L||0)+' losses</b> · '+num(bs.priced||0)+' priced '+label.toLowerCase()+' bets on new games',
       sub:'Wallet stands at '+usd(catWallet(c))+' (all sports together)',
       score:bs.roi_pct,scoreNote:roiNote(bs.roi_pct),
@@ -2985,7 +3033,7 @@ function catGraduatesHTML(){
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
     const ex=catExtras(c,list);
-    h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge">GRADUATED — PROVEN ON 100+ NEW GAMES</span>'+catBustTag(c),
+    h+=catRowHTML({id:c.id,name:plainName(c.id),tags:' <span class="badge">GRADUATED — PROVEN ON 100+ NEW GAMES</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Careful score: '+esc(roiNote(c.shrunk_roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
       score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
@@ -3010,7 +3058,7 @@ function catMostGamesHTML(){
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
     const ex=catExtras(c,list);
-    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+    h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+(typeof c.shrunk_roi_pct==="number"?(' · Careful score: '+esc(roiNote(c.shrunk_roi_pct))):"")+' · Wallet stands at '+usd(catWallet(c)),
       score:(typeof fr.roi_pct==="number"?fr.roi_pct:null),pvText:num(fr.priced||0),scoreNote:"priced bets on new games",
@@ -3032,7 +3080,7 @@ function catCarefulHTML(){
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
     const ex=catExtras(c,list);
-    h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
+    h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
       score:c.shrunk_roi_pct,scoreNote:roiNote(c.shrunk_roi_pct),
@@ -3054,7 +3102,7 @@ function catSmallStarsHTML(){
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
     const ex=catExtras(c,list);
-    h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge" style="background:#5a4512;color:#ffd97a">SMALL SAMPLE — NOT PROVEN YET</span>'+catBustTag(c),
+    h+=catRowHTML({id:c.id,name:plainName(c.id),tags:' <span class="badge" style="background:#5a4512;color:#ffd97a">SMALL SAMPLE — NOT PROVEN YET</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · only '+num(fr.priced||0)+' priced bets on new games',
       sub:'Small sample — not proven yet · Wallet stands at '+usd(catWallet(c)),
       score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
@@ -3064,7 +3112,7 @@ function catSmallStarsHTML(){
 }
 function catBoardsHTML(){
   let h='<h2 class="sec">Boards by category</h2>'
-    +'<p class="sec-sub">The same strategies, ranked different ways — by sport, by proof, by how many games sit behind the score, and by the careful score after the luck haircut. Tap a board to see it.</p>'
+    +'<p class="sec-sub">The same strategies, ranked different ways — by sport, by proof, by how many games sit behind the score, and by the careful score after the luck haircut. Tap a board to see it — and tap any strategy to open its own page: every bet it made, slip by slip.</p>'
     +'<div class="catbar">';
   for(const b of CAT_BOARDS){
     h+='<button class="catchip" data-catchip="'+b[0]+'" aria-selected="'+(catBoard===b[0]?"true":"false")+'" onclick="showCatBoard(\''+b[0]+'\')">'+b[1]+'</button>';
@@ -3079,6 +3127,141 @@ function catBoardsHTML(){
   h+=catWrap("careful",catCarefulHTML());
   h+=catWrap("smallstars",catSmallStarsHTML());
   return h;
+}
+/* ---------- LOOK-13 "FOLLOW A STRATEGY" (owner-directed 2026-12-07) ----------
+   Every leaderboard row opens this view: one strategy, ALL the
+   bets it made on the proving slips, so the owner can follow a
+   strategy 100% and claim its record honestly. The bets are the
+   proving board's own graded receipts (candidate.receipts — the
+   same list behind the "games behind this score" expanders);
+   the per-game facts beside them (kickoff, home/away, final
+   score) come from the exporter's strategy_history, read off the
+   locked slip files and the grading record. A field with no
+   record is left off — never filled in. A locked slip that has
+   not been graded yet appears at the top with TO BET chips when
+   the exporter carries its lock-time picks (strategy_history
+   .next_slip); until then the newest graded slip leads. */
+function stratTap(ev,id){
+  /* Rows carry their own expanders (buttons, the games-behind-
+     this-score details) — a tap on one of those is not a row tap. */
+  if(ev&&ev.target&&ev.target.closest&&ev.target.closest("button,summary,a")) return;
+  openStrategy(id);
+}
+function openStrategy(id){
+  if(!id) return;
+  stratId=id;
+  activeTab="strategy";
+  render();
+  if(typeof window!=="undefined"&&window.scrollTo) window.scrollTo(0,0);
+}
+function stratMeta(gid){
+  const g=(S&&S.strategy_history&&S.strategy_history.games)||{};
+  return g[gid]||{};
+}
+function stratWhen(iso){
+  try{
+    const d=new Date(iso);
+    if(isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"America/Edmonton"})+" · "+ccTime(iso)+" Calgary";
+  }catch(e){ return ""; }
+}
+function stratPickLabel(r){
+  if(r.pick==="draw") return "the draw";
+  if(r.pick==="over"||r.pick==="under"){
+    const w=r.pick==="over"?"Over":"Under";
+    return w+((typeof r.totals_line==="number")?(" "+num(r.totals_line)):"")+" on the total score";
+  }
+  return r.pick_team||r.pick||"";
+}
+function stratBetHTML(r){
+  const meta=stratMeta(r.game_id);
+  let score="";
+  if(typeof meta.hs==="number"&&typeof meta.as==="number"&&meta.home&&meta.away)
+    score="Final score: "+meta.home+" "+num(meta.hs)+", "+meta.away+" "+num(meta.as)+".";
+  else if(typeof r.actual_total_points==="number")
+    score="The game finished with "+num(r.actual_total_points)+" on the total"+((typeof r.totals_line==="number")?(" — the total line was "+num(r.totals_line)):"")+".";
+  const chip=r.result==="won"?'<span class="standbadge win">WON</span>':(r.result==="lost"?'<span class="standbadge lose">LOST</span>':"");
+  return '<div class="strat-bet">'
+    +'<div class="strat-bet-main">'+esc(r.fixture||"")+((r.sport)?(' <span>'+sportChip(r.sport)+'</span>'):"")+'</div>'
+    +'<div class="strat-bet-pick">Backed <b>'+esc(stratPickLabel(r))+'</b>'+((typeof r.price==="number")?' <span class="num">@ '+num(r.price)+'</span>':"")+'</div>'
+    +'<div class="strat-bet-meta">'+chip+(meta.tip?esc(stratWhen(meta.tip)):"Start time not on record")+(score?(" · "+esc(score)):"")+'</div></div>';
+}
+function stratSlipGroupHTML(sn,list){
+  let w=0,l=0;
+  for(const r of list){ if(r.result==="won") w++; else if(r.result==="lost") l++; }
+  const date=sn?slipDateOf(sn):"";
+  let h='<h3 style="margin:0 0 4px">'+(sn?('Slip '+num(sn)+(date?(' — <span class="slip-date">'+esc(date)+'</span>'):"")):"Games with no slip number on record")+'</h3>'
+    +'<p class="sec-sub" style="margin:0 0 6px">Played '+num(list.length)+' game'+(list.length===1?"":"s")+' on this slip · won '+num(w)+', lost '+num(l)+'.</p>';
+  for(const r of list) h+=stratBetHTML(r);
+  return h;
+}
+function strategyHTML(){
+  const back='<p class="sec-sub"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">‹ Back to the leaderboard</button></p>';
+  if(!stratId) return back+'<div class="card"><div class="mut">Pick any strategy on the leaderboard and its full bet list opens here.</div></div>';
+  const cand=catCand().find(function(c){ return c.id===stratId; });
+  if(!cand) return back+'<div class="card"><div class="mut">That strategy is not on the current board.</div></div>';
+  const fr=cand.forward_record||{};
+  const roi=(typeof fr.roi_pct==="number")?fr.roi_pct:null;
+  let tags="";
+  if(cand.king_bust&&cand.king_bust.bust) tags+=' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST — WALLET HIT ZERO</span>';
+  else if((fr.priced||0)>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
+  else if((fr.priced||0)>0) tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
+  if(cand.status&&cand.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
+  let h=back
+    +'<div class="strat-head"><div class="strat-name">'+esc(plainName(cand.id))+tags+'</div>'
+    +(cand.name?'<div class="strat-code">'+esc(cand.name)+'</div>':"")
+    +'<div class="strat-line"><b>'+num(fr.priced||0)+' bets played</b> · '+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses on new games</div>'
+    +(roi!=null?'<div class="strat-line">Real score: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b> — '+esc(roiNote(roi))+'</div>':"")
+    +(typeof cand.shrunk_roi_pct==="number"?'<div class="strat-line mut">Careful score: '+esc(roiNote(cand.shrunk_roi_pct))+'</div>':"")
+    +'<div class="strat-line mut">Wallet stands at '+usd(catWallet(cand))+' from the $100 start (flat $5 a bet).</div>'
+    +'</div>';
+  const SH=(S&&S.strategy_history)||null;
+  const nx=SH&&SH.next_slip?SH.next_slip:null;
+  let latestDone=false;
+  if(nx&&nx.candidates&&nx.candidates[stratId]&&(nx.candidates[stratId].picks||[]).length){
+    const pk=nx.candidates[stratId].picks;
+    const gm=nx.games||{};
+    let rows="";
+    for(const p of pk){
+      const g=gm[p.game_id]||{};
+      const fix=(g.home&&g.away)?(g.home+" v "+g.away):"";
+      rows+='<div class="strat-bet"><div class="strat-bet-main">'+esc(fix)+((g.sport)?(' <span>'+sportChip(g.sport)+'</span>'):"")+'</div>'
+        +'<div class="strat-bet-pick">Backed <b>'+esc(p.label||"")+'</b>'+((typeof p.price==="number")?' <span class="num">@ '+num(p.price)+'</span>':"")+'</div>'
+        +'<div class="strat-bet-meta"><span class="standbadge tobet">TO BET</span>'+(g.tip?esc(stratWhen(g.tip)):"Start time not on record")+'</div></div>';
+    }
+    h+='<h2 class="sec">Latest slip — not graded yet</h2>'
+      +'<div class="strat-latest"><h3 style="margin:0 0 4px">Slip '+num(nx.slip)+(nx.date?(' — <span class="slip-date">'+esc(fmtSlipDate(nx.date))+'</span>'):"")+'</h3>'
+      +'<p class="sec-sub" style="margin:0 0 6px">This slip is locked and its games are still to play. These are all of this strategy\u2019s bets on it, at the prices frozen at the lock — follow them exactly and you follow the strategy.</p>'
+      +rows+'</div>';
+    latestDone=true;
+  }
+  const receipts=cand.receipts||[];
+  if(receipts.length){
+    const groups={}, order=[];
+    for(const r of receipts){
+      const mm=/^S(\d+)-/.exec(String(r.game_id||""));
+      const sn=mm?+mm[1]:0;
+      if(!groups[sn]){ groups[sn]=[]; order.push(sn); }
+      groups[sn].push(r);
+    }
+    order.sort(function(a,b){ return b-a; });
+    h+='<p class="sec-sub" style="margin-top:14px">Every bet below is from the proving slips — slips '+num(order[order.length-1])+' to '+num(order[0])+', the new games that count as proof. Practice-era games are not in this list.</p>';
+    let headingDone=false;
+    order.forEach(function(sn,idx){
+      const inner=stratSlipGroupHTML(sn,groups[sn]);
+      if(idx===0&&!latestDone){
+        h+='<h2 class="sec">Latest slip</h2><div class="strat-latest">'+inner+'</div>';
+      }else{
+        if(!headingDone){ h+='<h2 class="sec">'+(latestDone?"Its graded record":"Every earlier slip")+'</h2>'; headingDone=true; }
+        h+='<div class="strat-slip">'+inner+'</div>';
+      }
+    });
+  }else if((fr.priced||0)>0){
+    h+='<div class="card" style="margin-top:14px"><b>No pick-by-pick list is kept for this strategy.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">Its score above is real — '+num(fr.priced||0)+' bets played, '+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses — but the way it bets does not expose a game-by-game pick list at recorded prices, so there is nothing honest to list here. Nothing is filled in or guessed.</p></div>';
+  }else{
+    h+='<div class="card" style="margin-top:14px"><b>No bets yet.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">This strategy has not had a game to bet on yet. Its list opens here, bet by bet, the moment its first games are graded.</p></div>';
+  }
+  return h+back;
 }
 function tdPickOf(g){
   const det=g.detail||{}, kings=det.kings||[];
@@ -4213,7 +4396,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-12 · Your bets first · Dec 7</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-13 · Follow a strategy · Dec 7</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -4224,7 +4407,7 @@ function pane(name,inner){
 function applyTabs(){
   const panes=document.querySelectorAll(".tabpane");
   for(const p of panes){ p.style.display = p.getAttribute("data-pane")===activeTab ? "" : "none"; }
-  const navFor=NAV_TABS.indexOf(activeTab)>=0?activeTab:"more";
+  const navFor=activeTab==="strategy"?"leaderboard":(NAV_TABS.indexOf(activeTab)>=0?activeTab:"more");
   const nbtns=document.querySelectorAll(".navbtn");
   for(const b of nbtns){ b.setAttribute("aria-selected", b.getAttribute("data-navbtn")===navFor ? "true" : "false"); }
   const sbtns=document.querySelectorAll(".secbtn");
@@ -4276,6 +4459,7 @@ const CK_BANNERS={
   overview:["The Cockpit","Are we winning, is everything OK, and what should you place next — in that order."],
   today:["Today\u2019s Slip","Every game on the card, who picked what, and when it starts."],
   leaderboard:["Leaders","Every strategy ranked by profit on new games — plus the head-to-head races."],
+  strategy:["One strategy, every bet","Every bet this strategy made on the proving slips, slip by slip — so you can follow it exactly, bet for bet."],
   kings:["The Kings","Our five picking systems, and the state of their wallets."],
   compare:["Kings Side by Side","The five pickers on one page."],
   slate:["Today\u2019s Games — Live","Every game on the card, with scores as they land."],
@@ -4402,9 +4586,10 @@ function raceHTML(limit){
     const roi=r.roi||0;
     const w=roi>=0?Math.max(3,Math.round(roi/maxPos*100)):Math.max(3,Math.round(-roi/maxNeg*100));
     const changed=CK_LASTROI[r.id]!==roi; CK_LASTROI[r.id]=roi;
-    h+='<div class="race-row"><div class="race-rank">'+num(i+1)+'</div><div class="race-main">'
+    h+='<div class="race-row'+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'><div class="race-rank">'+num(i+1)+'</div><div class="race-main">'
       +'<div class="race-name">'+esc(r.name)+(cand[r.id]?sparkSVG(cand[r.id]):"")+'</div>'
       +'<div class="race-sub"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> \u00b7 '+num(r.priced)+' bets \u00b7 '+(r.every?'<b>plays every game</b>':('<b>picks its spots</b> — '+num(r.priced)+' of '+num(L.fresh)+' games'))+(r.priced>=100?' \u00b7 <b>proven</b>':' \u00b7 not proven yet')+'</div>'
+      +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
       +'<div class="race-track"><div class="race-fill'+(roi<0?" neg":"")+(changed?"":" noanim")+'" style="width:'+(changed?0:w)+'%" data-race-w="'+w+'"></div></div></div>'
       +'<div class="race-pv"><div class="v num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</div><div class="s">'+esc(roiNote(roi))+'</div></div></div>';
   });
@@ -4536,6 +4721,7 @@ function provenLeaderHTML(){
   const L=PL.leader;
   let h='<h2 class="sec">Proven leader — the best record with real volume behind it<span class="watchtag">WATCH ONLY</span></h2>';
   h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
+  if(L.id) h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="openStrategy(\''+esc(L.id)+'\')">See every bet '+esc(plainName(L.id))+' has made ›</button></p>';
   for(const p of PL.picks){
     h+='<article class="spot-card">'
       +'<div><span class="spot-flag">Proven leader pick</span> '+(p.sport?('<span>'+sportChip(p.sport)+'</span> '):"")+(p.league?'<span class="mut" style="font-size:.8rem">'+esc(p.league)+'</span>':"")
@@ -4682,6 +4868,7 @@ function render(){
     document.getElementById("content").innerHTML =
       pane("overview", tabBanner("overview")+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
+      +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
@@ -4694,6 +4881,7 @@ function render(){
     document.getElementById("content").innerHTML =
       pane("overview", tabBanner("overview")+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
+      +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
@@ -4756,7 +4944,7 @@ function lxPodiumHTML(){
   const rows=R.rows.slice(0,3);
   if(rows.length<3) return "";
   const block=function(r,place){
-    return '<div class="lx-pod-block lx-pod-'+place+'"><span class="lx-pod-medal">'+l11MedalSVG(place)+'</span>'
+    return '<div class="lx-pod-block lx-pod-'+place+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'><span class="lx-pod-medal">'+l11MedalSVG(place)+'</span>'
       +'<div class="lx-pod-name">'+esc(r.name)+'</div>'
       +'<div class="lx-pod-bal num">'+usd(r.bal)+'</div>'
       +'<div class="lx-pod-line num '+cls(r.roi)+'">'+(typeof r.roi==="number"?((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"):"\u2014")+'</div>'

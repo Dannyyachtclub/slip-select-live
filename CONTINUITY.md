@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (wave loop —
+Last updated: 2026-12-07 (owner-directed —
+ITEM 175: LOOK-13 "FOLLOW A STRATEGY"
+LANDED: EVERY STRATEGY ROW ON THE
+LEADERBOARD NOW OPENS THAT STRATEGY'S
+OWN VIEW — EVERY BET IT MADE ON THE
+PROVING SLIPS, SLIP BY SLIP, WITH THE
+MATCH, WHAT IT BACKED, THE PRICE, THE
+DAY AND START TIME (CALGARY) AND HOW
+EACH BET FINISHED, SO THE OWNER CAN
+FOLLOW A STRATEGY 100% AND CLAIM ITS
+RECORD. THE BETS ARE THE BOARD'S OWN
+GRADED RECEIPTS; THE EXPORTER ADDS ONLY
+THE PER-GAME FACTS BESIDE THEM
+(KICKOFF, HOME/AWAY, FINAL SCORE) READ
+FROM THE LOCK FILES AND THE GRADING
+RECORD — NOTHING COMPUTED, NOTHING
+INVENTED. Full record: section 8
+item 175.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 174: WAVE 6 ITEM 1 VERIFIED — THE
 REFRESHED PROVEN-LEADER FIGURES ARE LIVE
 ON THE RENDERED PAGE: THE PANEL READS
@@ -17979,6 +17997,143 @@ Kind of act (section 5
      consistency sweep); slip-55
      intake remains the proving
      loop's fuel.
+175. 2026-12-07 (owner-directed — LOOK-13
+     "FOLLOW A STRATEGY" LANDED). The
+     owner, in the main chat: if he picks
+     a strategy he believes is successful
+     and wants to follow it, he will
+     follow that strategy's bets 100% in
+     order to claim that strategy's
+     profitability — so the leaderboard
+     must open, in one press, exactly
+     what the strategy bet on, slip by
+     slip, with dates and times. BUILT:
+     every strategy row in the Leaders
+     tab is now tappable — all eight
+     category boards (Overall,
+     Basketball, Soccer, Hockey,
+     Graduates, Most games, Careful
+     score, Small-sample stars), the
+     leaders race, the wallet board and
+     its podium (king wallets open their
+     king strategy's view), the Home
+     leaders board and race (the same
+     row machinery), and a "See every
+     bet … has made" button on the
+     proven-leader panel. Tapping opens
+     the STRATEGY VIEW: a header (plain
+     name, never a bare code headline;
+     bets played, wins-losses, the real
+     score as "made $X for every $100
+     bet", the careful score, the
+     wallet), then the LATEST SLIP
+     pinned at the top in full, then
+     every earlier slip newest-first —
+     each slip headed by its number and
+     full date with "Played N games on
+     this slip" and its won-lost line,
+     and each bet showing the match,
+     what it backed, the price, the day
+     and start time in Calgary time,
+     a WON/LOST chip, and the final
+     score where the grading record
+     carries one. DATA SOURCE AND ITS
+     LIMITS (the honesty record): the
+     bets are the proving board's own
+     graded receipts (candidate
+     .receipts in proving_board.json —
+     the same list behind the "games
+     behind this score" expanders),
+     retained for 62 of the 98
+     candidates; EVERY one of those 62
+     was count-checked this build —
+     receipts sum exactly to the
+     board's priced count and W/L for
+     all 62 (e.g. Bet against Vanguard:
+     slips 49-54 = 8/40/29/19/40/39 =
+     175 priced, 84-91). The exporter
+     adds status.strategy_history
+     (parse_strategy_history): for the
+     175 fresh games, the recorded
+     kickoff and home/away from the
+     locked slip JSONs and the final
+     score from the grading record
+     (validation/results_slip<N>.json)
+     — 175 of 175 carry a kickoff and
+     teams; 167 carry a score (slip
+     49's grading record carries
+     winners only, so its 8 games show
+     the result without a score —
+     nothing invented). Four candidates
+     with real records but no retained
+     pick list (coinflip-ctrl 77,
+     weighted-coin 77, halftime-value
+     5, market-selector 19) and the
+     not-yet-played candidates show a
+     plain note instead of a list —
+     never a filled-in guess. When a
+     locked slip is newer than the
+     newest graded slip, the exporter's
+     next_slip block (from the
+     lock-time picks pass,
+     follow_along.json) lets the view
+     lead with that slip's bets as
+     TO BET; today the newest lock-time
+     slip (54) is already graded, so
+     the block is absent and slip 54
+     leads as the latest graded slip.
+     EXPORTER CHANGE IS ADDITIVE ONLY:
+     gate fields byte-identical in
+     value (settled -243.53, 19-25,
+     920.0, vault 461, kings, hero +
+     chosen set), the item-172
+     proven-leader refresh untouched;
+     the only other diffs between
+     consecutive exports are live-feed
+     clock stamps. VERIFIED: node
+     --check clean on all 5 inline
+     scripts; jsdom render on the fresh
+     export — 17 panes (16 + strategy),
+     zero JS errors, 241 tappable rows
+     on the Leaders tab (every category
+     board populated), the proven-
+     leader button present; the Bet
+     against Vanguard view renders all
+     175 bets with per-slip counts
+     matching the receipts exactly, and
+     the S54-20 row reads Merrimack
+     Warriors v Fairfield Stags, Backed
+     Fairfield Stags @ 3.35, LOST, Sun
+     Dec 6 · 12:00 PM Calgary, final
+     score 67-60; king spot-check (The
+     Grand King) renders its full 37;
+     a totals bet renders "Backed Over
+     138.5 on the total score" with its
+     final score; old-status.json
+     render (no strategy_history)
+     degrades cleanly — all 175 bets,
+     "Start time not on record", no
+     scores invented, no errors.
+     Per-pane text diff vs LOOK-12:
+     only overview (its leaderboard
+     blocks), leaderboard, more (the
+     stamp) and the new strategy pane
+     change; the today pane's only
+     diff is the live-feed clock stamp.
+     Jargon scan on added lines clean
+     (rendered strings use real score /
+     careful score / "for every $100
+     bet" only). NUMBERING NOTE: this
+     item was briefed as 172; the wave
+     loop landed 172-174 while the
+     build ran, so LOOK-13 is recorded
+     here as 175, and its exporter
+     docstring says 175. Build stamp
+     LOOK-13. NEXT: the owner's eye on
+     the strategy view; slip-55 intake
+     remains the proving loop's fuel
+     (its lock-time picks will light
+     up the view's TO BET section).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

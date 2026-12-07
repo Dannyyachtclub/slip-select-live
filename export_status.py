@@ -2707,6 +2707,115 @@ def parse_proven_leader(proving=None):
     return doc
 
 
+def parse_strategy_history(proving):
+    """LOOK-13 "FOLLOW A STRATEGY" (owner-directed 2026-12-07,
+    CONTINUITY §8 item 175): the per-game facts the strategy view
+    needs beside the proving board's own receipts, which already
+    ride inside status.proving. For every fresh graded game: the
+    recorded kickoff (the locked slip JSONs, read exactly as
+    parse_tip_times reads them), the home/away names (the same
+    files) and the final score (the grading record,
+    data_core/proving/validation/results_slip<N>.json, where that
+    file carries scores — slip 49's carries winners only, so its
+    games export no score and the page shows the result without
+    one). Nothing is computed or invented: a game with no recorded
+    kickoff exports no tip; a game with no recorded score exports
+    no score.
+
+    Also: when follow_along.json (the lock-time picks pass) covers
+    a slip NEWER than the newest graded slip, that slip's picks
+    ride along as next_slip, so a strategy's bets on a locked but
+    ungraded slip can show as TO BET the moment the lock-time pass
+    has run. While the newest lock-time slip is already graded
+    (the normal state), next_slip is absent and the page's
+    latest-slip section is the newest graded slip, off the
+    receipts."""
+    if not isinstance(proving, dict):
+        return None
+    fresh = proving.get("fresh_game_ids") or []
+    if not fresh:
+        return None
+    by_slip = {}
+    for gid in fresh:
+        m = re.match(r"S(\d+)-", str(gid))
+        if m:
+            by_slip.setdefault(int(m.group(1)), []).append(gid)
+    if not by_slip:
+        return None
+    games = {}
+    for n in sorted(by_slip):
+        tips = parse_tip_times(n)
+        homes = {}
+        for rel in SLIP_JSONS.get(n, []):
+            try:
+                with open(os.path.join(BACKTEST, "data_core", rel),
+                          encoding="utf-8") as fh:
+                    data = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            gl = data.get("games", []) if isinstance(data, dict) else []
+            if not isinstance(gl, list):
+                gl = []
+            for g in gl:
+                gid = g.get("game_id")
+                if gid and g.get("home") and g.get("away"):
+                    homes[gid] = (g["home"], g["away"])
+        scores = {}
+        try:
+            with open(os.path.join(
+                    BACKTEST, "data_core", "proving", "validation",
+                    f"results_slip{n}.json"), encoding="utf-8") as fh:
+                scores = (json.load(fh) or {}).get("scores") or {}
+        except (OSError, ValueError):
+            scores = {}
+        for gid in by_slip[n]:
+            e = {}
+            if tips.get(gid) is not None:
+                e["tip"] = edmonton_iso(tips[gid])
+            if gid in homes:
+                e["home"], e["away"] = homes[gid]
+            sc = scores.get(gid)
+            if isinstance(sc, dict) \
+                    and isinstance(sc.get("home_pts"), (int, float)) \
+                    and isinstance(sc.get("away_pts"), (int, float)):
+                e["hs"] = sc["home_pts"]
+                e["as"] = sc["away_pts"]
+            games[gid] = e
+    out = {"games": games, "graded_through_slip": max(by_slip)}
+    try:
+        with open(os.path.join(BACKTEST, "data_core", "proving",
+                               "follow_along.json"),
+                  encoding="utf-8") as fh:
+            fa = json.load(fh)
+    except (OSError, ValueError):
+        fa = None
+    fa_slips = (fa or {}).get("slips") or {}
+    if fa_slips:
+        newest_fa = max(int(k) for k in fa_slips)
+        if newest_fa > out["graded_through_slip"]:
+            sd = fa_slips[str(newest_fa)] or {}
+            cands = {}
+            for cid, entry in (sd.get("candidates") or {}).items():
+                picks = []
+                for p in (entry or {}).get("picks") or []:
+                    picks.append({"game_id": p.get("game_id"),
+                                  "label": p.get("label"),
+                                  "price": p.get("price")})
+                if picks:
+                    cands[cid] = {"picks": picks}
+            gmeta = {}
+            for gid, g in (sd.get("games") or {}).items():
+                gmeta[gid] = {"home": g.get("home"),
+                              "away": g.get("away"),
+                              "tip": g.get("kickoff_utc"),
+                              "sport": g.get("sport"),
+                              "league": g.get("league")}
+            out["next_slip"] = {"slip": newest_fa,
+                                "date": sd.get("date"),
+                                "games": gmeta, "candidates": cands}
+    return out
+
+
 KING_BUST_PLAIN_NAMES = {
     "legacy-tightenovr93": "The Legacy king",
     "regime-tightenovr93": "The Grand King (Regime)",
@@ -3557,6 +3666,9 @@ def main():
     proven_leader = parse_proven_leader(proving)
     if proven_leader is not None:
         status["proven_leader"] = proven_leader
+    strategy_history = parse_strategy_history(proving)
+    if strategy_history is not None:
+        status["strategy_history"] = strategy_history
     king_bust = parse_king_bust(proving)
     if king_bust is not None:
         status["king_bust"] = king_bust
