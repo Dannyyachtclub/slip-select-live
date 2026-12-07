@@ -6,6 +6,27 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 200: SLIP-55 LATE-PLAY CAPTURE
+AUDIT — THE DAY'S SIXTH REBOOT
+(21:43:33Z) COST NOTHING (TRAIL GAP
+116s, NO TIP/CLOSING/HALF-TIME INSIDE
+IT, AND THE FIRST POST-BOOT TRAIL ROW
+IS S55-03'S FINAL ITSELF, FIORENTINA
+3-1 CAGLIARI, READ 21:44:37Z); TWO NEW
+FINALS BANKED INTO TONIGHT'S GRADING
+PREP (S55-03 AND S55-04 SEVILLA 6-1
+MÁLAGA, FT 21:55:37Z — PREP NOW 3/19,
+DONE 3/15); ITEM 199'S S55-06
+HALF-TIME WATCH PASSES (HALFTIME ARM
+FILED ALVERCA 2-0 MOREIRENSE 21:05:50Z,
+TRAIL-MATCHED); BACKSTOP 21:58:37Z ALL
+OK, 0 RESTARTS):
+plain summary: the evening's last
+reboot healed inside one trail cycle
+and the soccer finals it could have
+eaten are on file for grading. Full
+record: section 8 item 200.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 199: SLIP-55 MID-PLAY CAPTURE
 AUDIT — THE 19:45-20:15Z SOCCER
 COHORT'S HALF-TIME RECORD IS COMPLETE
@@ -20353,6 +20374,60 @@ Kind of act (section 5
      goal hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 199).
+200. **SLIP-55 LATE-PLAY CAPTURE AUDIT
+     (2026-12-07, improvement loop —
+     ITEM 200: THE DAY'S SIXTH REBOOT
+     (21:43:33Z) COST NOTHING; TWO NEW
+     FINALS BANKED; ITEM 199'S S55-06
+     HALF-TIME WATCH PASSES).
+     Plain summary: the evening's last
+     reboot healed inside one trail
+     cycle and the soccer finals it
+     could have eaten are on file for
+     grading.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., zero S55 rows, fresh
+     175 — board current, harness not
+     re-run, none due; slip 55 in
+     play). Boot gap measured on the
+     trail's own rows (3,477 rows over
+     exactly the 15 eligible games):
+     last pre-boot row 21:42:41Z, first
+     post-boot row 21:44:37Z — a 116s
+     gap with no tip, closing or
+     half-time inside it, and that
+     first post-boot row IS S55-03's
+     final (Fiorentina 3-1 Cagliari,
+     FT). Backstop 21:58:37Z: all
+     three arms ok, proc_alive, 0
+     restarts this cycle; CLV's last
+     signal 21:44:38Z is post-boot;
+     done_check trail_done 3/15.
+     Banked into slip55_results_prep
+     .json as trail-recorded (second
+     source owed at grading): S55-03
+     Fiorentina 3-1 Cagliari (FT read
+     21:44:37Z, home favourite won)
+     and S55-04 Sevilla 6-1 Málaga
+     (FT read 21:55:37Z, home
+     favourite won) — prep now 3/19.
+     Item 199's named S55-06 half-time
+     watch GRADED PASS: halftime arm
+     filed Alverca 2-0 Moreirense at
+     21:05:50Z, matching the trail's
+     HT rows from 21:07:44Z; second-
+     half lines NOT_CAPTURED with the
+     standing reason. In play at
+     audit: S55-05 Hibernian 0-2
+     Rangers 90'+4', S55-06 Alverca
+     3-2 Moreirense 77' — finals
+     imminent, not yet banked. Item
+     192's verdicts and Event C ride
+     on tonight's grading. Full
+     record: goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop entry (item 200).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
