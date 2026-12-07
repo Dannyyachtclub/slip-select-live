@@ -5,7 +5,23 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (wave loop —
+Last updated: 2026-12-07 (owner ruling —
+ITEM 184: CHOSEN-BETS MINIMUM PRICE
+FLOOR 1.20 — NO CHOSEN BET BELOW 1.20
+WHATEVER ITS KIND; SLIP 55'S SETON
+HALL @ 1.002 IS THE LAST BELOW-FLOOR
+CHOSEN BET; THE FLOOR BINDS FROM
+SLIP 56 AND SLIP 55 IS UNTOUCHED):
+plain summary: the confidence rule
+fired on certainty and never checked
+the price, so the desk told the owner
+to place a bet that returns $5.01 on
+$5; the floor now drops any such pick
+by name and refills or stamps its
+slot, at construction and again at
+lock time.
+Full record: section 8 item 184.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 183: WAVE 6 ITEM 4 / ITEM 171
 EVENT A GRADED PASS — SLIP 55'S REAL
 LOCK PASSED THE TOTALS FREEZE AND
@@ -5345,6 +5361,43 @@ entry, never a quiet edit.
     best roi" (~1:27 AM Calgary), accepting the
     overseer's recommendation that the floor
     wins. Full record: §8 item 72.
+    **The price floor (owner ruling,
+    2026-12-07).** No chosen bet may carry a
+    recorded price below 1.20, whatever its
+    kind — confidence fire, graduate_first,
+    grand pick, named gap. A below-floor pick
+    is dropped from chosen_bets, named on the
+    bet layer (the chosen_price_floor record:
+    the pick, its price, the floor), and its
+    slot is handled exactly like a shortfall
+    under this rule: refilled by the next
+    qualifying pick that clears both its own
+    selection rules and the floor, or left
+    empty with a stamped reason naming the
+    dropped pick — never silently substituted.
+    The owner, on seeing slip 55's chosen bets
+    (~3:32 AM Calgary, 2026-12-07): "System
+    should not have chosen that as the
+    confidence bet.. its kinda useless" — slip
+    55's confidence fire was Seton Hall
+    Pirates @ 1.002 (a $5 bet returns $5.01,
+    and the pick's own de-vig fair price was
+    ~1.02, so 1.002 was shorter than fair: the
+    confidence rule fires on certainty —
+    de-vig >= 90% and fragility trips == 0 —
+    and never checked the price was worth
+    taking). Slip 55 is LOCKED exactly as
+    recorded and is not touched; the floor
+    binds from slip 56. The proving layer is
+    untouched — candidates still fire and are
+    graded at any price; the floor governs
+    only the desk's chosen bets. Enforced in
+    build_slip50.compute_betlayer (the
+    construction the auto_slip build path
+    uses) and as a lock-time guard in the
+    lock template lineage, both through
+    data_core/chosen_price_floor.py. Full
+    record: §8 item 184.
 
 ## 6. Integrity gates
 
@@ -18930,6 +18983,180 @@ Kind of act (section 5
      no gate failure or regression on
      record, grading not due (slip 55
      games are upcoming).
+184. 2026-12-07 (owner ruling —
+     CHOSEN-BETS MINIMUM PRICE FLOOR
+     1.20, LANDED; BINDS FROM SLIP 56;
+     SLIP 55 UNTOUCHED). Plain summary:
+     the owner saw slip 55's chosen
+     bets and struck the Seton Hall
+     confidence fire: a chosen bet that
+     pays $5.01 on $5 is useless, so
+     from slip 56 no chosen bet may be
+     priced below 1.20 — a below-floor
+     pick is dropped by name and its
+     slot is refilled by the next
+     qualifying pick or stands empty
+     with its stamped reason. THE
+     RULING (owner, 2026-12-07 ~3:32 AM
+     Calgary, on slip 55's chosen
+     bets): "System should not have
+     chosen that as the confidence
+     bet.. its kinda useless" — about
+     Seton Hall Pirates @ 1.002, slip
+     55's confidence fire (S55-13). THE
+     DEFECT IT NAMES: the confidence
+     rule fires on certainty alone —
+     the Selector card pick's de-vig
+     >= 90% AND the favourite's
+     fragility trips == 0 — and never
+     checks the price; Seton Hall's
+     recorded price 1.002 was shorter
+     than the pick's own de-vig fair
+     price (~1.02), so the desk's most
+     confident pick of the day was a
+     bet that could only lose money
+     against its own fair line. WHAT
+     WAS BUILT: one shared module,
+     data_core/chosen_price_floor.py
+     (CHOSEN_MIN_PRICE 1.20), enforced
+     at both points the task named.
+     (1) CONSTRUCTION —
+     build_slip50.compute_betlayer (the
+     desk construction the auto_slip
+     build path uses) now builds its
+     proposed list exactly as before,
+     keeps every further qualifying
+     named-gap call in gap order as
+     the layer's chosen_reserve, and
+     runs enforce_price_floor before
+     stamping: a below-floor pick of
+     ANY kind (confidence, grand_pick,
+     named_gap) is dropped into the
+     layer's chosen_price_floor record
+     with the stamped sentence ("Seton
+     Hall Pirates @ 1.002 dropped —
+     below the 1.20 chosen-bets
+     minimum price (owner ruling
+     2026-12-07)"); a dropped
+     confidence fire also leaves
+     confidence_fires and is named in
+     confidence_blocked; a slot left
+     empty carries a chosen_shortfall
+     reason naming the dropped pick,
+     its price and the floor; the
+     layer's chosen_bets_rule text now
+     carries the floor amendment. The
+     floor never grows a layer: it
+     refills only slots it freed, so
+     a construction's own rule-22
+     shortfall stands as built.
+     (2) LOCK-TIME GUARD — the lock
+     template lineage
+     (hidden_files/lock_slip55_
+     template.py) runs
+     chosen_price_floor.guard_betlayer
+     over every partition bet layer
+     carrying chosen_bets BEFORE the
+     partitions are written, so a fill
+     a lock script computed itself
+     (the graduates-first fill is the
+     standing case) is floored before
+     it can freeze: drops stamped,
+     freed slots refilled from the
+     layer's chosen_reserve,
+     total_real_called_m re-derived at
+     25 x the kept count,
+     confidence_fires pruned to the
+     seated fires, a graduates_first
+     record's chosen_after_graduates_
+     first synced to the guarded list
+     with the drops noted on it, empty
+     slots shortfall-stamped in the
+     layer's own dialect. The guard is
+     deliberately NOT a named step —
+     the item-145/171 step order
+     (partitions -> freeze -> verdict
+     -> LOCKED) is unchanged; the
+     guard's account lives on the bet
+     layer and in lock_slip()'s return
+     dict. SCOPE: slip 55 is LOCKED
+     exactly as recorded — its files,
+     bet layer and chosen bets were
+     not touched (bench case G proves
+     the five lock files byte-
+     identical across the bench); the
+     floor binds from slip 56. The
+     proving layer is untouched:
+     candidates still fire and are
+     graded on every game regardless
+     of price; the floor governs only
+     the desk's chosen bets. §5 rule
+     22 now carries the floor clause
+     beside the quality floor. BENCH:
+     hidden_files/chosen_price_floor_
+     bench_2026-12-07.py — 13/13 PASS,
+     run twice. A: a fixture slate
+     with the 1.002 confidence fire
+     (de-vig 97.61, trips 0) — the
+     pre-change construction (a
+     verbatim reference copy rides in
+     the bench) seats it, proving the
+     fixture exercises the defect; the
+     floored construction drops it,
+     stamps it, and seats the next
+     qualifying named gap (3 chosen,
+     none below 1.20, total 75m). B:
+     no qualifying replacement — 2
+     chosen, the empty slot's
+     shortfall stamp names the dropped
+     pick, its price and the floor,
+     total 50m. C: two normal slates
+     (all prices >= 1.20, one full,
+     one short) — chosen_bets
+     identical to the pre-change
+     construction, shortfall stamps
+     identical on the short slate. D:
+     the lock guard on scratch
+     partitions with a chosen_reserve
+     — the frozen layer seats the
+     reserve pick, no below-floor
+     price, drop stamped. E: the guard
+     with no reserve — 2 seated, the
+     empty slot stamped naming the
+     drop. F: a clean layer passes the
+     guard byte-identical. G: slip
+     55's lock files byte-identical.
+     REGRESSIONS: chosen_bets_gate.py
+     --self-test 37/37 PASS; the
+     slip-55 lock-path bench's cases
+     A-C PASS unchanged (its case D
+     asserts a pre-lock slips dir and
+     is stale since slip 55 locked —
+     not a regression). DEMONSTRATION
+     (on a COPY, never the file): the
+     guard run over slip 55's own bet
+     layer drops Seton Hall Pirates @
+     1.002 and stamps the slot empty —
+     that layer carries no
+     chosen_reserve (the graduates-
+     first fill predates the reserve
+     contract); from slip 56 the fill
+     is expected to attach one, and
+     the guard handles its absence
+     safely. One boundary named for
+     the record: the floor applies to
+     chosen SLOTS of every kind,
+     including a grand_pick slot; the
+     bet layer's grand_pick record
+     itself (the Kim Rule's own
+     account) is not a chosen slot and
+     is not altered — a sub-1.20 named-
+     gap dog is a practical
+     impossibility, and if one ever
+     occurred the chosen-bets gate's
+     grand leg would name the layer
+     for the overseer rather than the
+     desk silently seating it.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
