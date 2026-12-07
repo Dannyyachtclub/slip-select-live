@@ -17189,6 +17189,70 @@ Kind of act (section 5
      (item 4 jumps the queue if slip-55
      assembly starts first); slip-55 intake
      remains the proving loop's fuel.
+165. 2026-12-07 (owner-directed — LOOK-12
+     "YOUR BETS FIRST"; owner direction
+     outranks the wave queue per the item-150
+     precedent). Owner complaint, verbatim:
+     "Still looks confusing on how I see the
+     list of bets I should bet from the slips
+     the strategy picks. I cant follow their
+     bet very easily..." ROOT CAUSE FOUND IN
+     THE BUILD: the exporter only exported
+     the hero slip's Grand Pick — the other
+     chosen bets (the graduate-first picks)
+     lived only in the lock files, so the old
+     "Bets to bet" section could only ever
+     show one ticket. The owner was right:
+     the bets could not be followed because
+     most of them were never on the page.
+     BUILD: (1) export_status.py —
+     parse_json_chosen_set reads the hero
+     slip's full chosen_bets list (plus any
+     stamped chosen_shortfall) from its lock
+     files into hero.chosen_bets; purely
+     additive, gate fields unchanged (settled
+     -243.53, 19-25, 920.0, vault 461, kings
+     identical). (2) index.html — Home opens
+     with a gold-edged YOUR BETS TO PLACE
+     panel: only the chosen bets, numbered
+     BET 1/2/3, team name in the largest
+     type, the match, the slip date, the
+     kickoff time, the price big, one plain
+     instruction line ("Back Valencia to
+     win"), and a status chip (TO BET /
+     live standing / WON +$X.XX or LOST on
+     the flat $5 model, reusing the
+     ckStandBadge discipline; a pick whose
+     game has no live overlay settles from
+     the grading results card, matched on
+     pick + price so a lagging old card can
+     never settle a new slip). One muted
+     line under the panel: "These are the
+     only official desk bets. Every other
+     list on this page is watch-only." The
+     proven-leader panel, the specialist
+     spotlight and the follow-along strip
+     each gained a small WATCH ONLY tag in
+     their headers; nothing was removed.
+     Build stamp LOOK-12. VERIFY:
+     node --check clean on all 5 inline
+     scripts; jsdom on a fresh export —
+     16 panes, zero JS errors, panel first
+     on Home, exactly slip 54's 3 cards
+     (Kocaelispor @ 2.85 LOST, Valencia
+     @ 3.0 WON +$10.00, Fairfield Stags
+     @ 3.35 LOST — 1-2, $0.00 net, matching
+     the grade); chip branches TO BET /
+     WINNING / LOST all exercised; the old
+     status.json (no chosen_bets) degrades
+     gracefully — no panel, no errors;
+     per-pane text diff vs pre-change —
+     only overview, today and more differ;
+     jargon scan clean on all 196 added
+     lines. Commits: f105256 (the build)
+     plus this record. NEXT: the owner's
+     eyeball verdict on whether the bets
+     are now followable at a glance.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
