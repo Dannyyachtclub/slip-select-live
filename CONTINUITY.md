@@ -5,29 +5,28 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (wave loop —
-ITEM 176: WAVE 6 ITEM 2 LANDED — THE
-BOARD-TO-PAGE CONSISTENCY SWEEP PASSES
-ON EVERY ASSIGNED HEADLINE FIGURE ON
-THE RENDERED PAGE AT THE 01:26 PUBLISH:
-RESULTS CARD SLIP 54 / 39 / DESK 1-2
-$0.00, FRESH 175, WALLET $51.29, PROVEN
-LEADER +20.15% 84-91 175 CAREFUL +17.2%
-MATCHING THE LEADERBOARD, ALL CHECKS
-PASS, AND LOOK-13'S STRATEGY VIEW
-CROSS-CHECKS (ITS PER-SLIP TOTALS SUM
-TO THE LEADER'S 84-91 / 175). TWO MINOR
-NOTES CARRIED: THE SYSTEM STRIP STILL
-BRANDS LOOK-12, AND THE TODAY
-SCOREBOARD LISTS 8 SLIP-54 GAMES AS
-PENDING. WAVE 6 NOW RESTS ON ITEM 4
-ONLY, PARKED AT THE SLIP-55 LOCK
-STAMP): plain summary: the page and
-the board now agree everywhere the
-sweep measured — no silent drift like
-the proven-leader panel's was found
-anywhere else. Full record: section 8
-item 176.
+Last updated: 2026-12-07 (improvement loop —
+ITEM 179: ITEMS 177/178 PROVEN ON THE
+RENDERED PAGE AT THE 02:28 PUBLISH
+(STRIP LOOK-13, LEADER +20.15% 84-91
+175, RESULTS SLIP 54 / 39 / DESK 1-2
+$0.00, FRESH 175, WALLET $51.29,
+LOOK-13.1 PER-SLIP RETURN LIVE), AND
+THE SLIP-54 PENDING DEFECT NAMED AT
+ITS ROOT: STATUS.JSON CARRIES SLIP 54
+AS LOCKED WITH ALL 39 GAMES PENDING
+AND NO WINNER/SCORE, WHILE THE RESULTS
+CARD AND BOARD SHOW IT FULLY GRADED —
+THE EXPORTER'S SLIP CONTEXT NEVER
+PICKED UP THE GRADING; FIX SHAPE NAMED
+FOR THE NEXT BUILD): plain summary:
+the page and the board agree on every
+headline figure, but slip 54's own
+game list on the page still says
+PENDING on all 39 games because the
+exporter's slip record is ungraded —
+one root, named with its fix. Full
+record: section 8 item 179.
 Prior stamp: 2026-12-07 (owner-directed —
 ITEM 175: LOOK-13 "FOLLOW A STRATEGY"
 LANDED: EVERY STRATEGY ROW ON THE
@@ -18409,6 +18408,90 @@ Kind of act (section 5
      (its lock will light up the
      ungraded section this build
      state-marks and filters).
+
+179. 2026-12-07 (improvement loop —
+     ITEM 177/178 RENDERED-PAGE PROOF
+     LANDED, AND THE SLIP-54 PENDING
+     DEFECT IS NAMED AT ITS ROOT).
+     Plain summary: the live page at
+     the 02:28 publish proves items
+     177 and 178 in the render — the
+     strip reads LOOK-13, the proven
+     leader, results card, fresh count
+     and wallet all match the board —
+     but the same check proves slip 54's
+     games are still labelled PENDING
+     on the page because the exporter's
+     own slip-54 record never picked
+     up the grading: status.json carries
+     slip 54 as LOCKED with all 39 games
+     PENDING and no winner or final
+     score, while the results card and
+     proving board (the auto_grade path)
+     correctly show it fully graded.
+     RENDER CHECK (browser, 2026-12-07
+     02:57-02:59 Calgary, on the page
+     serving the 02:28:57 publish):
+     strip verbatim "LOOK-13 \u00b7 ELECTRIC
+     \u00b7 DEC 7" PASS; proven leader
+     INVERSE-VANGUARD +20.15%, 84-91,
+     175 priced, careful +17.2% PASS;
+     results card slip 54 / 39 graded /
+     desk 1-2 $0.00 PASS; fresh 175 of
+     1,000 PASS; wallet $51.29 PASS;
+     LOOK-13.1 present (per-slip return
+     on the strategy view — slip 54
+     \u2212$11.45 / \u22125.87%, slip 53 +$116.06 /
+     +58.03% — and the state filter
+     reading Finished 39 / Still to
+     play 0 on that view). DEFECT: in
+     "All of today's games" all 39
+     slip-54 games carry a PENDING chip,
+     including the 31 that show a final
+     score beside it; Today's scoreboard
+     shows 31 finished and 8 "still to
+     start" with no score — exactly the
+     8 games with no live-trail final
+     (S54-01/S54-05, no ESPN path, and
+     the six hockey games S54-26/30/35/
+     36/37/38, not trail-tracked), whose
+     finals exist only in the grading
+     record (the strategy view shows
+     them: Erzurum BB 2-2 Kocaelispor,
+     Pittsburgh 3-2 San Jose, Seattle
+     5-3 Buffalo). ROOT, from
+     status.json itself: slips[54].status
+     = "LOCKED", games_status games_ended
+     0 (games_live_final 31), and every
+     games_list row has status PENDING
+     with winner and final_score null —
+     the exporter's slip context graded
+     map is empty for slip 54, so the
+     graded record flows to the results
+     card and the board but not to the
+     slip's own game list or the Today
+     feed. This closes item 176's carried
+     "8 pending" note by superseding it:
+     the true shape is 39 PENDING labels
+     plus 8 unscored scoreboard rows, one
+     root. FIX SHAPE (next build, not
+     landed this run): wire the graded
+     record into the exporter's slip-54
+     context (the tracker/grade source
+     auto_grade used), so a graded slip
+     exports status GRADED, games_ended
+     39, and every row ENDED with its
+     winner and final score; bench on
+     slip 54 reproducing exactly those
+     values with no other slip changed.
+     Proving board unchanged: ledger 783
+     rows, fresh 175, no new graded
+     games, no harness re-run; FORWARD-1
+     stays killed, INVERSE-VANGUARD
+     still leads. Slip-55 intake remains
+     the standing blocker and Wave 6
+     item 4 stays PARKED at its lock
+     stamp.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
