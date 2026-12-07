@@ -4804,7 +4804,12 @@ function ckTicketsHTML(){
     pk.tier=(pk.agree>=3||(pk.agree>=2&&maxPriced>=40))?3:((pk.agree>=2||(maxPriced>=40&&(maxCareful||0)>10))?2:1);
   }
   picks.sort(function(a,b){ return (b.tier-a.tier)||(b.agree-a.agree)||String(a.tip_at||"").localeCompare(String(b.tip_at||"")); });
-  const sl=ckHeroSlip();
+  /* The tickets are the follow-along slip's own picks, so their
+     games join from THAT slip — not the hero's. When a newer slip
+     locks before the follow-along rolls over, the hero join found
+     no games at all and every result line on these tickets went
+     blank (the item-179 fix's live residue). */
+  const sl=slipByNumber(fa.slip)||ckHeroSlip();
   const gamesById={}; if(sl&&sl.games_list) for(const g of sl.games_list) gamesById[g.game_id]=g;
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=(fa.date===today);
@@ -4968,7 +4973,7 @@ function spotlightHTML(){
   }
   for(const c of cards){ c.best=Math.max.apply(null,c.backers.map(function(b){ return b.roi_pct; })); }
   cards.sort(function(a,b){ return (b.best-a.best)||String(a.tip_at||"").localeCompare(String(b.tip_at||"")); });
-  const sl=ckHeroSlip();
+  const sl=slipByNumber(fa.slip)||ckHeroSlip();
   const gamesById={}; if(sl&&sl.games_list) for(const g of sl.games_list) gamesById[g.game_id]=g;
   cards.forEach(function(c,i){ h+=spotCardHTML(c,i,gamesById); });
   return h;

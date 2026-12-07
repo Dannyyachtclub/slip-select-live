@@ -5,7 +5,19 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (urgent intake —
+Last updated: 2026-12-07 (defect fix —
+ITEM 182: ITEM 179'S ROOT FIXED —
+GRADED OUTCOMES NOW REACH THE SLIP
+GAME LISTS; THE DAY'S #1 PICK CARD
+SHOWS FINAL · LOST FROM THE GRADE):
+plain summary: every finished game
+on slips 49-54 now exports its
+winner, final score and result, the
+Kocaelispor #1 card reads "Final ·
+LOST · Erzurum BB 2 — 2 Kocaelispor",
+and no settled field moved.
+Full record: section 8 item 182.
+Prior stamp: 2026-12-07 (urgent intake —
 ITEM 181: SLIP 55 LOCKED, PUBLISHED AND
 ARMED — 19 GAMES (BASKETBALL 10, SOCCER
 5, HOCKEY 4), GRAND PICK MIAMI HEAT
@@ -18719,6 +18731,135 @@ Kind of act (section 5
      rolling-double's next evidence is
      these 19 games (fresh 175 -> 194
      at grading).
+
+182. 2026-12-07 (defect fix —
+     ITEM 179'S ROOT FIXED: GRADED
+     OUTCOMES NOW REACH THE SLIP GAME
+     LISTS, AND THE LEADERS' TICKETS
+     SHOW FINAL + WON/LOST FROM THE
+     GRADE). Plain summary: a finished
+     game on a graded slip now shows
+     its result everywhere the slip's
+     games are listed — the exporter's
+     slip games carry the winner, the
+     final score and the card pick's
+     outcome from the proving
+     validation record, so the day's
+     #1 pick card (Kocaelispor) reads
+     "Final · LOST · Erzurum BB 2 — 2
+     Kocaelispor" instead of nothing,
+     and all 39 of slip 54's games
+     carry a result on the Today
+     cards. THE JOIN (export_status.py):
+     new parse_validation_results
+     reads data_core/proving/
+     validation/results_slip<N>.json
+     — the same record the results
+     card grades from — joined by
+     game id. Its winner codes
+     (fav/dog/draw) are named from
+     the ledger's favourite_team /
+     dog_team for the game (fallback:
+     the lock file's own moneylines,
+     the shorter price the favourite)
+     and written in the tracker
+     convention ("Favourite (Team)" /
+     "Underdog (Team)" / "Draw"), so
+     pick_won settles them exactly as
+     it settles a tracker row; scores
+     are home-away, the tracker
+     orientation. Slip 49's record is
+     a bare winners-only map — its
+     games get a winner and no score,
+     as its record stands. The record
+     rides in ctx["record"], APART
+     from ctx["graded"]/ctx["scores"]
+     on purpose: the bankroll settles
+     off the tracker grade alone, so
+     no settled field can move —
+     proven by a full-export diff
+     against the pre-fix export
+     (settled -243.53 / 19-25 / 920.0,
+     unsettled 325, vault 461, kings
+     identical, the bankroll ledger
+     and history byte-identical; the
+     only changes are games_list rows
+     on slips 49-54, their
+     games_ended counts going 0 to
+     the full game count, and 15
+     display bet rows gaining a
+     result and final score).
+     Consumers filled: slips[].
+     games_list (status ENDED,
+     winner, final_score, outcome,
+     plus the additive graded_score
+     split — home/away names and
+     points — that the page's Final
+     lines read) and the bet rows
+     behind the top-3/choices joins
+     (result + final score take the
+     record as their third source,
+     after slip-level results and the
+     tracker grade). Before: 175 of
+     175 games on slips 49-54
+     exported PENDING with winner and
+     score null. After: 0. RENDERING
+     (index.html): the leaders'
+     ticket gains a graded Final line
+     (ckGradedBadge + gradedScoreLine)
+     that settles the ticket's own
+     pick against the graded score
+     with pick_won discipline — a
+     level score at full time is LOST
+     for a team pick and WON for a
+     draw pick — used only where the
+     live overlay never saw the game;
+     the overlay still wins where it
+     speaks (Cambuur's Final is the
+     overlay's, unchanged). Second
+     rendering fix, found at live
+     verification: the leaders'
+     tickets and the specialist cards
+     joined their games from the HERO
+     slip; once slip 55 locked (hero
+     55) while the follow-along still
+     named slip 54, that join found
+     no games and EVERY result line
+     on those tickets blanked — they
+     now join from the follow-along
+     slip itself, falling back to the
+     hero. VERIFIED: jsdom harness
+     16/16 — feed-level counts (slips
+     49-54 all ENDED, games_ended =
+     games_total on each), gate
+     identity, the #1 card's Final ·
+     LOST with the 2-2 line, all 39
+     Today game cards carrying a
+     result, the pre-fix feed
+     reproducing the defect, and slip
+     55's ungraded cards borrowing
+     nothing; the live-feed join check
+     passes with hero 55 / follow-
+     along 54; node --check clean on
+     all 5 inline scripts; jargon
+     scan clean. LANDING: the exporter
+     half rode into slip-live inside
+     item 180's commit 7cfb9e1 (a
+     shared-working-tree sweep — that
+     build committed the whole tree)
+     and into the live feed inside
+     item 181's publish c142115 (the
+     live status.json is verified
+     carrying graded_score on S54-01);
+     this item's own commit carries
+     the rendering half and this
+     record. Slip 54 still exports
+     status LOCKED — its tracker was
+     never stamped GRADED; the
+     display now matches the grade
+     regardless, and stamping the
+     tracker is a separate record
+     decision, not taken here.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
