@@ -5,7 +5,57 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (improvement loop run 134 —
+Last updated: 2026-12-07 (wave loop —
+ITEM 164: WAVE 3 ITEM 3 LANDED — THE RESULTS
+CARD IS NOW WRITTEN BEFORE THE HARNESS THAT
+EMBEDS IT (AUTO_GRADE CHAIN REORDERED; BENCH
+REPRODUCED THE OLD-ORDER LAG, BOARD 53 / CARD
+54; PATCHED REPRODUCTION PASSES WITH BOARD
+SAME); WAVE 3 IS COMPLETE; WAVE 4 AUTHORED
+AND ITS FIRST TRANCHE DISPATCHED — THE LIVE
+PAGE STILL SERVES THE 00:28 PUBLISH AT CHECK
+TIME, SO WAVE 4 ITEM 1 STAYS OPEN ON A NAMED
+PUBLISH LAG):
+plain summary: the grading chain in
+backtest/data_core/auto_grade.py now runs the
+nightly results card BEFORE proving harness
+--canonical (board_extras embeds the card
+during the harness run; card-last left the
+board carrying the previous slip's card and
+made reproductions read board CHANGED). Bench
+on the grading-night condition reproduced the
+defect on the old order; patched run 1
+corrected the board once (embedded card
+53 -> 54); patched run 2 PASS — idempotence
+ledger SAME / board SAME, registry unchanged,
+self-check stage ok, self_check.json PASS
+7/7 at 00:40:57-06:00. Exporter re-run
+00:43:54-06:00: status.json self_check
+ok:true (published_board true), board card
+slip 54, fresh 175; bridge committed it as
+8c81554. Wave 3 is COMPLETE (items 1-4 all
+landed; phone-width render element carried).
+Wave 4 authored (hidden_files/WAVE_04.md,
+"Hold the graded record, ready the next
+slip" — STABILITY primary, ACCURACY
+secondary) and Tranche 1 (item 1, live render
+verification) dispatched in the same pass:
+the browser check at 12:45 AM found the live
+page still on the 00:28 publish — results
+card still slip 53, the paused banner still
+showing from the old self-check, proven-
+leader panel still on 136 figures while the
+leaderboard already shows +20.15% on 175 —
+a publish lag (Pages behind the 8c81554
+commit), named on Wave 4 item 1, which stays
+OPEN for re-check on the next publish;
+phone-width again NOT TESTED (the browser
+cannot narrow below 1536px). NOTE: another
+lane's uncommitted export_status.py /
+index.html changes were present in slip-live
+during this run — not touched, not committed
+by this run. Full record: section 8 item 164.
+Prior stamp: 2026-12-07 (improvement loop run 134 —
 ITEM 163: SLIP 54 GRADED (FRESH 136 -> 175) AND
 FORWARD-1 IS KILLED ON THE POOLED KILL RULE —
 78-97, -93.85m, -2.15% ON 175 PRICED; THE HOCKEY
@@ -17088,6 +17138,57 @@ Kind of act (section 5
      proving loop's fuel (fresh evidence now
      judges the surviving board); the wave loop
      resumes at Wave 3 item 3 under its charter.
+164. 2026-12-07 (wave loop — WAVE 3 ITEM 3
+     LANDED (RESULTS-CARD SEQUENCING); WAVE 3
+     COMPLETE; WAVE 4 AUTHORED, TRANCHE 1
+     DISPATCHED, LIVE PAGE ON A PUBLISH LAG).
+     Plain summary: see the header stamp. HALT
+     RE-JUDGED FIRST: item 163's grading record
+     meets both resolution conditions set in
+     the 11:28 PM wave check (grading record
+     landed naming the burials and the totals
+     no-input position; self-check PASS 7/7) —
+     the item-146 halt and the burial halt are
+     resolved on the record, no halt stands
+     (no NEW king bust; Legacy + Regime alive).
+     BUILD: auto_grade.py — the nightly results
+     card stage moved from last to immediately
+     before proving harness --canonical, chain
+     docstring updated; proving_harness.py
+     itself unchanged (board_extras embeds
+     results_card.json during the harness run,
+     which is why the order decides the card).
+     Bench: hidden_files/
+     results_card_sequencing_bench_2026-12-07.py
+     set the grading-night condition (card file
+     = the board's embedded slip-53 card) and
+     ran the old order — harness embedded slip
+     53, card stage wrote slip 54: DEFECT
+     REPRODUCED (board lags card by one run);
+     bench restored both files. Patched
+     verification, same stale start: run 1 all
+     16 stages ok, board corrected once to the
+     slip-54 card (the one legitimate change);
+     run 2 PASS, idempotence ledger SAME /
+     board SAME / registry unchanged — the
+     item's measure is met. SITE: exporter
+     re-run put the slip-54 card and the PASS
+     self-check into status.json (00:43:54
+     -06:00); bridge commit 8c81554. WAVE 4
+     (WAVE_04.md): item 1 render verification
+     (dispatched this pass — result above: live
+     page lagging on the 00:28 publish, item
+     stays open, re-check owed on the next
+     publish; phone-width not tested), item 2
+     done-aware backstop judge (the item-162
+     shape), item 3 slip-55 lock-path bench
+     (item-145 wrapper exercised end-to-end),
+     item 4 challenger succession
+     pre-registration before slip 55 locks.
+     NEXT: wave loop Tranches 2-4 in order
+     (item 4 jumps the queue if slip-55
+     assembly starts first); slip-55 intake
+     remains the proving loop's fuel.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
