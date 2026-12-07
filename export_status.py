@@ -27,9 +27,30 @@ except Exception:  # pragma: no cover — fall back to Edmonton time (UTC-6; Alb
     EDMONTON = timezone(timedelta(hours=-6))
 
 BACKTEST = os.path.expanduser("~/workspace/backtest")
-BACKSTOP_STATUS = os.path.expanduser(
-    "~/workspace/goals/torn-bet-selector/hidden_files/"
-    "arm_backstop_slip54_status.json")
+
+
+def _newest_backstop_status():
+    """The capture-arm backstop's status file for the NEWEST
+    slip that has one (2026-12-07 fix: this was pinned to slip
+    54's file, so the health strip kept naming the retired
+    slip-54 backstop after slip 55's took over). Display only —
+    the newest slip's file wins; the slip-54 path remains the
+    fallback if the folder holds none."""
+    import glob as _glob
+    folder = os.path.expanduser(
+        "~/workspace/goals/torn-bet-selector/hidden_files")
+    best = None
+    for path in _glob.glob(os.path.join(
+            folder, "arm_backstop_slip*_status.json")):
+        m = re.search(r"arm_backstop_slip(\d+)_status\.json$", path)
+        if m and (best is None or int(m.group(1)) > best[0]):
+            best = (int(m.group(1)), path)
+    if best is not None:
+        return best[1]
+    return os.path.join(folder, "arm_backstop_slip54_status.json")
+
+
+BACKSTOP_STATUS = _newest_backstop_status()
 OUT_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 NEXT_VAULT_OPENING = "2026-12-01"
 
@@ -2945,7 +2966,17 @@ def parse_strategy_history(proving):
             cands = {}
             for cid, entry in (sd.get("candidates") or {}).items():
                 picks = []
-                for p in (entry or {}).get("picks") or []:
+                # EVERY pick the strategy fires on this slip
+                # (all_picks, written by the lock-time pass since
+                # 2026-12-07): the strategy view leads with the
+                # full day so the owner can follow a strategy
+                # 100%. The top-3 "picks" list is the
+                # follow-along panel's, not this section's; it
+                # remains the fallback for older pass files.
+                full = (entry or {}).get("all_picks")
+                if not full:
+                    full = (entry or {}).get("picks") or []
+                for p in full:
                     picks.append({"game_id": p.get("game_id"),
                                   "label": p.get("label"),
                                   "price": p.get("price")})
@@ -3374,10 +3405,13 @@ def parse_system_health(proving, out_path):
     except (OSError, ValueError, KeyError):
         pass
     # Capture-arm backstop (Wave 1 item 1, slip 53; Wave 3 item 2
-    # repointed it at slip 54): the watcher writes its status every
-    # 5-minute cycle; a missing or unparseable file simply leaves
-    # the key out (old behaviour). A DONE arm (its work complete)
-    # counts as healthy, never as stale.
+    # repointed it at slip 54; 2026-12-07: BACKSTOP_STATUS now
+    # resolves to the NEWEST slip's status file, so this strip
+    # follows the live backstop instead of naming a retired one):
+    # the watcher writes its status every 5-minute cycle; a
+    # missing or unparseable file simply leaves the key out (old
+    # behaviour). A DONE arm (its work complete) counts as
+    # healthy, never as stale.
     try:
         with open(BACKSTOP_STATUS, encoding="utf-8") as fh:
             bs = json.load(fh)
