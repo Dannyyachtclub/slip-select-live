@@ -1268,6 +1268,57 @@ def parse_json_chosen_bets(number):
     return bets
 
 
+def parse_json_chosen_set(number):
+    """The slip's FULL chosen set for the site's "Your bets to place"
+    panel (LOOK-12, 2026-12-07): every entry of the lock files'
+    chosen_bets lists, in lock order — not just the named-gap layer
+    parse_json_chosen_bets extracts for the frozen ledger. Until now
+    the graduate-first constituents of the chosen three were never
+    exported as a set, so the page could only show the grand pick and
+    the owner could not see the full list of bets to place. Kinds
+    ride along untouched (graduate_first / grand_pick / named_gap /
+    confidence ...). Also returns the stamped chosen_shortfall text
+    when a lock carries one (rule 22: a short slip shows its reason,
+    never a padded pick). De-duplicated by (game, team) so the slip
+    file and its bet-layer twin — which repeat the same list —
+    count once."""
+    bets, seen = [], set()
+    shortfall = None
+    for rel in SLIP_JSONS.get(number, []):
+        try:
+            with open(os.path.join(BACKTEST, "data_core", rel),
+                      encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        layer = data.get("bet_layer")
+        if not isinstance(layer, dict):
+            layer = data
+        for b in layer.get("chosen_bets") or []:
+            if not isinstance(b, dict) or not b.get("team") \
+                    or not b.get("game_id"):
+                continue
+            key = (b["game_id"], b["team"])
+            if key in seen:
+                continue
+            seen.add(key)
+            bets.append({"game_id": b["game_id"], "pick": b["team"],
+                         "price": b.get("price"),
+                         "kind": b.get("kind")})
+        if shortfall is None:
+            sf = layer.get("chosen_shortfall")
+            if isinstance(sf, str) and sf.strip():
+                shortfall = sf.strip()
+            elif isinstance(sf, dict):
+                for key in ("reason", "note", "text"):
+                    if isinstance(sf.get(key), str) and sf[key].strip():
+                        shortfall = sf[key].strip()
+                        break
+    return bets, shortfall
+
+
 _RECORDED_CHOSEN_RE = re.compile(
     r"^- CHOSEN BET: (.+?) @ ([\d.]+) \((S\d+-\d+)\) — (\d+)m, "
     r"(?:WON|LOST), [+\-−][\d.]+m\s*$", re.M)
@@ -2248,7 +2299,10 @@ def build_hero(slips, contexts, bust_courts=None):
     grand_pick joined to its games_list row for the fixture name), and
     court_agrees from the frozen per-game king picks in the slip context
     detail — a game where >= 4 kings took the same side (the threshold
-    the site's own empty-state copy states). The hero slip is the
+    the site's own empty-state copy states), and chosen_bets /
+    chosen_shortfall from the slip's own lock files
+    (parse_json_chosen_set) for the "Your bets to place" panel. The
+    hero slip is the
     newest slip WITH a grand pick on record; returns None only when no
     slip carries one, so a source-less run emits no hero rather than a
     fabricated one, and an unlocked placeholder slip can never shadow
@@ -2321,10 +2375,13 @@ def build_hero(slips, contexts, bust_courts=None):
                     "game": games_by_id.get(gid, {}).get("game"),
                     "side": side, "price": ks[0].get("price"),
                     "agree": len(ks), "of": len(kings)})
+    chosen_set, chosen_shortfall = parse_json_chosen_set(slip["number"])
     return {"slip": slip["number"], "date": slip.get("date"),
             "status": slip.get("status"), "grand_pick": gp,
             "court_agrees": agrees, "best_king": None,
-            "stake_usd": HERO_STAKE_USD}
+            "stake_usd": HERO_STAKE_USD,
+            "chosen_bets": chosen_set,
+            "chosen_shortfall": chosen_shortfall}
 
 
 # --------------------------------------------------------------------------

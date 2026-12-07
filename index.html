@@ -101,7 +101,24 @@
      chart and a live feed from the desk's own event stream,
      and rows and game cards expand on tap. Decorative art is
      inline SVG/CSS only — the file stays self-contained.
-     Same data, same numbers, new face. Build stamp: LOOK-11. -->
+     Same data, same numbers, new face. Build stamp: LOOK-11.
+     LOOK-12 "YOUR BETS FIRST" (2026-12-07): the owner still
+     could not tell at a glance which bets are THE bets to
+     place — Home opened with the leaders' recommendations and
+     the desk's own chosen bets sat far down the page (and only
+     the grand pick was shown: the chosen set was never exported
+     whole). So Home now opens with a "YOUR BETS TO PLACE" panel:
+     only the desk's chosen bets for the newest slip, one big
+     numbered card each — team, match, date, kickoff, price, one
+     plain instruction ("Back Valencia to win") and a status chip
+     (TO BET / WINNING / LOSING / LEVEL / WON +$X / LOST on the
+     flat $5 model). Under it, one line: these are the only
+     official desk bets; every other list is watch-only — and the
+     proven-leader panel, the specialist spotlight and the
+     follow-along strip now carry a WATCH ONLY tag to match. The
+     exporter now carries the hero slip's full chosen set from
+     its lock files (hero.chosen_bets). Same LOOK-11 theme.
+     Build stamp: LOOK-12. -->
 <style>
 /* ================= LOOK-11 "MAKEOVER" (2026-12-06) =================
    Ground-up presentation: compact 14px type, slim chrome, phone-first
@@ -297,6 +314,26 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .bc-line{stroke-dashoffset:0}.gticker-track{animation:none}
 }
+/* ================= LOOK-12 "YOUR BETS FIRST" (2026-12-07) =================
+   The panel that opens Home: ONLY the desk's chosen bets for the
+   newest slip, one big numbered card each, so the bets to place
+   can never be confused with the watch-only lists below it. Gold
+   edge (the chosen-bet colour everywhere on this page), the team
+   in the largest type on the card, the price big, one plain
+   instruction line, and a status chip in the standing-badge
+   colours. Compact like everything in LOOK-11. */
+.yb-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.yb-card{position:relative;background:linear-gradient(150deg,rgba(255,211,77,.12),rgba(255,211,77,.02) 58%),var(--card2);border:1px solid rgba(255,211,77,.55);border-radius:12px;padding:11px 12px;overflow:hidden;animation:l11fade .5s ease both}
+.yb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.yb-num{display:inline-flex;padding:3px 8px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));color:#231a02;font-size:.72rem;font-weight:900;letter-spacing:.08em}
+.yb-team{font-size:1.5rem;font-weight:950;line-height:1.15;margin-top:7px;overflow-wrap:anywhere}
+.yb-match{font-size:.95rem;font-weight:700;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.yb-meta{font-size:.78rem;color:var(--mut);margin-top:2px}
+.yb-price{font-size:1.3rem;font-weight:950;color:var(--gold-hi);margin-top:5px}
+.yb-instr{font-size:1rem;font-weight:800;margin-top:2px}
+.standbadge.tobet{color:var(--mut)}
+.yb-note{color:var(--mut);font-size:.84rem;line-height:1.4;margin:8px 0 4px}
+.watchtag{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.07em;border:1px solid var(--line);color:var(--mut);vertical-align:middle;margin-left:7px;white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -308,7 +345,7 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">SLIP <em>SELECT</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-11</span>
+  <span class="buildstamp">LOOK-12</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -321,7 +358,7 @@ footer{color:var(--dim);font-size:.76rem;line-height:1.45;text-align:center;padd
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-11 · Makeover · Dec 6</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-12 · Your bets first · Dec 7</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -1284,6 +1321,96 @@ function betTicketHTML(b,slip,i){
     +'<div class="bbt-stub"><span>Starts <b>'+(tip?esc(ccTime(tip))+' Calgary':'—')+'</b></span>'
     +'<span class="bbt-bet">Bet <b>'+stakeTxt+'</b> to win <b class="win">'+(ret!=null?usd(ret):"—")+'</b></span></div></article>';
 }
+/* ---------- LOOK-12: YOUR BETS TO PLACE — the desk's chosen bets,
+   first on Home, impossible to miss ----------
+   Data: hero.chosen_bets (the newest slip's full chosen set from
+   its lock files, exported by parse_json_chosen_set) joined to
+   the slip's game records by game_id for the match, kickoff and
+   live/final score — the same join betTicketHTML makes. The
+   standing is worked out from the pick against the game's own
+   live score with the ckStandBadge discipline: the pick must name
+   the home team, the away team or the draw exactly, otherwise no
+   standing is shown — a standing is never guessed. Where the
+   grading run's results card covers this slip, its settled W/L
+   per pick outranks the overlay (some games never get an overlay
+   score). Final chips settle on the flat $5 model: a win pays
+   $5 x (price - 1) profit. A slip with fewer than three chosen
+   bets shows only
+   those, with its stamped shortfall reason — never a padded pick. */
+function ybPriceTxt(p){
+  if(typeof p!=="number") return "—";
+  return Number.isInteger(p)?p.toFixed(1):String(p);
+}
+function yourBetCardHTML(b,g,i,graded){
+  const det=(g&&g.detail)||{};
+  const match=g?(g.game||((det.away&&det.home)?(det.away+" @ "+det.home):"")):"";
+  const tip=(g&&g.tip_at)||null;
+  const instr=(b.pick==="Draw")?("Back the draw"):("Back "+b.pick+" to win");
+  const wonChip=function(){
+    const profit=Math.round(5*((typeof b.price==="number"?b.price:1)-1)*100)/100;
+    return '<span class="standbadge win">WON +'+esc(usd(profit))+'</span>';
+  };
+  let chip='<span class="standbadge tobet">TO BET</span>';
+  if(graded==="W"){ chip=wonChip(); }
+  else if(graded==="L"){ chip='<span class="standbadge lose">LOST</span>'; }
+  else if(g&&g.live&&typeof g.live.home_score==="number"&&(g.live.state==="in"||g.live.state==="final")){
+    const hs=g.live.home_score, as=g.live.away_score, fin=g.live.state==="final";
+    let st=null;
+    if(b.pick==="Draw"){ st=(hs===as)?"winning":"losing"; }
+    else if(det.home&&b.pick===det.home){ st=hs>as?"winning":(hs<as?"losing":"level"); }
+    else if(det.away&&b.pick===det.away){ st=as>hs?"winning":(as<hs?"losing":"level"); }
+    if(st){
+      if(fin){
+        if(st==="winning"){
+          chip=wonChip();
+        }else{
+          chip='<span class="standbadge lose">LOST</span>';
+        }
+      }else{
+        chip='<span class="standbadge '+(st==="winning"?"win":(st==="losing"?"lose":"level"))+'">'+st.toUpperCase()+'</span>';
+      }
+    }
+  }
+  const hro=S.hero||{};
+  return '<article class="yb-card" style="animation-delay:'+(i*80)+'ms">'
+    +'<div class="yb-top"><span class="yb-num">BET '+(i+1)+'</span>'+chip+'</div>'
+    +'<div class="yb-team">'+esc(b.pick)+'</div>'
+    +(match?'<div class="yb-match">'+esc(match)+'</div>':"")
+    +'<div class="yb-meta">'
+    +(hro.date?('<span class="slip-date">'+esc(fmtSlipDate(hro.date))+'</span>'):"")
+    +(tip?(' · kicks off <b>'+esc(ccTime(tip))+'</b> Calgary'):"")
+    +'</div>'
+    +'<div class="yb-price">@ '+esc(ybPriceTxt(b.price))+'</div>'
+    +'<div class="yb-instr">'+esc(instr)+'</div>'
+    +'</article>';
+}
+function yourBetsHTML(){
+  const hro=S.hero||null;
+  if(!hro||!hro.chosen_bets||!hro.chosen_bets.length) return "";
+  const slip=slipByNumber(hro.slip);
+  const byId={};
+  for(const g of ((slip&&slip.games_list)||[])) byId[g.game_id]=g;
+  /* The grading run's own results card settles the desk's chosen
+     bets (W/L per pick). It outranks the live overlay — some games
+     never get an overlay score — but ONLY when the card is this
+     slip's own: the card can lag one slip behind, and an old card
+     must never settle a new slip. Matched on pick and price. */
+  const rc=(S.proving&&S.proving.results_card)||null;
+  const graded={};
+  if(rc&&rc.slip===hro.slip&&rc.desk_chosen&&rc.desk_chosen.picks){
+    for(const p of rc.desk_chosen.picks){
+      if(p&&(p.result==="W"||p.result==="L")) graded[p.pick+"|"+p.price]=p.result;
+    }
+  }
+  let h='<h2 class="sec">YOUR BETS TO PLACE</h2>'
+    +'<p class="sec-sub">The desk\u2019s chosen bets on Slip #'+num(hro.slip)+' — the only bets the desk is making on this slip. Flat $5 on each, in this order.</p>'
+    +'<div class="yb-list">';
+  hro.chosen_bets.forEach(function(b,i){ h+=yourBetCardHTML(b,byId[b.game_id]||null,i,graded[b.pick+"|"+b.price]||null); });
+  h+='</div>';
+  if(hro.chosen_shortfall) h+='<p class="sec-sub" style="margin-top:6px">'+esc(hro.chosen_shortfall)+'</p>';
+  h+='<p class="yb-note">These are the only official desk bets. Every other list on this page is watch-only.</p>';
+  return h;
+}
 /* ================= LOOK-7 (2026-12-03): leaders first =================
    The user ordered this look on a voice call: the leaderboard
    must be easy to follow, the best strategies must visibly lead,
@@ -1703,7 +1830,7 @@ function followAlongHTML(forSlip){
   const fa=S.follow_along||null;
   if(!fa||!fa.strategies||!fa.strategies.length) return "";
   if(forSlip&&fa.slip!==forSlip.number) return "";
-  let h='<h2 class="sec">Follow the winners — their own picks, for fun</h2>'
+  let h='<h2 class="sec">Follow the winners — their own picks, for fun<span class="watchtag">WATCH ONLY</span></h2>'
     +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
   for(const st of fa.strategies){
     h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(plainName(st.id))+'</b>'
@@ -4086,7 +4213,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-11 · Makeover · Dec 6</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-12 · Your bets first · Dec 7</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -4238,7 +4365,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-11 \u00b7 ELECTRIC \u00b7 DEC 6</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-12 \u00b7 ELECTRIC \u00b7 DEC 7</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -4405,7 +4532,7 @@ function provenLeaderHTML(){
   const PL=S.proven_leader||null;
   if(!PL||!PL.leader||!PL.picks||!PL.picks.length) return "";
   const L=PL.leader;
-  let h='<h2 class="sec">Proven leader — the best record with real volume behind it</h2>';
+  let h='<h2 class="sec">Proven leader — the best record with real volume behind it<span class="watchtag">WATCH ONLY</span></h2>';
   h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
   for(const p of PL.picks){
     h+='<article class="spot-card">'
@@ -4445,7 +4572,7 @@ function spotlightHTML(){
   }
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=(fa.date===today);
-  let h='<h2 class="sec">Big-profit specialists — small samples, your call</h2>';
+  let h='<h2 class="sec">Big-profit specialists — small samples, your call<span class="watchtag">WATCH ONLY</span></h2>';
   h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' · today. '):('The next card isn\u2019t locked yet, so these are from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+'. '))
     +'These are the picks of strategies with the biggest profit percentages on the slip but only a handful of bets behind them. They are lifted out here so you can spot them at a glance and take the chance yourself if you want it — the desk does not stamp them as chosen bets, and every card says plainly how few bets stand behind the number.</p>';
   const cards=order.map(function(k){ return merged[k]; });
@@ -4551,7 +4678,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
@@ -4563,7 +4690,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
