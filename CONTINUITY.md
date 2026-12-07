@@ -5,7 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (wave loop —
+Last updated: 2026-12-07 (improvement loop
+run 135 — ITEM 167: CHALLENGER SUCCESSION
+PRE-REGISTERED BEFORE SLIP 55 LOCKS (WAVE 4
+ITEM 4): the pooled challenger at slip-55
+grading is mechanical under the harness's own
+rules — pooled-judged only, >=100 priced,
+ROI > 0, highest ROI; per-sport leaders such
+as INVERSE-VANGUARD (+20.15% on 175) can never
+be promoted into the pooled seat; if none
+qualifies the record says so and the rolling-
+double stays without a vehicle):
+plain summary: filed while no slip-55 file
+exists, so the filing is timely; at filing the
+board (fresh 175) has no pooled challenger and
+the closest pooled candidates cannot reach
+100 priced on a normal slip — 'none stands' is
+the expected honest outcome, named in advance.
+Full record: section 8 item 167.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 164: WAVE 3 ITEM 3 LANDED — THE RESULTS
 CARD IS NOW WRITTEN BEFORE THE HARNESS THAT
 EMBEDS IT (AUTO_GRADE CHAIN REORDERED; BENCH
@@ -17366,6 +17384,93 @@ Kind of act (section 5
      the queue if slip-55 assembly starts
      first); slip-55 intake remains the
      proving loop's fuel.
+167. 2026-12-07 (improvement loop run 135 —
+     WAVE 4 ITEM 4 LANDED: CHALLENGER
+     SUCCESSION PRE-REGISTERED BEFORE SLIP 55
+     LOCKS). Plain summary: the rule that will
+     name the board's next pooled challenger at
+     slip-55 grading is now written down in
+     advance, so the verdict will be mechanical
+     and no strong per-sport number can be
+     promoted into the pooled seat after the
+     fact. STATE AT FILING: no slip-55 file
+     exists (assembly has not started, no lock
+     stamp) — the pre-registration is timely
+     under Wave 4 item 4's own measure. Board
+     at filing (proving_board.json generated
+     2026-12-07T00:42:39-06:00, fresh 175,
+     ledger 783 rows, sha256 232e8ec0...):
+     pooled challenger = null;
+     challengers_by_sport all null; FORWARD-1
+     KILLED pooled (175 priced, 78-97, -93.85m,
+     -2.15%, item 163). THE RULE (exactly the
+     harness's apply_status_rules, restated
+     before the event, not a new rule):
+     (1) JUDGING BASIS IS AS REGISTERED —
+     a candidate is pooled-judged iff its
+     frozen spec kind is in the harness's
+     POOLED_JUDGED_KINDS (price-only class);
+     every other candidate is per-sport-judged.
+     No candidate changes class at grading.
+     (2) KILL LINE UNCHANGED — pooled: priced
+     >= 60 and ROI < 0 kills the candidate
+     (family closed, record frozen). Per-sport:
+     the same line inside a sport slice kills
+     that slice only. (3) POOLED CHALLENGER —
+     at slip-55 grading (the first harness
+     --canonical run after slip 55 is graded
+     two-source and intaken), the pooled
+     challenger is the ONE active pooled-judged
+     candidate with pooled priced >= 100 and
+     pooled ROI > 0 and the highest pooled ROI
+     (harness tie-break, in order: ROI, then
+     priced, then winrate). Exactly one, or
+     none. (4) NO CROSS-CLASS PROMOTION —
+     per-sport records NEVER enter the pooled
+     seat: INVERSE-VANGUARD (+20.15% on 175,
+     per-sport-judged, all three sport slices
+     active and positive) is a per-sport leader
+     on the board, not a pooled challenger, and
+     its pooled-looking headline changes nothing;
+     likewise SHARP-FADE-3 (+52.28% on 65) and
+     every per-sport slice. Per-sport challengers
+     are named only inside challengers_by_sport,
+     each needing >= 100 priced IN THAT SPORT
+     with ROI > 0 (at filing no sport slice of
+     any candidate reaches 100 priced — the
+     largest is 75 — so a per-sport challenger
+     at slip-55 grading is possible only if a
+     slice crosses 100 there). (5) IF NONE
+     STANDS, SAY SO — if no pooled candidate
+     meets (3), the grading record states
+     'no pooled challenger stands' and the
+     rolling-double stays WITHOUT a vehicle:
+     its baseline (+6.66% on 96) and second-
+     double target (+13.32%) remain history on
+     record, not a live claim, and no successor
+     is invented from fitted, per-sport, or
+     sub-100 numbers. At filing the closest
+     active pooled candidates are LONGSHOT-
+     FADE-4 (59 priced, -4.82% — one priced
+     game from its own kill line, ROI negative,
+     so it cannot succeed unless slip 55 both
+     lifts it over 100 priced AND turns its ROI
+     positive), BEAT-THE-CLOSE (46 priced,
+     +5.56%) and STAKE-KELLY25 (23 priced,
+     +28.50%) — arithmetic on a normal ~39-game
+     slip makes 'none stands' the expected
+     honest outcome, named in advance so it
+     cannot read as a surprise or a failure to
+     look. (6) CITATION — slip-55 grading's
+     succession verdict must cite this item and
+     report, beside the pooled verdict, the
+     per-sport challengers_by_sport exactly as
+     the harness writes them. MEASURE (Wave 4
+     item 4): this filing precedes any slip-55
+     lock — MET. NEXT: Wave 4 Tranche 3
+     (slip-55 lock-path bench, item 3), then
+     slip-55 intake; slip-55 grading applies
+     this rule mechanically.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
