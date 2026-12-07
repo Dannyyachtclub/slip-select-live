@@ -6,6 +6,21 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 198: THE FIFTH REBOOT (19:48:41Z)
+IS HEALED BY THE BACKSTOP ALONE IN
+4M51S, ALL THREE ARMS PROVEN FROM
+THEIR OWN FILES, THE 20:00Z GAMES'
+T5 PRICES LAND POST-RESTART BEFORE
+THEIR TIPS, AND S55-01'S FINAL
+(VENEZIA 2-1 SASSUOLO, FT 19:46:05Z)
+IS BANKED INTO TONIGHT'S GRADING
+PREP; TRAIL GAP 296s WITH NO TIP,
+CLOSING OR HALF-TIME INSIDE IT):
+plain summary: the day's fifth reboot
+cost nothing and the first slip-55
+final is on file for grading. Full
+record: section 8 item 198.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 197: ITEM 196'S HALF-TIME STAMP
 PASSES AND A FOURTH REBOOT (18:03:45Z)
 IS HEALED BY THE BACKSTOP ALONE IN
@@ -20200,6 +20215,62 @@ Kind of act (section 5
      goal hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 197).
+
+198. 2026-12-07 (improvement loop —
+     ITEM 198: THE FIFTH REBOOT
+     (19:48:41Z) IS HEALED BY THE
+     BACKSTOP ALONE IN 4M51S AND
+     S55-01'S FINAL IS BANKED).
+     Plain summary: the day's fifth
+     reboot cost nothing — all three
+     arms were restarted by the
+     backstop itself and proven from
+     their own files, the post-restart
+     t5 prices for the 20:00Z games
+     landed before their tips, and
+     Venezia 2-1 Sassuolo is banked
+     into tonight's grading prep.
+     Detail: no new graded games
+     (ledger 783 data rows, zero S55
+     rows, fresh 175 — board current,
+     harness not re-run, none due;
+     slip 55 in play). Backstop cycle
+     19:53:32Z judged clv / inwindow /
+     live_trail stale-boot and
+     restarted each detached — no
+     overseer hand. Post-restart
+     proof: trail resumed 19:53:32Z
+     (S55-03 at 5', 0-0; 2,712 rows
+     over exactly the 15 eligible
+     games); in-window lineup exit 0
+     19:53:39Z (S55-03/04/05/06
+     lineups captured), halftime exit
+     0 19:53:47Z with correct
+     refusals; CLV watcher exit 0
+     19:54:24Z (14 captured, S55-04
+     NOT_CAPTURED — the standing
+     route-exhausted absence, item
+     195). Trail gap 296s (19:48:36Z
+     -> 19:53:32Z): no tip, closing
+     or half-time inside it — S55-03
+     closing (19:29:55Z, 1.6667/4.7)
+     and t5 (19:36:40Z, 1.6897/4.7)
+     pre-gap; S55-04/S55-05 t5 priced
+     post-restart 19:54:58Z (Sevilla
+     1.4545/7.0, Hibernian 5.25/
+     1.5714) before their 20:00Z
+     tips — no grading input lost.
+     S55-01 final: Venezia 2-1
+     Sassuolo, trail FT 19:46:05Z,
+     banked trail-recorded in
+     slip55_results_prep.json (second
+     source owed at grading); done
+     1/15. Event C and item 192's
+     pre-registered verdicts stand,
+     riding on tonight's grading.
+     Full record: goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop entry (item 198).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
