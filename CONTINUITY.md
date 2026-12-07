@@ -5,7 +5,32 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 130 —
+Last updated: 2026-12-06 (improvement loop run 131 —
+ITEM 160: TWO MORE SLIP-54 FINALS BANKED INTO
+TONIGHT'S GRADING PREP (32 FINALS NOW ON FILE);
+CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
+plain summary: no new graded games (ledger
+byte-identical, 744 rows, bfd0a727...; fresh stays
+136; slip 54 in play, last game S54-39 in the 2nd
+quarter), so the proving board was not re-run.
+Two new trail finals since run 130: S54-33
+Minnesota Timberwolves 105-104 LA Clippers (fav)
+and S54-34 Oklahoma City Thunder 113-117 Los
+Angeles Lakers (fav; favourite was away) are
+banked into hidden_files/slip54_results_prep.json
+as trail-recorded (32 finals now on file: 3
+two-source banked + 29 trail-recorded; second
+source still owed at grading for the 29), 7
+pending — S54-39 in play, and the six hockey
+games (S54-26/30/35/36/37/38) are not trail-tracked
+and come from the NHL route at grading. Backstop
+02:53:29Z: all three arms ok, proc_alive true, 0
+restarts; live trail 7,906 rows and writing.
+Self-check PASS (ok:true, 20:58 Calgary). Site
+fresh 20:43 Calgary, hero slip 54, proven_leader
+present. The item-146 halt stands unchanged.
+Full record: section 8 item 160.
+Prior stamp: 2026-12-06 (improvement loop run 130 —
 ITEM 159: TWO MORE SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (30 FINALS NOW ON FILE);
 CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
@@ -16647,6 +16672,57 @@ Kind of act (section 5
      is still tonight's grading record. NEXT:
      slip-54 grading tonight after the 02:00Z last
      tip (136 -> 175): complete the remaining 9
+     games two-source, intake --append, proving
+     harness, items 144/145's pre-registrations
+     (FORWARD-1 hockey / ex-hockey read;
+     draw-consensus-4 kill-line judgment; totals
+     absence named as no-input in the grading
+     record, re-judging the item-146 halt); then
+     Wave 3 item 3.
+
+160. 2026-12-06 (improvement loop run 131 —
+     TWO MORE SLIP-54 FINALS BANKED INTO TONIGHT'S
+     GRADING PREP (32 FINALS NOW ON FILE); CAPTURE
+     ARMS ALL OK, NO OVERSEER HAND NEEDED). Plain
+     summary: two more finals banked ahead of
+     tonight's grading; the capture layer needed no
+     overseer hand this hour. Ledger byte-identical
+     (744 rows, bfd0a727...); fresh stays 136;
+     proving board not re-run (no new graded games;
+     slip 54 in play, last game S54-39 tipped
+     2026-12-07T02:00Z and was in the 2nd quarter at
+     audit, grading tonight 136 -> 175). The live
+     trail's done file grew 28 -> 30 trail finals
+     since run 130: S54-33 Minnesota Timberwolves
+     105-104 LA Clippers (FT read 2026-12-07T02:38:14Z;
+     locked favourite was home Minnesota @ 1.3378,
+     so winner fav) and S54-34 Oklahoma City Thunder
+     113-117 Los Angeles Lakers (FT read
+     2026-12-07T02:25:57Z; locked favourite was away
+     Los Angeles Lakers @ 1.7692, so winner fav)
+     are added to hidden_files/slip54_results_prep.json
+     as trail-recorded. Prep now carries 32 finals
+     (3 two-source banked + 29 trail-recorded; second
+     source still owed at grading for the 29), 7
+     pending: S54-39 in play (Denver leading
+     Sacramento 50-34, 2nd quarter, trail read
+     20:56:26-06:00), and the six hockey games
+     (S54-26/30/35/36/37/38) are not trail-tracked
+     (backstop done_check names them; trail_done
+     30 of 33 eligible) and come from the NHL route
+     at grading, as on slip 53. Backstop status
+     02:53:29Z: all three arms ok, proc_alive true,
+     0 restarts this cycle (boot still
+     2026-12-06T23:51:37Z); live trail 7,906 rows
+     and writing (last row 20:56:26-06:00).
+     Self-check PASS (ok:true, 20:58 Calgary).
+     Site fresh 20:43 Calgary (status.json generated
+     2026-12-06T20:43:50-06:00), hero slip 54,
+     proven_leader present. The item-146 wave-loop
+     halt stands unchanged: totals gate resolution
+     is still tonight's grading record. NEXT:
+     slip-54 grading tonight after S54-39 finishes
+     (136 -> 175): complete the remaining 7
      games two-source, intake --append, proving
      harness, items 144/145's pre-registrations
      (FORWARD-1 hockey / ex-hockey read;
