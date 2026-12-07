@@ -6,6 +6,26 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 196: SLIP-55 POST-FIRST-TIP CAPTURE
+AUDIT — THE FIRST TWO TIPS' PRICE RECORD
+IS COMPLETE (S55-01 GHOST T60/CLOSING/T5
+ALL PRICED PRE-TIP, CLV CLOSING KEPT AT
+17:22:36Z, 2.28/3.38; S55-02 GHOST
+CLOSING/T5 PRICED PRE-TIP), TRAIL 2,384
+ROWS OVER THE 15 ELIGIBLE GAMES WITH
+S55-01'S FIRST IN-PLAY ROW AT 23' (0-1,
+LIVE PRICES); ONE WATCH NAMED: A 37M39S
+PER-GAME TRAIL GAP FOR S55-01 SPANNING
+ITS TIP, IN FAMILY WITH ITS PRE-TIP
+GAPS, NO GRADING INPUT LOST — ITS
+HALF-TIME READ (~18:16Z) IS THE PROVING
+STAMP): plain summary: the first live
+evidence of slip 55 landed on every
+priced route the system has, and the
+one sparse read is named while its
+next test is minutes away. Full
+record: section 8 item 196.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 195: S55-04'S CLV ABSENCE IS NOW
 PROVEN ROUTE-EXHAUSTED, NOT UNTRIED —
 A DIRECT BENCH-MODE RUN OF THE FALLBACK
@@ -20004,6 +20024,80 @@ Kind of act (section 5
      hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 195).
+
+196. 2026-12-07 (improvement loop —
+     ITEM 196: SLIP-55 POST-FIRST-TIP
+     CAPTURE AUDIT). Plain summary: the
+     first two slip-55 tips are proven
+     captured on every priced route, and
+     the one sparse trail read is named
+     as a watch, not buried. Detail: no
+     new graded games (ledger 783 data
+     rows, 232e8ec0..., zero S55 rows,
+     fresh 175 — board current at
+     00:42 Calgary, harness not re-run,
+     none due; slip 55 in play, first
+     tip 17:30Z passed at audit). Audit
+     script: goal hidden_files/
+     slip55_post_tip_audit_2026-12-07.py
+     (read-only, arms' own files).
+     S55-01 (Venezia v Sassuolo, tip
+     17:30Z): ghost t60 priced 16:24:40Z
+     (2.25/3.05), closing priced
+     17:14:33Z (2.2/3.1), t5 priced
+     17:21:32Z (2.2/3.1) — all pre-tip;
+     CLV closing kept: last pre-tip
+     receipt 17:22:36Z, 2.28/3.38,
+     draw 3.45, watcher logged "tip
+     passed, pre-tip capture kept"
+     (26 receipts on the game). S55-02
+     (Colorado @ NY Islanders, tip
+     18:00Z, hockey — NHL route at
+     grading): ghost t60 priced
+     16:57:17Z (2.24/1.6757), closing
+     priced 17:44:47Z (2.36/1.6173),
+     t5 priced 17:51:01Z (2.36/1.6173)
+     — all pre-tip; hockey CLV absence
+     is the standing accounted pattern
+     (item 191). Trail: 2,384 rows
+     (2,307 at item 195), exactly the
+     15 eligible games; S55-01's first
+     in-play row 17:54:14Z reads state
+     "in", 23', Venezia 0-1 Sassuolo,
+     live prices 2.2/3.1/3.3 (ESPN
+     summary pickcenter). WATCH NAMED:
+     S55-01's per-game trail gap
+     17:16:35Z -> 17:54:14Z is 37m39s
+     and spans its tip — the game's
+     largest gap, but in family with
+     its pre-tip per-game gaps (30m31s
+     at 10:16-10:47Z); the writer was
+     alive throughout (other games
+     wrote inside the window; global
+     max gap today 590s, pre-tip), no
+     closing/tip capture depended on
+     the trail (ghost + CLV carried
+     both, above), and no grading
+     input is lost — the final is the
+     grading input and is still ahead.
+     NOT graded a defect on this
+     evidence; the proving stamp is
+     S55-01's half-time read (~18:16Z):
+     if the trail misses half-time or
+     the final, it escalates to a
+     named defect for the next build.
+     Backstop 17:53:27Z: all three arms
+     ok, proc_alive, 0 restarts; boot
+     unchanged (15:42:49Z); trail_done
+     0/15, correctly not complete.
+     Site fresh (status 11:43 Calgary,
+     self-check ok:true, hero slip 55).
+     Item 192's pre-registered verdicts
+     and Event C stand unchanged, both
+     riding on tonight's grading.
+     Full record: goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop entry (item 196).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
