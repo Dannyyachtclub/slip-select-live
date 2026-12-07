@@ -5,23 +5,23 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (owner-approved
-fix — ITEM 190: THE LOCK-TIME PICKS
-PASS RAN FOR SLIP 55 AND IS WIRED
-INTO EVERY FUTURE LOCK; FOLLOW_ALONG
-/ PROVEN_LEADER / NEXT_SLIP ALL NAME
-SLIP 55; STRATEGY VIEWS LEAD WITH
-EVERY PICK (ALL_PICKS); THE HEALTH
-STRIP FOLLOWS THE NEWEST BACKSTOP):
-plain summary: slip 55's lock never
-ran the picks pass, so the site
-showed slip 54's games as today's
-and strategy pages topped out at
-slip 54; the pass has now run, the
-lock template runs it itself from
-now on, and the live page leads
-with slip 55 everywhere. Full
-record: section 8 item 190.
+Last updated: 2026-12-07 (improvement loop —
+ITEM 191: SLIP-55 PRE-TIP CAPTURE AUDIT
+— INTAKE VALIDATED (PASS, LEDGER
+UNTOUCHED), LIVE TRAIL 1,315 ROWS OVER
+EXACTLY THE 15 ELIGIBLE GAMES ALL
+SCHEDULED, BACKSTOP ALL OK, CLV 14/15
+COVERED WITH S55-04 NAMED NOT_CAPTURED
+PRE-TIP (CLOSING WINDOW STILL AHEAD,
+GHOST FALLBACK ITS LENS IF IT NEVER
+CAPTURES); HOCKEY CLV ABSENCE IS THE
+STANDING PATTERN, ACCOUNTED): plain
+summary: the last unaudited layer of
+slip 55 is proven before the first tip
+— nothing tonight's grading or CLV
+needs is silently missing, and the one
+gap is named while it can still heal.
+Full record: section 8 item 191.
 Prior stamp: 2026-12-07 (improvement loop —
 ITEM 189: ITEM 188'S PUSH VERDICT
 CORRECTED — THE GITHUB DEBT IS
@@ -19673,6 +19673,49 @@ Kind of act (section 5
      changed. Slip 55's lock files,
      bet layer and chosen bets were
      not touched.
+
+191. 2026-12-07 (improvement loop —
+     ITEM 191: SLIP-55 PRE-TIP CAPTURE
+     AUDIT — INTAKE VALIDATED, CLV 14/15,
+     S55-04 NAMED). Plain summary:
+     intake_slip55.py --validate PASS
+     (rows reproduce the locked picks
+     through the harness read path, ledger
+     untouched; totals + scores extensions
+     are written by the intake at grading,
+     so none are owed). Live trail 1,315
+     rows over exactly the 15 eligible
+     games, all scheduled; backstop
+     13:53:31Z all three arms ok,
+     proc_alive, 0 restarts. CLV latest
+     per covered game: 14 CAPTURED of 15
+     (espn/draftkings 9, pinnacle fallback
+     4, betexplorer 1); S55-04 Malaga @
+     Sevilla NOT_CAPTURED with its full
+     reason on record (no ESPN path, no
+     BetExplorer page, no ScoreNinety
+     route, not on Pinnacle) — named
+     pre-tip at 13:45Z receipts, tip
+     20:00Z, watcher deadline 03:00Z, so
+     the closing window can still heal
+     it; if not, the ghost fallback
+     (rule 14) is its CLV lens. Hockey
+     games carry zero CLV receipts —
+     the standing pattern on slips 53/54
+     too (watcher covers soccer/basketball
+     partitions only), accounted, not a
+     defect; hockey rides the NHL route
+     (item 187). Ghost dayopen + opening
+     passes on file (34 fixtures, 26
+     priced each). STATE: no new graded
+     games (ledger 783 rows, fresh 175,
+     zero S55 rows — proving board not
+     re-run, none due; first tip 17:30Z);
+     status.json 07:54 Calgary, self-check
+     ok:true, hero slip 55. Event C still
+     owed tonight; Wave 6 item 4 OPEN.
+     This commit rides the bridge's next
+     HTTPS push (item 189 route).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
