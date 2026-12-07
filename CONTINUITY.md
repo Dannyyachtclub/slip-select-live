@@ -6,6 +6,28 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 199: SLIP-55 MID-PLAY CAPTURE
+AUDIT — THE 19:45-20:15Z SOCCER
+COHORT'S HALF-TIME RECORD IS COMPLETE
+AND TRAIL-MATCHED (S55-03 HT 2-1 FILED
+20:44:24Z; S55-04 HT 2-1 AND S55-05 HT
+0-1 FILED 20:55:06Z), S55-06'S GHOST
+SET COMPLETES PRE-TIP (T60/CLOSING/T5
+ALL PRICED, CLV CAPTURED 20:09:40Z),
+AND S55-04'S CLV TURNS TERMINAL MISSED
+WITH ITS GHOST LENS INTACT (CLOSING
+1.4348/7.5, T5 1.4545/7.0); TRAIL
+3,104 ROWS, POST-RESTART MAX GAP 135s,
+BACKSTOP ALL OK, GITHUB RE-VERIFIED
+CURRENT (ORIGIN = LOCAL 678b389)):
+plain summary: every price and
+half-time input tonight's grading
+needs from the evening soccer games
+is on file, and the one absence —
+Sevilla's CLV — is final, named, and
+covered by its ghost prices. Full
+record: section 8 item 199.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 198: THE FIFTH REBOOT (19:48:41Z)
 IS HEALED BY THE BACKSTOP ALONE IN
 4M51S, ALL THREE ARMS PROVEN FROM
@@ -20271,6 +20293,66 @@ Kind of act (section 5
      Full record: goal hidden_files/
      overseer_log.md, 2026-12-07
      improvement-loop entry (item 198).
+
+     ITEM 199: SLIP-55 MID-PLAY CAPTURE
+     AUDIT — THE 19:45-20:15Z SOCCER
+     COHORT'S HALF-TIME, GHOST AND CLV
+     RECORD IS COMPLETE; S55-04'S CLV
+     ABSENCE TURNS TERMINAL MISSED WITH
+     ITS GHOST LENS INTACT.
+     Plain summary: every price and
+     half-time input tonight's grading
+     needs from the evening soccer games
+     is on file, and the one absence —
+     Sevilla's CLV — is final, named,
+     and covered by its ghost prices.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., zero S55 rows, fresh
+     175 — board current, harness not
+     re-run, none due; slip 55 in play).
+     Backstop 20:53:30Z all three arms
+     ok, proc_alive, 0 restarts, boot
+     unchanged since 19:48:41Z; trail
+     3,104 rows over exactly the 15
+     eligible games, latest 20:56:49Z,
+     post-restart per-game max gap 135s
+     for the in-play four (S55-03
+     Fiorentina 2-1 Cagliari 47', S55-04
+     Sevilla 2-1 Malaga HT, S55-05
+     Hibernian 0-1 Rangers HT, S55-06
+     Alverca 2-0 Moreirense 39').
+     Halftime arm filed S55-03 at
+     20:44:24Z and S55-04/S55-05 at
+     20:55:06Z, each matching its trail
+     HT read exactly; second-half lines
+     NOT_CAPTURED with reasons (standing
+     pattern). Ghost: S55-06 t60 priced
+     19:10:02Z (1.8696/4.3), closing
+     19:59:12Z (2.05/3.75), t5 20:05:06Z
+     — all pre-tip (20:15Z). CLV: S55-06
+     CAPTURED 20:09:40Z (Pinnacle 2.11/
+     3.93); S55-04 terminal MISSED
+     20:10:18Z — items 191/195's
+     route-exhausted absence, final for
+     CLV, ghost lens complete so the
+     game is not price-blind at grading.
+     S55-02 hockey: no CLV receipt
+     (standing accounted absence);
+     ghost closing/t5 priced pre-tip;
+     result via NHL route at grading.
+     GitHub re-verified: HTTPS fetch
+     moved origin/main to 678b389 =
+     local main, 0 ahead / 0 behind.
+     No new finals (done 1/15); S55-06
+     half-time (~21:03Z) and the
+     cohort's finals (~21:45-22:05Z)
+     are the next watches; item 192's
+     verdicts and Event C ride on
+     tonight's grading. Full record:
+     goal hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 199).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
