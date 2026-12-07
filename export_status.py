@@ -1472,6 +1472,59 @@ def slip_context(number, relpath):
                            f"{months[mw.group(1)]:02d}-"
                            f"{int(mw.group(2)):02d}")
             break
+    if not ctx["date"]:
+        # Fallbacks for headers the two forms above cannot read, in
+        # record order: (a) the header's own words in the other orders
+        # real trackers use — a range takes its FIRST day ("Nov 9-10,
+        # 2026", Slip #12; "Thu/Fri Nov 12-13, 2026", Slip #23) and
+        # day-first ("Sat 14 Nov 2026", Slip #28); (b) the lock JSON's
+        # own locked_at, read in Calgary time (America/Edmonton).
+        # Nothing is invented: every value comes from the slip's own
+        # tracker header or its own lock file.
+        months = {name: i + 1 for i, name in enumerate(
+            ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
+        mon = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+        for pat, order in (
+                (mon + r"[a-z]*\s+(\d{1,2})(?:\s*[-–]\s*\d{1,2})?,\s+(\d{4})",
+                 "mdy"),
+                (r"(\d{1,2})\s+" + mon + r"[a-z]*\s+(\d{4})", "dmy")):
+            mw = re.search(pat, header)
+            if mw:
+                if order == "mdy":
+                    mo, dy, yr = months[mw.group(1)], mw.group(2), mw.group(3)
+                else:
+                    dy, mo, yr = mw.group(1), months[mw.group(2)], mw.group(3)
+                ctx["date"] = (f"{int(yr):04d}-{int(mo):02d}-"
+                               f"{int(dy):02d}")
+                break
+    if not ctx["date"]:
+        for rel in sorted(SLIP_JSONS.get(number, [])):
+            try:
+                with open(os.path.join(BACKTEST, "data_core", rel),
+                          encoding="utf-8") as fh:
+                    lock = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            raw = lock.get("locked_at") if isinstance(lock, dict) else None
+            if not raw:
+                continue
+            dt = None
+            try:
+                dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            except ValueError:
+                for fmt in ("%Y-%m-%d %H:%M CST", "%Y-%m-%d %H:%M %Z"):
+                    try:
+                        dt = datetime.strptime(str(raw), fmt).replace(
+                            tzinfo=EDMONTON)
+                        break
+                    except ValueError:
+                        continue
+            if dt is not None:
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=EDMONTON)
+                ctx["date"] = dt.astimezone(EDMONTON).date().isoformat()
+                break
     return ctx
 
 

@@ -125,6 +125,7 @@ body{margin:0;width:100%;max-width:100%;overflow-x:hidden;color:var(--ink);font-
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .pos{color:var(--pos)} .neg{color:var(--neg)} .amb{color:var(--amb)} .mut{color:var(--mut)} .dim{color:var(--dim)}
+.slip-date{color:var(--mut);font-weight:650;white-space:nowrap}
 a{color:var(--gold-hi)} button{font-family:var(--sans)} :focus-visible{outline:2px solid var(--volt);outline-offset:2px}
 img,svg,canvas,table{max-width:100%}
 .wrap{width:100%;max-width:760px;margin:0 auto;padding-inline:10px}
@@ -339,6 +340,26 @@ const SPORT_COUNTS = {"badminton": 19, "basketball": 378, "hockey": 9, "soccer":
 const SPORT_ICON = {basketball:"🏀",soccer:"⚽",tennis:"🎾",badminton:"🏸",handball:"🤾",hockey:"🏒"};
 const SPORT_MARKETS = {basketball:"Winner · total points over/under · win-by-how-much bets",soccer:"Winner · draw · handicaps · total goals over/under",tennis:"Match winner · total sets over/under",badminton:"Match winner · total games over/under",handball:"Winner · total goals over/under · handicaps",hockey:"Winner · win-by-how-much (puck line) · total goals over/under · goalie watch"};
 function ccTime(iso){ try{ return new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Edmonton"}); }catch(e){ return esc(iso); } }
+/* Slip dates (owner-directed 2026-12-06: "Bet slips need dates"):
+   every slip shows its date beside its number, in plain form —
+   "Sat, Dec 6, 2026" in full, "Sat, Dec 6" on compact rows. The
+   date is the slip's own exported date (its tracker header, or its
+   lock file's locked_at in Calgary time where the header carries
+   none); a slip with no sourced date renders no date at all. The
+   weekday is computed in UTC from the bare calendar date so no
+   viewer's timezone can shift the day. */
+function fmtSlipDate(iso,short){
+  if(!iso) return "";
+  const p=String(iso).slice(0,10).split("-");
+  if(p.length!==3) return "";
+  const y=+p[0], mo=+p[1], d=+p[2];
+  if(!y||!mo||!d||mo>12||d>31) return "";
+  const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Date.UTC(y,mo-1,d)).getUTCDay()];
+  const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mo-1];
+  return wd+", "+mn+" "+d+(short?"":", "+y);
+}
+function slipDateOf(n){ const s=slipByNumber(n); return s?fmtSlipDate(s.date):""; }
+function slipDateShortOf(n){ const s=slipByNumber(n); return s?fmtSlipDate(s.date,true):""; }
 /* Wave 1 item 3 (§5 rule 21): bust kings never vote in a visible
    count and never supply the card pick. The feed carries each king's
    bust flag (S.kings), so the page derives the living set from the
@@ -364,7 +385,7 @@ function slateHTML(){
   const pickCopy=living.Selector
     ?'\u201COur pick\u201D is the Selector king\u2019s pick — Selector is the king whose job is choosing between the other kings.'
     :'\u201COur pick\u201D is the desk\u2019s card pick for the game — the Selector king, whose job was choosing between the other kings, is bust, so it no longer picks. Bust kings\u2019 picks still show below, as the frozen record.';
-  let h='<h2 class="sec">Today\u2019s games — live</h2><p class="sec-sub">Every game on today\u2019s card (Slip #'+num(slip.number)+'), with the price we recorded for each side. '+pickCopy+' The small squares show what each king picked. \u201CFair chance\u201D is the bookie\u2019s price turned into a percentage with the bookie\u2019s edge taken out.</p><div class="cc-grid">';
+  let h='<h2 class="sec">Today\u2019s games — live</h2><p class="sec-sub">Every game on today\u2019s card (Slip #'+num(slip.number)+(slip.date?(' · <span class="slip-date">'+esc(fmtSlipDate(slip.date))+'</span>'):'')+'), with the price we recorded for each side. '+pickCopy+' The small squares show what each king picked. \u201CFair chance\u201D is the bookie\u2019s price turned into a percentage with the bookie\u2019s edge taken out.</p><div class="cc-grid">';
   for(const g of slip.games_list){
     const det=g.detail||{}, kings=det.kings||[];
     const sel=kings.find(k=>k.court==="Selector");
@@ -1138,14 +1159,14 @@ function todayHTML(){
   if(open.length){
     const s=open[0];
     const games=s.games_list.slice().sort((a,b)=>String(a.tip_at||"").localeCompare(String(b.tip_at||"")));
-    h+='<p class="sec-sub">Slip #'+num(s.number)+' is locked in — every game below, with a live countdown to each start. No live scores on this page: results land when the slip is graded.</p>'
+    h+='<p class="sec-sub">Slip #'+num(s.number)+(s.date?(' · <span class="slip-date">'+esc(fmtSlipDate(s.date))+'</span>'):'')+' is locked in — every game below, with a live countdown to each start. No live scores on this page: results land when the slip is graded.</p>'
       +games.map(g=>gameCard(s,g)).join("");
     return h;
   }
   const pend=(S.forward&&Array.isArray(S.forward.pending_slips))?S.forward.pending_slips:[];
   h+='<p class="sec-sub">The locked slip, game by game, with a live countdown to every start.</p>'
     +'<div class="card"><div style="font-weight:700">'
-    +(pend.length?("Slip #"+pend.map(esc).join(" and #")+" — locked in, waiting to be graded."):"No slip is waiting to be graded right now.")
+    +(pend.length?("Slip #"+pend.map(function(n){ const d=slipDateShortOf(+n); return esc(n)+(d?(" ("+esc(d)+")"):""); }).join(" and #")+" — locked in, waiting to be graded."):"No slip is waiting to be graded right now.")
     +'</div><div class="mut" style="margin-top:4px">When the next locked slip\u2019s games reach this page, every game shows here with its king picks and a ticking countdown to its start.</div></div>';
   return h;
 }
@@ -1201,7 +1222,7 @@ function grandTicketHTML(){
   const isToday=hro.date===today;
   const ret=(typeof g.price==="number")?Math.round(5*g.price*100)/100:null;
   return '<h2 class="sec" style="margin-top:14px">Our #1 pick '+(isToday?'today':'on the latest card')+'</h2>'
-    +'<section class="l11-grand"><svg class="l11-grand-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/><path d="M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z"/></svg><div class="tk-k">Grand Pick — our #1 pick '+(isToday?'today':'on Slip #'+num(hro.slip))+'</div>'
+    +'<section class="l11-grand"><svg class="l11-grand-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/><path d="M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z"/></svg><div class="tk-k">Grand Pick — our #1 pick '+(isToday?'today':'on Slip #'+num(hro.slip))+(hro.date?(' · <span class="slip-date">'+esc(fmtSlipDate(hro.date))+'</span>'):'')+'</div>'
     +chipLineHTML(heroPickInfo())
     +(g.game?'<div class="tk-game">'+esc(g.game)+'</div>':"")
     +'<div class="tk-pick">'+esc(g.pick)+' <span class="num" style="color:var(--gold-hi)">@ '+num(g.price)+'</span></div>'
@@ -1543,8 +1564,8 @@ function betOfDayHTML(){
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=(fa.date===today);
   let h='<h2 class="sec">Bet of the day — the leaders\u2019 recommended bets</h2>';
-  if(isToday) h+='<p class="sec-sub">For Slip #'+num(fa.slip)+' · today. ';
-  else h+='<p class="sec-sub">The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+'. ';
+  if(isToday) h+='<p class="sec-sub">For Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' · today. ';
+  else h+='<p class="sec-sub">The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+'. ';
   h+='Only the strategies in profit on new games make these picks. Each ticket is copy-ready: the game, the start time, the pick, the price, who picked it, and how strong it rates. These are the leaders\u2019 own paper picks — follow them by hand if you like; the desk\u2019s chosen bets are further down the page, running exactly as before.</p>';
   top.forEach(function(pk,i){ h+=bodTicketHTML(pk,i); });
   if(picks.length>top.length) h+='<p class="sec-sub">Plus '+num(picks.length-top.length)+' more leader picks on this slip — every leader with its own picks is on the Today tab.</p>';
@@ -1601,7 +1622,7 @@ function latestWinsHTML(){
   if(!wins.length) return "";
   wins.sort(function(a,b){ return String(a.game_id).localeCompare(String(b.game_id)); });
   const shown=wins.slice(-8);
-  let h='<h2 class="sec">Latest wins</h2><p class="sec-sub">Winning picks from the most recent graded games ('+esc(maxSlip.replace("S","Slip #"))+'), credited to the highest-ranked leader that made each pick.</p><div class="wins">';
+  let h='<h2 class="sec">Latest wins</h2><p class="sec-sub">Winning picks from the most recent graded games ('+esc(maxSlip.replace("S","Slip #"))+(slipDateShortOf(parseInt(maxSlip.slice(1),10))?(' · '+esc(slipDateShortOf(parseInt(maxSlip.slice(1),10)))):'')+'), credited to the highest-ranked leader that made each pick.</p><div class="wins">';
   for(const w of shown){
     h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="mut" style="font-size:.76rem">'+esc(w.by)+'</div></div>';
   }
@@ -1627,7 +1648,7 @@ function systemAtWorkHTML(){
   if(slip){
     const stRaw=String(slip.status||hero.status||"");
     const stTxt=stRaw?(stRaw.charAt(0).toUpperCase()+stRaw.slice(1).toLowerCase()):"";
-    tiles.push({v:"Slip #"+num(slip.number),l:"the latest slip · "+num(gl.length)+" games"+(stTxt?(" · "+esc(stTxt)):"")});
+    tiles.push({v:"Slip #"+num(slip.number),l:"the latest slip"+(slip.date?(" · "+esc(fmtSlipDate(slip.date,true))):"")+" · "+num(gl.length)+" games"+(stTxt?(" · "+esc(stTxt)):"")});
   }
   if(gl.length&&clvN) tiles.push({v:num(clvN)+" of "+num(gl.length),l:"games on the latest slip with a final price check captured before the start"});
   const pw=S.player_watch||null;
@@ -1683,7 +1704,7 @@ function followAlongHTML(forSlip){
   if(!fa||!fa.strategies||!fa.strategies.length) return "";
   if(forSlip&&fa.slip!==forSlip.number) return "";
   let h='<h2 class="sec">Follow the winners — their own picks, for fun</h2>'
-    +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
+    +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
   for(const st of fa.strategies){
     h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(plainName(st.id))+'</b>'
       +(st.proven?'<span class="badge">PROVEN — 100+ bets</span>':'<span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>')
@@ -1713,7 +1734,7 @@ function followAlongHTML(forSlip){
 function betsToBetHTML(){
   const d=chosenBetsList();
   if(!d||!d.bets.length) return "";
-  let h='<h2 class="sec">Bets to bet</h2><p class="sec-sub">The desk\u2019s chosen bets on Slip #'+num(S.hero.slip)+' — the exact picks to follow, biggest first. Every bet is a flat $5. \u201CTo win\u201D is the full amount paid back if the pick lands, your $5 included.</p><div class="bbt-grid">';
+  let h='<h2 class="sec">Bets to bet</h2><p class="sec-sub">The desk\u2019s chosen bets on Slip #'+num(S.hero.slip)+(S.hero.date?(' · <span class="slip-date">'+esc(fmtSlipDate(S.hero.date))+'</span>'):'')+' — the exact picks to follow, biggest first. Every bet is a flat $5. \u201CTo win\u201D is the full amount paid back if the pick lands, your $5 included.</p><div class="bbt-grid">';
   d.bets.forEach(function(b,i){ h+=betTicketHTML(b,d.slip,i); });
   return h+'</div>';
 }
@@ -1802,7 +1823,7 @@ function summaryHTML(){
 function totalsHTML(){
   const f=S.forward||{}, v=S.vault||{};
   const slipsCount=Array.isArray(f.slips)?f.slips.length:"—";
-  const pending=Array.isArray(f.pending_slips)&&f.pending_slips.length?("Slip #"+f.pending_slips.map(esc).join(", #")):"None";
+  const pending=Array.isArray(f.pending_slips)&&f.pending_slips.length?(f.pending_slips.map(function(n){ const d=slipDateShortOf(+n); return "Slip #"+esc(n)+(d?(" ("+esc(d)+")"):""); }).join(", ")):"None";
   return '<h2 class="sec">The totals</h2><p class="sec-sub">How much real testing has been done so far.</p>'
     +'<div class="stats">'
     +'<div class="stat"><div class="l">Live games graded</div><div class="v num">'+num(f.games)+'</div><div class="s">Real slips, real results</div></div>'
@@ -1833,7 +1854,7 @@ function formStripHTML(court){
   const blocks=last.map(x=>{
     const kr=x.results.king_records[court];
     const c=(typeof kr.pnl_m==="number"&&kr.pnl_m>0)?"w":((typeof kr.pnl_m==="number"&&kr.pnl_m<0)?"l":"z");
-    return '<span class="fblock '+c+'" title="Slip #'+num(x.number)+' · '+rec(kr.wins,kr.losses)+' · '+m(kr.pnl_m)+'"></span>';
+    return '<span class="fblock '+c+'" title="Slip #'+num(x.number)+(x.date?(' · '+esc(fmtSlipDate(x.date,true))):'')+' · '+rec(kr.wins,kr.losses)+' · '+m(kr.pnl_m)+'"></span>';
   }).join("");
   const l5=graded.slice(-5);
   let w=0,l=0,p=0;
@@ -1882,7 +1903,7 @@ function era2HTML(){
   }
   const pend=e.pending_slips||[];
   if(pend.length){
-    h+='<div class="mut" style="margin-top:6px">Locked in, not yet graded: '+pend.map(n=>'Slip #'+num(n)).join(', ')+'.</div>';
+    h+='<div class="mut" style="margin-top:6px">Locked in, not yet graded: '+pend.map(n=>{ const d=slipDateShortOf(n); return 'Slip #'+num(n)+(d?(' ('+esc(d)+')'):''); }).join(', ')+'.</div>';
   }
   h+='<div class="mut" style="margin-top:8px">Era 1 (the first count, through Slip #44) stays on the board below — history is kept, not erased.</div>';
   return h+'</div></div>';
@@ -2010,8 +2031,8 @@ function slipCard(s,fresh,usdMode){
     if(w+l>0) recLine=' · Games '+w+' won – '+l+' lost';
   }
   let h='<div class="card'+(fresh?' fresh':'')+'"><h3>Slip #'+num(s.number)+' <span class="tag">'+esc(s.status||"")+'</span>'
-    +(fresh?' <span class="badge">NEWEST RESULT</span>':"")+'</h3>'
-    +'<div class="mut">'+esc(s.date||"")+' · '+num(nGames)+' games'+(gl.length?(' — '+esc(sportMixLine(gl))):"")+recLine+'</div>'
+    +(fresh?' <span class="badge">NEWEST RESULT</span>':"")+(s.date?(' <span class="slip-date">'+esc(fmtSlipDate(s.date))+'</span>'):'')+'</h3>'
+    +'<div class="mut">'+num(nGames)+' games'+(gl.length?(' — '+esc(sportMixLine(gl))):"")+recLine+'</div>'
     +(fresh&&gp.result==="WON"?'<div class="winbanner">Grand Pick WON <span class="num">('+money(gp.pnl_m)+')</span> — the newest result on the desk.</div>':"")
     +pickLine("Grand Pick — our #1 pick that day",s.grand_pick,r.grand_pick,usdMode,slipPickInfo(s,"GRAND PICK",s.grand_pick))
     +pickLine("Confidence bet — the surest-looking pick",s.confidence_bet,r.confidence_bet,usdMode,slipPickInfo(s,"CONFIDENCE",s.confidence_bet))
@@ -2069,7 +2090,7 @@ function betRowHTML(b,usdMode){
   return '<div class="item">'
     +(gi&&gi.sport?'<div style="margin-bottom:4px">'+sportChip(gi.sport)+(gi.league?' <span class="mut" style="font-size:.8rem">'+esc(gi.league)+'</span>':"")+'</div>':"")
     +'<div class="t">'+esc(b.pick||"")+' <span class="num mut">@ '+num(b.price)+'</span></div>'
-    +'<div class="s">Slip #'+num(b.slip)+' · '+esc(b.game||((gi&&gi.home&&gi.away)?(gi.away+' @ '+gi.home):""))+(b.tip_at?(' · Starts '+esc(ccTime(b.tip_at))+' Calgary'):"")+'</div>'
+    +'<div class="s">Slip #'+num(b.slip)+(slipDateShortOf(b.slip)?(' · <span class="slip-date">'+esc(slipDateShortOf(b.slip))+'</span>'):'')+' · '+esc(b.game||((gi&&gi.home&&gi.away)?(gi.away+' @ '+gi.home):""))+(b.tip_at?(' · Starts '+esc(ccTime(b.tip_at))+' Calgary'):"")+'</div>'
     +'<div class="s"><span class="tag">'+esc(pickKindLabel(b.kind||""))+'</span> '
     +(b.paper?' <span class="tag">PRACTICE MONEY</span>':"")
     +' Bet <span class="num">'+stakeTxt+'</span>'
@@ -2209,7 +2230,7 @@ function heroHTML(){
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=hro.date===today;
   h+='<p class="sec-sub">'
-    +(isToday?('Slip #'+num(hro.slip)+' — today\u2019s picks you can follow by hand.'):('The most recent locked slip — Slip #'+num(hro.slip)+' · '+esc(hro.date||"")+'.'))
+    +(isToday?('Slip #'+num(hro.slip)+(hro.date?(' · <span class="slip-date">'+esc(fmtSlipDate(hro.date))+'</span>'):'')+' — today\u2019s picks you can follow by hand.'):('The most recent locked slip — Slip #'+num(hro.slip)+(hro.date?(' · <span class="slip-date">'+esc(fmtSlipDate(hro.date))+'</span>'):'')+'.'))
     +' Every follow is $5.</p>'
     +'<div class="hcards">';
   const g=hro.grand_pick;
@@ -2270,7 +2291,7 @@ function totals2HTML(){
   let games=0;
   for(const k of (e.kings||[])){ games=Math.max(games,typeof k.games==="number"?k.games:0); }
   const graded=Array.isArray(e.graded_slips)?e.graded_slips.length:0;
-  const pend=(e.pending_slips||[]).length?("Slip #"+e.pending_slips.map(esc).join(", #")):"None";
+  const pend=(e.pending_slips||[]).length?((e.pending_slips||[]).map(function(n){ const d=slipDateShortOf(+n); return "Slip #"+esc(n)+(d?(" ("+esc(d)+")"):""); }).join(", ")):"None";
   return '<h2 class="sec">The Era 2 totals</h2><p class="sec-sub">How much testing the new count has done so far.</p>'
     +'<div class="stats">'
     +'<div class="stat"><div class="l">Games graded</div><div class="v num">'+num(games)+'</div><div class="s">Era 2 slips, real results</div></div>'
@@ -3327,7 +3348,7 @@ function recordHTML(PB){
   const newest=slips[slips.length-1];
   const sb=st.capture_scoreboard[newest];
   let h='<div class="card" style="margin-bottom:14px"><b>The record — how much of every game day we actually kept</b>';
-  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">A strategy can only learn from what was written down. For <b style="color:var(--ink)">Slip '+num(sb.slip)+' ('+num(sb.games)+' games'+(sb.graded?', already graded':'')+')</b>, here is how much of the day\u2019s record landed — anything missing is named in the programme\u2019s own record, never just counted:</p>';
+  h+='<p class="mut" style="font-size:.9rem;margin:6px 0 0">A strategy can only learn from what was written down. For <b style="color:var(--ink)">Slip '+num(sb.slip)+(slipDateShortOf(sb.slip)?(' · '+esc(slipDateShortOf(sb.slip))):'')+' ('+num(sb.games)+' games'+(sb.graded?', already graded':'')+')</b>, here is how much of the day\u2019s record landed — anything missing is named in the programme\u2019s own record, never just counted:</p>';
   for(const k of keys){
     const c=(sb.types||{})[k]; if(!c) continue;
     const pctv=c.pct==null?0:c.pct;
@@ -3338,7 +3359,7 @@ function recordHTML(PB){
     const b=st.capture_scoreboard[sk];
     const gaps=[];
     for(const k of keys){ const c=(b.types||{})[k]; if(c&&c.captured<c.total) gaps.push(LABELS[k].toLowerCase()+' '+num(c.captured)+' of '+num(c.total)); }
-    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Slip '+num(b.slip)+'</b> ('+num(b.games)+' games'+(b.graded?', graded':'')+')'+(gaps.length?(': what did not land — '+esc(gaps.join("; "))+'.'):(': the full record landed.'))+'</p>';
+    h+='<p class="mut" style="font-size:.9rem;margin:8px 0 0"><b style="color:var(--ink)">Slip '+num(b.slip)+(slipDateShortOf(b.slip)?(' · '+esc(slipDateShortOf(b.slip))):'')+'</b> ('+num(b.games)+' games'+(b.graded?', graded':'')+')'+(gaps.length?(': what did not land — '+esc(gaps.join("; "))+'.'):(': the full record landed.'))+'</p>';
   }
   const db=st.closing_database||{};
   if(db.price_observations){
@@ -3926,7 +3947,7 @@ function machineHTML(PB){
 function resultsCardHTML(){
   const rc=(S&&S.proving&&S.proving.results_card)||null;
   if(!rc||!rc.slip) return "";
-  let h='<div class="card" style="margin:10px 0"><b>Last night\u2019s results — Slip #'+num(rc.slip)+'</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'
+  let h='<div class="card" style="margin:10px 0"><b>Last night\u2019s results — Slip #'+num(rc.slip)+(slipDateOf(rc.slip)?(' · <span class="slip-date">'+esc(slipDateOf(rc.slip))+'</span>'):'')+'</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">'
     +num(rc.games_graded||0)+' games graded · '+num(rc.fresh_games_total||0)+' new games on the proving board in total.';
   if(rc.desk_chosen){
     h+=' The desk\u2019s chosen bets went <b>'+num(rc.desk_chosen.W)+' won – '+num(rc.desk_chosen.L)+' lost</b>, '+(rc.desk_chosen.pnl_usd<0?("down "+usd(-rc.desk_chosen.pnl_usd)):("up "+usd(rc.desk_chosen.pnl_usd)))+' on the night.';
@@ -3940,16 +3961,15 @@ function todaySlipHTML(){
   const HEAD='<h2 class="sec">Today\u2019s Slip</h2>';
   if(!S||!S.hero) return HEAD+'<div class="card"><div class="mut">No slip is locked in right now — the next locked card will appear here as a bet slip.</div></div>';
   const slip=(S.slips||[]).find(function(x){ return x.number===S.hero.slip; });
-  if(!slip||!(slip.games_list&&slip.games_list.length)) return HEAD+'<div class="card"><div class="mut">Slip #'+num(S.hero.slip)+' is locked in but its games are not in the feed yet — nothing shown rather than a made-up card.</div></div>';
+  if(!slip||!(slip.games_list&&slip.games_list.length)) return HEAD+'<div class="card"><div class="mut">Slip #'+num(S.hero.slip)+((slip&&slip.date)?(' · '+esc(fmtSlipDate(slip.date))):'')+' is locked in but its games are not in the feed yet — nothing shown rather than a made-up card.</div></div>';
   const gl=slip.games_list;
   const SPORT_ORDER=["Basketball","Soccer","Hockey"];
   const bySport={};
   for(const g of gl){ const s=g.sport||"Other"; bySport[s]=(bySport[s]||0)+1; }
   const sportNames=Object.keys(bySport).sort(function(a,b){ const ia=SPORT_ORDER.indexOf(a), ib=SPORT_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || (a<b?-1:1); });
   const sportLine=sportNames.map(function(s){ return bySport[s]+" "+s; }).join(" · ");
-  let dstr="";
-  if(slip.date){ const dd=new Date(slip.date+"T12:00:00"); if(!isNaN(dd)) dstr=dd.toLocaleDateString("en-CA",{timeZone:"America/Edmonton",weekday:"long",month:"long",day:"numeric",year:"numeric"}); }
-  let h=HEAD+'<p class="sec-sub">Slip #'+num(slip.number)+(dstr?(" · "+esc(dstr)):"")+' · '+esc(slip.status||"")+' · '+gl.length+' games — '+esc(sportLine)+'. The system\u2019s card for the day: top confidence first, then all of today\u2019s games by sport. Every pick is a $5.00 follow.</p>';
+  const dstr=fmtSlipDate(slip.date);
+  let h=HEAD+'<p class="sec-sub">Slip #'+num(slip.number)+(dstr?(' · <span class="slip-date">'+esc(dstr)+'</span>'):"")+' · '+esc(slip.status||"")+' · '+gl.length+' games — '+esc(sportLine)+'. The system\u2019s card for the day: top confidence first, then all of today\u2019s games by sport. Every pick is a $5.00 follow.</p>';
   const sr=S.slate_risk;
   if(sr&&sr.slip===slip.number){
     const n=sr.shared_mechanism_games||0;
@@ -4191,13 +4211,13 @@ function ckStripHTML(){
       const g=fut[0];
       nextBit='<span class="ck-item"><b>Next game:</b> '+esc(g.game||"")+' · starts '+esc(ccTime(g.tip_at))+' Calgary · <span class="cd" data-tip="'+esc(g.tip_at)+'">'+esc(cdText(g.tip_at))+'</span></span>';
     }else{
-      nextBit='<span class="ck-item"><b>Slip #'+num(sl.number)+' is finished</b> — every game on the card has started</span>';
+      nextBit='<span class="ck-item"><b>Slip #'+num(sl.number)+(sl.date?(' · '+esc(fmtSlipDate(sl.date,true))):'')+' is finished</b> — every game on the card has started</span>';
     }
   }
   let dayBit="";
   if(sl){
     const total=(sl.games_list||[]).length;
-    dayBit='<span class="ck-item"><b>Slip #'+num(sl.number)+'</b> · '+num(total)+' games · '+esc(sl.status==="GRADED"?"all graded":String(sl.status||"").toLowerCase())+'</span>';
+    dayBit='<span class="ck-item"><b>Slip #'+num(sl.number)+'</b>'+(sl.date?(' · '+esc(fmtSlipDate(sl.date,true))):'')+' · '+num(total)+' games · '+esc(sl.status==="GRADED"?"all graded":String(sl.status||"").toLowerCase())+'</span>';
   }
   const upd=new Date(S.generated_at||"");
   const updTxt=isNaN(upd)?"\u2014":upd.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",timeZone:"America/Edmonton"});
@@ -4308,7 +4328,7 @@ function ckTicketsHTML(){
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=(fa.date===today);
   let h='<h2 class="sec">Today\u2019s bets — what the leaders recommend</h2>';
-  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+' \u00b7 today. '):('The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' \u00b7 '+esc(fa.date)):'')+'. '))
+  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+(fa.date?(' \u00b7 '+esc(fmtSlipDate(fa.date))):'')+' \u00b7 today. '):('The next card isn\u2019t locked yet, so these are the leaders\u2019 picks from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' \u00b7 '+esc(fmtSlipDate(fa.date))):'')+'. '))
     +'Only strategies in profit on new games make these picks. Every ticket names who picked it — and each picker\u2019s own profit line rides on its chip, so you can see exactly whose word you are taking. Copy-ready: game, start time, pick, price.</p>';
   const top=picks.slice(0,6);
   top.forEach(function(pk,i){ h+=ckTicketHTML(pk,i,byId,gamesById); });
@@ -4386,7 +4406,7 @@ function provenLeaderHTML(){
   if(!PL||!PL.leader||!PL.picks||!PL.picks.length) return "";
   const L=PL.leader;
   let h='<h2 class="sec">Proven leader — the best record with real volume behind it</h2>';
-  h+='<p class="sec-sub">For Slip #'+num(PL.slip)+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
+  h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
   for(const p of PL.picks){
     h+='<article class="spot-card">'
       +'<div><span class="spot-flag">Proven leader pick</span> '+(p.sport?('<span>'+sportChip(p.sport)+'</span> '):"")+(p.league?'<span class="mut" style="font-size:.8rem">'+esc(p.league)+'</span>':"")
@@ -4426,7 +4446,7 @@ function spotlightHTML(){
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
   const isToday=(fa.date===today);
   let h='<h2 class="sec">Big-profit specialists — small samples, your call</h2>';
-  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+' · today. '):('The next card isn\u2019t locked yet, so these are from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fa.date)):'')+'. '))
+  h+='<p class="sec-sub">'+(isToday?('For Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' · today. '):('The next card isn\u2019t locked yet, so these are from the most recent locked slip — Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+'. '))
     +'These are the picks of strategies with the biggest profit percentages on the slip but only a handful of bets behind them. They are lifted out here so you can spot them at a glance and take the chance yourself if you want it — the desk does not stamp them as chosen bets, and every card says plainly how few bets stand behind the number.</p>';
   const cards=order.map(function(k){ return merged[k]; });
   if(!cards.length){
@@ -4732,7 +4752,7 @@ function lxScoreboardHTML(){
     if(ra!==rb) return ra-rb;
     return String(a.tip_at||"").localeCompare(String(b.tip_at||""));
   });
-  let h='<h2 class="sec">Today\u2019s scoreboard</h2><p class="sec-sub">Slip #'+num(slip.number)+' as a scoreboard \u2014 the desk\u2019s chosen games pinned to the top with a gold edge, live games glowing green, scores as they land. Away team\u2019s score first, then the home team\u2019s. Tap a game to open its prices and the kings\u2019 picks.</p><div class="sb-list">';
+  let h='<h2 class="sec">Today\u2019s scoreboard</h2><p class="sec-sub">Slip #'+num(slip.number)+(slip.date?(' · <span class="slip-date">'+esc(fmtSlipDate(slip.date))+'</span>'):'')+' as a scoreboard \u2014 the desk\u2019s chosen games pinned to the top with a gold edge, live games glowing green, scores as they land. Away team\u2019s score first, then the home team\u2019s. Tap a game to open its prices and the kings\u2019 picks.</p><div class="sb-list">';
   for(const g of games) h+=lxScoreRowHTML(g,chosen);
   return h+'</div>';
 }
