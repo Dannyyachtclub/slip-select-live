@@ -19873,8 +19873,11 @@ Kind of act (section 5
      OPEN. Full record: goal
      hidden_files/overseer_log.md,
      2026-12-07 daily overseer entry.
-     This commit rides the bridge's
-     next HTTPS push (item 189 route).
+     PUSHED by this run: 004035c went
+     through on the SSH-over-443 route
+     (0a38b22..004035c) — the route
+     that reset at item 189 is clear
+     today.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
