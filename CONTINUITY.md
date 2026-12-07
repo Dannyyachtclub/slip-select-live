@@ -5,24 +5,25 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (improvement loop
-run 135 — ITEM 167: CHALLENGER SUCCESSION
-PRE-REGISTERED BEFORE SLIP 55 LOCKS (WAVE 4
-ITEM 4): the pooled challenger at slip-55
-grading is mechanical under the harness's own
-rules — pooled-judged only, >=100 priced,
-ROI > 0, highest ROI; per-sport leaders such
-as INVERSE-VANGUARD (+20.15% on 175) can never
-be promoted into the pooled seat; if none
-qualifies the record says so and the rolling-
-double stays without a vehicle):
-plain summary: filed while no slip-55 file
-exists, so the filing is timely; at filing the
-board (fresh 175) has no pooled challenger and
-the closest pooled candidates cannot reach
-100 priced on a normal slip — 'none stands' is
-the expected honest outcome, named in advance.
-Full record: section 8 item 167.
+Last updated: 2026-12-07 (wave loop —
+ITEM 168: WAVE 4 ITEM 3 LANDED, WAVE 4
+COMPLETE; ITEM 169: WAVE 5 AUTHORED AND ITS
+FIRST TRANCHE VERIFIED THE SITE REFLECTION —
+LOOK-12 AND THE YOUR BETS PANEL ARE LIVE,
+THE TRAIL STRIP READS 31 OF 33, AND THE ONE
+MISMATCH LEFT IS THE PROVEN-LEADER PANEL'S
+STALE 136 FIGURES, NOW WAVE 5 ITEM 3'S
+NAMED DEFECT):
+plain summary: the slip-55 lock path is
+benched end-to-end (a totals FAIL aborts
+the lock, a complete freeze declares it),
+Wave 4 is complete, and Wave 5 ("Make the
+page prove the record") opened with a live
+render check that passed on every element
+except the proven-leader panel, whose
+figures still read the 136 board while the
+leaderboard beside it reads 175.
+Full record: section 8 items 168-169.
 Prior stamp: 2026-12-07 (wave loop —
 ITEM 164: WAVE 3 ITEM 3 LANDED — THE RESULTS
 CARD IS NOW WRITTEN BEFORE THE HARNESS THAT
@@ -17471,6 +17472,111 @@ Kind of act (section 5
      (slip-55 lock-path bench, item 3), then
      slip-55 intake; slip-55 grading applies
      this rule mechanically.
+168. 2026-12-07 (wave loop — WAVE 4 ITEM 3
+     LANDED: SLIP-55 LOCK-PATH BENCH; WAVE 4
+     COMPLETE). Plain summary: the slip-55
+     lock now has a benched, executable path
+     that cannot declare LOCKED on a failed
+     totals freeze — the slip-54 silent-
+     absence shape is closed at the lock, not
+     at the next day's audit. HALT CHECK
+     FIRST: no halt stands — self-check PASS
+     7/7 on the current publish, no NEW king
+     bust (Legacy + Regime alive), no gate
+     failure or regression on record (the
+     slip-54 totals FAIL was judged and
+     closed as no-input in item 163), no
+     build in flight on shared surfaces, and
+     slip grading is not due (no slip-55
+     file exists). BUILD: hidden_files/
+     lock_slip55_template.py — the item-145
+     standing order as the lock sequence:
+     partitions written first, then
+     totals_freeze_at_lock called, then the
+     freeze verdict written on record at
+     lock time (slipNN_totals_freeze_verdict
+     .json), LOCKED declared only on wrapper
+     PASS (0) or FLAGGED (2); on FAIL (1)
+     the lock aborts — partitions removed,
+     no LOCKED declaration, the verdict
+     file remains naming the failure.
+     BENCH: hidden_files/
+     slip55_lock_path_bench_2026-12-07.py,
+     7/7 PASS twice, scratch trees only —
+     (A) complete case: PASS, verdict PASS
+     COMPLETE 2/2, step order partitions ->
+     freeze -> verdict -> LOCKED; (B)
+     defective frozen price 0.5: FAIL ->
+     ABORTED, partitions removed, no
+     LOCKED file; (C) absent totals fields:
+     FLAGGED, lock stands, MISSING_FIELDS
+     reasoned on record; (D) isolation:
+     real slips dir has no slip55 files,
+     ledger byte-identical. The gate's
+     source census on scratch rides a
+     scratch state registering slip 55 via
+     the wrapper's --state (the real lock
+     satisfies it by the canonical
+     partition leg). MEASURE: item 3's
+     measure is met on the bench; live
+     proof is owed at the real slip-55
+     lock, which must be built from this
+     template. WAVE 4 IS COMPLETE (item 1
+     VERIFIED, items 2-4 LANDED). Carried:
+     phone-width render, slip-54 backstop
+     gaps, item 2's live proof at slip 55.
+     NEXT: Wave 5 (item 169).
+169. 2026-12-07 (wave loop — WAVE 5
+     AUTHORED, "MAKE THE PAGE PROVE THE
+     RECORD"; TRANCHE 1 DISPATCHED AND
+     VERIFIED WITH ONE MISMATCH CARRIED).
+     Plain summary: Wave 5 (hidden_files/
+     WAVE_05.md; STABILITY primary,
+     ACCURACY secondary) takes the owed
+     site-reflection verifications as its
+     work: item 1 site reflection audit,
+     item 2 slip-54 backstop gap
+     measurement, item 3 proven-leader
+     panel figures diagnosis, item 4
+     slip-55 live-proof pre-registration
+     (jumps the queue if slip-55 assembly
+     starts first). TRANCHE 1 (item 1,
+     browser render 1:01-1:02 AM Calgary,
+     read-only) — VERIFIED: LOOK-12 brands
+     header, strip and footer (no LOOK-11
+     text — item 166's side observation is
+     resolved); YOUR BETS TO PLACE panel
+     present with slip 54's three chosen
+     bets exactly as graded (Kocaelispor
+     @ 2.85 LOST, Valencia @ 3.0 WON
+     +$10.00, Fairfield Stags @ 3.35
+     LOST); live strip "All checks pass",
+     no paused banner, trail wording live
+     ("live trail 31 of 33 games final as
+     of Dec 6, 2026, 11:58 p.m." — not
+     "done", correctly: 31 final + 2
+     not-trackable); Updated Dec 7, 2026,
+     12:55 a.m.; results card Slip #54,
+     39 graded, desk 1-2 / $0.00, fresh
+     175. MISMATCH CARRIED TO ITEM 3: the
+     proven-leader panel's body DOES
+     carry a figures line on this render
+     — but stale: +27.61%, 70-66, 136
+     priced (careful score +22.62%),
+     while the leaderboard and Today's
+     bets on the same page read +20.15%,
+     84-91, 175 — the proven_leader.py
+     publish has not re-run on the 175
+     board (the cause named in Wave 4
+     Tranche 1). Item 3's diagnosis
+     starts from a proven stale-figures
+     defect. NEXT: Wave 5 Tranche 2
+     (backstop gap measurement), then
+     Tranche 3 (item 4 pre-registration),
+     then Tranche 4 (item 3 diagnosis);
+     slip-55 intake remains the proving
+     loop's fuel, and its grading applies
+     item 167 mechanically.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
