@@ -2997,6 +2997,7 @@ def parse_system_health(proving, out_path):
         with open(BACKSTOP_STATUS, encoding="utf-8") as fh:
             bs = json.load(fh)
         arms = bs.get("arms") or {}
+        dc = bs.get("done_check") or {}
         health["arm_backstop"] = {
             "slip": bs.get("slip"),
             "checked_at": bs.get("generated_at"),
@@ -3007,6 +3008,14 @@ def parse_system_health(proving, out_path):
                      for k, v in arms.items()},
             "restarts_this_cycle": bs.get("restarts_this_cycle", 0),
             "ghost": (bs.get("ghost") or {}).get("state"),
+            # Wave 4 item 2 (done-aware judge): the trail's own
+            # completion accounting, so the live strip can say how
+            # much of the trail is provably done — a finished trail
+            # reads DONE, never stale.
+            "trail_done": dc.get("trail_done_games"),
+            "trail_eligible": dc.get("trail_eligible_games"),
+            "trail_not_trackable": dc.get("trail_not_trackable_games"),
+            "trail_done_complete": dc.get("trail_done_complete"),
         }
     except (OSError, ValueError, AttributeError):
         pass

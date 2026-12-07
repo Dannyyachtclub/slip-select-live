@@ -17253,6 +17253,119 @@ Kind of act (section 5
      plus this record. NEXT: the owner's
      eyeball verdict on whether the bets
      are now followable at a glance.
+166. 2026-12-07 (wave loop — WAVE 4 ITEM 1
+     RE-CHECKED, ITEM 2 LANDED: DONE-AWARE
+     BACKSTOP JUDGE). Plain summary: the
+     slip-54 results card is verified live on
+     the page, and the backstop that guards
+     the capture arms can now tell a finished
+     trail from a dead one — slip 55's arms
+     will be guarded by the fixed judge from
+     the start. HALT CHECK FIRST: no halt
+     stands — self-check PASS 7/7 (status
+     00:55 Calgary, ok:true), no NEW king
+     bust (Legacy + Regime alive; the Dec-4
+     busts unchanged), no gate failure or
+     regression on record, FORWARD-1's burial
+     is item 163's graded record (already
+     judged, not a new trigger). ITEM 1
+     RE-CHECK (browser render, 12:50-12:51 AM
+     Calgary, after Pages picked up the
+     00:43 publish): results card PASS —
+     "Slip #54, 39 games graded, desk 1-2 /
+     $0.00, fresh 175" on the rendered page;
+     paused banner GONE ("All checks pass");
+     Updated time live (12:43 AM advancing to
+     12:50 AM during the check); proven-
+     leader figures: the stale +27.61% on 136
+     appears NOWHERE — the leader ("Bet
+     against Vanguard") is named in the panel
+     and +20.15% on 175 (84-91) shows in
+     Today's bets and the leaderboard; the
+     panel's own body carries the name + the
+     39 pick cards but no figures line (a
+     naming/layout note, not a stale-data
+     failure). Phone-width (390px) NOT
+     TESTED a fourth time — the browser
+     cannot narrow below 1536px; the check
+     stays carried. Item 1 is VERIFIED on
+     substance with those two notes. SIDE
+     OBSERVATION (not this wave's item): the
+     rendered page still brands LOOK-11 and
+     shows no YOUR BETS TO PLACE panel,
+     though LOOK-12 commits f105256/9ea2ed4
+     and the chosen_bets publish f751f6f are
+     in the repo — the LOOK-12 lane's Pages
+     visibility is owed its own check.
+     ITEM 2 BUILD (the item-162 shape, landed
+     as the template slip 55 arms from):
+     ROOT CAUSE NAMED EXACTLY — the slip-54
+     trail writer could never finish: S54-01
+     and S54-05 (soccer Super Lig) have no
+     ESPN board path (board_path is a pure
+     function of sport+league), so they could
+     never be seen final, the writer never
+     exited, wrote no rows after the 04:20Z
+     last final, and the age judge restarted
+     it at 04:43/04:48/04:53Z. TWO HALVES:
+     (a) writer side — live_trail_capture.py
+     now names no-path games once in the done
+     sidecar (not_trackable_game_ids, written
+     from the first pass) and exits with a
+     "writer loop finished" line when final +
+     not-trackable cover its whole game list
+     (writer_complete, pure). (b) judge side
+     — hidden_files/arm_backstop_template.py,
+     the slip-parameterised backstop (slip 54
+     form + boot-aware item 139b + no-process
+     item 142): the trail arm reads DONE,
+     never restarted on age/boot/no-process,
+     iff the sidecar accounts for not-
+     trackable games AND final + not-trackable
+     cover all trail-eligible games AND every
+     game that ever appeared on the trail is
+     final; an old-format sidecar can never
+     prove DONE, a partial one never
+     suppresses a restart, and the status
+     still counts all partitions (hockey
+     named not-trail-tracked — trail DONE
+     never claims the whole slip is final).
+     BENCH: hidden_files/
+     done_aware_backstop_bench_2026-12-07.py,
+     12/12 PASS on scratch trees from the
+     real slip-54 files — post-completion
+     replay reads DONE with zero restarts
+     (the old rule provably could not), a
+     genuinely-dead arm (S54-39 unfinal) still
+     goes stale and restarts, partial and
+     old-format sidecars stay not-DONE, the
+     writer names exactly {S54-01, S54-05},
+     and the writer's --bench fixture still
+     passes. SITE REFLECTION: export_status
+     .py now publishes the trail accounting
+     (trail_done / trail_eligible /
+     trail_done_complete) in system_health
+     .arm_backstop and the live strip reads
+     "live trail 31 of 33 games final" (or
+     "live trail done" when complete);
+     exporter re-run 00:55 Calgary (status
+     carries the fields, self-check ok:true),
+     node --check clean on all 5 inline
+     scripts; the strip's new words are owed
+     a live render check on the next wave
+     run (jsdom cannot complete this page's
+     render pass in this environment — named,
+     not hidden). MEASURE STATUS: item 2
+     LANDED as template + writer fix, benched;
+     live proof is owed at slip 55's first
+     post-completion hour (zero false
+     restarts under the new judge). NEXT:
+     Wave 4 Tranche 3 (slip-55 lock-path
+     bench, item 3), then Tranche 4
+     (succession pre-registration — jumps
+     the queue if slip-55 assembly starts
+     first); slip-55 intake remains the
+     proving loop's fuel.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

@@ -4361,7 +4361,9 @@ function ckStripHTML(){
       :(typeof bs.restarts_this_cycle==="number"&&bs.restarts_this_cycle>0
         ?'restarted '+bs.restarts_this_cycle+' arm'+(bs.restarts_this_cycle>1?'s':'')+' — re-checking'
         :'an arm is stale');
-    backstopBit='<span class="ck-item">Capture backstop armed — '+bsTxt+' as of '+esc(when(bs.checked_at))+'</span>';
+    const trailBit=(typeof bs.trail_done==="number"&&typeof bs.trail_eligible==="number")
+      ?' · live trail '+(bs.trail_done_complete?'done':bs.trail_done+' of '+bs.trail_eligible+' games final'):'';
+    backstopBit='<span class="ck-item">Capture backstop armed — '+bsTxt+trailBit+' as of '+esc(when(bs.checked_at))+'</span>';
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
