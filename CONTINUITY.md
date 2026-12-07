@@ -5,7 +5,20 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (improvement loop —
+Last updated: 2026-12-07 (owner-approved —
+ITEM 180: THE STRATEGY VIEW NOW CARRIES
+A "BUILT FOR" LINE UNDER EACH STRATEGY'S
+NAME AND STANDING — WHAT THE STRATEGY IS
+BUILT FOR, READ OFF ITS REGISTERED SPEC,
+AND HOW MANY OF THE BOARD'S 175 NEW
+GAMES IT HAS PLAYED): plain summary:
+one muted line, e.g. "Built for: All
+sports · bets against the Vanguard
+king's picks · Played 175 of 175 games",
+so the owner can see at a glance what a
+strategy is for and how selective it is.
+Full record: section 8 item 180.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 179: ITEMS 177/178 PROVEN ON THE
 RENDERED PAGE AT THE 02:28 PUBLISH
 (STRIP LOOK-13, LEADER +20.15% 84-91
@@ -18492,6 +18505,68 @@ Kind of act (section 5
      the standing blocker and Wave 6
      item 4 stays PARKED at its lock
      stamp.
+
+180. 2026-12-07 (owner-approved —
+     "BUILT FOR" LINE ON THE STRATEGY
+     VIEW). The owner approved (fire
+     reaction) the follow-up line for
+     the LOOK-13 strategy view: the
+     header now carries one muted line
+     under the strategy's name and
+     standing — "Built for: <scope> ·
+     Played <N> of <total> games". The
+     scope is derived ONLY from the
+     strategy's registered spec in
+     data_core/proving/candidates.json
+     (its league field, its recorded
+     cup-league fields, its family and
+     kind, its market fields) by the
+     exporter's new parse_strategy_
+     scopes / _strategy_scope_text —
+     a restriction is claimed only
+     where those fields record it, and
+     anything else falls back to the
+     sport scope alone ("All sports");
+     no purpose is invented. Examples
+     as rendered: INVERSE-VANGUARD
+     "All sports · bets against the
+     Vanguard king's picks · Played
+     175 of 175 games"; BASKETBALL-
+     POINTS "Basketball only · totals
+     bets"; HOMEDOG-REST "Basketball
+     only · home underdog bets" (spec
+     league field: NBA); GOALIE-BACKUP
+     "Hockey only · bets against teams
+     starting a backup goalie" (family
+     nhl-backup-goalie-fade); the kings
+     read "All sports" with their own
+     header counts. N is the same
+     priced count the header already
+     shows (the board's live forward
+     record — DRAW-CONSENSUS-4 renders
+     0 of 175 because its only sport
+     slice, soccer at 72 priced, was
+     killed at the slip-54 grading and
+     its live record froze at zero,
+     exactly as its header reads);
+     total is the board's fresh-games
+     count (175). Purely additive:
+     status gains one top-level key
+     (strategy_scopes, 98 entries);
+     every gate field is unchanged in
+     value (settled -243.53 / 19-25 /
+     920.0, vault 461, kings, hero);
+     an old feed without the key
+     renders the view with the line
+     simply absent. Verified by a
+     jsdom harness (19/19): all inline
+     scripts parse, the line renders
+     for six spot-checks and agrees
+     with the header count on each,
+     old-feed degradation clean, and
+     the per-pane diff against the
+     previous build (same feed) shows
+     only the strategy pane changed.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

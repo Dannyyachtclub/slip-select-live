@@ -3329,6 +3329,15 @@ function strategyHTML(){
   else if((fr.priced||0)>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
   else if((fr.priced||0)>0) tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
   if(cand.status&&cand.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
+  /* Owner-approved follow-up (2026-12-07): the "Built for"
+     line — what this strategy is built for (the exporter's
+     strategy_scopes, read off its registered spec) and how
+     many of the board's new games it has played. Absent on an
+     old feed: the line is simply left off, never guessed. */
+  const scTxt=(S&&S.strategy_scopes&&S.strategy_scopes[cand.id])||null;
+  const PBs=(S&&S.proving&&S.proving.candidates&&S.proving.candidates.length)?S.proving:PROVING;
+  const freshTot=(PBs&&typeof PBs.fresh_games_available==="number")?PBs.fresh_games_available:null;
+  const builtLine=(scTxt&&freshTot!=null)?'<div class="strat-line mut">Built for: '+esc(scTxt)+' · Played '+num(fr.priced||0)+' of '+num(freshTot)+' games</div>':"";
   let h=back
     +'<div class="strat-head"><div class="strat-name">'+esc(plainName(cand.id))+tags+'</div>'
     +(cand.name?'<div class="strat-code">'+esc(cand.name)+'</div>':"")
@@ -3336,6 +3345,7 @@ function strategyHTML(){
     +(roi!=null?'<div class="strat-line">Real score: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b> — '+esc(roiNote(roi))+'</div>':"")
     +(typeof cand.shrunk_roi_pct==="number"?'<div class="strat-line mut">Careful score: '+esc(roiNote(cand.shrunk_roi_pct))+'</div>':"")
     +'<div class="strat-line mut">Wallet stands at '+usd(catWallet(cand))+' from the $100 start (flat $5 a bet).</div>'
+    +builtLine
     +'</div>';
   const SH=(S&&S.strategy_history)||null;
   const nx=SH&&SH.next_slip?SH.next_slip:null;
@@ -4833,6 +4843,36 @@ function ckStandBadge(pk,g){
   if(!word) return "";
   return '<span class="standbadge '+clsB+'">'+word+'</span> ';
 }
+/* The WON / LOST badge from the GRADED record instead of the
+   live overlay: games the overlay never saw (no board path — the
+   Turkish Super Lig pair on Slip #54) still carry their graded
+   score split on the game row (the exporter's graded_score), so a
+   finished game shows its Final line from the grade. Settled the
+   way the grade settles it: the pick must name the home team, the
+   away team or the draw exactly (anything else gets no badge),
+   and at full time a level score means a team pick LOST and a
+   draw pick WON — the pick_won discipline, not a live standing. */
+function ckGradedBadge(pk,g){
+  const gs=g&&g.graded_score;
+  if(!gs||typeof gs.home_score!=="number"||typeof gs.away_score!=="number") return "";
+  const lab=String((pk&&pk.label)||"");
+  let word=null, clsB="level";
+  if(lab==="Draw"){
+    if(gs.home_score===gs.away_score){ word="WON"; clsB="win"; }
+    else { word="LOST"; clsB="lose"; }
+  }else if(lab===gs.home||lab===gs.away){
+    const mine=(lab===gs.home)?gs.home_score:gs.away_score, opp=(lab===gs.home)?gs.away_score:gs.home_score;
+    if(mine>opp){ word="WON"; clsB="win"; }
+    else { word="LOST"; clsB="lose"; }
+  }
+  if(!word) return "";
+  return '<span class="standbadge '+clsB+'">'+word+'</span> ';
+}
+function gradedScoreLine(g){
+  const gs=g&&g.graded_score;
+  if(!gs) return "";
+  return '<span class="cc-scoreline num">'+esc(gs.home)+' '+num(gs.home_score)+' \u2014 '+num(gs.away_score)+' '+esc(gs.away)+'</span>';
+}
 function ckTicketHTML(pk,i,byId,gamesById){
   const conf=(pk.tier===3)?{w:"High",bars:3}:((pk.tier===2)?{w:"Medium",bars:2}:{w:"Speculative",bars:1});
   let bars='<span class="conf" aria-hidden="true">';
@@ -4841,6 +4881,7 @@ function ckTicketHTML(pk,i,byId,gamesById){
   const g=gamesById[pk.game_id];
   const isLive=!!(g&&g.live&&g.live.state==="in"&&typeof g.live.home_score==="number");
   const isFin=!!(g&&g.live&&g.live.state==="final"&&typeof g.live.home_score==="number");
+  const isGFin=!!(!isFin&&g&&g.status==="ENDED"&&g.graded_score&&typeof g.graded_score.home_score==="number");
   const chips=pk.pickers.map(function(id){
     const st=byId[id]||{};
     const line=(typeof st.roi_pct==="number")?(((st.roi_pct>0?"+":"")+st.roi_pct.toFixed(2)+"% \u00b7 "+roiNote(st.roi_pct))):"";
@@ -4857,6 +4898,7 @@ function ckTicketHTML(pk,i,byId,gamesById){
     +'<div class="bbt-pick">'+esc(pk.label||"")+' <span class="num">@ '+num(pk.price)+'</span></div>'
     +(isLive?('<div style="margin-top:4px"><span class="livedot2"></span> <b>Live now</b> '+ckStandBadge(pk,g)+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
     +(isFin?('<div style="margin-top:4px"><b>Final</b> '+ckStandBadge(pk,g)+(slateScoreHTML(g,g.detail||{})||"")+'</div>'):"")
+    +(isGFin?('<div style="margin-top:4px"><b>Final</b> '+ckGradedBadge(pk,g)+gradedScoreLine(g)+'</div>'):"")
     +'<div class="bod-conf"><span class="bod-confw">Confidence: '+conf.w+'</span> '+bars+'</div>'
     +'<div class="picker-chips">'+chips+'</div>'
     +'<div class="mut" style="font-size:.82rem;margin-top:6px">Why: '+esc(why)+'.</div>'

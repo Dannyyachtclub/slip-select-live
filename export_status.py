@@ -1139,6 +1139,137 @@ def parse_final_scores(text):
     return scores
 
 
+_LEDGER_TEAMS = None
+
+
+def _ledger_teams():
+    """game_id -> (favourite_team, dog_team) from the programme ledger
+    (ledger_games.csv) — the graded record's own naming of the two
+    sides of every graded game. Read once per run; a missing or
+    unreadable ledger yields an empty map, never a crash."""
+    global _LEDGER_TEAMS
+    if _LEDGER_TEAMS is not None:
+        return _LEDGER_TEAMS
+    teams = {}
+    try:
+        with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                  encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                gid = row.get("game_id")
+                if gid:
+                    teams[gid] = (row.get("favourite_team"),
+                                  row.get("dog_team"))
+    except (OSError, ValueError):
+        teams = {}
+    _LEDGER_TEAMS = teams
+    return teams
+
+
+def parse_validation_results(number, json_games):
+    """Graded outcomes from the proving validation record
+    (data_core/proving/validation/results_slip<N>.json) — the same
+    record the results card is graded from — for games the tracker
+    results table does not carry (the JSON-era slips grade into this
+    record and the ledger, never into the tracker, so their tracker
+    graded map is empty: item 179). Returns {game_id: {"winner":
+    tracker-style winner text, "score": "H-A" or None, "graded_score":
+    {home, away, home_score, away_score} or None}}.
+
+    The record's winner codes are fav/dog/draw (Slip #49's file is a
+    bare {game_id: code} map, winners only — its games get a winner
+    and no score). Team names come from the ledger's
+    favourite_team/dog_team for the game; a game the ledger does not
+    name falls back to the locked slip JSON's own moneylines (the
+    shorter price is the favourite). The winner text mirrors the
+    tracker convention ("Favourite (Team)" / "Underdog (Team)" /
+    "Draw") so pick_won settles it exactly as it settles a tracker
+    row. A game whose winner cannot be named is skipped — a result
+    is never invented. Scores are home-away, the same orientation
+    parse_final_scores reads from tracker fixture cells."""
+    path = os.path.join(BACKTEST, "data_core", "proving", "validation",
+                        f"results_slip{number}.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    if isinstance(data.get("winners"), dict):
+        winners, scores = data["winners"], data.get("scores") or {}
+    elif data and all(isinstance(v, str) for v in data.values()):
+        winners, scores = data, {}
+    else:
+        return {}
+    ledger = _ledger_teams()
+    out = {}
+    for gid, code in winners.items():
+        if code not in ("fav", "dog", "draw"):
+            continue
+        if code == "draw":
+            winner_text = "Draw"
+        else:
+            fav_team, dog_team = ledger.get(gid, (None, None))
+            if not fav_team or not dog_team:
+                jg = json_games.get(gid) or {}
+                home, away = jg.get("home"), jg.get("away")
+                if home and away:
+                    ml_h, ml_a = _json_moneylines(number).get(gid,
+                                                               (None, None))
+                    if isinstance(ml_h, (int, float)) \
+                            and isinstance(ml_a, (int, float)) \
+                            and ml_h != ml_a:
+                        fav_team, dog_team = (home, away) \
+                            if ml_h < ml_a else (away, home)
+            team = fav_team if code == "fav" else dog_team
+            if not team:
+                continue
+            winner_text = (f"Favourite ({team})" if code == "fav"
+                           else f"Underdog ({team})")
+        score, graded_score = None, None
+        sc = scores.get(gid)
+        if isinstance(sc, dict) \
+                and isinstance(sc.get("home_pts"), int) \
+                and isinstance(sc.get("away_pts"), int):
+            score = f"{sc['home_pts']}-{sc['away_pts']}"
+            jg = json_games.get(gid) or {}
+            if jg.get("home") and jg.get("away"):
+                graded_score = {"home": jg["home"], "away": jg["away"],
+                                "home_score": sc["home_pts"],
+                                "away_score": sc["away_pts"]}
+        out[gid] = {"winner": winner_text, "score": score,
+                    "graded_score": graded_score}
+    return out
+
+
+_JSON_MONEYLINES = {}
+
+
+def _json_moneylines(number):
+    """game_id -> (moneyline_home, moneyline_away) from the locked slip
+    JSONs, read once per slip. Only used to name a favourite when the
+    ledger does not name the game."""
+    if number in _JSON_MONEYLINES:
+        return _JSON_MONEYLINES[number]
+    out = {}
+    for rel in SLIP_JSONS.get(number, []):
+        try:
+            with open(os.path.join(BACKTEST, "data_core", rel),
+                      encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        games = data.get("games", []) if isinstance(data, dict) else []
+        if not isinstance(games, list):
+            games = []
+        for g in games:
+            if g.get("game_id"):
+                out[g["game_id"]] = (g.get("moneyline_home"),
+                                     g.get("moneyline_away"))
+    _JSON_MONEYLINES[number] = out
+    return out
+
+
 def parse_tip_times(number):
     """game_id -> aware datetime (UTC) from the slip JSONs' kickoff_utc."""
     tips = {}
@@ -1452,15 +1583,22 @@ def parse_user_bets(text):
 def slip_context(number, relpath):
     text = read_text(os.path.join(BACKTEST, relpath)) if relpath else None
     ctx = {"text": text, "games_table": {}, "graded": {}, "scores": {},
-           "tips": {}, "bet_layer": {}, "user_bets": [], "date": None,
-           "json_games": {}, "ledger_bets": [], "confidence_fires": [],
-           "chosen_bets": [], "detail": {}}
+           "record": {}, "tips": {}, "bet_layer": {}, "user_bets": [],
+           "date": None, "json_games": {}, "ledger_bets": [],
+           "confidence_fires": [], "chosen_bets": [], "detail": {}}
     if text is None:
         return ctx
     ctx["games_table"] = parse_games_table(text)
     ctx["json_games"] = parse_slip_json_games(number, text)
     ctx["graded"] = parse_results_table(text)
     ctx["scores"] = parse_final_scores(text)
+    # the proving validation record's graded outcomes, for games the
+    # tracker table does not carry (item 179). Kept APART from
+    # ctx["graded"]/ctx["scores"] on purpose: the bankroll settles off
+    # the tracker grade alone, so this display-layer record can never
+    # move a settled field — it only fills the slip games' missing
+    # winners, final scores and outcomes where the grade exists.
+    ctx["record"] = parse_validation_results(number, ctx["json_games"])
     ctx["bet_layer"] = parse_bet_layer(text, ctx["games_table"])
     # the multi-fire confidence list rides beside the bet layer (the
     # layer itself stays kind -> bet dict for every other consumer)
@@ -1606,6 +1744,13 @@ def _bet_row(slip_no, ctx, slip, kind, selection, stake, price, game_id, paper,
         won = pick_won(selection, ctx["graded"][game_id])
         if won is not None:
             result = "WON" if won else "LOST"
+    elif (ctx.get("record") or {}).get(game_id, {}).get("winner"):
+        # the validation record grades this game even where the
+        # tracker table never carried it (item 179) — same pick_won
+        # discipline, on the record's tracker-style winner text.
+        won = pick_won(selection, ctx["record"][game_id]["winner"])
+        if won is not None:
+            result = "WON" if won else "LOST"
     pnl = None
     if result is not None:
         status = "ENDED"
@@ -1619,7 +1764,10 @@ def _bet_row(slip_no, ctx, slip, kind, selection, stake, price, game_id, paper,
             "pick": selection, "stake_m": stake, "price": price, "kind": kind,
             "paper": paper, "status": status, "result": result, "pnl_m": pnl,
             "fire": None,
-            "final_score": ctx["scores"].get(game_id) if game_id else None,
+            "final_score": (ctx["scores"].get(game_id)
+                            or (ctx.get("record") or {}).get(
+                                game_id, {}).get("score"))
+            if game_id else None,
             "tip_at": edmonton_iso(tip) if tip else None}
 
 
@@ -2816,6 +2964,98 @@ def parse_strategy_history(proving):
     return out
 
 
+def _strategy_scope_text(cand):
+    """One strategy's "Built for" scope, in plain words, derived
+    ONLY from its registered spec in the proving registry: the
+    spec's league field, its recorded cup-league fields, its
+    family and kind, and its market fields. A restriction is
+    claimed only where those fields record it; anything else
+    falls back to the sport scope alone ("All sports"). No
+    purpose is invented for a spec that does not record one."""
+    spec = cand.get("spec") or {}
+    kind = spec.get("kind") or ""
+    family = cand.get("family") or ""
+    # --- sport scope ---
+    if spec.get("league") == "NBA":
+        sport = "Basketball only"
+    elif kind == "draw_consensus_league":
+        # the spec's league field names a soccer competition
+        # (AFCON Qualification, International Friendly)
+        sport = "Soccer only"
+    elif family.startswith("soccer-") or kind.startswith("soccer_"):
+        sport = "Soccer only"
+    elif family.startswith("nba-") or kind.startswith("basketball_"):
+        sport = "Basketball only"
+    elif family.startswith("nhl-"):
+        sport = "Hockey only"
+    elif spec.get("cup_leagues_named"):
+        # the spec's own cup-league fields name soccer cup
+        # competitions (Copa del Rey, DFB Pokal, ...)
+        sport = "Soccer only"
+    elif kind in ("draw_consensus", "draw_band", "draw_value"):
+        # the draw is a soccer outcome in this programme: the
+        # registered mechanisms record that these rules fire on
+        # soccer games (a draw cannot be picked in the other
+        # sports' rows)
+        sport = "Soccer only"
+    else:
+        sport = "All sports"
+    # --- kind of bet, only where the spec plainly records it ---
+    bet = None
+    if kind in ("draw_consensus", "draw_consensus_league",
+                "draw_band", "draw_value"):
+        bet = "draw bets"
+    elif kind == "cup_dog":
+        bet = "underdog bets in cup games"
+    elif kind == "cup_fav_fade":
+        bet = "bets against cup favourites"
+    elif kind == "homedog_rest":
+        bet = "home underdog bets"
+    elif kind == "goalie_backup":
+        bet = "bets against teams starting a backup goalie"
+    elif "totals" in kind or "totals" in family:
+        bet = "totals bets"
+    elif spec.get("market") == "points":
+        bet = "player points bets"
+    elif spec.get("markets"):
+        bet = "season bets"
+    elif kind == "inverse_vanguard":
+        bet = "bets against the Vanguard king's picks"
+    elif kind == "fade_king":
+        bet = "bets against the Grand King's picks"
+    elif kind == "slate_fade_fav":
+        bet = "bets against the favourite"
+    elif kind == "spread_line_gap":
+        bet = "handicap bets"
+    return sport + (" · " + bet if bet else "")
+
+
+def parse_strategy_scopes():
+    """LOOK-13 strategy-view follow-up (owner-approved 2026-12-07,
+    CONTINUITY §8 item 180): the per-strategy "Built for" line for
+    the strategy view header — what each strategy is built for,
+    read off its registered spec in data_core/proving/
+    candidates.json by _strategy_scope_text. Returns
+    {candidate_id: scope text}, or None when the registry cannot
+    be read, so the page simply omits the line on an old or
+    partial feed. Purely additive: no existing field changes."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "candidates.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            reg = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    cands = reg.get("candidates") if isinstance(reg, dict) else None
+    if not isinstance(cands, list):
+        return None
+    out = {}
+    for cand in cands:
+        if isinstance(cand, dict) and cand.get("id"):
+            out[cand["id"]] = _strategy_scope_text(cand)
+    return out or None
+
+
 KING_BUST_PLAIN_NAMES = {
     "legacy-tightenovr93": "The Legacy king",
     "regime-tightenovr93": "The Grand King (Regime)",
@@ -3422,8 +3662,14 @@ def main():
         ctx = contexts[slip["number"]]
         slip["date"] = ctx["date"]
         total = slip.get("games")
+        # graded for display = the tracker grade plus the validation
+        # record's outcomes for games the tracker never carried
+        # (item 179); the bankroll's settlement count is computed
+        # separately, off the tracker grade alone, in build_bankroll.
+        graded_ids = (set(ctx["graded"]) | set(ctx["record"])) \
+            & (set(ctx["games_table"]) | set(ctx["json_games"]))
         ended = total if (slip.get("status") == "GRADED" and total is not None) \
-            else len(ctx["graded"])
+            else len(graded_ids)
         slip["games_status"] = {"games_total": total, "games_ended": ended}
         # per-game list for the slip accordions + the Record Book: id,
         # fixture, tip time, league, sport, card pick + its frozen price,
@@ -3435,7 +3681,8 @@ def main():
         for gid in all_gids:
             g = ctx["games_table"].get(gid, {})
             tip = ctx["tips"].get(gid)
-            winner = ctx["graded"].get(gid)
+            rec = ctx["record"].get(gid) or {}
+            winner = ctx["graded"].get(gid) or rec.get("winner")
             jg = ctx["json_games"].get(gid, {})
             pick = jg.get("pick") or g.get("pick")
             outcome = None
@@ -3450,7 +3697,12 @@ def main():
                 "tip_at": edmonton_iso(tip) if tip else None,
                 "status": "ENDED" if winner else "PENDING",
                 "winner": winner,
-                "final_score": ctx["scores"].get(gid),
+                "final_score": ctx["scores"].get(gid) or rec.get("score"),
+                # the graded score split (home/away names + points)
+                # from the validation record, for the page's Final
+                # lines on games the live overlay never saw; None
+                # wherever the record carries no score.
+                "graded_score": rec.get("graded_score"),
                 "bet_call": g.get("bet_call"),
                 "league": jg.get("league") or g.get("league"),
                 "sport": jg.get("sport"),
@@ -3669,6 +3921,9 @@ def main():
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history
+    strategy_scopes = parse_strategy_scopes()
+    if strategy_scopes is not None:
+        status["strategy_scopes"] = strategy_scopes
     king_bust = parse_king_bust(proving)
     if king_bust is not None:
         status["king_bust"] = king_bust
