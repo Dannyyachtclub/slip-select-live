@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look9-2026-12-06">
+<meta name="slip-makeover" content="look10-2026-12-06">
 <title>Slip Select — Live Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
@@ -84,7 +84,24 @@
      stay in the file with their data untouched; they are
      simply not called by the face-lifted views. Bigger type,
      bigger tap targets, more air. Same data, same numbers.
-     Build stamp: LOOK-9. -->
+     Build stamp: LOOK-9.
+     LOOK-10 "ELECTRIC" (2026-12-06): the owner rejected LOOK-9
+     as a tidy-up, not a face-lift, and picked the direction
+     himself — "Electric sportsbook: dark with neon green and
+     gold, huge numbers", plus charts, moving visuals, banners,
+     images, graphs, expanding buttons and live feeds. So: a
+     deep near-black green ground, neon green as the primary
+     accent, gold for crowns and chosen bets, display-size
+     numerals for the wallet, scores, prices and the proof
+     count. The slips become a scoreboard (huge scores, neon
+     live clock, chosen games pinned with a gold glow, winners
+     stamped), the leaderboard opens with a stepped podium
+     (gold / silver / bronze blocks) over money bars and form
+     blocks, Home gains the road-to-1,000 gauge, a neon wallet
+     chart and a live feed from the desk's own event stream,
+     and rows and game cards expand on tap. Decorative art is
+     inline SVG/CSS only — the file stays self-contained.
+     Same data, same numbers, new face. Build stamp: LOOK-10. -->
 <style>
 :root{
   --bg:#06080f; --bg2:#090d17;
@@ -922,10 +939,229 @@ h2.sec{margin:34px 0 6px}
 .standbadge.win{background:rgba(61,220,151,.18);color:var(--pos);border:1px solid rgba(61,220,151,.6)}
 .standbadge.lose{background:rgba(255,107,122,.16);color:#ff9aa6;border:1px solid rgba(255,107,122,.55)}
 .standbadge.level{background:rgba(255,180,84,.16);color:var(--amb);border:1px solid rgba(255,180,84,.55)}
+
+/* ================= LOOK-10 "ELECTRIC" (2026-12-06) =================
+   The full theme overhaul the owner ordered: deep near-black
+   green ground, neon green primary, gold secondary, display-size
+   numerals. This layer re-skins every surface the earlier looks
+   built — nothing of the old cockpit palette survives in the
+   main views. Decorative art is inline SVG (data URI) and CSS
+   only; the file stays self-contained. Motion stays cheap and
+   honours prefers-reduced-motion (the global reduce rule above
+   plus the explicit guards at the bottom of this layer). */
+:root{
+  --bg:#030604; --bg2:#071009;
+  --card:#08130c; --card2:#0c1d12; --inset:#040a06;
+  --line:#1e4d2f; --line-soft:#173d26; --line-faint:#0e2a19;
+  --ink:#f4fff8; --mut:#a9c4b2; --dim:#7e9a89;
+  --volt:#00ff87; --volt-deep:#00cc6a; --volt-ink:#02120a;
+  --gold:#ffd21f; --gold-hi:#ffe95c;
+  --pos:#00ff87; --neg:#ff4664; --amb:#ffb02e; --blu:#22d3ee; --vio:#c084fc;
+}
+body{background:
+  radial-gradient(900px 480px at 110% -10%,rgba(0,255,135,.10),transparent 55%),
+  radial-gradient(820px 520px at -15% 30%,rgba(0,255,135,.05),transparent 55%),
+  radial-gradient(760px 520px at 50% 118%,rgba(255,210,31,.06),transparent 60%),
+  var(--bg)}
+/* surfaces: darker glass, neon-tinted edges, a green glow in the shadow */
+.card,.stat,.ticket,.statusline,.linebox,details.gamesdet,.since,.riskgauge,.hcard{
+  background:linear-gradient(165deg,rgba(0,255,135,.05),rgba(255,255,255,.012) 55%),var(--card);
+  border:1px solid rgba(0,255,135,.16);border-radius:18px;
+  box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 22px rgba(0,255,135,.04),inset 0 1px 0 rgba(255,255,255,.05)}
+table{background:var(--card);border-color:rgba(0,255,135,.16)}
+th{background:var(--inset)}
+.topbar{background:rgba(3,6,4,.88);border-bottom:1px solid rgba(0,255,135,.22)}
+.brand-emblem{border-color:rgba(0,255,135,.4);background:#06130b}
+.brand-name em{color:var(--volt);text-shadow:0 0 14px rgba(0,255,135,.55)}
+.hdr-wallet{font-size:1.32rem;color:var(--volt);text-shadow:0 0 12px rgba(0,255,135,.35)}
+.hdr-fresh{color:var(--gold-hi);font-size:.92rem}
+.botnav{background:rgba(3,6,4,.9);border-top:1px solid rgba(0,255,135,.25)}
+.navbtn[aria-selected="true"]{color:var(--volt)}
+.navbtn[aria-selected="true"]::before{background:var(--volt);box-shadow:0 0 10px rgba(0,255,135,.7)}
+.navbtn.nav-today{background:linear-gradient(180deg,var(--volt),var(--volt-deep));color:var(--volt-ink);
+  box-shadow:0 12px 26px rgba(0,255,135,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn{background:linear-gradient(180deg,var(--volt),var(--volt-deep));color:var(--volt-ink);
+  box-shadow:0 8px 22px rgba(0,255,135,.28)}
+.btn-ghost{background:transparent;color:var(--volt);border:1px solid rgba(0,255,135,.55);box-shadow:none}
+.buildstamp{background:linear-gradient(90deg,var(--volt),var(--volt-deep));color:var(--volt-ink);
+  box-shadow:0 0 16px rgba(0,255,135,.45)}
+::selection{background:rgba(0,255,135,.35)}
+:focus-visible{outline-color:var(--volt)}
+/* display numerals: wallet, prices, stat values, balances */
+.hero-num{font-size:4.6rem;text-shadow:0 0 34px rgba(0,255,135,.35)}
+.hero-wallet{border-color:rgba(0,255,135,.4);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 44px rgba(0,255,135,.09),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero-wallet .hw-shade{background:linear-gradient(120deg,rgba(3,6,4,.93) 26%,rgba(3,6,4,.55) 78%)}
+.stat .v{font-size:1.9rem}
+.lb-bal .v{font-size:1.9rem}
+.pod-1 .lb-bal .v{font-size:2.2rem}
+.bbt-pick{font-size:2rem}
+.tabpane[data-pane="overview"] .bbt-pick{font-size:2.15rem}
+.ticket .tk-pick{font-size:1.95rem}
+.spot-pick{font-size:1.6rem}
+.sys-v{font-size:1.45rem}
+/* section headers: neon tick, bright ink */
+.tabpane h2.sec::before{background:linear-gradient(90deg,var(--volt) 62%,var(--gold) 62%);box-shadow:0 0 10px rgba(0,255,135,.4)}
+/* tab banners: gradient + an inline-SVG lightning motif */
+.tabbanner{background:linear-gradient(120deg,rgba(0,255,135,.17),rgba(0,255,135,.03) 46%,rgba(255,210,31,.12)),var(--card2);
+  border-color:rgba(0,255,135,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.tabbanner:before{background:linear-gradient(180deg,var(--volt),var(--gold));width:6px}
+.tabbanner::after{content:"";position:absolute;right:6px;top:50%;transform:translateY(-50%);width:104px;height:104px;opacity:.13;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z' fill='%2300ff87'/></svg>") center/contain no-repeat}
+.tabbanner h2{text-shadow:0 0 18px rgba(0,255,135,.25)}
+/* Grand Pick: the full gold banner treatment */
+.ticket:not(.plain){background:linear-gradient(140deg,rgba(255,210,31,.22),rgba(255,210,31,.05) 55%,rgba(0,255,135,.05)),var(--card2);
+  border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(255,210,31,.16)}
+.ticket:not(.plain)::after{content:"";position:absolute;right:10px;top:10px;width:74px;height:74px;opacity:.16;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 4h10v5a5 5 0 0 1-10 0V4z' fill='none' stroke='%23ffd21f' stroke-width='1.6'/><path d='M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4' fill='none' stroke='%23ffd21f' stroke-width='1.6'/><path d='M12 14v3M8.5 20h7M12 17c-1 0-1.5 1.4-1.5 3h3c0-1.6-.5-3-1.5-3z' fill='none' stroke='%23ffd21f' stroke-width='1.6'/></svg>") center/contain no-repeat}
+.bbt-ticket.grand{border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(255,210,31,.18)}
+.bbt-ticket.grand .bbt-kind{background:linear-gradient(90deg,var(--gold),var(--gold-hi));color:#231a02}
+.bbt-kind{background:linear-gradient(90deg,var(--volt),var(--volt-deep));color:var(--volt-ink)}
+/* kings banner + ticker ride the new ground */
+.banner{border-color:rgba(0,255,135,.2)}
+.banner::before{opacity:.34}
+.banner::after{background:linear-gradient(180deg,rgba(3,6,4,.3),rgba(3,6,4,.82) 78%)}
+.bk{background:rgba(3,6,4,.6);border-left-color:rgba(0,255,135,.5)}
+.bk.grand{border-color:rgba(255,210,31,.7);box-shadow:0 0 0 1px rgba(255,210,31,.25),0 8px 22px rgba(255,210,31,.1)}
+.ticker,.gticker{background:rgba(3,6,4,.6);border-color:rgba(0,255,135,.18)}
+.gt-tm{color:var(--volt)}
+/* live glow: a chosen bet in play breathes neon */
+.tk-live{animation:lxglow 2.2s ease-in-out infinite}
+@keyframes lxglow{0%,100%{box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 0 rgba(0,255,135,0)}50%{box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 24px 3px rgba(0,255,135,.38)}}
+.ck-dot.ok,.statusline .dot{box-shadow:0 0 10px rgba(0,255,135,.6)}
+/* the wallet chart goes neon (line + area); its labels keep the true figures */
+.bc-line{stroke:var(--volt);filter:drop-shadow(0 0 7px rgba(0,255,135,.55))}
+#bcgrad stop{stop-color:#00ff87}
+.bankchart{filter:drop-shadow(0 0 18px rgba(0,255,135,.10))}
+/* race + fill bars in neon */
+.race-fill.p,.wrace-fill.full{background:linear-gradient(90deg,#0a7a44,var(--pos) 60%,var(--volt));box-shadow:0 0 14px rgba(0,255,135,.35)}
+.wfill-bar{background:linear-gradient(90deg,var(--volt-deep),var(--volt));box-shadow:0 0 10px rgba(0,255,135,.3)}
+.vrace-fill{background:linear-gradient(90deg,var(--blu),var(--volt));box-shadow:0 0 12px rgba(0,255,135,.35)}
+.cc-fill{background:linear-gradient(90deg,var(--blu),var(--volt))}
+.margin-h{background:linear-gradient(90deg,#0e6e7e,var(--blu))}
+.margin-a{background:linear-gradient(90deg,var(--gold),#c25e10)}
+.cc-badge{background:#0a2417;color:#b9ffd9;border-color:#1e5c39}
+.cc-badge.chosen{background:#0a2e1c;color:var(--pos);border-color:#1d7a52}
+.roi-bar.liv{background:var(--volt)}
+.secbtn[aria-selected="true"]{border-color:rgba(0,255,135,.6)}
+.catchip[aria-selected="true"]{background:linear-gradient(180deg,var(--volt),var(--volt-deep));color:var(--volt-ink);border-color:var(--volt);box-shadow:0 6px 18px rgba(0,255,135,.3)}
+.spot-flag{background:linear-gradient(90deg,var(--gold),var(--gold-hi));color:#231a02}
+.spot-card{border-color:rgba(255,210,31,.75);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 22px rgba(255,210,31,.10)}
+.king{border-top-color:rgba(0,255,135,.55)}
+.pchip{border-color:var(--line)}
+.conf i.on{background:var(--pos);box-shadow:0 0 6px rgba(0,255,135,.5)}
+.standbadge.win{background:rgba(0,255,135,.16);color:var(--pos);border-color:rgba(0,255,135,.6)}
+.standbadge.lose{background:rgba(255,70,100,.14);color:#ff8ba0;border-color:rgba(255,70,100,.55)}
+.standbadge.level{background:rgba(255,176,46,.15);color:var(--amb);border-color:rgba(255,176,46,.55)}
+.reschip.WON{background:rgba(0,255,135,.15);color:var(--pos);border-color:rgba(0,255,135,.55)}
+.reschip.LOST{background:rgba(255,70,100,.13);color:#ff8ba0;border-color:rgba(255,70,100,.5)}
+.ld-rank{border-color:var(--line)}
+.medal.m1{box-shadow:0 6px 18px rgba(255,210,31,.4)}
+
+/* ---------- LOOK-10: the road-to-1,000 gauge ---------- */
+.lx-gauge{border-radius:18px;padding:18px 20px;margin-bottom:16px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(0,255,135,.13),rgba(0,255,135,.02) 55%),var(--card2);
+  border:1px solid rgba(0,255,135,.4);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 26px rgba(0,255,135,.07)}
+.lx-gauge .lx-g-l{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
+.lx-gauge-num{font-size:3.6rem;font-weight:900;line-height:1.02;letter-spacing:-.02em;color:var(--ink);margin-top:4px}
+.lx-gauge-num .of{color:var(--volt);text-shadow:0 0 20px rgba(0,255,135,.4)}
+.lx-gauge-sub{color:var(--mut);font-size:.95rem;margin-top:2px}
+.lx-gauge-track{height:26px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(0,255,135,.3);margin-top:12px;overflow:hidden}
+.lx-gauge-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--volt-deep),var(--volt));
+  box-shadow:0 0 18px rgba(0,255,135,.55);transform-origin:left center;animation:vizgrow 1.2s cubic-bezier(.22,.8,.3,1)}
+
+/* ---------- LOOK-10: the podium (Overall board) ---------- */
+.lx-pod{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;align-items:end;margin:8px 0 20px}
+.lx-pod-block{text-align:center;border-radius:16px 16px 0 0;padding:16px 8px 12px;position:relative;overflow:hidden}
+.lx-pod-block .lx-pod-name{font-weight:900;font-size:1rem;line-height:1.25;margin-top:6px}
+.lx-pod-block .lx-pod-bal{font-size:1.85rem;font-weight:900;line-height:1.05;margin-top:2px}
+.lx-pod-1 .lx-pod-bal{font-size:2.3rem}
+.lx-pod-block .lx-pod-line{font-size:.82rem;margin-top:3px;opacity:.92}
+.lx-pod-block .lx-pod-step{display:block;border-radius:6px 6px 0 0;margin:12px 6px -12px}
+.lx-pod-1{background:linear-gradient(180deg,rgba(255,210,31,.30),rgba(255,210,31,.05));border:1px solid var(--gold);border-bottom:0;box-shadow:0 0 26px rgba(255,210,31,.14)}
+.lx-pod-1 .lx-pod-step{height:40px;background:linear-gradient(180deg,rgba(255,210,31,.4),rgba(255,210,31,.08))}
+.lx-pod-2{background:linear-gradient(180deg,rgba(207,214,228,.20),rgba(207,214,228,.04));border:1px solid #9aa7bd;border-bottom:0}
+.lx-pod-2 .lx-pod-step{height:26px;background:linear-gradient(180deg,rgba(207,214,228,.32),rgba(207,214,228,.06))}
+.lx-pod-3{background:linear-gradient(180deg,rgba(224,154,90,.22),rgba(224,154,90,.04));border:1px solid #c07f45;border-bottom:0}
+.lx-pod-3 .lx-pod-step{height:15px;background:linear-gradient(180deg,rgba(224,154,90,.34),rgba(224,154,90,.06))}
+.lx-pod-medal{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.lx-pod-1 .lx-pod-medal{background:linear-gradient(145deg,#ffe95c,#d9a92f);color:#231a02;box-shadow:0 6px 18px rgba(255,210,31,.45)}
+.lx-pod-2 .lx-pod-medal{background:linear-gradient(145deg,#f2f5fb,#9aa7bd);color:#141a26}
+.lx-pod-3 .lx-pod-medal{background:linear-gradient(145deg,#f0b183,#a86a35);color:#241304}
+@media(max-width:560px){
+  .lx-pod{display:flex;flex-direction:column;align-items:stretch}
+  .lx-pod-1{order:1}.lx-pod-2{order:2}.lx-pod-3{order:3}
+  .lx-pod-block .lx-pod-step{display:none}
+}
+
+/* ---------- LOOK-10: money bars + form blocks on ranked rows ---------- */
+.lx-mbar{height:12px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid var(--line-faint);margin-top:9px;overflow:hidden}
+.lx-mbar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--volt-deep),var(--volt));
+  box-shadow:0 0 10px rgba(0,255,135,.35);transform-origin:left center;animation:vizgrow 1.1s cubic-bezier(.22,.8,.3,1)}
+.lx-mbar-fill.neg{background:linear-gradient(90deg,#8c2438,var(--neg));box-shadow:0 0 10px rgba(255,70,100,.3)}
+.lx-mbar-lab{font-size:.76rem;color:var(--mut);margin-top:3px}
+.lx-form{display:flex;gap:4px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.lx-form-lab{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.lx-fb{width:19px;height:19px;border-radius:5px;font-size:.62rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.lx-fb.w{background:var(--pos);color:#02120a;box-shadow:0 0 7px rgba(0,255,135,.35)}
+.lx-fb.l{background:var(--neg);color:#fff}
+.lx-fb.z{background:var(--card2);color:var(--mut);border:1px solid var(--line-faint)}
+
+/* ---------- LOOK-10: expanding rows (accordion) ---------- */
+.lx-acc-btn{margin-top:11px;background:transparent;border:1px solid rgba(0,255,135,.45);color:var(--volt);
+  border-radius:999px;padding:9px 16px;font-weight:800;font-size:.86rem;cursor:pointer;min-height:44px;font-family:inherit}
+.lx-acc-btn:active{background:rgba(0,255,135,.12)}
+.lx-acc-body{display:none;margin-top:11px;border-top:1px dashed var(--line);padding-top:11px;text-align:left}
+.lx-acc-body.open{display:block;animation:panefade .3s ease}
+.lx-acc-body .lx-drow{padding:5px 0;border-bottom:1px solid var(--line-faint);font-size:.9rem}
+.lx-acc-body .lx-drow:last-child{border-bottom:0}
+.lx-acc-body .lx-dh{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:8px 0 2px}
+.lx-acc-body .lx-dh:first-child{margin-top:0}
+
+/* ---------- LOOK-10: scoreboard slip rows ---------- */
+.sb-list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.sb-row{background:linear-gradient(165deg,rgba(0,255,135,.045),rgba(255,255,255,.01) 55%),var(--card);
+  border:1px solid var(--line-soft);border-radius:16px;padding:13px 15px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.sb-row.chosen{border:2px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 20px rgba(255,210,31,.22)}
+.sb-row.live{border-color:rgba(0,255,135,.6);animation:lxglow 2.4s ease-in-out infinite}
+.sb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb-meta{color:var(--dim);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sb-teams{font-weight:800;font-size:1.08rem;line-height:1.3;margin-top:5px}
+.sb-main{display:flex;align-items:center;gap:16px;margin-top:4px;flex-wrap:wrap}
+.sb-score{font-size:2.7rem;font-weight:900;line-height:1;letter-spacing:-.01em}
+.sb-score .sep{color:var(--dim);font-weight:700;padding:0 2px}
+.sb-clock{color:var(--volt);font-weight:900;font-size:1.1rem;text-shadow:0 0 12px rgba(0,255,135,.45)}
+.sb-state{color:var(--mut);font-size:.9rem;font-weight:700}
+.sb-pickline{margin-top:7px;font-size:.95rem}
+.sb-pick{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800;font-size:.86rem;
+  background:rgba(0,255,135,.12);color:var(--pos);border:1px solid rgba(0,255,135,.5)}
+.sb-row.chosen .sb-pick{background:rgba(255,210,31,.16);color:var(--gold-hi);border-color:rgba(255,210,31,.65);box-shadow:0 0 12px rgba(255,210,31,.25)}
+.sb-stamp{display:inline-block;font-weight:900;letter-spacing:.1em;font-size:.92rem;padding:5px 14px;border-radius:8px;transform:rotate(-3deg)}
+.sb-stamp.won{background:linear-gradient(90deg,var(--gold),var(--gold-hi));color:#231a02;box-shadow:0 6px 16px rgba(255,210,31,.35)}
+.sb-stamp.lost{background:transparent;color:#ff8ba0;border:2px solid rgba(255,70,100,.7)}
+.sb-stamp.level{background:transparent;color:var(--amb);border:2px solid rgba(255,176,46,.65)}
+
+/* ---------- LOOK-10: the live feed ---------- */
+.lx-feed{border-radius:18px;padding:16px 18px;margin-bottom:16px;
+  background:linear-gradient(165deg,rgba(0,255,135,.05),rgba(255,255,255,.012) 55%),var(--card);
+  border:1px solid rgba(0,255,135,.2);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.lx-feed-head{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.12rem}
+.lx-feed-head .lx-feed-sub{margin-left:auto;color:var(--mut);font-size:.8rem;font-weight:600;text-align:right}
+.lx-feed-row{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-faint)}
+.lx-feed-row:last-child{border-bottom:0;padding-bottom:2px}
+.lx-feed-at{flex:0 0 62px;color:var(--volt);font-size:.8rem;font-weight:800;padding-top:2px}
+.lx-feed-main{flex:1 1 auto;min-width:0}
+.lx-feed-t{font-weight:700;font-size:.95rem;line-height:1.35}
+.lx-feed-d{color:var(--mut);font-size:.87rem;line-height:1.4;margin-top:1px}
+.lx-feed-agent{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+@media (prefers-reduced-motion: reduce){
+  .tk-live,.sb-row.live{animation:none}
+  .lx-mbar-fill,.lx-gauge-fill{animation:none}
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#030a08">
+<meta name="theme-color" content="#030604">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -948,7 +1184,7 @@ h2.sec{margin:34px 0 6px}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><img class="emblem-foot" src="art/emblem.png" alt="" aria-hidden="true"><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:10px">LOOK-9 · The Face-Lift · Dec 6</span></footer>
+  <footer><img class="emblem-foot" src="art/emblem.png" alt="" aria-hidden="true"><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:10px">LOOK-10 · Electric · Dec 6</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -2363,6 +2599,7 @@ function lbRowHTML(r,i,delayStep){
     +'<div class="lb-stats num">Won <b>'+num(r.w)+'</b> · Lost <b>'+num(r.l)+'</b> · '+num(r.games)+' games played · won '+lbWinrate(r.w,r.l)+' of them</div>'
     +'<div class="lb-stats">Profit % <b class="num '+cls(r.roi)+'">'+pct(r.roi)+'</b> — '+esc(roiNote(r.roi))+'</div>'
     +(r.brake?BRAKE_HTML:"")
+    +(r.receipts?lxFormHTML(r.receipts):"")
     +receiptsHTML(r.receipts)
     +'</div>'
     +'<div class="lb-bal"><div class="v num">'+usd(r.bal)+'</div><div class="s">Profit / loss <span class="num '+cls(r.pnl)+'">'+usdS(r.pnl)+'</span></div>'
@@ -3312,12 +3549,19 @@ function leaderboardHTML(){
   h+='<div class="card" style="border-style:dashed;text-align:center;padding:12px 14px"><strong>Doing nothing: '+usd(npBal)+'</strong> — every wallet above this line is beating doing nothing. Every wallet below it would have been better off never betting at all.</div>';
   h+='<h3 style="margin:18px 0 10px">In play — ranked</h3>';
   if(!rows.length) h+='<div class="card"><div class="mut">No wallet has a graded game yet.</div></div>';
+  /* LOOK-10: the stepped podium (gold / silver / bronze blocks)
+     replaces the old card podium — same lbRows() ranking, the
+     top three on blocks, the ranked list continuing below. */
+  const pod=lxPodiumHTML();
+  if(pod) h+=pod;
   if(rows.length>=3){
-    h+='<div class="podium">'
-      +'<div class="pod-slot pod-1">'+lbRowHTML(rows[0],0,70)+'</div>'
-      +'<div class="pod-slot pod-2">'+lbRowHTML(rows[1],1,70)+'</div>'
-      +'<div class="pod-slot pod-3">'+lbRowHTML(rows[2],2,70)+'</div>'
-      +'</div>';
+    if(!pod){
+      h+='<div class="podium">'
+        +'<div class="pod-slot pod-1">'+lbRowHTML(rows[0],0,70)+'</div>'
+        +'<div class="pod-slot pod-2">'+lbRowHTML(rows[1],1,70)+'</div>'
+        +'<div class="pod-slot pod-3">'+lbRowHTML(rows[2],2,70)+'</div>'
+        +'</div>';
+    }
     rows.slice(3).forEach(function(r,i){ h+=lbRowHTML(r,i+3,70); });
   }else{
     rows.forEach(function(r,i){ h+=lbRowHTML(r,i,70); });
@@ -3380,6 +3624,13 @@ function catRowHTML(o,i){
     +'<div class="ld-main"><div class="ld-name">'+esc(o.name)+(o.tags||"")+'</div>'
     +'<div class="ld-line">'+o.main+'</div>'
     +(o.sub?'<div class="ld-line mut">'+o.sub+'</div>':"")
+    /* LOOK-10: the money bar (wallet size against the fullest
+       wallet on this board), the recent-form blocks and the
+       tap-to-expand splits — all from the candidate's own
+       record, passed in by the board builders via catExtras(). */
+    +(typeof o.barW==="number"&&o.barW>0?'<div class="lx-mbar"><div class="lx-mbar-fill'+(o.barNeg?" neg":"")+'" style="width:'+o.barW.toFixed(1)+'%"></div></div>'+(o.barLab?'<div class="lx-mbar-lab">'+esc(o.barLab)+'</div>':""):"")
+    +(o.form?lxFormHTML(o.form):"")
+    +(o.detail?'<button class="lx-acc-btn" data-more="See the sport splits and latest games" data-less="Hide the splits" aria-expanded="false" onclick="lxTgl(this)">See the sport splits and latest games</button><div class="lx-acc-body">'+o.detail+'</div>':"")
     +'</div>'
     +'<div class="ld-profit"><div class="ld-pv num '+cls(o.score)+'">'+pv+'</div>'
     +'<div class="ld-ps">'+esc(o.scoreNote||"")+'</div></div></article>';
@@ -3407,10 +3658,12 @@ function catSportHTML(sport,label){
     +'<p class="sec-sub">Ranked by profit on '+label.toLowerCase()+' games only. A strategy needs at least 10 priced '+label.toLowerCase()+' bets on new games to appear here.</p>';
   list.slice(0,15).forEach(function(c,i){
     const bs=c.by_sport[sport];
+    const ex=catExtras(c,list);
     h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(bs.W||0)+' wins, '+num(bs.L||0)+' losses</b> · '+num(bs.priced||0)+' priced '+label.toLowerCase()+' bets on new games',
       sub:'Wallet stands at '+usd(catWallet(c))+' (all sports together)',
-      score:bs.roi_pct,scoreNote:roiNote(bs.roi_pct)},i);
+      score:bs.roi_pct,scoreNote:roiNote(bs.roi_pct),
+      barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
   return h;
 }
@@ -3427,10 +3680,12 @@ function catGraduatesHTML(){
     +'<p class="sec-sub"><b>Graduated — proven on 100+ new games.</b> These are the only strategies that have cleared the full proof bar: at least 100 priced bets on new games, a real score above zero, and a careful score above zero after the luck haircut.</p>';
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
+    const ex=catExtras(c,list);
     h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge">GRADUATED — PROVEN ON 100+ NEW GAMES</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Careful score: '+esc(roiNote(c.shrunk_roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
-      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct)},i);
+      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
+      barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
   return h;
 }
@@ -3450,10 +3705,12 @@ function catMostGamesHTML(){
     +'<p class="sec-sub">Ranked by how many priced bets each strategy has on new games — the longest records first, with both scores side by side. More games behind a score means less room for luck to hide in it.</p>';
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
+    const ex=catExtras(c,list);
     h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+(typeof c.shrunk_roi_pct==="number"?(' · Careful score: '+esc(roiNote(c.shrunk_roi_pct))):"")+' · Wallet stands at '+usd(catWallet(c)),
-      score:(typeof fr.roi_pct==="number"?fr.roi_pct:null),pvText:num(fr.priced||0),scoreNote:"priced bets on new games"},i);
+      score:(typeof fr.roi_pct==="number"?fr.roi_pct:null),pvText:num(fr.priced||0),scoreNote:"priced bets on new games",
+      barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
   return h;
 }
@@ -3470,10 +3727,12 @@ function catCarefulHTML(){
     +'<p class="sec-sub">Ranked by the careful score — the score after the luck haircut. A small sample is shrunk toward zero, so a short lucky run cannot top this board. A strategy needs at least 30 priced bets on new games to appear here.</p>';
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
+    const ex=catExtras(c,list);
     h+=catRowHTML({name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
-      score:c.shrunk_roi_pct,scoreNote:roiNote(c.shrunk_roi_pct)},i);
+      score:c.shrunk_roi_pct,scoreNote:roiNote(c.shrunk_roi_pct),
+      barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
   return h;
 }
@@ -3490,10 +3749,12 @@ function catSmallStarsHTML(){
     +'<p class="sec-sub">The biggest profits on the fewest games — between 10 and 59 priced bets on new games. These are chances worth watching, not proof: every row is tagged, and a strategy only loses the tag by reaching 100 priced bets and graduating.</p>';
   list.slice(0,15).forEach(function(c,i){
     const fr=c.forward_record||{};
+    const ex=catExtras(c,list);
     h+=catRowHTML({name:plainName(c.id),tags:' <span class="badge" style="background:#5a4512;color:#ffd97a">SMALL SAMPLE — NOT PROVEN YET</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · only '+num(fr.priced||0)+' priced bets on new games',
       sub:'Small sample — not proven yet · Wallet stands at '+usd(catWallet(c)),
-      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct)},i);
+      score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
+      barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
   return h;
 }
@@ -4649,7 +4910,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-9 · The Face-Lift · Dec 6</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-10 · Electric · Dec 6</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -4784,7 +5045,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-9 \u00b7 THE FACE-LIFT \u00b7 DEC 6</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-10 \u00b7 ELECTRIC \u00b7 DEC 6</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -5097,9 +5358,9 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+provenLeaderHTML()+spotlightHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+provenLeaderHTML()+spotlightHTML()+lxFeedHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
-      +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
+      +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
       +pane("slips", tabBanner("slips")+slips2HTML())
@@ -5109,9 +5370,9 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+provenLeaderHTML()+spotlightHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+provenLeaderHTML()+spotlightHTML()+lxFeedHTML()+todayHTML()+raceHTML(5)+leadersBoardHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+betsToBetHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+bankrollChartHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML())
-      +pane("today", tabBanner("today")+ckTicketsHTML()+todaySlipHTML())
+      +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
       +pane("slips", tabBanner("slips")+slipsHTML())
@@ -5134,6 +5395,211 @@ function render(){
   tickerStart();
   countdownStart();
   raceAnimate();
+}
+
+/* ================= LOOK-10 "ELECTRIC" (2026-12-06) =================
+   The new visuals, all fed from the same status.json fields the
+   rest of the page already reads — no new numbers anywhere:
+   - the podium (the Overall board's top three wallets, from
+     lbRows(), the same ranking the board itself uses);
+   - the road-to-1,000 gauge (the proving board's fresh count);
+   - the scoreboard (the hero slip's games, their live blocks,
+     the desk's own picks and the chosen-bet layer);
+   - the live feed (the exporter's own events stream);
+   - form blocks (a strategy's graded receipts, oldest first);
+   - tap-to-expand detail (prices, the kings' picks, per-sport
+     splits, latest graded games — all already in the feed).
+   Expansion state resets on the 60-second re-render; that is
+   accepted, and a re-render never depends on it. */
+function lxTgl(btn){
+  const b=btn.nextElementSibling;
+  if(!b) return;
+  const open=b.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  const more=btn.getAttribute("data-more"), less=btn.getAttribute("data-less");
+  if(more&&less) btn.textContent=open?less:more;
+}
+function lxFormHTML(receipts){
+  if(!receipts||!receipts.length) return "";
+  const last=receipts.slice(-10);
+  let blocks="";
+  for(const r of last){
+    const c=r.result==="won"?"w":(r.result==="lost"?"l":"z");
+    blocks+='<span class="lx-fb '+c+'" title="'+esc(r.fixture||"")+' \u2014 '+(r.result==="won"?"won":"lost")+'">'+(c==="w"?"W":(c==="l"?"L":"\u2013"))+'</span>';
+  }
+  return '<div class="lx-form"><span class="lx-form-lab">Recent form</span>'+blocks+'</div>';
+}
+function lxPodiumHTML(){
+  const R=lbRows();
+  const rows=R.rows.slice(0,3);
+  if(rows.length<3) return "";
+  const block=function(r,place){
+    return '<div class="lx-pod-block lx-pod-'+place+'"><span class="lx-pod-medal">'+(place===1?"\u265b":String(place))+'</span>'
+      +'<div class="lx-pod-name">'+esc(r.name)+'</div>'
+      +'<div class="lx-pod-bal num">'+usd(r.bal)+'</div>'
+      +'<div class="lx-pod-line num '+cls(r.roi)+'">'+(typeof r.roi==="number"?((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"):"\u2014")+'</div>'
+      +'<div class="lx-pod-line">'+esc(roiNote(r.roi))+'</div>'
+      +'<div class="lx-pod-line">'+num(r.w)+' wins \u00b7 '+num(r.l)+' losses \u00b7 '+num(r.games)+' games</div>'
+      +'<span class="lx-pod-step"></span></div>';
+  };
+  return '<div class="lx-pod" role="img" aria-label="Podium: first '+esc(rows[0].name)+', second '+esc(rows[1].name)+', third '+esc(rows[2].name)+'">'
+    +block(rows[1],2)+block(rows[0],1)+block(rows[2],3)+'</div>';
+}
+function lxGaugeHTML(){
+  const fr=(S&&S.proving&&typeof S.proving.fresh_games_available==="number")?S.proving.fresh_games_available:null;
+  if(fr==null) return "";
+  const pctv=Math.max(0,Math.min(100,fr/10));
+  return '<div class="lx-gauge"><div class="lx-g-l">The road to 1,000 proven games</div>'
+    +'<div class="lx-gauge-num num">'+num(fr)+' <span class="of">of 1,000</span></div>'
+    +'<div class="lx-gauge-sub">New games graded so far \u2014 the only games that count as proof. '+num(Math.max(0,1000-fr))+' to go before the proof is complete.</div>'
+    +'<div class="lx-gauge-track"><div class="lx-gauge-fill" style="width:'+pctv.toFixed(1)+'%"></div></div></div>';
+}
+function lxFeedHTML(){
+  const evs=((S&&S.events)||[]).slice();
+  if(!evs.length) return "";
+  evs.sort(function(a,b){ return String(b.at||"").localeCompare(String(a.at||"")); });
+  const top=evs.slice(0,10);
+  const live=ckLiveGames().length>0;
+  let h='<div class="lx-feed"><div class="lx-feed-head"><span class="livedot2"'+(live?"":' style="animation:none;opacity:.5"')+'></span> Live feed'
+    +'<span class="lx-feed-sub">'+(live?"Games are in play right now":"Newest first \u00b7 from the desk\u2019s own record")+'</span></div>';
+  for(const e of top){
+    h+='<div class="lx-feed-row"><span class="lx-feed-at">'+esc(ccTime(e.at))+'</span><div class="lx-feed-main">'
+      +(e.agent?'<div class="lx-feed-agent">'+esc(prose$(e.agent))+'</div>':"")
+      +'<div class="lx-feed-t">'+esc(prose$(e.title||""))+'</div>'
+      +(e.detail?'<div class="lx-feed-d">'+esc(prose$(e.detail))+'</div>':"")
+      +'</div></div>';
+  }
+  return h+'</div>';
+}
+function lxChosenIds(slip){
+  const ids={};
+  if(!slip) return ids;
+  for(const p of ((S.bankroll||{}).pending||[])){ if(p.slip===slip.number&&p.game_id) ids[p.game_id]=true; }
+  for(const c of (slip.choices||slip.top3||[])){ if(c.game_id) ids[c.game_id]=true; }
+  return ids;
+}
+function lxGameDetailHTML(g,det){
+  let inner="";
+  const pr=det.prices||{};
+  const bits=[];
+  if(pr.home!=null) bits.push(esc(det.home||"Home")+' '+num(pr.home));
+  if(pr.draw!=null) bits.push('Draw '+num(pr.draw));
+  if(pr.away!=null) bits.push(esc(det.away||"Away")+' '+num(pr.away));
+  if(bits.length) inner+='<div class="lx-dh">Prices on the card</div><div class="lx-drow">'+bits.join(' \u00b7 ')+'</div>';
+  const kings=det.kings||[];
+  if(kings.length){
+    inner+='<div class="lx-dh">The kings\u2019 picks</div>';
+    for(const k of kings){
+      inner+='<div class="lx-drow"><b>'+esc(k.court||"")+'</b> \u2014 '+esc(k.pick||"")+(typeof k.price==="number"?(' @ '+num(k.price)):"")+'</div>';
+    }
+  }
+  if(g.halftime){
+    const ht=g.halftime;
+    inner+='<div class="lx-dh">Half-time</div><div class="lx-drow">'+esc(det.away||"Away")+' '+num(ht.away_pts)+' \u2014 '+num(ht.home_pts)+' '+esc(det.home||"Home")+'</div>';
+  }
+  if(g.clv&&g.clv.pick_locked_price!=null&&g.clv.pick_latest_price!=null){
+    inner+='<div class="lx-dh">Final price check</div><div class="lx-drow">Our price '+num(g.clv.pick_locked_price)+' \u2192 last price '+num(g.clv.pick_latest_price)+(g.clv.latest_captured_at?(' \u00b7 checked '+esc(ccTime(g.clv.latest_captured_at))+' Calgary'):"")+'</div>';
+  }
+  return inner;
+}
+function lxScoreRowHTML(g,chosen){
+  const det=g.detail||{};
+  const lv=g.live||{};
+  const home=det.home||"Home", away=det.away||"Away";
+  const hasScore=typeof lv.home_score==="number"&&typeof lv.away_score==="number";
+  const isLive=lv.state==="in"&&hasScore;
+  const isFin=(lv.state==="final"||lv.state==="post")&&hasScore;
+  const isChosen=!!chosen[g.game_id];
+  let h='<article class="sb-row'+(isChosen?" chosen":"")+(isLive?" live":"")+'">'
+    +'<div class="sb-top">'+(g.sport?sportChip(g.sport):"")+'<span class="sb-meta">'+esc(g.league||"")+(g.tip_at?(' \u00b7 starts '+esc(ccTime(g.tip_at))+' Calgary'):"")+'</span>'
+    +(isChosen?'<span class="badge">CHOSEN BET</span>':"")+'</div>'
+    +'<div class="sb-teams">'+esc(away)+' @ '+esc(home)+'</div>';
+  if(hasScore){
+    h+='<div class="sb-main"><span class="sb-score num">'+num(lv.away_score)+'<span class="sep">\u2013</span>'+num(lv.home_score)+'</span>'
+      +(isLive?'<span class="sb-clock"><span class="livedot"></span> LIVE'+(lv.detail?(' \u00b7 '+esc(lv.detail)):((lv.clock)?(' \u00b7 '+esc(lv.clock)):""))+'</span>'
+              :'<span class="sb-state">'+(isFin?"Full time":"")+'</span>')
+      +'</div>'
+      +'<div class="cc-barlab"><span>'+esc(away)+' '+num(lv.away_score)+'</span><span>'+num(lv.home_score)+' '+esc(home)+'</span></div>';
+  }else{
+    h+='<div class="sb-main"><span class="sb-state">'+(g.tip_at?('Starts '+esc(ccTime(g.tip_at))+' Calgary'):"Not started")+'</span></div>';
+  }
+  if(g.pick){
+    const ls=g.live_standing||null;
+    let stand="";
+    if(ls&&ls.standing){
+      if(isFin){
+        stand=' <span class="sb-stamp '+(ls.standing==="winning"?"won":(ls.standing==="losing"?"lost":"level"))+'">'+(ls.standing==="winning"?"WON":(ls.standing==="losing"?"LOST":"LEVEL"))+'</span>';
+      }else if(isLive){
+        stand=' <span class="standbadge '+(ls.standing==="winning"?"win":(ls.standing==="losing"?"lose":"level"))+'">'+(ls.standing==="winning"?"WINNING":(ls.standing==="losing"?"LOSING":"LEVEL"))+'</span>';
+      }
+    }
+    h+='<div class="sb-pickline"><span class="sb-pick">Our pick \u00b7 '+esc(g.pick)+(typeof g.price==="number"?(' @ '+num(g.price)):"")+'</span>'+stand+'</div>';
+  }
+  const detail=lxGameDetailHTML(g,det);
+  if(detail){
+    h+='<button class="lx-acc-btn" data-more="See prices and the kings\u2019 picks" data-less="Hide the detail" aria-expanded="false" onclick="lxTgl(this)">See prices and the kings\u2019 picks</button>'
+      +'<div class="lx-acc-body">'+detail+'</div>';
+  }
+  return h+'</article>';
+}
+function lxScoreboardHTML(){
+  const slip=ckHeroSlip();
+  if(!slip||!slip.games_list||!slip.games_list.length) return "";
+  const chosen=lxChosenIds(slip);
+  const games=slip.games_list.slice();
+  const rank=function(g){
+    if(chosen[g.game_id]) return 0;
+    const lv=g.live||{};
+    if(lv.state==="in") return 1;
+    if(lv.state==="final"||lv.state==="post") return 2;
+    return 3;
+  };
+  games.sort(function(a,b){
+    const ra=rank(a), rb=rank(b);
+    if(ra!==rb) return ra-rb;
+    return String(a.tip_at||"").localeCompare(String(b.tip_at||""));
+  });
+  let h='<h2 class="sec">Today\u2019s scoreboard</h2><p class="sec-sub">Slip #'+num(slip.number)+' as a scoreboard \u2014 the desk\u2019s chosen games pinned to the top with a gold edge, live games glowing green, scores as they land. Away team\u2019s score first, then the home team\u2019s. Tap a game to open its prices and the kings\u2019 picks.</p><div class="sb-list">';
+  for(const g of games) h+=lxScoreRowHTML(g,chosen);
+  return h+'</div>';
+}
+/* The expanding detail for a category-board row: the strategy's
+   own per-sport splits and its latest graded games, straight
+   from its candidate record — the same record the board ranks. */
+function catDetailHTML(c){
+  let inner="";
+  const bs=c.by_sport||{};
+  const sports=Object.keys(bs).filter(function(s){ return (bs[s].priced||0)>0; });
+  if(sports.length){
+    inner+='<div class="lx-dh">By sport \u2014 new games only</div>';
+    for(const s of sports){
+      const r=bs[s];
+      inner+='<div class="lx-drow"><b>'+esc(s.charAt(0).toUpperCase()+s.slice(1))+'</b> \u2014 '+num(r.W||0)+' wins, '+num(r.L||0)+' losses \u00b7 '+num(r.priced||0)+' priced bets \u00b7 '+esc(roiNote(r.roi_pct))+'</div>';
+    }
+  }
+  const rec=(c.receipts||[]).slice(-6).reverse();
+  if(rec.length){
+    inner+='<div class="lx-dh">Latest graded games</div>';
+    for(const g of rec){
+      inner+='<div class="lx-drow">'+esc(g.fixture||"")+' \u2014 picked '+esc(g.pick_team||g.pick||"")+(typeof g.price==="number"?(' @ '+num(g.price)):"")+' \u2014 <b>'+(g.result==="won"?"won":"lost")+'</b>'+(typeof g.pnl_m==="number"?(' \u00b7 '+m(g.pnl_m)):"")+'</div>';
+    }
+  }
+  if(typeof c.shrunk_roi_pct==="number"){
+    inner+='<div class="lx-drow">Careful score: '+esc(roiNote(c.shrunk_roi_pct))+' \u2014 the score after the luck haircut.</div>';
+  }
+  return inner;
+}
+function catExtras(c,list){
+  let maxBal=100;
+  for(const x of list){ const b=catWallet(x); if(typeof b==="number"&&b>maxBal) maxBal=b; }
+  const bal=catWallet(c);
+  return {
+    barW:(typeof bal==="number")?Math.max(2,Math.min(100,bal/maxBal*100)):0,
+    barNeg:(typeof bal==="number"&&bal<100),
+    barLab:(typeof bal==="number")?('Wallet '+usd(bal)+' \u2014 the bar is its size against the fullest wallet on this board ('+usd(maxBal)+')'):"",
+    form:c.receipts||null,
+    detail:catDetailHTML(c)
+  };
 }
 
 /* ---------- loader: same contract as before — fetch status.json, re-check every 60s ---------- */
