@@ -6,6 +6,27 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 192: SLIP-55 PROVING VERDICTS
+PRE-REGISTERED BEFORE THE FIRST TIP
+— LONGSHOT-FADE-4'S KILL IS MATHEMATICALLY
+CERTAIN IF TONIGHT'S HARNESS SCORES ITS
+SIX LOCK-TIME FIRES (59 PRICED, -71.07m;
+WINNING ALL SIX AT THEIR RECORDED PRICES
+RETURNS ONLY +68.05m, LEAVING -0.19% ON
+65 PRICED, PAST THE 60-PRICED KILL LINE);
+THREE BASKETBALL SLICES (LEGACY,
+ANTI-PORTFOLIO, ANTI-PORTFOLIO-2) CROSS
+THE KILL LINE TONIGHT WITH THE VERDICT
+RIDING ON THE GAMES; INVERSE-VANGUARD
+CANNOT BE KILLED IN BASKETBALL OR SOCCER
+TONIGHT; NO CHALLENGER LINE IS REACHABLE
+ON SLIP 55): plain summary: tonight's
+grading verdicts are written down in
+advance from the board and the lock-time
+fires, so the harness grades a prediction,
+not a post-hoc story.
+Full record: section 8 item 192.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 191: SLIP-55 PRE-TIP CAPTURE AUDIT
 — INTAKE VALIDATED (PASS, LEDGER
 UNTOUCHED), LIVE TRAIL 1,315 ROWS OVER
@@ -19715,6 +19736,67 @@ Kind of act (section 5
      ok:true, hero slip 55. Event C still
      owed tonight; Wave 6 item 4 OPEN.
      This commit rides the bridge's next
+     HTTPS push (item 189 route).
+
+192. 2026-12-07 (improvement loop —
+     ITEM 192: SLIP-55 PROVING VERDICTS
+     PRE-REGISTERED BEFORE THE FIRST TIP).
+     Plain summary: with no new graded
+     games (ledger 783 rows, fresh 175,
+     zero S55 rows — harness not re-run,
+     none due; first tip 17:30Z), the
+     run pre-registered tonight's proving
+     verdicts from the 00:42 board and
+     slip 55's lock-time follow-along
+     fires (script + record: goal
+     hidden_files/slip55_proving_prereg
+     _2026-12-07.py / slip55_proving_
+     prereg.json). Kill line 60 priced /
+     ROI<0; challenger line 100 priced /
+     ROI>0 / scope leader, each judged in
+     its registered scope. FINDINGS:
+     (1) LONGSHOT-FADE-4 (pooled, price-
+     only) stands 59 priced, 41-18,
+     -71.07m, -4.82%; it fires 6 priced
+     on slip 55 (S55-13 @1.002, S55-12
+     @1.1111, S55-04 @1.4545, S55-05
+     @1.5556, S55-03 @1.6897, S55-06
+     @1.9091) — winning ALL six returns
+     +68.05m, leaving -3.02m / -0.19% on
+     65 priced: its kill at tonight's
+     grading is CERTAIN if the harness
+     scores those six fires as priced
+     (price-only scorer; the follow-along
+     fires are the lock-time read and the
+     harness is authoritative). Family
+     price-band / fade_big_dog closes on
+     the burial. (2) Per-sport kill lines
+     crossed tonight with the verdict
+     riding on outcomes: Legacy
+     basketball (63+10=73 priced, ROI
+     range -12.50%..+77.12%), anti-
+     portfolio basketball (63+10=73,
+     -7.27%..+74.70%), anti-portfolio-2
+     basketball (54+8=62, -6.74%..+85.13%)
+     — each slice is killed tonight iff
+     its post-grading ROI is <0.
+     (3) INVERSE-VANGUARD cannot be
+     killed tonight in basketball (worst
+     case +2.05%) or soccer (+15.27%).
+     (4) NO challenger line is reachable
+     on slip 55 in any scope (no active
+     scope projects to >=100 priced).
+     STATE: backstop 14:53:28Z all three
+     arms ok post the 13:53:01Z reboot
+     restart, 0 restarts this cycle;
+     live trail 1,750 rows and writing;
+     S55-04 still NOT_CAPTURED at
+     14:46:21Z (tip 20:00Z, window still
+     ahead, item 191 stands); status.json
+     08:58 Calgary, self-check ok:true,
+     hero slip 55. Event C still owed
+     tonight; Wave 6 item 4 OPEN. This
+     commit rides the bridge's next
      HTTPS push (item 189 route).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
