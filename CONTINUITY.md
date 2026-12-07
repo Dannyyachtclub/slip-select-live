@@ -5,31 +5,37 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 131 —
-ITEM 160: TWO MORE SLIP-54 FINALS BANKED INTO
-TONIGHT'S GRADING PREP (32 FINALS NOW ON FILE);
-CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
+Last updated: 2026-12-06 (improvement loop run 132 —
+ITEM 161: A REBOOT AT 03:32:11Z KILLED THE IN-WINDOW
+AND LIVE-TRAIL ARMS AND THE BACKSTOP RESTARTED BOTH
+ITSELF WITHIN ONE CYCLE, NO OVERSEER HAND — A
+FURTHER LIVE PROOF OF THE ITEM 141/142 BOOT-AWARE
+JUDGE; NO NEW FINALS, S54-39 STILL IN PLAY):
 plain summary: no new graded games (ledger
 byte-identical, 744 rows, bfd0a727...; fresh stays
-136; slip 54 in play, last game S54-39 in the 2nd
-quarter), so the proving board was not re-run.
-Two new trail finals since run 130: S54-33
-Minnesota Timberwolves 105-104 LA Clippers (fav)
-and S54-34 Oklahoma City Thunder 113-117 Los
-Angeles Lakers (fav; favourite was away) are
-banked into hidden_files/slip54_results_prep.json
-as trail-recorded (32 finals now on file: 3
-two-source banked + 29 trail-recorded; second
-source still owed at grading for the 29), 7
-pending — S54-39 in play, and the six hockey
-games (S54-26/30/35/36/37/38) are not trail-tracked
-and come from the NHL route at grading. Backstop
-02:53:29Z: all three arms ok, proc_alive true, 0
-restarts; live trail 7,906 rows and writing.
-Self-check PASS (ok:true, 20:58 Calgary). Site
-fresh 20:43 Calgary, hero slip 54, proven_leader
+136; slip 54 in play), so the proving board was not
+re-run. No new trail finals (done file unchanged at
+30; prep still 32 finals: 3 two-source banked + 29
+trail-recorded, second source still owed at grading
+for the 29), 7 pending — S54-39 Denver Nuggets v
+Sacramento Kings in the 4th quarter at audit
+(Denver 96-82, 7:32 left, trail read 21:55:50-06:00)
+and the six hockey games (S54-26/30/35/36/37/38)
+not trail-tracked, from the NHL route at grading.
+Boot 2026-12-07T03:32:11Z; backstop first post-boot
+cycle 03:33:30Z judged in-window + live-trail
+stale-boot and restarted both itself; CLV correctly
+judged DONE (its 03:00Z deadline passed — honest
+end, not restarted). Trail gap ~03:30:52-03:33:30Z
+named: S54-39 was mid-4th-quarter, no tip, closing
+or half-time fell inside it, no grading input lost.
+Backstop 03:53:29Z: in-window + live-trail ok,
+proc_alive true, 0 restarts that cycle; live trail
+7,935 rows and writing. Self-check PASS (ok:true,
+20:58 Calgary, in the 21:43 Calgary status). Site
+fresh 21:43 Calgary, hero slip 54, proven_leader
 present. The item-146 halt stands unchanged.
-Full record: section 8 item 160.
+Full record: section 8 item 161.
 Prior stamp: 2026-12-06 (improvement loop run 130 —
 ITEM 159: TWO MORE SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (30 FINALS NOW ON FILE);
@@ -16730,6 +16736,66 @@ Kind of act (section 5
      absence named as no-input in the grading
      record, re-judging the item-146 halt); then
      Wave 3 item 3.
+
+161. 2026-12-06 (improvement loop run 132 —
+     A REBOOT AT 03:32:11Z KILLED THE IN-WINDOW AND
+     LIVE-TRAIL ARMS AND THE BACKSTOP RESTARTED BOTH
+     ITSELF WITHIN ONE CYCLE, NO OVERSEER HAND — A
+     FURTHER LIVE PROOF OF THE ITEM 141/142 BOOT-AWARE
+     JUDGE; NO NEW FINALS, S54-39 STILL IN PLAY).
+     Plain summary: no new graded games; the capture
+     layer healed itself after another reboot and the
+     last slip-54 game is still running. Ledger
+     byte-identical (744 rows, bfd0a727...); fresh
+     stays 136; proving board not re-run (no new
+     graded games; slip 54 in play, grading tonight
+     136 -> 175 after S54-39 finishes). No new trail
+     finals since run 131: the live trail's done file
+     is unchanged at 30 trail finals and
+     hidden_files/slip54_results_prep.json still
+     carries 32 finals (3 two-source banked + 29
+     trail-recorded; second source still owed at
+     grading for the 29), 7 pending: S54-39 in play
+     (Denver Nuggets 96-82 Sacramento Kings, 4th
+     quarter 7:32, last trail read
+     2026-12-06T21:55:50-06:00) and the six hockey
+     games (S54-26/30/35/36/37/38), not trail-tracked
+     (backstop done_check: trail_done 30 of 33
+     eligible) and coming from the NHL route at
+     grading, as on slip 53. REBOOT: machine booted
+     2026-12-07T03:32:11Z; the backstop's first
+     post-boot cycle (03:33:30Z) judged in-window
+     (last signal 03:24:36Z) and live-trail (last
+     signal 03:30:52Z) stale-boot and restarted BOTH
+     itself, detached, with no overseer hand — a
+     further live proof of the item 141/142 boot-aware
+     judge. CLV was correctly judged DONE that cycle
+     and every cycle since (its own log finished; its
+     03:00:00Z deadline had passed — an honest end,
+     never restarted). GAP NAMED: ~2-3 minutes of
+     live trail (03:30:52-03:33:30Z) — S54-39 was
+     mid-4th-quarter inside it; no tip, closing or
+     half-time fell inside it, so no grading input
+     lost. Arms proven from the backstop status
+     03:53:29Z: in-window ok (proc_alive true, last
+     signal 03:43:32Z), live-trail ok (proc_alive
+     true, last signal 03:51:47Z), 0 restarts that
+     cycle; live trail 7,935 rows and writing (last
+     row 21:55:50-06:00). Self-check PASS (ok:true,
+     20:58 Calgary, carried in the current status).
+     Site fresh 21:43 Calgary (status.json generated
+     2026-12-06T21:43:49-06:00), hero slip 54,
+     proven_leader present. The item-146 wave-loop
+     halt stands unchanged: totals gate resolution
+     is still tonight's grading record. NEXT:
+     slip-54 grading tonight after S54-39 finishes
+     (136 -> 175): complete the remaining 7 games
+     two-source, intake --append, proving harness,
+     items 144/145's pre-registrations (FORWARD-1
+     hockey / ex-hockey read; draw-consensus-4
+     kill-line judgment; totals absence named as
+     no-input in the grading record, re-judging the
+     item-146 halt); then Wave 3 item 3.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
