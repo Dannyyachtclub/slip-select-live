@@ -6,6 +6,32 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 197: ITEM 196'S HALF-TIME STAMP
+PASSES AND A FOURTH REBOOT (18:03:45Z)
+IS HEALED BY THE BACKSTOP ALONE IN
+69 SECONDS — S55-01'S TRAIL READ HT
+0-1 AT 18:21:06Z (SIX HT ROWS) AND THE
+HALFTIME ARM FILED VENEZIA 0-1
+SASSUOLO AT 18:25:56Z, SO THE NAMED
+TRAIL WATCH DOES NOT ESCALATE; ALL
+THREE ARMS WERE JUDGED STALE-BOOT AT
+18:04:54Z AND RESTARTED BY THE
+BACKSTOP WITH NO OVERSEER HAND, THE
+TRAIL GAP IS 166s WITH NO TIP,
+CLOSING OR HALF-TIME INSIDE IT; THE
+NEXT SOCCER T60 PASSES ARE ALREADY
+PRICED (S55-03, S55-04 — THE GHOST
+LENS PRICED DESPITE ITS PINNACLE REF
+ABSENCE — AND S55-05); S55-01'S FINAL
+(~19:25Z) IS THE WATCH'S LAST STAMP):
+plain summary: the sparse trail read
+that item 196 flagged passed its
+half-time test, and the day's fourth
+reboot cost nothing — the system
+healed itself before the next read
+was due. Full record: section 8
+item 197.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 196: SLIP-55 POST-FIRST-TIP CAPTURE
 AUDIT — THE FIRST TWO TIPS' PRICE RECORD
 IS COMPLETE (S55-01 GHOST T60/CLOSING/T5
@@ -20098,6 +20124,82 @@ Kind of act (section 5
      Full record: goal hidden_files/
      overseer_log.md, 2026-12-07
      improvement-loop entry (item 196).
+
+197. 2026-12-07 (improvement loop —
+     ITEM 197: ITEM 196'S HALF-TIME
+     STAMP PASSES; THE 18:03:45Z REBOOT
+     IS HEALED BY THE BACKSTOP ALONE).
+     Plain summary: the sparse trail
+     read passed its half-time test and
+     the day's fourth reboot cost
+     nothing. Detail: no new graded
+     games (ledger 783 data rows,
+     232e8ec0..., zero S55 rows, fresh
+     175 — board current at 00:42
+     Calgary, harness not re-run, none
+     due; slip 55 in play). Audit
+     script: goal hidden_files/
+     slip55_halftime_reboot_audit_
+     2026-12-07.py (read-only, arms'
+     own files). (a) HALF-TIME STAMP
+     PASS: S55-01's trail carries six
+     HT rows, first 2026-12-07T
+     18:21:06Z reading HT 0-1 (Venezia
+     0, Sassuolo 1), and the in-window
+     halftime arm filed its own capture
+     at 18:25:56Z (halftime_2026-12-07
+     .jsonl: Venezia 0-1 Sassuolo,
+     ESPN linescores; second-half
+     lines NOT_CAPTURED — no period-2
+     market served, named in the row).
+     Period 2 resumed on the trail:
+     49' at 18:40:36Z with the
+     equaliser (1-1), 62' at 18:54:02Z.
+     Item 196's watch therefore does
+     NOT escalate to a defect; its last
+     stamp is S55-01's final (~19:25Z).
+     (b) FOURTH REBOOT HEALED ALONE:
+     boot moved 15:42:49Z ->
+     18:03:45Z; the backstop's first
+     post-boot cycle (18:04:54Z, 69s
+     after boot) judged all three arms
+     stale-boot and restarted each
+     detached itself — no overseer
+     hand, a further live proof of the
+     item 141/142 boot-aware judge on
+     the same day as Event B. Trail
+     gap 18:02:08Z -> 18:04:54Z (166s):
+     no tip, closing or half-time fell
+     inside it (S55-01 mid-first-half;
+     S55-02's 18:00Z hockey tip was
+     already ghost-captured pre-tip
+     and grades by the NHL route), so
+     no grading input lost. Backstop
+     18:53:27Z: all three arms ok,
+     proc_alive, 0 restarts. (c) NEXT
+     TIPS READY: ghost t60 priced for
+     S55-03 Fiorentina (18:39:45Z,
+     1.6452/4.8, tip 19:45Z), S55-04
+     Sevilla (18:54:51Z, 1.4167/8.0,
+     tip 20:00Z — priced by the ghost
+     lens despite its Pinnacle ref
+     absence, exactly the item 191/195
+     fallback) and S55-05 Hibernian
+     (18:54:51Z, 5.25/1.5714, tip
+     20:00Z); S55-06's t60 (tip
+     20:15Z) is due ~19:15Z. Trail
+     2,601 rows over exactly the 15
+     eligible games; trail_done 0/15,
+     correctly not complete. Site
+     fresh (status 12:44 Calgary,
+     self-check ok:true, hero slip
+     55). Item 192's pre-registered
+     verdicts and Event C stand
+     unchanged, both riding on
+     tonight's grading. Full record:
+     goal hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 197).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
