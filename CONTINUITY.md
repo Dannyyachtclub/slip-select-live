@@ -5,7 +5,22 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (owner-approved —
+Last updated: 2026-12-07 (urgent intake —
+ITEM 181: SLIP 55 LOCKED, PUBLISHED AND
+ARMED — 19 GAMES (BASKETBALL 10, SOCCER
+5, HOCKEY 4), GRAND PICK MIAMI HEAT
+@ 2.01, CHOSEN THREE LED BY THE BOARD'S
+TWO CURRENT GRADUATES, TOTALS FREEZE
+PASS AT LOCK VIA THE ITEM-168 TEMPLATE
+(ITEM 171 EVENT A MET ON ITS STAMPS),
+CAPTURE ARMS RUNNING UNDER THE
+DONE-AWARE BACKSTOP): plain summary:
+today's slip is locked and on the site
+as hero — first tip 10:30 AM Calgary,
+freeze verdict PASS on record, nothing
+about the settled record moved.
+Full record: section 8 item 181.
+Prior stamp: 2026-12-07 (owner-approved —
 ITEM 180: THE STRATEGY VIEW NOW CARRIES
 A "BUILT FOR" LINE UNDER EACH STRATEGY'S
 NAME AND STANDING — WHAT THE STRATEGY IS
@@ -18567,6 +18582,143 @@ Kind of act (section 5
      the per-pane diff against the
      previous build (same feed) shows
      only the strategy pane changed.
+181. 2026-12-07 (urgent intake —
+     SLIP 55 LOCKED, PUBLISHED, ARMED:
+     THE ITEM-168 TEMPLATE'S FIRST REAL
+     LOCK, TOTALS FREEZE PASS, ITEM 171
+     EVENT A MET ON ITS OWN STAMPS).
+     Plain summary: today's slip exists:
+     19 games (basketball 10, soccer 5,
+     hockey 4), Grand Pick Miami Heat
+     @ 2.01, chosen three led by the
+     board's two current graduates, the
+     totals freeze PASSED at lock for
+     the first time in the slip-55 era,
+     and the site already shows slip 55
+     as hero. BUILD: the morning read
+     self-check PASS; season + tennis
+     captures ran; auto_slip built the
+     draft at 2026-12-07T09:20:18Z from
+     DraftKings prices via the ESPN
+     route (pools NBA 4 / NCAAM 13 /
+     soccer 5 / NHL 4; caps selected
+     19; 15 fixtures dropped by name
+     for incomplete moneyline sets,
+     logged in research_slip55_draft).
+     Every priced game tips Mon Dec 7
+     Calgary: first tip S55-01 Sassuolo
+     at Venezia 17:30Z (10:30 AM
+     Calgary), last tip S55-19
+     Washington at Vancouver 02:00Z.
+     LOCK (hidden_files/lock_slip55.py,
+     2026-12-07T09:24:48Z, before the
+     first tip): intake_slip55 (adapted
+     from the validated slip-54 path)
+     validated the final partition docs
+     on a scratch placement — picks
+     reproduce, blank model_p mode —
+     then the lock executed ONLY
+     through lock_slip55_template.py's
+     lock_slip(): partitions written ->
+     totals_freeze_at_lock called ->
+     slip55_totals_freeze_verdict.json
+     written (wrapper exit 0, verdict
+     PASS, sidecar COMPLETE 5 of 5
+     soccer games) -> slip55_LOCKED
+     .json declared at 2026-12-07
+     T09:25:06Z citing the verdict, its
+     steps in the exact item-171 order
+     partitions_written ->
+     totals_freeze_at_lock_called ->
+     freeze_verdict_written ->
+     locked_declared. ITEM 171 EVENT A
+     is therefore met on its own
+     stamps; events B (first real arm
+     death) and C (first post-
+     completion hour) remain owed and
+     will be graded from the slip-55
+     backstop files. CHOSEN BETS
+     (rule 16 graduates-first, rule 22
+     floor): the board at this lock
+     (generated 2026-12-07T00:42:39
+     -06:00, after slip-54 grading)
+     carries TWO graduates —
+     legacy-tightenovr93 (+2.53% on
+     100 priced) and anti-portfolio
+     (+2.26% on 101 priced).
+     FORWARD-1 is BURIED (killed at
+     slip-54 grading) and supplied no
+     fires; INVERSE-VANGUARD and
+     MARGIN-ELO are NOT graduates on
+     this board (corroboration 40.57%
+     < 50%; margin-elo ROI -1.63%) —
+     the graduate set follows the
+     board, not the older slip-53
+     record. Chosen: S55-01 Draw
+     (Sassuolo at Venezia) @ 3.3
+     (legacy-tightenovr93's strongest
+     fire), S55-02 Colorado Avalanche
+     @ 1.6452 (anti-portfolio's
+     strongest fire), S55-13 Seton
+     Hall Pirates @ 1.002 (the desk's
+     confidence fire); no shortfall.
+     Desk pre-graduates chosen: Seton
+     Hall 1.002, Miami Heat 2.01,
+     Indiana Hoosiers 2.24. Draw desk:
+     the S55-01 DRAW-CONSENSUS-4 fire
+     was suppressed at build (2
+     living-king votes, needs 4; §5
+     rule 21) and the suppression is
+     stamped in the bet layer.
+     Concentration named before lock:
+     king-stack card picks 14 of 19
+     (73.7%). Pre-mortem on the
+     basketball partition (likely day
+     -$4.30 at flat $5; worst -$95,
+     best +$122.90; 9 walked Elo legs,
+     10 fallback). NBA NEWS:
+     NOT_CAPTURED — the official
+     injury-report host 403s from this
+     environment (re-verified at this
+     build, HTTP 403), as on slips
+     51-54; named in every NBA game's
+     record, never papered over.
+     CAPTURE ARMS: built from the
+     item-166 done-aware template —
+     clv_slip55_arm.sh (watcher every
+     15 min to 2026-12-08T03:00Z),
+     inwindow_slip55_arm.sh (lineup to
+     02:15Z, halftime to 05:00Z), the
+     live-trail writer (done-aware:
+     no-path games named in its done
+     sidecar), all started detached at
+     the lock; arm_backstop_slip55.py
+     (END 2026-12-08T06:00Z) ran its
+     first cycle 2026-12-07T09:26:52Z —
+     all three arms ok, zero restarts,
+     ghost pass ok — and the standing
+     backstop job slip-arm-backstop-
+     slip55 (every 5 min) is armed.
+     PUBLISH: exporter run at the
+     lock; gate invariants verified
+     unmoved (settled -243.53 / 19-25
+     / 920.0, vault 461, kings
+     unchanged, self-check ok); the
+     bridge steps were run by hand and
+     status.json pushed (slip-live
+     c142115); the live site (raw and
+     Pages) serves hero slip 55 with
+     the three chosen bets. The
+     refresh bridge's own gate body
+     still expects hero 54 — its next
+     run will flag the explained hero
+     change for the overseer to update
+     (hero rule), it is not a
+     regression. Slip-55 intake is no
+     longer the standing blocker; the
+     rolling-double's next evidence is
+     these 19 games (fresh 175 -> 194
+     at grading).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
