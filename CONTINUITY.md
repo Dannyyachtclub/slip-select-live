@@ -6,6 +6,24 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (wave loop —
+ITEM 171: WAVE 5 ITEM 4 LANDED — THE SLIP-55
+LIVE-PROOF PRE-REGISTRATION IS FILED BEFORE
+ANY SLIP-55 FILE EXISTS: THE REAL LOCK MUST
+BE BUILT FROM THE ITEM-168 TEMPLATE WITH
+ITS FREEZE VERDICT ON RECORD AND STEP ORDER
+PROVEN, THE FIRST REAL ARM DEATH UNDER THE
+ITEM-166 DONE-AWARE JUDGE MUST RESTART IN
+UNDER 20 MINUTES, AND THE FIRST POST-
+COMPLETION HOUR MUST SHOW ZERO FALSE
+RESTARTS — EACH EVENT GRADED FROM ITS OWN
+FILES' STAMPS, CITED PER EVENT BY SLIP 55'S
+OVERSEER RECORDS): plain summary: the exact
+stamps that will prove or fail Wave 4's two
+landed fixes live are now written down in
+advance, so slip 55 cannot grade them
+after the fact. Full record: section 8
+item 171.
+Prior stamp: 2026-12-07 (wave loop —
 ITEM 170: WAVE 5 ITEM 2 LANDED — THE SLIP-54
 BACKSTOP DEATH-TO-RESTART GAPS ARE MEASURED
 FOR ALL THREE ARMS FROM THE RECORDED FILES:
@@ -17664,6 +17682,145 @@ Kind of act (section 5
      intake remains the proving loop's
      fuel, and its grading applies item
      167 mechanically.
+171. 2026-12-07 (wave loop — WAVE 5
+     TRANCHE 3, ITEM 4 LANDED: SLIP-55
+     LIVE-PROOF PRE-REGISTRATION FOR
+     WAVE 4 ITEMS 2 AND 3, FILED BEFORE
+     SLIP 55 LOCKS). Plain summary: the
+     exact event stamps that will grade
+     the done-aware backstop judge
+     (item 166) and the slip-55 lock
+     template (item 168) live are filed
+     now, before any slip-55 file
+     exists — verified this run: no
+     slip-55 slip, lock, verdict or
+     LOCKED file exists anywhere in
+     the workspace, so this filing is
+     timely and cannot be post-hoc.
+     HALT CHECK FIRST: no halt stands
+     — self-check PASS on the current
+     publish, no NEW king bust, no gate
+     failure or regression on record
+     (the slip-54 totals FAIL was
+     judged in item 163), no build in
+     flight on shared surfaces (git
+     clean apart from untracked
+     __pycache__/ and bankroll_config
+     .json, neither touched), slip
+     grading not due. THE THREE GRADED
+     EVENTS, each judged ONLY from the
+     named files' own stamps, cited
+     per event in slip 55's overseer
+     records with this item number:
+     (A) THE REAL LOCK (grades item
+     168): PASS requires ALL of —
+     slip55_totals_freeze_verdict.json
+     present in the slips dir at lock
+     time, carrying wrapper_exit,
+     verdict word (PASS or FLAGGED;
+     a FAIL verdict with a LOCKED
+     declaration is an automatic
+     FAIL of this event), and its
+     steps list in the exact order
+     partitions_written ->
+     totals_freeze_at_lock_called ->
+     freeze_verdict_written ->
+     locked_declared; slip55_LOCKED
+     .json present, its locked_at at
+     or after the verdict file's
+     written_at, citing the same
+     verdict word and verdict file;
+     and the lock built from hidden_
+     files/lock_slip55_template.py
+     (the template's lock function
+     is the lock path — a hand-rolled
+     lock that skips the verdict file
+     FAILS this event even if a
+     totals sidecar exists). On a
+     wrapper FAIL the PASS shape is
+     the abort shape instead: verdict
+     file present naming FAIL, no
+     slip55_LOCKED.json, partitions
+     removed.
+     (B) FIRST REAL ARM DEATH UNDER
+     THE DONE-AWARE JUDGE (grades
+     item 166, death half): the first
+     slip-55 backstop cycle that logs
+     a genuine arm death (any arm —
+     clv, inwindow, live_trail —
+     judged stale-boot, stale-age or
+     stale-noproc in arm_backstop_
+     slip55.log, with a matching
+     process absent) must show a
+     RESTARTED line for that arm in
+     the SAME backstop log with
+     restart stamp minus death stamp
+     UNDER 20 minutes, where the
+     death stamp is the reboot time
+     (stale-boot) or, for stale-age /
+     stale-noproc, the gap is
+     reported as the bound from the
+     arm's last signal stamp (the
+     item-170 honesty rule: no exact
+     gap claimed where no death
+     instant is stamped), AND the
+     arm's own first post-restart
+     signal (clv watcher exit,
+     inwindow lineup/halftime exit,
+     or live-trail row captured_at)
+     stamped at or after the restart.
+     A death the overseer restarts
+     by hand before the backstop's
+     own cycle fires does NOT count
+     as this event's proof (the
+     item-138/140 pre-emption rule);
+     it is recorded as pre-empted
+     and the event stays owed.
+     (C) FIRST POST-COMPLETION HOUR
+     (grades item 166, done half):
+     the 60 minutes starting at the
+     live-trail writer's last final
+     row for slip 55 (its final
+     captured_at, or the done
+     sidecar's completion stamp if
+     the writer exits with its
+     "writer loop finished" line)
+     must show ZERO RESTARTED lines
+     for live_trail in arm_backstop_
+     slip55.log, AND the backstop
+     status in that hour must read
+     the trail arm DONE (done sidecar
+     final + not_trackable covering
+     all trail-eligible games). Any
+     live_trail restart inside that
+     hour FAILS this event and names
+     a repeat of the item-162 shape
+     (shape-level escalation under
+     the standing fix discipline,
+     not an instance patch). If
+     slip 55 has no post-completion
+     hour before its arms' deadline,
+     the event is recorded as
+     NOT-RUN with the deadline stamp,
+     never as passed.
+     MEASURE: this pre-registration
+     is on record in CONTINUITY §8
+     before the slip-55 lock stamp
+     (no slip-55 file exists at
+     filing — the measure is met).
+     No strategy rule changes; no
+     site change (this tranche is a
+     record filing only, so the site
+     reflection law has nothing to
+     reflect). NEXT: Wave 5 Tranche 4
+     (item 3, proven-leader panel
+     figures diagnosis — the stale
+     +27.61% on 136 vs the board's
+     +20.15% on 175); slip-55 intake
+     remains the proving loop's fuel,
+     and its lock, first death and
+     first post-completion hour are
+     graded against this item.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
