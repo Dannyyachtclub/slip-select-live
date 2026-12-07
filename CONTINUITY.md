@@ -5,7 +5,58 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 133 —
+Last updated: 2026-12-07 (improvement loop run 134 —
+ITEM 163: SLIP 54 GRADED (FRESH 136 -> 175) AND
+FORWARD-1 IS KILLED ON THE POOLED KILL RULE —
+78-97, -93.85m, -2.15% ON 175 PRICED; THE HOCKEY
+DRAG IS CONFIRMED A THIRD TIME (SLIP-54 HOCKEY
+2-4, -27.50%); DRAW-CONSENSUS-4'S SOCCER SLICE IS
+BURIED; THE ITEM-146 WAVE-LOOP HALT IS RESOLVED
+ON THIS GRADING RECORD (TOTALS ABSENCE RECORDED
+AS NO-INPUT); SELF-CHECK PASS 7/7 AFTER THE
+STANDING ONE-CYCLE PUBLISH LAG):
+plain summary: all 39 slip-54 games graded
+two-source with zero mismatches (the six hockey
+games from the NHL route: NHL official API +
+ESPN agree on all six; the 30 trail-recorded
+finals second-source verified by league web
+reads, incl. Atletico 5-6 Betis confirmed).
+Ledger 744 -> 783 rows (232e8ec0...); fresh
+136 -> 175. Slip 54 alone for FORWARD-1: 15-24,
+-137.77m, -14.13%. Pooled FORWARD-1 fell from
++1.29% (136) to -2.15% (175) and meets the kill
+rule (>=60 priced, ROI<0) — KILLED, family
+pfav-threshold closed; the rolling-double's
+FORWARD-1 vehicle is dead (baseline +6.66% and
+the +13.32% target stay on record as its
+history; no pooled challenger stands now).
+Per-sport on 175: basketball +5.84% (39-24),
+soccer +7.50% (27-48), hockey -35.28% (12-25,
+-326.37m) — the whole pooled deficit is hockey,
+recorded, no post-hoc exclusion made. 17
+burials this run (per-sport slices of the king
+candidates, totals-extreme-fade#soccer,
+draw-consensus-4#soccer, fade-regime#basketball,
+dissent-vg#soccer, hotking-50#basketball,
+ml-shadow-2#basketball+#soccer, forward-1
+pooled). INVERSE-VANGUARD still leads the board
+(+20.15% on 175, per-sport judged). Chosen bets
+1-2, desk $0.00 (Valencia @ 3.0 won; Kocaelispor
+and Fairfield lost). TOTALS / ITEM-146: slip
+54's lock-time totals freeze sidecar was never
+written (item 144) and cannot be created
+honestly now — recorded in this grading record
+as NO-INPUT on the freeze-audit trail; the
+totals DATA stands (20/20 soccer games carry
+line + prices + projection in the totals
+extension, actuals filled at grading). The
+item-146 halt condition is met by this record:
+the halt LIFTS; Wave 3 item 3 is next for the
+wave loop. Self-check PASS 7/7 at 00:29 Calgary
+after the bridge published the graded board
+(commits ebab6ed, a5dab53). Full record:
+section 8 item 163.
+Prior stamp: 2026-12-06 (improvement loop run 133 —
 ITEM 162: THE LAST SLIP-54 GAME IS FINAL AND BANKED
 INTO TONIGHT'S GRADING PREP (33 FINALS NOW ON FILE,
 ONLY THE SIX HOCKEY GAMES LEFT, FROM THE NHL ROUTE);
@@ -4023,6 +4074,21 @@ rule 10).**
   leads the board at +27.61% on 136 but is per-sport judged, so it cannot take
   the pooled challenger flag). Chosen bets 2 of 3 won (Rhode Island 75-71 at
   2.95, Memphis 102-88 at 2.36; Werder lost 1-2 at 3.15), desk +$11.55.
+- **FORWARD-1 KILLED (2026-12-07, improvement loop run 134): slip 54 graded,
+  fresh 136 -> 175. FORWARD-1 pooled stands 78W-97L (44.6%), -93.85m, -2.15%
+  ROI on 175 priced — the kill rule (>=60 priced, ROI<0) fires: FORWARD-1 is
+  KILLED and the pfav-threshold family is closed. Slip 54 alone: 15-24,
+  -137.77m, -14.13%. Per-sport on 175: basketball 39-24, +91.90m, +5.84%;
+  soccer 27-48, +140.62m, +7.50%; hockey 12-25, -326.37m, -35.28% — pooled
+  judging is charter, so the kill stands on the pooled record; the hockey
+  drag is recorded, never excluded post-hoc. Pre-registered slip-54 hockey
+  read: 2-4, -41.25m, -27.50% — the drag confirmed a third time. The
+  rolling-double baseline (+6.66% on 96) and the +13.32% target remain on
+  record as FORWARD-1's history; the goal's vehicle must now come from the
+  surviving board (INVERSE-VANGUARD leads at +20.15% on 175, per-sport
+  judged; SHARP-FADE-3 +52.28% on 65 priced). No pooled challenger stands.
+  draw-consensus-4's soccer slice is BURIED this run (kill line reached);
+  17 burials total. Chosen bets 1-2, desk $0.00.**
 - **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
   kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
   Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
@@ -16909,6 +16975,119 @@ Kind of act (section 5
      judgment; totals absence named as no-input in
      the grading record, re-judging the item-146
      halt); then Wave 3 item 3.
+163. 2026-12-07 (improvement loop run 134 —
+     SLIP 54 GRADED TWO-SOURCE, FRESH 136 -> 175;
+     FORWARD-1 KILLED ON THE POOLED KILL RULE;
+     DRAW-CONSENSUS-4 SOCCER SLICE BURIED; THE
+     ITEM-146 HALT IS RESOLVED ON THIS RECORD).
+     Plain summary: tonight's grading — the item
+     every run since 144 pointed at — is done,
+     before the 23:15 Calgary deadline's night
+     closed (grading completed 00:30 Calgary,
+     self-check PASS 7/7). RESULTS: results file
+     backtest/data_core/proving/validation/
+     results_slip54.json carries all 39 winners +
+     per-team scores. Hockey (S54-26/30/35/36/37/
+     38) completed via the NHL route: NHL official
+     API (api-web.nhle.com/v1/score/2026-12-06)
+     and the ESPN NHL scoreboard agree on all six
+     — PIT 3-2 SJS (OT), STL 5-4 NSH (OT), OTT
+     2-1 at MTL, EDM 4-2 at CHI, ANA 4-3 WPG, SEA
+     5-3 BUF. The 30 trail-recorded finals were
+     second-source verified this run by league
+     web reads — Premier League (premierleague
+     .com/NBC/theScore), Serie A (AFP/Sportradar/
+     livescore), La Liga (thestatsapi/IANS),
+     Eredivisie (Sportradar/statfinch), Ligue 1
+     (theScore/thestatsapi), Bundesliga
+     (thestatsapi/bundesliga.com), NBA (AP
+     scores), NCAAB (sportsindex/Sportradar) —
+     ZERO mismatches across all 39; the one
+     implausible-looking trail final, Atletico
+     Madrid 5-6 Real Betis, is confirmed by
+     multiple independent reports (11-goal
+     thriller, Ezzalzouli 99' winner). The two
+     Super Lig games were already two-source
+     banked (item 147). CHAIN: auto_grade slip 54
+     — goalie extension ok; intake --append
+     appended exactly 39 rows (ledger 744 -> 783
+     rows, sha 232e8ec0...); totals + scores
+     extensions written (totals actuals filled
+     39/39); box-score capture PASS; harness
+     --canonical ran (board generated 00:01
+     Calgary, fresh 175). The chain halted at
+     self-check on the standing one-cycle publish
+     lag (published_board/forward_records/
+     ledger_totals MISMATCH vs the pre-grading
+     site status); the bridge published the
+     graded board (ebab6ed 00:13, a5dab53 00:28)
+     and the reproduction re-run then passed
+     forward_records/ledger_totals, with
+     self_check.py PASS 7/7 at 00:29:58 Calgary
+     (published_board ok). Nightly results card
+     written for slip 54. VERDICTS: (1)
+     FORWARD-1 KILLED — pooled 78-97, -93.85m,
+     -2.15% on 175 priced meets the kill rule;
+     family pfav-threshold CLOSED. Slip 54 alone
+     15-24, -137.77m, -14.13% (basketball 7-6
+     -21.81%, soccer 6-14 -5.12%, hockey 2-4
+     -27.50%). Per-sport pooled-175: basketball
+     +5.84%, soccer +7.50%, hockey -35.28%
+     (-326.37m) — the pre-registered hockey read
+     is answered a third time: the drag is
+     hockey; pooled judging is charter and no
+     exclusion was made. The rolling-double's
+     first vehicle is dead; baseline +6.66% /
+     target +13.32% stay on record in section 4
+     as its history. No pooled challenger stands
+     (INVERSE-VANGUARD +20.15% on 175 leads the
+     board but is per-sport judged; SHARP-FADE-3
+     +52.28% on 65 priced, per-sport judged).
+     (2) DRAW-CONSENSUS-4: its soccer slice is
+     BURIED this run (the kill-line judgment
+     items 130/144 pre-registered); pooled it
+     stands 72 priced, 17-55, -10.07% with the
+     soccer slice frozen. (3) 17 burials total
+     this run, incl. per-sport slices of legacy/
+     regime/quantum/selector/vanguard,
+     totals-extreme-fade#soccer, fade-regime
+     #basketball, dissent-vg#soccer, hotking-50
+     #basketball, ml-shadow-2#basketball+#soccer.
+     (4) TOTALS GATE / ITEM-146 HALT RESOLVED:
+     slip 54's totals freeze sidecar was never
+     written at lock (item 144) and no honest
+     lock-time freeze can be created after the
+     fact — this grading record names that
+     absence NO-INPUT on the freeze-audit trail.
+     The totals DATA stands apart from the audit
+     failure: all 20 soccer games carry line +
+     both prices + projection in the totals
+     extension built from the locked partition
+     fields (item 145), with actuals filled at
+     this grading. The totals_freeze_gate FAIL
+     on slip 54 stands on the record as its
+     verdict — not retro-repaired, not appealed.
+     With the absence now recorded as no-input
+     and the gate position re-judged here, the
+     item-146 halt condition is met: THE WAVE
+     LOOP HALT LIFTS. Wave 3 item 3 (already
+     time-gated to after this grading) is the
+     wave loop's next tranche. Every lock from
+     slip 55 must call totals_freeze_at_lock
+     (item 145). (5) DESK: chosen bets 1-2,
+     $0.00 — Valencia @ 3.0 won 3-0 at Getafe
+     (+$10), Kocaelispor drew 2-2 (lost),
+     Fairfield lost 60-67 (lost). CAPTURE: all
+     arms at honest ends (CLV done 03:00Z,
+     in-window done 05:00Z, live-trail deadline
+     06:00Z; the item-162 post-completion churn
+     cost nothing). Site fresh 00:28 Calgary
+     (status 2026-12-07T00:28:50-06:00), hero
+     slip 54, proven_leader present (INVERSE-
+     VANGUARD). NEXT: slip 55 intake is the
+     proving loop's fuel (fresh evidence now
+     judges the surviving board); the wave loop
+     resumes at Wave 3 item 3 under its charter.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
