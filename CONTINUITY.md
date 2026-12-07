@@ -5,7 +5,47 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-06 (improvement loop run 132 —
+Last updated: 2026-12-06 (improvement loop run 133 —
+ITEM 162: THE LAST SLIP-54 GAME IS FINAL AND BANKED
+INTO TONIGHT'S GRADING PREP (33 FINALS NOW ON FILE,
+ONLY THE SIX HOCKEY GAMES LEFT, FROM THE NHL ROUTE);
+NEW NAMED SHAPE: POST-COMPLETION RESTART CHURN —
+WITH NO LIVE GAMES LEFT THE TRAIL WRITER WRITES NO
+ROWS, SO THE BACKSTOP'S AGE JUDGE READS IT STALE AND
+RESTARTS IT EVERY CYCLE UNTIL ITS 06:00Z DEADLINE):
+plain summary: no new graded games (ledger
+byte-identical, 744 rows, bfd0a727...; fresh stays
+136; slip 54 no longer in play), so the proving
+board was not re-run. One new trail final since run
+132: S54-39 Denver Nuggets 115-102 Sacramento Kings
+(FT read 04:20:08Z; locked favourite home Denver
+@ 1.102, winner fav) is banked into
+hidden_files/slip54_results_prep.json as
+trail-recorded (33 finals now on file: 3 two-source
+banked + 30 trail-recorded, second source still
+owed at grading for the 30), 6 pending — the six
+hockey games (S54-26/30/35/36/37/38) only, from the
+NHL route at grading. The trail done file stands at
+31 finals: every trail-trackable game is final (the
+two eligible non-done games, S54-01/S54-05, have no
+ESPN path and are two-source banked). CHURN NAMED:
+backstop cycles 04:43/04:48/04:53Z each judged
+live-trail STALE on age (last row 04:20:08Z, the
+final) and killed/restarted the writer — it writes
+no rows when nothing is live, so the age judge
+cannot tell done-idle from dead. Harmless to
+grading (no live games remain), self-terminating
+at the arm's 06:00Z deadline; the fix shape
+(done-aware judge or writer heartbeat) is named
+for a future build, not landed an hour before
+grading. In-window arm ok at 04:53Z (deadline
+05:00Z); CLV done (honest end). Self-check PASS
+(ok:true, 20:58 Calgary, carried in the current
+status). Site fresh 22:43 Calgary, hero slip 54,
+proven_leader present. The item-146 halt stands
+unchanged: tonight's grading record is still its
+resolution. Full record: section 8 item 162.
+Prior stamp: 2026-12-06 (improvement loop run 132 —
 ITEM 161: A REBOOT AT 03:32:11Z KILLED THE IN-WINDOW
 AND LIVE-TRAIL ARMS AND THE BACKSTOP RESTARTED BOTH
 ITSELF WITHIN ONE CYCLE, NO OVERSEER HAND — A
@@ -35,8 +75,7 @@ proc_alive true, 0 restarts that cycle; live trail
 20:58 Calgary, in the 21:43 Calgary status). Site
 fresh 21:43 Calgary, hero slip 54, proven_leader
 present. The item-146 halt stands unchanged.
-Full record: section 8 item 161.
-Prior stamp: 2026-12-06 (improvement loop run 130 —
+Full record: section 8 item 161. 2026-12-06 (improvement loop run 130 —
 ITEM 159: TWO MORE SLIP-54 FINALS BANKED INTO
 TONIGHT'S GRADING PREP (30 FINALS NOW ON FILE);
 CAPTURE ARMS ALL OK, NO OVERSEER HAND NEEDED):
@@ -16797,6 +16836,79 @@ Kind of act (section 5
      no-input in the grading record, re-judging the
      item-146 halt); then Wave 3 item 3.
 
+
+162. 2026-12-06 (improvement loop run 133 —
+     THE LAST SLIP-54 GAME IS FINAL AND BANKED
+     INTO TONIGHT'S GRADING PREP (33 FINALS NOW
+     ON FILE, ONLY THE SIX HOCKEY GAMES LEFT);
+     POST-COMPLETION RESTART CHURN NAMED).
+     Plain summary: slip 54 is fully played; every
+     non-hockey final is banked ahead of tonight's
+     grading, and the capture layer's one remaining
+     oddity is named, not fixed an hour before
+     grading. Ledger byte-identical (744 rows,
+     bfd0a727...); fresh stays 136; proving board
+     not re-run (no new graded games; grading
+     tonight 136 -> 175). NEW FINAL: S54-39 Denver
+     Nuggets 115-102 Sacramento Kings — trail final
+     row read 2026-12-07T04:20:08Z (captured_at
+     2026-12-06T22:20:08-06:00); locked favourite
+     was home Denver @ 1.102 (moneyline_home 1.102 /
+     away 7.5 in slip54.json), winner fav. Banked
+     into hidden_files/slip54_results_prep.json as
+     trail-recorded: prep now carries 33 finals
+     (3 two-source banked + 30 trail-recorded;
+     second source still owed at grading for the
+     30), 6 pending — the six hockey games
+     (S54-26/30/35/36/37/38) only, which come from
+     the NHL route at grading as on slip 53. The
+     live trail's done file stands at 31 finals and
+     the trail file at 7,947 rows: every
+     trail-trackable game on the slip is final —
+     the only eligible games not in the done file
+     are S54-01/S54-05, which have no ESPN path and
+     are two-source banked in the prep. NEW NAMED
+     SHAPE — POST-COMPLETION RESTART CHURN: since
+     the 04:20:08Z final the trail writer writes no
+     new rows (nothing is live), so the backstop's
+     age-only signal reads it STALE (33.4 min vs
+     the 10-min threshold at 04:53:31Z) and it has
+     killed/restarted the writer at 04:43:33Z,
+     04:48:28Z and 04:53:31Z (proc_alive true each
+     time; the restarted writer writes nothing
+     because there is nothing to write). The judge
+     cannot distinguish done-idle from dead. This
+     is harmless to grading — no live games remain
+     and every grading input is on file — and it
+     self-terminates at the live-trail arm's
+     06:00Z deadline; it is named here as a defect
+     with its fix shape (a done-aware judge keyed
+     to the done file, or a writer heartbeat row
+     while idle) for a future build. It was NOT
+     landed this run: changing the capture layer
+     an hour before the 23:15 Calgary grading
+     deadline risks more than the churn costs.
+     Backstop 04:53:31Z: CLV done (its 03:00Z
+     deadline passed — honest end), in-window ok
+     (proc_alive true, last signal 04:43:39Z,
+     deadline 05:00Z), live-trail restarted (the
+     churn above), ghost ok, restarts_this_cycle
+     1. Self-check PASS (ok:true, 20:58 Calgary,
+     carried in the current status). Site fresh
+     22:43 Calgary (status.json generated
+     2026-12-06T22:43:47-06:00), hero slip 54,
+     proven_leader present. The item-146 halt
+     stands unchanged: totals gate resolution is
+     still tonight's grading record. NEXT:
+     slip-54 grading tonight (deadline 23:15
+     Calgary): complete the six hockey games
+     two-source via the NHL route, intake
+     --append, proving harness (136 -> 175), items
+     144/145's pre-registrations (FORWARD-1 hockey
+     / ex-hockey read; draw-consensus-4 kill-line
+     judgment; totals absence named as no-input in
+     the grading record, re-judging the item-146
+     halt); then Wave 3 item 3.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
