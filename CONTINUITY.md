@@ -5,7 +5,24 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (improvement loop —
+Last updated: 2026-12-07 (owner-approved
+fix — ITEM 190: THE LOCK-TIME PICKS
+PASS RAN FOR SLIP 55 AND IS WIRED
+INTO EVERY FUTURE LOCK; FOLLOW_ALONG
+/ PROVEN_LEADER / NEXT_SLIP ALL NAME
+SLIP 55; STRATEGY VIEWS LEAD WITH
+EVERY PICK (ALL_PICKS); THE HEALTH
+STRIP FOLLOWS THE NEWEST BACKSTOP):
+plain summary: slip 55's lock never
+ran the picks pass, so the site
+showed slip 54's games as today's
+and strategy pages topped out at
+slip 54; the pass has now run, the
+lock template runs it itself from
+now on, and the live page leads
+with slip 55 everywhere. Full
+record: section 8 item 190.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 189: ITEM 188'S PUSH VERDICT
 CORRECTED — THE GITHUB DEBT IS
 CLEARED: AN HTTPS FETCH MOVED
@@ -19543,6 +19560,119 @@ Kind of act (section 5
      tonight; Wave 6 item 4 stays OPEN.
      This correction commit rides the
      bridge's next HTTPS push.
+190. 2026-12-07 (owner-approved fix —
+     THE LOCK-TIME PICKS PASS: RUN FOR
+     SLIP 55 AND WIRED INTO EVERY
+     FUTURE LOCK). The defect: slip 55's
+     lock (item 181) never ran the
+     lock-time picks pass, so
+     follow_along and proven_leader
+     stayed at slip 54 — the Today
+     pane's leaders section showed
+     slip 54's Dec-6 games on Dec 7,
+     and the strategy views carried no
+     next_slip block at all, topping
+     out at slip 54. The owner found
+     both from his phone (the Torino /
+     Erzurum / Lyon cards; pressing
+     Bet against Vanguard's name and
+     getting only finished slip-54
+     games when he wanted today's
+     not-yet-played picks in full),
+     and approved this fix in plain
+     words ("Go ahead with the fix",
+     ~7:49 AM Calgary) after an
+     earlier attempt stopped at a
+     security hold on the workspace.
+     WHAT WAS DONE: (1) the pass ran
+     for slip 55 from its locked files
+     only — follow_along_picks.py
+     --slip 55 then proven_leader.py:
+     follow_along now carries slips
+     50-55; slip 55 = 19 games, 43 of
+     98 strategies with fires;
+     proven_leader names slip 55,
+     leader INVERSE-VANGUARD (+20.15%
+     on 175 priced) with all 19 of its
+     picks. (2) EVERY PICK, NOT THE
+     TOP 3: follow_along_picks.py now
+     also writes each strategy's full
+     fire list as all_picks beside the
+     panel's top-3 picks, and the
+     exporter's next_slip reads
+     all_picks (top-3 remains the
+     fallback for older pass files) —
+     a strategy view now leads with
+     the strategy's whole day, as the
+     owner's follow-100% rule needs.
+     (3) WIRED INTO THE LOCK: the lock
+     template (lock_slip55_template.py
+     lineage) runs the pass itself
+     after LOCKED is declared on every
+     real lock (run_lock_time_picks_
+     pass; real locks only — the
+     partitions must land in the data
+     core's own slips dir, so benches
+     on scratch trees record an
+     explicit not-run instead of side
+     effects). Like the price-floor
+     guard it is NOT a named step: the
+     item-145/171 step order is
+     unchanged, its account rides in
+     lock_slip()'s return dict, and a
+     pass failure is recorded there —
+     never silent, never unmaking a
+     lock. Bench: hidden_files/
+     lock_picks_pass_bench_2026-12-07
+     .py 6/6 PASS twice over (fixture
+     slip 99 end-to-end: lock, pass,
+     follow_along fires 5 / top-3 /
+     all_picks 5, proven leader 5
+     picks, the exporter's next_slip
+     derived with all 5, scratch skip,
+     real-tree isolation). Regressions:
+     lock-path bench cases A-C PASS
+     unchanged (case D is the stale
+     pre-lock isolation case already
+     noted at item 184); price-floor
+     bench 13/13. (4) SECONDARY,
+     display-only: the exporter's
+     BACKSTOP_STATUS now resolves to
+     the NEWEST slip's backstop status
+     file instead of the pinned slip-54
+     file — the health strip names the
+     live slip-55 backstop. PUBLISH +
+     PROOF: slip-live commit 8e6fa6a
+     (exporter + status.json; index
+     .html untouched); the bridge gate
+     passed on the fixed export
+     (settled -243.53 / 19-25 / 920.0,
+     vault 461, kings unchanged, hero
+     slip 55, self-check ok); the live
+     feed carries follow_along 55,
+     proven_leader 55, next_slip 55
+     with INVERSE-VANGUARD's 19 picks;
+     a jsdom render of the live page
+     passed 12/12 (Bet of the day
+     header "For Slip #55 · Mon,
+     Dec 7, 2026 · today", no slip-54
+     game anywhere on the Today pane,
+     Bet against Vanguard's view leads
+     with slip 55's 19 picks marked
+     STILL TO PLAY above its graded
+     record, Home's chosen three
+     unchanged). The standing
+     LOOK-13.1 harness reads 27 pass /
+     14 fail against the corrected
+     feed — every one of the 14 is
+     that harness's pre-fix slip-54
+     expectation (39 finished bets
+     leading, slip-54 overlay states)
+     meeting the feed this fix
+     corrects; no rendering code
+     changed. Slip 55's lock files,
+     bet layer and chosen bets were
+     not touched.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
