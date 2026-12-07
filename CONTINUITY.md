@@ -18260,6 +18260,155 @@ Kind of act (section 5
      stalled intake is recorded here as
      the standing blocker to the
      rolling-double's next evidence.
+178. 2026-12-07 (owner-directed —
+     LOOK-13.1: PER-SLIP RETURN AND
+     GAME STATES ON THE STRATEGY VIEW).
+     Plain summary: on a strategy's
+     page, every slip section now
+     shows that slip's own return; the
+     current slip's games are marked
+     finished / live / still to play
+     with a filter; and a pick shown
+     anywhere else carries its
+     strategy's name beside it. Three
+     owner additions from the LOOK-13
+     review and the live call that
+     followed it, one build, stamp
+     LOOK-13.1, index.html only — the
+     exporter is untouched and every
+     gate field is unchanged.
+     (1) PER-SLIP RETURN: each slip
+     section header on the strategy
+     view adds the slip's own return
+     in plain money words — "made
+     $116.06 on this slip ($5 a bet) —
+     up 58.03% on the day (made $58.03
+     for every $100 bet on this
+     slip)" — computed page-side from
+     the receipts' own recorded profit
+     (the board's per-bet profit
+     figure) at the page's standing
+     rate, 25 on the board's scale =
+     one flat $5 bet: the identical
+     formula the board applies
+     overall. The latest slip's
+     section shows it as prominently
+     as any other. A section whose
+     receipts carry no recorded
+     profit omits the line — never an
+     estimate. (2) GAME STATES +
+     FILTER: the current slip's
+     section (the locked not-yet-
+     graded slip when one exists,
+     otherwise the pinned latest
+     graded slip) marks every bet
+     FINISHED (final score, plus the
+     won/lost chip where graded),
+     LIVE (live score and the clock
+     minute) or STILL TO PLAY
+     (kickoff), read from the SAME
+     live overlay the Today pane and
+     the chosen-bets panel read —
+     slips[].games_list[].live — no
+     new feed, no invented states; a
+     game the overlay does not cover
+     shows its kickoff and no chip.
+     On the current slip 54 feed the
+     overlay covers 31 of 39 games.
+     Filter chips "All · Still to
+     play · Finished" carry counts
+     (a game counts as still to play
+     until the overlay or the grading
+     record says finished; live games
+     ride in that group wearing their
+     LIVE chip); the ungraded section
+     sorts still-to-play first by
+     kickoff, live next, finished
+     below. An ungraded slip shows NO
+     return — only its "Not graded
+     yet" note; no partial returns
+     are ever figured from live
+     scores. (3) WHOSE PICKS: the
+     current section opens "Bet
+     against Vanguard's picks for
+     today — follow these to follow
+     this strategy. These picks, and
+     only these, are this strategy's
+     day." (the strategy's own name,
+     "for today" when the slip is
+     today's, "on the latest slip"
+     for the graded pin). Elsewhere:
+     every follow-along pick now
+     reads "pick by <strategy name>"
+     with the name tappable into the
+     same strategy view, and the
+     card's name carries a "See every
+     bet" link; on the Today pane
+     each king's pick square taps
+     through to that king's page with
+     its full name in the title, and
+     the OUR PICK badge carries the
+     Selector king's name when the
+     pick is his (recorded in the
+     game's king picks) — Selector is
+     bust on today's feed, so that
+     badge path is dormant live and
+     was proven on a fixture with him
+     living. The desk's chosen bets
+     carry no recorded strategy
+     attribution in the feed (kind
+     only) and were left unchanged —
+     no attribution guessed.
+     VERIFICATION: jsdom harness
+     (validation/site_harness/
+     look13_1_harness.js) 41/41 PASS —
+     real-feed per-slip lines match
+     the formula for Bet against
+     Vanguard (all six slips),
+     FORWARD-1 and the stake-sized
+     price rule; anchors slip 53
+     +58.03% / +$116.06 and slip 54
+     −5.87% / −$11.45 with the header
+     overall +20.15% untouched; a
+     fabricated slip 55 mixing one
+     finished, one live (63'), one
+     scheduled and one overlay-less
+     game renders the three states,
+     counts All 4 / Still to play 3 /
+     Finished 1, sorts still-to-play
+     first, and the filter shows and
+     hides the right rows; an old
+     feed without the history block
+     or per-bet profit renders with
+     the return lines omitted and no
+     errors; per-pane diff against
+     LOOK-13 (938d02d) changes only
+     the strategy, today, slate and
+     more panes. Reconciliation
+     (independent, in Python): for
+     all 62 receipt-carrying
+     candidates the per-slip money
+     sums add back to the board
+     wallet movement within the
+     receipt export's rounding
+     (worst $0.016) and the per-slip
+     won/lost counts sum EXACTLY to
+     each board record. One nuance
+     on record: the stake-sized price
+     rule's board percentage is
+     figured on its own varied
+     stakes; its per-slip percentage
+     here is the flat-$5 reading of
+     the same recorded profit — the
+     same reading its page wallet
+     already uses — while its money
+     lines reconcile to the cent.
+     NEXT: the owner's eye on the
+     strategy view; slip-55 intake
+     remains the proving loop's fuel
+     (its lock will light up the
+     ungraded section this build
+     state-marks and filters).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
