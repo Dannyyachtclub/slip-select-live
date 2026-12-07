@@ -5,7 +5,22 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (daily overseer —
+Last updated: 2026-12-07 (improvement loop —
+ITEM 194: POST-REBOOT PRE-TIP CAPTURE
+AUDIT — THE 15:42:49Z REBOOT COST 128s
+OF TRAIL (LAST PRE-BOOT ROW 15:41:17Z,
+FIRST POST-BOOT 15:43:25Z), TRAIL 2,141
+ROWS OVER EXACTLY THE 15 ELIGIBLE GAMES
+ALL SCHEDULED, THE ONLY >180s GAPS IN
+THE FILE ARE THE FOUR NAMED BOOTS, CLV
+14/15 WITH S55-04 STILL NOT_CAPTURED
+(TIP 20:00Z, WINDOW AHEAD); NO GRADING
+INPUT LOST): plain summary: tonight's
+evidence chain is proven intact through
+the day's third reboot, an hour and a
+half before the first tip. Full record:
+section 8 item 194.
+Prior stamp: 2026-12-07 (daily overseer —
 ITEM 193: GATES RE-VERIFIED LIVE ON
 SLIP 55, ALL THREE PASS (LOCK PASS ON
 THE REAL LOCK FILE, TOTALS PASS 5/5
@@ -19878,6 +19893,44 @@ Kind of act (section 5
      (0a38b22..004035c) — the route
      that reset at item 189 is clear
      today.
+
+194. 2026-12-07 (improvement loop —
+     ITEM 194: POST-REBOOT PRE-TIP
+     CAPTURE AUDIT — THIRD REBOOT OF
+     THE DAY PROVEN INPUT-FREE). Plain
+     summary: with no new graded games
+     (ledger 783 data rows, zero S55
+     rows, fresh 175 — board already
+     current, harness not re-run, none
+     due), the run audited the capture
+     layer items 188/191 last checked
+     before the later reboots. Live
+     trail (live_slip55_2026-12-07
+     .jsonl read directly): 2,141 rows
+     (1,750 at item 192), exactly the
+     15 trail-eligible games, every
+     row "scheduled". Gap analysis:
+     the only gaps >180s in the file
+     are the four known boots (09:39Z
+     218s, 11:44Z 295s, 13:08Z 182s,
+     13:48Z 590s), all pre-tip and
+     previously named; the 15:42:49Z
+     boot cost 128s of trail (last
+     pre-boot row 15:41:17Z, first
+     post-boot 15:43:25Z) — no grading
+     input lost. Backstop 15:53:28Z:
+     all three arms ok, proc_alive,
+     0 restarts. CLV 14/15: S55-04
+     still NOT_CAPTURED at 15:44:42Z
+     (tip 20:00Z, closing window still
+     ahead, ghost fallback its lens —
+     item 191 stands). Site fresh
+     (status 09:44 Calgary, hero slip
+     55). Event C still owed tonight;
+     Wave 6 item 4 OPEN. Full record:
+     goal hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 194).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
