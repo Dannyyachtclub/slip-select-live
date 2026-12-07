@@ -6,6 +6,28 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 188: SLIP-55 PRE-TIP CAPTURE
+AUDIT — BOTH OF TODAY'S REBOOT GAPS
+PROVEN INPUT-FREE (TRAIL 1,035 ROWS,
+EXACTLY 15 ELIGIBLE GAMES x 69, ALL
+SCHEDULED; THE ONLY GAPS >180s ARE
+THE 09:39Z AND 11:44Z BOOT GAPS, BOTH
+PRE-TIP), AND ITEM 187'S OWED PUSH
+VERIFICATION ANSWERED: THE GITHUB
+PUSH TRANSPORT IS STILL BLOCKED
+(CONNECTION RESET VIA THE PROXY;
+LOCAL MAIN STANDS 9 COMMITS AHEAD
+OF ORIGIN, WHICH SITS AT ITEM 183):
+plain summary: nothing tonight's
+grading needs has been lost today —
+both reboots cost only pre-tip trail
+minutes, the backstop restarted all
+three arms itself each time, and
+the one open debt is transport, not
+data: GitHub does not yet carry
+items 185-188.
+Full record: section 8 item 188.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 187: SLIP-55 GRADING PREP BUILT
 BEFORE THE FIRST TIP — ALL FOUR
 HOCKEY FIXTURES VERIFIED AGAINST THE
@@ -19417,6 +19439,65 @@ Kind of act (section 5
      fresh 175, zero S55 rows — no
      harness re-run due (first tip
      17:30Z). Event C remains OWED;
+     Wave 6 item 4 stays OPEN.
+188. 2026-12-07 (improvement loop —
+     SLIP-55 PRE-TIP CAPTURE AUDIT AND
+     ITEM 187'S OWED PUSH VERIFICATION).
+     Plain summary: both of today's
+     reboots are proven to have cost no
+     grading input, and the GitHub push
+     debt is verified still open — the
+     transport, not the data, is the
+     blocker. AUDIT (read 11:57Z, before
+     the 17:30Z first tip): the live
+     trail (live_slip55_2026-12-07.jsonl)
+     carries 1,035 rows — exactly the
+     15 trail-eligible games x 69 rows
+     each, every row state scheduled,
+     last row 11:57:29Z and writing.
+     The only inter-row gaps over 180s
+     in the whole file are the two boot
+     gaps: 09:39:51Z -> 09:43:29Z (218s,
+     the item-185 Event B death) and
+     11:43:32Z -> 11:48:27Z (295s; boot
+     11:44:39Z killed all three arms,
+     the backstop's 11:48:27Z cycle
+     judged each stale-boot and
+     restarted it itself, ~3.8 min,
+     inside the <20 min standard — a
+     second corroboration of Event B,
+     not a new grade). Both gaps are
+     pre-tip: no tip, closing or
+     half-time fell inside either, so
+     no grading input was lost. Ghost
+     census stands at 2 passes x 34
+     fixtures with dayopen correctly
+     skipped as fully recorded; backstop
+     cycles 11:53Z and 11:55Z read all
+     three arms ok, proc_alive, 0
+     restarts. PUSH VERIFICATION (item
+     187 owed it): git ls-remote over
+     ssh.github.com:443 with the
+     slip-select-live-push deploy key
+     fails this run — "Connection reset
+     by peer" via the proxy, the same
+     failure item 187 recorded. Local
+     main stands 9 commits ahead of
+     origin/main, which sits at item
+     183 (e8685e7): items 185, 186, 187,
+     this item, and the bridge's live-
+     refresh commits are NOT on GitHub.
+     This is a transport blocker, named
+     as such; no site publish was made
+     by this run (the bridge's gate
+     governs that), and the local
+     commits ride the first successful
+     push. STATE OTHERWISE: status.json
+     generated 05:43 Calgary, self-check
+     ok:true, hero slip 55; ledger 783
+     graded rows, fresh 175, zero S55
+     rows — no harness re-run due.
+     Event C remains OWED tonight;
      Wave 6 item 4 stays OPEN.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
