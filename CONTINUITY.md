@@ -5,7 +5,30 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (owner-directed —
+Last updated: 2026-12-07 (wave loop —
+ITEM 176: WAVE 6 ITEM 2 LANDED — THE
+BOARD-TO-PAGE CONSISTENCY SWEEP PASSES
+ON EVERY ASSIGNED HEADLINE FIGURE ON
+THE RENDERED PAGE AT THE 01:26 PUBLISH:
+RESULTS CARD SLIP 54 / 39 / DESK 1-2
+$0.00, FRESH 175, WALLET $51.29, PROVEN
+LEADER +20.15% 84-91 175 CAREFUL +17.2%
+MATCHING THE LEADERBOARD, ALL CHECKS
+PASS, AND LOOK-13'S STRATEGY VIEW
+CROSS-CHECKS (ITS PER-SLIP TOTALS SUM
+TO THE LEADER'S 84-91 / 175). TWO MINOR
+NOTES CARRIED: THE SYSTEM STRIP STILL
+BRANDS LOOK-12, AND THE TODAY
+SCOREBOARD LISTS 8 SLIP-54 GAMES AS
+PENDING. WAVE 6 NOW RESTS ON ITEM 4
+ONLY, PARKED AT THE SLIP-55 LOCK
+STAMP): plain summary: the page and
+the board now agree everywhere the
+sweep measured — no silent drift like
+the proven-leader panel's was found
+anywhere else. Full record: section 8
+item 176.
+Prior stamp: 2026-12-07 (owner-directed —
 ITEM 175: LOOK-13 "FOLLOW A STRATEGY"
 LANDED: EVERY STRATEGY ROW ON THE
 LEADERBOARD NOW OPENS THAT STRATEGY'S
@@ -18134,6 +18157,73 @@ Kind of act (section 5
      remains the proving loop's fuel
      (its lock-time picks will light
      up the view's TO BET section).
+176. 2026-12-07 (wave loop — WAVE 6
+     ITEM 2 LANDED: BOARD-TO-PAGE
+     CONSISTENCY SWEEP PASS). Lane
+     re-checked first: the 1:23 AM
+     lane-busy note's LOOK-13 build
+     has landed (commit 938d02d),
+     tree clean on shared surfaces,
+     status.json generated
+     2026-12-07T01:26:48-06:00,
+     self-check ok:true; no halt
+     (no new king bust, no gate
+     regression), grading not due
+     (no slip-55 file exists).
+     Browser render sweep 1:29-1:31 AM
+     Calgary (read-only) against
+     status.json and proving_board
+     .json (board generated
+     2026-12-07T00:42:39-06:00):
+     EVERY assigned element PASS —
+     results card slip 54, 39 games
+     graded, desk 1-2 / $0.00; fresh
+     175 in header, road-to-1,000 and
+     report card; wallet $51.29;
+     proven leader Bet against
+     Vanguard +20.15%, 84-91, 175
+     priced, careful +17.2%, matching
+     the leaderboard top wallet card
+     (its strategy wallet $276.29 is
+     distinct from the desk wallet);
+     strip "All checks pass"; Updated
+     Dec 7, 2026, 1:26 a.m. (strip
+     1:26:48 AM Calgary — exactly the
+     publish, no Pages lag); YOUR
+     BETS panel carries slip 54's
+     three chosen bets, net $0.00.
+     LOOK-13 IN THE SWEEP: strategy
+     rows open the strategy view; Bet
+     against Vanguard's per-slip
+     totals (54: 14-25, 53: 15-25,
+     52: 9-10, 51: 11-18, 50: 28-12,
+     49: 7-1) sum to 84-91 / 175 —
+     the view cross-checks the leader
+     figures it claims. TWO MINOR
+     NOTES CARRIED (neither a
+     headline-figure mismatch): the
+     system strip still brands
+     "LOOK-12 · ELECTRIC · DEC 7"
+     while header/footer brand
+     LOOK-13 — a strip stamp lag,
+     named for a future wave; and
+     the Today scoreboard lists 8
+     slip-54 games as still to
+     start / PENDING with no final
+     score while the strip says
+     slip 54 is finished — a
+     live-feed display state, not a
+     board figure. Item 2 LANDED.
+     WAVE 6 STATE: items 1 VERIFIED,
+     2 LANDED, 3 LANDED; item 4
+     PARKED only (re-entry = the
+     slip-55 lock stamp, grading
+     Wave 4 items 2/3 under item
+     171). NEXT: slip-55 intake
+     remains the proving loop's
+     fuel; the wave loop's next
+     dispatch is item 4 at the
+     slip-55 lock.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
