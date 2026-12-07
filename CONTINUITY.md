@@ -6,20 +6,36 @@ instantly, with no explanation from the user. It is a LIVING document: **every o
 that makes material progress must update this file and push it in the same run** (see §9).
 
 Last updated: 2026-12-07 (improvement loop —
+ITEM 195: S55-04'S CLV ABSENCE IS NOW
+PROVEN ROUTE-EXHAUSTED, NOT UNTRIED —
+A DIRECT BENCH-MODE RUN OF THE FALLBACK
+ROUTE (PINNACLE + SCORENINETY, NO WRITE)
+AT ~17:00Z RETURNS NOT_CAPTURED ON ITS
+OWN (FIXTURE NOT FOUND ON PINNACLE; NO
+SCORENINETY FIXTURE PAGE), MATCHING ALL
+24 WATCHER RECEIPTS; ITS CLOSING WINDOW
+(TIP 20:00Z) IS STILL AHEAD AND THE GHOST
+FALLBACK REMAINS ITS LENS; TRAIL 2,307
+ROWS OVER THE 15 ELIGIBLE GAMES, ALL
+SCHEDULED, BACKSTOP ALL OK, BOOT
+UNCHANGED SINCE 15:42:49Z): plain summary:
+the one named CLV gap on slip 55 was
+re-tested by hand through every route the
+system has, three hours before its tip —
+no route carries this fixture, so the
+absence is a property of the sources,
+not a missed capture. Full record:
+section 8 item 195.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 194: POST-REBOOT PRE-TIP CAPTURE
 AUDIT — THE 15:42:49Z REBOOT COST 128s
-OF TRAIL (LAST PRE-BOOT ROW 15:41:17Z,
-FIRST POST-BOOT 15:43:25Z), TRAIL 2,141
-ROWS OVER EXACTLY THE 15 ELIGIBLE GAMES
-ALL SCHEDULED, THE ONLY >180s GAPS IN
-THE FILE ARE THE FOUR NAMED BOOTS, CLV
-14/15 WITH S55-04 STILL NOT_CAPTURED
-(TIP 20:00Z, WINDOW AHEAD); NO GRADING
-INPUT LOST): plain summary: tonight's
-evidence chain is proven intact through
-the day's third reboot, an hour and a
-half before the first tip. Full record:
-section 8 item 194.
+OF TRAIL, TRAIL 2,141 ROWS OVER EXACTLY
+THE 15 ELIGIBLE GAMES ALL SCHEDULED,
+CLV 14/15 WITH S55-04 STILL NOT_CAPTURED;
+NO GRADING INPUT LOST): plain summary:
+tonight's evidence chain is proven intact
+through the day's third reboot. Full
+record: section 8 item 194.
 Prior stamp: 2026-12-07 (daily overseer —
 ITEM 193: GATES RE-VERIFIED LIVE ON
 SLIP 55, ALL THREE PASS (LOCK PASS ON
@@ -19931,6 +19947,63 @@ Kind of act (section 5
      goal hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 194).
+
+195. 2026-12-07 (improvement loop —
+     ITEM 195: S55-04 CLV ROUTE-
+     EXHAUSTION PROVEN BY DIRECT BENCH).
+     Plain summary: the slip's one named
+     CLV gap was re-tested by hand through
+     every route the system has, three
+     hours before its tip — no route
+     carries this fixture. Detail: no new
+     graded games (ledger 783 data rows,
+     zero S55 rows, fresh 175 — board
+     current, harness not re-run, none
+     due; first slip-55 tip 17:30Z still
+     ahead at audit). Executed: a direct
+     bench-mode run of
+     data_core/clv_fallback_route.py on
+     slip55_soccer.json --game S55-04
+     (bench mode never writes the slip
+     file) at ~17:00Z returned
+     NOT_CAPTURED on its own verdict —
+     "fixture not found on Pinnacle; no
+     ScoreNinety fixture page resolved" —
+     independently matching all 24
+     watcher receipts for S55-04 (Sevilla
+     v Málaga, La Liga, tip 20:00Z), each
+     carrying the full chain verdict (no
+     ESPN path; no BetExplorer league
+     page; league not on ScoreNinety;
+     Pinnacle fixture not found). Before:
+     S55-04's absence rested on the
+     watcher's receipts alone. After: the
+     fallback route itself, invoked
+     directly pre-tip, gives the same
+     verdict — the absence is a property
+     of the sources, not a missed capture
+     or an unwired route. No fix is
+     buildable from this evidence (no
+     route carries the fixture); the
+     closing window (tip 20:00Z) is still
+     ahead, the watcher keeps trying, and
+     the ghost fallback remains its lens
+     at grading (item 191 stands). CLV
+     otherwise 14/15 at the 16:50:09Z
+     receipt. Capture layer: live trail
+     2,307 rows (2,141 at item 194),
+     exactly the 15 trail-eligible games,
+     every row "scheduled"; backstop
+     16:53:27Z all three arms ok,
+     proc_alive, 0 restarts; boot
+     unchanged (15:42:49Z). Site fresh
+     (status 10:43 Calgary, self-check
+     ok:true, hero slip 55). Event C
+     still owed tonight; Wave 6 item 4
+     OPEN. Full record: goal
+     hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 195).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
