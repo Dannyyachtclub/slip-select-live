@@ -5,7 +5,20 @@ This file exists so a fresh AI — e.g. after the user resets Muse — can resum
 instantly, with no explanation from the user. It is a LIVING document: **every overseer run
 that makes material progress must update this file and push it in the same run** (see §9).
 
-Last updated: 2026-12-07 (defect fix —
+Last updated: 2026-12-07 (wave loop —
+ITEM 183: WAVE 6 ITEM 4 / ITEM 171
+EVENT A GRADED PASS — SLIP 55'S REAL
+LOCK PASSED THE TOTALS FREEZE AND
+USED THE ITEM-168 TEMPLATE IN THE
+EXACT PRE-REGISTERED ORDER; EVENTS
+B AND C NOT YET OCCURRED, ITEM 4
+STAYS OPEN): plain summary: the
+first of item 171's three live-proof
+events is proven on its own stamps;
+the arm-death and post-completion
+events are still owed.
+Full record: section 8 item 183.
+Prior stamp: 2026-12-07 (defect fix —
 ITEM 182: ITEM 179'S ROOT FIXED —
 GRADED OUTCOMES NOW REACH THE SLIP
 GAME LISTS; THE DAY'S #1 PICK CARD
@@ -18860,6 +18873,63 @@ Kind of act (section 5
      regardless, and stamping the
      tracker is a separate record
      decision, not taken here.
+
+183. 2026-12-07 (wave loop —
+     WAVE 6 ITEM 4 / ITEM 171 EVENT A
+     GRADED PASS; EVENTS B AND C NOT
+     YET OCCURRED; ITEM 4 STAYS OPEN).
+     Plain summary: the wave loop's
+     independent grade of slip 55's
+     real lock passes — the totals
+     freeze verdict was PASS at lock
+     and the lock was declared through
+     the item-168 template in the exact
+     pre-registered order — so the
+     first of item 171's three live-
+     proof events is proven; the other
+     two have not happened yet. GRADE
+     (from the named files' own
+     stamps): slip55_totals_freeze_
+     verdict.json written 2026-12-07
+     T09:25:06Z, verdict PASS, wrapper
+     exit 0, totals COMPLETE 5 of 5
+     soccer; slip55_LOCKED.json
+     declared at the same stamp citing
+     verdict PASS and the verdict file,
+     its steps in the exact order
+     partitions_written ->
+     totals_freeze_at_lock_called ->
+     freeze_verdict_written ->
+     locked_declared; the lock ran
+     through lock_slip55_template.py's
+     lock_slip() called from
+     hidden_files/lock_slip55.py.
+     Item 181 is the intake's own
+     record of the same lock; this
+     item is the wave loop's grade
+     under item 171, deferred from
+     the 3:28 AM Calgary wave run
+     because a concurrent publish held
+     the shared surfaces. EVENT B
+     (first real arm death): NOT YET —
+     arm_backstop_slip55_status.json
+     at 2026-12-07T09:33:28Z reads all
+     three arms ok (clv / inwindow /
+     live_trail proc_alive), restarts
+     this cycle 0, no death logged.
+     EVENT C (first post-completion
+     hour): NOT YET — done_check trail
+     done 0 of 15 trail-eligible
+     games, no completion. Wave 6
+     item 4 therefore stays OPEN and
+     Wave 6 is NOT complete; no Wave 7
+     is authored. Halt check at this
+     filing: none stands — status.json
+     self-check ok:true, totals freeze
+     verdict PASS, no new king bust,
+     no gate failure or regression on
+     record, grading not due (slip 55
+     games are upcoming).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
