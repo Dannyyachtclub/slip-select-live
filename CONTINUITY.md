@@ -1,36 +1,27 @@
-# SLIP SELECT — AI Continuity Manual
-
-**READ THIS FIRST.** You are the overseer of SLIP SELECT (the user's "torn bet selector").
-This file exists so a fresh AI — e.g. after the user resets Muse — can resume the project
-instantly, with no explanation from the user. It is a LIVING document: **every overseer run
-that makes material progress must update this file and push it in the same run** (see §9).
-
 Last updated: 2026-12-07 (improvement loop —
-ITEM 202: SLIP-55 SEVENTH REBOOT
-(23:48:07Z) HEALED BY THE BACKSTOP
-ALONE IN 5M21S MINUTES BEFORE THE
-00:00Z BASKETBALL/HOCKEY TIPS — ALL
-THREE ARMS JUDGED STALE-BOOT AND
-RESTARTED AT 23:53:28Z, AND THE CLV
-ARM'S FIRST POST-RESTART RUN (EXIT 0
-23:53:44Z) CAPTURED THE CLOSING
-PRICES FOR ALL TEN 00:00-01:00Z
-BASKETBALL GAMES BEFORE THEIR TIPS;
-TRAIL GAP 356s WITH NO TIP, CLOSING
-OR HALF-TIME INSIDE IT (THE CLOSINGS
-WERE RE-CAPTURED POST-RESTART); GHOST
-CLOSING (23:44:15Z) AND T5 (23:54:55Z,
-POST-RESTART) PRICED FOR THE COHORT;
-TRAIL 4,047 ROWS, PREP STILL 6/19,
-13 PENDING NOW IN PLAY):
-plain summary: the day's seventh
-reboot landed twelve minutes before
-the evening tips and cost nothing —
-the backstop healed all three arms
-itself and the closing prices the
-reboot interrupted were captured
-again before the first tip. Full
-record: section 8 item 202.
+ITEM 203: SLIP-55 MID-PLAY CAPTURE
+AUDIT — THE 00:00Z COLLEGE COHORT'S
+HALF-TIME RECORD IS COMPLETE AND
+TRAIL-MATCHED (ALL SIX NCAAB GAMES:
+S55-15 FILED 00:44:06Z, S55-10 TO
+S55-14 FILED 00:54:16Z, EVERY SCORE
+EXACTLY THE TRAIL'S OWN HALFTIME
+READ); TRAIL 4,317 ROWS, POST-REBOOT
+MAX GAP 135s, BACKSTOP ALL OK AT
+00:53:28Z WITH 0 RESTARTS; S55-07
+(MIAMI, THE GRAND PICK) AND S55-16
+STILL IN PLAY, S55-17/S55-18 TIP
+01:00Z WITH GHOST CLOSING (00:45Z)
+AND T5 (00:50Z) PASSES RUN PRE-TIP
+AND CLV CAPTURED 00:53:55Z; PREP
+STILL 6/19):
+plain summary: every half-time input
+tonight's grading needs from the
+00:00Z college games is on file and
+agrees with the trail, and the late
+games' prices are captured before
+their tips. Full record: section 8
+item 203.
 Prior stamp: 2026-12-07 (improvement loop —
 ITEM 200: SLIP-55 LATE-PLAY CAPTURE
 AUDIT — THE DAY'S SIXTH REBOOT
@@ -20577,6 +20568,70 @@ Kind of act (section 5
      record: goal hidden_files/
      overseer_log.md, 2026-12-07
      improvement-loop entry (item 202).
+
+203. **SLIP-55 MID-PLAY CAPTURE AUDIT —
+     THE 00:00Z COLLEGE HALF-TIME RECORD
+     IS COMPLETE AND TRAIL-MATCHED
+     (2026-12-07, improvement loop —
+     ITEM 203). Plain summary: all six
+     NCAAB half-times are filed and agree
+     exactly with the trail's own reads;
+     no capture gap since the item-202
+     reboot heal.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., zero S55 rows, fresh
+     175 — board current, harness not
+     re-run, none due; item 192's
+     pre-registered verdicts ride on
+     tonight's grading). Halftime arm:
+     S55-15 Coppin State 32-27
+     Mercyhurst filed 00:44:06Z;
+     S55-10 Iowa 33-47 Indiana,
+     S55-11 Lafayette 41-43 Penn,
+     S55-12 Lamar 43-32 East Texas A&M,
+     S55-13 Seton Hall 31-18 NJIT and
+     S55-14 SE Louisiana 44-30 Houston
+     Christian all filed 00:54:16Z —
+     every score exactly the trail's
+     own Halftime read for that game
+     (trail-matched, no mismatch).
+     Second-half lines NOT_CAPTURED on
+     all six (standing pattern: no open
+     period-2 market served). Trail
+     4,317 rows over exactly the 15
+     eligible games, done 5/15; max
+     per-game gap after the 00:00Z tips
+     135s — no tip, closing or half-time
+     fell in any gap. In play at audit
+     (00:56Z): S55-07 Indiana 56-58
+     Miami at 4:58 of the 2nd quarter
+     (grand pick Miami @ 2.01; its
+     half-time, ~01:10Z, is the next
+     watch) and S55-16 Toronto v
+     Charlotte in the 1st quarter
+     (tipped 00:30Z). S55-17/S55-18 tip
+     01:00Z, still scheduled in the
+     trail; ghost closing pass ran
+     00:45:09Z and t5 pass 00:50:49Z
+     for the 3 remaining fixtures, and
+     CLV captured both games at
+     00:53:55Z (Chicago 1.8264/2.02;
+     New Orleans 2.24/1.6757). Hockey
+     S55-08/S55-09 (00:00Z) and S55-19
+     (02:00Z) are not trail-tracked and
+     carry no CLV — the standing hockey
+     pattern, accounted; their results
+     come from the NHL route at grading
+     (ids on file, item 187). Backstop
+     00:53:28Z: all three arms ok,
+     proc_alive, 0 restarts. Prep stays
+     6/19, 13 pending. Self-check PASS
+     (status generated 18:43 Calgary,
+     ok:true). Full record: goal
+     hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop entry
+     (item 203).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
