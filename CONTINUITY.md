@@ -1,4 +1,20 @@
-Last updated: 2026-12-08 (wave loop —
+Last updated: 2026-12-08 (improvement loop —
+ITEM 212: WAVE 7 ITEM 4 LANDED — THE
+1.20 CHOSEN-BET FLOOR IS PROVEN IN
+THE SLIP-56 LOCK PATH AT BOTH
+ENFORCEMENT POINTS, BENCH 7/7 TWICE,
+INCLUDING THE GUARD DROPPING SETON
+HALL @ 1.002 BY NAME ON A COPY OF
+SLIP 55'S OWN LAYER; WAVE 7 ITEM 2
+NOT DISPATCHED — THE SLIP-LIVE LANE
+IS BUSY WITH UNCOMMITTED LOOK-16
+WORK): plain summary: slip 56 cannot
+lock a below-floor chosen bet
+through either the construction or
+the lock-time route, proven before
+the slip is built.
+Full record: section 8 item 212.
+Prior stamp: 2026-12-08 (wave loop —
 ITEMS 209-211: WAVE 6 COMPLETE —
 ITEM 171 EVENT C GRADED PASS ON THE
 RECORD (ITEM 209); SLIP 55 GRADED,
@@ -21274,6 +21290,78 @@ Kind of act (section 5
      the check is stale. NEXT: Wave 7
      Tranche 2 (item 2, the freshness
      fix), then the 194 sweep.
+212. **WAVE 7 ITEM 4 LANDED — THE
+     1.20 CHOSEN-BET FLOOR IS PROVEN
+     IN THE SLIP-56 LOCK PATH BEFORE
+     SLIP 56 EXISTS (2026-12-08,
+     improvement loop). Plain summary:
+     the floor that slip 55's Seton
+     Hall @ 1.002 made necessary is
+     benched at both points where it
+     binds — construction and lock
+     time — including on a copy of
+     slip 55's own layer, where the
+     guard drops Seton Hall by name;
+     slip 56 cannot lock a below-floor
+     chosen bet through either route.
+     Detail: PROVING BOARD FIRST: no
+     new graded games beyond the
+     00:02 board (ledger 802 data
+     rows = 608 baseline + 194 fresh;
+     board current, leader
+     INVERSE-VANGUARD +15.01% on 194,
+     no challenger) — no harness
+     re-run owed. WAVE 7 TRANCHE 2
+     (item 2, self-check freshness
+     fix) NOT dispatched this run:
+     the slip-live lane is busy —
+     index.html carries uncommitted
+     LOOK-16 changes (mtime 06:24Z,
+     minutes before this run) and the
+     sequencing law forbids building
+     on a shared surface mid-work;
+     item 2 stays next for a free
+     lane. ITEM 4 (scratch only, no
+     shared surface) EXECUTED instead:
+     bench hidden_files/
+     wave7_item4_floor_bench_
+     2026-12-08.py, 7/7 PASS twice —
+     (A) a sub-floor proposed pick is
+     dropped by name (team, price and
+     floor in the stamped reason);
+     (B) the freed slot refills only
+     from a reserve pick that itself
+     clears 1.20 (a 1.10 reserve pick
+     is skipped and stamped);
+     (C) a compliant list — including
+     a pick at exactly 1.20 — passes
+     unchanged, inputs unmutated;
+     (D) guard_betlayer on the Seton
+     Hall shape (confidence @ 1.002)
+     drops it, clears it from
+     confidence_fires, names it in
+     confidence_blocked, re-stamps
+     total_real_called_m = 25 x kept
+     and shortfall-stamps the empty
+     slot naming the drop; (E) the
+     guard is a no-op on a compliant
+     layer; (F) on an in-memory copy
+     of the REAL slip-55 bet layer
+     (locked file read-only, never
+     written) the guard drops Seton
+     Hall Pirates @ 1.002 — the exact
+     defect that motivated the rule.
+     Both call sites verified by
+     grep: build_slip50
+     .compute_betlayer calls
+     enforce_price_floor (line 563)
+     and the lock template calls
+     guard_betlayer via
+     _apply_chosen_price_floor
+     (line 134). NEXT: Wave 7 item 2
+     on a free lane, then item 3's
+     194 sweep; slip 56 intake is the
+     proving loop's next fuel.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
