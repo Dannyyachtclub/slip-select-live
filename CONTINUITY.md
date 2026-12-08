@@ -1,4 +1,24 @@
 Last updated: 2026-12-08 (improvement loop —
+ITEM 213: WAVE 7 ITEM 3 LANDED — THE
+RENDERED PAGE MATCHES THE 194 BOARD
+ON EVERY HEADLINE FIGURE (RESULTS
+CARD, PROVEN LEADER, LEADERBOARD,
+UPDATED STAMP, LOOK-15 IN ALL THREE
+PLACES); ONE NEW 3-CENT DEFECT NAMED:
+THE HOME TOP-5 CARD PRICES
+PORTFOLIO-TOP3 AT $74.15 MADE WHERE
+THE LEADERS LIST AND WALLET SAY
+$74.12; THE PAUSED BANNER ON THE
+PAGE IS ITEM 2'S STALE CHECK, STILL
+OWED, LANE STILL BUSY WITH LOOK-16):
+plain summary: what the owner sees
+is the 194 board, figure for figure —
+the only wrong number on the page is
+three cents on one card, and the
+paused banner is the known stale
+check, not a wrong board.
+Full record: section 8 item 213.
+Prior stamp: 2026-12-08 (improvement loop —
 ITEM 212: WAVE 7 ITEM 4 LANDED — THE
 1.20 CHOSEN-BET FLOOR IS PROVEN IN
 THE SLIP-56 LOCK PATH AT BOTH
@@ -21362,6 +21382,102 @@ Kind of act (section 5
      on a free lane, then item 3's
      194 sweep; slip 56 intake is the
      proving loop's next fuel.
+213. **WAVE 7 ITEM 3 LANDED — THE
+     RENDERED PAGE MATCHES THE 194
+     BOARD ON EVERY HEADLINE FIGURE;
+     ONE NEW 3-CENT DEFECT NAMED
+     (2026-12-08, improvement loop).
+     Plain summary: the page the
+     owner reads is the 194 board,
+     figure for figure — results,
+     leader, leaderboard, wallet and
+     stamps all agree; the one wrong
+     number anywhere is $74.15 vs
+     $74.12 on a single card, and the
+     paused banner is item 2's known
+     stale check. Detail: PROVING
+     BOARD FIRST: no new graded
+     games beyond the 00:02 board
+     (ledger 802 data rows = 608
+     baseline + 194 fresh; board
+     generated 2026-12-08T00:02
+     Calgary, leader INVERSE-VANGUARD
+     +15.01% on 194, no challenger)
+     — no harness re-run owed. WAVE 7
+     ITEM 2 (self-check freshness
+     fix) STILL NOT DISPATCHED: the
+     slip-live lane remains busy —
+     index.html carries the same
+     uncommitted LOOK-16 changes
+     (244 insertions / 21 deletions,
+     mtime 06:24Z) and the sequencing
+     law forbids building on the
+     shared tree mid-work; item 2
+     stays next for a free lane.
+     ITEM 3 (read-only rendered-page
+     sweep, no shared surface)
+     EXECUTED instead — live page
+     read 06:32-06:34 CST: (1)
+     RESULTS CARD PASS — "Slip #55 ·
+     Mon, Dec 7, 2026", 19 games
+     graded, 194 new games in total,
+     desk chosen 2 won – 1 lost, down
+     $1.76; (2) PROVEN LEADER PASS —
+     rendered as "Bet against
+     Vanguard" (= INVERSE-VANGUARD,
+     id-verified in status.json):
+     +15.01%, 91 won / 103 lost, 194
+     priced, careful score +13%,
+     made $145.64; (3) LEADERBOARD
+     PASS within the proven (100+
+     priced) set — leader as above,
+     second "The top-3 portfolio"
+     (PORTFOLIO-TOP3) +13.48% on 110
+     priced, 53-57 (the full list is
+     ranked by raw profit %, so both
+     sit #17/#18 overall — a display
+     ordering, not a figure error);
+     (4) WALLET — header $51.29 and
+     "194 of 1,000 proven games",
+     matching the standing record;
+     (5) SELF-CHECK STRIP — the page
+     shows the paused banner ("A
+     check failed — the numbers are
+     paused while we fix it"): the
+     expected surface of item 2's
+     stale-check defect (status
+     generated 04:56 Calgary still
+     carries checked_at 00:03), NOT
+     a board error — item 211 proved
+     the board exact; (6) UPDATED
+     PASS — header "Dec 8, 2026,
+     4:56 a.m.", strip "4:56:57 AM
+     Calgary", status generated_at
+     2026-12-08T04:56:57-06:00, all
+     one stamp (the page also flags
+     the feed over an hour old at
+     read time — the bridge's
+     cadence, named here, not a
+     figure mismatch); (7) LOOK
+     STAMPS PASS — header, footer
+     and system strip all LOOK-15,
+     so carried note (b)'s strip lag
+     does NOT recur under LOOK-15.
+     NEW DEFECT NAMED (3 cents): the
+     Home top-5 card prices
+     PORTFOLIO-TOP3 at "made $74.15"
+     where the Leaders list and the
+     wallet section say "made
+     $74.12" (wallet $174.12) — one
+     panel computes the figure
+     differently; fix rides with
+     item 2's lane or its own bench
+     (rounding-path check first).
+     NEXT: Wave 7 item 2 on a free
+     lane (with the $74.15/$74.12
+     rounding check), then slip 56
+     intake — the proving loop's
+     next fuel.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
