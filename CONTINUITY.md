@@ -1,28 +1,23 @@
 Last updated: 2026-12-07 (improvement loop —
-ITEM 204: TWO NEW SLIP-55 FINALS
-BANKED INTO GRADING PREP (S55-12
-LAMAR 90-74 EAST TEXAS A&M, FAV WON;
-S55-14 SE LOUISIANA 84-77 HOUSTON
-CHRISTIAN, DOG WON — BOTH TRAIL FT
-READ 01:55:12Z; PREP NOW 8/19, DONE
-7/15); THE DAY'S EIGHTH REBOOT
-(01:47:42Z) WAS HEALED BY THE
-BACKSTOP ALONE IN 45 SECONDS (ALL
-THREE ARMS STALE-BOOT, RESTARTED
-01:48:27Z, ALL OK BY 01:53:27Z, NO
-GRADING INPUT LOST); ITEM 203'S
-S55-07 HALF-TIME WATCH PASSES
-(HALFTIME ARM FILED INDIANA 74-70
-MIAMI 01:14:33Z, EXACTLY THE TRAIL'S
-OWN HALFTIME READ) AND S55-16'S
-HALF-TIME IS FILED TRAIL-MATCHED
-(TORONTO 61-53, 01:44:44Z):
-plain summary: two more finals are
-on file for tonight's grading, the
-grand pick's half-time record is
-proven, and the eighth reboot cost
-nothing. Full record: section 8
-item 204.
+ITEM 205: FIVE NEW SLIP-55 FINALS
+BANKED INTO GRADING PREP (S55-07
+INDIANA 138-110 MIAMI, FAV WON —
+GRAND PICK MIAMI LOSES ON PREP;
+S55-10 INDIANA 91-71 IOWA, DOG WON;
+S55-11 PENN 82-75 LAFAYETTE, FAV WON;
+S55-13 SETON HALL 70-33 NJIT, FAV
+WON — CHOSEN BET WINS ON PREP;
+S55-15 MERCYHURST 89-87 COPPIN ST
+3OT, FAV WON — ALL TRAIL FT READS
+01:59-02:41Z; PREP NOW 13/19, DONE
+12/15); BACKSTOP 02:53:27Z ALL OK,
+0 RESTARTS, POST-BOOT MAX TRAIL GAP
+135s, NO NEW REBOOT: plain summary:
+five more finals are on file for
+tonight's grading, including both
+money picks' outcomes on prep, and
+the capture chain is still clean.
+Full record: section 8 item 205.
 Prior stamp: 2026-12-07 (improvement loop —
 ITEM 203: SLIP-55 MID-PLAY CAPTURE
 AUDIT — THE 00:00Z COLLEGE COHORT'S
@@ -20735,6 +20730,68 @@ Kind of act (section 5
      overseer_log.md, 2026-12-07
      improvement-loop entry
      (item 204).
+
+205. **FIVE NEW SLIP-55 FINALS BANKED
+     INTO GRADING PREP (2026-12-07,
+     improvement loop — ITEM 205).
+     Plain summary: prep is 13/19,
+     the grand pick loses and the
+     Seton Hall chosen bet wins on
+     prep, and no new reboot or gap
+     has cost a grading input.
+     Detail: no new graded games
+     (ledger 783 data rows, zero S55
+     rows, fresh 175 — board current
+     at 2026-12-07T00:42-06:00,
+     harness not re-run, none due;
+     item 192's pre-registered
+     verdicts ride on tonight's
+     grading). Banked into
+     slip55_results_prep.json, all
+     trail-recorded with second
+     source owed at grading:
+     S55-07 Indiana Pacers 138-110
+     Miami Heat (FT 02:33:32Z, locked
+     favourite home won — grand pick
+     Miami Heat @ 2.01 does NOT win
+     on prep); S55-10 Indiana
+     Hoosiers 91-71 Iowa Hawkeyes
+     (FT 01:59:37Z, dog won);
+     S55-11 Pennsylvania Quakers
+     82-75 Lafayette Leopards (FT
+     02:01:50Z, locked favourite
+     away won); S55-13 Seton Hall
+     Pirates 70-33 NJIT Highlanders
+     (FT 02:03:59Z, locked favourite
+     home won — chosen bet Seton
+     Hall @ 1.002 WINS on prep, prep
+     only); S55-15 Mercyhurst Lakers
+     89-87 Coppin State Eagles
+     (FT 02:41:54Z, Final/3OT, locked
+     favourite away won). Trail done
+     file 7/15 -> 12/15; prep 8/19 ->
+     13/19; 6 pending (S55-16/17/18
+     basketball in play at audit —
+     trail reads 02:56:21Z: Toronto
+     104-95 Charlotte 4Q 5:20,
+     Chicago 75-100 Brooklyn 4Q
+     10:00, New Orleans 72-78 Golden
+     State 3Q 3:30 — plus hockey
+     S55-08/S55-09/S55-19 from the
+     NHL route at grading, ids on
+     file item 187). Trail 4,723
+     rows; post-boot (01:47:42Z) max
+     gap 135s, no new reboot.
+     Backstop 02:53:27Z: all three
+     arms ok, proc_alive, 0 restarts,
+     done_check 12/15, complete
+     false. Event C still owed.
+     Self-check PASS (status
+     generated 20:43 Calgary,
+     ok:true). Full record: goal
+     hidden_files/overseer_log.md,
+     2026-12-07 improvement-loop
+     entry (item 205).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
