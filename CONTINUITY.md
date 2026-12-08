@@ -1,4 +1,24 @@
-Last updated: 2026-12-07 (improvement loop —
+Last updated: 2026-12-08 (wave loop —
+ITEMS 209-211: WAVE 6 COMPLETE —
+ITEM 171 EVENT C GRADED PASS ON THE
+RECORD (ITEM 209); SLIP 55 GRADED,
+FRESH 175 -> 194, LONGSHOT-FADE-4
+KILLED AND TWO BASKETBALL SLICES
+BURIED AS PRE-REGISTERED (ITEM 210);
+WAVE 7 AUTHORED AND ITS FIRST
+TRANCHE LANDED — THE SITE'S FALSE
+published_board FLAG IS A STALE
+SELF-CHECK CARRIED FORWARD, THE 194
+BOARD ITSELF IS PUBLISHED EXACTLY
+(ITEM 211, BENCH 7/7)): plain summary:
+slip 55's live-proof watch passes all
+three events, its grading is on the
+record, Wave 6 is closed, and Wave 7
+opens by proving the board on the
+site is right and only its check
+stamp is old.
+Full record: section 8 items 209-211.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 207: SLIP-55 TRAIL COMPLETES
 15/15 AND FIVE NEW FINALS BANKED
 INTO GRADING PREP — PREP NOW 18/19
@@ -21132,6 +21152,128 @@ Kind of act (section 5
      slip-select-system with this
      item (verify by cmp).
 
+209. **ITEM 171 EVENT C GRADED PASS
+     ON THE RECORD — WAVE 6 ITEM 4
+     CLOSES (2026-12-08, wave loop).
+     Plain summary: slip 55's trail arm
+     finished all 15 games and then ran
+     a full hour with no restart, so the
+     third and last live-proof event
+     passes and Wave 6's watch is done.
+     Detail: Events A and B already PASS
+     (items 183 and 185). Event C, from
+     arm_backstop_slip55_status.json
+     (2026-12-08T05:58:29Z): all three
+     arms done, trail_done 15/15,
+     trail_done_complete true,
+     restarts_this_cycle 0; the backstop
+     log shows live_trail DONE on every
+     cycle through the post-completion
+     hour (03:48:29Z -> 04:48:29Z) with
+     zero live_trail restarts in it, and
+     the arm window closed 06:03:27Z.
+     This filing was deferred across
+     several runs only because the
+     slip-live lane was busy with the
+     uncommitted LOOK-15 build; that
+     build has now landed as item 208,
+     the tree is clean, and the filing
+     lands. Item 171 is now graded on
+     all three events. WAVE 6 ITEM 4
+     CLOSES on this filing.
+210. **SLIP 55 GRADED — FRESH 175 ->
+     194; LONGSHOT-FADE-4 KILLED; TWO
+     BASKETBALL SLICES BURIED
+     (2026-12-08, wave loop filing of
+     the improvement loop's 2026-12-07
+     ~11:56 PM grading run). Plain
+     summary: slip 55 added 19 fresh
+     games, the leader still leads at
+     +15.01% on 194, and the kills the
+     pre-registration predicted landed
+     exactly as written. Detail: ledger
+     783 -> 802 rows (803 lines with
+     header), 19 S55 rows; proving
+     board generated 2026-12-08T00:02
+     Calgary at fresh 194. LONGSHOT-
+     FADE-4 KILLED (pooled): 65 priced,
+     47-18, -3.02m, -0.19% — item 192's
+     pre-registered certainty confirmed.
+     Burials: anti-portfolio#basketball
+     (73 priced, -1.32%, killed) and
+     anti-portfolio-2#basketball (64
+     priced, -2.87%, killed); item
+     192's third predicted kill did NOT
+     land — legacy-tightenovr93's
+     basketball slice stands active at
+     73 priced, +0.50%, recorded as a
+     pre-registration miss. Leader:
+     INVERSE-VANGUARD 91-103 on 194
+     priced, +728.21m, +15.01% (was
+     +20.15% on 175); no challenger
+     named; PORTFOLIO-TOP3 second at
+     +13.48% on 110 priced. Desk chosen
+     bets slip 55: 2-1, -$1.76. Grand
+     pick Miami Heat @ 2.01 lost.
+     FORWARD-1 stays killed (frozen at
+     175, -2.15%); the rolling-double
+     target is not reached. These kills
+     are the kill rule working as
+     designed on a graded board — they
+     are recorded here, the families
+     stay closed, and no halt stands:
+     no king busts, no gate failure.
+     Full record: goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop grading entry.
+211. **WAVE 6 COMPLETE; WAVE 7
+     AUTHORED ("MAKE THE CHECK AS
+     FRESH AS THE BOARD") AND TRANCHE
+     1 LANDED — THE published_board
+     FLAG IS A STALE SELF-CHECK, NOT
+     A WRONG BOARD (2026-12-08, wave
+     loop). Plain summary: Wave 6 is
+     closed (items 1 VERIFIED, 2-3
+     LANDED, 4 closed by item 209),
+     Wave 7 opens on ACCURACY and
+     STABILITY, and its first bench
+     proves the site's 194 board is
+     exact — only the self-check stamp
+     saying otherwise is old. Detail:
+     HALT CHECK FIRST: no halt stands —
+     no new king bust, no gate failure
+     or regression (the item-210 kills
+     are the kill rule working, filed
+     above), grading complete. WAVE 7
+     (hidden_files/WAVE_07.md): item 1
+     published_board diagnosis, item 2
+     self-check freshness fix, item 3
+     board-to-page sweep at 194 under
+     LOOK-15, item 4 slip-56 readiness
+     (1.20 chosen-bet floor, item 184).
+     TRANCHE 1 (item 1) LANDED —
+     measurement: bench hidden_files/
+     wave7_item1_published_board_bench_
+     2026-12-08.py, 7/7 PASS: status
+     .json (generated 2026-12-08T00:13
+     Calgary) carries fresh 194, the
+     board's own generated_at (00:02),
+     the leader's exact record (91-103,
+     +728.21m, +15.01%), the refreshed
+     proven-leader panel (15.01 /
+     91-103 / 194) and the slip-55
+     results card; every other
+     self-check item is true and the
+     liar test passes. The false flag's
+     cause: self_check.checked_at is
+     2026-12-08T00:03 Calgary — computed
+     against the pre-refresh 175
+     publish and carried forward into
+     the 00:13 publish without
+     recompute. The board is right;
+     the check is stale. NEXT: Wave 7
+     Tranche 2 (item 2, the freshness
+     fix), then the 194 sweep.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
