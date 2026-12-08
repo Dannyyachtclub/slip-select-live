@@ -1,4 +1,29 @@
 Last updated: 2026-12-07 (improvement loop —
+ITEM 204: TWO NEW SLIP-55 FINALS
+BANKED INTO GRADING PREP (S55-12
+LAMAR 90-74 EAST TEXAS A&M, FAV WON;
+S55-14 SE LOUISIANA 84-77 HOUSTON
+CHRISTIAN, DOG WON — BOTH TRAIL FT
+READ 01:55:12Z; PREP NOW 8/19, DONE
+7/15); THE DAY'S EIGHTH REBOOT
+(01:47:42Z) WAS HEALED BY THE
+BACKSTOP ALONE IN 45 SECONDS (ALL
+THREE ARMS STALE-BOOT, RESTARTED
+01:48:27Z, ALL OK BY 01:53:27Z, NO
+GRADING INPUT LOST); ITEM 203'S
+S55-07 HALF-TIME WATCH PASSES
+(HALFTIME ARM FILED INDIANA 74-70
+MIAMI 01:14:33Z, EXACTLY THE TRAIL'S
+OWN HALFTIME READ) AND S55-16'S
+HALF-TIME IS FILED TRAIL-MATCHED
+(TORONTO 61-53, 01:44:44Z):
+plain summary: two more finals are
+on file for tonight's grading, the
+grand pick's half-time record is
+proven, and the eighth reboot cost
+nothing. Full record: section 8
+item 204.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 203: SLIP-55 MID-PLAY CAPTURE
 AUDIT — THE 00:00Z COLLEGE COHORT'S
 HALF-TIME RECORD IS COMPLETE AND
@@ -20632,6 +20657,84 @@ Kind of act (section 5
      hidden_files/overseer_log.md,
      2026-12-07 improvement-loop entry
      (item 203).
+
+204. **TWO NEW SLIP-55 FINALS BANKED;
+     THE EIGHTH REBOOT HEALED BY THE
+     BACKSTOP ALONE IN 45 SECONDS;
+     ITEM 203'S S55-07 HALF-TIME WATCH
+     PASSES (2026-12-07, improvement
+     loop — ITEM 204). Plain summary:
+     prep is 8/19 with the college
+     finals landing on schedule, and
+     the system healed its eighth
+     reboot of the day before the
+     next read was due.
+     Detail: no new graded games
+     (ledger 783 data rows, sha256
+     232e8ec0..., zero S55 rows, fresh
+     175 — board current, harness not
+     re-run, none due; item 192's
+     pre-registered verdicts ride on
+     tonight's grading). Banked into
+     slip55_results_prep.json:
+     S55-12 Lamar Cardinals 90-74
+     East Texas A&M Lions and S55-14
+     SE Louisiana Lions 84-77 Houston
+     Christian Huskies, both trail FT
+     read 2026-12-08T01:55:12Z,
+     trail-recorded with second source
+     owed at grading (S55-12's locked
+     favourite home won; S55-14's
+     locked favourite was away, so
+     the winner is the dog). Trail
+     done file 5/15 -> 7/15; prep
+     6/19 -> 8/19; 11 pending (8
+     basketball in play + hockey
+     S55-08/S55-09 in play and S55-19
+     tipping 02:00Z, NHL route, ids
+     on file item 187). ITEM 203'S
+     WATCH PASSES: the halftime arm
+     filed S55-07 Indiana 74-70 Miami
+     at 01:14:33Z, exactly the trail's
+     own Halftime read (01:09:39Z) —
+     no escalation; S55-16's half-time
+     filed 01:44:44Z (Toronto 61-53
+     Charlotte), trail-matched (trail
+     HT read 01:45:06Z). EIGHTH
+     REBOOT: boot 01:47:42Z killed all
+     three arms; the backstop's first
+     post-boot cycle (01:48:27Z, 45s
+     after boot) judged each
+     stale-boot and restarted all
+     three itself, no overseer hand;
+     post-restart signals CLV
+     01:48:28Z and in-window
+     01:48:30Z, trail last signal
+     01:52:58Z (age 29s) with all arms
+     ok / proc_alive and 0 restarts
+     at the 01:53:27Z cycle. Ghost t5
+     for the 02:00Z fixtures ran
+     post-restart 01:50:43Z (7 passes
+     x 34 fixtures); the closing pass
+     had run pre-boot 01:45:01Z. No
+     tip, closing or half-time fell
+     inside the gap (S55-16's
+     half-time was filed pre-boot);
+     no grading input lost. In play
+     at audit (~01:56Z): S55-07 3rd
+     quarter (Indiana 113-94 Miami —
+     grand pick Miami @ 2.01
+     trailing), S55-15 in OT tied
+     63-63, S55-10/S55-11/S55-13 in
+     their final minutes, S55-17/
+     S55-18 in the 2nd quarter.
+     Event C still owed. Self-check
+     PASS (status generated 19:43
+     Calgary, ok:true). Full record:
+     goal hidden_files/
+     overseer_log.md, 2026-12-07
+     improvement-loop entry
+     (item 204).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
