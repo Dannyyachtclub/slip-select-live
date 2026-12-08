@@ -1,26 +1,30 @@
-Last updated: 2026-12-07 (owner-directed
-build — ITEM 206: LOOK-14 "BET
-TALLIES" LIVE: every leader row on
-every board now carries a plain
-tally strip — "175 bets · 84 won ·
-91 lost · made $176.29" — in the
-owner's shape, from the row's own
-board figures; the strategy view's
-current slip and the Home YOUR BETS
-panel carry still-open tallies
-counted off the same live states
-as their game chips. Harness 26/26
-twice on the local feed and 26/26
-against the live published page +
-feed; Python reconciliation of the
-feed against the proving board
-exact (98 candidates, 392 scopes,
-0 mismatches). Plain summary: the
-owner can now read every leader's
-bets, wins, losses and money at a
-glance, and see what to place and
-how it is going. Full record:
-section 8 item 206.
+Last updated: 2026-12-07 (improvement loop —
+ITEM 207: SLIP-55 TRAIL COMPLETES
+15/15 AND FIVE NEW FINALS BANKED
+INTO GRADING PREP — PREP NOW 18/19
+(S55-16 TORONTO 117-111 CHARLOTTE,
+FAV WON; S55-17 CHICAGO 91-118
+BROOKLYN, DOG WON; S55-18 NEW ORLEANS
+119-120 GOLDEN STATE, FAV WON — ALL
+TRAIL-RECORDED; S55-08 COLUMBUS 3-2
+SO AT TAMPA BAY, DOG WON, AND S55-09
+NEW JERSEY 9-2 AT NY RANGERS, FAV
+WON — BOTH TWO-SOURCE WEB, NHL
+OFFICIAL PULLS OWED AT GRADING);
+BACKSTOP 03:53:26Z TRAIL_DONE 15/15
+COMPLETE, LIVE_TRAIL DONE, 0
+RESTARTS; S55-19 STILL IN PLAY
+(WASHINGTON 2-0 UP AFTER TWO
+PERIODS); A 03:44:16Z REBOOT FELL
+BEFORE THE LAST FINAL ROW
+(03:48:29Z), SO ITEM 171 EVENT C'S
+HOUR RUNS TO 04:48:29Z AND IS NOT
+YET GRADEABLE): plain summary: every
+slip-55 game except the late hockey
+game is now on file for tonight's
+grading, and the trail arm finished
+clean instead of being restarted.
+Full record: section 8 item 207.
 Prior stamp: 2026-12-07 (improvement loop —
 ITEM 205: FIVE NEW SLIP-55 FINALS
 BANKED INTO GRADING PREP (S55-07
@@ -20952,6 +20956,63 @@ Kind of act (section 5
      +121/−2). Site reflection: the
      tally strips ARE the visible
      change, verified live above.
+
+
+207. **SLIP-55 TRAIL COMPLETES 15/15;
+     FIVE NEW FINALS BANKED INTO
+     GRADING PREP (ITEM 207,
+     2026-12-08 ~03:56Z).** The
+     backstop's 03:53:26Z status reads
+     done_check trail_done 15/15,
+     trail_done_complete true, the
+     live_trail arm DONE with 0
+     restarts this cycle, clv done,
+     inwindow ok/proc_alive. Banked
+     into hidden_files/
+     slip55_results_prep.json:
+     S55-16 Toronto 117-111 Charlotte
+     (FT 03:14:56Z, locked favourite
+     home Toronto won), S55-17
+     Chicago 91-118 Brooklyn (FT
+     03:17:01Z, dog won), S55-18 New
+     Orleans 119-120 Golden State (FT
+     03:48:29Z, locked favourite away
+     Golden State won) — all
+     trail-recorded, second source
+     owed at grading; S55-08 Columbus
+     3-2 (SO) at Tampa Bay (dog won)
+     and S55-09 New Jersey 9-2 at NY
+     Rangers (fav won) — both banked
+     from two agreeing web sources
+     (Sportradar plus AP/Sportsnet
+     for S55-08; Sportradar plus the
+     NHL.com recap for S55-09), with
+     the NHL official API pulls
+     (2026020483 / 2026020484) still
+     owed at grading to match the
+     slip-54 route exactly. Prep
+     stands 18/19 (was 13/19, item
+     205). The one pending game is
+     S55-19 Washington @ Vancouver,
+     live at the ~03:57Z read with
+     Washington leading 2-0 at the
+     end of the second period — not
+     banked, not guessed. EVENT C
+     CLOCK: a reboot at 03:44:16Z fell
+     before the trail's last final
+     row (S55-18, 03:48:29Z), so the
+     post-completion hour runs to
+     04:48:29Z and Event C is NOT yet
+     gradeable; the arm's DONE state
+     at 03:53:26Z is its first
+     evidence, not its verdict. No
+     ledger, board, registry or site
+     file changed; grading tonight
+     (two-source all 19, intake,
+     proving harness 175 -> 194, item
+     192's pre-registered verdicts)
+     is the next act once S55-19 is
+     final.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
