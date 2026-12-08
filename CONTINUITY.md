@@ -1,4 +1,21 @@
 Last updated: 2026-12-08 (improvement loop —
+ITEM 214: WAVE 7 ITEM 2 LANDED — THE
+SELF-CHECK'S published_board FLAG IS
+NOW RE-DERIVED AT PUBLISH TIME
+AGAINST THE BOARD ACTUALLY BEING
+SHIPPED, BENCH 10/10 TWICE; THE
+NIGHTLY checked_at IS KEPT AS
+WRITTEN AND THE REFRESH CARRIES ITS
+OWN STAMP; LIVE PROOF OWED ON THE
+BRIDGE'S NEXT PUBLISH): plain
+summary: the paused banner was a
+stale verdict riding a true board —
+the exporter now re-checks the board
+it ships in the same run that ships
+it, and a tampered or missing board
+still fails. Full record: section 8
+item 214.
+Prior stamp: 2026-12-08 (improvement loop —
 ITEM 213: WAVE 7 ITEM 3 LANDED — THE
 RENDERED PAGE MATCHES THE 194 BOARD
 ON EVERY HEADLINE FIGURE (RESULTS
@@ -21478,6 +21495,84 @@ Kind of act (section 5
      rounding check), then slip 56
      intake — the proving loop's
      next fuel.
+214. **WAVE 7 ITEM 2 LANDED — THE
+     SELF-CHECK'S published_board FLAG
+     IS NOW RE-DERIVED AT PUBLISH TIME
+     AGAINST THE BOARD ACTUALLY BEING
+     SHIPPED; BENCH 10/10 TWICE
+     (2026-12-08, improvement loop).
+     Plain summary: the page's paused
+     banner was a stale verdict, not a
+     wrong board — the exporter now
+     re-checks the board it ships, in
+     the same run that ships it, so a
+     true board can no longer carry a
+     false flag and a missing or
+     tampered board still fails.
+     Detail: PROVING BOARD FIRST: no
+     new graded games beyond the
+     00:02 board (ledger 802 rows =
+     608 + 194; leader INVERSE-
+     VANGUARD +15.01% on 194, no
+     challenger, no kill) — no harness
+     re-run owed. ROOT (items 211/213):
+     self_check.py's published_board
+     item compares proving_board.json
+     against the status.json ON DISK —
+     the PREVIOUS publish — so it
+     honestly failed on grading night
+     and the exporter shipped that
+     stale FAIL beside the new board
+     in every publish since (checked_
+     at 00:03 carried into the 11:57
+     publish). FIX (export_status.py
+     parse_self_check, now taking the
+     shipped proving board): the
+     published_board item is re-derived
+     at export time — proving_board.
+     json re-read in that moment and
+     compared candidate by candidate
+     (forward_record + fresh count +
+     board stamp) against the board
+     being embedded in THIS status;
+     the nightly checked_at and all
+     other items stay exactly as the
+     checker wrote them, the refresh
+     carries its own stamp
+     (published_board_refreshed_at),
+     ok is recomputed as (all items)
+     AND liar_test_ok, and a status
+     shipping no board reads
+     published_board False. LANE: the
+     LOOK-16 lane touches index.html
+     only (unchanged since 06:24Z);
+     export_status.py was free, so
+     item 2 proceeded on its own
+     surface without touching the
+     other lane's work. BENCH
+     (hidden_files/wave7_item2_
+     selfcheck_refresh_bench_
+     2026-12-08.py, mechanism written
+     before testing) 10/10 PASS TWICE:
+     real exporter run ships
+     published_board True / ok True,
+     refreshed_at >= generated_at,
+     checked_at unchanged (00:03
+     nightly stamp not falsified);
+     tampered-record unit control ->
+     False + ok False; no-board unit
+     control -> False. LIVE PROOF
+     OWED: the bridge's next publish
+     must carry published_board True
+     with refreshed_at at/after its
+     generated_at — graded on the
+     next run's read of status.json.
+     The $74.15/$74.12 3-cent defect
+     (item 213) is NOT fixed here; it
+     rides its own rounding-path
+     bench. NEXT: verify the bridge
+     publish (live proof), then the
+     3-cent fix, then slip 56 intake.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

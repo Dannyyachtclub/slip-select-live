@@ -3153,13 +3153,30 @@ def parse_graveyard():
     return {"entries": data["entries"], "rule": data.get("rule")}
 
 
-def parse_self_check():
+def parse_self_check(proving=None):
     """The nightly self-check verdict (round-3 brainstorm #2/#27):
     proving/self_check.json, written by data_core/proving/
     self_check.py, which re-derives the board and the settled
     figures from the raw graded rows. A missing file yields None —
     the page then shows no verdict either way, never an invented
-    pass."""
+    pass.
+
+    Wave 7 item 2 freshness fix: the checker's published_board item
+    compares the board file against the status.json ON DISK — the
+    PREVIOUS publish — so on grading night it honestly fails against
+    the old publish and the exporter then shipped that stale FAIL
+    beside the NEW board indefinitely (checked_at 2026-12-08T00:03
+    carried into every later publish). When this exporter ships a
+    proving board, the published_board item is therefore re-derived
+    HERE against the board actually being shipped: proving_board.json
+    is re-read at this moment and compared candidate by candidate
+    (forward_record, fresh count, board stamp). The nightly
+    checked_at and every other item stay exactly as the checker
+    wrote them; the refresh carries its own stamp,
+    published_board_refreshed_at, and ok is recomputed as
+    (all items) AND liar_test_ok. If no board is being shipped,
+    published_board reads False — a status without the board never
+    carries a stale pass."""
     path = os.path.join(BACKTEST, "data_core", "proving",
                         "self_check.json")
     try:
@@ -3170,13 +3187,42 @@ def parse_self_check():
     if not isinstance(data, dict) or "ok" not in data:
         return None
     items = data.get("items") or {}
-    return {
+    out = {
         "ok": bool(data.get("ok")),
         "checked_at": data.get("checked_at"),
         "items": {k: bool(v.get("ok")) for k, v in items.items()
                   if isinstance(v, dict)},
         "liar_test_ok": bool((data.get("liar_test") or {}).get("ok")),
     }
+    if "published_board" in out["items"]:
+        shipped_ok = False
+        if isinstance(proving, dict):
+            try:
+                with open(os.path.join(BACKTEST, "data_core", "proving",
+                                       "proving_board.json"),
+                          encoding="utf-8") as fh:
+                    board_file = json.load(fh)
+            except (OSError, ValueError):
+                board_file = None
+            if isinstance(board_file, dict):
+                file_by_id = {c.get("id"): c.get("forward_record")
+                              for c in board_file.get("candidates", [])
+                              if isinstance(c, dict)}
+                ship_by_id = {c.get("id"): c.get("forward_record")
+                              for c in proving.get("candidates", [])
+                              if isinstance(c, dict)}
+                shipped_ok = (
+                    ship_by_id == file_by_id
+                    and proving.get("fresh_games_available")
+                    == board_file.get("fresh_games_available")
+                    and proving.get("generated_at")
+                    == board_file.get("generated_at"))
+        out["items"]["published_board"] = bool(shipped_ok)
+        out["published_board_refreshed_at"] = edmonton_iso(
+            datetime.now(tz=timezone.utc))
+        out["ok"] = bool(all(out["items"].values())
+                         and out["liar_test_ok"])
+    return out
 
 
 def parse_corrections():
@@ -3980,7 +4026,7 @@ def main():
     circuit_breaker = parse_circuit_breaker(forward, proving)
     if circuit_breaker is not None:
         status["circuit_breaker"] = circuit_breaker
-    self_check = parse_self_check()
+    self_check = parse_self_check(proving)
     if self_check is not None:
         status["self_check"] = self_check
     corrections = parse_corrections()
