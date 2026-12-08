@@ -286,7 +286,9 @@ table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:co
 .lx-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin:8px 0}.lx-pod-block{position:relative;border:1px solid var(--line);border-bottom:0;border-radius:11px 11px 0 0;padding:8px 7px 0;text-align:center;background:var(--card);overflow:hidden}.lx-pod-1{background:linear-gradient(180deg,rgba(255,211,77,.2),rgba(255,211,77,.03));border-color:rgba(255,211,77,.65)}.lx-pod-2{background:linear-gradient(180deg,rgba(207,214,228,.13),rgba(207,214,228,.02))}.lx-pod-3{background:linear-gradient(180deg,rgba(224,154,90,.15),rgba(224,154,90,.02))}
 .lx-pod-medal{width:29px;height:29px;display:inline-grid;place-items:center}.lx-pod-medal svg{width:29px;height:29px}.lx-pod-name{font-weight:880;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}.lx-pod-bal{font-size:1.08rem;font-weight:950;line-height:1.15}.lx-pod-line{font-size:.72rem;color:var(--mut);line-height:1.3;overflow-wrap:anywhere}.lx-pod-step{display:block;margin:7px -7px 0;background:rgba(255,255,255,.06);border-top:1px solid var(--line-faint)}.lx-pod-1 .lx-pod-step{height:22px}.lx-pod-2 .lx-pod-step{height:14px}.lx-pod-3 .lx-pod-step{height:8px}
 .ld-row,.lb-card{display:flex;gap:8px;align-items:flex-start}.ld-rank,.medal{flex:0 0 auto;width:27px;height:27px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}.medal.m1{background:linear-gradient(145deg,#ffe9a8,#d9a92f);color:#231a02}.medal.m2{background:linear-gradient(145deg,#f2f5fb,#9aa7bd);color:#141a26}.medal.m3{background:linear-gradient(145deg,#f0b183,#a86a35);color:#241304}
-.ld-main,.lb-main{flex:1 1 auto}.ld-name,.lb-name{font-weight:880;line-height:1.25;overflow-wrap:anywhere}.ld-line,.lb-tag,.lb-stats{font-size:.79rem;color:var(--mut);line-height:1.35;overflow-wrap:anywhere}.ld-profit,.lb-bal{text-align:right;flex:0 1 96px}.ld-pv,.lb-bal .v{font-size:1rem;font-weight:950}.ld-ps,.lb-bal .s{font-size:.7rem;color:var(--mut);line-height:1.3}
+.ld-main,.lb-main{flex:1 1 auto}.ld-name,.lb-name{font-weight:880;line-height:1.25;overflow-wrap:anywhere}.ld-line,.lb-tag,.lb-stats{font-size:.79rem;color:var(--mut);line-height:1.35;overflow-wrap:anywhere}
+.tally{display:block;margin-top:6px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(67,245,141,.06);font-size:.95rem;font-weight:850;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.tally .t-money{font-weight:950}.ld-profit,.lb-bal{text-align:right;flex:0 1 96px}.ld-pv,.lb-bal .v{font-size:1rem;font-weight:950}.ld-ps,.lb-bal .s{font-size:.7rem;color:var(--mut);line-height:1.3}
 .lb-port,.king-port,.l11-portrait{width:34px;height:34px;flex:0 0 34px;display:inline-grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,rgba(67,245,141,.16),rgba(255,211,77,.07));border:1px solid var(--line);color:var(--volt);font-weight:950;overflow:hidden}.lb-port svg,.king-port svg,.l11-portrait svg{width:19px;height:19px}.wp-stub{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 34px}.wp-w{font-size:.55rem;font-weight:900;letter-spacing:.08em;color:var(--dim);writing-mode:vertical-rl}
 .lb-card.first{border-color:rgba(255,211,77,.55)} .lb-start{opacity:.88}
 .race{display:grid;gap:7px}.race-row{display:flex;gap:8px;background:var(--card);border:1px solid var(--line-soft);border-radius:11px;padding:8px}.race-rank{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.78rem}.race-main{flex:1 1 auto}.race-name{font-weight:880;line-height:1.25}.race-sub{font-size:.76rem;color:var(--mut)}.race-track{height:9px}.race-fill{position:absolute;top:0;bottom:0;left:0;background:var(--pos);border-radius:999px;transition:width .85s ease}.race-fill.neg{left:auto;right:0;background:var(--neg)}.race-pv{text-align:right;flex:0 1 92px}.race-pv .v{font-weight:950}.race-pv .s{font-size:.7rem;color:var(--mut);line-height:1.3}
@@ -868,6 +870,40 @@ function roiNote(x){
   if(x>0) return "made $"+x.toFixed(2)+" for every $100 bet";
   if(x<0) return "lost $"+Math.abs(x).toFixed(2)+" for every $100 bet";
   return "broke even — $0 for every $100 bet";
+}
+/* ---------- LOOK-14 "BET TALLIES" (owner-directed 2026-12-07) ----------
+   One plain tally line on every leader row, in the owner's own
+   shape: "175 bets · 84 won · 91 lost · made $176.29". Every
+   figure is the row's own board figure — priced bets on new
+   games, wins, losses, and the money at the flat-$5 model ($100
+   start) — read off the same record the row's scores come from.
+   A scope whose record carries no money figure gets the counts
+   only: nothing is worked out, filled in or guessed. */
+function tallyMoneyTxt(pnlD){
+  if(typeof pnlD!=="number"||!isFinite(pnlD)) return "";
+  const v=Math.round(pnlD*100)/100;
+  if(v>0) return "made "+usd(v);
+  if(v<0) return "lost "+usd(-v);
+  return "broke even";
+}
+function tallyHTML(bets,w,l,pnlD){
+  const money=tallyMoneyTxt(pnlD);
+  return '<div class="tally num">'+num(bets)+' bets · <span class="pos">'+num(w)+' won</span> · <span class="neg">'+num(l)+' lost</span>'
+    +(money?(' · <span class="t-money '+cls(pnlD)+'">'+money+'</span>'):"")+'</div>';
+}
+function tallyFromPnlM(bets,w,l,pnlM){
+  const d=(typeof pnlM==="number"&&isFinite(pnlM))?Math.round(pnlM*0.2*100)/100:null;
+  return tallyHTML(bets,w,l,d);
+}
+/* The still-open tally for a slip in play: the same shape, with
+   the games not yet settled counted as still to play (live games
+   ride in that count — their own chips say LIVE). A finished
+   game whose winner cannot be read off the final score against
+   the pick is counted on its own, never forced into won/lost. */
+function todayTallyHTML(label,total,won,lost,open,finUndet){
+  let s=esc(label)+num(total)+' bets · <span class="pos">'+num(won)+' won</span> · <span class="neg">'+num(lost)+' lost</span> · '+num(open)+' still to play';
+  if(finUndet>0) s+=' · '+num(finUndet)+' finished';
+  return '<div class="tally num">'+s+'</div>';
 }
 function plainFamily(f){
   return String(f||"").replace(/-/g," ").replace(/\bslate\b/gi,"day\u2019s games");
@@ -1471,6 +1507,28 @@ function yourBetCardHTML(b,g,i,graded){
     +'<div class="yb-instr">'+esc(instr)+'</div>'
     +'</article>';
 }
+/* LOOK-14: one chosen bet's state for the panel tally, worked
+   out exactly as yourBetCardHTML works out its chip — the
+   grading card first, then the game's own live score against
+   the pick (the pick must name the home team, the away team
+   or the draw exactly; a standing is never guessed). */
+function ybStateOf(b,g,gradedRes){
+  if(gradedRes==="W") return "won";
+  if(gradedRes==="L") return "lost";
+  if(g&&g.live&&typeof g.live.home_score==="number"&&(g.live.state==="in"||g.live.state==="final")){
+    const hs=g.live.home_score, as=g.live.away_score, fin=g.live.state==="final";
+    const det=g.detail||{};
+    let st=null;
+    if(b.pick==="Draw"){ st=(hs===as)?"winning":"losing"; }
+    else if(det.home&&b.pick===det.home){ st=hs>as?"winning":(hs<as?"losing":"level"); }
+    else if(det.away&&b.pick===det.away){ st=as>hs?"winning":(as<hs?"losing":"level"); }
+    if(st){
+      if(fin) return st==="winning"?"won":"lost";
+      return "live";
+    }
+  }
+  return "open";
+}
 function yourBetsHTML(){
   const hro=S.hero||null;
   if(!hro||!hro.chosen_bets||!hro.chosen_bets.length) return "";
@@ -1489,8 +1547,17 @@ function yourBetsHTML(){
       if(p&&(p.result==="W"||p.result==="L")) graded[p.pick+"|"+p.price]=p.result;
     }
   }
+  /* LOOK-14: the panel's own tally — how the desk's chosen
+     bets stand right now, counted off the same states the
+     cards below carry. Live bets ride in "still to play". */
+  let ybWon=0,ybLost=0;
+  for(const b of hro.chosen_bets){
+    const st=ybStateOf(b,byId[b.game_id]||null,graded[b.pick+"|"+b.price]||null);
+    if(st==="won") ybWon++; else if(st==="lost") ybLost++;
+  }
   let h='<h2 class="sec">YOUR BETS TO PLACE</h2>'
     +'<p class="sec-sub">The desk\u2019s chosen bets on Slip #'+num(hro.slip)+' — the only bets the desk is making on this slip. Flat $5 on each, in this order.</p>'
+    +todayTallyHTML("",hro.chosen_bets.length,ybWon,ybLost,hro.chosen_bets.length-ybWon-ybLost,0)
     +'<div class="yb-list">';
   hro.chosen_bets.forEach(function(b,i){ h+=yourBetCardHTML(b,byId[b.game_id]||null,i,graded[b.pick+"|"+b.price]||null); });
   h+='</div>';
@@ -1650,6 +1717,7 @@ function leaderRows(){
     const priced=fr.priced||0;
     if(!priced) continue;
     rows.push({id:c.id,name:plainName(c.id),W:fr.W||0,L:fr.L||0,priced:priced,
+      pnl:(typeof fr.pnl_m==="number"?fr.pnl_m:null),
       roi:(typeof fr.roi_pct==="number"?fr.roi_pct:null),
       careful:(typeof c.shrunk_roi_pct==="number"?c.shrunk_roi_pct:null),
       status:c.status||"active",streak:streakOf(c.receipts),
@@ -1681,6 +1749,7 @@ function leaderRowHTML(r,rank,fresh,extra){
     +'<div class="ld-main"><div class="ld-name">'+esc(r.name)+tags+'</div>'
     +'<div class="ld-line"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> · '+num(r.priced)+' bets played · '
     +(r.every?'<b>Plays every game</b>':('<b>Picks its spots</b> — played '+num(r.priced)+' of '+num(fresh)+' games'))+'</div>'
+    +tallyFromPnlM(r.priced,r.W,r.L,r.pnl)
     +bustLine
     +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
     +streak
@@ -1976,7 +2045,7 @@ function lbRows(){
   for(const c of (PB.candidates||[])){
     const fr=c.forward_record||{};
     const g=fr.games||0, pr=fr.priced||0;
-    const row={id:c.id,name:plainName(c.id),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
+    const row={id:c.id,name:plainName(c.id),tag:"Idea being tested · real score only (new games) · "+esc(c.court||c.family||"standalone"),img:(c.court&&COURT_IMG[c.court])||"",bal:walletOf(fr.pnl_m),pnl:pnlD(fr.pnl_m),w:fr.W||0,l:fr.L||0,roi:fr.roi_pct,games:g,priced:pr,brake:!!c.circuit_breaker,receipts:(c.receipts&&c.receipts.length)?c.receipts:null};
     if(g>0||pr>0) rows.push(row); else start.push(row);
   }
   rows.sort(function(a,b){ return (b.bal||0)-(a.bal||0); });
@@ -1994,6 +2063,7 @@ function lbRowHTML(r,i,delayStep){
     +'<div class="lb-main"><div class="lb-name">'+esc(r.name)+(i===0?' <span class="badge">LEADER</span>':"")+'</div>'
     +'<div class="lb-tag">'+esc(r.tag)+'</div>'
     +'<div class="lb-stats num">Won <b>'+num(r.w)+'</b> · Lost <b>'+num(r.l)+'</b> · '+num(r.games)+' games played · won '+lbWinrate(r.w,r.l)+' of them</div>'
+    +tallyHTML((typeof r.priced==="number"&&r.priced>0)?r.priced:r.games,r.w,r.l,(typeof r.pnl==="number"?r.pnl:null))
     +'<div class="lb-stats">Profit % <b class="num '+cls(r.roi)+'">'+pct(r.roi)+'</b> — '+esc(roiNote(r.roi))+'</div>'
     +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
     +(r.brake?BRAKE_HTML:"")
@@ -3022,6 +3092,7 @@ function catRowHTML(o,i){
     +'<div class="ld-main"><div class="ld-name">'+esc(o.name)+(o.tags||"")+'</div>'
     +'<div class="ld-line">'+o.main+'</div>'
     +(o.sub?'<div class="ld-line mut">'+o.sub+'</div>':"")
+    +(o.tally||"")
     +(o.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
     /* LOOK-11: the money bar (wallet size against the fullest
        wallet on this board), the recent-form blocks and the
@@ -3061,6 +3132,7 @@ function catSportHTML(sport,label){
     h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(bs.W||0)+' wins, '+num(bs.L||0)+' losses</b> · '+num(bs.priced||0)+' priced '+label.toLowerCase()+' bets on new games',
       sub:'Wallet stands at '+usd(catWallet(c))+' (all sports together)',
+      tally:tallyFromPnlM(bs.priced||0,bs.W||0,bs.L||0,bs.pnl_m),
       score:bs.roi_pct,scoreNote:roiNote(bs.roi_pct),
       barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
@@ -3083,6 +3155,7 @@ function catGraduatesHTML(){
     h+=catRowHTML({id:c.id,name:plainName(c.id),tags:' <span class="badge">GRADUATED — PROVEN ON 100+ NEW GAMES</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Careful score: '+esc(roiNote(c.shrunk_roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
+      tally:tallyFromPnlM(fr.priced||0,fr.W||0,fr.L||0,fr.pnl_m),
       score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
       barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
@@ -3108,6 +3181,7 @@ function catMostGamesHTML(){
     h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+(typeof c.shrunk_roi_pct==="number"?(' · Careful score: '+esc(roiNote(c.shrunk_roi_pct))):"")+' · Wallet stands at '+usd(catWallet(c)),
+      tally:tallyFromPnlM(fr.priced||0,fr.W||0,fr.L||0,fr.pnl_m),
       score:(typeof fr.roi_pct==="number"?fr.roi_pct:null),pvText:num(fr.priced||0),scoreNote:"priced bets on new games",
       barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
@@ -3130,6 +3204,7 @@ function catCarefulHTML(){
     h+=catRowHTML({id:c.id,name:plainName(c.id),tags:catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · '+num(fr.priced||0)+' priced bets on new games',
       sub:'Real score: '+esc(roiNote(fr.roi_pct))+' · Wallet stands at '+usd(catWallet(c)),
+      tally:tallyFromPnlM(fr.priced||0,fr.W||0,fr.L||0,fr.pnl_m),
       score:c.shrunk_roi_pct,scoreNote:roiNote(c.shrunk_roi_pct),
       barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
@@ -3152,6 +3227,7 @@ function catSmallStarsHTML(){
     h+=catRowHTML({id:c.id,name:plainName(c.id),tags:' <span class="badge" style="background:#5a4512;color:#ffd97a">SMALL SAMPLE — NOT PROVEN YET</span>'+catBustTag(c),
       main:'<b>'+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses</b> · only '+num(fr.priced||0)+' priced bets on new games',
       sub:'Small sample — not proven yet · Wallet stands at '+usd(catWallet(c)),
+      tally:tallyFromPnlM(fr.priced||0,fr.W||0,fr.L||0,fr.pnl_m),
       score:fr.roi_pct,scoreNote:roiNote(fr.roi_pct),
       barW:ex.barW,barNeg:ex.barNeg,barLab:ex.barLab,form:ex.form,detail:ex.detail},i);
   });
@@ -3269,6 +3345,25 @@ function stratStateOf(gid,graded){
     return {bucket:"open",chip:'<span class="standbadge open">STILL TO PLAY</span>',tip:tip,score:""};
   return {bucket:"open",chip:"",tip:tip,score:""};
 }
+/* LOOK-14: did a finished game on the current slip land this
+   pick? Read off the same overlay the state chips use — the
+   pick must name the home team, the away team or the draw
+   exactly, against the game's own final score (a team pick in
+   a drawn game did not win). Anything else returns null: the
+   tally counts the game as finished, never as a guessed win
+   or loss. */
+function stratPickOutcome(label,gid){
+  const g=stratGameOf(gid);
+  if(!g||!g.live||typeof g.live.home_score!=="number"||typeof g.live.away_score!=="number") return null;
+  if(!(g.live.state==="final"||g.live.state==="post")) return null;
+  const det=g.detail||{};
+  const hs=g.live.home_score, as=g.live.away_score;
+  const lab=String(label||"");
+  if(/^draw$/i.test(lab)||/^the draw$/i.test(lab)) return hs===as?"won":"lost";
+  if(det.home&&lab===det.home) return hs>as?"won":"lost";
+  if(det.away&&lab===det.away) return as>hs?"won":"lost";
+  return null;
+}
 function stratFilterCounts(items){
   let fin=0;
   for(const it of items){ if(it.st.bucket==="finished") fin++; }
@@ -3368,6 +3463,19 @@ function strategyHTML(){
       return String(a.tip)<String(b.tip)?-1:(String(a.tip)>String(b.tip)?1:0);
     });
     const counts=stratFilterCounts(items);
+    /* LOOK-14: today's tally for this strategy — what it has
+       won, what it has lost and what it still has to play on
+       this slip, counted off the same live states as the game
+       chips below it. */
+    let tWon=0,tLost=0,tOpen=0,tFinU=0;
+    for(const it of items){
+      if(it.st.bucket==="finished"){
+        const oc=stratPickOutcome(it.p.label,it.p.game_id);
+        if(oc==="won") tWon++; else if(oc==="lost") tLost++; else tFinU++;
+      }else tOpen++;
+    }
+    const tDayStr=new Date().toLocaleDateString("en-CA",{timeZone:"America/Edmonton"});
+    const tallyStrip=todayTallyHTML((nx.date&&nx.date===tDayStr)?"Today: ":"This slip: ",items.length,tWon,tLost,tOpen,tFinU);
     let rows="", shown=0;
     for(const it of items){
       if(!stratVisible(it)) continue;
@@ -3385,6 +3493,7 @@ function strategyHTML(){
       +'<div class="strat-latest"><h3 style="margin:0 0 4px">Slip '+num(nx.slip)+(nx.date?(' — <span class="slip-date">'+esc(fmtSlipDate(nx.date))+'</span>'):"")+'</h3>'
       +'<p class="strat-follow"><b>'+esc(plainName(stratId))+'\u2019s picks '+dayWord+'</b> — follow these to follow this strategy. These picks, and only these, are this strategy\u2019s day.</p>'
       +'<p class="sec-sub" style="margin:0 0 6px">This slip is locked, at the prices frozen at the lock. Not graded yet — no return to show for this slip until its games are graded. Games already finished are marked, so you never waste effort trying to bet one.</p>'
+      +tallyStrip
       +stratFilterHTML(counts)
       +rows+'</div>';
     latestDone=true;
@@ -4756,6 +4865,7 @@ function raceHTML(limit){
     h+='<div class="race-row'+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'><div class="race-rank">'+num(i+1)+'</div><div class="race-main">'
       +'<div class="race-name">'+esc(r.name)+(cand[r.id]?sparkSVG(cand[r.id]):"")+'</div>'
       +'<div class="race-sub"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> \u00b7 '+num(r.priced)+' bets \u00b7 '+(r.every?'<b>plays every game</b>':('<b>picks its spots</b> — '+num(r.priced)+' of '+num(L.fresh)+' games'))+(r.priced>=100?' \u00b7 <b>proven</b>':' \u00b7 not proven yet')+'</div>'
+      +tallyFromPnlM(r.priced,r.W,r.L,r.pnl)
       +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
       +'<div class="race-track"><div class="race-fill'+(roi<0?" neg":"")+(changed?"":" noanim")+'" style="width:'+(changed?0:w)+'%" data-race-w="'+w+'"></div></div></div>'
       +'<div class="race-pv"><div class="v num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</div><div class="s">'+esc(roiNote(roi))+'</div></div></div>';
@@ -4925,6 +5035,13 @@ function provenLeaderHTML(){
   const L=PL.leader;
   let h='<h2 class="sec">Proven leader — the best record with real volume behind it<span class="watchtag">WATCH ONLY</span></h2>';
   h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
+  /* LOOK-14: the leader's own tally, in the owner's shape —
+     counts off the panel's own figures, the money off the same
+     leader's record on the proving board (looked up by id; if
+     the board carries no such record, counts only). */
+  const plCand=((S.proving||{}).candidates||[]).find(function(c){ return c.id===L.id; });
+  const plPnlM=(plCand&&typeof (plCand.forward_record||{}).pnl_m==="number")?plCand.forward_record.pnl_m:null;
+  h+=tallyFromPnlM(L.priced||0,L.W||0,L.L||0,plPnlM);
   if(L.id) h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="openStrategy(\''+esc(L.id)+'\')">See every bet '+esc(plainName(L.id))+' has made ›</button></p>';
   for(const p of PL.picks){
     h+='<article class="spot-card">'
@@ -5154,6 +5271,8 @@ function lxPodiumHTML(){
       +'<div class="lx-pod-line num '+cls(r.roi)+'">'+(typeof r.roi==="number"?((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"):"\u2014")+'</div>'
       +'<div class="lx-pod-line">'+esc(roiNote(r.roi))+'</div>'
       +'<div class="lx-pod-line">'+num(r.w)+' wins \u00b7 '+num(r.l)+' losses \u00b7 '+num(r.games)+' games</div>'
+      +'<div class="lx-pod-line" style="font-weight:850">'+num((typeof r.priced==="number"&&r.priced>0)?r.priced:r.games)+' bets \u00b7 '+num(r.w)+' won \u00b7 '+num(r.l)+' lost</div>'
+      +(tallyMoneyTxt(typeof r.pnl==="number"?r.pnl:null)?('<div class="lx-pod-line num '+cls(r.pnl)+'" style="font-weight:850">'+esc(tallyMoneyTxt(typeof r.pnl==="number"?r.pnl:null))+'</div>'):"")
       +'<span class="lx-pod-step"></span></div>';
   };
   return '<div class="lx-pod" role="img" aria-label="Podium: first '+esc(rows[0].name)+', second '+esc(rows[1].name)+', third '+esc(rows[2].name)+'">'
