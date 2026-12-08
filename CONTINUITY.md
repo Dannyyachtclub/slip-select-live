@@ -21013,6 +21013,124 @@ Kind of act (section 5
      192's pre-registered verdicts)
      is the next act once S55-19 is
      final.
+208. **LOOK-15 "PROFESSIONAL" —
+     OWNER-ORDERED FULL VISUAL
+     REVAMP OF THE SITE; BUILT
+     2026-12-07, PUBLISHED
+     2026-12-07 ~11:20 PM CALGARY
+     AFTER THE OWNER'S PLAIN-WORDS
+     GO-AHEAD (item 208, 2026-12-07).**
+     The owner, ~9:10 PM Calgary:
+     "I still don't like the
+     visuals and the way that the
+     mobile app looks. Can you just
+     revamp the whole entire thing
+     to make it look professional?"
+     Plain summary: the whole page
+     was restyled to a clean,
+     professional fintech look —
+     deep charcoal, tidy cards, one
+     gold accent, no neon, no
+     animated banners — with every
+     screen, word and number
+     (including the LOOK-14 tallies)
+     exactly as it was; only the
+     styling changed.
+     Detail: DISPLAY ONLY — the
+     diff is confined to index.html's
+     <style> block plus four
+     stamp/colour strings; no JS
+     logic, data, wording or DOM
+     structure changed. Palette:
+     background #0B0E11, card
+     surfaces #151A20 / #1A2129,
+     1px borders #262E38, soft
+     shadows, 14-16px radii;
+     near-white text, one muted
+     grey; ONE brand accent, refined
+     gold #E3B341 (Grand Pick /
+     chosen-bet cards, active nav,
+     selected chips, key highlights);
+     green and red are data colours
+     only (won/lost, up/down money).
+     System font stack, tabular
+     figures, controlled numeral
+     sizes, section headings as
+     small uppercase letterspaced
+     labels, 16px page padding,
+     slim frosted sticky header,
+     frosted bottom nav with a gold
+     active state. Arcade layer
+     removed by CSS (content
+     untouched): the scrolling desk
+     ticker, the Today games ticker,
+     the per-pane animated SVG
+     banner art (banners are now
+     clean card headers, same title
+     and text), the Grand Pick /
+     wallet decorative art, pulsing
+     dots and glow, bar/chart
+     animations, and the confetti
+     canvas. Preserved exactly: all
+     17 panes, bottom nav, Home
+     order (YOUR BETS TO PLACE
+     first, WATCH ONLY tags), all 8
+     Leaders boards + chip switcher,
+     clickable rows into strategy
+     views (Built-for lines,
+     per-slip returns, game-state
+     filter chips, whose-picks
+     lines), Today / Proving / More,
+     the system strip, slip-date
+     formatting, and the LOOK-14
+     tally text verbatim ("175 bets
+     · 84 won · 91 lost · made
+     $176.29" format intact).
+     PUBLISH PATH: the building
+     worker's publish stopped on a
+     runtime security notice over
+     git operations in slip-live
+     (the item-190 shape); nothing
+     was committed until the owner
+     approved in plain words in the
+     SLIP SELECT chat — tapped "Go
+     ahead and publish the new look"
+     and wrote it verbatim,
+     2026-12-07 ~11:14 PM Calgary —
+     and a follow-up publisher then
+     committed index.html ALONE as
+     slip-live 8656881 and pushed
+     (fast-forward 61c2ab6..8656881,
+     no force). Proof: LOOK-14
+     harness 26/26 PASS against the
+     LIVE published pair after the
+     push (raw.githubusercontent
+     first, then GitHub Pages —
+     Pages flipped on the second
+     poll; style markers #0B0E11 and
+     "LOOK-15 · Professional · Dec 7"
+     confirmed served by both), all
+     17 panes render from the live
+     pair, 165 leader rows + 72
+     wallet cards each carrying
+     exactly one tally, jargon
+     blocklist clean, no fixed-width
+     element over 390px. LOOK-13.1
+     harness unchanged vs its
+     pre-change baseline (26 pass /
+     15 fail — stale slip-54 fixture
+     expectations, plus E1, whose
+     premise the owner's full-revamp
+     order supersedes). Numbering
+     note: the item-171 Event C
+     filing and the slip-55 grading
+     filing were still unfiled when
+     this landed, so LOOK-15 takes
+     item 208; those filings take
+     the next numbers. CONTINUITY
+     synced byte-identical to
+     slip-select-system with this
+     item (verify by cmp).
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
