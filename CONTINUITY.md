@@ -1,4 +1,27 @@
-Last updated: 2026-12-07 (improvement loop —
+Last updated: 2026-12-07 (owner-directed
+build — ITEM 206: LOOK-14 "BET
+TALLIES" LIVE: every leader row on
+every board now carries a plain
+tally strip — "175 bets · 84 won ·
+91 lost · made $176.29" — in the
+owner's shape, from the row's own
+board figures; the strategy view's
+current slip and the Home YOUR BETS
+panel carry still-open tallies
+counted off the same live states
+as their game chips. Harness 26/26
+twice on the local feed and 26/26
+against the live published page +
+feed; Python reconciliation of the
+feed against the proving board
+exact (98 candidates, 392 scopes,
+0 mismatches). Plain summary: the
+owner can now read every leader's
+bets, wins, losses and money at a
+glance, and see what to place and
+how it is going. Full record:
+section 8 item 206.
+Prior stamp: 2026-12-07 (improvement loop —
 ITEM 205: FIVE NEW SLIP-55 FINALS
 BANKED INTO GRADING PREP (S55-07
 INDIANA 138-110 MIAMI, FAV WON —
@@ -20792,6 +20815,143 @@ Kind of act (section 5
      hidden_files/overseer_log.md,
      2026-12-07 improvement-loop
      entry (item 205).
+206. **LOOK-14 "BET TALLIES" —
+     EVERY LEADER ROW NOW SHOWS ITS
+     BETS, WINS, LOSSES AND MONEY IN
+     ONE PLAIN LINE (2026-12-07,
+     owner-directed build; the owner,
+     ~8:36 PM Calgary: "all these
+     leaders need um bet tallies for
+     how many gains there were, how
+     many won, how many lost, I need
+     a better easy visual to
+     understand and to know what to
+     place for the bets").
+     Plain summary: every leader row
+     on every board gained a clear
+     tally strip in the owner's
+     shape — "175 bets · 84 won ·
+     91 lost · made $176.29" — the
+     strategy pages show today's
+     tally (won / lost / still to
+     play), and the YOUR BETS panel
+     tallies the desk's chosen bets
+     the same way, so what to place
+     and how it is going reads at a
+     glance.
+     Detail: DISPLAY ONLY — no
+     ledger, proving, registry or
+     grading file touched; slip 55
+     grading (due tonight) unimpeded.
+     One new strip style (.tally:
+     bordered, green-tinted, .95rem
+     bold — deliberately NOT the
+     small muted line style) and
+     page-side helpers only; every
+     figure is the row's own board
+     figure at the flat-$5 model.
+     (a) Leader rows: leaderRowHTML
+     (Home top-5 leaders, the full
+     leaders table, the Overall
+     category board), raceHTML (the
+     leaders race), catRowHTML for
+     the Basketball / Soccer /
+     Hockey boards (that sport's own
+     slice figures, incl. its own
+     money — by_sport carries pnl),
+     Graduates, Most games, Careful
+     score and Small-sample stars
+     boards (pooled figures),
+     lbRowHTML (the wallet board and
+     the Home top-3), the lx podium
+     blocks (counts line + money
+     line), and the proven-leader
+     panel (counts off the panel's
+     own figures; the money off the
+     same leader's board record,
+     looked up by id — counts only
+     if no such record). A scope
+     with no money figure on record
+     shows counts only — nothing
+     derived or guessed.
+     (b) TODAY'S TALLY: the strategy
+     view's current-slip section
+     opens its bet list with
+     "Today: 19 bets · 4 won · 10
+     lost · 5 still to play"
+     (tonight's live read for Bet
+     against Vanguard), counted off
+     the same live overlay states as
+     the game chips: a finished game
+     scores won/lost only when the
+     pick names the home team, the
+     away team or the draw exactly
+     against the final score (new
+     helper stratPickOutcome, the
+     yourBetCardHTML discipline); a
+     finished game that cannot be
+     read that way counts as
+     "finished", never as a guessed
+     win or loss; live games ride in
+     "still to play" (their chips
+     say LIVE). The Home YOUR BETS
+     TO PLACE panel carries the same
+     strip for the desk's chosen
+     bets (new helper ybStateOf,
+     mirroring the cards' own chip
+     logic — grading card first,
+     then the live score): tonight
+     it reads "3 bets · 1 won · 1
+     lost · 1 still to play".
+     (c) Proof: new harness
+     data_core/proving/validation/
+     site_harness/look14_harness.js
+     — 26/26 PASS, run twice on the
+     local feed and once against the
+     LIVE published index.html +
+     status.json (generated
+     2026-12-07T21:28:49-06:00):
+     every one of the 165 leader
+     rows and 72 wallet cards
+     carries exactly one tally; the
+     pooled tally string is exact
+     for all 66 priced candidates;
+     per-sport top-15s, Graduates
+     (4), Most games, Careful and
+     Small-sample top-15s exact;
+     proven-leader, podium, race,
+     both strategy today-tallies
+     (Bet against Vanguard 19 picks;
+     ensemble-7030 1 pick) and the
+     YOUR BETS tally each recomputed
+     independently from the feed and
+     matched character for character;
+     jargon blocklist clean (de-vig /
+     devig / CLV / " ROI" / fitted /
+     " units"); no fixed-width
+     element over 390px; all 17
+     panes and the bottom nav
+     intact; row tap-through
+     untouched. Independent Python
+     reconciliation: the published
+     feed's proving figures equal
+     proving_board.json exactly —
+     98 candidates, 392 scopes
+     (pooled + 3 sports), priced /
+     W / L / pnl, 0 mismatches; the
+     leader's strip hand-checks:
+     881.43 on the board's scale =
+     $176.29 made. jsdom has no
+     layout engine, so the sideways-
+     scroll proof is the standing
+     one (wrap-friendly strip, no
+     fixed widths) — the owner's
+     phone eyeball remains ground
+     truth. Commits: slip-live
+     a46d260 (index.html only,
+     +121/−2). Site reflection: the
+     tally strips ARE the visible
+     change, verified live above.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
