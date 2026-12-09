@@ -1,4 +1,19 @@
-Last updated: 2026-12-08 (improvement loop —
+Last updated: 2026-12-09 (slip-56 lock run —
+ITEM 217: SLIP 56 LOCKED BEFORE ITS
+FIRST TIP — 12 GAMES, GRAND PICK
+RUTGERS @ 2.85, FREEZE PASS, THE
+1.20 FLOOR'S FIRST LIVE LOCK WITH
+ZERO DROPS, ARMS + BACKSTOP LIVE;
+FRESH 194 -> 206 AT TONIGHT'S
+GRADING): plain summary: intake is
+moving again after the Dec 8 stall
+(that day's evidence is lost, not
+backfilled), and slip 56 is the
+first lock where the 1.20 chosen-
+bets floor and the lock-time picks
+pass both run as designed. Full
+record: section 8 item 217.
+Prior stamp: 2026-12-08 (improvement loop —
 ITEM 216: THE $74.15 3-CENT DEFECT
 IS NOT REPRODUCIBLE — EVERY MONEY
 PATH FROM THE 194 BOARD YIELDS
@@ -21760,6 +21775,103 @@ Kind of act (section 5
      a stalled intake is a blocker
      per the standing order, and it
      is now the queue's head).
+217. **SLIP 56 LOCKED, PUBLISHED AND
+     ARMED \u2014 12 GAMES (BASKETBALL 6,
+     SOCCER 3, HOCKEY 3), GRAND PICK
+     RUTGERS SCARLET KNIGHTS @ 2.85,
+     TOTALS FREEZE PASS VIA THE
+     ITEM-168 TEMPLATE, THE 1.20
+     CHOSEN-BETS FLOOR'S FIRST LIVE
+     LOCK (ZERO DROPS), CAPTURE ARMS
+     RUNNING UNDER THE DONE-AWARE
+     BACKSTOP (2026-12-09, slip-56
+     lock run). Plain summary: the
+     Dec 9 slate is locked before
+     its first tip after a one-day
+     intake stall (no slip was built
+     for Dec 8 \u2014 that day's evidence
+     is lost, not backfilled, prices
+     being pre-game only); grading
+     tonight takes fresh 194 -> 206.
+     Detail: draft by auto_slip
+     2026-12-09T06:37:24Z from
+     DraftKings prices via ESPN (60
+     fixtures captured, 48 dropped by
+     name: 28 beyond the pre-stated
+     NCAAM cap of 6, 20 with
+     incomplete moneyline sets; NO
+     NBA games priced in the Dec 9
+     window \u2014 the NBA pool was 0).
+     Intake validation PASS on a
+     scratch placement (intake_slip56,
+     blank model_p mode, 12 rows,
+     picks reproduce). GRADUATES-FIRST
+     (rule 16) on the CURRENT board
+     (generated 2026-12-08T00:02:19
+     -06:00, 194 fresh): ONE graduate
+     \u2014 legacy-tightenovr93 (+0.29% on
+     114 priced); its strongest fire
+     (S56-01 UMass Lowell River Hawks
+     @ 1.7042) leads the chosen three,
+     ahead of the desk's two
+     quality-floor picks (S56-07
+     Rutgers Scarlet Knights @ 2.85
+     \u2014 also the Grand Pick \u2014 and
+     S56-05 Pittsburgh Panthers @ 2.1);
+     the desk's slot 3 had stood empty
+     on the quality floor (stamped)
+     and the graduate's fire filled
+     it. THE FLOOR (rule 22 as amended,
+     item 184) BINDS FOR THE FIRST
+     TIME: construction record zero
+     drops, lock-template guard
+     layers_checked 1 / drops [] \u2014
+     no chosen bet was below 1.20, so
+     the floor's first live test is a
+     clean guard pass, not a drop.
+     Draw desk S56-02 fire suppressed
+     at build (2 living-king votes,
+     needs 4) \u2014 stamped. LOCKED
+     2026-12-09T06:39:44Z via
+     lock_slip56.py + the item-168
+     template in the exact order
+     (partitions -> totals freeze
+     wrapper exit 0 -> verdict PASS
+     on record -> LOCKED declared);
+     the LOCK-TIME PICKS PASS RAN AT
+     LOCK (item 190): follow_along
+     carries slip 56 (39 of 98
+     strategies with fires) and
+     proven_leader carries the
+     leader's 12 slip-56 picks \u2014 the
+     one-slip-behind defect does not
+     recur. First tip S56-01 16:00Z
+     (10:00 AM Calgary), last tip
+     S56-12 2026-12-10T02:30Z (8:30 PM
+     Calgary). ARMS: CLV to
+     2026-12-10T03:30Z, in-window
+     (lineup to 02:45Z, halftime to
+     05:30Z), live-trail writer (9
+     trail-eligible, 2 not trackable
+     named in the done sidecar);
+     backstop arm_backstop_slip56.py
+     END 2026-12-10T06:30Z under cron
+     slip-arm-backstop-slip56 (5 min);
+     first cycle 06:41:21Z all arms
+     ok, 0 restarts. GRADING PREP:
+     hidden_files/slip56_results_
+     prep.json filed at lock; NHL
+     official ids verified against
+     the NHL schedule (S56-08 =
+     2026020496, S56-09 = 2026020497,
+     S56-12 = 2026020498); tracking
+     file data_badminton/
+     tracking_slip56_dec9.md. NBA NEWS
+     NOT_CAPTURED (official host 403,
+     standing) \u2014 moot, no NBA games
+     on the slip; NCAAB availability
+     NOT_CAPTURED likewise. Nothing
+     about the settled record moved.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
