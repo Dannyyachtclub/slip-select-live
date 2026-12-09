@@ -1,4 +1,22 @@
 Last updated: 2026-12-08 (improvement loop —
+ITEM 216: THE $74.15 3-CENT DEFECT
+IS NOT REPRODUCIBLE — EVERY MONEY
+PATH FROM THE 194 BOARD YIELDS
+$74.12 (BENCH 11/11 TWICE) AND THE
+LIVE PAGE AT 22:56 CALGARY SHOWS
+$74.12 / $174.12 IN EVERY PANEL;
+ITEM 213'S READING IS RECLASSIFIED
+AS A ONE-OFF STALE-MIX READ, NOT A
+LIVE COMPUTATION DEFECT; NO PAGE
+EDIT MADE OR NEEDED): plain
+summary: the last owed Wave 7
+follow-up closes without a fix,
+because there is nothing to fix —
+no rounding path, in either page
+version, produces $74.15 from this
+board. Full record: section 8
+item 216.
+Prior stamp: 2026-12-08 (improvement loop —
 ITEM 215: WAVE 7 ITEM 2 LIVE PROOF
 GRADED PASS — THE BRIDGE'S 17:57
 PUBLISH CARRIES published_board TRUE
@@ -21654,6 +21672,94 @@ Kind of act (section 5
      1,000 proven games; rolling-
      double target still unreached,
      FORWARD-1 stays killed).
+216. **THE $74.15 3-CENT DEFECT IS
+     NOT REPRODUCIBLE FROM THE BOARD,
+     THE DATA, OR EITHER PAGE VERSION
+     — RECLASSIFIED AS A ONE-OFF
+     STALE-MIX READ; NO FIX NEEDED
+     (2026-12-08, improvement loop).
+     Plain summary: item 213's owed
+     rounding-path bench ran every
+     money path the page has, and the
+     live page was re-read panel by
+     panel — $74.15 appears nowhere;
+     every PORTFOLIO-TOP3 figure is
+     $74.12 / wallet $174.12, exactly
+     the board's 370.59m x 0.2. Detail:
+     PROVING BOARD FIRST: no new
+     graded games beyond the 00:02
+     board (ledger 802 rows = 608 +
+     194; leader INVERSE-VANGUARD
+     +15.01% on 194, PORTFOLIO-TOP3
+     second +13.48% on 110 priced,
+     53-57, pnl 370.59m; no challenger,
+     no kill) — no harness re-run
+     owed. LANE: index.html still
+     carries the same uncommitted
+     LOOK-16 work (244 insertions /
+     21 deletions, mtime 06:24Z,
+     unchanged all day), so no page
+     edit was attempted; this item is
+     forensic + live re-read only.
+     BENCH (hidden_files/
+     wave7_3cent_forensic_bench_
+     2026-12-08.py, mechanism written
+     before testing) 11/11 PASS TWICE:
+     direct round(370.59 x 0.2) =
+     $74.12, wallet $174.12 (matching
+     the status wallet field);
+     per-receipt rounded sum $74.12;
+     per-slip rounded sum $74.11;
+     per-sport rounded sum $74.12
+     (basketball -$16.47 + hockey
+     $10.13 + soccer $80.46); stepwise
+     receipt-by-receipt wallet $174.12;
+     roi-derived (13.48% x 110 x $5)
+     $74.14; the literal 74.15 appears
+     in neither status.json nor
+     proving_board.json. The money
+     functions (tallyFromPnlM, pnlD,
+     walletOf) are IDENTICAL in HEAD
+     (LOOK-15, the served page) and
+     the LOOK-16 working tree — no
+     version of the page computes
+     $74.15 from this board. One real
+     residue named: the candidate's
+     receipts sum to 370.58m vs the
+     board's 370.59m (0.01m = $0.002,
+     sub-cent, cannot move any
+     displayed figure). LIVE RE-READ
+     (browser, 2026-12-09 00:33-00:35
+     CST, page Updated Dec 8 22:56
+     Calgary, fresh 194): every panel
+     carrying the strategy — Leaders
+     overall / wallets / graduates /
+     most-games / careful / soccer /
+     hockey boards and the Proving
+     race + detail card — shows made
+     $74.12 and wallet $174.12; the
+     Home top-5 panels no longer
+     include it at all (it ranks 4th
+     by wallet, 18th overall). $74.15
+     appears in NO panel. VERDICT:
+     item 213's single $74.15 reading
+     is reclassified as a one-off
+     stale-mix read (a page/status
+     pair from different publishes
+     during the 04:56-06:32 publish
+     churn), not a live computation
+     defect; the owed 3-cent fix is
+     CLOSED with no edit. If $74.15
+     ever reappears on a single-publish
+     read, it reopens as a new defect
+     with that publish's stamps as
+     evidence. NEXT: slip 56 intake —
+     the proving loop's next fuel
+     (194 of 1,000; no slip has been
+     built since slip 55 on Dec 7 —
+     a stalled intake is a blocker
+     per the standing order, and it
+     is now the queue's head).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
