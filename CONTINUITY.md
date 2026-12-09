@@ -1,4 +1,30 @@
-Last updated: 2026-12-09 (slip-56 lock run —
+Last updated: 2026-12-09 (improvement loop —
+ITEM 218: SLIP-56 PRE-TIP CAPTURE
+AUDIT — THE 10:24:42Z REBOOT WAS
+HEALED BY THE BACKSTOP ALONE IN
+3M46S (ALL THREE ARMS JUDGED
+STALE-BOOT, RESTARTED 10:28:28Z,
+EACH PROVEN FROM ITS OWN FILES
+SINCE); TRAIL GAP 307s ENTIRELY
+PRE-TIP, NO GRADING INPUT LOST;
+CLV CAPTURED ON ALL 9 NON-HOCKEY
+GAMES; THE 2 NOT-TRACKABLE GAMES
+NAMED (S56-10/S56-11); ONE WATCH:
+THE HALFTIME ARM MATCHES ONLY 2 OF
+9 ELIGIBLE GAMES PRE-TIP — ITS
+PROVING STAMP IS S56-01'S HALF-TIME
+WINDOW (~16:45Z), THE TRAIL'S OWN
+READS ARE THE COVER): plain
+summary: the day's reboot cost
+nothing, the backstop healed it
+without a hand, and every price
+tonight's grading needs is on file
+before the first tip — the one open
+watch is the halftime arm's
+matching, graded at the first
+break. Full record: section 8
+item 218.
+Prior stamp: 2026-12-09 (slip-56 lock run —
 ITEM 217: SLIP 56 LOCKED BEFORE ITS
 FIRST TIP — 12 GAMES, GRAND PICK
 RUTGERS @ 2.85, FREEZE PASS, THE
@@ -21872,6 +21898,117 @@ Kind of act (section 5
      on the slip; NCAAB availability
      NOT_CAPTURED likewise. Nothing
      about the settled record moved.
+218. **SLIP-56 PRE-TIP CAPTURE AUDIT —
+     THE 10:24:42Z REBOOT HEALED BY
+     THE BACKSTOP ALONE IN 3M46S, NO
+     GRADING INPUT LOST; ONE HALFTIME
+     WATCH NAMED (2026-12-09,
+     improvement loop). Plain summary:
+     the capture chain for tonight's
+     grading is proven intact before
+     the first tip (16:00Z) — the
+     reboot that killed all three arms
+     was healed by the backstop itself
+     inside one cycle, every price
+     route is on file, and the single
+     open watch (the halftime arm's
+     pre-tip matching) has its proving
+     stamp named in advance. Detail:
+     boot 2026-12-09T10:24:42Z (from
+     the backstop's own boot_time and
+     /proc/stat btime, agreeing); last
+     pre-boot cycle 10:23:28Z all ok;
+     FIRST post-boot cycle 10:28:28Z
+     judged clv + inwindow + live_trail
+     STALE (stale-boot) and RESTARTED
+     all three itself (detached,
+     setsid) — the item 141/142
+     boot-aware judge's live proof on
+     slip 56, no overseer hand. Each
+     arm proven from its own files
+     since: CLV watcher exit 0
+     12:22:31Z with receipts appended;
+     in-window lineup exit 0 12:22:59Z
+     (2 new rows) and halftime exit 0
+     12:23:22Z; live trail resumed
+     10:28:28Z and stands at 894 rows
+     over exactly the 7 trail-writing
+     games (S56-01..07), all
+     'scheduled'. TRAIL GAP across the
+     boot: 307s (10:23:21Z ->
+     10:28:28Z), entirely pre-tip — no
+     tip, closing or half-time fell
+     inside it; per-game pre-tip reads
+     are sparse in the standing
+     pattern (max per-game gap
+     ~58 min, S56-06), no in-play
+     input at stake yet. Backstop
+     12:28:28Z: all arms ok, proc_alive
+     true, 0 restarts; ghost dayopen
+     recorded for all 60 board
+     fixtures, the item-143 SKIP
+     firing every cycle. CLV: 124
+     receipts, CAPTURED on all 9
+     non-hockey games (S56-02 lowest
+     at 9, its closing window still
+     ahead; S56-01/S56-04 'earlier
+     capture kept' on transient ESPN
+     IncompleteRead fetches — kept,
+     not missed); hockey CLV absence
+     is the standing pattern,
+     accounted (NHL route at grading).
+     NOT-TRACKABLE NAMED: the done
+     sidecar's 2 are S56-10 and
+     S56-11 (Liga BetPlay, no ESPN
+     route — the halftime log states
+     it verbatim); both carry CLV
+     receipts (14 each) and grade
+     tonight from two independent web
+     sources per the prep file. The 3
+     hockey games are not trail-
+     tracked by design (NHL ids
+     verified at lock, item 217).
+     WATCH NAMED: the halftime arm's
+     12:23:22Z run matches only
+     S56-04/S56-06 pre-tip ('not at
+     half-time, state pre') and
+     reports 'no ESPN event matches
+     both team names' for S56-01/02/
+     03/05/07 — while the trail
+     writer records those same games
+     with prices, so a route exists.
+     Not yet a defect (pre-tip
+     matching may resolve when the
+     events go live); PROVING STAMP:
+     S56-01's half-time window
+     (~16:45Z) — if the arm still
+     cannot match then, tonight's HT
+     inputs ride on the trail's own
+     half-time reads (the slip-55
+     trail-matched precedent) and the
+     shape is named a defect for a
+     corpus fix. Intake re-validated
+     this run: intake_slip56.py
+     --validate PASS (rows reproduce
+     the locked picks; ledger
+     untouched, 802 rows = 608
+     baseline + 194 fresh). Proving
+     board first: no new graded games
+     beyond the 2026-12-08T00:02 board
+     (fresh 194; leader INVERSE-
+     VANGUARD +15.01% on 194 priced;
+     no challenger, no kill) — no
+     harness re-run owed; tonight's
+     grading takes fresh 194 -> 206.
+     Site: status.json generated
+     05:57 Calgary, self_check ok
+     true with published_board
+     refreshed_at at/after its
+     generated_at (the item-214 fix
+     continuing to prove live), hero
+     slip 56, embedded fresh 194 =
+     board. Nothing about the settled
+     record moved.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
