@@ -1,4 +1,20 @@
 Last updated: 2026-12-08 (improvement loop —
+ITEM 215: WAVE 7 ITEM 2 LIVE PROOF
+GRADED PASS — THE BRIDGE'S 17:57
+PUBLISH CARRIES published_board TRUE
+WITH refreshed_at AT/AFTER ITS
+generated_at, THE NIGHTLY checked_at
+UNCHANGED, AND THE EMBEDDED BOARD
+IDENTICAL TO proving_board.json
+CANDIDATE BY CANDIDATE; BENCH 7/7
+TWICE; WAVE 7 IS COMPLETE): plain
+summary: the fix is now proven on
+the live publish, not just landed —
+the page's check agrees with the
+board it ships, and Wave 7 closes
+with all four items landed. Full
+record: section 8 item 215.
+Prior stamp: 2026-12-08 (improvement loop —
 ITEM 214: WAVE 7 ITEM 2 LANDED — THE
 SELF-CHECK'S published_board FLAG IS
 NOW RE-DERIVED AT PUBLISH TIME
@@ -21573,6 +21589,71 @@ Kind of act (section 5
      bench. NEXT: verify the bridge
      publish (live proof), then the
      3-cent fix, then slip 56 intake.
+215. **WAVE 7 ITEM 2 LIVE PROOF GRADED
+     PASS — WAVE 7 COMPLETE
+     (2026-12-08, improvement loop).
+     Plain summary: the bridge's own
+     publish now carries the true
+     verdict — published_board True,
+     refreshed in the same publish it
+     ships in — so item 214's fix is
+     live-proven and Wave 7 (items
+     1–4) is closed. Detail: PROVING
+     BOARD FIRST: no new graded games
+     beyond the 00:02 board (ledger
+     802 rows = 608 + 194; leader
+     INVERSE-VANGUARD +15.01% on 194
+     priced, 91-103; PORTFOLIO-TOP3
+     second +13.48% on 110; no
+     challenger, no kill this run) —
+     no harness re-run owed. LIVE
+     PROOF (the exact stamps item 214
+     named in advance): status.json
+     generated 2026-12-08T17:57:04
+     -06:00 carries self_check ok:true
+     with published_board True and
+     published_board_refreshed_at
+     2026-12-08T17:57:05-06:00 — at/
+     after its generated_at (+0.16s,
+     the same publish); the nightly
+     checked_at stands unchanged at
+     2026-12-08T00:03:52-06:00 (not
+     falsified); all other items True
+     and liar_test_ok True; the
+     embedded proving board is
+     identical to proving_board.json
+     (board stamp 2026-12-08T00:02:19
+     -06:00, fresh 194, candidate id
+     set and every forward_record
+     equal). The bridge committed it
+     as 6fba98e ("live refresh —
+     self_check published_board now
+     passing (ok false to true)").
+     BENCH (hidden_files/wave7_item2_
+     live_proof_bench_2026-12-08.py,
+     mechanism written before
+     testing) 7/7 PASS TWICE. WAVE 7
+     CLOSED: item 1 diagnosis (211),
+     item 2 fix + live proof (214,
+     215), item 3 page sweep (213),
+     item 4 slip-56 floor bench (212)
+     all landed. NOT FIXED, still
+     owed: the $74.15/$74.12 3-cent
+     PORTFOLIO-TOP3 panel defect
+     (item 213) — status.json itself
+     carries only $74.12 (pnl 370.59m
+     x 0.2 = $74.12; wallet $174.12),
+     so the wrong figure is computed
+     in the page, whose index.html
+     lane is busy with uncommitted
+     LOOK-16 work; its rounding-path
+     bench rides a free lane. NEXT:
+     the 3-cent fix on a free lane,
+     then slip 56 intake — the
+     proving loop's next fuel (194 of
+     1,000 proven games; rolling-
+     double target still unreached,
+     FORWARD-1 stays killed).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
