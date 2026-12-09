@@ -1,4 +1,35 @@
-Last updated: 2026-12-09 (improvement loop —
+Last updated: 2026-12-09 (daily overseer —
+ITEM 219: GATES RE-AUDITED LIVE ON
+SLIP 56 — LOCK PASS, TOTALS PASS 3/3,
+GRADING-LATENCY SELF-TEST 16/16, BUT
+THE GATE'S LIVE CENSUS FAILS NAMING
+SLIPS 54/55 OVERDUE: BOTH ARE GRADED
+AND IN THE LEDGER (39 + 19 ROWS,
+BOARD 194), THEIR TRACKERS WERE
+NEVER FLIPPED TO GRADED — A RECORD
+DEFECT, NAMED WITH ITS FIX SHAPE,
+NOT A LATE GRADING; AND S56-02
+(RAYO v ATHLETIC, RESUMING TONIGHT
+19:00Z FROM THE OCTOBER SUSPENSION)
+CARRIES A FALSE TRAIL FINAL
+('final / Suspended 0-0', 14:52:30Z)
+IN THE DONE SIDECAR — IT MUST NOT
+BE GRADED FROM THAT ROW; THREE
+FURTHER REBOOTS TODAY (12:33, 13:20,
+14:30Z) WERE EACH HEALED BY THE
+BACKSTOP ALONE PRE-TIP; ITEM 218'S
+PUSH DEBT IS CLEARED (ORIGIN =
+LOCAL 2a75a7c)): plain summary:
+the gates that guard tonight's lock
+pass, the one failing census points
+at an unflipped tracker status on
+two already-graded slips, and the
+one live grading risk tonight is a
+suspended-in-October fixture whose
+trail row says 'final' hours before
+it resumes. Full record: section 8
+item 219.
+Prior stamp: 2026-12-09 (improvement loop —
 ITEM 218: SLIP-56 PRE-TIP CAPTURE
 AUDIT — THE 10:24:42Z REBOOT WAS
 HEALED BY THE BACKSTOP ALONE IN
@@ -22009,6 +22040,165 @@ Kind of act (section 5
      slip 56, embedded fresh 194 =
      board. Nothing about the settled
      record moved.
+219. **DAILY OVERSEER — GATES
+     RE-AUDITED LIVE ON SLIP 56; THE
+     GRADING-LATENCY LIVE CENSUS FAILS
+     ON AN UNFLIPPED TRACKER STATUS
+     (SLIPS 54/55, BOTH GRADED); A
+     FALSE TRAIL FINAL ON S56-02 IS
+     NAMED BEFORE TONIGHT'S GRADING
+     (2026-12-09, daily overseer).
+     Plain summary: lock and totals
+     gates pass on the real slip-56
+     files and the latency gate's
+     self-test is 16/16, but its live
+     census fails because slips 54
+     and 55 still read LOCKED in
+     slip_state — both were graded on
+     time and are in the ledger, so
+     the failure is an unflipped
+     tracker record, and tonight's
+     grading must not take S56-02's
+     result from the trail, whose
+     'final / Suspended' row describes
+     the October suspension, not
+     tonight's resumption. Detail:
+     (1) GATES, RUN LIVE THIS RUN:
+     lock_gate.py on slips/slip56.json
+     exit 0 (6 basketball games
+     checked, no hard failures);
+     totals_freeze_gate.py 56 PASS
+     (3 soccer games, all COMPLETE —
+     agreeing with the lock-time
+     freeze verdict on file, item
+     217); grading_latency_gate.py
+     --self-test 16/16 PASS.
+     (2) THE LIVE CENSUS:
+     grading_latency_gate.py run live
+     at 15:50Z FAILS, exit 1 —
+     GRADING_OVERDUE_54 and
+     GRADING_OVERDUE_55, slip 56
+     correctly GRADING_PENDING (its
+     deadline is tonight 23:15
+     -06:00). The overdue verdicts
+     are FALSE as grading facts and
+     TRUE as record facts: slip 54's
+     39 rows and slip 55's 19 rows
+     are in ledger_games.csv (802
+     data rows; the board's fresh
+     194 includes both), graded
+     two-source on their nights
+     (items 163 and 210), but
+     tracking_slip54_dec6.md and
+     tracking_slip55_dec7.md still
+     carry '**STATUS: LOCKED**' with
+     no GRADE section, and
+     slip_state.json (summary: 47
+     slips, graded 33, locked 3)
+     derives from those markers — the
+     STATUS flip the slip-54 tracker's
+     own grading instructions
+     prescribe was never made for
+     either slip. FIX SHAPE NAMED
+     (not landed this run — it belongs
+     to the grading lane's procedure,
+     with its winner tables): append
+     each tracker's GRADE record
+     citing items 163/210, flip both
+     STATUS markers to GRADED, rebuild
+     slip_state, re-run the gate live
+     and the self-check; until then
+     the gate's live census stands
+     FAILED on the record and no
+     king/court programme loop resumes
+     on it (none is running; capture
+     and grading continue per the
+     item-146 precedent). Prior daily
+     reports (item 193) graded this
+     gate on its self-test only — the
+     live census is the stricter read
+     and it is the one on record now.
+     (3) S56-02 FALSE FINAL: the live
+     trail's last S56-02 row
+     (2026-12-09T14:52:30Z) reads
+     state 'final', detail 'Suspended',
+     0-0, and live_slip56_done.json
+     lists S56-02 as its only final —
+     hours before the game's 19:00Z
+     kickoff. The fixture is the
+     resumption, behind closed doors,
+     of the Rayo Vallecano v Athletic
+     Club match suspended on Oct 10
+     at 0-0 (24th minute; remaining
+     66 minutes tonight, 19:00Z —
+     independent web sources agree:
+     La Liga listing, Xinhua, club
+     reporting); ESPN's event carries
+     the original 'Suspended / post'
+     status (the in-window arm reads
+     it verbatim: 'state post, detail
+     Suspended') and the trail writer
+     latched it as a final. RULING
+     FOR TONIGHT'S GRADING, WRITTEN
+     BEFORE THE GAME: S56-02 is NOT
+     final; it must not be graded
+     from the trail or the done
+     sidecar; its grade comes from
+     two independent sources on
+     tonight's resumed match, and the
+     trail may miss its real final
+     (the writer has stopped writing
+     S56-02 rows since 14:52:30Z) —
+     the two-source route is the
+     cover, as for the not-trackable
+     pair. The shape (a resumed /
+     previously-suspended fixture
+     latching a stale terminal
+     status) joins the grading-risk
+     corpus; a writer-side guard is
+     a build for a later lane, not
+     landed an hour before the tip.
+     (4) REBOOTS: three further boots
+     today after item 218's — 12:33:09Z,
+     13:20:57Z, 14:30:17Z (/proc/stat
+     btime agrees with the backstop's
+     boot_time); the backstop's first
+     post-boot cycle each time judged
+     all three arms stale-boot /
+     stale-noproc and restarted all
+     three itself (12:34:21Z,
+     13:23:34Z, 14:33:37Z — inside
+     ~4 minutes each), no overseer
+     hand; backstop 15:48:30Z all
+     arms ok, proc_alive, 0 restarts;
+     every boot was pre-tip (first
+     tip 16:00Z) and no closing,
+     half-time or tip fell inside a
+     gap. (5) VAULT / ROI: the vault
+     opening the Dec-1 schedule called
+     for already happened on
+     2026-12-01 (§6/§7: seal intact,
+     kings re-run on the grown 608
+     set, FORWARD-1b rejected there);
+     it is not re-run. FORWARD-1
+     stays KILLED (item 163) — no
+     fitted test is run or reported
+     as proof today; today's
+     out-of-sample act is tonight's
+     slip-56 grading (fresh 194 ->
+     206) carrying item 218's
+     halftime watch stamp (~16:45Z)
+     and this item's S56-02 ruling.
+     (6) TRANSPORT: item 218's owed
+     push verification is ANSWERED —
+     an HTTPS fetch moved origin/main
+     to 2a75a7c, equal to local main
+     (0 ahead / 0 behind); b7fbfa4
+     (item 218) is on GitHub. Site:
+     status.json 08:57 -06:00,
+     self_check ok true, hero slip
+     56, fresh 194. Ledger untouched
+     this run (802 rows).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
