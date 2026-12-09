@@ -1,4 +1,34 @@
-Last updated: 2026-12-09 (daily overseer —
+Last updated: 2026-12-09 (improvement loop —
+ITEM 220: ITEM 218'S HALFTIME WATCH
+GRADED PASS ON S56-01 (HALFTIME ARM
+FILED HT 26-25 AT 16:59:10Z, EXACTLY
+TRAIL-MATCHED); S56-01'S FINAL BANKED
+INTO GRADING PREP (SACRED HEART 62 —
+UMASS LOWELL 63, FAVOURITE AND THE
+GRADUATES-FIRST CHOSEN BET WIN ON
+PREP; PREP 1 OF 12); A FIFTH REBOOT
+(18:07:27Z) WAS HEALED BY THE
+BACKSTOP ALONE (RESTARTS 3, TRAIL
+GAP 127s, NO GRADING INPUT LOST);
+S56-02'S TRAIL BLINDNESS IS CONFIRMED
+LIVE — NO TRAIL ROWS SINCE THE
+14:52:30Z FALSE FINAL WHILE THE
+OTHER GAMES WRITE ON, 27 MINUTES
+BEFORE ITS 19:00Z RESUMPTION, SO
+TONIGHT'S GRADE RIDES ON TWO WEB
+SOURCES PER ITEM 219; ONE WATCH: THE
+GHOST RUNNER TIMED OUT / EXITED 1 AT
+18:23Z, WITH S56-03'S CLOSING/T5
+PASSES DUE BEFORE ITS 19:00Z TIP):
+plain summary: the halftime watch
+passes on its registered stamp, the
+first slip-56 final is banked, the
+fifth reboot cost nothing, and the
+one game the trail cannot see is
+already routed around for tonight's
+grading. Full record: section 8
+item 220.
+Prior stamp: 2026-12-09 (daily overseer —
 ITEM 219: GATES RE-AUDITED LIVE ON
 SLIP 56 — LOCK PASS, TOTALS PASS 3/3,
 GRADING-LATENCY SELF-TEST 16/16, BUT
@@ -22199,6 +22229,119 @@ Kind of act (section 5
      self_check ok true, hero slip
      56, fresh 194. Ledger untouched
      this run (802 rows).
+220. **IMPROVEMENT LOOP — ITEM 218'S
+     HALFTIME WATCH GRADED PASS ON
+     S56-01; S56-01'S FINAL BANKED INTO
+     GRADING PREP (1 OF 12); A FIFTH
+     REBOOT (18:07:27Z) HEALED BY THE
+     BACKSTOP ALONE; S56-02'S TRAIL
+     BLINDNESS CONFIRMED LIVE 27
+     MINUTES BEFORE ITS RESUMPTION
+     (2026-12-09, improvement loop).
+     Plain summary: the halftime arm
+     did match S56-01 at the break and
+     filed exactly the trail's score,
+     the day's fifth reboot cost no
+     grading input, the first slip-56
+     final is on file for tonight's
+     grading — and the trail will not
+     see tonight's resumed Rayo game
+     at all, which tonight's grading
+     already routes around. Detail:
+     (1) HALFTIME WATCH (item 218's
+     pre-registered stamp, S56-01's
+     half-time window ~16:45Z) GRADED
+     PASS: the halftime arm filed
+     S56-01 at 16:59:10Z — HT Sacred
+     Heart 26, UMass Lowell 25, from
+     ESPN scoreboard linescores —
+     exactly matching the trail's own
+     Halftime rows (26-25 from
+     16:57:24Z). The pre-tip 'no ESPN
+     event matches both team names'
+     shape (5 of 7 eligible games at
+     item 218's audit) did NOT persist
+     into the half-time window for the
+     game whose stamp was registered;
+     no defect is escalated. The other
+     games' stamps ride on their own
+     windows tonight. Second-half
+     lines NOT_CAPTURED on S56-01 (no
+     open period-2 market served —
+     the standing pattern; no score
+     missed). (2) FIRST FINAL BANKED:
+     S56-01's trail final row
+     18:11:20Z reads Final, Sacred
+     Heart 62 — UMass Lowell 63; the
+     locked favourite is the away side
+     @ 1.7042, so the favourite WON,
+     and the graduates-first chosen
+     bet (legacy-tightenovr93's fire,
+     UMass Lowell @ 1.7042) wins on
+     prep. Banked into
+     slip56_results_prep.json as
+     trail-recorded (second source
+     owed at grading); prep now 1 of
+     12. (3) FIFTH REBOOT HEALED
+     ALONE: boot 18:07:27Z (after
+     10:24, 12:33, 13:20, 14:30Z);
+     the backstop's 18:12:00Z cycle
+     records restarts 3 — all three
+     arms restarted by the backstop
+     itself, no overseer hand. Trail
+     gap 127s (last pre-boot row
+     18:06:05Z; first post-boot row
+     18:08:12Z, S56-01 mid-2nd-half);
+     no tip, closing or half-time fell
+     inside it, and S56-01's final was
+     captured post-boot. Backstop
+     18:28:36Z: all arms ok,
+     proc_alive, 0 restarts. (4)
+     S56-02 TRAIL BLINDNESS CONFIRMED
+     LIVE: at 18:33Z, 27 minutes
+     before the 19:00Z resumption,
+     the trail holds 195 S56-02 rows
+     and none after the false final
+     (14:52:30Z), while the other six
+     trail games wrote at 18:30:23Z —
+     the writer has dropped the game
+     for good, so item 219's ruling is
+     load-bearing, not precautionary:
+     tonight's grade for S56-02 comes
+     from two independent web sources
+     on the resumed match, never the
+     trail or done sidecar. Corollary
+     on the record: the backstop's
+     done_check reads trail_done 2 of
+     9, but one of the two is this
+     false final — real trail finals
+     are 1 (S56-01). Ghost midday and
+     t60 for S56-02 are unpriced (ESPN
+     serves the suspended fixture
+     stale); its dayopen/opening
+     prices (3.05 / 2.4 / 3.25) stand
+     as the price record. (5) GHOST
+     WATCH NAMED: the backstop log
+     shows the ghost runner timing out
+     after 600s at 18:23:30Z and
+     exiting 1 at 18:23:54Z. S56-03's
+     t60 is priced (18:06:51Z, 3.7 /
+     1.2941); its closing and t5
+     passes fall due before its
+     19:00Z tip — the next run
+     verifies they landed. (6) PROVING
+     BOARD FIRST (§1b): ledger 802
+     data rows (608 baseline + 194
+     fresh), proving_board.json at
+     fresh 194 — no new graded games
+     beyond the board, no harness
+     re-run owed, no kill or
+     challenger milestone; tonight's
+     grading (194 -> 206) is the next
+     forward evidence. Site:
+     status.json self-check ok on the
+     item-219 read; nothing about the
+     settled record moved.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
