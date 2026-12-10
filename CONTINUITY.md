@@ -1,4 +1,25 @@
-Last updated: 2026-12-10 (slip-57 lock run —
+Last updated: 2026-12-10 (daily overseer —
+ITEM 226: GATES RE-AUDITED LIVE ON
+SLIP 57 — LOCK PASS, TOTALS PASS
+10/10, GRADING-LATENCY SELF-TEST
+16/16, LIVE CENSUS FAIL PROVEN TO BE
+THE ITEM-219 RECORD DEFECT (TRACKERS
+54/55/56 STILL READ LOCKED, ALL THREE
+GRADED IN THE LEDGER, slip_state.json
+STALE SINCE DEC 6); VAULT NOT
+RE-OPENED (OPENING #1 RAN DEC 1);
+INVERSE-VANGUARD'S VARIANCE IS
+SLIP-LEVEL (S54-S55 -210.49m), ALL
+SPORTS POSITIVE ON 206; SLIP 57
+PRE-REGISTERED AS THE NEXT READ, NO
+CHALLENGER REACHABLE ON IT): plain
+summary: the gates guarding tonight's
+grading pass, the one failing census
+points at unflipped tracker status —
+not a late grade — and the leader's
+losing streak was two slips, not a
+sport. Full record: section 8 item 226.
+Prior stamp: 2026-12-10 (slip-57 lock run —
 ITEM 225: SLIP 57 LOCKED, 40 GAMES —
 BASKETBALL 19 (NBA 13 + NCAAM 6),
 SOCCER 10 (EUROPA CONFERENCE 9 +
@@ -23132,6 +23153,89 @@ Kind of act (section 5
      light up off follow_along
      the moment the bridge
      publishes the new hero.
+226. **DAILY OVERSEER — GATES
+     RE-AUDITED LIVE ON SLIP 57;
+     THE GRADING-LATENCY LIVE
+     CENSUS FAIL IS THE ITEM-219
+     RECORD DEFECT, NOW EXTENDED
+     TO SLIP 56; TODAY'S ROI TEST
+     FINDS INVERSE-VANGUARD'S
+     VARIANCE IS SLIP-LEVEL, NOT
+     SPORT-LEVEL (2026-12-10,
+     daily overseer).** (1) GATES:
+     lock_gate PASS on the real
+     slip57.json (no hard failures);
+     totals_freeze_gate PASS, 10/10
+     soccer COMPLETE, freeze verdict
+     PASS at lock; grading_latency
+     self-test 16/16 PASS but its
+     LIVE census FAILs naming
+     GRADING_OVERDUE_54/55/56 —
+     proven this run to be a record
+     defect, not late grading: all
+     three slips are graded in the
+     ledger (814 rows = 608 + 206
+     fresh; S54 39, S55 19, S56 12
+     rows), while their trackers
+     still read STATUS: LOCKED and
+     slip_state.json is stale
+     (generated 2026-12-06, 48
+     slips). Fix shape named, not
+     landed here: flip trackers
+     54/55/56 to GRADED, regenerate
+     slip_state.json, re-run the
+     live census. Slip 57 is
+     GRADING_PENDING, not due
+     (deadline tonight 23:15
+     Calgary). (2) SITE: status.json
+     07:57 Calgary self-check
+     ok:false — forward_records
+     mismatch on legacy-tightenovr93
+     only (item 223's kill-transient)
+     plus ledger_totals; hero still
+     slip 56 — item 225(8)'s slip-57
+     hero publish is still owed by
+     the bridge. Backstop slip57
+     15:43:30Z: live_trail ok, clv +
+     inwindow restarted by the
+     backstop this cycle (healing
+     as designed). (3) VAULT: not
+     re-opened — Opening #1 already
+     ran 2026-12-01 (369 games
+     graduated, ledger 239 -> 608;
+     FORWARD-1b rejected there);
+     the scheduled body's Dec-1
+     opening is executed history.
+     (4) TODAY'S ONE ROI TEST
+     (out-of-sample, proving-board
+     receipts, 206 fresh; FORWARD-1
+     is dead, item 163): the proven
+     leader INVERSE-VANGUARD pools
+     98-108, +819.26m, +15.91%;
+     per-sport all positive
+     (basketball 79 priced +11.63%,
+     hockey 44 +19.57%, soccer 83
+     +18.04%); per-slip P&L S49
+     +84.25m, S50 +406.00m, S51
+     +96.40m, S52 -228.30m, S53
+     +580.32m, S54 -57.26m, S55
+     -153.23m, S56 +91.06m — the
+     drawdown pattern is two losing
+     slips in a row (S54-S55,
+     -210.49m combined), not a sport
+     blowup. No rule change (a
+     post-hoc slip filter would be
+     fitted). PRE-REGISTERED: slip
+     57's grading tonight (206 ->
+     246) is the next fresh read;
+     after it, per-sport priced
+     counts are basketball 98,
+     soccer 93, hockey 55 — no
+     per-sport challenger verdict
+     (100-priced line) is reachable
+     on slip 57. Full record:
+     overseer_log.md, 2026-12-10
+     daily overseer entry.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
