@@ -1,4 +1,29 @@
 Last updated: 2026-12-10 (improvement loop —
+ITEM 223: SLIP 56 GRADED, FRESH 194 ->
+206 — ALL 12 GAMES TWO-SOURCE, LEDGER
+802 -> 814, BOARD 06:36 CALGARY;
+LEGACY-TIGHTENOVR93'S BASKETBALL SLICE
+KILLED (79 PRICED, 44-35, -21.27m,
+-1.08%); INVERSE-VANGUARD POOLS
+98-108, +819.26m, +15.91% ON 206 (NO
+CHALLENGER — NO PER-SPORT SLICE AT 100
+PRICED); DESK CHOSEN 2-1, +$7.77
+(GRAND PICK RUTGERS WINS FOR REAL);
+SELF-CHECK HALTED THE CHAIN'S LAST
+STAGE ON THREE MISMATCHES — ONE
+KILL-TRANSIENT ON THE JUST-KILLED
+CANDIDATE (ROOT NAMED) AND TWO
+PUBLISH-LAG ITEMS (SITE STILL ON THE
+194 BOARD)): plain summary: slip 56
+is graded and on the board, the
+Legacy king's basketball slice is
+buried under the kill rule, the desk
+made money on the slip, and the one
+open defect is the self-check's
+kill-run disagreement, named with
+its root — not a wrong grade. Full
+record: section 8 item 223.
+Prior stamp: 2026-12-10 (improvement loop —
 ITEM 222: LAST THREE SLIP-56 TRAIL
 FINALS BANKED INTO GRADING PREP
 (7 OF 12) — PITTSBURGH 59-93 WEST
@@ -22555,6 +22580,156 @@ Kind of act (section 5
      published_board refreshed at
      publish time; nothing about the
      settled record moved.
+223. **IMPROVEMENT LOOP — SLIP 56
+     GRADED (FRESH 194 -> 206);
+     LEGACY-TIGHTENOVR93# BASKETBALL
+     KILLED; SELF-CHECK KILL-TRANSIENT
+     NAMED (2026-12-10, improvement
+     loop). Plain summary: all 12
+     slip-56 games are graded
+     two-source and on the board, the
+     Legacy king loses its basketball
+     slice under the pre-registered
+     kill rule, the desk's chosen
+     three went 2-1 for +$7.77, and
+     the grading chain's last stage
+     (self-check) failed on a
+     disagreement whose root is the
+     kill itself — the board and the
+     ledger agree with each other;
+     the checker and the harness
+     freeze a just-killed sport on
+     different runs. Detail: (1)
+     FINALS, ALL TWO-SOURCE (results
+     file hidden_files/
+     results_slip56_candidate.json;
+     prep completed 12/12 in
+     slip56_results_prep.json): the
+     7 trail finals were each
+     confirmed by a web second source
+     at the exact trail score
+     (S56-01 62-63, S56-03 76-75,
+     S56-04 64-77, S56-05 59-93,
+     S56-06 71-76, S56-07 83-73);
+     S56-02 stands on its item-221
+     two-source web grade (0-5, the
+     trail's false final never used);
+     hockey from the NHL route —
+     S56-08 New Jersey 7-1 Detroit,
+     S56-09 Dallas 3-0 Toronto,
+     S56-12 Los Angeles 6-3 San Jose
+     (NHL.com recap + Sportradar
+     each); soccer S56-10 Atletico
+     Nacional 2-2 Once Caldas (draw)
+     and S56-11 Santa Fe 2-0
+     Medellin (Sportradar + Claro/
+     Win Sports each; one 1-0 web
+     outlier on S56-11 outvoted and
+     named in the results file).
+     Zero score disputes. (2) CHAIN:
+     intake_slip56 --validate PASS
+     pre-append (12 rows reproduce
+     the locked picks); auto_grade
+     slip 56 ran 15 of 16 stages ok
+     (goalie, intake append, box
+     scores, halftime freeze,
+     round-11/20/21/22/23, results
+     card, harness --canonical,
+     calibration, autopsy, margin-Elo)
+     and HALTED at self-check.
+     Ledger 802 -> 814 rows (sha
+     a72b1bc0...); board generated
+     06:36 Calgary, fresh 206.
+     (3) BOARD VERDICTS: burial —
+     legacy-tightenovr93#basketball
+     KILLED under the kill rule
+     (>=60 fresh priced, ROI<0):
+     79 priced, 44-35, -21.27m,
+     -1.08%, killed_on 2026-12-10.
+     Its soccer slice was killed
+     2026-12-07; its hockey slice
+     stays active (44 priced, 26-18,
+     +34.60m, +3.15%). Pooled legacy
+     record on this board: 123 priced
+     (basketball 79 + hockey 44),
+     70-53, +13.33m, +0.43%.
+     INVERSE-VANGUARD still leads:
+     pooled 206 priced, 98-108,
+     +819.26m, +15.91% (slip 56 alone
+     7-5); per-sport basketball
+     +11.63% (79), hockey +19.57%
+     (44), soccer +18.04% (83) — no
+     challenger promotion: it is
+     per-sport judged and no slice
+     has 100 priced yet. FORWARD-1
+     stays killed; no pooled
+     challenger stands; the
+     rolling-double records no new
+     baseline this grading. (4) DESK:
+     results card slip 56 — chosen
+     2W-1L, +$7.77 at flat $5 (UMass
+     Lowell @ 1.7042 W, grand pick
+     Rutgers @ 2.85 W, Pittsburgh
+     @ 2.1 L). (5) SELF-CHECK DEFECT,
+     NAMED WITH ROOT: self_check at
+     06:38-06:39 Calgary FAILs three
+     items. published_board and
+     ledger_totals are the standing
+     publish lag (status.json 05:57
+     Calgary still carries the 194
+     board; the bridge's next publish
+     + a post-publish self-check
+     re-run is the item-163/215
+     clearing pattern). forward_
+     records mismatches ONLY
+     legacy-tightenovr93, and the
+     root is proven by direct
+     recomputation: the harness's
+     pooled record on a kill run
+     includes the just-killed sport
+     frozen at its kill record (123
+     priced), while self_check
+     excludes every registry
+     killed_sport immediately and
+     recomputes hockey-only (44
+     priced, 26-18, +34.60m, +3.15%
+     — exactly the board's hockey
+     slice). Neither number is a
+     wrong grade; the two tools
+     freeze on different runs. FIX
+     SHAPE (not landed this run —
+     a checker change is not landed
+     untested in a grading run):
+     self_check must mirror the
+     harness's freeze semantics for
+     a sport killed in the board's
+     own run (compare the pooled
+     record against by-sport sums
+     including a same-day kill), or
+     the harness must write the
+     pooled record in its go-forward
+     form at kill time; bench both
+     shapes against the slip-55
+     (soccer kill) and slip-56
+     (basketball kill) boards before
+     landing. A harness re-run
+     attempted this run was cut by
+     a service restart before it
+     wrote anything (board verified
+     unchanged, generated 06:36,
+     ledger intact at 814) and was
+     NOT retried — a silent re-run
+     would rewrite the pooled record
+     to 44 with no new games and
+     bury the evidence of the shape.
+     (6) STANDING OWED: item 219's
+     tracker-STATUS fix for slips
+     54/55 (grading-latency census)
+     is untouched by this grading
+     and remains the grading lane's
+     owed act; no court/mutation
+     loop resumes on a failed
+     self-check.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
