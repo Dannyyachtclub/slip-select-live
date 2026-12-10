@@ -1,4 +1,29 @@
-Last updated: 2026-12-10 (improvement loop —
+Last updated: 2026-12-10 (slip-57 lock run —
+ITEM 225: SLIP 57 LOCKED, 40 GAMES —
+BASKETBALL 19 (NBA 13 + NCAAM 6),
+SOCCER 10 (EUROPA CONFERENCE 9 +
+EUROPA LEAGUE 1), HOCKEY 11 (NHL);
+LOCKED 14:49:29Z BEFORE THE 15:30Z
+FIRST TIP; FREEZE VERDICT PASS;
+GRAND PICK COPPIN STATE EAGLES @
+1.9346; CHOSEN THREE: DRAW @ 3.25
+(GRADUATE-FIRST, LEGACY-
+TIGHTENOVR93), COPPIN STATE @ 1.9346,
+PORTLAND TRAIL BLAZERS @ 2.01 — ALL
+CLEAR THE 1.20 FLOOR, NO SLOT EMPTY;
+LOCK-TIME PICKS PASS RAN (FOLLOW-
+ALONG + PROVEN LEADER CARRY SLIP 57);
+ONE NAMED REPAIR (S57-11 TOTALS OVER
+OFF AT THE BOOK, FROZEN AS A REASONED
+NOT_AVAILABLE); ARMS LIVE, BACKSTOP
+FIRST CYCLE ALL-OK): plain summary:
+today's slip exists, is locked and
+is being captured — 40 fresh games
+ride on it tonight, taking the proof
+count to 246 at grading, 54 short of
+the 300-game decision line. Full
+record: section 8 item 225.
+Prior stamp: 2026-12-10 (improvement loop —
 ITEM 223: SLIP 56 GRADED, FRESH 194 ->
 206 — ALL 12 GAMES TWO-SOURCE, LEDGER
 802 -> 814, BOARD 06:36 CALGARY;
@@ -22896,6 +22921,217 @@ Kind of act (section 5
      and hardcode no slip number.
      Build stamps read LOOK-17 ·
      See It Move · Dec 10.
+225. **SLIP 57 LOCKED — 40 GAMES,
+     THE BIGGEST SLATE OF THE
+     PROVING ERA; FREEZE VERDICT
+     PASS; CHOSEN THREE ALL CLEAR
+     THE 1.20 FLOOR (2026-12-10,
+     slip-57 lock run, owner-
+     requested on a live voice
+     call).** Plain summary: slip
+     57 was built, validated and
+     locked at 2026-12-10T14:49:29Z,
+     forty minutes before the
+     first tip, with the totals
+     freeze PASS, the lock-time
+     picks pass run the same hour
+     (the item-190 defect did not
+     recur), all three capture
+     arms live and the backstop's
+     first cycle all-ok. Detail:
+     (1) INTAKE: auto_slip captured
+     the Dec 10 (Calgary) slate at
+     14:39:31Z — pools NBA 13, NHL
+     11, NCAAM 14, soccer 36
+     (Europa League 18, Europa
+     Conference League 17, Liga MX
+     1); 40 selected under the
+     pre-stated caps (NBA all, NHL
+     all, NCAAM 6, soccer by tier
+     then tip, total 40); 40
+     fixtures dropped BY NAME in
+     research_slip57_draft/
+     slip57_capture_dropped.json
+     (34 beyond the caps, 6 with
+     incomplete DraftKings
+     moneyline sets — never priced
+     by hand). Final slate:
+     basketball 19 (NBA 13 +
+     NCAAM 6), soccer 10 (Europa
+     Conference League 9 + Europa
+     League 1), hockey 11 (NHL —
+     included as normal, item
+     131). Selector G547
+     replication verified on the
+     608 baseline at build
+     (411-197 exact). Elo legs:
+     28 walked, 12 fallback.
+     (2) VALIDATION + LOCK:
+     intake_slip57 (adapted from
+     the validated slip-56 path)
+     ran against a scratch
+     placement of the identical
+     partitions BEFORE anything
+     was written — PASS, 40 rows,
+     picks reproduce (blank
+     model_p mode). The lock ran
+     through the item-168 template
+     in exact order: partitions
+     written -> totals_freeze_at_
+     lock wrapper exit 0 -> freeze
+     verdict PASS on record
+     (slip57_totals_freeze_
+     verdict.json) -> LOCKED
+     declared (slip57_LOCKED.
+     json) -> lock-time picks
+     pass RAN: follow_along
+     carries slip 57 (98
+     strategies read, 41 with
+     fires) and proven_leader
+     carries slip 57 (leader
+     INVERSE-VANGUARD, 40 picks).
+     The template's chosen-price-
+     floor guard checked the
+     final layer: 1 layer, 0
+     drops. slip_state registered
+     (48 total slips, 4 locked).
+     Two earlier runs of the
+     adapted lock script crashed
+     BEFORE any partition was
+     written (an intake-module
+     name slip, then a story-
+     string typo — both in the
+     new script, both fixed and
+     named here); the 14:49:29Z
+     run is the only lock.
+     (3) CHOSEN BETS (graduates-
+     first, rule 16, on the board
+     generated 2026-12-10T06:36
+     Calgary after slip-56
+     grading, 206 fresh): the
+     board's only graduate is
+     legacy-tightenovr93 (+0.43%
+     on 123 priced — its
+     basketball slice was buried
+     at slip-56 grading; the
+     pooled record stands).
+     Chosen: S57-01 Draw @ 3.25
+     (graduate_first, legacy-
+     tightenovr93's strongest
+     fire), S57-25 Coppin State
+     Eagles @ 1.9346 (grand_pick
+     slot — also the GRAND PICK),
+     S57-32 Portland Trail
+     Blazers @ 2.01 (named_gap).
+     No slot empty, no shortfall.
+     The desk's pre-graduates
+     list (Coppin State 1.9346,
+     Portland 2.01, Delaware Blue
+     Hens @ 2.22) is preserved in
+     the bet layer; Delaware was
+     displaced by the graduate's
+     fire. Draw desk: its S57-01
+     fire was suppressed at build
+     (2 living-king votes, needs
+     4; rule 21) and the
+     suppression is stamped in
+     the bet layer — the chosen
+     Draw is the GRADUATE's fire,
+     not the draw desk's (slip-55
+     precedent). (4) THE ONE
+     REPAIR: the draft's
+     basketball content gate
+     failed on exactly one field
+     — S57-11 (Portland Pilots v
+     Lamar Cardinals) totals_
+     over_price was null because
+     DraftKings lists the over
+     side of the 162.5 total as
+     OFF (suspended) on the ESPN
+     feed, at the 14:39:31Z
+     capture and again on a
+     targeted re-read at 14:47Z
+     (the under side is priced at
+     1.9259; the moneyline set is
+     complete). No over price
+     exists to record, so the
+     bare null was replaced
+     before lock by the lock
+     gate's own reasoned
+     NOT_AVAILABLE object (the
+     reason is frozen on the game
+     record); all three partition
+     content gates then PASS, and
+     the totals freeze carries
+     the game as PARTIAL, missing
+     side 'over'. Nothing else in
+     the record was touched.
+     (5) NOT_CAPTURED, NAMED:
+     NBA news (official host 403,
+     standing pattern, recorded
+     per game); soccer standings-
+     at-lock for all 10 soccer
+     games (named per game);
+     Europa Conference League
+     lineups have no ESPN path
+     (named in the lineup capture
+     log). (6) ARMS + BACKSTOP:
+     CLV arm to 2026-12-11T04:30Z,
+     in-window arm (lineups to
+     03:45Z, halftime to 06:30Z),
+     live-trail writer (trail
+     live_slip57_2026-12-10.
+     jsonl; 20 trail-eligible —
+     19 basketball + the Europa
+     League game; the 9 Europa
+     Conference League games are
+     named not-trackable in the
+     done sidecar; hockey is not
+     trail-tracked). The CLV
+     arm's first cycle found
+     data_core/clv/ missing (the
+     watcher log's directory);
+     the directory was created
+     and the arm restarted inside
+     two minutes, captures
+     flowing from 14:51Z.
+     Backstop arm_backstop_
+     slip57.py (END 2026-12-11T
+     07:30Z) first cycle
+     14:57:53Z: all three arms
+     ok, 0 restarts; cron
+     slip-arm-backstop-slip57
+     armed every 5 minutes.
+     (7) GRADING PREP: hidden_
+     files/slip57_results_prep.
+     json — routes per game;
+     NHL official ids verified
+     against the NHL schedule
+     2026-12-10 (S57-16..S57-23 =
+     2026020499..2026020506,
+     S57-34 = 2026020507, S57-35
+     = 2026020508, S57-36 =
+     2026020509); tracking file
+     data_badminton/tracking_
+     slip57_dec10.md. Grading
+     tonight after the last tip
+     (S57-36, 02:30Z) takes fresh
+     206 -> 246; 54 games then
+     remain to the 300-game
+     decision line. (8) OWED NEXT
+     (overseer/main agent): the
+     slip-live-refresh bridge
+     gate's hero expectations
+     move to slip 57 (grand pick
+     Coppin State Eagles @
+     1.9346, LOCKED 2026-12-10T
+     14:49:29Z, tracking file
+     tracking_slip57_dec10.md) —
+     the item-224 LOOK-17 badges
+     and quiet-strategies strip
+     light up off follow_along
+     the moment the bridge
+     publishes the new hero.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
