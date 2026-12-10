@@ -1,4 +1,23 @@
-Last updated: 2026-12-09 (improvement loop —
+Last updated: 2026-12-10 (improvement loop —
+ITEM 222: LAST THREE SLIP-56 TRAIL
+FINALS BANKED INTO GRADING PREP
+(7 OF 12) — PITTSBURGH 59-93 WEST
+VIRGINIA (FAV WON, CHOSEN PITT
+LOSES), WOFFORD 71-76 GEORGIA
+SOUTHERN (FAV LOST), RUTGERS 83-73
+MICHIGAN (GRAND PICK RUTGERS @ 2.85
+WINS ON PREP); BACKSTOP 06:28:29Z
+ALL ARMS DONE, TRAIL_DONE_COMPLETE
+TRUE; REMAINING 5 GRADE FROM THE
+NHL ROUTE (3) AND TWO WEB SOURCES
+(2) AT TONIGHT'S GRADING): plain
+summary: every final the trail can
+see is now on file for grading, the
+grand pick won on prep, and the
+capture chain closed clean with no
+restarts in its final cycle. Full
+record: section 8 item 222.
+Prior stamp: 2026-12-09 (improvement loop —
 ITEM 221: THREE MORE SLIP-56 FINALS
 BANKED INTO GRADING PREP (4 OF 12) —
 S56-02'S REAL FINAL FROM TWO WEB
@@ -22470,6 +22489,69 @@ Kind of act (section 5
      next forward evidence. Site:
      status.json generated 17:57
      Calgary, self-check ok:true with
+     published_board refreshed at
+     publish time; nothing about the
+     settled record moved.
+222. **IMPROVEMENT LOOP — LAST THREE
+     SLIP-56 TRAIL FINALS BANKED INTO
+     GRADING PREP (7 OF 12); THE GRAND
+     PICK WINS ON PREP; CAPTURE CHAIN
+     CLOSED DONE (2026-12-10,
+     improvement loop). Plain summary:
+     every final the live trail can
+     see is now on file for tonight's
+     grading, the grand pick Rutgers
+     won on prep, and the backstop
+     closed all three arms DONE with
+     zero restarts. Detail: (1) THREE
+     TRAIL FINALS BANKED, all
+     trail-recorded with second source
+     owed at grading: S56-05
+     Pittsburgh 59-93 West Virginia
+     (trail final row 01:11:44Z; away
+     favourite won — the ledger fav
+     wins on prep; the chosen bet
+     Pittsburgh @ 2.1 LOSES on prep),
+     S56-06 Wofford 71-76 Georgia
+     Southern (final row 01:05:22Z;
+     home favourite lost — ledger fav
+     loses on prep), S56-07 Rutgers
+     83-73 Michigan (final row
+     01:59:24Z, also the trail
+     writer's last signal; home dog
+     won — the GRAND PICK and chosen
+     bet Rutgers @ 2.85 WINS on prep,
+     the ledger favourite Michigan
+     loses). Prep now 7 of 12 in
+     slip56_results_prep.json.
+     (2) CAPTURE CLOSED: backstop
+     status 06:28:29Z reads all three
+     arms done (clv, inwindow,
+     live_trail), restarts_this_cycle
+     0, done_check trail_done 7 of 9
+     eligible with trail_done_complete
+     true and the not-trackable games
+     accounted (S56-10/S56-11, plus
+     S56-12 named in the done check's
+     not-trail-tracked list — it
+     grades from the NHL route as
+     recorded). No grading input is
+     named lost. (3) REMAINING 5:
+     hockey S56-08/S56-09/S56-12 from
+     the NHL route (game ids recorded
+     in the prep file) and soccer
+     S56-10/S56-11 from two web
+     sources, all at tonight's
+     grading. (4) PROVING BOARD FIRST
+     (§1b): ledger 802 data rows, zero
+     S56 rows — no new graded games
+     beyond the board's 194 fresh, no
+     harness re-run owed, no kill or
+     challenger milestone. Tonight's
+     grading (194 -> 206) is the next
+     forward evidence. Site:
+     status.json generated 23:57
+     Calgary, self-check ok:true,
      published_board refreshed at
      publish time; nothing about the
      settled record moved.
