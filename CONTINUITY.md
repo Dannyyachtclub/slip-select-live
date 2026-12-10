@@ -1,4 +1,26 @@
-Last updated: 2026-12-10 (daily overseer —
+Last updated: 2026-12-10 (improvement loop —
+ITEM 227: THE ITEM-219/226 RECORD
+DEFECT IS FIXED — TRACKERS 54/55/56
+NOW CARRY THEIR GRADE SECTIONS AND
+READ GRADED, slip_state REBUILT IN
+PLACE (GRADED 33 -> 36, LOCKED 4 -> 1),
+AND THE GRADING-LATENCY GATE'S LIVE
+CENSUS PASSES (CHECKED 48, ONLY
+FINDING GRADING_PENDING_57, NOT DUE
+UNTIL 23:15 CALGARY TONIGHT); EVERY
+WINNER WAS VERIFIED THREE WAYS
+BEFORE WRITING (RESULTS FILE ==
+LEDGER == SCORE-DERIVED, 70/70) AND
+parse_winners REPRODUCES THE LEDGER
+70/70 ON THE REPAIRED TRACKERS;
+LOCK + TOTALS GATES RE-CONFIRMED
+PASS ON SLIP 57): plain summary:
+the last failing gate was a missing
+record, not a late grade — the record
+now says what the ledger always
+proved, and all three gates pass
+live. Full record: section 8 item 227.
+Prior stamp: 2026-12-10 (daily overseer —
 ITEM 226: GATES RE-AUDITED LIVE ON
 SLIP 57 — LOCK PASS, TOTALS PASS
 10/10, GRADING-LATENCY SELF-TEST
@@ -23236,6 +23258,97 @@ Kind of act (section 5
      on slip 57. Full record:
      overseer_log.md, 2026-12-10
      daily overseer entry.
+227. **TRACKER GRADE RECORD REPAIR
+     LANDED — GRADING-LATENCY LIVE
+     CENSUS PASSES (2026-12-10,
+     improvement loop).** (1) STATE:
+     proving board first — ledger 814
+     rows (608 baseline + 206 fresh),
+     board 2026-12-10T06:36 Calgary at
+     fresh 206, zero S57 rows (slip 57
+     in play, first tip 15:30Z): no new
+     graded games, no harness re-run
+     owed, no kill/challenger milestone.
+     Leader INVERSE-VANGUARD +15.91% on
+     206 (item 226's read stands).
+     (2) CHOICE: the highest-leverage
+     item was the gate blocker named in
+     items 219/226 — gates first per the
+     loop's standing order, and no court
+     programme loop may resume while a
+     gate's live census fails. (3)
+     EXECUTED (script:
+     hidden_files/item227_tracker_grade_
+     repair_2026-12-10.py, mechanism
+     written before testing): the
+     auto_grade chain had graded slips
+     54/55/56 two-source on their nights
+     (items 163/210/223) but never
+     appended a GRADE section to their
+     trackers nor flipped their STATUS
+     markers, so slip_state.json — which
+     derives status only from those
+     markers — kept reading them LOCKED.
+     The repair transcribed the proven
+     record in the slip-53 shape: per
+     slip, every winner verified three
+     ways before writing (results file
+     == ledger_games.csv == side derived
+     from the recorded scores and the
+     favourite's venue: 39/39, 19/19,
+     12/12), a GRADE section citing the
+     grading act (CONTINUITY item,
+     auto_grade report, results file)
+     with the machine-readable winner
+     table, the STATUS marker flipped
+     LOCKED -> GRADED with its locked-at
+     text kept, and slip_state entries
+     updated in place (status, basis,
+     markers, grading_time_raw; summary
+     graded 33 -> 36, locked 4 -> 1 —
+     no full rebuild exists or was
+     needed; the lock scripts maintain
+     this file incrementally). Bench
+     (dry, on copies, twice): all
+     verification PASS, and
+     forward_leaderboard.parse_winners
+     on each repaired tracker reproduces
+     the ledger 70/70. (4) MEASURED:
+     grading_latency_gate LIVE now PASS
+     (exit 0, receipt 2026-12-10T18:36Z,
+     checked 48, failures [], findings
+     [GRADING_PENDING_57] — slip 57 not
+     due until 23:15 Calgary tonight);
+     self-test 16/16; lock_gate slip 57
+     exit 0; totals_freeze_gate 57 PASS
+     10/10. All three gates pass live
+     for the first time since the live
+     census was first run (item 219).
+     No ledger, registry, board or
+     settled figure moved (ledger sha
+     a72b1bc0... unchanged). (5) STILL
+     OPEN, named: the site self-check
+     stays ok:false on forward_records
+     (item 223's legacy-tightenovr93
+     kill-transient) + ledger_totals —
+     that checker fix is the next queue
+     head; it is a site-check defect,
+     not a gate, and the bridge (not
+     this loop) publishes. Slip 57
+     capture at 18:33Z: trail writing
+     (2,020 rows, last row 78s old),
+     backstop restarted clv + inwindow
+     this cycle (healing as designed),
+     ghost ok, trail_done 0/29 eligible
+     with the 11 not-trackable accounted.
+     (6) NEXT: tonight grade slip 57
+     two-source (fresh 206 -> 246) via
+     the validated chain — and append
+     its GRADE section + flip its
+     tracker in the same act, so item
+     227's defect class cannot recur;
+     then the self-check freeze-
+     semantics fix (item 223's shape).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
