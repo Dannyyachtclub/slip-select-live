@@ -22730,6 +22730,172 @@ Kind of act (section 5
      owed act; no court/mutation
      loop resumes on a failed
      self-check.
+224. **LOOK-17 "SEE IT MOVE" —
+     STRATEGY CHARTS + THE
+     RARE-BETTOR FLAG (2026-12-10,
+     owner-ordered on a live voice
+     call).** The owner's words,
+     which are also his plain-words
+     approval to publish this build:
+     "Yeah, and graphs and like
+     different kind of like visuals
+     that you can come up and think
+     of." His asks: charts/graphs
+     that demonstrate the
+     strategies; click into ANY
+     strategy — including the rare,
+     picky ones with as few as ~10
+     bets that look profitable — and
+     see what it is betting on
+     today's slip; and a clear
+     indicator when a strategy that
+     rarely bets finally has a bet
+     today. BASE RULE HONOURED: the
+     working tree carried the
+     UNPUBLISHED LOOK-16 layout; it
+     was copied aside untouched to
+     goals/torn-bet-selector/
+     hidden_files/
+     look16_unpublished_index_
+     backup.html and index.html was
+     restored to HEAD (the live
+     LOOK-15 professional look)
+     before building. LOOK-16 stays
+     parked for its own separate
+     owner decision; nothing from
+     it is in this build. BUILT (all
+     page-side in index.html; NO
+     exporter change was needed and
+     NO ledger/proving/registry/
+     grading file was touched):
+     (1) STRATEGY-PAGE CHARTS —
+     under the summary on every
+     strategy's own page, a "How
+     the money moved" block computed
+     on the page from the strategy's
+     own graded receipts: a money
+     line (pure inline SVG) of the
+     $100 wallet after each slip it
+     played, a per-slip bars strip
+     (one bar per slip, green made
+     money / red lost, the slip's
+     own dollar result under each
+     bar), a wins-against-losses
+     split bar, and a by-sport split
+     (basketball/soccer/hockey bars
+     with counts and money). A
+     receipt with no recorded profit
+     stops the money charts, and a
+     strategy with fewer than two
+     slips played shows the plain
+     line "Not enough games yet for
+     a chart" — nothing is estimated
+     or filled in. (2) THE
+     RARE-BETTOR FLAG — a strategy
+     counts as RARE while its
+     lifetime priced fresh bets are
+     under 60 (the site's standing
+     small-sample band). When a rare
+     strategy has at least one pick
+     on the newest locked, ungraded
+     slip (the feed's strategy_
+     history.next_slip, built by the
+     exporter from the lock-time
+     pass's full all_picks list), it
+     carries a gold badge "RARE —
+     BETTING TODAY · N picks" (the
+     wording names the slip instead
+     when the slip is not dated
+     today) on its leaderboard rows
+     (leader rows, category boards,
+     wallet cards) and on its own
+     page; bust kings are excluded
+     (rule 21 — their picks feed
+     nothing). Home gains a "Quiet
+     strategies betting today"
+     strip near the top listing
+     every rare bettor in action,
+     its today's-picks count and its
+     record line, each name opening
+     its page; the strip renders
+     nothing when no rare bettor is
+     in action, and the Dec-5
+     specialist spotlight is
+     untouched. (3) BETTING TODAY,
+     UNMISTAKABLE — on a strategy's
+     page, when the newest slip is
+     dated today and the strategy
+     has picks, the section heading
+     reads "Betting today"; when it
+     has none, the page now says so
+     at the top in plain words: "No
+     bets today — this strategy is
+     sitting this slip out." (the
+     slip wording when the slip is
+     not dated today), instead of
+     silently leading with the last
+     graded slip. VERIFICATION: new
+     harness validation/site_
+     harness/look17_harness.js runs
+     24/24 PASS against both the
+     local build and the live
+     published HTML — the Vanguard
+     money line ends at $263.84
+     (board pnl_m 819.26), 8 bars
+     for its 8 slips, every bar and
+     split reconciled exactly
+     against proving_board.json
+     receipts; on the real feed
+     (no ungraded slip) ZERO badges
+     appear anywhere; on a fixture
+     feed carrying slip 56 as the
+     ungraded slip, the flag set is
+     exactly the 26 rare bettors
+     with picks on slip 56 (29 raw
+     minus the 3 bust sitting
+     variants — quantum-sitting,
+     selector-g456-r4,
+     vanguard-sitting), among them
+     existence-1 and leftovers
+     (2 priced each), boredom-1 (8),
+     select-gap20 and ensemble-7030
+     (11 each) and totals-gap (25);
+     with the fixture dated today,
+     the badge reads "RARE —
+     BETTING TODAY" and the exact
+     sitting-out sentence renders.
+     LOOK-14 harness: 26/26 against
+     the next-slip fixture feed;
+     24/26 against the live feed —
+     identical to the pre-build
+     baseline (B9/B10 fail only
+     because no ungraded slip
+     exists in the feed yet; they
+     are feed-state, not page
+     defects). LOOK-13.1 harness
+     unchanged at its known 26/15
+     stale-fixture baseline. No
+     sideways scroll (no element
+     over 390px). PUBLISH: slip-live
+     commit 053f214 (index.html
+     only), pushed f323044..053f214
+     over the standing SSH-443
+     route with no security hold;
+     the live raw index.html is
+     byte-identical to the commit
+     (cmp-verified) and passes the
+     LOOK-17 harness 24/24. The
+     live feed at publish time was
+     still the 07:57 Calgary publish
+     (follow-along slip 56, graded),
+     so the badges and the strip
+     light up on their own the
+     moment slip 57's lock publishes
+     — the visuals are data-driven
+     off follow_along/proving data
+     and hardcode no slip number.
+     Build stamps read LOOK-17 ·
+     See It Move · Dec 10.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
