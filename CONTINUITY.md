@@ -1,4 +1,28 @@
 Last updated: 2026-12-09 (improvement loop —
+ITEM 221: THREE MORE SLIP-56 FINALS
+BANKED INTO GRADING PREP (4 OF 12) —
+S56-02'S REAL FINAL FROM TWO WEB
+SOURCES (RAYO 0-5 ATHLETIC; THE FALSE
+TRAIL FINAL NEVER USED), S56-03
+(WEBER STATE 76-75, DOG WON) AND
+S56-04 (DENVER 64-77, FAV WON)
+TRAIL-RECORDED; THE 18:23Z GHOST
+TIMEOUT WATCH CLEARS (GHOST OK EVERY
+CYCLE SINCE, CENSUS 7 PASSES x 40
+FIXTURES); SIXTH BOOT 20:02:50Z WITH
+ALL ARMS OK AT 00:29:43Z AND NO
+NAMED INPUT LOSS; IN PLAY: S56-05/06
+IN THE SECOND HALF, S56-07 AT
+HALF-TIME ON THE TRAIL'S READ,
+HOCKEY UNDER WAY FROM THE NHL
+ROUTE): plain summary: half the
+trail slate is on file for tonight's
+grading, the blind game is
+graded-ready from the web as ruled,
+and the capture chain is healthy
+in-play. Full record: section 8
+item 221.
+Prior stamp: 2026-12-09 (improvement loop —
 ITEM 220: ITEM 218'S HALFTIME WATCH
 GRADED PASS ON S56-01 (HALFTIME ARM
 FILED HT 26-25 AT 16:59:10Z, EXACTLY
@@ -22341,6 +22365,113 @@ Kind of act (section 5
      forward evidence. Site:
      status.json self-check ok on the
      item-219 read; nothing about the
+     settled record moved.
+221. **IMPROVEMENT LOOP — THREE MORE
+     SLIP-56 FINALS BANKED INTO GRADING
+     PREP (4 OF 12), INCLUDING S56-02'S
+     REAL FINAL FROM TWO WEB SOURCES —
+     RAYO 0-5 ATHLETIC, THE FALSE TRAIL
+     FINAL NEVER USED; THE GHOST
+     TIMEOUT WATCH CLEARS (GHOST OK ON
+     EVERY CYCLE SINCE); A SIXTH BOOT
+     (20:02:50Z) STANDS WITH ALL ARMS
+     OK AND NO NAMED INPUT LOSS
+     (2026-12-09, improvement loop).
+     Plain summary: half the trail
+     slate is now on file for tonight's
+     grading, the one game the trail
+     cannot see is graded-ready from
+     the web exactly as item 219
+     ruled, and the capture chain is
+     healthy in-play with three
+     basketball games and the hockey
+     slate still running. Detail:
+     (1) S56-02 BANKED TWO-SOURCE WEB:
+     Rayo Vallecano 0 — Athletic Club
+     5 (resumed from 24', 0-0; goals
+     37', 45+2', 64', 73', 90+2'),
+     read 2026-12-10T00:35Z from the
+     Flashscore match report and the
+     Global Sports Archive match page,
+     with elbotola also 0-5 FT; the
+     trail's 'final / Suspended 0-0'
+     row was NOT used (item 219's
+     ruling honoured). FotMob's cached
+     0-0 FT is the stale suspended
+     state, outvoted and named. The
+     ledger's draw @ 3.25 loses on
+     prep; the away favourite won.
+     The done sidecar's count of this
+     game as a trail final remains a
+     record defect of the sidecar, not
+     of the grade. (2) TWO TRAIL
+     FINALS BANKED: S56-03 Weber State
+     76-75 Washington State (trail
+     final row 21:04:28Z; home dog
+     @ 3.6 — the ledger side — WINS on
+     prep) and S56-04 Denver 64-77 Sam
+     Houston (trail final row
+     22:56:56Z; away favourite won,
+     the ledger's Denver dog loses on
+     prep). Both trail-recorded,
+     second source owed at grading.
+     Prep now 4 of 12 in
+     slip56_results_prep.json.
+     (3) GHOST WATCH CLEARED: item
+     220's 18:23Z timeout did not
+     recur — the backstop log shows
+     ghost ok on every cycle since,
+     census at 00:29Z reading 7 passes
+     x 40 fixtures; S56-03's closing
+     window fell inside the healthy
+     cycles before its 19:00Z tip and
+     its final is trail-banked above.
+     No ghost defect is escalated.
+     (4) SIXTH BOOT, ARMS OK: boot
+     20:02:50Z; backstop 00:29:43Z
+     reads all three arms ok,
+     proc_alive, restarts_this_cycle
+     0, done_check trail_done 4 of 9
+     with the 2 not-trackable games
+     accounted; the trail holds 2,268
+     rows over exactly the 7
+     trail-visible games and is
+     writing at audit (last cycle
+     00:32:07Z). No grading input is
+     named lost from this boot.
+     (5) IN PLAY AT AUDIT (00:32Z):
+     S56-05 Pittsburgh 33-63 West
+     Virginia (2H 11:30 — the ledger
+     favourite, away, well ahead),
+     S56-06 Wofford 52-59 Georgia
+     Southern (2H 8:20 — ledger
+     favourite home trails), S56-07
+     Rutgers 38-40 Michigan at
+     half-time (the trail carries the
+     HT read; the halftime arm holds
+     3 filed rows and reports no ESPN
+     match for S56-05/06/07, so the
+     trail is their HT cover, the
+     item-218 pattern); hockey S56-08
+     tipped 00:00Z, S56-09 00:30Z,
+     S56-12 02:30Z, all from the NHL
+     route at grading; S56-10/S56-11
+     not trackable (in-window arm
+     confirms NOT_CAPTURED, no ESPN
+     path for Liga BetPlay) and grade
+     from two web sources. (6) PROVING
+     BOARD FIRST (§1b): ledger 802
+     data rows, sha da22d3f5..., zero
+     S56 rows — no new graded games
+     beyond the board's 194 fresh, no
+     harness re-run owed, no kill or
+     challenger milestone. Tonight's
+     grading (194 -> 206) remains the
+     next forward evidence. Site:
+     status.json generated 17:57
+     Calgary, self-check ok:true with
+     published_board refreshed at
+     publish time; nothing about the
      settled record moved.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
