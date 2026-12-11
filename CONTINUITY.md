@@ -1,4 +1,31 @@
 Last updated: 2026-12-11 (improvement loop —
+ITEM 235: THE SELF-CHECK ledger_totals
+STALE VERDICT IS FIXED AT ITS ROOT —
+IT WAS THE WAVE 7 ITEM 2 SHAPE ON A
+SECOND ITEM: THE NIGHTLY CHECKER
+COMPARES THE LEDGER COUNTS AGAINST
+THE PREVIOUS PUBLISH'S SPORTS, SO
+SLIP 57'S GRADING NIGHT (LEDGER 854
+AT 00:36, CHECKER 00:38, OLD PUBLISH
+STILL ON 206) FAILED IT HONESTLY AND
+EVERY LATER PUBLISH SHIPPED MATCHING
+SPORTS BESIDE THE STALE FAIL; THE
+EXPORTER NOW RE-DERIVES ledger_totals
+AT PUBLISH TIME AGAINST THE STATUS IT
+SHIPS (BENCH 14/14 TWICE, COMMIT
+d11397d); LIVE PROOF OWED ON THE
+BRIDGE'S NEXT PUBLISH — THE PAGE'S
+SELF-CHECK SHOULD READ ok TRUE WITH
+ledger_totals TRUE AND ITS OWN
+REFRESH STAMP): plain summary: the
+paused banner's last false item was
+an old verdict riding true numbers,
+not a wrong count — the publish now
+re-checks the totals it ships, the
+same way it already re-checked the
+board. Full record: section 8
+item 235.
+Prior stamp: 2026-12-11 (improvement loop —
 ITEM 234: SLIP 57 GRADED, FRESH 206 ->
 246 — ALL 40 GAMES TWO-SOURCE, LEDGER
 814 -> 854, BOARD 00:36 CALGARY; NO
@@ -23912,6 +23939,91 @@ Kind of act (section 5
      ledger_totals fix, then slip 58
      intake when the day's board
      posts.
+235. **SELF-CHECK ledger_totals
+     STALE VERDICT FIXED — THE WAVE 7
+     ITEM 2 SHAPE ON A SECOND ITEM
+     (2026-12-11, improvement loop).**
+     Diagnosis (proven, not inferred):
+     a fresh self_check.check_all()
+     against the CURRENT publish
+     (status 05:56 Calgary, 246 board)
+     passes ALL SIX items — ledger_
+     totals ok True, published_sports_
+     match True, sports identical to
+     the on-disk nightly detail
+     (basketball 476/469, soccer
+     251/251, hockey 64/62, tennis
+     30/30, badminton 19/14, handball
+     14/14; ledger 854 = 608 baseline
+     + 246 fresh) — while the nightly
+     file (checked 00:38, minutes after
+     slip 57's grading appended the
+     ledger at 00:36) carries ledger_
+     totals False. Root: self_check.py
+     §4 compares the raw ledger counts
+     against the status.json ON DISK,
+     i.e. the PREVIOUS publish, which
+     at 00:38 still carried the 206
+     board's sports — the same stale-
+     verdict shape item 214 fixed for
+     published_board, on the one item
+     that fix did not cover. The
+     exporter shipped the new, ledger-
+     matching sports beside the stale
+     FAIL, so the live page's self-
+     check read ok False indefinitely
+     (checked_at frozen at 00:38).
+     FIX (exporter only, commit
+     d11397d): parse_self_check now
+     also re-derives ledger_totals at
+     publish time against the status
+     being shipped — raw ledger
+     re-counted in the moment (the
+     checker's own priced rule), row
+     total == baseline + fresh, the
+     shipped board's fresh count ==
+     the ledger's fresh count, and the
+     shipped sports section == the
+     ledger counts; the refresh
+     carries ledger_totals_refreshed_at,
+     the nightly checked_at and all
+     other items stay exactly as
+     written, ok is recomputed as
+     (all items) AND liar_test_ok, and
+     shipping no board or no sports
+     reads False — never a stale pass.
+     BENCH 14/14 TWICE (hidden_files/
+     item235_ledger_totals_refresh_
+     bench_2026-12-11.py): a real
+     exporter run ships all six items
+     True with ok True and the refresh
+     stamp at/after generated_at, the
+     nightly file untouched (still
+     carrying its stale FAIL, check
+     A6), tampered sports and tampered
+     fresh count both read False, and
+     missing board/sports both read
+     False. No ledger, board, registry
+     or nightly-checker change; no
+     publish by this run. LIVE PROOF
+     OWED on the bridge's next publish:
+     status self_check ok True with
+     ledger_totals True and a
+     ledger_totals_refreshed_at at/
+     after its generated_at. Proving
+     board first this run: no new
+     graded games beyond the 246 board
+     (ledger 854, zero S58 rows), no
+     harness re-run due, no kill /
+     challenger — INVERSE-VANGUARD's
+     basketball slice still stands at
+     98 priced, two short of its
+     challenger line, riding on slip
+     58's intake. Next queue head:
+     slip 58 intake when the day's
+     board posts; live-proof grading
+     of this fix rides the bridge's
+     next publish.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
