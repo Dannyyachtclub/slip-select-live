@@ -1,4 +1,34 @@
-Last updated: 2026-12-11 (existence-lane programme — ITEMS 244–257: THE TWO BIG VERDICTS PRE-REGISTERED (300 = HOUSEKEEPING REVIEW ONLY; 1,000 = THE FORECASTING VERDICT, FAILURE DEFINED IN ADVANCE, ITEM 244); THE PRE-REGISTRATION LAW (§5 RULE 24, ITEM 245); THE RENT RULE (§5 RULE 25, ITEM 246); CHOSEN-BETS SLOT SELECTION CHANGES FROM SLIP 59 (§5 RULE 22 AMENDED, ITEM 247); THE §4 STANCE FILED — NOISE UNTIL IT BEATS THE BAR AND BOTH HALVES, CORPSE-HUNTING THE DECLARED BUSINESS (ITEM 248); SPLIT-HALF JOINS THE GRADUATION CHECKLIST (§5 RULE 16 AMENDED, ITEM 249); MARKET WEATHER ARMED AS A SHADOW GATE (ITEM 250); PRICE-EVIDENCE AND MECHANISM DESIGNS QUEUED (ITEMS 251–253); CORPSE-HUNTING SOURCES NAMED — OLBG, COVERS (ITEM 254); FOUR NEW TESTERS REGISTERED, REGISTRY 104 → 108 (ITEM 255); EIGHT POST-MORTEMS FILED WITH THE AUTOPSY RULE (ITEM 256); THE PROSECUTION OF THE LEADER SURVIVED ON EVERY CUT, SPLIT-HALF / PORTFOLIO / ANTI-CHAMPION / CORPSE / DISAGREEMENT / SHADOW-LEDGER / FEED-HEALTH PUBLISHED — AND THE NEWS FEED NAMED SILENT BY ITS OWN STAMP (ITEM 257)): plain summary: the desk has written down, before the games, exactly what would prove it wrong and what it will do then; the leader survived its first prosecution whole; and the machine now labels its own silent feed on the day it happens. Full record: section 8 items 244-257.
+Last updated: 2026-12-11 (improvement loop —
+ITEM 258: THE NEWS FETCHER'S WRAPPED-REASON
+REFUSAL FIXED AT ITS ROOT — TODAY'S 01:30 PM
+ET EDITION WRAPS LONG REASONS AS A HEAD
+FRAGMENT BEFORE ITS PLAYER ROW AND A TAIL
+AFTER IT, AND ITEM 240'S PARSER REFUSED IT
+LIVE, WHICH IS WHY SLIP 58 FROZE ITS NBA GAME
+WITH THE STALE 403 REASON AND NO NEWS_REPORT
+ARTEFACT HAD BEEN PRODUCED SINCE DEC 5;
+FRAGMENTS NOW ACCEPTED ONLY IN THAT EXACT
+STRUCTURAL POSITION, EVERY OTHER LINE STILL
+REFUSES (BENCH: FAILING EDITION 12 ROWS WITH
+WRAPPED REASONS REASSEMBLED EXACTLY, 11:15 AM
+REGRESSION IDENTICAL TO ITEM 240'S RECEIPT,
+3/3 TAMPER CONTROLS REFUSE); THE FETCHER'S
+LIVE RUN SAVED news_report_2026-12-11_0130ET
+INTO THE SCANNED SERIES AND S58-17'S TRUE
+BLOCK IS RECORDED WITH 6 EVENTS PRE-TIP (NOT
+MERGED INTO THE FROZEN SLIP); FEED HEALTH
+NEWS GOES SILENT/150.9H -> FRESH/0.0H, SILENT
+LIST EMPTY; QUEUED NEXT: auto_slip.py STILL
+STAMPS THE REFUTED 403 REASON AT DRAFT):
+plain summary: the news feed is alive again
+on its own stamps — the route built this
+morning broke on the next edition's wrapped
+layout, the parser reads it now without
+guessing, and the silent flag cleared because
+the feed produced its artefact. Full record:
+section 8 item 258.
+
+Prior stamp: 2026-12-11 (existence-lane programme — ITEMS 244–257: THE TWO BIG VERDICTS PRE-REGISTERED (300 = HOUSEKEEPING REVIEW ONLY; 1,000 = THE FORECASTING VERDICT, FAILURE DEFINED IN ADVANCE, ITEM 244); THE PRE-REGISTRATION LAW (§5 RULE 24, ITEM 245); THE RENT RULE (§5 RULE 25, ITEM 246); CHOSEN-BETS SLOT SELECTION CHANGES FROM SLIP 59 (§5 RULE 22 AMENDED, ITEM 247); THE §4 STANCE FILED — NOISE UNTIL IT BEATS THE BAR AND BOTH HALVES, CORPSE-HUNTING THE DECLARED BUSINESS (ITEM 248); SPLIT-HALF JOINS THE GRADUATION CHECKLIST (§5 RULE 16 AMENDED, ITEM 249); MARKET WEATHER ARMED AS A SHADOW GATE (ITEM 250); PRICE-EVIDENCE AND MECHANISM DESIGNS QUEUED (ITEMS 251–253); CORPSE-HUNTING SOURCES NAMED — OLBG, COVERS (ITEM 254); FOUR NEW TESTERS REGISTERED, REGISTRY 104 → 108 (ITEM 255); EIGHT POST-MORTEMS FILED WITH THE AUTOPSY RULE (ITEM 256); THE PROSECUTION OF THE LEADER SURVIVED ON EVERY CUT, SPLIT-HALF / PORTFOLIO / ANTI-CHAMPION / CORPSE / DISAGREEMENT / SHADOW-LEDGER / FEED-HEALTH PUBLISHED — AND THE NEWS FEED NAMED SILENT BY ITS OWN STAMP (ITEM 257)): plain summary: the desk has written down, before the games, exactly what would prove it wrong and what it will do then; the leader survived its first prosecution whole; and the machine now labels its own silent feed on the day it happens. Full record: section 8 items 244-257.
 
 Prior stamp: 2026-12-11 (slip-58
 lock run — ITEM 238: SLIP 58
@@ -26005,6 +26035,66 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      check on the new feed passes 16/16 with the full jargon blocklist
      absent and no new block wider than the phone screen. The bridge
      publishes this feed on its next gated run.
+
+258. **IMPROVEMENT LOOP — THE NEWS FETCHER'S WRAPPED-REASON
+     REFUSAL IS FIXED AT ITS ROOT AND THE FEED-HEALTH NEWS
+     STAMP IS RECONCILED (2026-12-11).** Item 257 named the
+     follow-up: the stamp scans the news_report_* series, the
+     series had not advanced since Dec 5, and News reports read
+     SILENT. This run found the deeper root live: item 240's
+     fetcher REFUSED today's current edition (01:30 PM ET) —
+     that edition wraps long reasons in pdftotext -layout as a
+     head fragment BEFORE its player row and a tail fragment
+     AFTER it, the player row carrying no inline reason, and
+     the parser's fail-loud rule refused the head fragment
+     ('Injury/Illness - Left Quadriceps'). Slip 58's lock had
+     therefore frozen its one NBA game (S58-17) with the
+     pre-item-240 stale 403 reason. MECHANISM, WRITTEN BEFORE
+     TESTING: a tail fragment never starts a reason; a head
+     fragment (a line starting 'Injury/Illness') is consumed
+     only by the next player row, which must carry no inline
+     reason of its own; the immediately following fragment
+     line appends to that row's reason; a head stranded by a
+     matchup/team block or by EOF refuses, and every other
+     unrecognised line refuses exactly as before. LANDED in
+     news_capture_official.py's parse_rows only. BENCH: the
+     failing 01:30 PM edition parses — 12 rows, wrapped
+     reasons reassembled exactly (Bassey '…Left Quadriceps
+     Soreness', Butler III '…Right ACL Repair / Surgery',
+     Green '…Right Neck Stiffness / Soreness', Melton '…Right
+     Low Back Tightness', Moody '…Left Patellar Tendon Repair
+     / Surgery'); the 11:15 AM regression edition parses to
+     item 240's exact bench receipt (6 rows, 16 not-yet-
+     submitted); three tamper controls (garbage line, orphan
+     tail, unconsumed head) all still refuse. LIVE RUN: the
+     fetcher ran against slip 58 read-only at 18:35Z and
+     saved today's artefact into the scanned series —
+     data_core/news_report_2026-12-11_0130ET.json (as_of
+     18:30Z, 12 rows parsed); S58-17's true block is RECORDED
+     with 6 events (Harper and Wembanyama DOUBTFUL; Harris,
+     Johnson, Kornet, Quaintance OUT), captured pre-tip
+     (01:00Z) and filed at hidden_files/item258_news58_
+     out.json — NOT merged into the frozen slip, whose
+     NOT_CAPTURED block stands as its lock record. FEED
+     HEALTH: before — News reports silent, age 150.9h (the
+     11:56 Calgary publish); after — a live parse_feed_health
+     reads age 0.0h, silent FALSE, silent list EMPTY. No
+     exporter change: the reconciliation is the fetcher
+     producing its artefact into the series the stamp scans,
+     as item 257 named; page proof is owed on the bridge's
+     next publish (the items 215/235 standard). QUEUED NEXT,
+     NAMED NOT LANDED: auto_slip.py's draft NBA block and
+     freeze summary still stamp the refuted 2026-12-02 403
+     reason verbatim — from slip 59 the draft builder must
+     carry the fetcher's actual outcome so a lock never
+     freezes the stale reason again. Bench record:
+     hidden_files/item258_news_fetcher_wrap_bench_
+     2026-12-11.json. Plain summary: the news feed is alive
+     again on its own stamps — the route item 240 built
+     broke on the very next edition's wrapped layout, the
+     parser now reads that layout without guessing, and the
+     feed-health stamp's silent flag cleared because the
+     feed actually produced its artefact.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
