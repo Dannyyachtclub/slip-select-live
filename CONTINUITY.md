@@ -1,4 +1,21 @@
-Last updated: 2026-12-10 (improvement loop —
+Last updated: 2026-12-10 (owner programme —
+ITEM 229: THE OWNER LIFTS THE TESTER
+MORATORIUM EARLY — §5 RULE 20 AMENDED,
+REGISTRATIONS OPEN AGAIN FROM
+2026-12-11 (CALGARY); THE SAME CALL
+ORDERS THE DESK-PROCESS UPGRADES
+(SCALED LUCK BAR, MECHANISM-FIRST
+REGISTRATION RULE §5 RULE 23, TEAM /
+OVERLAP FEED) AND A FULL WEBSITE
+REBUILD TO REFLECT THEM — ITEMS
+230+ CARRY THE LANDINGS): plain
+summary: the freeze was a budget
+rule, not a quality verdict; the
+owner ended it a week early and
+registrations resume under the new
+mechanism-first discipline. Full
+record: section 8 item 229.
+Prior stamp: 2026-12-10 (improvement loop —
 ITEM 228: THE SLIP-57 CLV + INWINDOW
 ARMS' EVERY-CYCLE RESTART CHURN IS
 FIXED AT ITS ROOT AND LIVE-PROVED —
@@ -6015,6 +6032,20 @@ entry, never a quiet edit.
     moratorium binds registrations, not judging: burials,
     graduations and verdicts proceed on the existing
     registry exactly as chartered.
+    AMENDMENT — OWNER LIFTED EARLY (2026-12-10, voice
+    call in the SLIP SELECT chat): the owner ordered
+    the moratorium lifted ahead of its 2026-12-17 end
+    date ("Why are we frozen till the 17th? Unfreeze
+    that. Do it now."). Registrations are OPEN again
+    from 2026-12-11 (Calgary). The original text above
+    stands as history: the freeze was a budget rule —
+    build effort went to volume (more graded games),
+    the Round 24 adversary work, and grading itself,
+    not to idea churn. Lifting it does not change the
+    judging laws: every registration still needs a
+    frozen spec, and from item 229 onward every new
+    registration must also carry a written mechanism
+    statement (§5 rule 23, the mechanism-first rule).
 21. **The king-bust rule (user-approved 2026-12-04).**
     Each king carries a $100 paper wallet on new games
     ($5 a bet, the proving board's wallet). When a
@@ -23491,6 +23522,52 @@ Kind of act (section 5
      one — future lock runs must copy
      the slip-56/57-repaired scripts,
      never the first slip-57 shape.
+229. **OWNER LIFTS THE TESTER
+     MORATORIUM EARLY + THE DESK-PROCESS
+     PROGRAMME (2026-12-10, owner voice
+     call in this chat).** (1) THE LIFT:
+     the owner asked why registrations
+     were frozen until 2026-12-17 and
+     ordered: "Why are we frozen till
+     the 17th? Unfreeze that. Do it
+     now." §5 rule 20 is amended in
+     place (original text kept as
+     history): registrations are OPEN
+     again from 2026-12-11 (Calgary).
+     The freeze's original reason, for
+     the record: it was a build-budget
+     rule from round 23 (2026-12-03) —
+     effort went to volume (more graded
+     games), the Round 24 adversary
+     work, and grading itself, NOT to
+     idea churn; the registry stood at
+     98 candidates throughout. Judging
+     laws are unchanged by the lift:
+     frozen specs, fresh-games-only
+     proof, the kill rule, and the
+     60-tester active cap all stand.
+     (2) THE PROGRAMME the same call
+     ordered: learn how a systematic
+     (quant) desk finds and judges
+     strategies and apply that process
+     here, then "give the whole entire
+     website a better a whole entire
+     rebuild… to reflect all these
+     different new changes after you
+     make those upgrades within the
+     system." The upgrades land as
+     items 230-232 (measurement and
+     judging only — no frozen spec
+     changed, no ledger or grading
+     file touched): the scaled luck
+     bar, the mechanism-first
+     registration rule (§5 rule 23),
+     and the team/overlap feed; the
+     website rebuild follows as its
+     own item. No candidate is
+     registered by this programme —
+     the first mechanism-first batch
+     is a separate later act.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
