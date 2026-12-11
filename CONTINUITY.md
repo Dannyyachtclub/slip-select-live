@@ -1,4 +1,35 @@
-Last updated: 2026-12-11 (daily overseer —
+Last updated: 2026-12-11 (slip-58
+lock run — ITEM 238: SLIP 58
+LOCKED, 18 GAMES (BASKETBALL 7,
+SOCCER 7, HOCKEY 4), LOCKED
+16:20:35Z BEFORE THE 17:00Z FIRST
+TIP; FREEZE VERDICT PASS (TOTALS
+7/7 COMPLETE); GRAND PICK DENVER
+PIONEERS @ 2.06; CHOSEN THREE ALL
+CLEAR THE 1.20 FLOOR (THE FLOOR
+DROPPED THE ONE BELOW-FLOOR
+CONFIDENCE FIRE AT CONSTRUCTION);
+PRE-LOCK ARM BENCH 21/21 PASS;
+LOCK-TIME PICKS PASS RAN (FOLLOW-
+ALONG + PROVEN LEADER CARRY SLIP
+58); ARMS LIVE, BACKSTOP FIRST
+CYCLE ALL-OK; ITEM 237 PRE-
+REGISTERS THE BASKETBALL
+CHALLENGER READ (SLICE AT 98
+PRICED), RECORDS THE 60-GAME
+SECOND-SLIP RULE (TODAY: 26
+PRICEABLE — NOT TRIGGERED) AND
+NAMES THE news_flag GAP): plain
+summary: today's slip exists, is
+locked and is being captured — 18
+fresh games ride on it tonight,
+taking the proof count to 264 at
+grading, and the leader's
+basketball challenger verdict is
+written down before the first tip.
+Full record: section 8 items
+237-238.
+Prior stamp: 2026-12-11 (daily overseer —
 ITEM 236: GATES RE-AUDITED LIVE, ALL
 THREE PASS CLEAN ON SLIP 57 (LOCK PASS,
 TOTALS PASS 10/10, GRADING-LATENCY
@@ -24131,6 +24162,280 @@ Kind of act (section 5
      item 229); proof count 246, 54
      short of the 300-game park line.
 
+237. **     SLIP-58 PRE-REGISTRATION —
+     INVERSE-VANGUARD'S BASKETBALL
+     CHALLENGER READ, THE 60-GAME
+     SECOND-SLIP VOLUME RULE
+     RECORDED, AND THE news_flag
+     NAMED GAP (2026-12-11,
+     slip-58 lock run, filed
+     BEFORE slip 58's first tip).
+     Plain summary: tonight's
+     grading carries three
+     verdicts written down in
+     advance — the leader's
+     basketball slice can cross
+     its challenger line on this
+     slip, today's slate does not
+     trigger a second slip under
+     the new volume rule, and one
+     new tester honestly cannot
+     fire tonight because the news
+     field was never captured.
+     Detail: (1) THE CHALLENGER
+     READ (item-167 rule):
+     INVERSE-VANGUARD's basketball
+     slice stands at 98 priced
+     (47-51, +456.46m, +18.63%) on
+     the 246 board — two short of
+     the 100-priced line. Slip 58
+     carries 7 basketball games
+     (NBA 1 + NCAAM 6). PRE-
+     REGISTERED VERDICT: at
+     tonight's grading, if the
+     slice stands at 100 or more
+     priced in basketball AND its
+     basketball return is the top
+     basketball return on the
+     board and above zero,
+     INVERSE-VANGUARD is named
+     BASKETBALL CHALLENGER on the
+     graded board; if either leg
+     fails, no challenger is named
+     and the slice's new count and
+     return are recorded as they
+     stand. No other verdict is
+     reachable tonight and none
+     may be written after the
+     fact. (2) THE VOLUME RULE
+     (owner programme, recorded
+     today as standing): a day
+     with 60 or more priceable
+     games triggers a SECOND slip
+     the same day. Today's count:
+     26 priceable games in the Dec
+     11 Calgary window (NBA 1, NHL
+     4, NCAAM 14, soccer 7) — the
+     rule does NOT trigger; slip
+     58 holds 18 games after the
+     pre-stated caps. (3) THE
+     news_flag NAMED GAP: six
+     rule-23 testers were
+     registered today (registry
+     now 104 candidates; six
+     displaced — fade-regime,
+     unanim-follow, hotking-50,
+     confluence-2, fade-all,
+     totals-extreme-fade — killed,
+     records frozen at the 246
+     board). The late-move-no-
+     news-fade spec fires only on
+     a recorded news_flag of '0';
+     slip 58's news capture at
+     lock is NOT_CAPTURED on all
+     18 games (the NBA host 403s;
+     no dated feed is wired for
+     the other sports) and no soft
+     sidecar exists, so the intake
+     rows carry news_flag blank on
+     all 18 and that tester
+     honestly fires nothing on
+     slip 58 — the field is never
+     invented or back-filled.
+     intake_slip58.py merges
+     reason_first_scorers per the
+     registration checklist and
+     was re-validated after the
+     merge (PASS, all six new
+     testers executing).
+238. **     SLIP 58 LOCKED — 18 GAMES ON
+     A THIN FRIDAY SLATE; FREEZE
+     VERDICT PASS; THE 1.20 FLOOR
+     DROPS ONE CONFIDENCE FIRE AT
+     CONSTRUCTION AND THE LOCK
+     GUARD DROPS NONE; THE PRE-
+     LOCK ARM BENCH PASSES 21/21
+     (2026-12-11, slip-58 lock
+     run). Plain summary: slip 58
+     was built, validated and
+     locked at
+     2026-12-11T16:20:35Z, forty
+     minutes before the first tip,
+     with the totals freeze PASS,
+     the lock-time picks pass run
+     the same hour, the capture
+     arms benched BEFORE lock (the
+     item-228 lesson as a named
+     step), all three arms live
+     and the backstop's first
+     cycle all-ok. Detail: (1)
+     INTAKE: auto_slip captured
+     the Dec 11 (Calgary) slate at
+     16:18:16Z — pools NBA 1, NHL
+     4, NCAAM 14, soccer 7 (26
+     priceable in total); 18
+     selected under the pre-stated
+     caps (NBA all, NHL all, NCAAM
+     6, soccer all 7); 11 fixtures
+     dropped BY NAME in research_s
+     lip58_draft/slip58_capture_dr
+     opped.json (8 priced NCAAM
+     games beyond the cap of 6; 3
+     NCAAM fixtures with
+     incomplete DraftKings
+     moneyline sets — never priced
+     by hand). Final slate:
+     basketball 7 (NBA 1 + NCAAM
+     6), soccer 7 (Super Lig 1,
+     Bundesliga 1, Serie A 1,
+     Ligue 1 1, Belgian Pro League
+     1, La Liga 1, Primeira Liga
+     1), hockey 4 (NHL — included
+     as normal, item 131).
+     Selector G547 replication
+     verified on the 608 baseline
+     at build (411-197 exact). Elo
+     legs: 11 walked, 7 fallback.
+     Concentration named before
+     lock: the sitting Selector
+     king's card-pick family
+     covers 11 of 18 games (61.1%)
+     — stamped on slip58.json. (2)
+     VALIDATION + LOCK:
+     intake_slip58 (adapted from
+     the validated slip-57 path)
+     ran against a scratch
+     placement of the identical
+     partitions BEFORE anything
+     was written — PASS, 18 rows,
+     picks reproduce (blank
+     model_p mode); re-validated
+     again after the rule-23
+     reason_first_scorers merge
+     (item 237), PASS again. The
+     lock ran through the item-168
+     template in exact order:
+     partitions written ->
+     totals_freeze_at_lock wrapper
+     exit 0 -> freeze verdict PASS
+     on record (slip58_totals_free
+     ze_verdict.json; totals
+     sidecar 7/7 soccer COMPLETE)
+     -> LOCKED declared
+     (slip58_LOCKED.json) -> lock-
+     time picks pass RAN:
+     follow_along carries slip 58
+     (98 strategies read, 37 with
+     fires) and proven_leader
+     carries slip 58 (leader
+     INVERSE-VANGUARD, 18 picks) —
+     the item-190 defect did not
+     recur. The template's chosen-
+     price-floor guard checked the
+     final layer: 1 layer, 0
+     drops. slip_state registered
+     (49 total slips, 1 locked).
+     (3) CHOSEN BETS: no graduate
+     stands on the 246 board (the
+     graduates list is empty), so
+     the graduates-first check ran
+     and the desk's own three
+     stand: S58-02 Denver Pioneers
+     @ 2.06 (grand_pick — also the
+     GRAND PICK), S58-01 Amed SFK
+     @ 2.8 (named_gap), S58-09 New
+     York Rangers @ 2.02
+     (named_gap). No slot empty,
+     no shortfall. THE FLOOR AT
+     CONSTRUCTION: the desk's one
+     confidence fire, NC State
+     Wolfpack @ 1.0189 (S58-13),
+     was dropped by the 1.20 floor
+     at build and its slot
+     refilled from the reserve
+     (the New York Rangers) — the
+     floor's record is on the bet
+     layer. Draw desk: its S58-08
+     fire was suppressed at build
+     (2 living-king votes, needs
+     4; rule 21), stamped in the
+     bet layer. (4) NO NAMED
+     REPAIR was needed: every
+     totals side is priced on this
+     slate and all three draft
+     content gates PASS as built.
+     (5) NOT_CAPTURED, NAMED: NBA
+     news (official host 403,
+     standing pattern);
+     availability news for every
+     other game (no dated feed
+     wired); soccer standings-at-
+     lock for all 7 soccer games
+     (named per game); the
+     news_flag gap for the new
+     late-move tester (item 237).
+     (6) PRE-LOCK ARM BENCH (new
+     named step, the item-228
+     lesson): hidden_files/slip58_
+     arm_bench_2026-12-11.py
+     benched slip 58's arm scripts
+     against the slip-58 backstop
+     judge's own regexes BEFORE
+     lock — 21/21 PASS, twice: the
+     CLV script emits its watcher
+     run/exit lines into its own
+     log, the in-window script its
+     lineup/halftime run/exit
+     lines, and the live-trail
+     judge's signal file and
+     restart command match the
+     writer. (7) ARMS + BACKSTOP:
+     CLV arm to 2026-12-12T04:00Z,
+     in-window arm (lineups to
+     03:15Z, halftime to 06:00Z),
+     live-trail writer (trail
+     live_slip58_2026-12-11.jsonl;
+     14 trail-eligible; S58-01 and
+     S58-06 named not trackable in
+     the done sidecar; hockey not
+     trail-tracked) — all three
+     started detached at 16:21Z
+     and proven alive from their
+     own files. Backstop
+     arm_backstop_slip58.py (END
+     2026-12-12T07:00Z) first
+     cycle 16:22:12Z: all three
+     arms ok, 0 restarts; cron
+     slip-arm-backstop-slip58
+     armed every 5 minutes. (8)
+     GRADING PREP: hidden_files/sl
+     ip58_results_prep.json —
+     routes plus a two-source plan
+     per game; NHL official ids
+     verified against the NHL
+     schedule 2026-12-11 (S58-09 =
+     2026020510, S58-10 =
+     2026020511, S58-11 =
+     2026020512, S58-18 =
+     2026020513); tracking file da
+     ta_badminton/tracking_slip58_
+     dec11.md. Grading tonight
+     after the last tip (S58-18,
+     2026-12-12T03:00Z) takes
+     fresh 246 -> 264; 36 games
+     then remain to the 300-game
+     decision line, and item 237's
+     challenger verdict is graded
+     on that board. (9) OWED NEXT
+     (overseer/main agent): the
+     slip-live-refresh bridge
+     gate's hero expectations move
+     to slip 58 (grand pick Denver
+     Pioneers @ 2.06, game Denver
+     Pioneers at UTSA Roadrunners,
+     LOCKED 2026-12-11T16:20:35Z,
+     tracking file
+     tracking_slip58_dec11.md).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
