@@ -1,4 +1,29 @@
 Last updated: 2026-12-10 (improvement loop —
+ITEM 228: THE SLIP-57 CLV + INWINDOW
+ARMS' EVERY-CYCLE RESTART CHURN IS
+FIXED AT ITS ROOT AND LIVE-PROVED —
+THE SLIP-57 ARM SCRIPTS NEVER EMITTED
+THE BACKSTOP JUDGE'S SIGNAL LINES
+(THEY REDIRECTED WORKER OUTPUT TO
+DATA_CORE LOGS), SO THE JUDGE READ
+NO-SIGNAL EVERY CYCLE AND RESTARTED
+BOTH ARMS 238 TIMES; RESTORED TO THE
+SLIP-56 TEMPLATE SHAPE, BENCHED
+AGAINST THE JUDGE'S OWN REGEXES, AND
+THE 00:43:33Z BACKSTOP CYCLE READS
+ALL THREE ARMS OK WITH 0 RESTARTS —
+THE FIRST CLEAN CYCLE FOR THOSE ARMS
+ALL DAY; TWO TRAIL FINALS BANKED
+INTO GRADING PREP (2/40)): plain
+summary: the restarts item 227 read
+as "healing as designed" were a
+script-shape defect, not arm deaths —
+the arms were being killed every
+five minutes for a log line they
+were never written to produce, and
+now they produce it. Full record:
+section 8 item 228.
+Prior stamp: 2026-12-10 (improvement loop —
 ITEM 227: THE ITEM-219/226 RECORD
 DEFECT IS FIXED — TRACKERS 54/55/56
 NOW CARRY THEIR GRADE SECTIONS AND
@@ -23349,6 +23374,123 @@ Kind of act (section 5
      227's defect class cannot recur;
      then the self-check freeze-
      semantics fix (item 223's shape).
+228. **SLIP-57 ARM-SIGNAL DEFECT
+     FIXED AND LIVE-PROVED — THE
+     EVERY-CYCLE RESTART CHURN ENDS
+     (2026-12-10, improvement loop).**
+     (1) STATE: proving board first —
+     ledger 814 rows (608 baseline +
+     206 fresh), board generated
+     2026-12-10T06:36 Calgary at fresh
+     206, zero S57 rows (slip 57 in
+     play): no new graded games, no
+     harness re-run owed, no kill/
+     challenger milestone. Gates all
+     pass live (item 227). The
+     00:26:50Z VM reboot was healed by
+     the backstop as designed (all
+     three arms restarted 00:28:42Z,
+     trail writing by 00:31Z).
+     (2) CHOICE: the slip-57 backstop
+     status showed clv + inwindow
+     "restarted" EVERY cycle — 238
+     restarts in arm_backstop_slip57
+     .log against 38 in slip 56's
+     whole life, and 119/118 "started"
+     lines in their arm logs — while
+     item 227's record read the same
+     restarts as "healing as designed".
+     Capture integrity on the live
+     slip outranks every fitted or
+     site item: a judge that restarts
+     healthy arms every 5 minutes can
+     kill a worker mid-capture and
+     masks a real death behind
+     permanent "restarted".
+     (3) MECHANISM (written before
+     testing): the backstop judge
+     reads each arm's OWN log for a
+     signal line — clv:
+     "[<ISO>Z] watcher run|exit";
+     inwindow: "[<ISO>Z] (lineup|
+     halftime) run|exit" (arm_backstop
+     template, identical code slips
+     56/57). Slip 56's arm scripts
+     write exactly those lines (and
+     the worker output) into their own
+     logs. Slip 57's arm scripts were
+     written in a different shape:
+     only "[clv-arm] started ..." /
+     "[inwindow-arm] started ..." and
+     worker output redirected to
+     data_core logs — no line the
+     judge's regex can ever match, so
+     every cycle judged no-signal ->
+     stale -> kill + restart.
+     Captures still landed all day
+     (each restart runs the worker
+     immediately: CLV receipts were
+     CAPTURED at 00:33:49Z, halftime
+     log current), so no grading input
+     is known lost; the defect is
+     churn + masking, not absence.
+     (4) EXECUTED: both slip-57 arm
+     scripts restored to the slip-56
+     template shape (signal lines +
+     worker output into the arm's own
+     log, timeout-wrapped workers),
+     keeping slip 57's own deadlines
+     (clv 2026-12-11T04:30Z; lineup
+     03:45Z; halftime 06:30Z); old
+     scripts kept as *.item228.bak in
+     hidden_files. Bench: bash -n OK;
+     the judge's own regexes match
+     every line the new scripts emit
+     and match NONE of the old
+     scripts' lines (the defect
+     reproduced as a control).
+     (5) MEASURED / LIVE PROOF: the
+     00:38:33Z cycle restarted both
+     arms one last time onto the new
+     scripts (signals filed 00:38:47Z
+     clv — watcher exit 0, 7 receipts
+     appended — and 00:38:54Z
+     inwindow); the 00:43:33Z status
+     reads ALL THREE ARMS OK,
+     proc_alive true, last signals
+     4.8/4.7/1.9 min old,
+     restarts_this_cycle 0 — the
+     first clean cycle for clv +
+     inwindow since the slip-57 lock.
+     Also banked into slip57_results_
+     prep.json (trail-recorded, second
+     source owed at grading): S57-02
+     Stade Rennais 2-1 Dinamo Zagreb
+     (fav won; the graduate's chosen
+     Draw @ 3.25 loses on prep) and
+     S57-11 Portland Pilots 88-79
+     Lamar Cardinals (fav lost) —
+     prep 0/40 -> 2/40, matching the
+     done sidecar's 2 finals. In play
+     at audit: 9 games, 9 scheduled;
+     trail 5,044+ rows writing.
+     (6) STILL OPEN, unchanged: the
+     site self-check ok:false
+     (forward_records legacy-
+     tightenovr93 kill-transient +
+     ledger_totals, item 223's shape)
+     stays the next queue head — a
+     site-check defect, not a gate.
+     (7) NEXT: tonight grade slip 57
+     two-source (fresh 206 -> 246)
+     via the validated chain, with
+     its GRADE section appended and
+     tracker flipped in the same act
+     (item 227's rule); the arm-script
+     template shape is now the proven
+     one — future lock runs must copy
+     the slip-56/57-repaired scripts,
+     never the first slip-57 shape.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
