@@ -4007,6 +4007,139 @@ def clv_block(captures, pick, locked_price, home_name, away_name):
     return block
 
 
+def parse_lane3_studies():
+    """LANE 3 STUDIES (existence-list programme, 2026-12-11): the
+    standing studies computed by data_core/proving/lane3_studies.py
+    from the proving board's own receipts — the leader prosecution
+    (L27), per-candidate split halves (L16) and recent form (L19),
+    the top-five portfolio line (L20), the anti-champion study
+    line (L31), the disagreement study (L25), the shadow ledger
+    line (L21) and the factory line (L23). Display only: the file
+    is read exactly as the studies script wrote it; a missing or
+    unreadable file ships nothing, never a guess."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "lane3_studies.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
+def parse_feed_health():
+    """FEED HEALTH (existence-list L29, 2026-12-11): a heartbeat
+    stamp for every capture feed, read from the feed's own capture
+    artefacts — never from the exporter's clock alone. A feed with
+    no artefact on record reads "no stamp on record". Any feed
+    whose last success is older than its expected window is named
+    in `silent`. Windows: the price, totals-freeze, closing-price
+    and watcher feeds are expected on every slip day (26 hours
+    covers a late lock); the news feed is expected within 48
+    hours."""
+    import glob as _glob
+    dc = os.path.join(BACKTEST, "data_core")
+    now = datetime.now(tz=timezone.utc)
+
+    def _parse(ts):
+        if not isinstance(ts, str) or not ts:
+            return None
+        try:
+            d = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+    def _mtime_iso(path):
+        try:
+            return datetime.fromtimestamp(
+                os.path.getmtime(path), tz=timezone.utc)
+        except OSError:
+            return None
+
+    def _newest(pattern):
+        files = _glob.glob(pattern)
+        if not files:
+            return None
+        return max(files, key=lambda p: os.path.getmtime(p))
+
+    feeds = {}
+
+    def _add(key, label, stamp_dt, window_h, source):
+        age_h = None
+        if stamp_dt is not None:
+            age_h = round((now - stamp_dt).total_seconds() / 3600.0, 1)
+        feeds[key] = {
+            "label": label,
+            "last_success_at": (edmonton_iso(stamp_dt)
+                                if stamp_dt else None),
+            "last_success_stamp": ("no stamp on record"
+                                   if stamp_dt is None else None),
+            "age_hours": age_h,
+            "expected_within_hours": window_h,
+            "silent": stamp_dt is None or age_h > window_h,
+            "source": source,
+        }
+
+    # prices: the newest locked slip's own lock stamp
+    lock = _newest(os.path.join(dc, "slips", "slip*_LOCKED.json"))
+    stamp = None
+    if lock:
+        try:
+            with open(lock, encoding="utf-8") as fh:
+                stamp = _parse(json.load(fh).get("locked_at"))
+        except (OSError, ValueError):
+            stamp = None
+        if stamp is None:
+            stamp = _mtime_iso(lock)
+    _add("prices", "Prices (slip locks)", stamp, 26,
+         os.path.basename(lock) if lock else None)
+    # totals freeze: the newest freeze verdict's written stamp
+    verd = _newest(os.path.join(dc, "slips",
+                                "slip*_totals_freeze_verdict.json"))
+    stamp = None
+    if verd:
+        try:
+            with open(verd, encoding="utf-8") as fh:
+                stamp = _parse(json.load(fh).get("written_at"))
+        except (OSError, ValueError):
+            stamp = None
+        if stamp is None:
+            stamp = _mtime_iso(verd)
+    _add("totals_freeze", "Totals freeze at lock", stamp, 26,
+         os.path.basename(verd) if verd else None)
+    # news: the newest news report artefact (its file stamp is the
+    # only stamp the artefact carries)
+    news = _newest(os.path.join(dc, "news_report_*.json"))
+    _add("news", "News reports", _mtime_iso(news) if news else None,
+         48, os.path.basename(news) if news else None)
+    # hockey closes: the closing-price index the round-11 studies
+    # build over the watcher receipts (hockey closes ride it)
+    ci = os.path.join(dc, "proving", "closing_index.json")
+    _add("hockey_closes", "Hockey closing prices",
+         _mtime_iso(ci) if os.path.exists(ci) else None, 26,
+         "closing_index.json")
+    # watcher closing prices: the last receipt in the watcher log
+    clv_path = os.path.join(dc, "clv_receipts.jsonl")
+    stamp = None
+    if os.path.exists(clv_path):
+        try:
+            with open(clv_path, encoding="utf-8") as fh:
+                tail = fh.read().strip().splitlines()
+            if tail:
+                stamp = _parse(json.loads(tail[-1]).get("captured_at"))
+        except (OSError, ValueError):
+            stamp = None
+    _add("clv", "Watcher closing prices", stamp, 26,
+         "clv_receipts.jsonl")
+    silent = [f["label"] for f in feeds.values() if f["silent"]]
+    return {"generated_at": edmonton_iso(now), "feeds": feeds,
+            "silent": silent,
+            "note": "Each stamp is read from that feed's own "
+                    "capture files. A feed with no capture file "
+                    "on record reads 'no stamp on record'."}
+
+
 def build_events(activity, clv_by_game, slips_by_number):
     """The event stream for the Activity tab: the programme activity
     entries (the same logs parse_activity already reads) reshaped to
@@ -4328,6 +4461,10 @@ def main():
     desk_process = parse_desk_process(proving, slips)
     if desk_process is not None:
         status["desk_process"] = desk_process
+    lane3 = parse_lane3_studies()
+    if lane3 is not None:
+        status["lane3_studies"] = lane3
+    status["feed_health"] = parse_feed_health()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
         status["strategy_meta"] = strategy_meta

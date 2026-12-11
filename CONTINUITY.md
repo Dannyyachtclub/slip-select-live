@@ -1,4 +1,6 @@
-Last updated: 2026-12-11 (slip-58
+Last updated: 2026-12-11 (existence-lane programme — ITEMS 244–257: THE TWO BIG VERDICTS PRE-REGISTERED (300 = HOUSEKEEPING REVIEW ONLY; 1,000 = THE FORECASTING VERDICT, FAILURE DEFINED IN ADVANCE, ITEM 244); THE PRE-REGISTRATION LAW (§5 RULE 24, ITEM 245); THE RENT RULE (§5 RULE 25, ITEM 246); CHOSEN-BETS SLOT SELECTION CHANGES FROM SLIP 59 (§5 RULE 22 AMENDED, ITEM 247); THE §4 STANCE FILED — NOISE UNTIL IT BEATS THE BAR AND BOTH HALVES, CORPSE-HUNTING THE DECLARED BUSINESS (ITEM 248); SPLIT-HALF JOINS THE GRADUATION CHECKLIST (§5 RULE 16 AMENDED, ITEM 249); MARKET WEATHER ARMED AS A SHADOW GATE (ITEM 250); PRICE-EVIDENCE AND MECHANISM DESIGNS QUEUED (ITEMS 251–253); CORPSE-HUNTING SOURCES NAMED — OLBG, COVERS (ITEM 254); FOUR NEW TESTERS REGISTERED, REGISTRY 104 → 108 (ITEM 255); EIGHT POST-MORTEMS FILED WITH THE AUTOPSY RULE (ITEM 256); THE PROSECUTION OF THE LEADER SURVIVED ON EVERY CUT, SPLIT-HALF / PORTFOLIO / ANTI-CHAMPION / CORPSE / DISAGREEMENT / SHADOW-LEDGER / FEED-HEALTH PUBLISHED — AND THE NEWS FEED NAMED SILENT BY ITS OWN STAMP (ITEM 257)): plain summary: the desk has written down, before the games, exactly what would prove it wrong and what it will do then; the leader survived its first prosecution whole; and the machine now labels its own silent feed on the day it happens. Full record: section 8 items 244-257.
+
+Prior stamp: 2026-12-11 (slip-58
 lock run — ITEM 238: SLIP 58
 LOCKED, 18 GAMES (BASKETBALL 7,
 SOCCER 7, HOCKEY 4), LOCKED
@@ -5105,6 +5107,40 @@ Everything below is detail; if detail and this line ever disagree,
 the line stands until a correction entry proves it wrong (PROVING
 rule 10).**
 
+- **THE STANCE (existence lane, 2026-12-11 — the
+  working assumption every later section is read
+  under): most of what is on the board is NOISE
+  until it beats two things — the scaled luck bar
+  (item 230: the best-of-N no-skill bar for the
+  field actually running) and the split-half test
+  (§5 rule 16 as amended: positive on the first
+  half AND the second half of its fresh record,
+  separately). A record below either bar is read
+  as luck not yet excluded, whatever its headline
+  says — that is the default, and the burden of
+  proof sits on the record, not on the sceptic.
+  THE DECLARED BUSINESS follows from it: the
+  project's main business is finding RELIABLY
+  WRONG pickers — corpse-hunting: pickers (ours
+  first, then external, L4 filing) whose records
+  are wrong consistently enough that fading them
+  is the bet — with FORECASTING (picking winners
+  ourselves) as the secondary line, kept, scored
+  and honoured exactly as chartered, but no
+  longer the assumption the programme is built
+  on. The board already leans this way and the
+  stance names it rather than discovers it: the
+  pooled leader is a fade (Bet against Vanguard /
+  INVERSE-VANGUARD), the one consistently-wrong
+  buried picker on the record is Vanguard
+  (item 241), and no forecaster has yet beaten
+  its luck bar and both halves at once. The
+  stance changes no rule, threshold or record:
+  it states what the desk believes while the
+  1,000-game verdict (L2/L37 filing) is pending,
+  and that verdict — not this stance — is what
+  can declare forecasting dead.**
+
 - Tracked slips 34–48 since 2026-11-18: **19-25, −243.53m on 920m staked (−26.47%)**.
 - Kings' fitted records (239 games) look huge (Regime 209-30, Selector best fitted ROI
   +76.86%) — **fitted ROI is NOT proof**. Forward (out-of-sample) king records over 370
@@ -6099,6 +6135,40 @@ entry, never a quiet edit.
     the same bet in a second coat and corroborates nothing.
     Applies to every graduation judged from 2026-12-11
     onward; no past graduation is re-judged.
+
+    **Amendment — the split-half agreement test
+    (2026-12-11, existence lane):** the graduation
+    checklist above gains one further test, binding
+    every graduation judged from 2026-12-11
+    onward. The candidate's priced fresh bets, in
+    grading order (the order the games were
+    graded into the ledger, per-sport slices read
+    inside their own sport for per-sport-judged
+    candidates), are split into a FIRST HALF and
+    a SECOND HALF at the midpoint of the priced
+    count (with an odd count, the first half
+    takes the extra bet). The candidate must
+    stand POSITIVE — return above zero — on the
+    first half AND on the second half,
+    separately. A record carried by one hot
+    stretch fails this test however strong its
+    pooled line is: the door now asks not only
+    "did it win?" but "did it win twice, in two
+    different stretches of games it had never
+    seen?" The test is computed from the board's
+    own receipts by the harness, never by hand,
+    and the board's `graduates` field reports a
+    split-half blocker in plain words beside the
+    existing blockers. The overlap test and the
+    corroboration-with-teeth amendment (item
+    243, written into this rule above) are NOT
+    restated here and are unchanged by this
+    amendment — they stand as filed, and this
+    test is added beside them, not over them.
+    No past graduation is re-judged (none stands
+    on the record at adoption — the graduates
+    list is empty at fresh 246, item 238).
+
 17. **The flourishing law + the 500-game stop-loss
     (round-14, 2026-12-02) — written beside the drought law
     (rule 14) so neither is improvised later.** (a) On the
@@ -6274,6 +6344,61 @@ entry, never a quiet edit.
     lock template lineage, both through
     data_core/chosen_price_floor.py. Full
     record: §8 item 184.
+    **The slot-selection change (existence lane,
+    pre-registered 2026-12-11, effective from
+    SLIP 59 — slip 58 is locked exactly as
+    recorded and is not touched).** From slip 59,
+    the desk's chosen slots — up to three, the
+    quality floor still wins, a shortfall still
+    carries its stamped reason — are filled in
+    this order and no other:
+    (1) take every fire made on the slate by an
+    active tester (yardsticks, controls and the
+    staking overlay excluded, as in rule 16);
+    (2) drop any fire priced below 1.20 (the
+    price floor above, unchanged — dropped by
+    name on the bet layer, as now);
+    (3) rank the remaining fires by their
+    tester's CAREFUL SCORE on the graded board
+    as it stands at lock (highest first; a tester
+    with no careful score yet ranks below every
+    scored tester; ties break by the tester's
+    priced-bet count, then by game order on the
+    slip — fixed here so a tie is never settled
+    in the room);
+    (4) fill the slots in that order, SKIPPING
+    any fire whose tester counts as the SAME BET
+    as a tester already slotted: two testers
+    agreeing on 75% or more of their shared
+    graded games (the rule 16 overlap test,
+    item 243) are one bet, and one bet takes one
+    slot; a second fire on a game already
+    slotted is likewise skipped — the desk never
+    names the same game twice in its three;
+    (5) graduate-first and the Grand Pick no
+    longer take automatic slots (see the
+    reconciliation filed with this amendment:
+    flourishing governs the portfolio the desk
+    follows; this rule governs the three named
+    bets). Both continue as tracked lines —
+    the graduates listing is still written in
+    the builder note first, the Grand Pick is
+    still named, priced and graded on every
+    slip, and both records keep scoring exactly
+    as before. Confidence fires and named-gap
+    calls likewise lose their standing fill
+    order from slip 59: they compete under
+    (3)–(4) like every other fire, and the
+    earlier fill-order wording in this rule
+    stands as the history of slips up to 58.
+    The anti-correlation build gate (a slate's
+    chosen three may not all share one
+    mechanism, BUILDER_NOTE_SLIP51) is NOT
+    repealed by this amendment: step (4)'s
+    same-bet skip is the per-tester form of it,
+    and where both could bite, both bite — the
+    stricter reading wins.
+
 23. **The mechanism-first rule (owner programme,
     2026-12-10 — §8 item 231).** From 2026-12-11,
     every NEW candidate registration must state,
@@ -6303,6 +6428,81 @@ entry, never a quiet edit.
     discipline the owner ordered on 2026-12-10:
     ideas start from a reason, not from stacking
     tweaks on old records.
+
+24. **The pre-registration law (existence lane,
+    2026-12-11).** Every future verdict must be
+    written down in this manual BEFORE the games
+    it judges are graded — the criteria, the
+    exact lines, and what each outcome will mean,
+    filed as a §8 item while the games it judges
+    are still unplayed or ungraded. This binds
+    every kind of verdict the programme takes:
+    graduations, burials beyond the automatic
+    kill rule, challenger calls, per-sport slice
+    verdicts, and the standing checkpoint and
+    final calls (the 300-game review and the
+    1,000-game verdict, pre-registered in the
+    L2/L37 filing). A verdict with no
+    pre-registration on file is VOID: it is not
+    recorded as a verdict, it changes no status,
+    seat, stake or record, and the games it
+    claimed to judge are re-read only under a
+    verdict pre-registered before the NEXT
+    grading they could ride on. Verdicts the
+    standing laws already define mechanically —
+    the ≥60-priced kill rule, the king-bust rule
+    (§5 rule 21), the circuit-breaker and
+    at-risk flags — need no fresh filing each
+    time: their criteria were written before the
+    games, in §5 and PROVING.md, which IS their
+    pre-registration. What this rule forbids is
+    the improvised verdict: a call invented
+    after the results are known, however
+    reasonable it sounds in the room.
+
+25. **The rent rule (existence lane, 2026-12-11).**
+    A seat on the board is not free forever. A
+    tester is flagged RENT-OWED, on the board and
+    in the feed, when EITHER leg holds on the
+    graded record as it stands:
+    (a) NO-FIRE LEG — the tester has placed no
+    priced bet across the last 50 or more fresh
+    graded games (the count runs over graded
+    games, not calendar days, and a tester
+    registered fewer than 50 graded games ago
+    cannot owe rent on this leg yet); or
+    (b) LUCK-BAR LEG — the tester's real score
+    sits below its scaled luck bar (item 230's
+    bar, on the same record the bar is computed
+    from), once it holds 20 or more priced fresh
+    bets — below that count the bar is not read
+    against it.
+    The flag is a flag: it changes no status,
+    freezes no record, stops no scoring, and
+    buries nobody — the kill rule and the
+    graveyard keep their own lines, exactly as
+    before. What the flag DOES: rent-defaulters
+    are FIRST IN LINE FOR DISPLACEMENT when a
+    new registration needs a seat. Displacement
+    order inside the flagged list, fixed in
+    advance: the no-fire leg ranks ahead of the
+    luck-bar leg; inside each leg, worst careful
+    score first (the item-241 displacement
+    order, unchanged). A tester displaced under
+    this rule is displaced the item-241 way —
+    record frozen at the board it leaves, buried
+    in the graveyard with a corrections entry,
+    never silently deleted.
+    HONEST NOTE, ON THE RULE ITSELF: at adoption
+    (fresh 246) the luck-bar leg flags most of
+    the active board — item 242 records exactly
+    one strategy above its bar — so at first the
+    flag says "almost everybody owes rent,"
+    which is the true state of the board, not a
+    defect in the flag. The flag earns its keep
+    as the ordering it imposes when a seat is
+    needed, and as the plain label the owner
+    reads. Nobody is purged for carrying it.
 
 ## 6. Integrity gates
 
@@ -24456,6 +24656,1356 @@ Kind of act (section 5
      LOCKED 2026-12-11T16:20:35Z,
      tracking file
      tracking_slip58_dec11.md).
+244. **EXISTENCE LANE — THE TWO BIG VERDICTS ARE
+     PRE-REGISTERED BEFORE THE GAMES THAT JUDGE
+     THEM (2026-12-11, filed at fresh 246, slip 58
+     locked and ungraded). Plain summary: the
+     300-game checkpoint is a housekeeping review
+     only — it cannot park, graduate or kill the
+     project — and the 1,000-game verdict is now
+     written down in full: if no tester stands
+     above its luck bar and passes the split-half
+     test at 1,000 fresh games, forecasting is
+     declared dead and the project pivots to
+     corpse-hunting as its main business. No
+     goalpost moves after this filing; any change
+     to either verdict is itself a new
+     pre-registered filing made before the count
+     it would judge.**
+     (a) THE 300-GAME CHECKPOINT — A "STOP FEEDING
+     THE OBVIOUS DEAD" REVIEW, AND NOTHING MORE.
+     When the fresh graded count first reaches
+     300 (246 tonight; slip 58 takes it to 264 at
+     grading, 36 games then remain), the overseer
+     runs ONE review, of exactly three things:
+     (1) BURIALS — every pooled-judged candidate
+     standing under water (return below zero) at
+     60 or more priced fresh bets is checked
+     against the standing kill rule (≥60 priced,
+     ROI < 0): any such candidate still active is
+     named on the record with the reason it has
+     not been buried, or buried in that act;
+     per-sport slices are read the same way
+     inside their own sport under PROVING rule 7,
+     and no sport's line excuses another's.
+     (2) THE RENT FLAG — the rent-owed list under
+     §5 rule 25 (the L17/L18 filing) is read out
+     in full: who is flagged, on which leg
+     (no fire in 50+ games, or below its scaled
+     luck bar), and whether any flagged tester
+     has taken a seat a new registration needed
+     since the flag was filed.
+     (3) FEED AND CAPTURE AUDIT — the capture
+     record behind the last three graded slips
+     is audited by name: closing prices, halftime
+     record, live trail, news flag, totals
+     freeze — every NOT_CAPTURED / MISSED field
+     named per slip, never back-filled, with the
+     missing route stated for each.
+     The checkpoint is explicitly NOT the
+     park/graduate verdict: it names no
+     challenger, graduates nobody, parks nobody,
+     triggers neither the drought law (§5 rule
+     14), the flourishing law (§5 rule 17) nor
+     the 500-game stop-loss, and changes no
+     threshold, stake or spec. The 300-game
+     "park line" wording on earlier records
+     (e.g. items 225, 234, 238) is superseded by
+     this filing wherever the two disagree.
+     (b) THE 1,000-GAME VERDICT — THE FORECASTING
+     QUESTION, ANSWERED ONCE. At the grading that
+     first takes the fresh count to 1,000 or
+     more, every active candidate is read against
+     the standing definition of STANDS below.
+     "STANDS" means ALL of the following, on
+     fresh games only, under the candidate's own
+     judging (pooled for price-only candidates,
+     per sport for feature-using candidates —
+     a candidate stands if it stands pooled, or
+     stands in at least one sport slice under
+     per-sport judging, with that slice named):
+     (i) at least 100 priced fresh bets in the
+     record being judged (§5 rule 16's line);
+     (ii) real score above zero AND careful
+     score above zero (§5 rule 16 as it stands);
+     (iii) real score ABOVE its scaled luck bar
+     (item 230's bar, computed on that same
+     record — the best-of-N no-skill bar for the
+     field size at the verdict date, not the
+     field size at registration);
+     (iv) the SPLIT-HALF AGREEMENT TEST (§5 rule
+     16 as amended by the L16 filing): the
+     candidate's priced fresh bets, in grading
+     order, split into a first half and a second
+     half, and its return is above zero on EACH
+     half separately;
+     (v) the corroboration law met, including
+     the overlap test and the corroboration-with-
+     teeth amendment (item 243): a second,
+     unrelated mechanism family agreeing with at
+     least 50% of its fires, disagreeing on at
+     least 25% of shared games, and not counting
+     as the same bet under the ≥75% agreement
+     rule.
+     Yardsticks, controls and the staking overlay
+     can never make a candidate "stand" (the
+     §5 rule 16 exclusions carry into this
+     verdict unchanged).
+     FAILURE, DEFINED IN ADVANCE: if at 1,000
+     fresh games NO candidate stands under
+     (i)–(v), the forecasting approach is
+     DECLARED DEAD in the grading record itself,
+     and the project PIVOTS: corpse-hunting —
+     finding reliably wrong pickers outside the
+     desk and fading them under the same frozen-
+     spec, fresh-games-only laws — becomes the
+     project's main business, and forecasting
+     continues only as a secondary line (§4
+     stance filing, L1/L3). The pivot is an
+     overseer act executed on the numbers as
+     they stand, not a fresh decision, and it
+     does not bury any candidate, rewrite any
+     record, or loosen any standard: the buried
+     stay buried, the survivors keep scoring,
+     and a later candidate that stands under
+     (i)–(v) on a further pre-registered verdict
+     may be reported as such — it does not
+     un-declare this verdict.
+     If at least one candidate stands, no pivot
+     happens, the standing candidate is named
+     with its full (i)–(v) receipt, and the
+     1,000-game question is closed as answered
+     in forecasting's favour.
+     This filing sits inside the Constitution
+     (§13): nothing here changes any stake,
+     threshold or rule before 1,000 games — the
+     verdict is read AT 1,000, which is the
+     Constitution's own line.
+
+245. **EXISTENCE LANE — THE PRE-REGISTRATION LAW
+     IS STANDING (§5 RULE 24) (2026-12-11, filed
+     at fresh 246). Plain summary: from today,
+     no verdict counts unless its criteria were
+     written in this manual before the games it
+     judges — an unregistered verdict is void,
+     and the automatic laws (the kill rule, the
+     king-bust rule) stand as already-registered
+     because their lines were written in advance.**
+     Detail: the programme already pre-registers
+     its best work (item 192's slip-55 verdicts,
+     item 226/234's leader reads, item 237's
+     basketball challenger read) — this rule
+     makes that the law for every verdict, not
+     the habit of careful runs. Filed the same
+     day as the two big verdicts' own
+     pre-registration (L2/L37), which is this
+     rule's first exercise: those criteria were
+     written at fresh 246, before slip 58 graded
+     and hundreds of games before either line is
+     reached. No existing verdict is re-judged
+     under this rule; it binds verdicts taken
+     from 2026-12-11 onward.
+
+246. **EXISTENCE LANE — THE RENT RULE (§5 RULE
+     25): FLAGGED, FIRST IN LINE, NEVER PURGED
+     (2026-12-11, filed at fresh 246). Plain
+     summary: a tester that has not fired in 50
+     or more graded games, or that sits below
+     its scaled luck bar, is labelled RENT-OWED
+     on the board and the feed — and when a new
+     registration needs a seat, the rent-owed
+     come out first, worst careful score first;
+     the flag alone removes nobody.**
+     Detail: this reconciles the two drafts that
+     reached the desk — a purge version and a
+     flag version — in favour of the flag: the
+     programme already has a death sentence with
+     due process (the ≥60-priced kill rule) and
+     a lawful displacement act (item 241, six
+     displacements, worst careful first, records
+     frozen and buried openly). A second,
+     rent-based purge would bury testers the
+     kill rule has not convicted — including
+     slow, rare-fire testers whose whole design
+     is patience (the starved flag, 0 fires
+     across ≥200 fresh games, already names the
+     extreme honestly as display). So rent is
+     governance, not execution: the board/feed
+     carry the RENT-OWED label per tester with
+     its leg named (NO FIRE 50+ / BELOW LUCK
+     BAR), the 300-game checkpoint (L2/L37
+     filing) reads the list out as one of its
+     three named reviews, and displacement —
+     when a registration actually needs the
+     seat — takes the flagged first, in the
+     order §5 rule 25 fixes. Build owed, named
+     here so it is not faked as done: the
+     board/feed field and label do not exist
+     yet; until they ship, the flag is computed
+     and reported in overseer records from the
+     board's own figures, never hand-waved.
+
+The texts as they stand:
+- §5 rule 16, effect (a): on a graduation, "the desk's
+  chosen-three builder step lists the graduate's fires
+  for the slate FIRST, in writing, before other
+  candidates."
+- §5 rule 17(a) (the flourishing law): "On the first
+  graduation, the desk adopts the graduate's fires per
+  rule 16."
+- §5 rule 22 as it stands: chosen bets are up to 3, the
+  quality floor wins, and the standing fill order is
+  "confidence fires first, then the grand pick and the
+  strongest named-gap calls" (with the 1.20 price floor
+  on top of all of it).
+
+WHERE THEY CONFLICT, PLAINLY: rule 16(a) gives a
+graduate's fires first place in the builder step, and
+rule 22's standing order gives the slots to confidence
+/ grand pick / named gap. Read as SLOT rules, the two
+cannot both govern the same three slots once a
+graduate exists — a graduate fire that is neither the
+confidence fire, the grand pick nor the strongest
+named gap has a written claim to be listed first and
+no written claim to a slot, and slip 57 showed the
+join in practice: its chosen three were LED by a
+graduate's fire (the Draw @ 3.25, "graduate-first")
+under rule 16(a)'s priority. So the conflict is real
+but narrow: it is about SLOT PRIORITY, not about
+whether the desk follows a graduate at all.
+
+THE NARROWER READING THIS FILING ADOPTS (and writes
+into rule 22, so no successor has to re-derive it):
+- FLOURISHING GOVERNS THE PORTFOLIO. Rule 16/17's
+  adoption of a graduate is real and unchanged where
+  it is mechanical and portfolio-shaped: the
+  graduate's fires are listed first in writing in
+  the builder note (rule 16(a)'s listing duty
+  stands, word for word), the staked syndicate's
+  per-tester weight cap doubles for a graduate
+  (rule 16(b), untouched), graduation is a
+  permanent record + site badge (rule 16(c),
+  untouched), and the follow-along / proven-leader
+  lines keep carrying the graduate's full record
+  as tracked lines the owner can follow 100%.
+- SLOT SELECTION GOVERNS THE THREE NAMED BETS.
+  Which three bets the desk NAMES as its chosen
+  bets on a slip is a separate, narrower question —
+  the owner's money-shaped question — and from
+  slip 59 it is answered by rule 22 as amended
+  below: highest careful scores, floor and
+  overlap applied. Graduate-first and the Grand
+  Pick continue as TRACKED LINES (follow-along,
+  proven leader, the Grand Pick card) but take no
+  automatic slot.
+A graduate whose fire is also the slate's best
+careful-score fire will still take a slot — on
+merit, under the same rule as everyone else. What
+ends is only the automatic seat.
+
+247. **EXISTENCE LANE — CHOSEN-BETS SLOT
+     SELECTION CHANGES FROM SLIP 59: HIGHEST
+     CAREFUL SCORES TAKE THE THREE SLOTS;
+     GRADUATE-FIRST AND THE GRAND PICK BECOME
+     TRACKED LINES, NOT AUTOMATIC SEATS
+     (2026-12-11, pre-registered at fresh 246;
+     slip 58 locked and untouched). Plain
+     summary: from the next slip, the desk's
+     three named bets are simply its best
+     careful-score fires that clear the 1.20
+     floor and are not the same bet twice —
+     no slot is owed to any title.**
+     Detail: (1) THE RULE is §5 rule 22 as
+     amended (text in §5): rank the slate's
+     fires by the firing tester's careful score
+     on the board at lock, drop below-1.20 by
+     name, skip any fire whose tester agrees
+     ≥75% with an already-slotted tester on
+     shared games (one bet, one slot) and any
+     second fire on an already-slotted game,
+     fill up to three, stamp every shortfall as
+     rule 22 already requires. (2) THE
+     RECONCILIATION, because rule 16 had to be
+     read honestly first: rule 16(a)/17(a)'s
+     flourishing adoption and rule 22's fill
+     order DO conflict as slot rules (slip 57's
+     graduate-led three is the proof case), so
+     this filing narrows, in writing: flourishing
+     governs which strategies the desk FOLLOWS
+     as a portfolio — the graduates listing
+     first in the builder note, the doubled
+     syndicate weight cap, the badge, the
+     follow-along lines all stand untouched —
+     and slot selection governs only the three
+     named desk bets. Nothing about graduation
+     itself changes: the door, its checklist
+     (including the split-half amendment, L16
+     filing) and its record are exactly as
+     chartered. (3) FIRST APPLICATION: slip
+     59's lock record must show the ranked
+     fire list it chose from — every fire, its
+     tester, its careful score, its price, and
+     the named reason any higher-ranked fire
+     was skipped (floor / same-bet / same-game)
+     — so the change is graded from its own
+     first slip, not asserted.
+
+248. **EXISTENCE LANE — THE §4 STANCE IS FILED:
+     NOISE UNTIL IT BEATS THE BAR AND BOTH
+     HALVES; CORPSE-HUNTING IS THE DECLARED
+     BUSINESS, FORECASTING THE SECONDARY LINE
+     (2026-12-11, filed at fresh 246). Plain
+     summary: the desk now says in writing what
+     its own board already shows — a record is
+     treated as luck until it clears the luck
+     bar and wins both halves of its own record,
+     and the most reliable money-shaped pattern
+     the programme has ever found is other
+     pickers being reliably wrong.**
+     Detail: the stance is filed in §4 directly
+     under the first line, which still outranks
+     it (proven games only: the desk has LOST
+     money on settled desk bets — that line
+     stands untouched). Nothing is re-scored,
+     re-ranked or re-named by this filing; the
+     proving laws, the graduation door and the
+     kill rule read exactly as before. What the
+     stance does is fix the DEFAULT: when a new
+     record, idea or verdict is read from today,
+     the reader starts from "noise until proven
+     otherwise" and from corpse-hunting as the
+     main line of business — so the 1,000-game
+     verdict (L2/L37), if it lands against
+     forecasting, lands on a desk that has
+     already organised itself around the answer,
+     and if it lands for forecasting, the stance
+     is corrected in §4 in the same act that
+     records the verdict.
+
+249. **EXISTENCE LANE — THE SPLIT-HALF TEST JOINS
+     THE GRADUATION CHECKLIST (§5 RULE 16
+     AMENDED) (2026-12-11, filed at fresh 246).
+     Plain summary: a tester now has to win in
+     both halves of its own fresh record, first
+     half and second half separately, before it
+     can graduate — one hot month can no longer
+     carry a whole record through the door.**
+     Detail: the amendment text is in §5 rule 16.
+     It completes the judging set the owner
+     programme started: the scaled luck bar
+     (item 230) asks whether the record beats
+     what luck would hand the best of the whole
+     field; the split-half asks whether the
+     record beats its own past — whether the
+     edge was there early AND late, on games the
+     tester had never seen in both cases. The
+     1,000-game verdict (L2/L37 filing) uses this
+     same test in its definition of "stands," so
+     the door and the final call now ask the
+     same question at two sizes. Build owed,
+     named honestly: the harness/board blocker
+     line for split-half does not exist yet; until
+     it ships, any graduation judged in the
+     interval is computed from the receipts in
+     the overseer record and the computation is
+     filed with the verdict. No graduation is
+     pending tonight (graduates list empty), so
+     nothing is judged in the gap.
+
+250. **EXISTENCE LANE — MARKET WEATHER IS
+     PRE-REGISTERED AS A SHADOW GATE: IT WILL
+     BE WATCHED, COUNTED AND PUBLISHED, AND IT
+     WILL GATE NOTHING LIVE UNTIL IT EARNS ITS
+     OWN VERDICT (2026-12-11, filed at fresh
+     246). Plain summary: the board already
+     labels the market's weather every day; from
+     the next graded slip the desk will also
+     publish, on every slip, how many of its
+     chosen bets that weather WOULD have blocked
+     and how those bets did — a shadow record,
+     built so a future verdict on weather gating
+     is graded from evidence, not argued from
+     memory.**
+     (1) THE ONE WEATHER DEFINITION (taken
+     exactly as the board already carries it —
+     proving_board.json `market_weather`, computed
+     by the harness, not re-invented here): the
+     trailing 100 graded games' flat favourite
+     return — below −3% is DOG WEATHER, above
+     +3% is FAVOURITE WEATHER, anything between
+     is NEUTRAL. Each game is tagged from the
+     games graded BEFORE it only (the board's
+     `weather_history` carries the per-game tag;
+     the current tag at filing is NEUTRAL,
+     trailing favourite return +0.62% on 100
+     priced). The tag that governs a slip is the
+     tag standing on the graded board at that
+     slip's lock. No second definition, no
+     per-sport weather, no re-tuning of the
+     ±3% lines under this filing.
+     (2) THE EXACT GATING ACTION IT WOULD APPLY
+     (shadow only): chosen bets bet a SIDE, and
+     the weather is a verdict on which side the
+     recent market has been paying. Under live
+     gating — which this filing does NOT enact —
+     the rule would be: in DOG WEATHER, a
+     chosen bet backing the FAVOURITE is
+     ineligible for a desk slot; in FAVOURITE
+     WEATHER, a chosen bet backing the DOG is
+     ineligible; in NEUTRAL weather, nothing is
+     gated; a DRAW chosen bet is never gated by
+     this rule (the weather is computed on
+     favourite returns and says nothing about
+     draws). A gated slot would be handled
+     exactly like a price-floor drop under §5
+     rule 22: refilled by the next qualifying
+     pick or left empty with its stamped reason.
+     (3) THE SHADOW PUBLICATION: from slip 59,
+     every slip's lock/grading record carries a
+     weather-shadow line, computed from the
+     slip's own bet layer and the lock-time tag:
+     the tag, the number of chosen bets that
+     WOULD have been gated, their names and
+     prices, and — at grading — how those bets
+     actually finished and what the desk would
+     have saved or lost by gating them (flat $5
+     desk terms, the chosen-bets accounting as
+     it stands). The line publishes with the
+     slip's results on the board/feed, in plain
+     words: "Weather shadow: DOG WEATHER — 1 of
+     3 chosen bets would have been blocked (the
+     favourite); it lost, so gating would have
+     saved $5.00 tonight." An ungated slip says
+     so in the same line ("would have blocked
+     none") — a silent slip is a build failure,
+     judged like a missing shortfall stamp.
+     (4) NO LIVE GATING, AND THE ROAD TO IT:
+     this filing arms observation only. Weather
+     gating may go live only when BOTH hold:
+     (a) the shadow line has its own fresh
+     record — at least 100 priced chosen bets
+     observed under the shadow, with the
+     would-have-gated subset at least 30 bets —
+     and (b) a FURTHER verdict, pre-registered
+     in this manual before the games it judges
+     (§5 rule 24, the L15 filing), finds the
+     gated subset's record worse than the
+     ungated record it would have joined, on
+     that shadow record. Until then the desk's
+     slots are filled under §5 rule 22 exactly
+     as amended by the L22 filing, weather or
+     no weather. First honest read, at filing:
+     the board's own by-weather slices warn
+     against eagerness — the leader's FAVOURITE
+     WEATHER slice stands at 22 priced and
+     −0.08% (item 236: flat noise at n=22), so
+     the shadow starts with no presumption that
+     the gate helps; that is what the shadow
+     record is for.
+
+251. **EXISTENCE LANE — TWO PRICE-EVIDENCE
+     DESIGNS ARE RECORDED AND QUEUED: A SECOND
+     CLOSING-PRICE SOURCE (L10) AND A LAST-MOVER
+     / STALE-LINE WATCHER (L11) (2026-12-11,
+     design records only — nothing built, nothing
+     wired). Plain summary: the desk's closing
+     prices mostly come from one book's route;
+     these notes state exactly what a second,
+     independent close and a watcher for stale
+     lines would need, what item 240 already
+     gave hockey, and what is still missing for
+     basketball and soccer.**
+     L10 — SECOND CLOSING-PRICE SOURCE.
+     WHAT IT IS FOR: a close the desk did not
+     take from the same route as its lock price
+     is the only honest check on the close
+     itself — CLV, the sharp-move testers and
+     every struck-at-close score inherit any
+     error or gap in the single route, silently.
+     WHAT IT NEEDS: (a) a second book's closing
+     moneyline (and totals line/prices where the
+     sport carries them) for every slip game,
+     captured in the same closing window the
+     standing CLV watcher uses (final pre-tip
+     pass, never after the tip, never
+     back-filled — a missed second close is
+     stamped MISSED by name, like the first);
+     (b) stored per game, beside the primary
+     close, as its own fields — source name,
+     captured-at stamp, home/away/draw prices —
+     never merged into or overwriting the
+     primary close; (c) a disagreement rule
+     written before it runs: where the two
+     closes' de-vig favourite shares differ by
+     more than 2.0 points, the game is flagged
+     CLOSE-DISPUTED on the grading record and
+     struck-at-close testers score on the
+     PRIMARY close as now (the record's
+     continuity is not broken by the check that
+     guards it), with the disputed count
+     published per slip.
+     WHAT ITEM 240 ALREADY DID — HOCKEY: item
+     240 wired hockey closes with the
+     ESPN/DraftKings scoreboard route as primary
+     and Pinnacle (sport 19) as fallback, live-
+     verified 4/4 on both routes on 2026-12-11.
+     VERDICT ON THE QUESTION PUT TO THIS LANE:
+     that IS a second source for hockey in the
+     cross-check sense — an independent book's
+     price for the same game in the same window,
+     proven reachable and in range. It is NOT
+     yet the L10 design in full: the fallback is
+     a fallback — it is probed to stand ready
+     and used when the primary fails, not
+     recorded as a standing second close beside
+     every primary close, and no CLOSE-DISPUTED
+     flag exists. What remains for hockey is
+     the smaller half: record the Pinnacle close
+     per game alongside the primary, and add the
+     flag.
+     WHAT REMAINS MISSING — BASKETBALL AND
+     SOCCER: both still close on effectively one
+     route. Basketball closes ride the
+     ESPN/DraftKings CLV route; Pinnacle prices
+     exist in the programme at LOCK (the ghost
+     camera's ref prices) but no standing
+     Pinnacle closing capture is wired for
+     basketball. Soccer has the item-195 fallback
+     route (Pinnacle + ScoreNinety) — but it is a
+     rescue route that runs when the primary
+     fails, proven route-exhausted on S55-04, not
+     a per-game second close; ScoreNinety carries
+     no prices of its own for this purpose.
+     Missing for both sports, in order: a wired
+     second-book closing capture in the closing
+     window; the per-game stored second-close
+     fields; the CLOSE-DISPUTED flag and its
+     published count.
+     BENCH PLAN (when built, before any live
+     reliance): run the second capture in shadow
+     for three full slips; the bench passes only
+     if it records a second close or an honest
+     MISSED stamp for 100% of those slips'
+     games, its stamps are all pre-tip, and the
+     disputed count it reports recomputes by
+     hand from the stored fields on one full
+     slip. No tester spec changes under L10 —
+     it is evidence plumbing, and it lands under
+     the same never-backfill law as the primary.
+     L11 — LAST-MOVER (STALE-LINE) WATCHER.
+     WHAT IT IS FOR: the price-shop and
+     stale-price ideas (STALE-PRICE-HUNTER
+     already sits in the registry scoring zero
+     for want of this input) need to know WHICH
+     book moved last — a book still showing the
+     old price after the reference and the other
+     book have moved is the stale line a hunter
+     would take. One closing snapshot per book
+     cannot show order; order needs a series.
+     WHAT IT NEEDS: (a) timestamped quotes from
+     at least two books plus the Pinnacle
+     reference, for the same fixture, on a
+     cadence fine enough to order moves inside
+     the final hour before tip (the ghost
+     camera's pass cadence — opening / closing /
+     T-5 snapshots — is the floor to beat, not
+     the target: the design asks for a quote at
+     least every 5 minutes inside the final 60
+     minutes); (b) per quote: book, captured-at
+     (second precision), home/away/draw prices,
+     fixture id matched across books by a
+     recorded match key (ESPN id ↔ Pinnacle
+     fixture id), with unmatched fixtures
+     stamped UNMATCHED, never hand-matched after
+     the fact; (c) a move-event derivation,
+     frozen in the design: a MOVE is a de-vig
+     favourite-share change of ≥1.0 point
+     between consecutive quotes from the same
+     book; a STALE event is a book whose price
+     still stands ≥2.0 points of de-vig share
+     behind the reference 10 or more minutes
+     after the reference's move, inside the
+     final hour; (d) storage as an append-only
+     series per slip (the ghost jsonl shape is
+     the model), so the derivation replays from
+     the stored quotes exactly.
+     WHAT WE ALREADY HAVE TOWARD IT: the ghost
+     camera's multi-pass snapshots WITH Pinnacle
+     ref prices beside the book price (verified
+     in the 2026-12-10 ghost file: opening pass
+     rows carry ml + ref_home/ref_away +
+     ref_source "pinnacle"); the CLV receipts
+     series (lock / in-window / closing strikes);
+     the sharp-move testers' opening/closing
+     pair machinery. WHAT IS MISSING: the
+     intra-hour cadence, the cross-book match
+     key as a stored field, and the move-event
+     derivation itself. BENCH PLAN: replay the
+     derivation over one already-captured
+     ghost+CLV day and show, by hand-check on
+     three fixtures, that the events it names
+     are the events in the stored quotes; then
+     one live shadow slip before any tester is
+     allowed to read it. QUEUED: both designs
+     wait behind volume and grading; neither is
+     a registration, and STALE-PRICE-HUNTER's
+     zero stays the honest state until L11
+     lands.
+
+252. **EXISTENCE LANE — THREE MECHANISM DESIGNS
+     ARE WRITTEN DOWN BEFORE ANY TEST, WITH THE
+     INPUTS EACH ONE NEEDS AND AN HONEST COUNT OF
+     WHAT THE SLIPS ALREADY CAPTURE (2026-12-11,
+     design notes only — no tester is registered
+     by this item; any registration later goes
+     through §5 rule 23 with its own mechanism
+     statement). Plain summary: an early-goal
+     fade, a rest/travel/weather family, and a
+     small-league weighting — each is frozen
+     here as a design, and each note says
+     plainly which of its inputs exist tonight
+     and which do not.**
+     L12 — IN-PLAY OVERREACTION FADE AFTER AN
+     EARLY GOAL (soccer). THE DESIGN: when a
+     soccer game's first goal is scored inside
+     the opening 20 minutes, the in-play price
+     of the scoring side shortens past what one
+     early goal is worth; the frozen form to
+     test is: back the TRAILING side (or the
+     draw, in the three-way read) at the first
+     recorded in-play price at least 5 minutes
+     after the goal, only where that price is at
+     or above the side's pre-game de-vig fair
+     price, flat 25m, struck at that recorded
+     in-play price — never at a price read
+     later. FROZEN INPUTS IT NEEDS, ALL PRE-
+     DECISION: (1) the pre-game moneyline set +
+     de-vig shares (the lock record); (2) the
+     goal event — scoring side and match minute;
+     (3) a timestamped in-play price series
+     carrying the match clock, so "5 minutes
+     after the goal" is a recorded read, not a
+     reconstruction; (4) the final score (the
+     standing two-source grading).
+     WHAT WE ALREADY CAPTURE: (1) YES — every
+     slip-58 soccer game carries its lock
+     moneyline set, draw price and de-vig
+     fields. (4) YES — grading as it stands.
+     (2) PARTLY, BY DERIVATION ONLY: the live
+     trail records score + period/clock rows
+     through the game, so the first score-change
+     row bounds the goal minute to the trail's
+     polling interval — but no goal-event field
+     (scorer side + minute as an event) is
+     captured anywhere, and the trail does not
+     run on every game (slip 58 names S58-01 and
+     S58-06 not trackable; hockey is not
+     trail-tracked at all, which does not bind
+     this soccer design but bounds its slate).
+     (3) PARTLY: the trail rows carry in-play
+     moneyline fields, but on the recorded
+     soccer rows they are frequently null (the
+     trail's price route is the scoreboard's,
+     and in-play prices land only where that
+     route posts them) — a fire struck "at the
+     first recorded price ≥5 minutes after the
+     goal" would honestly have no price on a
+     named share of games, and that share is
+     itself unmeasured tonight. GAPS, NAMED: a
+     goal-event capture (side + minute from a
+     dated source), and a measured in-play price
+     coverage count over one full soccer slate
+     before any registration — the design is
+     QUEUED behind those two, and any version
+     tested on halftime prices instead would be
+     a different, weaker design and must be
+     filed as such (the halftime extension
+     carries HT scores on soccer but its HT
+     price fields stand blank on the recorded
+     rows — it is not a substitute input).
+     L13 — REST / TRAVEL / WEATHER MECHANISMS.
+     THE DESIGN SPACE, FROZEN AS THREE SEPARATE
+     ARMS (they are not one tester): (a) REST —
+     back the side with ≥2.0 more rest days
+     (the REST-EDGE shape, already in the
+     registry's history — a new arm must pass
+     the graveyard check against it under
+     PROVING rule 8, or state its difference);
+     (b) TRAVEL — fade a side whose last match
+     was away and whose travel class to this
+     fixture is the longest the intake records,
+     when it is also the shorter-rested side;
+     (c) WEATHER — soccer only: fade the
+     favourite where recorded match-day weather
+     at the venue (rain or wind above a line
+     this note does NOT set, because no weather
+     input exists to set it against) compresses
+     scoring. FROZEN INPUTS NEEDED: per team —
+     last-match date (rest days), last-match
+     venue city + this fixture's venue city
+     (travel), next-match date (congestion —
+     see below), and for (c) a dated match-day
+     weather record for the venue city.
+     WHAT WE ALREADY CAPTURE (slip 58, 18
+     games, counted from the files): rest_days
+     home/away — 18/18 games carry both fields;
+     fixture_dates blocks — 11/18 (the other 7
+     carry the derived rest/travel text without
+     the full block); travel_class — 18/18 carry
+     the field, as derived TEXT (last-match city
+     + this venue's city, read from ESPN
+     schedules), not as a coded distance or
+     class code a scorer can threshold without
+     a parsing step that must itself be frozen;
+     venue (name + city) — recorded on the
+     games checked. NOT CAPTURED on slip 58:
+     schedule_density / rest_load / congestion —
+     the fields stand NOT_AVAILABLE on the slip
+     (the density step derives congestion at
+     lock; on slip 58's own records the derived
+     values did not land as scorer-readable
+     fields), standings_at_lock on the soccer
+     partition (named NOT_CAPTURED per game at
+     item 238), availability/news (NOT_CAPTURED,
+     item 237's named gap), and WEATHER — no
+     weather field exists in any slip partition
+     or capture file in the programme; arm (c)
+     is honestly NOT TESTABLE today and this
+     note registers it as a design with a
+     missing input, not as a queued build.
+     THE L35 NOTE: the congestion tester in
+     another lane covers the capturable part of
+     this family — rest + fixture-date density,
+     the inputs that DO land — and this note
+     claims no duplicate of it; L13's remainder
+     after L35 is exactly the travel-class
+     coding and the weather input, both named
+     gaps above.
+     L14 — SMALL-LEAGUE SLATE WEIGHTING. THE
+     DESIGN: the desk's slates mix big leagues
+     and small ones in one pooled read; the
+     frozen form to test is a WEIGHTING, not a
+     pick rule — in any pooled verdict or
+     syndicate weight that reads across leagues,
+     a fire from a league whose season-to-date
+     graded count in this programme is under 30
+     games counts at half weight until that
+     league crosses 30, so a thin league's hot
+     month cannot carry a pooled line (the
+     split-half idea, applied to leagues).
+     FROZEN INPUTS NEEDED: (1) a league field on
+     every game (which league, in a stable
+     naming the harness can group by); (2) the
+     per-league graded count to date, computed
+     from the ledger only; (3) for the stronger
+     form of the design, a per-league record of
+     price completeness (did the game's prices,
+     totals and closes all land?) so "small"
+     could mean thinly-CAPTURED as well as
+     thinly-played. WHAT WE ALREADY CAPTURE:
+     (1) YES — league is carried on 18/18
+     slip-58 games (Super Lig, Bundesliga,
+     Serie A, Ligue 1, Belgian Pro League,
+     La Liga, Primeira Liga, NBA, NCAAM, NHL on
+     this slate alone — the small-league
+     question is this programme's normal state,
+     not an edge case). (2) DERIVABLE — the
+     ledger carries the games; no per-league
+     graded-count field is published today (the
+     board carries by_league for draw-consensus
+     only), so the count must be built as a
+     display field before the weighting can be
+     shadowed. (3) PARTLY — capture completeness
+     exists per slip in pieces (totals freeze
+     verdicts, CLV coverage, the capture_
+     completeness board field), not sliced per
+     league. GAPS, NAMED: the published
+     per-league count + completeness slice, and
+     a decision this note deliberately leaves
+     to its registration day: whether "league"
+     groups at the competition level (Serie A)
+     or the country-tier level — the files
+     support the competition level today.
+     QUEUED as a shadow weighting only: it
+     would publish what pooled lines WOULD read
+     at half-weight before it may touch any
+     verdict, under §5 rule 24.
+
+253. **EXISTENCE LANE — THE GRAVEYARD GETS A
+     READER BEFORE IT GETS A MODEL: A DESIGN
+     NOTE FOR SCORING NEW IDEAS AGAINST THE
+     BURIED (2026-12-11, design note only — no
+     model is built, trained or run by this
+     item). Plain summary: the graveyard already
+     holds 36 burials with their records and
+     causes of death written in plain words;
+     this note states what those burials share,
+     and what a future scorer of new ideas would
+     need, so that one day a new idea can be
+     told — before a single game is spent on it
+     — "you look like the ones in the ground."**
+     WHAT THE BURIED SHARE (read off
+     proving/graveyard.json tonight, 36 entries;
+     families counted as filed): (1) FITTED
+     STRENGTH THAT DID NOT TRAVEL — the largest
+     shared feature: the frozen-lineage kings'
+     forward claims (+51% to +54% fitted,
+     −6% to −17% out-of-sample at the vault
+     opening), FORWARD-1b, the graduated-scope
+     flips (refuted on five courts): the idea
+     was proven on games it had already seen and
+     the proof was the fitting. (2) ONE COURT'S
+     MEDICINE, ANOTHER'S POISON — the same
+     surgery (overround tightening) crowned
+     three courts and destroyed the fourth's
+     edge; mechanism families die by CONTEXT,
+     not by name: stack translations, band
+     edges and thresholds carried a context
+     (court, era, price band) that the name of
+     the idea did not mention. (3) PRICE-BAND
+     AND THRESHOLD ARTEFACTS — the dog
+     [2.50, 2.60) band, the ball-threshold queue,
+     ABLATE idx8's single-fire signal: edges
+     that lived inside one narrow slice and
+     shrank or inverted as the census grew —
+     small changed-pick counts at birth (1–5
+     fires) is the loudest single number the
+     burials share. (4) MIRROR DEATHS — fades
+     and follows of the same underlying record
+     dying in pairs (the family counts pair up:
+     legacy/regime/quantum/selector/vanguard
+     stacks, totals-extreme, fade-grand,
+     hot-king — 2 entries each), i.e. the
+     underlying record was noise, so both
+     directions of betting on it lost to the
+     margin. (5) DEATH BY SPORT — slices buried
+     inside live pooled records (hockey drags,
+     per-sport kills): the pooled idea survived
+     its parts, or died of one part — either
+     way the burial record that teaches is the
+     SLICE's, not the headline's.
+     WHAT A SCORER OF NEW IDEAS WOULD NEED
+     (the design): INPUTS, all frozen at the
+     idea's registration and all already on
+     file for every burial — (a) the fitted /
+     practice line the idea is sold on, beside
+     the forward line of every buried idea in
+     its family (the divergence is a feature,
+     not a vibe); (b) the changed-pick / fire
+     count the fitted claim rests on; (c) the
+     family + mechanism tags, matched against
+     the graveyard's family field and the
+     PROVING rule 8 graveyard check that
+     already binds registrations by hand;
+     (d) the price-band / threshold narrowness
+     (the width of the slice the edge lives in,
+     as a share of the priced population);
+     (e) the context tags the burial records
+     carry implicitly — court, sport, era —
+     made explicit fields, because feature (2)
+     above says context is where these ideas
+     die. OUTPUT, frozen in the design: not a
+     probability and not a verdict — a
+     NEAREST-BURIALS REPORT: the three buried
+     entries most like the new idea on
+     (a)–(e), their records at death, and their
+     causes of death in their own words, filed
+     with the registration so the overseer (and
+     the owner) read the resemblances before
+     the games do. A scorer that outputs a
+     single number would be fitted on 36
+     burials — a sample this note itself would
+     flag under feature (3) — so the design
+     forbids the number until the graveyard is
+     far larger. BUILD ORDER, QUEUED: first the
+     explicit context fields on graveyard
+     entries (a record act, back-filled only
+     from what the entries already state, never
+     inferred), then the nearest-burials report
+     as a registration-time printout, and only
+     then — at a graveyard size a future
+     pre-registered filing names — any scoring
+     model. NO MODEL THIS RUN: nothing here is
+     trained, fitted or scored tonight, and no
+     registration is refused or delayed by this
+     note; the by-hand graveyard check (PROVING
+     rule 8) remains the binding gate until the
+     report exists.
+
+254. **EXISTENCE LANE — CORPSE-HUNTING GOES
+     OUTSIDE: THE SCOPE IS SET AND THE FIRST TWO
+     LAWFUL PUBLIC SOURCES ARE NAMED
+     (2026-12-11, scope and design only — no
+     source is scraped, fetched or tracked by
+     this item; the tracking build is a queued
+     act under this registration). Plain summary:
+     the desk's declared business (§4 stance,
+     L1/L3 filing) is finding reliably wrong
+     pickers; the richest supply of pickers with
+     long public records is outside this
+     programme, and this item names where the
+     desk will look first — two public sources
+     whose records can be read without an
+     account, a paywall, or any circumvention.**
+     THE SCOPE, FIXED IN ADVANCE: an external
+     picker becomes a corpse-hunting candidate
+     only on the same terms as an internal one —
+     a public record of dated picks, stated
+     BEFORE the games they pick, at stated or
+     recordable prices, over at least 100 picks,
+     graded by this desk against results from
+     the desk's own two-source grading, never on
+     the source's own claimed record. A picker
+     is a CORPSE (fadeable) only when its graded
+     record is negative on the full record AND
+     on both halves of it (the split-half test,
+     §5 rule 16 as amended — the same test, so a
+     corpse and a graduate are judged by one
+     ruler). Fading a corpse, when one is ever
+     registered, goes through §5 rule 23
+     (mechanism: the counterparty is the picker
+     and its audience; the error is whatever
+     its record shows it repeating) and a frozen
+     spec, like every other registration. Until
+     a corpse is graded on 100+ picks here, it
+     is a WATCH name, and watch names are
+     published as watch names — never as
+     verdicts.
+     SOURCE 1 — OLBG (olbg.com), THE TIPSTER
+     TABLES. Public tipster competition tables
+     and individual tipster records, readable
+     without an account: each tipster carries a
+     long dated pick history with the tip, the
+     event and the price taken, and the tables
+     rank tipsters by their own recorded results
+     — the bottom of a large, old table is
+     exactly the population corpse-hunting
+     exists for, and its size is the point:
+     hundreds of pickers with hundreds of picks
+     each is a field no internal registry can
+     match. WHAT THE TRACKING BUILD WOULD TAKE:
+     for a named watch list of tipsters (chosen
+     by the pre-registered scope above, worst
+     long records first), per pick: tipster,
+     event, pick, price, date/time stated, and
+     the desk's own graded result. LAWFUL-USE
+     NOTE, PART OF THE DESIGN: only what the
+     public pages show; no login, no paywall
+     circumvention, no bulk automated collection
+     until the site's terms and robots position
+     have been read and recorded in the build
+     item — if automated collection is not
+     permitted, the build falls back to the
+     OWNER-PICKS pattern (item 241): manual,
+     dated transcription into a jsonl pick file,
+     which is slower and smaller and honest.
+     SOURCE 2 — COVERS (covers.com), THE PUBLIC
+     PICKS AND CONSENSUS PAGES. Public expert
+     picks and public consensus percentages,
+     readable without an account: named experts
+     publish dated picks against stated lines,
+     and the consensus pages publish how the
+     public money/handicapping vote splits on
+     each game — two different corpse shapes in
+     one source (a reliably wrong named picker,
+     and a reliably wrong crowd extreme, the
+     external form of PUBLIC-HEAVY-FADE's
+     mechanism). WHAT THE TRACKING BUILD WOULD
+     TAKE: per pick: expert or consensus line,
+     game, pick, stated price/line, date/time
+     stated; per consensus read: game, the
+     percentage split, the stamp — each read
+     recorded as a dated snapshot, never
+     reconstructed after the game. LAWFUL-USE
+     NOTE: identical to Source 1 — public pages
+     only, terms/robots read and recorded at
+     build, manual transcription fallback, and
+     consensus snapshots are the desk's own
+     dated reads (a snapshot not taken before
+     the tip does not exist and is never
+     back-filled).
+     WHAT THIS ITEM DOES NOT DO: it fetches
+     nothing, names no individual picker (a
+     name becomes a watch name only when the
+     tracking build grades its first picks
+     under the scope above), registers no
+     tester, and spends no games. QUEUED: the
+     tracking build — watch-list selection under
+     the scope, the pick-file format (the
+     owner_picks.jsonl shape is the model), and
+     the terms/robots record for both sources —
+     is the next corpse-hunting act, and the
+     1,000-game verdict (L2/L37 filing) is what
+     would promote this line from queued to
+     main business.
+
+255. **EXISTENCE LANE — REGISTRATIONS BATCH 2: FOUR NEW TESTERS THROUGH
+     THE RULE-23 GATE (REGISTRY 104 → 108, ACTIVE BETTING TESTERS 93 →
+     93); THREE HONEST NULLS; THE PUBLIC-HEAVY SPLITS GO TO THE WATCH
+     LIST (2026-12-11, filed at fresh 246; slip 58 locked and
+     untouched).**
+
+     REGISTERED (4), each born at an honest zero with mechanism_first:
+     true, each funded by one lawful displacement (worst careful score
+     first among the ≥60-priced pool; the starved branch for the
+     fourth), records of the displaced frozen at the 246 board and
+     buried with corrections entries (act:
+     proving/lane2_displacement_act_2026-12-11.py; scorers:
+     proving/lane2_scorers.py, merged at all four checklist points in
+     the same act; specs: proving/lane2_specs/):
+
+     (1) FADE-THE-DESK (kind fade_desk_chosen). Mechanism as filed: the
+     counterparty is the desk itself — its settled chosen bets on slips
+     34–48 stand 19-25, −26.47% — because its confidence fires, Grand
+     Pick and named-gap calls read the same de-vig shares and
+     differentials every other bettor reads and chase the apparently
+     safest story, overweighting the obvious side and underweighting the
+     price paid. Spec: for each slip ≥ 59, fade every chosen bet in the
+     locked bet layer at the other side's recorded price (chosen
+     favourite → back the dog; chosen dog → back the favourite; a chosen
+     draw never fires — no single opposite side, the fade-grand
+     precedent), flat 25m. The min_slip: 59 gate is frozen inside the
+     spec: slip 58 is NEVER scored by this kind (bench-verified 0 fires
+     over all 854 ledger rows); first possible fires are slip 59's
+     chosen bets at slip 59's grading. Seat: displaced WEATHER-FADE-DOG
+     (84 priced, 30-54, −236.25m, −9.42%, careful −6.94% — the worst
+     remaining careful score in the ≥60-priced pool).
+
+     (2) FOLLOW-THE-MOVE (kind late_move_no_news_follow). Mechanism as
+     filed: the counterparty is the slow book and the bettors who assume
+     a late no-news move is noise — money that moves a de-vig price by
+     four or more points in the final hour usually knows something the
+     public feed has not printed, and the smaller books copying the move
+     are lagging the information, so their stale closes still pay the
+     side the move ran toward. Spec: identical frozen inputs to its
+     item-241 sibling LATE-MOVE-NO-NEWS-FADE — |de-vig move in the final
+     60 minutes (CLV receipt series)| ≥ 4.0 points AND news_flag == '0'
+     — betting the side the move ran TOWARD at the recorded closing
+     price, flat 25m. The pair fights on fresh games; one of them is
+     refuted by the record, not by argument. Honest capture state,
+     shared with the sibling: news_flag is blank on all 246 fresh rows,
+     so both fire nothing until a lock intake populates it (bench: 0
+     fires over the full ledger for both). Seat: displaced SHARP-
+     FOLLOW-3 (90 priced, 44-46, −168.04m, −7.47%, careful −5.60%).
+
+     (3) DRAWS-ONLY-SOCCER (kind draw_devig_share). Mechanism as filed:
+     the counterparty is the recreational bettor who never backs a draw
+     and the bookmaker who prices for that crowd — the draw's price
+     drifts longer than its true chance in genuinely even games. Spec,
+     defined from fields actually captured: soccer only; the draw's de-
+     vig implied share (from the row's recorded prices) ≥ 27.0% → bet
+     the draw at its recorded draw price, flat 25m; unrecorded draw
+     price = no pick; judged per sport. Field evidence: slip 58's locked
+     soccer partition carries draw_price + draw_devig_pct on all 7
+     soccer games (shares 22.51–29.56%); all 93 fresh soccer ledger rows
+     carry a recorded draw price. Distinct from DRAW-BAND (raw price
+     band) and DRAW-CONSENSUS-4 (king votes) — bench behaviour over the
+     246: 18 fires. Seat: displaced MARGIN-ELO (246 priced, 127-119,
+     −159.65m, −2.59%, careful −2.31%) — the candidate's board line
+     only; the margin_elo.py module other scorers use is untouched.
+
+     (4) SHORT-REST-FADE (kind short_rest_fade) — the L35 congestion
+     tester, REGISTERED because the fields exist. Field inspection
+     first: the ledger carries rest_days_fav / rest_days_dog on 237 of
+     238 fresh rows (246 fresh games), and slip 58's partitions carry
+     rest_days_home / rest_days_away on all 18 games. Named absences the
+     spec never reads: congestion_games_8d (0 of 246 fresh rows — the
+     dead fields CONGESTION-FADE was gated on), travel miles (0 of 246;
+     travel exists only as free-text travel_class), and slip 58's
+     congestion / schedule_density / rest_load blocks (NOT_AVAILABLE /
+     NOT_CAPTURED at lock). Mechanism as filed: the counterparty is the
+     bettor who prices the team sheet and ignores the calendar — a side
+     on one or two days' rest against an opponent with at least two
+     extra days carries tired legs the market is slow to price. Spec:
+     exactly one side short-rested (its rest_days ≤ 2.0 AND the other
+     side's ≥ its own + 2.0) → bet the RESTED side at its recorded
+     price, flat 25m; both/neither or unrecorded rest = no pick.
+     Distinct from REST-EDGE, HOMEDOG-REST and CONGESTION-FADE — bench
+     behaviour over the 246: 9 fires. Seat: displaced CONGESTION-FADE
+     under the starved branch — 0 fires in 246 fresh games, its frozen
+     fields populated on 0 of 246 rows; the replacement covers the same
+     congestion idea on fields that exist.
+
+     Displacement order note: the three priced displacements were taken
+     worst-careful-first (−6.94, −5.60, −2.31). No positive-careful
+     tester was displaced: the next ≥60-priced candidate stands at
+     UNANIM-FADE, careful +6.54. All seals verify (no broken seals); a
+     full scorer-execution pass over all 94 active candidates on the 246
+     fresh rows ran with zero failures. Harness convention, stated
+     honestly: at the next board run the harness recomputes every
+     candidate over the full fresh universe, so DRAWS-ONLY-SOCCER and
+     SHORT-REST-FADE will show their historical fire counts on slips
+     49–57 games at that point (18 and 9 on today's bench), exactly as
+     yesterday's six do; FADE-THE-DESK is spec-gated to slip 59+
+     regardless, and FOLLOW-THE-MOVE fires nothing until news_flag is
+     populated.
+
+     HONEST NULLS (3). L7 fade-the-grand-pick — NULL, ALREADY
+     REGISTERED: FADE-GRAND (family fade-desk-grand-pick) has been
+     active since the 2026-12-02 brainstorm batch, betting against the
+     desk's Grand Pick on every slip at the opposing side's recorded
+     price; its board record at fresh 246 is 5 priced, 0-5, −125.00m,
+     −100.00%, careful −14.29%. Registering it again would duplicate a
+     live candidate under a second name; no seat was spent. (FADE-THE-
+     DESK's slip-59+ fires will include the Grand Pick game, since the
+     Grand Pick is one of the chosen three — the overlap is a
+     team/overlap-feed fact, not a registration bar.) L34 referee-
+     tendency — HONEST NULL: (1) referee assignment is not a frozen per-
+     slip input — data_core/referee_capture.py exists with verified pre-
+     game routes for NBA and NHL (soccer explicitly NOT CARRIED) but ran
+     exactly once (2026-12-02) and is wired into no lock template or
+     intake, and no referee field exists in the ledger, any slip
+     extension, or any slip 49–58 lock file; (2) no frozen referee-
+     tendency measure exists anywhere in the captured inputs. Re-entry
+     condition, named: referee_capture armed in the lock template
+     producing a per-game frozen assignment field, plus a frozen
+     tendency table built from graded games. No scraper was built this
+     run. L30 most-viewed-strategy fade — HONEST NULL: the site records
+     no views (status.json carries no views/visits field; exporter and
+     page carry no view, pageview, analytics, counter or visit
+     tracking), so there is nothing lawful to register. Building view-
+     tracking is a SEPARATE OWNER DECISION, flagged here and not built.
+
+     WATCH ITEMS (L8). The per-sport and price-band splits of PUBLIC-
+     HEAVY-FADE (registered item 241) are drafted with their own rule-23
+     statements ready (PUBLIC-HEAVY-FADE#basketball / #soccer / #hockey,
+     and a dog-price-band split) but are NOT registered, for two
+     recorded reasons: after this batch's four displacements the
+     remaining ≥60-priced pool is entirely positive-careful (next worst
+     UNANIM-FADE +6.54), so displacing a positive tester to fund sub-
+     splits is not the displacement law's shape; and the parent itself
+     has zero fires and no board record yet — the board already reports
+     it per sport for free, so a split earns its own seat only once the
+     parent has a record worth splitting. Revisit when the parent posts
+     priced fires or a lawful displacement frees up.
+
+     MERGE DEBT FOR SLIP 59, NAMED: intake_slip59.py must add
+     lane2_scorers to its merged-scorer list (the registration
+     checklist's fourth merge point), the same step item 238 performed
+     for reason_first_scorers.
+
+256. **EXISTENCE LANE — POST-MORTEMS FILED FOR THE EIGHT (L28): THE SIX DISPLACED AT ITEM 241, FORWARD-1 AND LONGSHOT-FADE-4, WITH THE AUTOPSY RULE (2026-12-11).**
+
+Drafted 2026-12-11 for filing in the graveyard records. NOT filed in
+CONTINUITY.md or any shared file by this lane — returned to the parent
+for filing.
+
+Sources read for every paragraph: `proving_board.json` (board frozen at
+246 fresh games for the six displacements; 175 for FORWARD-1; 194 for
+LONGSHOT-FADE-4), `candidates.json` (registered mechanism/spec),
+`graveyard.json` (record at death / cause of death), and CONTINUITY.md
+§8 items 163, 192, 210 and 241. All records are flat 25m unless stated.
+"Careful score" = the board's shrunk ROI, the ranking item 241 used.
+
+---
+
+The six testers displaced on 2026-12-11 (CONTINUITY §8 item 241)
+
+Displaced under the tester-budget cap, worst careful score first, one
+displacement per new rule-23 registration, all at least 60 priced,
+records frozen at the 246 board. Displacement is a budget verdict,
+not the kill rule — none of the six was killed on its own kill line
+as a whole tester (individual sport slices of some were buried
+earlier, as noted).
+
+FADE-REGIME (family: fade-grand-king) — displaced for PUBLIC-HEAVY-FADE
+
+FADE-REGIME claimed that the sitting Grand King was reliably wrong, so betting against the Regime TIGHTENOVR93 king's pick on every moneyline game (king on the favourite → back the dog, king on the dog → back the favourite, no bet against a draw call) would profit; the record showed the opposite — on the frozen 246 board it priced 61 games and went 23W–38L for −416.60m, a −27.32% return, the worst careful score of any qualifying tester at −18.31%, and its basketball slice had already been buried at item 163 — so the king it faded was not wrong often enough, or not at prices that paid, for the fade to work. Before this family is ever revived we would check, on fresh games only, that the king being faded is still the sitting crowned king and is still losing out-of-sample at the prices actually recorded (not on its fitted record), that the fade is judged sport by sport rather than pooled, and that it does not simply duplicate WORST-KING-FADE, the per-sport worst-king fade registered the same night this one was displaced.
+
+UNANIM-FOLLOW (family: king-unanimity-follow) — displaced for LATE-MOVE-NO-NEWS-FADE
+
+UNANIM-FOLLOW claimed that when all five sitting kings agreed on one side, that unanimity was strength worth following at the recorded price; the record showed a coin-flip record at losing prices — 64 priced games, 32W–32L, −360.55m, −22.53%, careful score −15.34%, the second-worst among the displaced six — meaning unanimous picks won no more often than chance and were priced as if they should have won far more. Before this family is ever revived we would check, pre-registered on fresh games, how often unanimity actually occurs and at what average price, whether the unanimous side is systematically the overpriced favourite, and whether the signal has any life left once it is separated from its opposite number (the unanimity-fade family) so a revival is a new mechanism and not the same coin re-flipped.
+
+HOTKING-50 (family: trailing-hot-king-rotation) — displaced for POST-BLOWOUT-REBOUND
+
+HOTKING-50 claimed that recent form identifies the king worth following, so for each game it followed whichever sitting king had the best return over the trailing 50 graded games in the same sport (no bet before 20 graded games of history, no bet on an exact tie); the record showed the rotation chased noise — 93 priced games, 45W–48L, −395.87m, −17.03%, careful score −12.88% — a sub-.500 record bought at favourite-heavy prices, with its basketball slice already buried at item 163 (63 priced, 34W–29L, −101.33m, −6.43%). Before this family is ever revived we would check, on fresh games and with the window fixed in advance, whether any trailing window (not just 50) actually predicts a king's next stretch better than simply following the board's standing leader, and whether the rotation's turnover is just re-buying whichever king's last few priced wins were luck.
+
+CONFLUENCE-2 (family: confluence) — displaced for WORST-KING-FADE
+
+CONFLUENCE-2 claimed that agreement across unrelated mechanisms is worth more than any one mechanism, so it fired only when at least two different families — the five kings' majority, SELECT-GAP10's model gap, PINN-GAP3's price gap, and FORWARD-1's price threshold — named the same side; the record showed that even that selectivity lost everywhere — 79 priced games (167 no-picks on the 246 board, so it was rare by design, as registered), 38W–41L, −326.86m, −16.55%, careful score −11.99%, and it lost in every sport separately (basketball 52 priced, 30W–22L, −8.64%; hockey 17 priced, 6W–11L, −30.77%; soccer 10 priced, 2W–8L, −33.50%). **Yes — this autopsy supports item 241's watch note: CONFLUENCE-2 does show the consistency pattern, because its losses are not one bad sport or one bad slip carrying a pooled number; it was negative in all three sports on a selective, agreement-only record, which is exactly the shape a future fade decision needs, and a fade of CONFLUENCE-2 should be treated as a live next-batch candidate (item 241 notes it needs a seventh displacement).** Before the confluence family itself is ever revived in its original follow form we would check, on fresh games, that at least two of its voting families are independently positive out-of-sample at the time they vote — agreement among losing mechanisms only manufactures confident losers — and any revival must be kept separate from the fade-of-confluence question so the two are never scored as one idea.
+
+FADE-ALL (family: fade-portfolio) — displaced for HOMEDOG-BB-190-260
+
+FADE-ALL claimed that "fading works" could be judged as one claim, so it bet once, as a single wallet, whenever every firing member of its frozen fade list (fade-regime, anti-portfolio, anti-portfolio-2, unanim-fade, sharp-fade-3, fade-grand, dissent-vg) agreed on the same side; the record showed the portfolio concentrated the fades' worst sports rather than diversifying them — the largest record of the six, 187 priced games, 81W–106L, −542.14m, −11.60%, careful score −10.00%, positive only in basketball (73 priced, 33W–40L, +2.38%) and deeply negative in hockey (55 priced, 23W–32L, −19.39%) and soccer (59 priced, 25W–34L, −21.63%). Before this family is ever revived we would check the member list first — several members are no longer live testers (fade-regime was displaced the same night), so the frozen portfolio cannot simply be switched back on — then re-check, sport by sport on fresh games, that a unanimous fade agreement adds anything over its best single member, since the pooled record says the agreement mostly agreed on hockey and soccer losers.
+
+TOTALS-EXTREME-FADE (family: totals-extreme-line-fade) — displaced for OWNER-PICKS
+
+TOTALS-EXTREME-FADE claimed that extreme totals lines are shaded by public over-money and recency scoring, so the highest lines regress down and the lowest regress up — fire the under at a recorded line of 235 or more and the over at 216 or less, using only the recorded line and prices; the record showed the extremes did not regress enough to pay — 114 priced games, 54W–60L, −288.41m, −10.12%, careful score −8.01%, the least-bad of the six displaced but still clearly losing, and its soccer slice had already been buried at item 163 (75 priced, 36W–39L, −157.45m, −8.40%). Before this family is ever revived we would check, with sport-appropriate bands registered in advance for each sport (the frozen 235/216 bands were basketball points bands, and cross-sport transfer earns no credit under the per-sport policy), that actual totals on fresh games really do fall short of extreme high lines and clear extreme low lines by more than the recorded prices already charge for, and that the effect is not already captured by the totals-gap family.
+
+---
+
+FORWARD-1 (family: pfav-threshold, CLOSED) — killed at item 163
+
+FORWARD-1 claimed a single price rule could sort favourites from live underdogs — back the underdog whenever the market favourite's de-vig win probability (pfav) was below 0.675, otherwise back the favourite, with sides defined by recorded price; the record killed it on the pooled kill rule at slip 54's grading — 175 priced games, 78W–97L, −93.85m, −2.15%, having stood at +1.29% on 136 before slip 54 alone went 15W–24L, −137.77m, −14.13% — and the pooled deficit was hockey, confirmed a third time (hockey 37 priced, 12W–25L, −326.37m, −35.28%, against basketball 63 priced, 39W–24L, +5.84% and soccer 75 priced, 27W–48L, +7.50%), with no post-hoc exclusion made and the pfav-threshold family closed, ending the rolling-double's first vehicle (its +6.66% baseline and +13.32% target stay on record as history). Before this family is ever revived we would check, pre-registered and on fresh games only, whether the 0.675 threshold — never refitted — still separates anything once hockey is faced honestly: either a new candidate that is registered and judged as a basketball/soccer-only mechanism from birth with its own fresh record, or proof on a fresh hockey record that the drag is gone; we would also check its price quality (only 46 of 128 CLV-priced picks, 35.9%, were CLV-positive), because a threshold rule that does not beat the close has no mechanism left to revive.
+
+LONGSHOT-FADE-4 (family: price-band, CLOSED) — killed at item 210
+
+LONGSHOT-FADE-4 claimed the favourite–longshot bias could be harvested from the other side — when the underdog was priced 4.0 or more, bet the favourite, on the strength of our own 616-game map showing backing dogs at 4.0 or more had returned −24.64%; the record showed the favourites won often and still did not pay — 65 priced games, 47W–18L (a 72.3% win rate), −3.02m, −0.19%, killed at slip 55's grading exactly as item 192 had pre-registered (even winning all six of its slip-55 lock-time fires at their recorded prices would have returned only +68.05m against its −71.07m standing, leaving it at −0.19% past the 60-priced kill line), and its family (price-band) was closed with it. Before this family is ever revived we would check the prices, not the win rate: on fresh games, what the favourites in the 4.0-plus dog band actually cost on average and whether that average price can ever return more than the favourites win, whether a narrower dog band or a minimum favourite price changes the arithmetic — either of which would be a new candidate with its own fresh record, not a revival — and whether the original map's longshot bleed still exists on fresh games at all, because LONGSHOT-FADE-4's own forward record says the bleed, if real, is already fully priced into the favourite's price.
+
+---
+
+Checklist amendment text (draft, for the §5 / checklist filing)
+
+> **Autopsy rule:** an autopsy is a required step in every burial or
+> displacement, filed the same night in the graveyard record — one
+> paragraph stating what the mechanism claimed, its exact priced
+> record at death (games priced, wins–losses, return), and what must
+> be checked before its family is ever revived. A burial or
+> displacement without its autopsy filed that night is not complete,
+> and no family may be revived until its autopsy's checks have been
+> run on fresh games.
+
+257. **EXISTENCE LANE — STUDIES AND SITE BATCH: THE PROSECUTION OF THE
+     LEADER, SPLIT-HALF AND RECENT-FORM FIGURES, THE OVERLAP-FREE
+     PORTFOLIO LINE, THE ANTI-CHAMPION STUDY, THE CORPSE TABLE, THE
+     DISAGREEMENT LOG, THE WOULD-BE-LIVE LEDGER, FEED-HEALTH STAMPS, THE
+     FIVE-WAYS STUDY AND THE FACTORY LINE (2026-12-11, all computed on
+     the 246 board; machinery: proving/lane3_studies.py, published as
+     status.lane3_studies / status.feed_health).**
+
+     L27 THE PROSECUTION — the standing script attacks INVERSE-VANGUARD
+     (117-129, +914.77m, +14.87% on 246) and is now stage 11 of the
+     auto_grade chain: after self-check, the prosecution re-runs on the
+     freshly graded board at EVERY grading, recorded in the run report's
+     stage list — a recorded step, not a gate (a study failure is named
+     and never un-grades a passed grading). FIRST VERDICT, IN FULL:
+     NOTHING FAILED. Split halves: first half 59-64, +21.87% (123 bets);
+     second half 58-65, +7.88% (123) — positive on each half. Per sport:
+     basketball 47-51, +18.63% (98 priced); hockey 40-15, +16.11% (55);
+     soccer 30-63, +10.19% (93) — all three positive. Price bands: under
+     1.50 +22.10% (23 bets); 1.50–1.99 +8.71% (66); 2.00–2.99 +13.90%
+     (63); 3.00+ +18.09% (94) — all four positive. Best slip removed
+     (slip 53): 95-111, +6.49% on 206 — still positive, the thinnest
+     margin in the report. Best sport removed (basketball): 70-78,
+     +12.39% on 148. The plain verdict line is published on the leader's
+     strategy page. Report: hidden_files/lane3_prosecution_report.json.
+     The leader therefore PASSES the split-half test the L16 amendment
+     and the 1,000-game verdict ask for — and still stands BELOW its
+     scaled luck bar (+14.87% real vs the bar, item 242), so under the
+     §4 stance it remains 'not yet proven' on the bar while surviving
+     its prosecution: both facts stand, neither cancels the other.
+
+     L16 (compute half): split-half agreement computed for every
+     candidate and published in the feed (per_candidate split_half +
+     plain line); under 20 priced reads 'not enough games' honestly.
+     Positive on BOTH halves (10): totals-gap, sharp-fade-3, unanim-
+     fade, rest-edge, inverse-vanguard, totals-gap-p3, beat-the-close,
+     ml-shadow-2, live-lag, portfolio-top3. L19 RECENT FORM: an
+     exponential-decay view (half-life 60 games, never zero) per
+     candidate, labelled on the site exactly 'Recent form — a view, not
+     a verdict'; the leader's recent form is +10.23% against its +14.87%
+     full record — cooler lately, stated as a view only.
+
+     L20 THE PORTFOLIO LINE: the combined top five by careful score
+     (LIVE-LAG 40.56, SHARP-FADE-3 23.58, TOTALS-GAP-P5M1 15.60,
+     INVERSE-VANGUARD 13.25, STAKE-KELLY25 12.37) with overlap removed —
+     same game, same side counted once, the higher careful score keeps
+     the bet; 109 shared bets removed — stand 174-167 on 341 bets,
+     +19.92%, +$339.62 at flat $5. Published on Home and Leaders and in
+     the feed. L31 THE ANTI-CHAMPION STUDY: the current month's worst
+     five active testers at 60+ priced (FADE-REGIME −27.32%, UNANIM-
+     FOLLOW −22.54%, HOTKING-50 −17.03%, CONFLUENCE-2 −16.55%, FADE-ALL
+     −11.60% — the same five Lane 4 autopsied, inverted at the other
+     side's own frozen recorded price, no receipt excluded) stand
+     265-219 on 484 bets, +20.19%, +$488.68 at flat $5. Published beside
+     the portfolio line, labelled a study, NOT a candidate — it is a
+     reading of the record, and any live version would need its own
+     rule-23 registration.
+
+     L24 THE CORPSE-HUNTER SCAN (internal pickers only — external
+     sources are item 254's queued design; nothing was scraped): 36
+     pickers scanned at 20+ priced (desk lines at 10+); the ranked table
+     is filed at hidden_files/lane3_corpse_table.json. Most consistently
+     wrong: DISSENT-VG −43.87% (28 priced, negative in both its sports,
+     71.4% of its slips negative, basketball slice −100%); MIRROR-PINN
+     −41.98% (25 priced, both sports negative); the Vanguard king line
+     (vanguard-sitting) −36.17% (55 priced, 87.5% of slips negative);
+     FADE-REGIME −27.32% (soccer slice −100%); FADE-STEAM-GHOST negative
+     in all three sports, 85.7% of slips negative. Two honest counter-
+     reads: the desk's own chosen bets are NOT a corpse on fresh games
+     (15 priced fresh, 11-4, +63.10% — the corpse case against the desk
+     rests on the SETTLED record, slips 34–48, which is what FADE-THE-
+     DESK's filed mechanism cites); and the Grand Pick line alone has
+     fewer than 10 graded fresh bets, named as below the scan floor
+     rather than judged. Fade candidates from this table still need
+     rule-23 registration and a lawful seat — the table is evidence, not
+     a verdict (item 241's watch note on confluence-2 and fade-steam-
+     ghost stands, now with the scan's numbers beside it).
+
+     L25 THE DISAGREEMENT LOG: on the 246 board the top ten by careful
+     score fought — disagreed on the pick — on 108 games; INVERSE-
+     VANGUARD was right in 53 of those fights and wrong in 55. The full
+     per-strategy fight tally and the per-game who-was-right list are
+     published in the feed, with a 'When they fight' view on the Leaders
+     pane. L21 THE WOULD-BE-LIVE SHADOW LEDGER: verified from the board,
+     exactly two candidates stand at 100+ priced and positive — INVERSE-
+     VANGUARD (246, +14.87%) and PORTFOLIO-TOP3 (126, +11.29%). Their
+     ledger (hidden_files/lane3_shadow_ledger.json) starts from slip 59
+     with its friction set written into the file: flat $5 at the lock
+     price; a fire settles at the recorded close when the close is worse
+     than the lock price; no close on record → the lock price, the gap
+     named; ungraded games never settle; no skipping, no stake-raising.
+     The running line in the feed reads zero/waiting until slip 59
+     grades.
+
+     L29 FEED-HEALTH, WITH TEETH: the exporter now stamps every capture
+     feed from its own artefacts (status.feed_health) and names any feed
+     silent past its expected window. First read, verified against the
+     live local export: Prices fresh (slip58_LOCKED.json); Totals freeze
+     fresh (slip 58 verdict file); Watcher closing prices fresh
+     (clv_receipts.jsonl last receipt); Hockey closing prices 10.1 hours
+     old, inside their 26-hour window; NEWS REPORTS — SILENT, named in
+     feed_health.silent: the newest artefact the stamp scans
+     (news_report_2026-12-05) is 149.7 hours old against a 48-hour
+     window. Filed honestly beside item 240: the NBA injury fetcher
+     wired at item 240 recorded today's edition, but the stamp's scanned
+     artefact series has not advanced since Dec 5 — reconciling the new
+     fetcher's output with the stamp's artefact series is named follow-
+     up work for the overseer, and until it lands the daily overseer's
+     inputs carry the news feed as SILENT, which is the teeth working as
+     designed. A feed with no artefact at all would read 'no stamp on
+     record' (none is in that state tonight).
+
+     L9 THE FIVE-WAYS STUDY (study only — nothing published to the
+     boards): from frozen inputs on slips 49–58 (264 games scanned).
+     TOTALS are capturable — line and both prices frozen on 264/264
+     games, freeze verdicts on record; the leader-only view (the totals
+     projection's side at frozen prices, 157 games with a final score on
+     record) stands 83-74, −3.06%. SPREADS are capturable — line and
+     both prices frozen on 256/264; the leader's backed team against the
+     frozen spread (167 scored games, pushes excluded) stands 100-67,
+     +17.19%. FIRST-HALF: HONEST NULL — zero first-half price fields in
+     the slip files (half-time score captures exist; no first-half
+     market prices). DRAW-NO-BET: HONEST NULL — zero draw-no-bet price
+     fields; the recorded draw price is a different capture. Study file:
+     hidden_files/lane3_five_ways_study.json. No new board is published
+     for any market until its capture is proven over full slips, per the
+     item's own terms.
+
+     L23 THE FACTORY LINE: 246 proven games; slips 49–57 ran
+     8/40/29/19/40/39/19/12/40 games — 27.3 per slip; proven games per
+     week 175 (week of Dec 1) → 71 (week of Dec 8). Published in the
+     feed and on Home with its honest limit stated on its face: runs and
+     usage are not fully metered, so cost per proven game is not fully
+     on record — the factory measure is games and slips, nothing more
+     claimed.
+
+     SITE AND VERIFICATION: the prosecution verdict line sits on the
+     leader's strategy page; split-half and recent-form lines sit on
+     every strategy page; the portfolio, anti-champion, shadow-ledger
+     and factory blocks sit on Home; the portfolio, anti-champion and
+     'When they fight' views sit on Leaders — all display-only, no
+     ledger, proving or registry semantics changed. Exporter self-check
+     ok TRUE with both new sections present; independent Python
+     reconciliation reproduces the leader's halves (+21.87% / +7.88%)
+     and the portfolio line (341 bets, +19.92%) exactly; LOOK-14 harness
+     26/26 and 34/34 across two runs, LOOK-18 13/13 on the clean re-run
+     (one earlier combined run showed 2 fails that did not reproduce — a
+     jsdom timing flake, named rather than hidden); a custom render
+     check on the new feed passes 16/16 with the full jargon blocklist
+     absent and no new block wider than the phone screen. The bridge
+     publishes this feed on its next gated run.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

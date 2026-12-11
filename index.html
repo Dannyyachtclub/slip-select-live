@@ -1965,6 +1965,72 @@ function teamOverlapHTML(){
   }
   return h+'</div>';
 }
+/* LANE 3 STUDIES (2026-12-11): display-only blocks read from the
+   exporter's lane3_studies feed — the leader prosecution, split
+   halves, recent form, the top-five team line, the anti-champion
+   study line, the "when they fight" study, the shadow ledger and
+   the factory line. Every figure comes from the feed; an old feed
+   without the block renders none of it. Plain words only: profit
+   is "profit %", never the banned shorthand. */
+function lane3Of(){ return (S&&S.lane3_studies)||null; }
+function lane3Pct(v){ return (typeof v==="number")?((v>0?"+":"")+v.toFixed(2)+"%"):"—"; }
+function prosecutionHTML(cand){
+  const L=lane3Of();
+  if(!L||!L.prosecution||!cand||cand.id!==L.prosecution.candidate_id) return "";
+  return '<div class="strat-line" style="margin-top:6px"><b>The hardest test we could throw at it:</b> '+esc(L.prosecution.verdict_plain)+'</div>';
+}
+function splitHalfHTML(cand){
+  const L=lane3Of();
+  if(!L||!L.per_candidate||!cand) return "";
+  const pc=L.per_candidate[cand.id];
+  if(!pc) return "";
+  let h="";
+  if(pc.split_half&&pc.split_half.enough){
+    h+='<div class="strat-line mut">Split in half: first half '+lane3Pct(pc.split_half.first.roi_pct)+' · second half '+lane3Pct(pc.split_half.second.roi_pct)+(pc.split_half.both_positive?' — in profit in both halves':' — not in profit in both halves')+'</div>';
+  }else{
+    h+='<div class="strat-line mut">Split in half: not enough games yet to split its record fairly.</div>';
+  }
+  if(typeof pc.recent_form_roi_pct==="number"){
+    h+='<div class="strat-line mut">Recent form — a view, not a verdict: '+lane3Pct(pc.recent_form_roi_pct)+' (recent games count for more than old ones)</div>';
+  }
+  return h;
+}
+function lane3PortfolioHTML(){
+  const L=lane3Of();
+  if(!L||!L.portfolio_top5) return "";
+  const p=L.portfolio_top5, c=p.combined||{};
+  const names=(p.members||[]).map(function(m){ return esc(plainName(m.id)); }).join(", ");
+  let h='<h2 class="sec">The top five, betting as one team</h2><div class="card">'
+    +'<p style="margin:0 0 6px">The five leaders by careful score — '+names+' — with their shared games counted once: <b>'+num(c.W||0)+' wins, '+num(c.L||0)+' losses</b> on '+num(c.priced||0)+' bets, <b>'+lane3Pct(c.roi_pct)+'</b>, which is <b>'+usd(c.pnl_usd||0)+'</b> made at a flat $5 a bet. '+num(p.overlap_bets_removed||0)+' bets were shared between them and counted once.</p>';
+  const sh=L.shadow_ledger||{};
+  if(sh&&sh.from_slip){
+    h+='<p class="mut" style="margin:0 0 6px">Shadow ledger: the proven strategies at 100+ bets ('+(sh.members||[]).map(function(id){ return esc(plainName(id)); }).join(", ")+') are being followed on paper from slip '+num(sh.from_slip)+' onward, exactly as if the desk were live — '+num(sh.bets||0)+' bets so far, '+usd(sh.made_usd||0)+' made. It starts when slip '+num(sh.from_slip)+' is graded; until then the line honestly reads zero.</p>';
+  }
+  const f=L.factory||{};
+  if(f&&f.games_per_slip_avg){
+    h+='<p class="mut" style="margin:0">The factory line: '+num(f.fresh_total||0)+' proven games so far, about '+num(f.games_per_slip_avg)+' games a slip. Runs and usage are not fully metered — what each game cost to prove is not fully on record.</p>';
+  }
+  return h+'</div>';
+}
+function lane3AntiHTML(){
+  const L=lane3Of();
+  if(!L||!L.anti_champion) return "";
+  const a=L.anti_champion, c=a.inverted_combined||{};
+  const names=(a.members||[]).map(function(m){ return esc(plainName(m.id)); }).join(", ");
+  return '<h2 class="sec">The other way round — a study</h2><div class="card">'
+    +'<p style="margin:0">Betting <b>against</b> the five worst current records ('+names+') — each bet placed the other way, at the other side\u2019s own frozen price — would have made <b>'+lane3Pct(c.roi_pct)+'</b> on '+num(c.priced||0)+' bets ('+num(c.W||0)+' wins, '+num(c.L||0)+' losses), '+usd(c.pnl_usd||0)+' at a flat $5. This is a study line, not a strategy you can follow — it is here so the desk can see whether being reliably wrong is worth as much as being right.</p></div>';
+}
+function lane3FightHTML(){
+  const L=lane3Of();
+  if(!L||!L.disagreement||!L.disagreement.games_fought) return "";
+  const d=L.disagreement, t=d.tally_in_fights||{};
+  const rows=(d.top_ten||[]).map(function(id){
+    const r=t[id]||{won:0,lost:0};
+    return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(plainName(id))+'</b> — right '+num(r.won)+' times, wrong '+num(r.lost)+' times in those fights</div><div class="overlap-pct num">'+num(r.won+r.lost)+'</div></div>';
+  }).join("");
+  return '<h2 class="sec">When they fight</h2>'
+    +'<p class="sec-sub">Games where the top ten leaders backed different sides — and who turned out right. '+num(d.games_fought)+' of their shared games were fights.</p><div class="card">'+rows+'</div>';
+}
 function leaderRows(){
   const PB=(S&&S.proving)||null;
   if(!PB||!PB.candidates||!PB.candidates.length) return {rows:[],fresh:0};
@@ -3945,6 +4011,8 @@ function strategyHTML(){
     +(roi!=null?'<div class="strat-line">Real score: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b> — '+esc(roiNote(roi))+'</div>':"")
     +(typeof cand.shrunk_roi_pct==="number"?'<div class="strat-line mut">Careful score: '+esc(roiNote(cand.shrunk_roi_pct))+'</div>':"")
     +luckBlockHTML(cand.id,roi)
+    +splitHalfHTML(cand)
+    +prosecutionHTML(cand)
     +'<div class="strat-line mut">Wallet stands at '+usd(catWallet(cand))+' from the $100 start (flat $5 a bet).</div>'
     +builtLine
     +mechLineHTML(cand.id)
@@ -5708,8 +5776,8 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
-      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
@@ -5721,8 +5789,8 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
-      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
