@@ -1,4 +1,26 @@
-Last updated: 2026-12-10 (owner programme —
+Last updated: 2026-12-11 (improvement loop —
+ITEM 234: SLIP 57 GRADED, FRESH 206 ->
+246 — ALL 40 GAMES TWO-SOURCE, LEDGER
+814 -> 854, BOARD 00:36 CALGARY; NO
+BURIALS, NO CHALLENGER (INVERSE-
+VANGUARD STILL LEADS POOLED AT
+117-129, +914.80m, +14.87%; ITS
+BASKETBALL SLICE STANDS AT 98 PRICED,
+TWO SHORT OF THE 100-PRICED
+CHALLENGER LINE); DESK CHOSEN 1-2,
+-$5.33 (GRAND PICK COPPIN STATE WINS);
+TRACKER 57 FLIPPED TO GRADED IN THE
+SAME ACT (ITEM 227'S RULE) AND ALL
+THREE GATES PASS LIVE; SELF-CHECK
+FORWARD_RECORDS NOW OK — LEDGER_TOTALS
++ PUBLISHED_BOARD MISMATCHES REMAIN
+THE KNOWN QUEUED SHAPE): plain
+summary: slip 57 is graded and on the
+board, the leader added +95.54m on the
+slip, and the next slip can put its
+basketball slice over the challenger
+line. Full record: section 8 item 234.
+Prior stamp: 2026-12-10 (owner programme —
 ITEM 229: THE OWNER LIFTS THE TESTER
 MORATORIUM EARLY — §5 RULE 20 AMENDED,
 REGISTRATIONS OPEN AGAIN FROM
@@ -23822,6 +23844,75 @@ Kind of act (section 5
      look18_harness.js; render
      script: look18_render_check.js
      in the goal's hidden_files.
+234. **SLIP 57 GRADED — FRESH 206 ->
+     246 (2026-12-11, improvement
+     loop).** All 40 games final and
+     proven from two independent
+     sources each: basketball — live
+     trail (ESPN summary) finals +
+     Sportradar, identical 19/19;
+     hockey — NHL official API
+     gamecenter landings (all state
+     OFF) + TSN, identical 11/11
+     (S57-17 Anaheim 4-3 OT at
+     Montreal); soccer — Sportradar +
+     a second web source per game,
+     agreeing 10/10 (S57-02 also
+     trail-matched 2-1). Results file:
+     hidden_files/results_slip57_
+     candidate.json. auto_grade chain:
+     intake appended 40 (ledger 814 ->
+     854 rows, sha e31aeed3...), every
+     stage PASS through margin-Elo;
+     the chain halted at self-check on
+     ledger_totals + published_board
+     MISMATCH — forward_records is now
+     OK (the item-223 kill-transient
+     class did not recur on this
+     grading); published_board is the
+     standing publish lag (the bridge
+     has not yet shipped the 246
+     board) and ledger_totals remains
+     the queued self-check shape, not
+     a wrong grade. Board (generated
+     2026-12-11T00:36 Calgary):
+     INVERSE-VANGUARD pooled 117-129,
+     +914.80m, +14.87% on 246 (slip 57
+     alone +95.54m); per sport —
+     basketball 98 priced +18.63%,
+     hockey 55 +16.11%, soccer 93
+     +10.19%. NO burials this run, NO
+     challenger: the basketball slice
+     at 98 priced stands two short of
+     the 100-priced challenger line —
+     PRE-REGISTERED: the next graded
+     slip's basketball games are the
+     read (challenger only if it is
+     still that sport's top ROI > 0).
+     Chosen bets 1-2, desk -$5.33:
+     grand pick Coppin State @ 1.9346
+     WON (63-60); the graduate's Draw
+     @ 3.25 (S57-01, Craiova won 3-0)
+     and Portland @ 2.01 (lost 95-129
+     at Dallas) lost. Tracker 57
+     flipped to GRADED with its GRADE
+     section appended IN THIS ACT
+     (item 227's rule; winners verified
+     three ways 40/40 and parse_winners
+     reproduces the ledger 40/40);
+     slip_state graded 36 -> 37, locked
+     1 -> 0. Gates re-run live after
+     grading: grading-latency PASS
+     (checked 48, failures [],
+     findings []), totals freeze PASS
+     10/10, lock PASS on record at
+     lock. Proof count 246 — 54 games
+     short of the 300-game park line.
+     Next queue head: the self-check
+     ledger_totals fix, then slip 58
+     intake when the day's board
+     posts.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
