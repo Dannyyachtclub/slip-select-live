@@ -6145,6 +6145,35 @@ entry, never a quiet edit.
     lock template lineage, both through
     data_core/chosen_price_floor.py. Full
     record: §8 item 184.
+23. **The mechanism-first rule (owner programme,
+    2026-12-10 — §8 item 231).** From 2026-12-11,
+    every NEW candidate registration must state,
+    in writing, BEFORE registration: (a) the
+    MECHANISM — who is on the other side of the
+    bet and why they are wrong (the counterparty
+    and the error: a price set too slow, a crowd
+    chasing, a book copying a stale line, a model
+    ignoring a real factor — the reason the edge
+    should exist at all); and (b) the frozen spec,
+    exactly as PROVING rule 1 already requires.
+    A registration with no mechanism statement, or
+    with a statement that names no counterparty or
+    no error, is REFUSED. The refusal is coded in
+    the registry tool (data_core/proving/
+    register_candidate.py, the mechanism step):
+    the statement must be a real paragraph, name
+    who is on the other side, and say why they
+    are wrong. Candidates registered before this
+    rule stand as they are — the rule binds new
+    registrations only, and no existing spec,
+    record, or verdict changes under it. New
+    registrations carry mechanism_first: true in
+    the registry, and the site shows their
+    mechanism line ("Why this should work: …")
+    on their strategy page. This is the desk
+    discipline the owner ordered on 2026-12-10:
+    ideas start from a reason, not from stacking
+    tweaks on old records.
 
 ## 6. Integrity gates
 
@@ -23568,6 +23597,133 @@ Kind of act (section 5
      registered by this programme —
      the first mechanism-first batch
      is a separate later act.
+230. **THE SCALED LUCK BAR — LANDED
+     (2026-12-10, owner programme item
+     229).** A systematic desk corrects
+     for how many strategies it tried:
+     with N testers running, pure luck
+     guarantees some good-looking
+     records, so the winner is graded
+     against what the BEST of N
+     no-skill pickers would be expected
+     to reach. The exporter now
+     computes that bar per candidate
+     (status.desk_process.luck_bar)
+     from the board's own receipts:
+     null model win probability
+     1/price (fair odds), per-bet
+     profit variance in stake units
+     exactly (price − 1), the picker's
+     total normal by summation, the
+     best-of-N expectation by the
+     standard extreme-value
+     approximation, N = the number of
+     ACTIVE candidates on the board
+     (94 tonight) — the bar grows as
+     the field grows. Display data
+     only: the careful score and every
+     board figure are unchanged.
+     Tonight's bars: Bet against
+     Vanguard +27.81% (its real score
+     +15.91% — BELOW the bar: with 94
+     testers, the luckiest coin-flip
+     run making its bets would be
+     expected to look better still;
+     the bar is a hurdle on display,
+     not a verdict — graduation law
+     is untouched), the ratings-margin
+     model +18.86%, Portfolio Top 3
+     +34.69% (fat prices, fewer bets —
+     a higher bar). Bench
+     (hidden_files/desk_process_bench_
+     2026-12-10.py): Monte Carlo,
+     300 rounds × 94 pickers replaying
+     each candidate's own prices,
+     expected best-of-94 within
+     1.0–18.0% of the analytic bar
+     (tolerance 20%; the approximation
+     runs slightly LOW on fat-priced
+     records, so the printed bar never
+     overstates the hurdle). The site
+     shows the bar in plain words next
+     to the careful score (item 233).
+231. **THE MECHANISM-FIRST RULE —
+     §5 RULE 23 + CODED REFUSAL —
+     LANDED (2026-12-10, owner
+     programme item 229).** §5 rule 23
+     (text in §5): every new
+     registration must state, in
+     writing before registration, the
+     mechanism — who is on the other
+     side and why they are wrong —
+     plus its frozen spec; a statement
+     naming no counterparty or no
+     error is refused. The refusal is
+     CODED in data_core/proving/
+     register_candidate.py: a new
+     mechanism step (mechanism_check)
+     requires a real paragraph
+     (140+ chars), a named counterparty
+     (market / bettors / book / crowd
+     / …), and a named error
+     (overreacts / chases / slow /
+     biased / stale / …); passing
+     registrations are stamped
+     mechanism_first: true in the
+     registry. Bench (hidden_files/
+     mechanism_first_bench_2026-12-10
+     .py, scratch registry, live
+     registry verified untouched at
+     98): no-mechanism refused at
+     shape; one-liner refused;
+     paragraph with no counterparty
+     refused; counterparty with no
+     error refused; full statement
+     passes all steps and carries the
+     stamp — 5/5 PASS. Existing
+     candidates stand as registered;
+     the rule binds new registrations
+     only. The exporter also ships
+     every candidate's recorded
+     mechanism + registration date +
+     mechanism_first flag as
+     status.strategy_meta for the
+     strategy pages (item 233).
+232. **THE TEAM / OVERLAP VIEW —
+     LANDED IN THE FEED (2026-12-10,
+     owner programme item 229).** A
+     desk judges the team, not just
+     the players: two strategies that
+     win and lose on the same games
+     are one bet wearing two coats.
+     The exporter now ships
+     status.desk_process.team_overlap:
+     the top 12 candidates by priced
+     volume among receipt carriers,
+     every pair scored on the games
+     BOTH played (shared, both won,
+     both lost, split, agree %).
+     Tonight's headline: Bet against
+     Vanguard and Portfolio Top 3
+     agree on 89.7% of their 107
+     shared games — near enough the
+     same bet, which is exactly what
+     the view exists to show; Bet
+     against Vanguard vs the
+     ratings-margin model agree on
+     only 50.0% of 206. Candidates
+     with no retained receipts
+     (FORWARD-1, the Legacy king, the
+     two coin controls) cannot be
+     paired and are absent — named
+     here so the absence is on
+     record, not silent. Bench: three
+     pairs recomputed independently
+     from proving_board.json receipts
+     match the feed field-for-field
+     (same bench file as item 230).
+     The site surfaces the view from
+     the leaders area (item 233).
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

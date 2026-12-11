@@ -2876,6 +2876,131 @@ def parse_proven_leader(proving=None):
     return doc
 
 
+def _expected_max_normal(n):
+    """E[max of n independent standard normals] — the Blom
+    plotting-position approximation, stdlib only."""
+    if n <= 1:
+        return 0.0
+    from statistics import NormalDist
+    return NormalDist().inv_cdf((n - 0.375) / (n + 0.25))
+
+
+def parse_desk_process(proving):
+    """Owner programme 2026-12-10 (CONTINUITY §8 items 230 + 232):
+    desk-process measurement computed from the proving board's own
+    receipts — display data only; no board figure is changed.
+
+    THE SCALED LUCK BAR (item 230): for every candidate with
+    receipts, the profit percentage the LUCKIEST of N no-skill
+    pickers would be expected to reach while making the same
+    number of bets at the same recorded prices. Null model: a
+    no-skill pick wins with probability 1/price (fair odds), so
+    each bet's profit, in stake units, has mean 0 and variance
+    exactly (price - 1); the picker's total is normal by
+    summation, and the best-of-N expectation is the standard
+    extreme-value approximation. N = the number of ACTIVE
+    candidates on the board, so the bar grows as the field grows
+    — with many strategies running, a good-looking record has to
+    clear a higher bar before it means anything.
+
+    TEAM OVERLAP (item 232): for the top candidates by priced
+    volume (with receipts), every pair's record on the games BOTH
+    played: shared games, both won, both lost, split decisions,
+    and the share of shared games where their results agreed —
+    two strategies that win and lose on the same games are one
+    bet wearing two coats."""
+    if not isinstance(proving, dict):
+        return None
+    cands = [c for c in (proving.get("candidates") or [])
+             if isinstance(c, dict)]
+    if not cands:
+        return None
+    active = [c for c in cands if c.get("status") == "active"]
+    n_testers = len(active) or len(cands)
+    emax = _expected_max_normal(n_testers)
+    luck = {}
+    for c in cands:
+        prices = []
+        for r in c.get("receipts") or []:
+            p = r.get("price")
+            if isinstance(p, (int, float)) and p > 1.0:
+                prices.append(float(p))
+        if len(prices) < 5:
+            continue
+        var = sum(p - 1.0 for p in prices)
+        sd_roi = (var ** 0.5) / len(prices)
+        luck[c.get("id")] = {
+            "bets": len(prices),
+            "luck_roi_pct": round(emax * sd_roi * 100.0, 2),
+        }
+    # team overlap: top 12 by priced volume among receipt carriers
+    def _priced(c):
+        return (c.get("forward_record") or {}).get("priced") or 0
+    top = sorted([c for c in cands if c.get("receipts")],
+                 key=_priced, reverse=True)[:12]
+    results = {}
+    for c in top:
+        d = {}
+        for r in c.get("receipts") or []:
+            res = r.get("result")
+            if res in ("won", "lost") and r.get("game_id"):
+                d[r["game_id"]] = (res == "won")
+        results[c.get("id")] = d
+    pairs = []
+    for i in range(len(top)):
+        for j in range(i + 1, len(top)):
+            a, b = top[i].get("id"), top[j].get("id")
+            da, db = results.get(a) or {}, results.get(b) or {}
+            shared = set(da) & set(db)
+            if not shared:
+                continue
+            bw = sum(1 for g in shared if da[g] and db[g])
+            bl = sum(1 for g in shared if not da[g] and not db[g])
+            pairs.append({
+                "a": a, "b": b, "shared": len(shared),
+                "both_won": bw, "both_lost": bl,
+                "split": len(shared) - bw - bl,
+                "agree_pct": round(100.0 * (bw + bl) / len(shared), 1),
+            })
+    return {
+        "testers_active": n_testers,
+        "luck_bar": luck,
+        "team_overlap": {
+            "strategies": [{
+                "id": c.get("id"),
+                "plain": _follow_along_plain_name(c),
+                "priced": _priced(c),
+            } for c in top],
+            "pairs": pairs,
+        },
+    }
+
+
+def parse_strategy_meta():
+    """Registry facts the strategy pages need (owner programme
+    2026-12-10): each candidate's recorded mechanism statement,
+    its registration date, and whether it was registered under
+    the mechanism-first rule (§5 rule 23) — read verbatim from
+    data_core/proving/candidates.json."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "candidates.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            reg = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    out = {}
+    for c in reg.get("candidates") or []:
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        out[c["id"]] = {
+            "mechanism": c.get("mechanism"),
+            "registered_on": c.get("registered_on"),
+            "mechanism_first": bool(c.get("mechanism_first")),
+        }
+    return out or None
+
+
 def parse_strategy_history(proving):
     """LOOK-13 "FOLLOW A STRATEGY" (owner-directed 2026-12-07,
     CONTINUITY §8 item 175): the per-game facts the strategy view
@@ -4001,6 +4126,12 @@ def main():
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history
+    desk_process = parse_desk_process(proving)
+    if desk_process is not None:
+        status["desk_process"] = desk_process
+    strategy_meta = parse_strategy_meta()
+    if strategy_meta is not None:
+        status["strategy_meta"] = strategy_meta
     strategy_scopes = parse_strategy_scopes()
     if strategy_scopes is not None:
         status["strategy_scopes"] = strategy_scopes
