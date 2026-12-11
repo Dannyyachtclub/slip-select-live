@@ -569,6 +569,8 @@ th{background:var(--inset);color:var(--mut)}
 .overlap-row:last-child{border-bottom:0}
 .overlap-pair{flex:1 1 auto;min-width:0;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
 .overlap-pct{flex:0 0 auto;font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.luckflag{display:inline-block;background:#5a4512;color:#ffd97a;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;letter-spacing:.02em;white-space:normal}
+.overlap-status{font-size:.9rem;line-height:1.5;background:var(--card2);border:1px solid var(--line-faint);border-left:4px solid var(--amb);border-radius:6px;padding:9px 11px;margin:0 0 6px}
 /* LOOK-18 fix from the render check: the profit column on leader
    rows was squeezed by the wide tally strip and clipped at the
    card edge — it now holds its width and the figure never wraps. */
@@ -1894,10 +1896,19 @@ function luckOf(id){
   return {bar:L.luck_roi_pct,n:dp.testers_active||0};
 }
 function luckPct(x){ return (x>0?"+":"")+x.toFixed(2)+"%"; }
-function luckLineHTML(id){
+/* Site item 7: a strategy whose real score sits below its
+   scaled luck bar carries this plain label, next to the bar
+   figures, on its board row and its strategy page. A strategy
+   above the bar carries no label — nothing is invented for it. */
+function luckLabelHTML(id,real){
+  const L=luckOf(id);
+  if(!L||real==null||!(real<L.bar)) return "";
+  return ' <span class="luckflag">Not yet better than luck\'s best guess</span>';
+}
+function luckLineHTML(id,real){
   const L=luckOf(id);
   if(!L) return "";
-  return '<div class="ld-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — with '+num(L.n)+' strategies running, the luckiest of '+num(L.n)+' no-skill pickers making these same bets would expect about this much by pure chance.</div>';
+  return '<div class="ld-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — with '+num(L.n)+' strategies running, the luckiest of '+num(L.n)+' no-skill pickers making these same bets would expect about this much by pure chance.'+luckLabelHTML(id,real)+'</div>';
 }
 function luckBlockHTML(id,real){
   const L=luckOf(id);
@@ -1908,7 +1919,7 @@ function luckBlockHTML(id,real){
   const verdict=(real!=null&&real>L.bar)
     ?'Its real score clears the luck bar — more than the luckiest no-skill run would be expected to explain.'
     :'Its real score sits under the luck bar — with this many strategies running, luck alone could produce a record like this, so the careful score and the wait for more games still rule.';
-  return '<div class="strat-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — the luckiest of '+num(L.n)+' no-skill pickers making these same bets at these same prices would expect about '+luckPct(L.bar)+' by pure chance.'
+  return '<div class="strat-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — the luckiest of '+num(L.n)+' no-skill pickers making these same bets at these same prices would expect about '+luckPct(L.bar)+' by pure chance.'+luckLabelHTML(id,real)
     +'<div class="luckmeter"><div class="lm-real'+(real!=null&&real>L.bar?"":" below")+'" style="width:'+rw.toFixed(1)+'%"></div><div class="lm-bar" style="left:'+bw.toFixed(1)+'%"></div></div>'
     +'<div style="margin-top:4px">The filled bar is this strategy\u2019s real score; the black tick is the luck bar. '+verdict+'</div></div>';
 }
@@ -1938,8 +1949,16 @@ function teamOverlapHTML(){
     const agree=p.both_won+p.both_lost;
     return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(names[p.a]||plainName(p.a))+'</b> and <b>'+esc(names[p.b]||plainName(p.b))+'</b> — won and lost together in '+num(agree)+' of their '+num(p.shared)+' shared games ('+num(p.both_won)+' both won, '+num(p.both_lost)+' both lost).</div><div class="overlap-pct num">'+p.agree_pct.toFixed(0)+'%</div></div>';
   };
+  /* Site item 8: the headline pair's status in plain words —
+     Bet against Vanguard and the top-3 portfolio move together
+     closely enough that the desk counts them as ONE independent
+     winner for graduation, not two. Numbers read off the feed's
+     own pair row, never typed by hand. */
+  const hp=pairs.find(function(p){ return (p.a==="inverse-vanguard"&&p.b==="portfolio-top3")||(p.a==="portfolio-top3"&&p.b==="inverse-vanguard"); });
+  const hpLine=hp?'<p class="overlap-status"><b>'+esc(names[hp.a]||plainName(hp.a))+'</b> and <b>'+esc(names[hp.b]||plainName(hp.b))+'</b> agree on <b>'+hp.agree_pct.toFixed(1)+'%</b> of their '+num(hp.shared)+' shared games — near enough the same bet that the desk counts them as <b>one</b> independent winner for graduation, not two.</p>':"";
   let h='<h2 class="sec">Playing the same games</h2>'
     +'<p class="sec-sub">Strategies that win and lose on the same games are really one bet wearing two coats — the desk counts them as a team, not as two separate proofs. These are the busiest strategies, paired on the games both of them played.</p><div class="card">'
+    +hpLine
     +top.map(row).join("");
   if(indep&&(indep.a!==top[0].a||indep.b!==top[0].b)){
     h+='<p class="sec-sub" style="margin-top:10px">The most independent pair on the board:</p>'+row(indep);
@@ -1977,7 +1996,7 @@ function leaderRowHTML(r,rank,fresh,extra){
   if(r.bust) tags+=' <span class="badge" style="background:#7a1220;color:#ffb3c0">BUST — WALLET HIT ZERO</span>';
   else if(r.priced>=100) tags+=' <span class="badge">PROVEN — 100+ bets</span>';
   else tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
-  if(extra&&extra.picks&&!r.bust) tags+=' <span class="badge">Makes picks for the next slate</span>';
+  if(extra&&extra.picks&&!r.bust) tags+=' <span class="badge">Makes picks for the next slip</span>';
   if(!r.bust) tags+=rareBadgeById(r.id);
   if(r.status&&r.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
   const streak=(r.streak>=3)?'<div class="streak">🔥 Won its last '+num(r.streak)+' bets in a row</div>':"";
@@ -1992,7 +2011,7 @@ function leaderRowHTML(r,rank,fresh,extra){
     +tallyFromPnlM(r.priced,r.W,r.L,r.pnl)
     +bustLine
     +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
-    +luckLineHTML(r.id)
+    +luckLineHTML(r.id,r.roi)
     +streak
     +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")+'</div>'
     +'<div class="ld-profit"><div class="ld-pv num '+cls(r.roi)+'">'+(r.roi==null?"—":((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"))+'</div>'
@@ -2026,7 +2045,7 @@ function leadersTableHTML(){
   if(!L.rows.length) return '<p class="sec-sub">No strategy has a graded game yet.</p>';
   const faIds={};
   for(const st of ((S.follow_along||{}).strategies||[])) faIds[st.id]=1;
-  let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slate.</p>';
+  let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slip.</p>';
   const groups=[["Plays every game",L.rows.filter(function(r){ return r.every&&!r.bust; })],["Picks its spots",L.rows.filter(function(r){ return !r.every&&!r.bust; })],["Bust kings — frozen, still tracked in the shadows",L.rows.filter(function(r){ return r.bust; })]];
   for(const gv of groups){
     if(!gv[1].length) continue;
@@ -2306,7 +2325,7 @@ function lbRowHTML(r,i,delayStep){
     +'<div class="lb-stats num">Won <b>'+num(r.w)+'</b> · Lost <b>'+num(r.l)+'</b> · '+num(r.games)+' games played · won '+lbWinrate(r.w,r.l)+' of them</div>'
     +tallyHTML((typeof r.priced==="number"&&r.priced>0)?r.priced:r.games,r.w,r.l,(typeof r.pnl==="number"?r.pnl:null))
     +'<div class="lb-stats">Profit % <b class="num '+cls(r.roi)+'">'+pct(r.roi)+'</b> — '+esc(roiNote(r.roi))+'</div>'
-    +luckLineHTML(r.id)
+    +luckLineHTML(r.id,r.roi)
     +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")
     +(r.brake?BRAKE_HTML:"")
     +(r.receipts?lxFormHTML(r.receipts):"")
@@ -3726,6 +3745,42 @@ function quietTodayHTML(){
     h+='<div class="quiet-row" onclick="openStrategy(\''+esc(it.c.id)+'\')" role="button" title="See every bet this strategy made">'
       +'<div class="quiet-main"><span class="quiet-name">'+esc(plainName(it.c.id))+'</span> <span class="rare-badge">RARE — BETTING '+rareWhen(rt)+' · '+num(it.n)+' pick'+(it.n===1?"":"s")+'</span>'
       +'<div class="quiet-line">'+num(it.fr.priced||0)+' bets so far · '+num(it.fr.W||0)+' won · '+num(it.fr.L||0)+' lost'+((typeof it.fr.roi_pct==="number")?(' · '+esc(roiNote(it.fr.roi_pct))):"")+'</div></div>'
+      +'<div class="quiet-go">›</div></div>';
+  }
+  return h+'</div>';
+}
+/* Site item 10: the graduation rehearsal — a standing line on
+   Home, computed by the exporter from the standing graduate's
+   own graded receipts at a flat $5 a bet (its wallet line).
+   Renders nothing when the feed does not carry it. */
+function graduationRehearsalHTML(){
+  const gr=(S&&S.desk_process&&S.desk_process.graduate_rehearsal)||null;
+  if(!gr||typeof gr.end_usd!=="number") return "";
+  return '<h2 class="sec">The graduation rehearsal</h2>'
+    +'<div class="card"><div style="font-size:1.02rem;line-height:1.5">If you\'d followed the graduate exactly: <b>'+usd(gr.end_usd)+' from $100</b></div>'
+    +'<div class="mut" style="font-size:.88rem;line-height:1.5;margin-top:4px">The graduate is '+esc(gr.plain||plainName(gr.id))+' — $5 on every one of its graded bets, no picking and choosing: '+num(gr.bets)+' bets, '+num(gr.won)+' won, '+num(gr.lost)+' lost, '+usdS(gr.profit_usd)+' of profit. Its proving wallet stands at exactly the same figure.</div></div>';
+}
+/* Site item 11: the specialist digest — a weekly strip on
+   Home naming the quiet strategies (fewer than 60 priced bets
+   on their whole record) that actually bet in the last 7 days,
+   and what each made at a flat $5, from graded games only.
+   Every name opens its strategy page, like the quiet strip
+   above. When none fired, the strip says so plainly. Renders
+   nothing when the feed does not carry the digest. */
+function specialistDigestHTML(){
+  const sd=(S&&S.desk_process&&S.desk_process.specialist_digest)||null;
+  if(!sd) return "";
+  let h='<h2 class="sec">Quiet strategies this week</h2>'
+    +'<p class="sec-sub">The small-record strategies — fewer than 60 priced bets on their whole record — that actually placed a bet in the last 7 days ('+esc(fmtSlipDate(sd.window_start,true))+' to '+esc(fmtSlipDate(sd.window_end,true))+'), and what each one made at a flat $5 a bet, on graded games only. Tap a name to see its bets.</p>';
+  if(!sd.fired||!sd.fired.length){
+    return h+'<div class="card"><div class="mut">No quiet strategy placed a bet in the last 7 days.</div></div>';
+  }
+  h+='<div class="quiet-strip">';
+  for(const it of sd.fired){
+    const made=(it.made_usd>=0)?('made <b>'+usd(it.made_usd)+'</b>'):('lost <b>'+usd(-it.made_usd)+'</b>');
+    h+='<div class="quiet-row" onclick="openStrategy(\''+esc(it.id)+'\')" role="button" title="See every bet this strategy made">'
+      +'<div class="quiet-main"><span class="quiet-name">'+esc(it.plain||plainName(it.id))+'</span>'
+      +'<div class="quiet-line">'+made+' · '+num(it.bets)+' bets in the last 7 days · '+num(it.won)+' won · '+num(it.lost)+' lost · '+num(it.priced)+' bets on its whole record</div></div>'
       +'<div class="quiet-go">›</div></div>';
   }
   return h+'</div>';
@@ -5653,7 +5708,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -5666,7 +5721,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())

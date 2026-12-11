@@ -2885,7 +2885,7 @@ def _expected_max_normal(n):
     return NormalDist().inv_cdf((n - 0.375) / (n + 0.25))
 
 
-def parse_desk_process(proving):
+def parse_desk_process(proving, slips=None):
     """Owner programme 2026-12-10 (CONTINUITY §8 items 230 + 232):
     desk-process measurement computed from the proving board's own
     receipts — display data only; no board figure is changed.
@@ -2908,7 +2908,23 @@ def parse_desk_process(proving):
     played: shared games, both won, both lost, split decisions,
     and the share of shared games where their results agreed —
     two strategies that win and lose on the same games are one
-    bet wearing two coats."""
+    bet wearing two coats.
+
+    GRADUATION REHEARSAL (site item 10): the standing graduate,
+    legacy-tightenovr93, followed exactly — a flat $5 on every
+    one of its graded receipts, no picking and choosing. The
+    end figure is $100 plus the summed flat-$5 profit; it must
+    reconcile with the candidate's own proving wallet line on
+    the board (start $100, balance = start + profit at the
+    board's 25m = $5 stake).
+
+    SPECIALIST DIGEST (site item 11): the quiet strategies —
+    fewer than 60 priced games on their whole record — that
+    actually fired in the last 7 days, and what each made at a
+    flat $5. Computed from GRADED receipts only: a receipt's
+    slip is read off its game id (S<slip>-<game>), slip dates
+    come from the parsed slips, and the window is the 7 days
+    ending on the newest graded slip's date."""
     if not isinstance(proving, dict):
         return None
     cands = [c for c in (proving.get("candidates") or [])
@@ -2962,8 +2978,122 @@ def parse_desk_process(proving):
                 "split": len(shared) - bw - bl,
                 "agree_pct": round(100.0 * (bw + bl) / len(shared), 1),
             })
+    # graduation rehearsal: the standing graduate followed
+    # exactly, flat $5 on every graded receipt.
+    rehearsal = None
+    grad = next((c for c in cands
+                 if c.get("id") == "legacy-tightenovr93"), None)
+    if grad is not None:
+        bets = won = lost = 0
+        profit = 0.0
+        for r in grad.get("receipts") or []:
+            p = r.get("price")
+            res = r.get("result")
+            if res not in ("won", "lost"):
+                continue
+            if not (isinstance(p, (int, float)) and p > 1.0):
+                continue
+            bets += 1
+            if res == "won":
+                won += 1
+                profit += 5.0 * (float(p) - 1.0)
+            else:
+                lost += 1
+                profit -= 5.0
+        if bets:
+            rehearsal = {
+                "id": grad.get("id"),
+                "plain": _follow_along_plain_name(grad),
+                "bets": bets,
+                "won": won,
+                "lost": lost,
+                "stake_usd": 5.0,
+                "start_usd": 100.0,
+                "profit_usd": round(profit, 2),
+                "end_usd": round(100.0 + profit, 2),
+                "wallet_balance_usd": (grad.get("wallet") or {}).get(
+                    "balance_usd"),
+            }
+    # specialist digest: quiet strategies (whole record under
+    # 60 priced games) that fired in the last 7 days, graded
+    # receipts only, flat $5.
+    digest = None
+    slip_dates = {}
+    for s in slips or []:
+        if not isinstance(s, dict):
+            continue
+        n = s.get("number")
+        d = s.get("date")
+        if isinstance(n, int) and isinstance(d, str) and d:
+            slip_dates[n] = d
+
+    def _receipt_slip(r):
+        m = re.match(r"S(\d+)-", str(r.get("game_id") or ""))
+        return int(m.group(1)) if m else None
+
+    graded_slips = set()
+    for c in cands:
+        for r in c.get("receipts") or []:
+            n = _receipt_slip(r)
+            if n is not None:
+                graded_slips.add(n)
+    dated_graded = [n for n in graded_slips if n in slip_dates]
+    if dated_graded:
+        from datetime import date as _date
+        newest = max(dated_graded)
+        try:
+            end_d = _date.fromisoformat(slip_dates[newest])
+            start_d = end_d - timedelta(days=6)
+            window = {n for n, d in slip_dates.items()
+                      if start_d <= _date.fromisoformat(d) <= end_d}
+        except ValueError:
+            window = set()
+        if window:
+            fired = []
+            for c in cands:
+                fr = c.get("forward_record") or {}
+                priced_all = fr.get("priced") or 0
+                if priced_all >= 60:
+                    continue
+                bets = won = lost = 0
+                made = 0.0
+                for r in c.get("receipts") or []:
+                    if _receipt_slip(r) not in window:
+                        continue
+                    p = r.get("price")
+                    res = r.get("result")
+                    if res not in ("won", "lost"):
+                        continue
+                    if not (isinstance(p, (int, float)) and p > 1.0):
+                        continue
+                    bets += 1
+                    if res == "won":
+                        won += 1
+                        made += 5.0 * (float(p) - 1.0)
+                    else:
+                        lost += 1
+                        made -= 5.0
+                if bets:
+                    fired.append({
+                        "id": c.get("id"),
+                        "plain": _follow_along_plain_name(c),
+                        "priced": priced_all,
+                        "bets": bets,
+                        "won": won,
+                        "lost": lost,
+                        "made_usd": round(made, 2),
+                    })
+            fired.sort(key=lambda f: (-f["made_usd"], f["id"] or ""))
+            digest = {
+                "newest_slip": newest,
+                "window_start": start_d.isoformat(),
+                "window_end": end_d.isoformat(),
+                "fired": fired,
+            }
     return {
         "testers_active": n_testers,
+        "graduate_rehearsal": rehearsal,
+        "specialist_digest": digest,
         "registrations": {
             "open": True,
             "since": "2026-12-11",
@@ -4195,7 +4325,7 @@ def main():
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history
-    desk_process = parse_desk_process(proving)
+    desk_process = parse_desk_process(proving, slips)
     if desk_process is not None:
         status["desk_process"] = desk_process
     strategy_meta = parse_strategy_meta()
