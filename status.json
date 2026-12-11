@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:56:45.325450-06:00",
+  "generated_at": "2026-12-11T06:56:50.671353-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -97491,18 +97491,19 @@
     ]
   },
   "self_check": {
-    "ok": false,
+    "ok": true,
     "checked_at": "2026-12-11T00:38:37.985542-06:00",
     "items": {
       "spec_seals": true,
       "forward_records": true,
       "wallets": true,
-      "ledger_totals": false,
+      "ledger_totals": true,
       "published_board": true,
       "settled": true
     },
     "liar_test_ok": true,
-    "published_board_refreshed_at": "2026-12-11T05:56:45.617019-06:00"
+    "published_board_refreshed_at": "2026-12-11T06:56:50.853818-06:00",
+    "ledger_totals_refreshed_at": "2026-12-11T06:56:50.870886-06:00"
   },
   "corrections": {
     "entries": [
@@ -97630,8 +97631,8 @@
   },
   "system_health": {
     "board_generated_at": "2026-12-11T00:36:53.000100-06:00",
-    "board_age_hours": 5.33,
-    "previous_publish_age_hours": null,
+    "board_age_hours": 6.33,
+    "previous_publish_age_hours": 1.0,
     "arm_backstop": {
       "slip": 57,
       "checked_at": "2026-12-11T06:38:29Z",
