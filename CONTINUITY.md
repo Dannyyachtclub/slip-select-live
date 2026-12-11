@@ -6079,6 +6079,26 @@ entry, never a quiet edit.
     count 8): the nearest testers clear the score and
     corroboration bars and are short exactly 92 priced bets
     each.
+    **Amendment — the overlap test (2026-12-11, full-send
+    item 8):** before any graduation is confirmed, the
+    candidate's agreement with every other positive candidate
+    at ≥ 100 priced is measured on shared games. Two
+    candidates agreeing on ≥ 75% of shared games count as
+    ONE independent winner, not two: neither may supply the
+    other's corroboration, and a graduation call may not cite
+    the pair as two independent proofs. Standing read at
+    adoption (fresh 246 board): Bet against Vanguard and the
+    top-3 portfolio agree on 88.2% of their 119 shared games
+    — one independent winner for graduation purposes.
+    **Amendment — corroboration with teeth (2026-12-11,
+    full-send item 9):** the corroborating family's ≥ 50%
+    support counts only if that family is independent of the
+    candidate — on shared games the supporter must DISAGREE
+    with the candidate's picks on at least 25% of shared
+    games. A supporter agreeing more than 75% of the time is
+    the same bet in a second coat and corroborates nothing.
+    Applies to every graduation judged from 2026-12-11
+    onward; no past graduation is re-judged.
 17. **The flourishing law + the 500-game stop-loss
     (round-14, 2026-12-02) — written beside the drought law
     (rule 14) so neither is improvised later.** (a) On the
@@ -24717,3 +24737,168 @@ below is fake-built):**
 - **First-line rule (#30).** Live at the top of §4: proven games
   only, money in dollars, fresh count stated. Every future §4 edit
   keeps that line first and current.
+
+239. **FULL-SEND ITEM 1 — THE VOLUME RULE IS STANDING
+     POLICY (2026-12-11).** Owner-approved on the full-send
+     order: on any day offering 60 or more priceable games, a
+     second slip runs instead of capping the slate at one
+     slip. Fresh graded games are the programme's scarcest
+     resource and every standing verdict (challenger reads,
+     graduations, the 300-game decision line) is gated on
+     them; volume is therefore policy, not discretion. The
+     rule binds from 2026-12-11 onward; each slip's lock
+     record states the day's priceable count and whether the
+     rule triggered (first application: item 237 — Dec 11
+     offered 26 priceable games, no trigger, slip 58 holds
+     18).
+240. **FULL-SEND ITEM 3 — THE TWO MISSING FEEDS ARE WIRED
+     AND VERIFIED (2026-12-11).** (a) HOCKEY CLOSING PRICES:
+     the hole was structural, twice over — the closing-price
+     watcher's locked-slip population never named the hockey
+     partition (no hockey game was ever polled, slips
+     49–57), and no capture route knew hockey. Wired: the
+     ESPN/DraftKings hockey scoreboard route (the same feed
+     hockey lock prices are built from, so close and lock
+     share book and basis) as primary, Pinnacle sport 19 as
+     fallback; the watcher now scans the hockey partition.
+     One route was probed and REFUSED on basis, in code:
+     BetExplorer's hockey page prices the 3-way regulation
+     market, not the frozen 2-way moneyline. Verified live
+     2026-12-11 on tonight's 4 real NHL games: 4/4 captured
+     on the primary route, 4/4 on the fallback in
+     cross-check range; basketball capture unchanged. Slips
+     49–57 hockey closes stay uncaptured history — never
+     back-filled; first live proof is the first post-wiring
+     slip's hockey partition at its tips. (b) NBA NEWS: the
+     403 was diagnosed — a guessed static URL returns S3's
+     AccessDenied, indistinguishable from a host block in a
+     status-only log. The lawful route works today with no
+     credentials: the official NBA injury-report index links
+     every edition PDF. New scripted fetcher
+     news_capture_official.py (index → latest edition → PDF
+     → text → the standing news block builder, mappings and
+     guards unchanged). Verified live 2026-12-11: the
+     11:15 AM ET edition, 6 rows parsed and recorded through
+     the freeze-step bench. ESPN's public injuries feed was
+     verified as an alternate (200, 27 teams) and
+     deliberately NOT wired — its day-to-day status needs
+     its own mapping first; it is the named fallback. Past
+     slips' news freezes stand as filed; both feeds arm
+     from the next slip's lock. Bench evidence:
+     hidden_files/missing_feeds_bench_2026-12-11.json.
+241. **FULL-SEND ITEMS 4/5/6 — THE FIRST REASON-FIRST
+     REGISTRATIONS LANDED; THE SECOND-FADE SURVEY IS AN
+     HONEST NULL (2026-12-11).** Six testers registered
+     under §5 rule 23 through register_candidate.py (all
+     gates pass, mechanism-first, born at zero; registry
+     98 → 104), funded by six lawful tester-budget
+     displacements under the round-7 ruling (active betting
+     testers 93 before and after: 93 − 6 displaced + 6
+     registered; the 60 cap remains exceeded and is recorded
+     openly — the ruling binds one displacement per
+     registration, not a purge). Displaced, worst careful
+     score first, all ≥ 60 priced, records frozen at the 246
+     board and buried in the graveyard with a corrections
+     entry: fade-regime (−18.31 careful), unanim-follow
+     (−15.34), hotking-50 (−12.88), confluence-2 (−11.99),
+     fade-all (−10.00), totals-extreme-fade (−8.01); act
+     script displacement_act_2026-12-11.py. The six:
+     PUBLIC-HEAVY-FADE (favourite's de-vig share ≥ 75% →
+     back the dog; the requested public ticket-share field
+     does not exist in any captured input and the brand flag
+     is blank on all 246 fresh rows — the substitution is
+     named in its spec); LATE-MOVE-NO-NEWS-FADE (≥ 4.0-point
+     closing-price move in the final 60 minutes with the
+     news flag recorded '0', faded at the close; capture
+     gate named — the news flag is blank on fresh rows, so
+     it honestly fires nothing until a lock intake populates
+     it, as slip 58's lock record already shows);
+     POST-BLOWOUT-REBOUND (previous graded game a loss by
+     ≥ 15 points / ≥ 3 goals and the team's de-vig share
+     down ≥ 8.0 points game-to-game → back it);
+     WORST-KING-FADE (per sport, fade the worst king on the
+     246 board, frozen: Quantum in basketball −23.11%,
+     Vanguard in soccer −28.21% and hockey −36.17%);
+     HOMEDOG-BB-190-260 (basketball home dog priced
+     1.90–2.60); and OWNER-PICKS (item 5: the owner as a
+     tester under the same laws, no special treatment;
+     registered at an honest zero — no pick feed exists yet;
+     its spec carries the capture protocol: picks stated in
+     the SLIP SELECT chat before each lock, transcribed
+     verbatim to proving/owner_picks.jsonl, post-lock picks
+     void, prices always the ledger's recorded prices). New
+     scorer module reason_first_scorers.py merged into the
+     harness, self-check, results card and board extras, and
+     into slip 58's intake (item 238). ITEM 6, HONEST NULL:
+     Vanguard is the one consistently-wrong buried picker
+     (all three sports negative, 7 of 8 slips negative) but
+     its fade already exists — Bet against Vanguard leads
+     the board and worst-king-fade now covers it per sport;
+     Quantum is sign-consistent but shallow (pooled −1.93%,
+     4 of 8 slips negative), Selector is pooled positive,
+     FORWARD-1 is positive in two of three sports,
+     LONGSHOT-FADE-4 is breakeven (−0.19%) — none qualifies
+     as another reliably-wrong picker. Watch note: two
+     active testers (confluence-2 before its displacement,
+     fade-steam-ghost) show the consistency pattern; a fade
+     of either is a next-batch decision needing a seventh
+     displacement.
+242. **FULL-SEND ITEMS 7/8/10/11 — SITE, ON LOOK-18
+     (2026-12-11, slip-live commit 134b156).** (7) LUCK-BAR
+     LABEL: every strategy whose real score sits below its
+     scaled luck bar carries the plain label "Not yet better
+     than luck's best guess" beside the bar figures on its
+     board rows and its strategy page; above the bar, no
+     label. Verified: Bet against Vanguard (real +14.87% vs
+     bar +25.29% on the fresh-246 board, 94 testers) carries
+     it; the live lag (+61.90% vs +46.68%) is the board's
+     one above-bar strategy and carries none. The bar moved
+     from item 230's +27.81% because the board moved
+     (206 → 246 priced) — the label follows the feed, never
+     a typed number. (8) OVERLAP STATUS, site half: the
+     Playing-the-same-games board now states the headline
+     pair's status in plain words off the feed's own pair
+     row — Bet against Vanguard and the top-3 portfolio
+     agree on 88.2% of 119 shared games (45 both won, 60
+     both lost, 14 split) and count as ONE independent
+     winner for graduation (the rule half is item 243).
+     (10) GRADUATION REHEARSAL: a standing Home line,
+     computed from the graduate's graded receipts at flat
+     $5 — "If you'd followed the graduate exactly: $112.91
+     from $100" (55 bets, 33 won, 22 lost, +$12.91) —
+     reconciles exactly with the candidate's board wallet
+     line. (11) SPECIALIST DIGEST: a weekly Home strip from
+     graded receipts only — quiet strategies (under 60
+     priced on the whole record) that fired in the 7 days
+     ending on the newest graded slip (slip 57, Dec 10):
+     window Dec 4–10, 30 fired, led by the live lag
+     +$140.53 on 50 bets; every name tappable to its page;
+     an empty window says so plainly. Also: two pre-existing
+     visible strings ("next slate") corrected to "next slip"
+     so the plain-English blocklist passes over all visible
+     text. Verification: items harness 26/26 locally and
+     live; LOOK-18 harness 13/13; LOOK-14 harness 24 pass /
+     2 fail, identical to the pre-change baseline (the two
+     are feed-state: no next slip was locked at check time).
+243. **FULL-SEND ITEMS 8 (RULE HALF), 9, 12, 13 — RULE
+     AMENDMENTS AND CLOSE-OUTS (2026-12-11).** (8/9) §5
+     rule 16 now carries the overlap test and the
+     corroboration-with-teeth amendment, written into the
+     rule above: ≥ 75% agreement on shared games = one
+     independent winner, and a corroborating family must
+     disagree on ≥ 25% of shared games to count as
+     independent; both apply to graduations judged from
+     today onward, no past graduation re-judged. (12) Item
+     235's live proof was graded PASS by the daily overseer
+     (item 236: the 2026-12-11 07:56 Calgary publish ships
+     self-check ok with the totals check true and its
+     refresh stamp) — confirmed and CLOSED. (13) The
+     pre-lock arm bench is now a NAMED STEP in the lock
+     template: before any lock is declared, the new slip's
+     three capture arms are benched against the slip-56
+     template — each arm script must emit the signal lines
+     its backstop judge scans for (the slip-57 item-228
+     lesson). First run under the step: slip 58, bench
+     21/21 PASS twice before lock (item 238; bench script
+     hidden_files/slip58_arm_bench_2026-12-11.py is the
+     reference implementation for future slips).
