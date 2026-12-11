@@ -2964,6 +2964,14 @@ def parse_desk_process(proving):
             })
     return {
         "testers_active": n_testers,
+        "registrations": {
+            "open": True,
+            "since": "2026-12-11",
+            "note": "The owner lifted the registration freeze "
+                    "early on 2026-12-10 (CONTINUITY item 229); "
+                    "new strategies register under the "
+                    "mechanism-first rule (item 231).",
+        },
         "luck_bar": luck,
         "team_overlap": {
             "strategies": [{
