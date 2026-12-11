@@ -1,4 +1,33 @@
-Last updated: 2026-12-11 (improvement loop —
+Last updated: 2026-12-11 (daily overseer —
+ITEM 236: GATES RE-AUDITED LIVE, ALL
+THREE PASS CLEAN ON SLIP 57 (LOCK PASS,
+TOTALS PASS 10/10, GRADING-LATENCY
+SELF-TEST 16/16 AND LIVE CENSUS PASS
+CHECKED 48 WITH ZERO FINDINGS — THE
+CLEANEST CENSUS ON RECORD); ITEM 235'S
+OWED LIVE PROOF GRADED PASS (THE
+07:56 PUBLISH SHIPS self_check ok TRUE
+WITH ledger_totals TRUE AND ITS
+REFRESH STAMP IN THE SAME RUN);
+THE BODY'S DEC-1 PREMISES ARE STALE
+AND ARE NOT RE-RUN — THE VAULT OPENING
+ALREADY RAN DEC 1 AND FORWARD-1 WAS
+KILLED AT ITEM 163; TODAY'S ROI TEST
+IS ITEM 226'S PRE-REGISTERED SLIP-57
+READ OF THE LEADER, GRADED: SLIP 57
+ALONE 19-21, +95.54m, +9.55% — NO
+BLOWUP, ALL THREE SPORTS POSITIVE
+POOLED ON 246, NO CHALLENGER (THE
+BASKETBALL SLICE STILL STANDS AT 98
+PRICED, TWO SHORT OF ITS LINE, RIDING
+ON SLIP 58)): plain summary: nothing
+blocks the programme today — the
+gates are clean, yesterday's fix is
+proven live, and the leader had a
+plain positive slip; slip 58 intake
+is the queue head. Full record:
+section 8 item 236.
+Prior stamp: 2026-12-11 (improvement loop —
 ITEM 235: THE SELF-CHECK ledger_totals
 STALE VERDICT IS FIXED AT ITS ROOT —
 IT WAS THE WAVE 7 ITEM 2 SHAPE ON A
@@ -24024,6 +24053,83 @@ Kind of act (section 5
      board posts; live-proof grading
      of this fix rides the bridge's
      next publish.
+236. **DAILY OVERSEER — GATES CLEAN,
+     ITEM 235 LIVE PROOF PASS, THE
+     LEADER'S PRE-REGISTERED SLIP-57
+     READ GRADED (2026-12-11, daily
+     overseer).** Gates audit first,
+     run live this morning on slip 57
+     (the most recent locked slip; no
+     slip 58 exists yet — ledger 854
+     rows, zero S58 rows): lock_gate
+     on slips/slip57.json PASS
+     (pass:true, no hard failures,
+     snapshot b91f2723…); totals_
+     freeze_gate 57 PASS (10 soccer
+     games, all totals COMPLETE);
+     grading_latency_gate self-test
+     16/16 and LIVE CENSUS PASS
+     (checked 48, failures [],
+     findings []) — the first census
+     with zero findings since the
+     item-227 record repair (item 226
+     still carried GRADING_PENDING_57;
+     slip 57 is graded now, so nothing
+     is pending). All three gates pass;
+     no programme loop is blocked.
+     VAULT: NOT re-opened — Opening #1
+     ran 2026-12-01 (item 226 records
+     this); the overseer body's Dec-1
+     framing is stale, the vault count
+     stands at 461 in status.json, and
+     no second opening is authorised
+     by anything on the record. The
+     body's FORWARD-1 step is likewise
+     stale: FORWARD-1 was KILLED at
+     item 163 (78-97, -93.85m, -2.15%
+     on 175 priced, family closed), so
+     today's one ROI test is the live
+     equivalent — item 226's pre-
+     registered slip-57 read of the
+     pooled leader INVERSE-VANGUARD,
+     graded now that slip 57 is in the
+     ledger. Slip 57 alone for the
+     leader: 19-21, +95.54m, +9.55%
+     (40 games × 25m) — a plain
+     positive slip, no blowup of the
+     FORWARD-1 slips-43/47 shape.
+     Pooled on 246: 117-129, +914.80m,
+     +14.87%; per-sport ALL positive
+     (basketball 47-51, +456.46m,
+     +18.63% on 98 priced; hockey
+     40-15, +221.51m, +16.11% on 55;
+     soccer 30-63, +236.83m, +10.19%
+     on 93) — item 226's slip-level-
+     variance finding confirmed a
+     second time; the only non-positive
+     slice anywhere is FAVOURITE
+     WEATHER (22 priced, -0.45m,
+     -0.08%), flat noise at n=22, no
+     action and no post-hoc exclusion.
+     No challenger: the basketball
+     slice stands at 98 priced, two
+     short of the 100-priced challenger
+     line — slip 58's basketball games
+     are the next possible crossing.
+     ITEM 235 LIVE PROOF GRADED PASS:
+     the bridge's 07:56 Calgary publish
+     (commit fb975f8) ships self_check
+     ok True with ledger_totals True
+     and ledger_totals_refreshed_at
+     2026-12-11T07:56:51-06:00, the
+     same run as its generated_at —
+     exactly the stamp item 235 owed.
+     Site fresh, hero slip 57 GRADED.
+     Next queue head unchanged: slip 58
+     intake when the day's board posts
+     (registrations reopen today per
+     item 229); proof count 246, 54
+     short of the 300-game park line.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
