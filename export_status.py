@@ -3286,7 +3286,7 @@ def parse_graveyard():
     return {"entries": data["entries"], "rule": data.get("rule")}
 
 
-def parse_self_check(proving=None):
+def parse_self_check(proving=None, shipped_sports=None):
     """The nightly self-check verdict (round-3 brainstorm #2/#27):
     proving/self_check.json, written by data_core/proving/
     self_check.py, which re-derives the board and the settled
@@ -3309,7 +3309,28 @@ def parse_self_check(proving=None):
     published_board_refreshed_at, and ok is recomputed as
     (all items) AND liar_test_ok. If no board is being shipped,
     published_board reads False — a status without the board never
-    carries a stale pass."""
+    carries a stale pass.
+
+    Item 235 ledger_totals freshness fix (same shape, second item):
+    the checker's ledger_totals item ALSO reads the status.json ON
+    DISK — its published_sports_match compares the raw ledger counts
+    against the PREVIOUS publish's sports section — so on grading
+    night (slip 57 graded 00:36, checker ran 00:38, previous publish
+    still on the 206 board) it honestly failed, and every later
+    publish shipped the new, matching sports beside that stale FAIL
+    (self-check ok False on the live page while a fresh check_all()
+    against the current publish passes every item). When this
+    exporter ships a status, ledger_totals is therefore re-derived
+    HERE against THIS status: the raw ledger is re-counted at this
+    moment (graded/priced per sport, priced = a recorded favourite
+    or dog price rides on the row — the checker's own rule), the
+    row total must equal baseline + fresh, the shipped board's
+    fresh count must equal the ledger's fresh count, and the sports
+    section being shipped must equal the ledger counts. The refresh
+    carries its own stamp, ledger_totals_refreshed_at; the nightly
+    checked_at and every other item stay as written. If no board or
+    no sports section is being shipped, ledger_totals reads False —
+    a status that ships neither never carries a stale pass."""
     path = os.path.join(BACKTEST, "data_core", "proving",
                         "self_check.json")
     try:
@@ -3352,6 +3373,46 @@ def parse_self_check(proving=None):
                     == board_file.get("generated_at"))
         out["items"]["published_board"] = bool(shipped_ok)
         out["published_board_refreshed_at"] = edmonton_iso(
+            datetime.now(tz=timezone.utc))
+        out["ok"] = bool(all(out["items"].values())
+                         and out["liar_test_ok"])
+    if "ledger_totals" in out["items"]:
+        totals_ok = False
+        if isinstance(proving, dict) and shipped_sports is not None:
+            try:
+                with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                          newline="", encoding="utf-8") as fh:
+                    ledger_rows = list(csv.DictReader(fh))
+                with open(os.path.join(BACKTEST, "data_core", "proving",
+                                       "baseline_game_ids.json"),
+                          encoding="utf-8") as fh:
+                    baseline_ids = set(json.load(fh)["game_ids"])
+            except (OSError, ValueError, KeyError):
+                ledger_rows, baseline_ids = None, None
+            if ledger_rows is not None:
+                counts = {}
+                fresh_n = 0
+                for row in ledger_rows:
+                    sport = (row.get("sport") or "").strip() or "unknown"
+                    c = counts.setdefault(sport, {"graded": 0, "priced": 0})
+                    c["graded"] += 1
+                    if (row.get("favourite_price_recorded")
+                            or row.get("dog_price_recorded")):
+                        c["priced"] += 1
+                    if row.get("game_id") not in baseline_ids:
+                        fresh_n += 1
+                ship = {}
+                for entry in shipped_sports:
+                    if isinstance(entry, dict) and entry.get("sport"):
+                        ship[entry["sport"]] = {
+                            "graded": entry.get("graded"),
+                            "priced": entry.get("priced")}
+                totals_ok = (
+                    len(ledger_rows) == len(baseline_ids) + fresh_n
+                    and proving.get("fresh_games_available") == fresh_n
+                    and ship == counts)
+        out["items"]["ledger_totals"] = bool(totals_ok)
+        out["ledger_totals_refreshed_at"] = edmonton_iso(
             datetime.now(tz=timezone.utc))
         out["ok"] = bool(all(out["items"].values())
                          and out["liar_test_ok"])
@@ -4165,7 +4226,7 @@ def main():
     circuit_breaker = parse_circuit_breaker(forward, proving)
     if circuit_breaker is not None:
         status["circuit_breaker"] = circuit_breaker
-    self_check = parse_self_check(proving)
+    self_check = parse_self_check(proving, status["sports"])
     if self_check is not None:
         status["self_check"] = self_check
     corrections = parse_corrections()
