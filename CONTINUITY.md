@@ -23724,6 +23724,104 @@ Kind of act (section 5
      (same bench file as item 230).
      The site surfaces the view from
      the leaders area (item 233).
+
+233. **LOOK-18 "THE LEDGER" — THE
+     FULL WEBSITE REBUILD (owner
+     order 2026-12-10, voice call,
+     this chat; slip-live commit
+     1f10344).** The owner ordered
+     "a whole entire rebuild" of
+     the visuals reflecting the
+     Phase 1–2 upgrades. The parked,
+     never-published LOOK-16 was
+     NOT published; LOOK-18 was
+     built fresh on the live
+     LOOK-17 base. New design, not
+     a colour swap: a light
+     editorial ledger theme — warm
+     paper ground, white cards,
+     serif display face for big
+     numbers and pane headings,
+     green rules under section
+     headings, leader rows down a
+     serif rank rail, bet tickets
+     with a torn perforation edge,
+     chosen-bet prices as solid
+     green blocks, and a white
+     bottom bar with a green active
+     marker. All existing function
+     and data preserved: YOUR BETS
+     TO PLACE, the Grand Pick,
+     leader boards with LOOK-14
+     tallies, tappable strategy
+     pages with full slip-by-slip
+     history, the LOOK-17 chart
+     block, today's picks at the
+     top with the sitting-out
+     state, RARE — BETTING TODAY
+     badges and the quiet-strategies
+     strip, dates on slips,
+     plain-English wording.
+     New on screen from Phase 1–2:
+     the registrations-open banner
+     on Home (item 229); the luck
+     bar in plain words beside the
+     careful score on leader rows,
+     category boards and strategy
+     pages, with a meter on the
+     strategy page (item 230); the
+     "Playing the same games"
+     team-overlap board at the foot
+     of the Leaders pane (item
+     232); and the mechanism line
+     ("Why this should work: …"),
+     which renders only for
+     mechanism-first registrations
+     (item 231) — none exist yet,
+     so the line is built, benched
+     and dark until the first one
+     registers. The exporter also
+     gained desk_process.
+     registrations in the same
+     commit. Verification: LOOK-14
+     harness 26/26 PASS; new
+     LOOK-18 harness 14/14 PASS
+     (banner, luck lines recomputed
+     from the feed, overlap numbers
+     recomputed, mechanism gate
+     proven both ways with a
+     mutated feed, old feed renders
+     none of the new pieces);
+     LOOK-17 harness identical to
+     its pre-build baseline (21
+     PASS / 3 FAIL — the three are
+     stale fixture premises: slip
+     57 is locked and ungraded
+     tonight so badges SHOULD show,
+     and conf-band has no leader
+     row at 0 priced); real render
+     check in headless Chromium at
+     360px — all 17 panes plus a
+     strategy page, no sideways
+     scroll anywhere; the render
+     check caught and fixed a
+     clipped profit figure on
+     leader rows and a literal
+     escape in the luck wording
+     before publish. Live-verified
+     after push: raw.githubusercontent
+     and the Pages site both serve
+     the new file (429,546 bytes,
+     LOOK-18 stamps). The live
+     status feed gains desk_process
+     at the bridge's next hourly
+     publish; until then the new
+     pieces simply stay dark, by
+     design. Harness:
+     validation/site_harness/
+     look18_harness.js; render
+     script: look18_render_check.js
+     in the goal's hidden_files.
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something
