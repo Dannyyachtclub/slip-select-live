@@ -1,4 +1,26 @@
 Last updated: 2026-12-11 (improvement loop —
+ITEM 259: AUTO_SLIP'S DRAFT NEWS NOW CARRIES THE
+FETCHER'S ACTUAL OUTCOME — THE REFUTED 403 REASON
+IS NO LONGER STAMPED ANYWHERE IN THE DRAFT
+BUILDER (ITEM 258'S QUEUED NEXT, LANDED): THE
+DRAFT RUNS THE SCRIPTED ROUTE ONCE AND STAMPS
+ITS REAL BLOCKS, OR ITS ACTUAL DATED ERROR;
+THE LIVE PROOF EXPOSED THE NEXT WRAP VARIANT —
+THE 07:30 PM EDITION WRAPS A PAGE-FOOT ROW'S
+REASON ACROSS THE PAGE BREAK (PENDA'S TAIL
+'hamstring' ATOP PAGE 2) — AND THE PARSER NOW
+ACCEPTS A TAIL ONLY ACROSS THAT BOUNDARY, IN
+FRAGMENT SHAPE, FOR THE PAGE'S LAST ROW
+(BENCHES 9/9 TWICE EACH; THE EDITION PARSES
+72 ROWS, PENDA REASSEMBLED EXACTLY, ITEM 258'S
+CONTROLS AND THE 01:30 PM REGRESSION INTACT):
+plain summary: from slip 59 a draft can no
+longer freeze the stale 403 reason — it carries
+what the fetcher actually did that day, and the
+fetcher itself reads tonight's edition whole.
+Full record: section 8 item 259.
+
+Prior stamp: 2026-12-11 (improvement loop —
 ITEM 258: THE NEWS FETCHER'S WRAPPED-REASON
 REFUSAL FIXED AT ITS ROOT — TODAY'S 01:30 PM
 ET EDITION WRAPS LONG REASONS AS A HEAD
@@ -26095,6 +26117,74 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      parser now reads that layout without guessing, and the
      feed-health stamp's silent flag cleared because the
      feed actually produced its artefact.
+
+259. **IMPROVEMENT LOOP — AUTO_SLIP'S DRAFT NEWS NOW
+     CARRIES THE FETCHER'S ACTUAL OUTCOME, AND THE
+     FETCHER READS THE 07:30 PM EDITION'S CROSS-PAGE
+     WRAP (2026-12-11).** Item 258's queued next, landed:
+     auto_slip.py stamped the refuted 2026-12-02 '403'
+     reason verbatim in two places — the per-game NBA
+     availability_news block and the freeze summary — so
+     every draft (and slip 58's lock, built from that
+     shape) froze a reason the desk had already disproven.
+     LANDED in auto_slip.py: a new draft_news_blocks()
+     runs the scripted official route ONCE at draft build
+     (news_capture_official.build_report +
+     news_capture_nba.build_blocks, the standing tools
+     unmodified); on success each NBA game carries the
+     fetcher's own block (RECORDED / NO_NEWS against the
+     named edition) and the freeze summary records the
+     receipt + fetcher provenance and saves the report it
+     read beside the draft; on failure the draft stamps
+     the fetcher's ACTUAL dated error — no canned text
+     survives in the builder (the only '403' strings left
+     are the explanation of why the old text is gone).
+     THE LIVE PROOF EXPOSED THE NEXT WRAP VARIANT, FIXED
+     AT ITS ROOT IN THE SAME ACT: the bench's live case
+     returned NOT_CAPTURED with the fetcher's real error —
+     the 07:30 PM ET edition (the current edition) wraps a
+     page-foot row's reason ACROSS the page break: Penda's
+     row carries inline 'Injury/Illness - Right Partially
+     torn' at page 1's foot and its tail 'hamstring' prints
+     atop page 2, after the 'Page 2 of 5' line and the
+     repeated header; item 258's parser set no wrapped-row
+     state for inline-reason rows, so the tail refused.
+     MECHANISM, WRITTEN BEFORE TESTING: a bare fragment is
+     accepted as a tail ONLY across a page boundary (a
+     'Page N of M' line seen since the row), only for the
+     previous page's last player row, and only in fragment
+     shape (<= 4 words, no comma); every intervening
+     matchup/team/head line clears the state, and in-page
+     the item-258 rule stands unchanged. LANDED in
+     news_capture_official.py's parse_rows only. BENCHES
+     (each run twice, 9/9 both times): the fetcher bench —
+     the 07:30 PM edition parses whole, 72 rows, Penda
+     reassembled exactly ('Injury/Illness - Right
+     Partially torn hamstring'), Brown's head+tail and
+     Watkins' in-page wrap intact, the 01:30 PM regression
+     identical to the saved report (12 rows), and four
+     tamper controls refuse (garbage at EOF, orphan tail,
+     unconsumed head, and NEW: an in-page bare fragment
+     after an inline-reason row still refuses — the
+     extension is page-boundary-only); the auto_slip
+     bench — live draft_news_blocks returns CAPTURED with
+     a RECORDED block and the 07:30 PM provenance, a
+     forced fetcher failure returns the actual error
+     verbatim with no canned text, the no-NBA case reads
+     NO_NBA_GAMES, and the source carries neither canned
+     string. Bench files: hidden_files/item259_auto_slip_
+     news_bench_2026-12-11.py and item259_news_fetcher_
+     crosspage_bench_2026-12-11.py. No ledger, registry,
+     board or settled figure moved; slip 58's frozen
+     NOT_CAPTURED block stands as its lock record, as
+     item 258 ruled. NEXT: tonight's slip-58 grading
+     (fresh 246 -> 264) carries INVERSE-VANGUARD's
+     pre-registered basketball challenger read (slice
+     98 priced, line 100). Plain summary: from slip 59
+     a draft stamps what the fetcher actually did that
+     day — its real blocks or its real error — and the
+     fetcher reads tonight's edition whole, including
+     the reason that wraps across the page break.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
