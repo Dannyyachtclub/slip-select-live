@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:56:56.972666-06:00",
+  "generated_at": "2026-12-12T12:56:53.809358-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -100641,31 +100641,31 @@
     "note": "Study figures computed from the proving board's own graded receipts; display only — no board figure, ledger row or verdict is changed."
   },
   "feed_health": {
-    "generated_at": "2026-12-12T11:56:57.154508-06:00",
+    "generated_at": "2026-12-12T12:56:53.989764-06:00",
     "feeds": {
       "prices": {
         "label": "Prices (slip locks)",
         "last_success_at": "2026-12-11T10:21:09-06:00",
         "last_success_stamp": null,
-        "age_hours": 25.6,
+        "age_hours": 26.6,
         "expected_within_hours": 26,
-        "silent": false,
+        "silent": true,
         "source": "slip58_LOCKED.json"
       },
       "totals_freeze": {
         "label": "Totals freeze at lock",
         "last_success_at": "2026-12-11T10:21:09-06:00",
         "last_success_stamp": null,
-        "age_hours": 25.6,
+        "age_hours": 26.6,
         "expected_within_hours": 26,
-        "silent": false,
+        "silent": true,
         "source": "slip58_totals_freeze_verdict.json"
       },
       "news": {
         "label": "News reports",
         "last_success_at": "2026-12-11T12:35:28.353176-06:00",
         "last_success_stamp": null,
-        "age_hours": 23.4,
+        "age_hours": 24.4,
         "expected_within_hours": 48,
         "silent": false,
         "source": "news_report_2026-12-11_0130ET.json"
@@ -100674,7 +100674,7 @@
         "label": "Hockey closing prices",
         "last_success_at": "2026-12-12T06:35:35.069733-06:00",
         "last_success_stamp": null,
-        "age_hours": 5.4,
+        "age_hours": 6.4,
         "expected_within_hours": 26,
         "silent": false,
         "source": "closing_index.json"
@@ -100683,13 +100683,16 @@
         "label": "Watcher closing prices",
         "last_success_at": "2026-12-11T20:48:55.154830-06:00",
         "last_success_stamp": null,
-        "age_hours": 15.1,
+        "age_hours": 16.1,
         "expected_within_hours": 26,
         "silent": false,
         "source": "clv_receipts.jsonl"
       }
     },
-    "silent": [],
+    "silent": [
+      "Prices (slip locks)",
+      "Totals freeze at lock"
+    ],
     "note": "Each stamp is read from that feed's own capture files. A feed with no capture file on record reads 'no stamp on record'."
   },
   "strategy_meta": {
@@ -102143,8 +102146,8 @@
       "settled": true
     },
     "liar_test_ok": true,
-    "published_board_refreshed_at": "2026-12-12T11:56:57.371978-06:00",
-    "ledger_totals_refreshed_at": "2026-12-12T11:56:57.390148-06:00"
+    "published_board_refreshed_at": "2026-12-12T12:56:54.155281-06:00",
+    "ledger_totals_refreshed_at": "2026-12-12T12:56:54.176498-06:00"
   },
   "corrections": {
     "entries": [
@@ -102293,8 +102296,8 @@
   },
   "system_health": {
     "board_generated_at": "2026-12-12T06:36:46.942465-06:00",
-    "board_age_hours": 5.34,
-    "previous_publish_age_hours": null,
+    "board_age_hours": 6.34,
+    "previous_publish_age_hours": 1.0,
     "arm_backstop": {
       "slip": 58,
       "checked_at": "2026-12-12T06:58:38Z",
