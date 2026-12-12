@@ -1,4 +1,32 @@
-Last updated: 2026-12-11 (follow-list build —
+Last updated: 2026-12-11 (improvement loop —
+ITEM 263: ALL 18 SLIP-58 FINALS BANKED INTO
+GRADING PREP — PREP 0/18 -> 18/18 (12 TRAIL-
+RECORDED FROM THE LIVE TRAIL'S OWN FINAL ROWS,
+SECOND SOURCE OWED AT GRADING; 6 TWO-SOURCE
+WEB: THE TWO NOT-TRACKABLE SOCCER GAMES AND
+ALL FOUR HOCKEY GAMES, SPORTRADAR + AN
+INDEPENDENT SECOND SOURCE AGREEING EXACTLY
+ON EACH); LEDGER SIDE 9-9 ON PREP; DESK
+CHOSEN 3-0 ON PREP — GRAND PICK DENVER WINS
+81-73 AT UTSA, AMED WINS 4-0 AT CORUM, THE
+RANGERS WIN 5-4 IN OVERTIME AT DETROIT
+(+$19.40 AT THE $5 FLAT CHOSEN STAKE, ON
+PREP ONLY UNTIL GRADING); ALL ARMS DONE AND
+TRAIL_DONE_COMPLETE TRUE ON THE BACKSTOP'S
+06:28Z STATUS; NO LEDGER, BOARD, REGISTRY
+OR SETTLED FIGURE MOVED — TONIGHT'S GRADING
+(246 -> 264) AND THE PRE-REGISTERED
+BASKETBALL CHALLENGER READ (ITEM 237) RIDE
+ON THE GRADING LANE'S ACT, WITH EVERY FINAL
+NOW ON FILE FOR IT): plain summary: slip
+58 is finished on the field and its grading
+prep is complete — every final the grading
+needs is banked and sourced, the desk's
+three chosen bets all won on prep, and the
+proof count moves to 264 when the grading
+lane runs. Full record: section 8 item 263.
+
+Prior stamp: 2026-12-11 (follow-list build —
 ITEM 261: THE FOLLOW LIST — ONE NUMBERED LIST OF
 THE DAY'S FOLLOWABLE BETS AT THE TOP OF THE TODAY
 VIEW, MIRRORED ON HOME UNDER YOUR BETS TO PLACE:
@@ -26543,6 +26571,57 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      on the strategy's page and one line on its board
      row — and it keeps counting itself at every
      grading, warnings attached.
+
+263. **SLIP-58 FINALS BANKED INTO GRADING PREP, 18 OF 18
+     (improvement loop, 2026-12-12 ~06:50Z — the slip-54/55/56/57
+     prep-banking pattern, run once the last game was final).**
+     STATE AT THE RUN: ledger 854 rows with zero S58 rows and the
+     proving board at fresh 246 (generated 2026-12-11T00:36
+     Calgary) — no new graded games beyond the board, so the
+     harness was NOT re-run and no kill/challenger verdict was
+     due from §1b; slip 58's grading (246 -> 264) is tonight's
+     grading-lane act and carries item 237's pre-registered
+     INVERSE-VANGUARD basketball challenger read (slice 98 priced
+     before the slip, 7 basketball games on it). The backstop's
+     06:28:34Z status reads all three arms DONE, ghost ok, 0
+     restarts, trail_done_complete TRUE (12 of 14 trail-eligible
+     final, the 2 not-trackable accounted: S58-01, S58-06); the
+     site status (23:56 Calgary) self-check ok TRUE. WHAT WAS
+     BANKED (goal hidden_files/slip58_results_prep.json,
+     banked_finals 0 -> 18; act script item263_slip58_banking_
+     2026-12-11.py, winner and ledger outcome computed from the
+     prep file's own lock prices and asserted against the
+     hand-derived expectation for all 18 before writing; the act
+     re-runs idempotently): (a) 12 TRAIL-RECORDED finals from the
+     live trail's own final rows (live_slip58_2026-12-11.jsonl) —
+     S58-02 Denver 81-73 at UTSA, S58-03 Hamburg 1-3 Schalke,
+     S58-04 Udinese 2-3 Frosinone, S58-05 Auxerre 1-1 Toulouse,
+     S58-07 Elche 0-0 Sevilla, S58-08 Viseu 1-1 Arouca, S58-12
+     Northern Kentucky 82-76 South Carolina State (OT), S58-13
+     NC State 80-49 UNC Greensboro, S58-14 Columbia 88-82 Army,
+     S58-15 Western Illinois 56-70 Tennessee State, S58-16 Drake
+     85-67 NC Central, S58-17 Boston 94-84 San Antonio — second
+     source still owed at grading for each, per precedent.
+     (b) 6 TWO-SOURCE WEB finals, Sportradar plus an independent
+     second source agreeing exactly on each, read 2026-12-12
+     ~06:40-06:48Z: S58-01 Corum 0-4 Amed (elbotola), S58-06
+     Genk 0-2 OH Leuven (Balonario/ClanScore), S58-09 Detroit
+     4-5 NY Rangers OT (TSN/AP; NHL 2026020510), S58-10
+     Philadelphia 4-0 Calgary (NHL.com; 2026020511), S58-11
+     Carolina 3-2 NY Islanders OT (NHL.com; 2026020512), S58-18
+     San Jose 5-2 Los Angeles (TSN/AP; 2026020513). MEASURED
+     RESULT ON PREP ONLY (nothing graded, no settled figure
+     moved): ledger side 9-9; the desk's chosen three ALL WIN —
+     grand pick Denver Pioneers @ 2.06, Amed SFK @ 2.8, New York
+     Rangers @ 2.02 — 3-0, +$19.40 at the $5 flat chosen stake,
+     on prep until the grading lane confirms two-source and
+     appends the ledger. NEXT: tonight's grading runs the
+     proving harness first (§1b) — fresh 246 -> 264, the
+     basketball challenger read lands there, 36 games then
+     remain to the 300-game decision line (item 244). Plain
+     summary: every slip-58 final is on file for tonight's
+     grading, each one sourced, and the desk's three chosen
+     bets all won on the prep record.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
