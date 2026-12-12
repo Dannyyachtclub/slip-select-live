@@ -1,4 +1,32 @@
-Last updated: 2026-12-12 (daily overseer —
+Last updated: 2026-12-12 (improvement loop —
+ITEM 266: THE MORNING READ'S FALSE
+SELF-CHECK FAIL FIXED AT ITS ROOT
+(system_state.py read only the nightly
+file, which fails ledger_totals +
+published_board on every grading night
+from publish lag; it now supersedes
+only those two items when status.json
+proves the same-run publish refresh —
+bench 9/9 twice, live read now PASS
+with both verdicts cited); SLIP 59
+DRAFT BUILT CLEAN (40 GAMES, ALL
+PARTITION GATES PASS, NEWS CAPTURED,
+CHOSEN THREE ALL ABOVE THE 1.20 FLOOR)
+BUT NOT LOCKED — THE DRAFT FINISHED
+18:33Z AFTER 8 GAMES HAD TIPPED
+(17:00–18:30Z, GRAND PICK INCLUDED),
+AND NO PAST-TIP OR RUSHED PARTIAL LOCK
+WAS FORCED; THE LATENESS AND ITS CAUSE
+ARE ON RECORD; FRESH STAYS 264, 36
+GAMES TO THE 300-GAME LINE): plain
+summary: the day now starts on a true
+self-check verdict instead of a stale
+fail, and slip 59's missed lock is
+named honestly with the early-lock
+lane as the standing next move. Full
+record: section 8 item 266.
+
+Prior stamp: 2026-12-12 (daily overseer —
 ITEM 265: GATES RE-AUDITED LIVE ON SLIP 58,
 ALL THREE PASS CLEAN (LOCK PASS, NO HARD
 FAILURES; TOTALS PASS 7/7 COMPLETE;
@@ -26846,6 +26874,81 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      graded record it ships, and nothing
      today needed a fix — the next move
      is slip 59.
+
+266. 2026-12-12 (improvement loop) — THE
+     MORNING READ'S FALSE SELF-CHECK FAIL
+     IS FIXED AT ITS ROOT, AND SLIP 59'S
+     DRAFT IS BUILT BUT ITS LOCK IS NAMED
+     BLOCKED ON TIP TIME. (a) ROOT FIX:
+     system_state.py (the §11 step-0
+     morning read, whose own rule is
+     'if the self-check does not PASS,
+     stop') read ONLY the nightly
+     proving/self_check.json, which on
+     every grading night carries a stale
+     FAIL on ledger_totals +
+     published_board (it compared against
+     the previous publish — the items
+     214/235 shape, fixed in the exporter
+     but never in this reader). This
+     morning it reported FAIL while the
+     shipped status.json (11:56 publish)
+     carried ok TRUE with both items
+     re-derived and refresh-stamped in
+     the same run — a false gate blocker
+     at the head of every day. The reader
+     now supersedes ONLY those two items,
+     and only when status.json proves the
+     same checked_at, ok TRUE, both items
+     true, and refreshed_at stamps at or
+     after its own generated_at; any
+     other failing item stands as FAIL,
+     exactly as written. Bench 9/9 twice
+     (hidden_files/item266_system_state_
+     selfcheck_bench_2026-12-12.py: live
+     shape supersedes; forward_records
+     fail, shipped-not-ok, different-run,
+     stale-stamp and shipped-false
+     controls all refuse). LIVE PROOF:
+     the morning read now prints
+     'SELF-CHECK: PASS on every item at
+     publish' with the nightly fail and
+     its refresh stamps both cited.
+     (b) SLIP 59 INTAKE: the draft WAS
+     built this run (auto_slip, built
+     18:33Z): 40 games selected (pools:
+     NBA 8, NHL 11, NCAAM 74, soccer 20;
+     carried as basketball 14, soccer 15,
+     hockey 11), all three partition
+     content gates PASS, news CAPTURED
+     via the official route (01:30 PM ET
+     edition, 76 events), chosen three
+     all clear the 1.20 floor (grand
+     pick SMU Mustangs @ 2.04, Golden
+     State @ 2.2, Washington Wizards @
+     1.9434). NOT LOCKED — NAMED BLOCKER:
+     the draft finished at 18:33Z, after
+     8 of its 40 games had already
+     tipped (17:00–18:30Z, including the
+     grand pick at 18:30Z); a lock must
+     precede the first tip and past-tip
+     prices cannot be frozen honestly,
+     and no partial/rushed lock was
+     forced. The draft stands on file as
+     the intake record; slip 59's lock
+     lane must run EARLY on the next
+     slate day (the slip-50 05:43Z
+     pattern), and this run's lateness
+     (an 18:32Z first build) is recorded
+     as the cause, not a data failure.
+     Fresh stays 264; 36 games remain to
+     the 300-game line. Plain summary:
+     the morning read no longer cries
+     fail on a proven publish, and slip
+     59 exists as a clean draft whose
+     lock was honestly missed on time —
+     named, with its cause, instead of
+     being forced after the first tips.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
