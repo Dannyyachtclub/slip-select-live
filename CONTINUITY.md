@@ -1,4 +1,32 @@
-Last updated: 2026-12-12 (improvement loop —
+Last updated: 2026-12-12 (daily overseer —
+ITEM 265: GATES RE-AUDITED LIVE ON SLIP 58,
+ALL THREE PASS CLEAN (LOCK PASS, NO HARD
+FAILURES; TOTALS PASS 7/7 COMPLETE;
+GRADING-LATENCY PASS CHECKED 49, ZERO
+FINDINGS); ITEM 264'S OWED LIVE PROOF
+GRADED PASS — THE BRIDGE'S 07:56 PUBLISH
+SHIPS self_check ok TRUE WITH
+ledger_totals TRUE AND published_board
+TRUE, BOTH RE-DERIVED AT PUBLISH TIME
+WITH REFRESH STAMPS IN THE SAME RUN, SO
+THE SELF-CHECK HALT ITEM 264 LEFT OPEN
+IS NOW ONLY THE KNOWN PUBLISH-LAG SHAPE
+RESOLVED; THE BODY'S DEC-1 PREMISES ARE
+STALE AND ARE NOT RE-RUN — THE VAULT
+OPENING ALREADY RAN DEC 1 AND FORWARD-1
+WAS KILLED AT ITEM 163; NO NEW
+OUT-OF-SAMPLE TEST EXISTS TODAY BEYOND
+ITEM 264'S GRADED PRE-REGISTERED READ
+(SLIP 59 NOT YET LOCKED); QUEUE HEAD IS
+SLIP 59 INTAKE, 36 GAMES TO THE
+300-GAME LINE): plain summary: the
+gates are clean on the newest graded
+slip, yesterday's grading is now proven
+on the live publish itself, and the
+next evidence rides on slip 59. Full
+record: section 8 item 265.
+
+Prior stamp: 2026-12-12 (improvement loop —
 ITEM 264: SLIP 58 GRADED, FRESH 246 -> 264 —
 INVERSE-VANGUARD IS NAMED BASKETBALL
 CHALLENGER UNDER ITEM 237'S PRE-REGISTERED
@@ -26767,6 +26795,57 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      and the grading itself was unblocked by a
      one-module fix at the root of a defect the
      lane-2 registration left behind.
+
+265. 2026-12-12 (daily overseer) — GATES
+     RE-AUDITED LIVE ON SLIP 58, ALL THREE
+     PASS CLEAN; ITEM 264'S OWED LIVE PROOF
+     GRADED PASS. Gates first, per the
+     standing order, run live this run
+     against slip 58 (the newest graded
+     slip): lock_gate slips/slip58.json
+     PASS (pass true, hard_failures [] —
+     the not_available list is the standing
+     pinnacle/congestion absence shape, not
+     a failure); totals_freeze_gate 58 PASS
+     7/7 COMPLETE; grading_latency_gate
+     PASS (checked 49, failures [],
+     findings []). No programme loop is
+     blocked. VAULT: NOT re-opened — the
+     scheduled opening already ran
+     2026-12-01 (the body's premise is
+     stale, as items 226/236 recorded);
+     nothing in today's state re-seals or
+     re-opens it. FORWARD-1: stays KILLED
+     (item 163, pooled -2.15% on 175);
+     FORWARD-1b stays an unvalidated
+     hypothesis on a dead family — no
+     test run on it. TODAY'S ROI EVIDENCE:
+     item 264 (this morning) already
+     graded the day's pre-registered
+     out-of-sample read — INVERSE-VANGUARD
+     named basketball challenger on its
+     banked record; no second test is
+     manufactured. LIVE PROOF GRADED:
+     item 264 left its publish proof owed;
+     the bridge's publish (commit 020abba,
+     status generated 2026-12-12T07:56:50
+     Calgary) ships self_check ok TRUE
+     with ledger_totals TRUE and
+     published_board TRUE, both carrying
+     refreshed_at stamps inside the same
+     run (07:56:50) — the items 214/235
+     publish-time re-derivation working
+     live on the 264 board. Slip 59 is
+     not yet locked; its intake (follow
+     list live from slip 59, item 261) is
+     the queue head, and its grading is
+     the next out-of-sample read. 36
+     games remain to the 300-game line
+     (item 244). Plain summary: gates
+     clean, the live page now proves the
+     graded record it ships, and nothing
+     today needed a fix — the next move
+     is slip 59.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
