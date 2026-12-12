@@ -2820,6 +2820,208 @@ def parse_follow_along(proving, hero):
     }
 
 
+FOLLOW_LIST_FIRST_SLIP = 59
+FOLLOW_LIST_SPECIALIST_MAX_PRICED = 60
+FOLLOW_LIST_SPECIALIST_CAP = 5
+
+
+def _fl_tip_key(iso):
+    """Sort key for a start time in either of the feed's shapes
+    (Edmonton ISO with offset, or UTC with a Z). Unparseable or
+    missing times sort last, never crash."""
+    if not iso:
+        return float("inf")
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return float("inf")
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
+def _fl_norm_label(s):
+    return " ".join(str(s or "").split()).casefold()
+
+
+def parse_follow_list(proving, hero, slips, bankroll):
+    """The follow list (owner-directed 2026-12-11, CONTINUITY §8
+    item 261): ONE numbered list of the day's followable bets for
+    the featured slip, in two parts — the desk's official chosen
+    bets (the main card, from the slip's own bet layer, the same
+    rows the bankroll pending list carries) and the SPECIALIST
+    CALLS: strategies with fewer than 60 priced bets on their
+    whole fresh record that are in profit on that record and have
+    a pick on this slip, the five best by careful score. A
+    specialist pick that duplicates a main-card pick (same game,
+    same side) appears once, on the main card, with the specialist
+    named on it; two specialists calling the same game and side
+    share one line naming both. DISPLAY ONLY — nothing here
+    changes any bet or record. Every figure comes from the
+    proving board and the lock-time picks pass
+    (proving/follow_along.json); nothing is hand-entered and
+    nothing is invented: a missing picks entry simply leaves the
+    specialist part empty, which the page states plainly.
+
+    The panel starts with slip 59 (the first slip locked after
+    the build); earlier slips yield None and the page is
+    unchanged for them."""
+    if not isinstance(hero, dict):
+        return None
+    hero_no = hero.get("slip")
+    if not isinstance(hero_no, int) or hero_no < FOLLOW_LIST_FIRST_SLIP:
+        return None
+    slip = None
+    for s in slips or []:
+        if isinstance(s, dict) and s.get("number") == hero_no:
+            slip = s
+            break
+    games_by_id = {}
+    for g in (slip or {}).get("games_list") or []:
+        if isinstance(g, dict) and g.get("game_id"):
+            games_by_id[g["game_id"]] = g
+
+    def fixture_of(game_id, fa_game):
+        g = games_by_id.get(game_id) or {}
+        det = g.get("detail") or {}
+        if det.get("home") and det.get("away"):
+            return f"{det['away']} @ {det['home']}", g.get("tip_at")
+        if g.get("game"):
+            return g["game"], g.get("tip_at")
+        fg = fa_game or {}
+        if fg.get("home") and fg.get("away"):
+            return (f"{fg['away']} @ {fg['home']}",
+                    fg.get("kickoff_utc"))
+        return "", (g.get("tip_at") or fg.get("kickoff_utc"))
+
+    # ---- the main card: the desk's official chosen bets ----
+    rows = [p for p in ((bankroll or {}).get("pending") or [])
+            if isinstance(p, dict) and p.get("slip") == hero_no]
+    if not rows and slip:
+        rows = [{ "kind": c.get("kind"), "pick": c.get("pick"),
+                  "price": c.get("price"),
+                  "game_id": c.get("game_id")}
+                for c in (slip.get("choices") or slip.get("top3")
+                          or []) if isinstance(c, dict)]
+    main_card = []
+    for r in rows:
+        fixture, tip_at = fixture_of(r.get("game_id"), None)
+        g = games_by_id.get(r.get("game_id")) or {}
+        main_card.append({
+            "game_id": r.get("game_id"),
+            "fixture": fixture,
+            "tip_at": tip_at,
+            "sport": g.get("sport"),
+            "league": g.get("league"),
+            "pick": r.get("pick"),
+            "price": r.get("price"),
+            "kind": r.get("kind"),
+            "also_called_by": [],
+        })
+    main_card.sort(key=lambda b: _fl_tip_key(b.get("tip_at")))
+    main_keys = {}
+    for b in main_card:
+        main_keys[(b.get("game_id"), _fl_norm_label(b.get("pick")))] = b
+
+    # ---- the specialist calls ----
+    specialists_selected = []
+    specialist_calls = []
+    fa_doc = None
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "follow_along.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            fa_doc = json.load(fh)
+    except (OSError, ValueError):
+        fa_doc = None
+    fa_slips = (fa_doc or {}).get("slips") or {}
+    fa_slip = fa_slips.get(str(hero_no)) or {}
+    fa_games = fa_slip.get("games") or {}
+    fa_cands = fa_slip.get("candidates") or {}
+    eligible = []
+    if isinstance(proving, dict):
+        for cand in proving.get("candidates") or []:
+            if not isinstance(cand, dict):
+                continue
+            # King bust (§5 rule 21): a bust king's picks never
+            # feed a follow panel, same as the follow-along.
+            if (cand.get("king_bust") or {}).get("bust"):
+                continue
+            fr = cand.get("forward_record") or {}
+            priced = fr.get("priced") or 0
+            roi = fr.get("roi_pct")
+            if not (0 < priced < FOLLOW_LIST_SPECIALIST_MAX_PRICED):
+                continue
+            if roi is None or roi <= 0:
+                continue
+            entry = fa_cands.get(cand.get("id")) or {}
+            picks = entry.get("picks") or []
+            if not picks:
+                continue
+            eligible.append((cand, fr, picks))
+    eligible.sort(key=lambda cf: (
+        -(cf[0].get("shrunk_roi_pct")
+          if cf[0].get("shrunk_roi_pct") is not None else -1e9),
+        -(cf[1].get("roi_pct") or 0),
+        cf[0].get("id") or ""))
+    spec_keys = {}
+    for cand, fr, picks in eligible[:FOLLOW_LIST_SPECIALIST_CAP]:
+        roi = fr.get("roi_pct")
+        stat = {
+            "id": cand.get("id"),
+            "plain_name": _follow_along_plain_name(cand),
+            "roi_pct": roi,
+            "made_per_100_usd": round(roi, 2) if roi is not None
+                                else None,
+            "priced": fr.get("priced") or 0,
+            "W": fr.get("W") or 0,
+            "L": fr.get("L") or 0,
+            "careful_pct": cand.get("shrunk_roi_pct"),
+        }
+        specialists_selected.append(stat)
+        for p in picks:
+            gid = p.get("game_id")
+            label = p.get("label")
+            key = (gid, _fl_norm_label(label))
+            if key in main_keys:
+                names = main_keys[key]["also_called_by"]
+                if stat["plain_name"] not in names:
+                    names.append(stat["plain_name"])
+                continue
+            if key in spec_keys:
+                line = spec_keys[key]
+                if stat["id"] not in [s["id"]
+                                      for s in line["strategies"]]:
+                    line["strategies"].append(stat)
+                continue
+            fixture, tip_at = fixture_of(gid, fa_games.get(gid))
+            g = games_by_id.get(gid) or {}
+            line = {
+                "game_id": gid,
+                "fixture": fixture,
+                "tip_at": tip_at,
+                "sport": g.get("sport") or (fa_games.get(gid) or {}
+                                            ).get("sport"),
+                "league": g.get("league") or (fa_games.get(gid) or {}
+                                              ).get("league"),
+                "pick": label,
+                "price": p.get("price"),
+                "strategies": [stat],
+            }
+            spec_keys[key] = line
+            specialist_calls.append(line)
+    specialist_calls.sort(key=lambda b: _fl_tip_key(b.get("tip_at")))
+    return {
+        "slip": hero_no,
+        "date": hero.get("date") or (slip or {}).get("date"),
+        "main_card": main_card,
+        "specialist_calls": specialist_calls,
+        "specialists_selected": specialists_selected,
+        "specialist_max_priced": FOLLOW_LIST_SPECIALIST_MAX_PRICED,
+        "specialist_cap": FOLLOW_LIST_SPECIALIST_CAP,
+    }
+
+
 def parse_proven_leader(proving=None):
     """The proven-leader section (owner-directed 2026-12-06,
     CONTINUITY §8 item 132): the tester with the best real score
@@ -4455,6 +4657,10 @@ def main():
     proven_leader = parse_proven_leader(proving)
     if proven_leader is not None:
         status["proven_leader"] = proven_leader
+    follow_list = parse_follow_list(proving, status["hero"], slips,
+                                    status["bankroll"])
+    if follow_list is not None:
+        status["follow_list"] = follow_list
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history

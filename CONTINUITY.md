@@ -1,4 +1,31 @@
-Last updated: 2026-12-11 (owner-requested study —
+Last updated: 2026-12-11 (follow-list build —
+ITEM 261: THE FOLLOW LIST — ONE NUMBERED LIST OF
+THE DAY'S FOLLOWABLE BETS AT THE TOP OF THE TODAY
+VIEW, MIRRORED ON HOME UNDER YOUR BETS TO PLACE:
+THE MAIN CARD (THE DESK'S OFFICIAL CHOSEN BETS,
+FROM THE BET LAYER) THEN THE SPECIALIST CALLS —
+QUIET STRATEGIES WITH FEWER THAN 60 PRICED BETS
+ON THEIR WHOLE RECORD, IN PROFIT ON IT, THE FIVE
+BEST BY CAREFUL SCORE, EACH LINE CARRYING ITS
+REAL SCORE, ITS TOTAL BETS AND THE TAG
+'SPECIALIST — SMALL RECORD, BIGGER SWING'; A
+SPECIALIST PICK THAT DUPLICATES A MAIN-CARD PICK
+APPEARS ONCE, ON THE MAIN CARD, WITH THE
+SPECIALIST NAMED ON IT; THE SECTION IS BUILT BY
+THE EXPORTER FROM THE PROVING BOARD + THE
+LOCK-TIME PICKS PASS, NOTHING HAND-ENTERED; IT
+STARTS WITH SLIP 59 — SLIP 58'S LOCKED RECORD,
+CAPTURE ARMS AND GRADING PATH UNTOUCHED (BENCH
+20/20 TWICE; SITE HARNESS 29/29 TWICE; LOOK-14
+26/26 AND LOOK-18 13/13 STILL PASS ON THE NEW
+PAGE): plain summary: from slip 59 the owner
+works down one list — the desk's bets first,
+then the quiet strategies' rare calls, each
+labelled with what it has actually made and how
+little it has bet — instead of the leaders' card
+burying them. Full record: section 8 item 261.
+
+Prior stamp: 2026-12-11 (owner-requested study —
 ITEM 260: THE PARLAY WHAT-IF FOR BET AGAINST
 VANGUARD, COMPUTED AND ON ITS STRATEGY PAGE:
 ITS 246 GRADED BETS BUNDLED INTO PARLAYS AT
@@ -26295,6 +26322,135 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      landed bundle in 246 bets paid like a lottery ticket
      because it was one, and the page now shows exactly
      that, in those words, next to the strategy itself.
+
+261. **THE FOLLOW LIST — ONE NUMBERED LIST OF THE DAY'S
+     FOLLOWABLE BETS (2026-12-11, owner order in this
+     chat: the leaders' card "needs to give me not only
+     bet against vanguard but the other high roi strats
+     as well with less games [that] dont fire too often"
+     — the organisation proposed back (one list, two
+     parts) and approved verbatim: "Build it exactly
+     like that").** WHAT WAS BUILT: (1) THE EXPORTER —
+     parse_follow_list() in export_status.py emits a
+     follow_list section for the featured slip, computed
+     only from records: the slip's own bet layer (the
+     bankroll pending rows for the slip, the slip's
+     recorded choices as fallback), the proving board
+     (priced counts, real scores, careful scores, the
+     king-bust set) and proving/follow_along.json (the
+     lock-time picks pass). Nothing is hand-entered.
+     (2) THE PAGE — followListHTML() in index.html, in
+     the LOOK-18 Ledger idiom (no restyle): the panel
+     leads the Today view and is mirrored on Home
+     directly under YOUR BETS TO PLACE, so the desk's
+     official bets still open Home (LOOK-12 stands).
+     THE LIST ITSELF: one numbered list, BET 1, 2, 3 …
+     running across both parts, lines in start-time
+     order inside each part, every line copy-ready —
+     game, start time (Calgary, 12-hour), pick, price,
+     and who called it. PART ONE, THE MAIN CARD: the
+     desk's official chosen bets, content unchanged
+     from the bet layer. PART TWO, SPECIALIST CALLS:
+     every strategy with fewer than 60 priced bets on
+     its whole fresh record that is IN PROFIT on that
+     record and has a pick on the slip — the five best
+     by careful score — under the standing line that
+     these are "extra chances, not the desk's official
+     bets". Each specialist line carries the strategy's
+     real score in the plain form ("made $X for every
+     $100 bet"), its total bets on its whole record,
+     and the tag SPECIALIST — SMALL RECORD, BIGGER
+     SWING. DEDUPLICATION: a specialist pick that
+     duplicates a main-card pick (same game, same side)
+     appears ONCE, on the main card, with the
+     specialist named on that line; two specialists
+     calling the same game and side share one line
+     naming both. EXCLUSIONS CARRIED OVER: a bust
+     king's picks never feed the panel (§5 rule 21,
+     the follow-along's own rule); a quiet strategy
+     with no graded record yet has no real score to
+     quote and cannot appear until it has one. An
+     empty specialist part states plainly: "No quiet
+     strategy is betting today — no specialist calls on
+     this slip." Nothing is ever padded. THE SLIP-59
+     GATE: the exporter emits the section only when
+     the featured slip is 59 or later — verified on the
+     live feed after the build: the export carries NO
+     follow_list for slip 58, whose locked record,
+     capture arms, backstop and grading path were not
+     touched by this build in any way. SLIP 59
+     READINESS — WHAT SLIP 59'S LOCK WILL PRODUCE FOR
+     THIS PANEL, ALL OF IT ALREADY WIRED: (a) the
+     LOCKED file + bet layer give the exporter the hero
+     and the bankroll pending rows — that alone is the
+     main card; (b) the lock template's lock-time picks
+     pass (lock_slip55_template.run_lock_time_picks_
+     pass, the item-190 wiring every lock since slip 55
+     runs) executes follow_along_picks.py --slip 59,
+     which reads the LIVE registry (108 candidates at
+     this filing, including the items 241/255 reason-
+     first testers) and writes follow_along.json's "59"
+     entry — the games map (both teams, sport, league,
+     start) plus every candidate's recorded picks (its
+     strongest 3, the pass's standing rule; a strategy
+     no frozen helper can reproduce gets an honest
+     status and no picks, never an invented one) — and
+     then proven_leader.py as before; (c) the proving
+     board at publish time supplies the priced counts
+     and careful scores the selection ranks by. The
+     first bridge publish after slip 59 locks therefore
+     carries the panel with both parts populated; if
+     the picks entry were ever missing, the main card
+     still renders and the specialist part shows its
+     plain empty statement. VERIFICATION: the exporter
+     bench (hidden_files/item261_follow_list_bench_
+     2026-12-11.py) 20/20 PASS, run twice with
+     identical output — the gate (hero 58 -> no
+     section), the main card's start-time order, the
+     five-best selection with the sixth cut (Late price
+     surges, careful 11.12, left out), the bust-king /
+     losing / no-record exclusions, the main-card
+     duplication naming, the shared-line rule, and the
+     missing-entry behaviour. The site harness
+     (validation/site_harness/follow_list_harness.js)
+     29/29 PASS, run twice, on a TEST FEED built from
+     the live export plus the bench's slip-59 section
+     (invented games, real strategy figures): the
+     rendered list ran BET 1 Arsenal @ 2.4 (10:00 AM,
+     the desk) · BET 2 Boston Celtics @ 2.1 (at New
+     York Knicks, the desk — with "also called by The
+     live lag (specialist)" on the line) · BET 3
+     Edmonton Oilers @ 1.95 (Grand Pick, v Calgary
+     Flames) · BET 4 The live lag's Kansas Jayhawks @
+     2.3 (at Duke Blue Devils; "made $61.90 for every
+     $100 bet · 57 bets on its whole record") · BET 5
+     Hunt stale prices' Duke Blue Devils @ 1.8 · BET 6
+     Sevilla @ 3.6 (at Real Madrid) called by both
+     Cup-game underdogs and Score-total gap — middle
+     bar (5 points) on one shared line · BET 7 The
+     model disagrees — big gap (20 points)'s Montreal
+     Canadiens @ 2.7 (at Toronto Maple Leafs); the
+     empty-specialist feed renders the plain statement
+     with the main card standing; the untouched live
+     slip-58 feed renders no panel; no jargon from the
+     blocklist in the panel; no fixed-width element
+     over 390px. Regression: LOOK-14 harness 26/26 and
+     LOOK-18 harness 13/13 PASS against the new page on
+     a fresh export. One filing note: this item was
+     built as "item 260" until a concurrent owner-
+     requested study (the parlay what-if) filed as
+     item 260 while this build was in flight; the two
+     builds shared the working tree without touching
+     each other's lines (verified by diff — the parlay
+     panel is intact in the shipped page) and this
+     build renumbered to 261 before filing. No ledger,
+     board, registry or settled figure moved. Plain
+     summary: from slip 59 the day's followable bets
+     are one numbered list — the desk's official bets
+     first, then the quiet high scorers' rare calls
+     with their real scores and tiny bet counts printed
+     on the line — so a strategy that almost never bets
+     can no longer fire unseen.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
