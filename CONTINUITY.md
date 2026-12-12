@@ -1,4 +1,41 @@
-Last updated: 2026-12-11 (improvement loop —
+Last updated: 2026-12-12 (improvement loop —
+ITEM 264: SLIP 58 GRADED, FRESH 246 -> 264 —
+INVERSE-VANGUARD IS NAMED BASKETBALL
+CHALLENGER UNDER ITEM 237'S PRE-REGISTERED
+READ (BASKETBALL SLICE 105 PRICED, 50-55,
++416.49m, +15.87% — THE TOP RETURN AMONG
+CHALLENGER-ELIGIBLE SLICES, ABOVE ZERO; THE
+BOARD ALSO NAMES IT SOCCER CHALLENGER AT
+100 PRICED, +13.12%); POOLED THE LEADER
+STANDS 125-139, +935.43m, +14.17% ON 264
+(SLIP 58 ALONE 8-10, +20.63m, +4.58%); NO
+BURIALS; DESK CHOSEN 3-0, +$19.40 AT
+GRADING (GRAND PICK DENVER WINS); LEDGER
+854 -> 872, ALL 18 GAMES TWO-SOURCE; ONE
+ROOT FIX LANDED BEFORE GRADING COULD RUN —
+INTAKE_SLIP58'S VALIDATOR MERGED EVERY
+SCORER MODULE EXCEPT LANE2_SCORERS, SO THE
+LANE-2 KINDS KEYERRORED AND SLIP 58 COULD
+NOT GRADE AT ALL (VALIDATION PASS TWICE
+AFTER THE MERGE; ZERO REGISTRY KINDS
+MISSING); TRACKER 58 FLIPPED TO GRADED IN
+THE SAME ACT AND ALL THREE GATES PASS
+LIVE (LOCK PASS, TOTALS PASS 7/7,
+GRADING-LATENCY PASS CHECKED 49, ZERO
+FINDINGS); THE CHAIN'S SELF-CHECK HALT IS
+THE TWO STANDING PUBLISH-LAG ITEMS ONLY
+(SITE STILL ON THE 246 PUBLISH — THE
+EXPORTER RE-DERIVES BOTH AT PUBLISH TIME);
+36 GAMES REMAIN TO THE 300-GAME LINE):
+plain summary: slip 58 is graded and on
+the board, the leader is now a basketball
+challenger on the verdict written down
+before the slip was played, the desk went
+3-0, and the one defect that would have
+blocked the grading is fixed at its root.
+Full record: section 8 item 264.
+
+Prior stamp: 2026-12-11 (improvement loop —
 ITEM 263: ALL 18 SLIP-58 FINALS BANKED INTO
 GRADING PREP — PREP 0/18 -> 18/18 (12 TRAIL-
 RECORDED FROM THE LIVE TRAIL'S OWN FINAL ROWS,
@@ -26622,6 +26659,114 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      summary: every slip-58 final is on file for tonight's
      grading, each one sourced, and the desk's three chosen
      bets all won on the prep record.
+
+264. **SLIP 58 GRADED, FRESH 246 -> 264 —
+     INVERSE-VANGUARD NAMED BASKETBALL CHALLENGER
+     UNDER THE PRE-REGISTERED ITEM-237 READ; ONE
+     ROOT FIX (THE intake_slip58 LANE-2 SCORER
+     MERGE) LANDED BEFORE GRADING COULD RUN
+     (improvement loop, 2026-12-12).** STATE AT THE
+     RUN: ledger 854 rows, zero S58 rows, board at
+     fresh 246; item 263 had banked all 18 finals
+     into grading prep (12 trail-recorded with the
+     second source owed at grading, 6 two-source
+     web). THE BLOCKER, FOUND AND FIXED FIRST:
+     intake_slip58.py --validate KeyErrored on kind
+     'fade_desk_chosen' — the lane-2 registration
+     (2026-12-11, registry 104 -> 108) merged
+     lane2_scorers into the harness run(),
+     self_check and the nightly card but NOT into
+     this intake's validator, whose own header
+     comment states any new scorer module must be
+     added there and in the harness in the same
+     change. The merge was added in the harness's
+     shape with the root named in a comment; with
+     it, a census shows ZERO registry kinds missing
+     from the merged scorer set (96 scorers), and
+     --validate passes twice (rows reproduce the
+     locked picks; ledger untouched). Without the
+     fix, slip 58 could not grade at all, for any
+     results file. SECOND SOURCES (read 2026-12-12
+     by this loop, each agreeing exactly with the
+     trail final): S58-02 Sportradar (Denver 81-73);
+     S58-03/S58-04/S58-07 the AP/Sportradar Friday
+     roundup (Hamburg 1-3 Schalke, Udinese 2-3
+     Frosinone, Elche 0-0 Sevilla); S58-05/S58-08
+     Sportradar (Auxerre 1-1, Viseu 1-1); the six
+     basketball games Sportradar/StatsNext (NKU
+     82-76, NC State 80-49, Columbia 88-82, Western
+     Illinois 56-70 Tennessee State, Drake 85-67,
+     Boston 94-84). The 6 two-source-web finals
+     carried item 263's paired sources (hockey via
+     the NHL route ids on file in the prep). No
+     disagreements; no third source needed (rule
+     12). Results file: goal hidden_files/
+     results_slip58_candidate.json (build script
+     item264_build_results_slip58_2026-12-12.py —
+     winners computed in the ledger vocabulary from
+     the prep file's own lock prices). GRADING:
+     auto_grade slip 58 — intake appended 18
+     (ledger 854 -> 872), every stage PASS through
+     margin-Elo; halted at self-check on the two
+     standing publish-lag items only (ledger_totals
+     + published_board MISMATCH vs the site's
+     pre-grading 246 publish — the items 211/214/
+     235 shape; forward_records, wallets, settled
+     and the liar test all PASS on 264, and the
+     exporter re-derives both flags at publish
+     time, so the bridge's next publish is the live
+     proof, as on slips 56/57). The chain's final
+     lane-3 prosecution stage was run standalone on
+     the graded board in the same act: fresh=264,
+     prosecution written (corpses 35, fought 181).
+     BOARD (generated 2026-12-12T06:36 Calgary,
+     fresh 264): INVERSE-VANGUARD pooled 125-139,
+     +935.43m, +14.17% (slip 58 alone 8-10,
+     +20.63m, +4.58%); burials this run: NONE.
+     PRE-REGISTERED VERDICT (item 237, written
+     before slip 58's first tip): both legs pass —
+     the basketball slice stands at 105 priced
+     (>= 100) with the top basketball return among
+     challenger-eligible (100+ priced) slices,
+     above zero — INVERSE-VANGUARD IS NAMED
+     BASKETBALL CHALLENGER (slice 50-55, +416.49m,
+     +15.87%; slip 58's basketball alone 3-4,
+     -39.97m — the slice crossed the line on its
+     banked record, not on this slip). The board
+     also names it SOCCER CHALLENGER (100 priced,
+     33-67, +328.08m, +13.12%, tied on the slice
+     with worst-king-fade); hockey stands 59
+     priced, 42-17, +190.86m, +12.94%, no
+     challenger. Pooled challenger: none (the
+     pooled rule stands as written). DESK CHOSEN
+     3-0, +$19.40 (results card slip 58: grand
+     pick Denver @ 2.06 W, Amed @ 2.8 W, NY
+     Rangers @ 2.02 W) — item 263's prep line is
+     confirmed at grading, now a settled figure.
+     RECORD IN THE SAME ACT (item 227's rule):
+     tracker 58 GRADE section appended and STATUS
+     flipped to GRADED (script hidden_files/
+     item264_slip58_grade_append_2026-12-12.py;
+     three-way verification 18/18, parse_winners
+     reproduces the ledger 18/18); slip_state
+     graded 37 -> 38, locked 1 -> 0. GATES LIVE
+     AFTER THE ACT: lock_gate slip58.json PASS
+     (pass true, no hard failures), totals PASS
+     7/7 COMPLETE, grading-latency PASS (checked
+     49, failures [], findings [] — the cleanest
+     census shape, slip 58 already flipped).
+     NEXT: slip 59 intake (the follow list, item
+     261, is live from slip 59; the lane-2
+     fade-the-desk kind first fires on slip 59's
+     chosen bets under its frozen min_slip 59);
+     36 games remain to the 300-game decision
+     line (item 244). Plain summary: slip 58 is
+     graded and on the board, the leader is a
+     basketball challenger on a verdict written
+     down before the games, the desk went 3-0,
+     and the grading itself was unblocked by a
+     one-module fix at the root of a defect the
+     lane-2 registration left behind.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
