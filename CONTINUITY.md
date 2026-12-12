@@ -26452,6 +26452,98 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      on the line — so a strategy that almost never bets
      can no longer fire unseen.
 
+262. **THE PARLAY COUNTER — EVERY BUNDLE SIZE FROM 3 TO 7,
+     COUNTED ON THE PAGE AND ON THE BOARD ROW (owner-
+     requested 2026-12-11: "there should be a counter
+     visible… indicating the parlays, how many parlays
+     it's hit… And it should have parlays from one to
+     seven legs… I guess three to seven legs").** This
+     item EXTENDS item 260's parlay what-if; the method
+     is item 260's, unchanged: INVERSE-VANGUARD's graded
+     receipts only (proving board, 246 fresh priced
+     games at this filing), in the order placed, grouped
+     into consecutive bundles that never overlap, a
+     bundle pays $5 × the product of its recorded prices
+     only if EVERY bet in it won, leftover bets counted
+     and never bet. WHAT CHANGED: (1) THE CALCULATION —
+     lane3_studies.py's parlay_study now computes EVERY
+     leg count from 3 to 7 (was 3, 5, 7), shipped in the
+     same feed block (lane3_studies.parlay_whatif), so
+     it keeps recomputing at every grading like the rest
+     of the study. The 3-, 5- and 7-bet figures reproduce
+     item 260 exactly; the two new counts are new
+     arithmetic on the same record. THE FULL COUNTER
+     (flat $5 a parlay):
+       3-bet: 82 parlays, 11 landed, no bets left over;
+         $410.00 bet, $989.33 back, +$579.33; biggest
+         payout $315.74; without it +$263.60.
+       4-bet: 61 parlays, 5 landed, 2 bets left over;
+         $305.00 bet, $1,293.08 back, +$988.08; biggest
+         payout $884.06; without it +$104.01.
+       5-bet: 49 parlays, 5 landed, 1 bet left over;
+         $245.00 bet, $3,394.28 back, +$3,149.28; biggest
+         payout $1,361.90; without it +$1,787.37.
+       6-bet: 41 parlays, 1 landed, no bets left over;
+         $205.00 bet, $330.78 back, +$125.78; the one
+         payout is $330.78; without it −$205.00, the
+         whole stake.
+       7-bet: 35 parlays, 1 landed, 1 bet left over;
+         $175.00 bet, $11,176.65 back, +$11,001.65; the
+         one payout is the whole return; without it
+         −$175.00, the whole stake.
+       Per slip (one bundle of every bet that day):
+         9 parlays, 0 landed; $45.00 bet, $0.00 back.
+     The honest shape from item 260 stands and is
+     unchanged on the page: the 6- and 7-bet lines are
+     each ONE landed bundle doing all the work, and at
+     its own win rate (117-129) a 7-bet bundle should
+     land about once in 182 tries. (2) THE COUNTER ON
+     THE PAGE — the strategy page's "parlay what-if"
+     panel now carries a compact counter table, one row
+     per leg count in plain words ("3-bet parlays: 11
+     landed of 82 · $410.00 bet · $989.33 back", and so
+     on through 7), between the headline and the per-
+     slip line; the item-260 prose bundle lines it
+     replaces carried the same numbers for 3 and 5 only.
+     The honesty lines are untouched: the headline, the
+     one-giant-payout warning, the honest-expectation
+     sentence, and the label "A what-if study on games
+     already played — not a desk bet, and not a tip."
+     (3) THE COUNTER ON THE BOARD — INVERSE-VANGUARD's
+     row on the Leaders board (and the Home leaders
+     strip, which uses the same row) carries a one-line
+     counter in plain words: "Parlays so far — 3 in a
+     row: 11 of 82 · 4 in a row: 5 of 61 · 5 in a row:
+     5 of 49 · 6 in a row: 1 of 41 · 7 in a row: 1 of
+     35". It renders ONLY for the candidate the feed's
+     parlay study names; no other strategy's row or
+     page carries it, and an old feed without the block
+     renders nothing. VERIFICATION: exporter self-check
+     ok TRUE with all five leg counts in the feed; an
+     INDEPENDENT standalone recomputation (goal
+     hidden_files/parlay_counter_check_2026-12-11.py —
+     no lane3 import, its own ordering and bundling off
+     the board's receipts) matches the shipped feed
+     EXACTLY on every field for both new counts (4-bet
+     and 6-bet); the parlay harness, extended for the
+     counter rows and the board line, passes 18/18 —
+     all five counter rows with the feed's own numbers
+     on the leader's page, the board counter line on
+     the leader's own row with all five counts, no
+     counter on any other row, no panel on any other
+     strategy's page, no blocked shorthand; LOOK-14
+     harness 26/26 and LOOK-18 harness 13/13 against
+     the same feed; the real-chrome render check passes
+     all 17 panes plus the strategy page at 360px phone
+     width, no sideways scroll anywhere. No ledger,
+     board, registry or settled figure moved; slip 58's
+     record and grading path untouched; the follow-list
+     code (item 261) untouched. Plain summary: the
+     parlay counter is now always in sight — five rows
+     on the strategy's page and one line on its board
+     row — and it keeps counting itself at every
+     grading, warnings attached.
+
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
 - This file is the single source of truth for any future AI. **When you learn something

@@ -2002,7 +2002,10 @@ function prosecutionHTML(cand){
    board's own graded receipts). A bundle pays only if every bet
    in it won. Labelled on its face as a what-if on past games —
    not a desk bet and not a tip. An old feed without the block
-   renders nothing. */
+   renders nothing. Item 262 adds THE PARLAY COUNTER: a row per
+   bundle size (3 to 7 bets) inside the panel, and a one-line
+   counter on the leader's Leaders-board row — this strategy
+   only; no other row or page carries it. */
 function parlayMoney(x){
   if(x==null||typeof x!=="number") return "—";
   const parts=Math.abs(x).toFixed(2).split(".");
@@ -2012,15 +2015,23 @@ function parlayMoney(x){
 function parlayHTML(cand){
   const L=lane3Of();
   if(!L||!L.parlay_whatif||!cand||cand.id!==L.parlay_whatif.candidate_id) return "";
-  const P=L.parlay_whatif, sh=P.shapes||{}, s5=sh["5"]||{}, s3=sh["3"]||{}, ps=P.per_slip||{};
+  const P=L.parlay_whatif, sh=P.shapes||{}, ps=P.per_slip||{};
   let h='<h2 class="sec">The parlay what-if</h2><div class="card">'
     +'<p style="margin:0 0 6px">'+esc(P.headline_plain||"")+'</p>'
     +'<p style="margin:0 0 6px">'+esc(P.honest_plain||"")+'</p>';
-  if(s5.parlays){
-    h+='<p class="mut" style="margin:0 0 6px">In 5-bet bundles: '+num(s5.parlays)+' parlays, '+num(s5.hits)+' landed, '+parlayMoney(s5.staked)+' bet, '+parlayMoney(s5.returned)+' back (biggest single payout '+parlayMoney(s5.biggest_payout)+').</p>';
-  }
-  if(s3.parlays){
-    h+='<p class="mut" style="margin:0 0 6px">In 3-bet bundles: '+num(s3.parlays)+' parlays, '+num(s3.hits)+' landed, '+parlayMoney(s3.staked)+' bet, '+parlayMoney(s3.returned)+' back (biggest single payout '+parlayMoney(s3.biggest_payout)+').</p>';
+  /* THE PARLAY COUNTER (item 262, owner-requested): one row per
+     bundle size, every leg count from 3 to 7, straight from the
+     feed's own figures — how many parlays it has landed so far
+     at each size, and the money in and out. */
+  let rows="";
+  [3,4,5,6,7].forEach(function(n){
+    const s=sh[String(n)];
+    if(s&&s.parlays){
+      rows+='<tr><td>'+n+'-bet parlays: '+num(s.hits)+' landed of '+num(s.parlays)+' · '+parlayMoney(s.staked)+' bet · '+parlayMoney(s.returned)+' back</td></tr>';
+    }
+  });
+  if(rows){
+    h+='<table style="margin:0 0 6px"><tbody>'+rows+'</tbody></table>';
   }
   if(ps.parlays){
     h+='<p class="mut" style="margin:0 0 6px">One bundle per card, using every bet it made that day: '+num(ps.parlays)+' bundles, '+num(ps.hits)+' landed, '+parlayMoney(ps.staked)+' bet, '+parlayMoney(ps.returned)+' back.</p>';
@@ -2029,6 +2040,22 @@ function parlayHTML(cand){
     +'<p class="mut" style="margin:0"><b>'+esc(P.label_plain||"")+'</b></p>'
     +'</div>';
   return h;
+}
+/* THE PARLAY COUNTER on the board (item 262): a one-line counter
+   on the parlay strategy's own Leaders-board row — how many
+   parlays it has landed so far at each bundle size, 3 through 7
+   in a row. Renders only for the candidate the feed's parlay
+   study names; every other row gets nothing. */
+function parlayCounterLineHTML(id){
+  const L=lane3Of();
+  if(!L||!L.parlay_whatif||!id||id!==L.parlay_whatif.candidate_id) return "";
+  const sh=L.parlay_whatif.shapes||{}, parts=[];
+  [3,4,5,6,7].forEach(function(n){
+    const s=sh[String(n)];
+    if(s&&s.parlays) parts.push(n+' in a row: '+num(s.hits)+' of '+num(s.parlays));
+  });
+  if(!parts.length) return "";
+  return '<div class="ld-line">Parlays so far — '+parts.join(' · ')+'</div>';
 }
 function splitHalfHTML(cand){
   const L=lane3Of();
@@ -2129,6 +2156,7 @@ function leaderRowHTML(r,rank,fresh,extra){
     +bustLine
     +(r.careful!=null?'<div class="ld-line mut">Careful score: '+esc(roiNote(r.careful))+'</div>':"")
     +luckLineHTML(r.id,r.roi)
+    +parlayCounterLineHTML(r.id)
     +streak
     +(r.id?'<div class="strat-hint">See every bet this strategy made ›</div>':"")+'</div>'
     +'<div class="ld-profit"><div class="ld-pv num '+cls(r.roi)+'">'+(r.roi==null?"—":((r.roi>0?"+":"")+r.roi.toFixed(2)+"%"))+'</div>'
