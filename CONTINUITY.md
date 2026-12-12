@@ -1,4 +1,26 @@
-Last updated: 2026-12-11 (improvement loop —
+Last updated: 2026-12-11 (owner-requested study —
+ITEM 260: THE PARLAY WHAT-IF FOR BET AGAINST
+VANGUARD, COMPUTED AND ON ITS STRATEGY PAGE:
+ITS 246 GRADED BETS BUNDLED INTO PARLAYS AT
+$5 EACH RETURN ONE GIANT PAYOUT AND LITTLE
+ELSE — 7-BET BUNDLES: 35 TRIED, 1 LANDED,
+$175 BET, $11,176.65 BACK, AND THAT ONE
+PAYOUT IS THE WHOLE STORY (WITHOUT IT THE
+RUN LOSES THE FULL $175); AT ITS OWN WIN
+RATE (117 OF 246) A 7-BET BUNDLE SHOULD LAND
+ABOUT ONCE IN 182 TRIES, SO THE SINGLE HIT
+IS LUCK, NOT A PATTERN; PER-CARD BUNDLES
+WENT 0 FOR 9. THE PANEL SITS ON ITS PAGE
+LABELLED A WHAT-IF STUDY — NOT A DESK BET,
+NOT A TIP — AND RECOMPUTES FROM THE GRADED
+RECEIPTS AT EVERY GRADING): plain summary:
+the crazy parlay idea was run honestly on
+the real record — the headline number is
+real arithmetic and the page says plainly
+why it must not be counted on. Full record:
+section 8 item 260.
+
+Prior stamp: 2026-12-11 (improvement loop —
 ITEM 259: AUTO_SLIP'S DRAFT NEWS NOW CARRIES THE
 FETCHER'S ACTUAL OUTCOME — THE REFUTED 403 REASON
 IS NO LONGER STAMPED ANYWHERE IN THE DRAFT
@@ -26185,6 +26207,94 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      day — its real blocks or its real error — and the
      fetcher reads tonight's edition whole, including
      the reason that wraps across the page break.
+
+260. **THE PARLAY WHAT-IF — BET AGAINST VANGUARD'S GRADED
+     RECORD BUNDLED INTO PARLAYS, COMPUTED AND DISPLAYED
+     (owner-requested 2026-12-11).** The owner asked for the
+     crazy version out loud: "reverse vanguard could do the
+     seven leg parlay… can we also calculate parlay somehow?
+     And reflect out on the website somehow?" This item is
+     the calculation and the reflection, and nothing more:
+     a what-if study on games already played — NOT a desk
+     bet, NOT a recommendation, and no staking rule changes
+     (the $100-wallet / flat-$5 scoreboard model stands).
+     METHOD, FIXED BEFORE THE ARITHMETIC: INVERSE-VANGUARD's
+     graded receipts only (proving board, slips 49–57, 246
+     fresh priced games, recorded prices only), in the order
+     the bets were placed (slip by slip, game by game on the
+     slip), grouped into consecutive bundles that never
+     overlap; a bundle pays $5 × the product of its recorded
+     prices only if EVERY bet in it won, else $0; bets left
+     over that cannot complete a bundle are counted, never
+     silently dropped and never bet. THE TABLE (flat $5 a
+     parlay):
+       7-bet bundles: 35 parlays, 1 landed, 1 bet left over
+         unbundled; $175.00 bet, $11,176.65 back, profit
+         +$11,001.65; the single biggest payout is
+         $11,176.65 — the one hit itself (bets S50-07
+         through S50-13, seven straight wins on slip 50).
+         Without that one payout: −$175.00, the whole stake.
+       5-bet bundles: 49 parlays, 5 landed, 1 bet left over;
+         $245.00 bet, $3,394.28 back, profit +$3,149.28;
+         biggest single payout $1,361.90; without it the run
+         still ends +$1,787.37.
+       3-bet bundles: 82 parlays, 11 landed, no bets left
+         over; $410.00 bet, $989.33 back, profit +$579.33;
+         biggest single payout $315.74; without it +$263.60.
+       One bundle per slip (every bet it made that day,
+         slips 49–57): 9 parlays, 0 landed; $45.00 bet,
+         $0.00 back, −$45.00. No slip was ever swept whole.
+     THE HONEST EXPECTATION LINE: its per-bet record is
+     117-129 (wins 47.56% of its bets). At that rate a 7-bet
+     bundle should land about 0.55% of the time — roughly
+     once in 182 tries — so 35 tries would usually land
+     none at all (expected hits 0.19); it landed 1. The
+     smaller bundles ran hot the same way (3-bet: expected
+     8.82 hits, actual 11; 5-bet: expected 1.19, actual 5).
+     Every shape's profit leans on slip 50's hot run, and
+     the 7-bet shape's profit is that run alone. Verdict in
+     plain words: real arithmetic, luck's shape — the study
+     is on the page WITH this warning attached, not as a
+     promise. STANDING WIRING: the study is computed by
+     data_core/proving/lane3_studies.py (parlay_study, from
+     the board's receipts) and ships through the exporter
+     as lane3_studies.parlay_whatif, so it recomputes at
+     every grading alongside the other lane-3 studies; an
+     independent standalone calculation (goal hidden_files
+     parlay_study_inverse_vanguard.py + .json) reproduces
+     every headline figure exactly (the two profit-without-
+     biggest lines differ by one cent, a rounding-order
+     artefact; the shipped feed's figures govern).
+     THE WEBSITE: INVERSE-VANGUARD's strategy page carries
+     a new panel, "The parlay what-if": the 7-bet headline
+     in full ("If you'd bundled its bets into 7-bet
+     parlays at $5 each — in the order it placed them,
+     seven at a time: 35 parlays, 1 landed, $175.00 bet,
+     $11,176.65 back."), the one-payout warning ("One
+     giant payout does all of that work: take the single
+     $11,176.65 payout away and the same run ends $175.00
+     down on $175.00 bet."), the 5-bet and 3-bet lines and
+     the per-card line smaller, the honest-expectation
+     sentence, and the label on its face: "A what-if study
+     on games already played — not a desk bet, and not a
+     tip." The panel renders ONLY on this strategy's page
+     (the feed block names its candidate) and an old feed
+     without the block renders nothing. VERIFICATION:
+     exporter self-check ok TRUE with the block present;
+     parlay harness (validation/site_harness/
+     parlay_harness.js) 12/12 — panel present with the
+     feed's own words and numbers on the leader's page,
+     absent on another strategy's page, no blocked
+     shorthand; LOOK-14 harness 26/26 and LOOK-18 harness
+     13/13 against the same feed; the real-chrome render
+     check passes all 17 panes plus the strategy page at
+     360px phone width, no sideways scroll anywhere. No
+     ledger, board, registry or settled figure moved;
+     slip 58's record and grading path untouched. Plain
+     summary: the parlay dream was priced honestly — one
+     landed bundle in 246 bets paid like a lottery ticket
+     because it was one, and the page now shows exactly
+     that, in those words, next to the strategy itself.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 

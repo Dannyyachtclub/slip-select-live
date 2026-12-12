@@ -1979,6 +1979,40 @@ function prosecutionHTML(cand){
   if(!L||!L.prosecution||!cand||cand.id!==L.prosecution.candidate_id) return "";
   return '<div class="strat-line" style="margin-top:6px"><b>The hardest test we could throw at it:</b> '+esc(L.prosecution.verdict_plain)+'</div>';
 }
+/* THE PARLAY WHAT-IF (owner-requested 2026-12-11): a display-only
+   study panel on the leader's strategy page, read from the
+   exporter's lane3_studies feed (parlay_whatif, computed from the
+   board's own graded receipts). A bundle pays only if every bet
+   in it won. Labelled on its face as a what-if on past games —
+   not a desk bet and not a tip. An old feed without the block
+   renders nothing. */
+function parlayMoney(x){
+  if(x==null||typeof x!=="number") return "—";
+  const parts=Math.abs(x).toFixed(2).split(".");
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return (x<0?"-$":"$")+parts.join(".");
+}
+function parlayHTML(cand){
+  const L=lane3Of();
+  if(!L||!L.parlay_whatif||!cand||cand.id!==L.parlay_whatif.candidate_id) return "";
+  const P=L.parlay_whatif, sh=P.shapes||{}, s5=sh["5"]||{}, s3=sh["3"]||{}, ps=P.per_slip||{};
+  let h='<h2 class="sec">The parlay what-if</h2><div class="card">'
+    +'<p style="margin:0 0 6px">'+esc(P.headline_plain||"")+'</p>'
+    +'<p style="margin:0 0 6px">'+esc(P.honest_plain||"")+'</p>';
+  if(s5.parlays){
+    h+='<p class="mut" style="margin:0 0 6px">In 5-bet bundles: '+num(s5.parlays)+' parlays, '+num(s5.hits)+' landed, '+parlayMoney(s5.staked)+' bet, '+parlayMoney(s5.returned)+' back (biggest single payout '+parlayMoney(s5.biggest_payout)+').</p>';
+  }
+  if(s3.parlays){
+    h+='<p class="mut" style="margin:0 0 6px">In 3-bet bundles: '+num(s3.parlays)+' parlays, '+num(s3.hits)+' landed, '+parlayMoney(s3.staked)+' bet, '+parlayMoney(s3.returned)+' back (biggest single payout '+parlayMoney(s3.biggest_payout)+').</p>';
+  }
+  if(ps.parlays){
+    h+='<p class="mut" style="margin:0 0 6px">One bundle per card, using every bet it made that day: '+num(ps.parlays)+' bundles, '+num(ps.hits)+' landed, '+parlayMoney(ps.staked)+' bet, '+parlayMoney(ps.returned)+' back.</p>';
+  }
+  h+='<p class="mut" style="margin:0 0 6px">'+esc(P.expectation_plain||"")+'</p>'
+    +'<p class="mut" style="margin:0"><b>'+esc(P.label_plain||"")+'</b></p>'
+    +'</div>';
+  return h;
+}
 function splitHalfHTML(cand){
   const L=lane3Of();
   if(!L||!L.per_candidate||!cand) return "";
@@ -4017,6 +4051,7 @@ function strategyHTML(){
     +builtLine
     +mechLineHTML(cand.id)
     +'</div>'
+    +parlayHTML(cand)
     +stratChartsHTML(cand);
   const SH=(S&&S.strategy_history)||null;
   const nx=SH&&SH.next_slip?SH.next_slip:null;
