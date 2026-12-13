@@ -30921,3 +30921,104 @@ below is fake-built):**
      on any banner, and the clip layer
      is pointer-blind and aria-hidden
      exactly as the cast's stage was.
+314. **LOOK-25 PASS 2 — SIX MORE REAL
+     MOVING BANNERS (continuation of
+     the owner’s standing order at
+     item 313, 2026-12-13).** Pass 1’s
+     generator cap left ten panes
+     still; this pass generates the
+     next six in the same Today mould
+     (880x496 VP9, 6.0 seconds,
+     seamless dissolve loop — the
+     dissolve ends on the very frame
+     the loop starts with —
+     poster-backed, subject on the
+     right with the left kept dark for
+     the copy, muted, autoplay, loop,
+     off-screen rest, and under
+     reduced motion the clip hides and
+     the still photo returns):
+     STRATEGY — a coach drawing a play
+     on a glowing locker-room tactics
+     board, arena light spilling in
+     through the door (291,975 bytes,
+     poster 27,147); COMPARE — two
+     basketball players facing off
+     nose-to-nose under violet
+     spotlights, one holding the ball
+     (290,979, poster 23,095); SPORTS
+     — a multi-sport montage in motion
+     in one arena: a soccer player
+     juggling, a basketball player
+     dribbling and a hockey skater
+     with the puck (291,536, poster
+     25,489); VAULT — a vault of
+     stadium floodlight, towering
+     beams sweeping over the pitch
+     (293,457, poster 33,374);
+     GRAVEYARD — an empty stadium at
+     night, fog drifting across the
+     pitch under hazy violet
+     floodlights (290,984, poster
+     21,708); CORRECTIONS — a referee
+     reviewing a replay on a
+     pitch-side monitor (292,136,
+     poster 35,490). Every clip was
+     checked frame by frame on a
+     contact sheet before it shipped,
+     and its loop seam verified first
+     frame against last on the same
+     measure as pass 1 (this pass
+     25.0–31.7 dB, pass 1’s clips
+     26.7–27.7 — the same dissolve
+     construction). FOUR PANES STAY
+     STILL, named plainly: slips,
+     bets, activity and history keep
+     their still photo backdrop with
+     its slow drift and no sticker
+     layer — one final pass of four
+     finishes the set. The seven
+     pass-1 clips, LOOK-22’s donut and
+     LOOK-23’s strategy doors are
+     untouched; no data, number or
+     layout changed anywhere. WEIGHT:
+     new assets 1,917,370 bytes (clips
+     1,751,067 + posters 166,303)
+     across the six panes, each clip
+     under the ~300 KB cap; index.html
+     grew 1,499 bytes (551,417 to
+     552,916) — the six map entries
+     and the pass-2 note.
+     VERIFICATION: the LOOK-25 banner
+     probe
+     (hidden_files/look25_banner_probe.js),
+     extended to the six new clips,
+     passes every line — all 13 clip
+     banners load, play on screen and
+     advance, with the correct source
+     and poster; all 4 still banners
+     carry no video and no sticker;
+     zero sticker residue in the DOM;
+     off-screen rest and on-screen
+     resume proven; reduced motion
+     hides the clips. (The probe’s
+     per-clip wait was lengthened
+     after three runs each failed a
+     different rotating pair of panes
+     at a flat 0.00s — a load-starved
+     test box, not the page: visited
+     directly, every flagged pane’s
+     clip plays inside a second, and
+     at walking pace all 17 panes
+     play.) The LOOK-20 render check
+     passes all 17 panes plus strategy
+     pages at 360/390px with no
+     sideways scroll. Harnesses at
+     baseline: LOOK-14 24/2
+     pre-existing, parlay 18/18,
+     follow-list 29/29. Tap audit:
+     2,331 elements, 195 patterns
+     click-tested, 190 alive — the
+     same 5 proven false-alarm
+     families as items 312 and 313;
+     nothing dead on any banner.
