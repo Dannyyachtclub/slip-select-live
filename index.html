@@ -165,7 +165,7 @@
      restyled, fed by the same real figures as always. Every
      class, hook, panel and number from LOOK-11..18 is
      preserved — this is a restyle and a rename, never a data
-     change. Build stamp: LOOK-19. -->
+     change. Build stamp: LOOK-19 (refined same night by LOOK-19.1). -->
 <style>
 /* ================= LOOK-15 "PROFESSIONAL" (2026-12-07) =================
    Owner-directed full visual revamp: clean professional fintech.
@@ -802,6 +802,104 @@ footer{color:var(--dim)}
 .overlap-status{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-left:4px solid var(--amb);border-radius:10px}
 .luckmeter{background:var(--inset);border-color:var(--line-faint)}
 .luckmeter .lm-bar{background:var(--ink)}
+/* ================= LOOK-19.1 "OBSIDIAN SPORTS, BOLDER" (2026-12-13) =================
+   Owner feedback on LOOK-19, same night: "Definitely use more
+   greens, uh and reds for like wins and losses and then other
+   like you know thicker text and like more bolder like stickers
+   visuals enhancements whatever you can think of some depth
+   beautify it." Four moves, restyle only — same data, same
+   numbers, same hooks:
+   1. WIN/LOSS COLOUR LOUDER. The .pos/.neg data classes print
+      heavier with a soft neon bloom, and every result chip —
+      reschip, sb-stamp, standbadge, pbadge — becomes a solid
+      fill in its colour: green where money was won, red where
+      it was lost, amber only where a bet ended level. The
+      per-slip bars, the win/loss split, the per-sport fills and
+      the race fills glow in their own colour. Green and red
+      stay DATA colours: nothing neutral is recoloured, so the
+      colours keep meaning win and loss.
+   2. THICKER TEXT. Team names, picks, board names and the big
+      mono figures take heavier weights throughout.
+   3. STICKERS. The badge/chip class — rare badge, follow-list
+      tags, ticket kinds, chosen-bet badges, medals, practice
+      tags, luck flags, the YOUR BETS number and price blocks —
+      gets solid or strong-gradient fills, 2px borders and a
+      hard offset shadow: decals stuck on the terminal glass.
+   4. DEPTH. Panels gain a top hairline highlight and deeper
+      shadows; the hero wallet and the YOUR BETS card raise
+      further with a faint inner glow in their own accent. */
+/* 1 — win/loss colour, louder */
+.pos{font-weight:800;text-shadow:0 0 12px rgba(45,255,159,.30)}
+.neg{font-weight:800;text-shadow:0 0 12px rgba(255,77,109,.28)}
+.s17-bar.pos{background:linear-gradient(180deg,#63FFB9,var(--pos));box-shadow:0 0 12px rgba(45,255,159,.45)}
+.s17-bar.neg{background:linear-gradient(0deg,#FF8299,var(--neg));box-shadow:0 0 12px rgba(255,77,109,.42)}
+.s17-wl{height:16px;box-shadow:inset 0 1px 4px rgba(0,0,0,.55)}
+.s17-wl-w{background:linear-gradient(180deg,#63FFB9,var(--pos));box-shadow:0 0 10px rgba(45,255,159,.35)}
+.s17-wl-l{background:linear-gradient(180deg,#FF8299,var(--neg));box-shadow:0 0 10px rgba(255,77,109,.32)}
+.s17-sp-fill.pos{background:linear-gradient(90deg,var(--volt-deep),var(--pos));box-shadow:0 0 9px rgba(45,255,159,.40)}
+.s17-sp-fill.neg{background:linear-gradient(90deg,#C22444,var(--neg));box-shadow:0 0 9px rgba(255,77,109,.38)}
+.race-fill{box-shadow:0 0 12px rgba(45,255,159,.50)}
+.race-fill.neg{box-shadow:0 0 12px rgba(255,77,109,.45)}
+.wfill-bar{box-shadow:0 0 9px rgba(45,255,159,.40)}
+.wfill-bar.mid{box-shadow:0 0 9px rgba(255,176,32,.35)}
+.wfill-bar.low{box-shadow:0 0 9px rgba(255,77,109,.40)}
+.duel-side.win{box-shadow:inset 0 0 24px rgba(45,255,159,.07)}
+.winbanner{border:2px solid rgba(45,255,159,.60);background:linear-gradient(150deg,rgba(45,255,159,.16),rgba(45,255,159,.05) 65%),var(--card2);box-shadow:0 8px 22px rgba(0,0,0,.35);font-weight:650}
+.win-chip{border-color:rgba(45,255,159,.42);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* Result chips: solid-fill stickers in the colour they earned */
+.reschip{border:2px solid var(--line);padding:2px 10px;box-shadow:2px 2px 0 rgba(0,0,0,.55);letter-spacing:.05em}
+.reschip.WON{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.reschip.LOST{background:var(--neg);color:#2E0510;border-color:#FF8FA3}
+.reschip.PUSH,.reschip.VOID{background:var(--amb);color:var(--gold-ink);border-color:var(--gold-hi)}
+.sb-stamp{border-width:2px;padding:3px 10px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.sb-stamp.won{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.sb-stamp.lost{background:var(--neg);color:#2E0510;border-color:#FF8FA3}
+.sb-stamp.level{background:var(--amb);color:var(--gold-ink);border-color:var(--gold-hi)}
+.standbadge{border-width:2px;font-weight:800;box-shadow:2px 2px 0 rgba(0,0,0,.50)}
+.standbadge.win{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.standbadge.lose{background:var(--neg);color:#2E0510;border-color:#FF8FA3}
+.standbadge.level{background:var(--amb);color:var(--gold-ink);border-color:var(--gold-hi)}
+.standbadge.live{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.standbadge.fin{background:rgba(125,180,255,.16);border-color:rgba(125,180,255,.55)}
+.standbadge.open{background:rgba(255,176,32,.14)}
+.pbadge{border-width:2px;font-weight:800;box-shadow:2px 2px 0 rgba(0,0,0,.50)}
+.pbadge.ok{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.pbadge.bad{background:var(--neg);color:#2E0510;border-color:#FF8FA3}
+.pbadge.warn{background:var(--amb);color:var(--gold-ink);border-color:var(--gold-hi)}
+/* 2 — thicker text */
+.bbt-pick,.tk-pick,.spot-pick{font-weight:800}
+.sb-pick{font-weight:800}
+.ld-name,.lb-name,.race-name{font-weight:800}
+.fl-line{font-weight:750}
+.hero-num{font-weight:900}
+.stat .v{font-weight:900}
+.hdr-wallet{font-weight:900}
+.s17-t{font-weight:900}
+.tally{font-weight:700}
+h2.sec{font-weight:800}
+.tick-item .num{font-weight:800}
+.gt-gm{font-weight:800}
+/* 3 — the sticker class: badges, tags, kinds, medals, flags */
+.badge,.fl-tag,.bbt-kind,.tk-k,.spot-flag,.cc-badge,.practice-tag{border-width:2px;font-weight:800;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.badge{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink);border-color:var(--gold-hi)}
+.fl-tag{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink);border-color:var(--gold-hi)}
+.cc-badge.chosen{background:var(--pos);color:var(--volt-ink);border-color:#63FFB9}
+.cc-badge.grand{box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.rare-badge{border-width:2px;font-weight:900;letter-spacing:.06em;box-shadow:3px 3px 0 rgba(0,0,0,.60)}
+.medal{border-width:2px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.luckflag{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink);border:2px solid var(--gold-hi);box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.yb-num{box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.yb-price{border:2px solid #63FFB9;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.l11-pulse-label{border:2px solid #63FFB9;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+/* 4 — depth: hairline top light, deeper shadows, raised leads */
+.card,.gcard,.hcard,.s17-block,.lx-feed,.lx-gauge,.strat-head,.stat,.race-row,.bbt-ticket,.ticket,.spot-card{box-shadow:inset 0 1px 0 rgba(244,240,255,.06),0 12px 30px rgba(0,0,0,.45)}
+.sb-row{box-shadow:inset 0 1px 0 rgba(244,240,255,.06),0 12px 30px rgba(0,0,0,.45)}
+.sb-row.chosen{box-shadow:inset 4px 0 0 var(--gold),inset 0 1px 0 rgba(244,240,255,.06),0 12px 30px rgba(0,0,0,.45)}
+.l11-banner{box-shadow:inset 0 1px 0 rgba(244,240,255,.07),0 14px 34px rgba(0,0,0,.48)}
+.l11-grand{box-shadow:inset 0 1px 0 rgba(255,201,94,.16),0 14px 34px rgba(0,0,0,.48)}
+.hero-wallet{box-shadow:inset 0 1px 0 rgba(244,240,255,.09),inset 0 0 64px rgba(157,107,255,.07),0 18px 44px rgba(0,0,0,.55)}
+.yb-card{box-shadow:inset 0 1px 0 rgba(244,240,255,.07),inset 0 0 48px rgba(45,255,159,.06),0 16px 40px rgba(0,0,0,.52)}
+.follow-list,.quiet-strip,.strat-latest{box-shadow:inset 0 1px 0 rgba(244,240,255,.05),0 12px 30px rgba(0,0,0,.42)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -813,7 +911,7 @@ footer{color:var(--dim)}
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">OBSIDIAN <em>SPORTS</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-19</span>
+  <span class="buildstamp">LOOK-19.1</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -826,7 +924,7 @@ footer{color:var(--dim)}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-19 · Obsidian Sports · Dec 13</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-19.1 · Obsidian Sports · Dec 13</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -2275,6 +2373,9 @@ function splitHalfHTML(cand){
   }else{
     h+='<div class="strat-line mut">Split in half: not enough games yet to split its record fairly.</div>';
   }
+  if(pc.era_stamp_plain){
+    h+='<div class="strat-line mut">'+esc(pc.era_stamp_plain)+'</div>';
+  }
   if(typeof pc.recent_form_roi_pct==="number"){
     h+='<div class="strat-line mut">Recent form — a view, not a verdict: '+lane3Pct(pc.recent_form_roi_pct)+' (recent games count for more than old ones)</div>';
   }
@@ -2291,6 +2392,14 @@ function lane3PortfolioHTML(){
   if(sh&&sh.from_slip){
     h+='<p class="mut" style="margin:0 0 6px">Shadow ledger: the proven strategies at 100+ bets ('+(sh.members||[]).map(function(id){ return esc(plainName(id)); }).join(", ")+') are being followed on paper from slip '+num(sh.from_slip)+' onward, exactly as if the desk were live — '+num(sh.bets||0)+' bets so far, '+usd(sh.made_usd||0)+' made. It starts when slip '+num(sh.from_slip)+' is graded; until then the line honestly reads zero.</p>';
   }
+  const tx=p.discovery_tax||{};
+  if(tx.label_plain){
+    h+='<p style="margin:0 0 6px">'+esc(tx.label_plain)+'</p>';
+  }
+  const pt=L.portfolio_top3_tax||{};
+  if(pt.record&&pt.discovery_tax&&pt.discovery_tax.label_plain){
+    h+='<p style="margin:0 0 6px">The top-3 portfolio on its own: <b>'+lane3Pct(pt.record.roi_pct)+'</b> on '+num(pt.record.priced||0)+' bets, '+usd(pt.record.pnl_usd||0)+' at a flat $5. '+esc(pt.discovery_tax.label_plain)+'</p>';
+  }
   const f=L.factory||{};
   if(f&&f.games_per_slip_avg){
     h+='<p class="mut" style="margin:0">The factory line: '+num(f.fresh_total||0)+' proven games so far, about '+num(f.games_per_slip_avg)+' games a slip. Runs and usage are not fully metered — what each game cost to prove is not fully on record.</p>';
@@ -2302,8 +2411,12 @@ function lane3AntiHTML(){
   if(!L||!L.anti_champion) return "";
   const a=L.anti_champion, c=a.inverted_combined||{};
   const names=(a.members||[]).map(function(m){ return esc(plainName(m.id)); }).join(", ");
-  return '<h2 class="sec">The other way round — a study</h2><div class="card">'
-    +'<p style="margin:0">Betting <b>against</b> the five worst current records ('+names+') — each bet placed the other way, at the other side\u2019s own frozen price — would have made <b>'+lane3Pct(c.roi_pct)+'</b> on '+num(c.priced||0)+' bets ('+num(c.W||0)+' wins, '+num(c.L||0)+' losses), '+usd(c.pnl_usd||0)+' at a flat $5. This is a study line, not a strategy you can follow — it is here so the desk can see whether being reliably wrong is worth as much as being right.</p></div>';
+  let h='<h2 class="sec">The other way round — a study</h2><div class="card">'
+    +'<p style="margin:0'+((a.discovery_tax&&a.discovery_tax.label_plain)?' 0 6px':'')+'">Betting <b>against</b> the five worst current records ('+names+') — each bet placed the other way, at the other side\u2019s own frozen price — would have made <b>'+lane3Pct(c.roi_pct)+'</b> on '+num(c.priced||0)+' bets ('+num(c.W||0)+' wins, '+num(c.L||0)+' losses), '+usd(c.pnl_usd||0)+' at a flat $5. This is a study line, not a strategy you can follow — it is here so the desk can see whether being reliably wrong is worth as much as being right.</p>';
+  if(a.discovery_tax&&a.discovery_tax.label_plain){
+    h+='<p style="margin:0">'+esc(a.discovery_tax.label_plain)+'</p>';
+  }
+  return h+'</div>';
 }
 function fingerprintHTML(){
   const L=lane3Of();
@@ -2325,6 +2438,23 @@ function fingerprintHTML(){
     +'<p style="margin:0 0 6px">Of the late-rush games at 5 or more points: captured news stands behind '+num(np.flags||0)+', a captured no-news state stands on '+num(na.flags||0)+', and for '+num(nu.flags||0)+' no news was captured — unknown is never counted as no news.</p>'
     +'<p class="mut" style="margin:0 0 6px">Books publish prices, not people: who placed the money is not visible in any feed we have, so this study follows the pattern only — it never names a person or a wallet.</p>'
     +'<p class="mut" style="margin:0">Small numbers — a win rate here is a lead to test on fresh games, not proof.</p></div>';
+}
+function whoPaysHTML(){
+  const W=(typeof S!=="undefined"&&S)?S.who_pays:null;
+  if(!W||!W.candidates||!W.candidates.length) return "";
+  const named=W.candidates.filter(function(r){ return r.payer_named; });
+  const unnamed=W.candidates.filter(function(r){ return !r.payer_named; });
+  function row(r){
+    return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(plainName(r.id))+'</b> — '+esc(r.payer_line)+'</div></div>';
+  }
+  let h='<h2 class="sec">Who pays each strategy</h2><div class="card">'
+    +'<p style="margin:0 0 6px">Every strategy has to be paid by somebody when it wins. These lines name who that is — taken only from each strategy\u2019s own paperwork, never invented. '+num(W.named_count||0)+' of '+num(W.candidates.length)+' can name their payer.</p>'
+    +named.map(row).join("");
+  if(unnamed.length){
+    h+='<p style="margin:8px 0 6px"><b>'+num(unnamed.length)+' cannot name their payer yet</b> — their paperwork describes a pattern, not a person or a crowd on the other side. They are flagged, and the rent list looks at them first when a seat is needed:</p>'
+      +unnamed.map(row).join("");
+  }
+  return h+'</div>';
 }
 function lane3FightHTML(){
   const L=lane3Of();
@@ -5633,7 +5763,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-19 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-19.1 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -5788,7 +5918,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-19 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-19.1 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -6148,7 +6278,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -6161,7 +6291,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())

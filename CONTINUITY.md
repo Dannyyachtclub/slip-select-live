@@ -1,4 +1,23 @@
-Last updated: 2026-12-13 (improvement loop —
+Last updated: 2026-12-13 (owner feedback —
+ITEM 272: LOOK-19.1 "OBSIDIAN SPORTS,
+BOLDER" — THE OWNER'S SAME-NIGHT
+REFINEMENT OF THE NEW FACE: WIN/LOSS
+COLOUR LOUDER AND SOLID (THE RESULT
+CHIPS ARE NOW FILLED GREEN / RED
+STICKERS), THICKER TEXT THROUGHOUT,
+THE BADGE CLASS STICKERED WITH HARD
+OFFSET SHADOWS, AND REAL DEPTH ON
+THE PANELS): plain summary: the
+Obsidian Sports face pushed harder
+in the four directions the owner
+named — colour that reads win or
+loss at a glance, heavier type,
+decals on the glass, stacked panels
+— with no number, field or function
+changed. Full record: section 8
+item 272.
+
+Prior stamp: 2026-12-13 (improvement loop —
 ITEM 271: SLIP 60'S CAPTURE CHAIN WAS
 DEAD AFTER THE 05:35Z REBOOT — ALL
 THREE ARMS STALE-BOOT WITH NO
@@ -28002,3 +28021,94 @@ below is fake-built):**
      a loop run or a hand restarts it;
      this run's restart is the proof,
      not the cure.
+272. **LOOK-19.1 "OBSIDIAN SPORTS,
+     BOLDER" (owner feedback, 2026-12-13,
+     this chat, on the LOOK-19 build of
+     item 270: "Definitely use more
+     greens, uh and reds for like wins
+     and losses and then other like you
+     know thicker text and like more
+     bolder like stickers visuals
+     enhancements whatever you can think
+     of some depth beautify it").** A
+     refinement layer over LOOK-19 —
+     restyle only, no data, field or
+     number changed. Four moves:
+     (1) WIN/LOSS COLOUR LOUDER: the
+     .pos/.neg data classes print at
+     weight 800 with a soft neon bloom;
+     every result chip — reschip,
+     sb-stamp, standbadge, pbadge — is
+     now a SOLID fill in the colour it
+     earned (neon green #2DFF9F for won,
+     neon red #FF4D6D for lost, amber
+     only where a bet ended level), with
+     a 2px border and a hard offset
+     shadow; the per-slip profit/loss
+     bars, the win/loss split bar, the
+     per-sport fills, the race fills and
+     the wallet fills glow in their own
+     colour, and the win banner and
+     latest-win chips take a stronger
+     green frame. Green and red stay
+     DATA colours — nothing neutral or
+     informational was recoloured, so
+     the colours keep meaning win and
+     loss. (2) THICKER TEXT: team names
+     and picks (tickets, scoreboard),
+     board and race names, follow-list
+     lines, tallies, section heads and
+     the big mono figures (hero number,
+     stat values, header wallet) take
+     heavier weights. (3) STICKERS: the
+     badge/chip class — the rare-bettor
+     badge, follow-list tags, ticket
+     kind chips, chosen-bet badges,
+     podium medals, practice tags, luck
+     flags, the YOUR BETS number and
+     price blocks, the DESK ticker
+     label — gets solid or strong-
+     gradient fills, 2px borders and
+     hard offset shadows, like decals
+     stuck on the terminal glass; the
+     badge class itself is never
+     stickered element-by-element
+     beyond that set. (4) DEPTH: every
+     panel gains a top hairline
+     highlight (inset 0 1px bone at low
+     alpha) over a deeper shadow; the
+     hero wallet and the YOUR BETS card
+     raise further with a faint inner
+     glow in their own accent (violet,
+     green); the chosen scoreboard row
+     keeps its gold edge inside the
+     deeper shadow. The build stamps
+     now read LOOK-19.1 (top bar,
+     footer, More pane, cockpit strip);
+     the LOOK-19 wordmark fit fix
+     (stamp hidden at 480px and under)
+     is untouched. VERIFICATION:
+     LOOK-14 harness 24 pass / 2 fail —
+     the same two pre-existing feed-
+     state fails as the LOOK-19
+     baseline (B6 no proven leader in
+     feed, B12 'devig'), confirmed by
+     a baseline run before the edit;
+     parlay harness 18/18. Real render
+     check (Chromium headless shell
+     over CDP, local serve, the live
+     feed) at 390px and 360px: every
+     pane's document and body width
+     equals the viewport — no sideways
+     scrolling anywhere; the same check
+     against the 841d6ac baseline file
+     passes identically, and computed-
+     style probes confirm the layer is
+     live (pos/neg weight 700 to 800;
+     reschip border 1px to 2px with the
+     hard shadow present). The two
+     elements the element-level probe
+     flags past the edge (the ticker
+     track, a wallet-race fill) sit
+     inside overflow-clipped rails, in
+     both builds alike.
