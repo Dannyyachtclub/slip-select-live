@@ -1158,6 +1158,88 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
    wherever it stands. */
 .feat-strip{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:220% 100%;animation:os203grad 9s ease-in-out infinite;color:#FFF;font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:8px;margin-bottom:9px}
 .ld-row.featured{border-color:rgba(255,176,32,.75);box-shadow:inset 0 1px 0 rgba(255,201,94,.18),0 0 24px rgba(255,176,32,.16),0 12px 30px rgba(0,0,0,.45)}
+/* ================= LOOK-21 "YESTERDAY'S SCORECARD + LIVING FIGURES" (2026-12-13) =================
+   Owner asks, same night: "Where do I see how well yesterday's
+   picks were like from grandpick etc — need a section", and
+   "Why aren't the figures in the banners moving". Half 1: one
+   scorecard section for the most recent graded slip — its chosen
+   bets line by line with callers, the Grand Pick's day and its
+   running record, the leader's and graduates' day, the desk's
+   settled chosen-bet record — rendered from the feed's own
+   scorecard block (exporter-computed from the graded records;
+   the page invents nothing) on Home under the featured band and
+   again at the top of the Slips pane, both from the same block.
+   Half 2: banner stat lines, hero figures, promo prices and the
+   scorecard's money count up when they scroll into view, and a
+   figure the 60-second refresh changes pulses and counts from
+   its old value to the new one. Reduced motion: final values,
+   instantly, exactly as rendered. */
+.scorecard{position:relative;border:1px solid rgba(157,107,255,.5);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(155deg,#1B0F38,#120826 62%),var(--card2);box-shadow:inset 0 1px 0 rgba(244,240,255,.07),0 14px 34px rgba(0,0,0,.48)}
+.sc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc-kicker{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.2em;color:var(--gold-hi)}
+.sc-slip{font-size:.92rem;font-weight:800;color:#FFF}
+.sc-total{margin-top:9px;font-size:1.02rem;font-weight:650;color:var(--ink)}
+.sc-total b{font-weight:900;color:#FFF}
+.sc-bets{margin-top:11px;display:flex;flex-direction:column;gap:8px}
+.sc-bet{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:9px 12px}
+.sc-bet-main{flex:1 1 190px;min-width:0}
+.sc-caller{display:inline-block;background:var(--gold);color:var(--gold-ink);font-size:.66rem;font-weight:800;letter-spacing:.07em;padding:2px 8px;border-radius:6px;box-shadow:2px 2px 0 rgba(0,0,0,.55);margin-bottom:4px}
+.sc-pick{display:block;font-size:1.06rem;font-weight:900;color:#FFF;line-height:1.15;overflow-wrap:anywhere}
+.sc-fix{display:block;font-size:.84rem;font-weight:600;color:var(--mut);overflow-wrap:anywhere}
+.sc-bet-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-price{font-size:1rem;font-weight:800;color:var(--gold-hi)}
+.sc-money{font-weight:900}
+.sc-money.pos{color:var(--pos)}
+.sc-money.neg{color:var(--neg)}
+.sc-lines{margin-top:12px;border-top:1px solid var(--line-faint);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.sc-line{font-size:.93rem;font-weight:600;color:var(--ink)}
+.sc-line b{font-weight:800;color:#FFF}
+.sc-link{margin-top:12px;background:rgba(8,4,18,.72);border:1px solid rgba(157,107,255,.6);color:var(--ink);font-size:.86rem;font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer}
+/* LOOK-22 "THE BRAIN DONUT": the desk's brain, wired to the
+   proving board. Arcs are the biggest testers by priced bets on
+   new games (families on this board are near-singletons, so the
+   honest cut is per-strategy — see brainDonutHTML); arc size is
+   each one's share of every priced bet the board has scored, arc
+   colour is earned (green ahead, red behind, muted for the rest
+   of the field together). Pills sit left and right; the white
+   connector lines are drawn by brainDonutLayout() to each pill's
+   MEASURED position, never to a guessed one. */
+.brain-donut{position:relative;border:1px solid rgba(157,107,255,.5);border-radius:16px;padding:14px 12px 12px;margin:0 0 12px;background:linear-gradient(155deg,#1B0F38,#120826 62%),var(--card2);box-shadow:inset 0 1px 0 rgba(244,240,255,.07),0 14px 34px rgba(0,0,0,.48);overflow:hidden}
+.bd-kicker{font-weight:900;letter-spacing:.06em;font-size:.92rem;color:var(--ink);margin:0 2px 6px}
+.bd-stage{position:relative;height:296px;animation:bdBreathe 7s ease-in-out infinite}
+@keyframes bdBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
+.bd-spin{position:absolute;left:50%;top:50%;width:min(66vw,264px);height:min(66vw,264px);transform:translate(-50%,-50%);animation:bdSpin 70s linear infinite;opacity:.5;pointer-events:none}
+@keyframes bdSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.bd-donutwrap{position:absolute;left:50%;top:50%;width:min(60vw,248px);height:min(60vw,248px);transform:translate(-50%,-50%)}
+.bd-donutwrap svg{width:100%;height:100%;display:block;overflow:visible}
+.bd-arc{cursor:pointer;transition:stroke-opacity .3s}
+.bd-arc:hover{stroke-opacity:1!important}
+.bd-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bd-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:29%;text-align:center;pointer-events:none}
+.bd-brain{font-size:1.9rem;line-height:1;filter:drop-shadow(0 0 9px rgba(157,107,255,.75))}
+.bd-c1{font-weight:900;font-size:.86rem;color:var(--ink);margin-top:3px}
+.bd-cscore{display:block;font-size:.86rem}
+.bd-c2{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--muted,#B9A8E8);margin-top:2px}
+.bd-c3{font-size:.72rem;font-weight:800;color:var(--ink);margin-top:5px;line-height:1.3}
+.bd-c3 .num{color:#2DFF9F}
+.bd-pill{position:absolute;width:31.5%;transform:translateY(-50%);text-align:left;background:rgba(8,4,18,.85);border:1.5px solid rgba(244,240,255,.34);border-radius:12px;padding:6px 8px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:3}
+.bd-pill .bd-pname{display:block;font-weight:900;font-size:.72rem;line-height:1.2;color:var(--ink)}
+.bd-pill .bd-pscore{display:block;font-weight:900;font-size:.8rem;margin-top:2px}
+.bd-pill .bd-pbets{display:block;font-size:.64rem;font-weight:700;color:var(--muted,#B9A8E8);margin-top:1px}
+.bd-pill.pos{border-color:rgba(45,255,159,.65)}
+.bd-pill.neg{border-color:rgba(255,77,109,.55)}
+.bd-pill.lead{border-color:#FFB020;box-shadow:0 0 0 1px rgba(255,176,32,.45),0 8px 20px rgba(0,0,0,.45)}
+.bd-cap{margin:10px 2px 0;font-size:.86rem;line-height:1.45;color:var(--ink)}
+.bd-arcpath{stroke-dasharray:1;stroke-dashoffset:1}
+.brain-donut.bd-in .bd-arcpath{transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1);stroke-dashoffset:0}
+@media (prefers-reduced-motion: reduce){
+  .bd-stage,.bd-spin{animation:none}
+  .bd-arcpath{stroke-dashoffset:0}
+  .brain-donut.bd-in .bd-arcpath{transition:none}
+}
+@keyframes figpulse{0%{color:var(--gold-hi);text-shadow:0 0 16px rgba(255,201,94,.8)}100%{}}
+.fig-pulse{animation:figpulse .8s ease-out}
+.fig-anim{font-variant-numeric:tabular-nums}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1169,7 +1251,7 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">OBSIDIAN <em>SPORTS</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-20.3</span>
+  <span class="buildstamp">LOOK-21</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -1182,7 +1264,7 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-20.3 · Obsidian Sports · Dec 13</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-21 · Obsidian Sports · Dec 13</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -3194,6 +3276,256 @@ function promoBandHTML(){
     h+='<div class="promo-rest">'+rest.map(function(b){ return '<span class="promo-chip"><b>'+esc(b.pick)+'</b> <span class="num">@ '+num(b.price)+'</span></span>'; }).join("")+'</div>';
   }
   return h+'</section>';
+}
+/* LOOK-21: yesterday's scorecard — the most recent graded slip,
+   line by line, from the feed's scorecard block (the exporter
+   settles every figure from the graded records; this builder
+   only words them). One builder, two homes: Home under the
+   featured band, and the top of the Slips pane — both render
+   this same function off the same feed block, so the numbers
+   can never drift apart. Nothing inside is decorative-tappable:
+   the one control is the button to the full slip, and it works. */
+function scCaller(kind){
+  const k=String(kind||"");
+  if(k==="GRAND PICK"||k==="grand_pick") return "👑 GRAND PICK";
+  if(k==="graduate_first") return "🎓 GRADUATE'S PICK";
+  if(k==="CONFIDENCE"||k==="confidence") return "🎯 HIGHEST-CONFIDENCE PICK";
+  if(k==="named_gap") return "🎯 NAMED-GAP CALL";
+  return "🎯 DESK'S CHOSEN BET";
+}
+function scMoney(x){
+  if(typeof x!=="number"||!isFinite(x)) return "—";
+  return '<span class="sc-money num '+cls(x)+'">'+(x>0?"+":"")+m(x)+'</span>';
+}
+function scorecardHTML(){
+  const sc=S.scorecard||null;
+  if(!sc||!sc.chosen_bets) return "";
+  const rec=function(w,l){ return num(w)+" won – "+num(l)+" lost"; };
+  let h='<section class="scorecard" aria-label="Yesterday\u2019s scorecard — the last graded slip, line by line">'
+    +'<div class="sc-head"><span class="sc-kicker">📋 YESTERDAY\u2019S SCORECARD</span>'
+    +'<span class="sc-slip">Slip #'+num(sc.slip)+(sc.date?(' · played '+esc(fmtSlipDate(sc.date,true))):"")+'</span></div>';
+  if(sc.chosen_settled){
+    h+='<div class="sc-total">The desk\u2019s chosen bets went <b>'+num(sc.chosen_wins)+"-"+num(sc.chosen_losses)+'</b> — '+scMoney(sc.chosen_pnl_m)+' on the day.</div>';
+  }
+  h+='<div class="sc-bets">';
+  for(const b of sc.chosen_bets){
+    h+='<div class="sc-bet"><div class="sc-bet-main"><span class="sc-caller">'+scCaller(b.kind)+'</span>'
+      +'<span class="sc-pick">'+esc(b.pick||"")+'</span>'
+      +(b.game?'<span class="sc-fix">'+esc(b.game)+'</span>':"")
+      +'</div><div class="sc-bet-side">'
+      +(typeof b.price==="number"?'<span class="sc-price num">@ '+num(b.price)+'</span>':"")
+      +(b.result?'<span class="reschip '+esc(b.result)+'">'+esc(b.result)+'</span>'+scMoney(b.pnl_m):'<span class="sc-fix">result not on record</span>')
+      +'</div></div>';
+  }
+  h+='</div><div class="sc-lines">';
+  const gp=sc.grand_pick, gpr=sc.grand_pick_record;
+  if(gp){
+    h+='<div class="sc-line">👑 <b>The Grand Pick</b> on this slip: '+esc(gp.pick||"")
+      +(typeof gp.price==="number"?(' @ '+num(gp.price)):"")
+      +(gp.result?(' — '+esc(gp.result.toLowerCase())+', '+scMoney(gp.pnl_m)):' — result not on record')
+      +'</div>';
+  }
+  if(gpr){
+    h+='<div class="sc-line">👑 <b>The Grand Pick\u2019s record so far:</b> '+rec(gpr.wins,gpr.losses)+', '+scMoney(gpr.pnl_m)+' across '+num(gpr.slips_counted)+' graded slips.</div>';
+  }
+  if(sc.leader){
+    const L=sc.leader;
+    h+='<div class="sc-line">⭐ <b>'+esc(plainName(L.id))+'</b> — the desk\u2019s leader — on this slip: '+num(L.bets)+' bets, '+rec(L.wins,L.losses)+', '+scMoney(L.pnl_m)+'.</div>';
+  }
+  for(const g of (sc.graduates||[])){
+    h+='<div class="sc-line">🎓 <b>'+esc(plainName(g.id))+'</b> — a proven graduate — on this slip: '+num(g.bets)+' bets, '+rec(g.wins,g.losses)+', '+scMoney(g.pnl_m)+'.</div>';
+  }
+  if(sc.desk){
+    const d=sc.desk;
+    h+='<div class="sc-line">🎯 <b>The desk\u2019s chosen bets, every settled slip:</b> '+esc(d.record||rec(d.wins,d.losses))+', '+scMoney(d.settled_pnl_m)+' on '+m(d.settled_staked_m)+' bet'+(d.tracking_since?(' since '+esc(fmtSlipDate(d.tracking_since,true))):"")+'.</div>';
+  }
+  h+='</div>'
+    +'<button class="sc-link" onclick="showTab(\'slips\')">See slip #'+num(sc.slip)+' in full →</button>'
+    +'</section>';
+  return h;
+}
+/* LOOK-22 "THE BRAIN DONUT" (owner order 2026-12-13, voice
+   call: "add that Miro donut brain looking thing and somehow
+   wire that in — to make it make sense"). The Obsidian Desk's
+   donut-brain visual, wired to THIS desk's proving board:
+   families on this board are near-singletons (94 families over
+   108 testers), so family arcs would be confetti — the honest
+   cut, named in the item-309 filing, is per-strategy arcs: the
+   six biggest testers by priced bets on new games, sized by
+   their share of every priced bet the board has scored, plus
+   one muted arc for the whole rest of the field together.
+   Colour is earned: green ahead, red behind. The centre is the
+   brain — fresh games, the live slip, the leader. Pills carry
+   the same six strategies; brainDonutLayout() draws the white
+   connector lines to each pill's MEASURED position after every
+   render. Every arc and pill is a working tap target. */
+function bdPt(cx,cy,r,deg){
+  const rad=(deg-90)*Math.PI/180;
+  return [cx+r*Math.cos(rad), cy+r*Math.sin(rad)];
+}
+function bdArcPath(cx,cy,r,a0,a1){
+  const p0=bdPt(cx,cy,r,a0), p1=bdPt(cx,cy,r,a1);
+  return "M "+p0[0].toFixed(2)+" "+p0[1].toFixed(2)
+    +" A "+r+" "+r+" 0 "+((a1-a0)>180?1:0)+" 1 "+p1[0].toFixed(2)+" "+p1[1].toFixed(2);
+}
+function brainDonutHTML(){
+  const P=(S&&S.proving)||null;
+  if(!P||!P.candidates||!P.candidates.length) return "";
+  const stake=(typeof P.stake_m==="number"&&P.stake_m>0)?P.stake_m:25;
+  const rows=P.candidates.filter(function(c){ return c.forward_record&&c.forward_record.priced>0; })
+    .slice().sort(function(a,b){ return b.forward_record.priced-a.forward_record.priced; });
+  if(rows.length<3) return "";
+  const total=rows.reduce(function(s,c){ return s+c.forward_record.priced; },0);
+  const top=rows.slice(0,6), rest=rows.slice(6);
+  const restPriced=rest.reduce(function(s,c){ return s+c.forward_record.priced; },0);
+  const restPnl=rest.reduce(function(s,c){ return s+(c.forward_record.pnl_m||0); },0);
+  const segs=top.map(function(c){
+    return {id:c.id, priced:c.forward_record.priced, roi:c.forward_record.roi_pct, rest:false};
+  });
+  if(restPriced>0) segs.push({id:null, priced:restPriced, roi:(restPnl/(restPriced*stake))*100, rest:true});
+  const grads=((P.graduates&&P.graduates.graduates)||[]);
+  const leaderId=((S.scorecard&&S.scorecard.leader&&S.scorecard.leader.id)
+    ||(rows.find(function(c){ return c.challenger; })||top[0]).id);
+  const leader=rows.find(function(c){ return c.id===leaderId; })||top[0];
+  /* The six named arcs total barely a third of the ring, so in
+     rank order they would huddle in one quadrant and every pill
+     would stack on one side. The ring therefore deals them
+     around the circle — size still carries the share, position
+     is presentation — with the rest of the field dealt between
+     them as equal same-colour chunks of the one aggregate (the
+     chunks are never adjacent, carry the one label between
+     them, and sum to the field's true share). */
+  const restSeg=segs[segs.length-1].rest?segs[segs.length-1]:null;
+  const named=segs.filter(function(s){ return !s.rest; });
+  const ring=[];
+  named.forEach(function(sg,i){
+    ring.push(sg);
+    if(restSeg) ring.push({id:null, priced:restSeg.priced/named.length, roi:restSeg.roi, rest:true});
+  });
+  const GAP=1.8;
+  let a=0, posN=0, negN=0;
+  const posSteps=[1,.84,.68], negSteps=[1,.84,.68];
+  let paths="", pills=[];
+  for(const sg of ring){
+    const sweep=(sg.priced/total)*360, mid=a+sweep/2;
+    const a0=a+GAP/2, a1=a+sweep-GAP/2;
+    let col, op=1;
+    if(sg.rest){ col="#7A6486"; op=.85; }
+    else if(sg.roi>0){ col="#2DFF9F"; op=posSteps[Math.min(posN++,2)]; }
+    else if(sg.roi<0){ col="#FF4D6D"; op=negSteps[Math.min(negN++,2)]; }
+    else { col="#8d7fb8"; }
+    if(a1>a0){
+      paths+='<path class="bd-arc bd-arcpath" pathLength="1" d="'+bdArcPath(100,100,78,a0,a1)
+        +'" fill="none" stroke="'+col+'" stroke-opacity="'+op+'" stroke-width="30"'
+        +(sg.rest
+          ?' onclick="showTab(\'leaderboard\')" role="button" aria-label="All other testers together — open the leaders board"><title>All other testers together — '+num(restSeg.priced)+' priced bets</title></path>'
+          :' onclick="stratTap(event,\''+sg.id+'\')" role="button" aria-label="'+esc(plainName(sg.id))+' — see every bet this strategy made"><title>'+esc(plainName(sg.id))+" — "+num(sg.priced)+' priced bets</title></path>');
+    }
+    if(!sg.rest) pills.push({id:sg.id, mid:mid, roi:sg.roi, priced:sg.priced,
+      lead:sg.id===leaderId, grad:grads.indexOf(sg.id)>=0});
+    a+=sweep;
+  }
+  /* pills: side by which half of the ring their arc sits in,
+     ordered down the side by their arc's height on the ring, so
+     the white lines run clean and rarely cross. */
+  const bySide={left:[], right:[]};
+  for(const p of pills){
+    const pt=bdPt(100,100,78,p.mid);
+    p.side=(p.mid>180)?"left":"right"; p.y=pt[1];
+    bySide[p.side].push(p);
+  }
+  let pillHTML="";
+  for(const side of ["left","right"]){
+    const list=bySide[side].sort(function(x,y){ return x.y-y.y; });
+    list.forEach(function(p,i){
+      const topPct=((i+0.5)/list.length)*100;
+      pillHTML+='<button class="bd-pill '+(p.roi>=0?"pos":"neg")+(p.lead?" lead":"")+'" data-mid="'+p.mid.toFixed(1)
+        +'" data-side="'+side+'" data-lead="'+(p.lead?1:0)+'" style="top:'+topPct.toFixed(1)+'%;'+(side==="left"?"left:0":"right:0")
+        +'" onclick="stratTap(event,\''+p.id+'\')">'
+        +'<span class="bd-pname">'+(p.lead?"⭐ ":p.grad?"🎓 ":"")+esc(plainName(p.id))+'</span>'
+        +'<span class="bd-pscore num '+cls(p.roi)+'">'+luckPct(p.roi)+'</span>'
+        +'<span class="bd-pbets">'+num(p.priced)+' priced bets</span></button>';
+    });
+  }
+  const fresh=P.fresh_games_available;
+  const hero=S.hero||null;
+  const capLead=(leader.forward_record.roi_pct>=0)
+    ?('made <b>$'+Math.abs(leader.forward_record.roi_pct).toFixed(2)+'</b> for every $100 bet')
+    :('lost <b>$'+Math.abs(leader.forward_record.roi_pct).toFixed(2)+'</b> for every $100 bet');
+  return '<section class="brain-donut" id="brainDonut" aria-label="The desk\u2019s brain — the biggest testers on new games">'
+    +'<div class="bd-kicker">🧠 THE DESK\u2019S BRAIN</div>'
+    +'<div class="bd-stage">'
+    +'<svg class="bd-spin" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="none" stroke="rgba(157,107,255,.55)" stroke-width="1.4" stroke-dasharray="3 9"/></svg>'
+    +'<svg class="bd-lines" aria-hidden="true"></svg>'
+    +'<div class="bd-donutwrap"><svg viewBox="0 0 200 200">'+paths+'</svg></div>'
+    +'<div class="bd-centre"><div class="bd-brain">🧠</div>'
+    +'<div class="bd-c1 num">'+num(fresh)+' fresh games</div>'
+    +(hero&&hero.slip?'<div class="bd-c2">SLIP #'+num(hero.slip)+(hero.status?(' · '+esc(hero.status)):"")+'</div>':"")
+    +'<div class="bd-c3">⭐ '+esc(plainName(leader.id))+'<span class="num bd-cscore">'+luckPct(leader.forward_record.roi_pct)+'</span></div>'
+    +'</div>'
+    +pillHTML
+    +'</div>'
+    +'<p class="bd-cap">⭐ <b>'+esc(plainName(leader.id))+'</b> leads the board — '+capLead+' across '+num(leader.forward_record.priced)
+    +' priced bets. The board has scored <b>'+num(total)+'</b> priced bets from '+num(P.candidates.length)+' testers on '+num(fresh)+' fresh games.'
+    +(restSeg?(' The muted arc is the other '+num(rest.length)+' testers together — '+num(restSeg.priced)+' priced bets at '+luckPct(restSeg.roi)+'.'):"")
+    +'</p>'
+    +'</section>';
+}
+/* Draw the connector lines to the pills' MEASURED positions
+   (the Desk v15 lesson: never to calculated guesses), and arm
+   the arcs' draw-in when the brain scrolls into view. Runs
+   after every render; the lines SVG shares the stage's box, so
+   measured rects convert straight into line coordinates. */
+function brainDonutLayout(){
+  const stage=document.getElementById("brainDonut");
+  if(!stage) return;
+  const draw=function(){
+    const svg=stage.querySelector(".bd-lines"), wrap=stage.querySelector(".bd-donutwrap");
+    const stageEl=stage.querySelector(".bd-stage");
+    if(!svg||!wrap||!stageEl) return;
+    /* Coordinates are the STAGE's box (the lines layer sits
+       inset:0 inside it) — measuring against the section
+       instead shifts every line by the section's padding and
+       kicker height, the exact offset the LOOK-22 probe caught. */
+    const sr=stageEl.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
+    if(!sr.width||!wr.width) return;
+    svg.setAttribute("viewBox","0 0 "+sr.width+" "+sr.height);
+    const cx=wr.left-sr.left+wr.width/2, cy=wr.top-sr.top+wr.height/2, R=wr.width*0.39;
+    let html="";
+    stage.querySelectorAll(".bd-pill").forEach(function(p){
+      const mid=parseFloat(p.getAttribute("data-mid"));
+      const pt=bdPt(cx,cy,R,mid);
+      const pr=p.getBoundingClientRect();
+      const x1=(p.getAttribute("data-side")==="left")?(pr.right-sr.left):(pr.left-sr.left);
+      const y1=pr.top-sr.top+pr.height/2;
+      const lead=p.getAttribute("data-lead")==="1";
+      html+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+pt[0].toFixed(1)+'" y2="'+pt[1].toFixed(1)
+        +'" stroke="'+(lead?"#2DFF9F":"rgba(244,240,255,.55)")+'" stroke-width="'+(lead?2.2:1.5)+'" stroke-linecap="round"/>'
+        +'<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="3" fill="'+(lead?"#2DFF9F":"rgba(244,240,255,.85)")+'"/>';
+    });
+    svg.innerHTML=html;
+  };
+  draw();
+  if(typeof requestAnimationFrame==="function") requestAnimationFrame(draw);
+  /* Geometry at first render is not final geometry (the first
+     paint can land before the phone's true viewport settles),
+     so the lines are re-measured when the stage has settled
+     and again at the moment it scrolls into view — the Desk
+     v15 rule: measure late, measure at the point of use. */
+  setTimeout(draw,400);
+  if(!window.__bdResize){
+    window.__bdResize=true;
+    let t=null;
+    window.addEventListener("resize",function(){ clearTimeout(t); t=setTimeout(brainDonutLayout,120); });
+    window.addEventListener("orientationchange",function(){ setTimeout(brainDonutLayout,250); });
+  }
+  if(RM||!("IntersectionObserver" in window)){ stage.classList.add("bd-in"); return; }
+  if(stage.__bdObs) return;
+  const io=new IntersectionObserver(function(es){
+    for(const e of es){ if(e.isIntersecting){ draw(); stage.classList.add("bd-in"); io.disconnect(); } }
+  },{rootMargin:"80px"});
+  stage.__bdObs=true;
+  io.observe(stage);
 }
 /* LOOK-20: why a chosen bet was chosen, in the same plain
    words betTicketHTML prints — shared by the YOUR BETS cards
@@ -6227,7 +6559,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-20.3 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-21 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -6245,37 +6577,132 @@ function applyTabs(){
   for(const b of sbtns){ b.setAttribute("aria-selected", b.getAttribute("data-tabbtn")===activeTab ? "true" : "false"); }
 }
 function ccScrollTabBtn(){ /* the old top pill bar is gone; nothing to scroll into view */ }
-function ccCountUps(){
-  if(RM||typeof requestAnimationFrame!=="function") return;
-  const pane=document.querySelector('.tabpane[data-pane="overview"]');
-  if(!pane||pane.style.display==="none") return;
-  const els=pane.querySelectorAll(".stat .v, .hero-num");
-  for(const el of els){
-    if(el.getAttribute("data-cc-done")) continue;
-    const txt=el.textContent||"";
-    const mm2=txt.match(/^([^\d]*)([\d,]+(?:\.\d+)?)([^\d]*)$/);
-    if(!mm2) continue;
-    el.setAttribute("data-cc-done","1");
-    const pre=mm2[1], suf=mm2[3]||"", target=parseFloat(mm2[2].replace(/,/g,""));
-    if(!isFinite(target)) continue;
-    const dec=(mm2[2].split(".")[1]||"").length;
-    const t0=(typeof performance!=="undefined"&&performance.now)?performance.now():Date.now();
-    const dur=900;
-    const stepFn=function(t){
-      const now=(typeof t==="number")?t:Date.now();
-      const p=Math.min(1,(now-t0)/dur);
-      const e=1-Math.pow(1-p,3);
-      el.textContent=pre+(target*e).toFixed(dec)+suf;
-      if(p<1) requestAnimationFrame(stepFn); else el.textContent=txt;
-    };
-    requestAnimationFrame(stepFn);
+/* LOOK-21: living figures. The old ccCountUps only ever moved
+   Home's stat row, once, on tab show — the owner asked why the
+   figures in the banners sit still. Now every banner stat line
+   (the .stats rows under each pane's banner), the Home hero
+   figures, the kings banner chips, the cockpit strip numbers,
+   the featured band's prices and the scorecard's money run the
+   same system: a figure counts up when it first scrolls into
+   view (~0.8s, ease-out), and when the 60-second refresh changes
+   a figure it pulses once and counts from its old value to the
+   new one. Values are never altered — the animation only walks
+   the displayed text to the figure the feed already printed,
+   and lands on that exact string. Records ("19-25"), dates and
+   anything that is not one clean number are never touched, and
+   body copy is out of scope by selector. Reduced motion: the
+   rendered final values stand, untouched. */
+const FIG_LAST={};
+let figIO=null;
+const FIG_SEL=".stats .stat .v, .hero-num, .promo-price, .promo-chip .num, .sc-money, .bk-chip .num, #hdr-wallet";
+function figParse(txt){
+  /* one clean number, an optional leading sign (the page's money
+     prints "-$48.71" / "+$5.30" — sign before the currency mark),
+     a digit-free prefix and suffix. Anything else — records,
+     dates, two numbers — is not a figure and is never touched. */
+  const mm=String(txt||"").match(/^([+-]?)([^0-9+-]*)([0-9][0-9,]*(?:\.[0-9]+)?)([^0-9]*)$/);
+  if(!mm) return null;
+  const mag=parseFloat(mm[3].replace(/,/g,""));
+  if(!isFinite(mag)) return null;
+  return {pre:mm[2], suf:mm[4]||"", val:(mm[1]==="-"?-mag:mag), plus:mm[1]==="+",
+          dec:(mm[3].split(".")[1]||"").length, commas:mm[3].indexOf(",")>=0,
+          sig:mm[1]+"|"+mm[2]+"|"+(mm[4]||"")+"|"+(mm[3].split(".")[1]||"").length};
+}
+function figText(f,v){
+  const mag=Math.abs(v);
+  let s=f.commas?mag.toLocaleString("en-US",{minimumFractionDigits:f.dec,maximumFractionDigits:f.dec}):mag.toFixed(f.dec);
+  return (v<0?"-":(f.plus&&v>0?"+":""))+f.pre+s+f.suf;
+}
+function figRun(el,f,from,pulse){
+  const target=f.val, finalTxt=el.textContent;
+  const w=el.offsetWidth;
+  if(w) el.style.minWidth=w+"px";
+  el.classList.add("fig-anim");
+  if(pulse) el.classList.add("fig-pulse");
+  const t0=(typeof performance!=="undefined"&&performance.now)?performance.now():Date.now();
+  const dur=800;
+  const stepFn=function(t){
+    const now=(typeof t==="number")?t:Date.now();
+    const p=Math.min(1,(now-t0)/dur);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=figText(f,from+(target-from)*e);
+    if(p<1) requestAnimationFrame(stepFn);
+    else{ el.textContent=finalTxt; el.style.minWidth=""; el.classList.remove("fig-pulse"); }
+  };
+  requestAnimationFrame(stepFn);
+}
+const FIG_OBSERVED=new Set();
+function figScan(root,scope){
+  if(RM||typeof requestAnimationFrame!=="function"||!root) return;
+  const els=root.querySelectorAll(FIG_SEL);
+  const seen={};
+  const jobs=[];
+  els.forEach(function(el){
+    const f=figParse(el.textContent);
+    if(!f) return;
+    const ord=seen[f.sig]||0; seen[f.sig]=ord+1;
+    const key=scope+"|"+f.sig+"|"+ord;
+    /* a figure is "known" only once its animation has actually
+       run — FIG_LAST is written by the runner, never here — so a
+       figure still waiting below the fold keeps its count-up
+       owed across re-scans and re-renders until it is seen. */
+    const prev=FIG_LAST[key];
+    if(prev&&prev.sig===f.sig&&prev.val===f.val) return;
+    if(el.getAttribute("data-fig-pending")) return;
+    el.setAttribute("data-fig-pending","1");
+    const from=(prev&&prev.sig===f.sig)?prev.val:0;
+    const pulse=!!(prev&&prev.sig===f.sig);
+    jobs.push({el:el,f:f,from:from,pulse:pulse,key:key});
+  });
+  if(!jobs.length) return;
+  const run=function(j){
+    j.el.removeAttribute("data-fig-pending");
+    FIG_LAST[j.key]={val:j.f.val,sig:j.f.sig};
+    figRun(j.el,j.f,j.from,j.pulse);
+  };
+  if(typeof IntersectionObserver==="function"){
+    if(!figIO){
+      figIO=new IntersectionObserver(function(entries){
+        for(const en of entries){
+          if(!en.isIntersecting) continue;
+          figIO.unobserve(en.target);
+          FIG_OBSERVED.delete(en.target);
+          const j=en.target._figJob;
+          if(j){ en.target._figJob=null; run(j); }
+        }
+      },{threshold:0.2});
+    }
+    for(const j of jobs){
+      const r=j.el.getBoundingClientRect();
+      if(r.bottom>0&&r.top<(window.innerHeight||0)) run(j);
+      else{ j.el._figJob=j; FIG_OBSERVED.add(j.el); figIO.observe(j.el); }
+    }
+  } else {
+    for(const j of jobs) run(j);
   }
 }
+function figScanAll(){
+  /* prune observations whose elements a re-render detached, so
+     the observer never accumulates dead nodes; live pending
+     figures stay observed across tab switches and refreshes. */
+  if(figIO){
+    for(const el of Array.from(FIG_OBSERVED)){
+      if(!el.isConnected){ figIO.unobserve(el); FIG_OBSERVED.delete(el); }
+    }
+  }
+  const pane=document.querySelector('.tabpane[data-pane="'+activeTab+'"]');
+  if(pane&&pane.style.display!=="none") figScan(pane,activeTab);
+  const bn=document.getElementById("home-banner");
+  if(bn) figScan(bn,"banner");
+  const tw=document.querySelector(".topbar-in");
+  if(tw) figScan(tw,"topbar");
+}
+function ccCountUps(){ figScanAll(); }
 function showTab(name){
   activeTab=name;
   applyTabs();
   if(typeof window!=="undefined"&&window.scrollTo) window.scrollTo(0,0);
-  if(name==="overview") ccCountUps();
+  ccCountUps();
 }
 
 /* ---------- LOOK-8 "THE COCKPIT" ----------
@@ -6382,7 +6809,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-20.3 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-21 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -6742,26 +7169,26 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
-      +pane("slips", tabBanner("slips")+slips2HTML())
+      +pane("slips", tabBanner("slips")+scorecardHTML()+slips2HTML())
       +pane("bets", tabBanner("bets")+bets2HTML()+activityHTML())
       +pane("history", tabBanner("history")+historyHTML())
       +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
-      +pane("slips", tabBanner("slips")+slipsHTML())
+      +pane("slips", tabBanner("slips")+scorecardHTML()+slipsHTML())
       +pane("bets", tabBanner("bets")+betsHTML()+activityHTML())
       +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
   }
@@ -6778,6 +7205,7 @@ function render(){
   if(hb2) hb2.style.display=hasEra2()?"":"none";
   applyTabs();
   ccCountUps();
+  brainDonutLayout();
   tickerStart();
   countdownStart();
   raceAnimate();

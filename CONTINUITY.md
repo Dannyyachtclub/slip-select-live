@@ -1,4 +1,25 @@
-Last updated: 2026-12-13 (improvement loop —
+Last updated: 2026-12-13 (owner order —
+ITEM 309: LOOK-22 "THE BRAIN DONUT" —
+THE OBSIDIAN DESK'S DONUT-BRAIN
+VISUAL WIRED TO THIS DESK'S PROVING
+BOARD: SIX BIGGEST TESTERS AS ARCS
+SIZED BY THEIR SHARE OF THE BOARD'S
+3,715 PRICED BETS AND COLOURED BY
+THEIR REAL SCORES, THE REST OF THE
+FIELD AS ONE MUTED ARC, THE BRAIN
+AT THE CENTRE READING 264 FRESH
+GAMES, SLIP #60 AND THE LEADER, AND
+WHITE CONNECTOR LINES DRAWN TO EACH
+STRATEGY PILL'S MEASURED POSITION):
+plain summary: the donut the owner
+asked for is on Home, and every part
+of it is a real number off the
+proving board — tap any arc or pill
+and you land on that strategy's own
+page. Full record: section 8
+item 309.
+
+Prior stamp: 2026-12-13 (improvement loop —
 ITEM 308: SLIP 60'S TRAIL WRITER WAS
 SILENTLY DEAD FOR 51 MINUTES AFTER
 THE 11:51Z REBOOT — THE SUPERVISOR
@@ -30036,3 +30057,149 @@ below is fake-built):**
      fix shape. No ledger, board,
      registry or settled figure moved;
      nothing published by this run.
+309. **LOOK-22 "THE BRAIN DONUT" — THE
+     OBSIDIAN DESK'S DONUT-BRAIN VISUAL,
+     WIRED TO THIS DESK'S PROVING BOARD
+     (owner order, 2026-12-13 voice
+     call: "add that Miro donut brain
+     looking thing and somehow wire
+     that in — to make it make sense;
+     please also add that visual").**
+     A radial donut high on Home, under
+     the featured band and the
+     scorecard, drawn entirely from the
+     feed's proving block — no exporter
+     change was needed and no figure
+     anywhere changed value. THE CUT:
+     families on this board are
+     near-singletons (94 families over
+     108 testers), so family arcs
+     would be confetti; per the
+     brief's named fallback the arcs
+     are PER-STRATEGY — the six biggest
+     testers by priced bets on new
+     games (Bet against Vanguard 264,
+     Worst king fade 264, The
+     ratings-margin model 246, Fade
+     everything 187, The price rule
+     175, The top-3 portfolio 127),
+     each arc sized by its share of
+     the 3,715 priced bets the board
+     has scored, coloured by its real
+     score (green ahead, red behind),
+     plus the rest of the field as one
+     muted aggregate (2,452 priced
+     bets at -3.09%). Because the six
+     named arcs total barely a third
+     of the ring, they are DEALT
+     around the circle with the field
+     dealt between them as six equal
+     same-colour chunks of the one
+     aggregate (never adjacent, one
+     label, summing to the field's
+     true share) — size carries the
+     share, position is presentation,
+     and the pills can sit three to a
+     side instead of stacking in one
+     quadrant. THE BRAIN: the centre
+     reads 264 fresh games, SLIP #60 ·
+     LOCKED, and the leader (Bet
+     against Vanguard, +14.17%) — all
+     live from the feed. PILLS AND
+     LINES: a pill per named strategy
+     (name, real score, priced bets;
+     the leader gold-framed) sits left
+     and right, and brainDonutLayout()
+     draws the connector lines — thin
+     white, the leader's green — to
+     each pill's MEASURED position
+     after every render, re-measuring
+     on settle, on resize/orientation
+     and at the moment the brain
+     scrolls into view (the Desk v15
+     rule). The probe caught one real
+     defect in this build: the first
+     layout measured against the
+     section's box instead of the
+     stage's, shifting every line by
+     exactly the section's padding +
+     kicker offset (+12px, +40px);
+     fixed at the root and re-proven.
+     Residual line error ≤2.45px is
+     the stage's own breathing
+     transform (line and pill scale
+     together inside it). TAPS: every
+     pill and named arc opens that
+     strategy's page; every field
+     chunk opens the leaders board —
+     click-proven in a real browser
+     (the LOOK-20.2 audit's click
+     loop died on the arcs because
+     SVG paths have no .click() in
+     the headless shell; the audit
+     now dispatches a real click
+     event for SVG targets, which is
+     what a finger does, and the
+     audit's missing REG state
+     variable was restored as its SIG
+     signature). MOTION: arcs draw in
+     on view, a dashed ring turns
+     slowly around the donut, the
+     stage breathes; transform/opacity
+     only, all stilled under
+     reduced-motion. CAPTION (data,
+     not description): the leader's
+     standing in made-$X-for-every-
+     $100 words, the board's totals,
+     and the muted arc named as the
+     other 68 priced testers together.
+     VERIFICATION: LOOK-14 harness
+     24/2 (the pre-existing pair),
+     parlay 18/18; follow-list 27/29
+     — the 2 fails are its section-C
+     live-feed assumptions written
+     2026-12-11 (they assert the live
+     feed carries no follow list
+     because the hero was then slip
+     58; the hero is now slip 60 and
+     the follow list is legitimately
+     live), not this build — the
+     fixture suites pass whole, and
+     this build touches no follow-list
+     code, exporter or feed field.
+     LOOK-20 render check ALL PASS
+     (17 panes + strategy pages at
+     360/390px, no sideways scroll);
+     the dedicated LOOK-22 probe
+     (hidden_files/look22_brain_donut
+     _probe.js) ALL PASS — content,
+     measured-line landings, and taps.
+     Tap audit (LOOK-20.2 script, SVG
+     dispatch + REG restored): 1,816
+     elements counted, 182 patterns
+     click-tested, 177 alive; the 5
+     flags are the standing proven
+     false alarms (the games ticker's
+     pause tap in two scopes, the
+     already-selected Overall chip,
+     the scorecard's own-tab button
+     on the Slips pane, the strategy
+     filter's already-selected All
+     chip) — no donut element
+     flagged, nothing de-styled.
+     NUMBERING NOTE: item 308 exists
+     twice in this record (LOOK-21,
+     filed locally by its builder and
+     swept into a later commit, and
+     the improvement loop's trail-
+     writer filing) — both stand as
+     written; this item takes 309,
+     the next genuinely free number.
+     RIDING ALONG: this push also
+     carries LOOK-21's index.html and
+     export_status.py, built and
+     verified earlier today and held
+     in the working tree since — the
+     two builds share the same two
+     files and cannot be split apart
+     at commit time.

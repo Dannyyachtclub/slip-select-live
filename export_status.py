@@ -1504,6 +1504,263 @@ def parse_json_chosen_set(number):
     return bets, shortfall
 
 
+# --------------------------------------------------------------------------
+# yesterday's scorecard (LOOK-21, 2026-12-13) — the most recent GRADED
+# slip's chosen bets settled line by line, the Grand Pick's running
+# record, the leader's and the graduates' day on that slip, and the
+# desk's settled chosen-bet record. Every figure is computed here from
+# the graded records (the ledger's winners, the lock files' chosen
+# sets, the proving board's receipts, the bankroll block) — the page
+# renders this block and nothing else, so the section rolls forward on
+# its own at every grading. A pick that no graded record settles is
+# carried with a null result, never an invented one.
+# --------------------------------------------------------------------------
+
+_LEDGER_WINNERS = None
+
+
+def _ledger_winners():
+    """game_id -> (winner code, favourite team, dog team) from the
+    graded ledger. Every ledger row is a graded game; a row whose
+    winner code is not fav/dog/draw settles nothing."""
+    global _LEDGER_WINNERS
+    if _LEDGER_WINNERS is not None:
+        return _LEDGER_WINNERS
+    out = {}
+    try:
+        with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                  newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                gid = row.get("game_id")
+                code = (row.get("winner") or "").strip()
+                if gid and code in ("fav", "dog", "draw"):
+                    out[gid] = (code, row.get("favourite_team"),
+                                row.get("dog_team"))
+    except (OSError, ValueError, csv.Error):
+        out = {}
+    _LEDGER_WINNERS = out
+    return out
+
+
+def _settle_pick(pick, price, stake, game_id):
+    """(result, pnl_m) for one called bet against the ledger's graded
+    winner for its game — the same discipline parse_validation_results
+    applies to the validation record. (None, None) when no graded
+    record settles the pick."""
+    if not pick or price is None or stake is None or not game_id:
+        return None, None
+    w = _ledger_winners().get(game_id)
+    if not w:
+        return None, None
+    code, fav, dog = w
+    p = pick.strip()
+    if p.upper() == "DRAW":
+        won = code == "draw"
+    elif fav and p == fav:
+        won = code == "fav"
+    elif dog and p == dog:
+        won = code == "dog"
+    else:
+        return None, None
+    return (("WON" if won else "LOST"),
+            round(stake * (price - 1), 2) if won else -float(stake))
+
+
+def _chosen_set_full(number):
+    """The slip's full chosen set WITH stakes: every chosen_bets entry
+    of the lock files, in lock order, de-duplicated by (game, team) —
+    parse_json_chosen_set's set, keeping the recorded stake_m each
+    entry carries (the flat 25 where a lock omits it)."""
+    bets, seen = [], set()
+    for rel in SLIP_JSONS.get(number, []):
+        try:
+            with open(os.path.join(BACKTEST, "data_core", rel),
+                      encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        layer = data.get("bet_layer")
+        if not isinstance(layer, dict):
+            layer = data
+        for b in layer.get("chosen_bets") or []:
+            if not isinstance(b, dict) or not b.get("team") \
+                    or not b.get("game_id"):
+                continue
+            key = (b["game_id"], b["team"])
+            if key in seen:
+                continue
+            seen.add(key)
+            bets.append({"game_id": b["game_id"], "pick": b["team"],
+                         "price": b.get("price"), "kind": b.get("kind"),
+                         "stake_m": b.get("stake_m") or 25})
+    return bets
+
+
+def _scorecard_chosen(number, ctx):
+    """The chosen bets of one slip as the scorecard prints them:
+    caller kind, fixture, pick, price, stake, graded result, money.
+    The lock files' chosen set is the source where a slip carries
+    one; tracker-era slips assemble the same set from the bet layer
+    (grand pick + confidence fires + the named-gap chosen layer)."""
+    raw = _chosen_set_full(number)
+    if not raw:
+        layer = ctx.get("bet_layer") or {}
+        gp = layer.get("GRAND PICK")
+        if gp and gp.get("selection"):
+            raw.append({"game_id": gp.get("game_id"),
+                        "pick": gp["selection"], "price": gp.get("price"),
+                        "kind": "grand_pick", "stake_m": gp.get("stake_m")})
+        for f in ctx.get("confidence_fires") or []:
+            raw.append({"game_id": f.get("game_id"),
+                        "pick": f.get("selection"),
+                        "price": f.get("price"), "kind": "confidence",
+                        "stake_m": f.get("stake_m")})
+        for b in ctx.get("chosen_bets") or []:
+            raw.append({"game_id": b.get("game_id"),
+                        "pick": b.get("selection"),
+                        "price": b.get("price"), "kind": "named_gap",
+                        "stake_m": b.get("stake_m")})
+    games = {}
+    for g in (ctx.get("json_games") or {}).values():
+        if isinstance(g, dict) and g.get("game_id"):
+            games[g["game_id"]] = g.get("game")
+    for gid, g in (ctx.get("games_table") or {}).items():
+        if isinstance(g, dict) and g.get("game"):
+            games.setdefault(gid, g["game"])
+    out, seen = [], set()
+    for b in raw:
+        gid = b.get("game_id")
+        if not gid or gid in seen or not b.get("pick"):
+            continue
+        seen.add(gid)
+        result, pnl = _settle_pick(b["pick"], b.get("price"),
+                                   b.get("stake_m"), gid)
+        game = games.get(gid)
+        if not game:
+            w = _ledger_winners().get(gid)
+            if w and w[1] and w[2]:
+                game = f"{w[1]} v {w[2]}"
+        out.append({"game_id": gid, "game": game, "pick": b["pick"],
+                    "price": b.get("price"), "stake_m": b.get("stake_m"),
+                    "kind": b.get("kind"), "result": result, "pnl_m": pnl})
+    return out
+
+
+def _receipts_on_slip(cand, number):
+    """One candidate's graded receipts on one slip: its record and
+    money for that day, from the proving board's own receipts."""
+    prefix = f"S{number}-"
+    rows = [r for r in (cand.get("receipts") or [])
+            if str(r.get("game_id") or "").startswith(prefix)]
+    if not rows:
+        return None
+    wins = sum(1 for r in rows if r.get("result") == "won")
+    losses = sum(1 for r in rows if r.get("result") == "lost")
+    pnl = round(sum(r.get("pnl_m") or 0 for r in rows), 2)
+    return {"id": cand.get("id"), "name": cand.get("name"),
+            "bets": len(rows), "wins": wins, "losses": losses,
+            "pnl_m": pnl}
+
+
+def build_scorecard(slips, contexts, proving, bankroll):
+    """The LOOK-21 scorecard block, or None when no slip has graded
+    yet. See the section header above for the sources."""
+    graded = [s for s in slips if s.get("status") == "GRADED"]
+    if not graded:
+        return None
+    latest = max(graded, key=lambda s: s["number"])
+    n = latest["number"]
+    ctx = contexts.get(n) or {}
+    chosen = _scorecard_chosen(n, ctx)
+    settled = [b for b in chosen if b["result"] in ("WON", "LOST")]
+    card = {
+        "slip": n,
+        "date": latest.get("date") or ctx.get("date"),
+        "chosen_bets": chosen,
+        "chosen_wins": sum(1 for b in settled if b["result"] == "WON"),
+        "chosen_losses": sum(1 for b in settled if b["result"] == "LOST"),
+        "chosen_pnl_m": round(sum(b["pnl_m"] for b in settled), 2)
+        if settled else None,
+        "chosen_settled": len(settled),
+        "grand_pick": None,
+        "grand_pick_record": None,
+        "leader": None,
+        "graduates": [],
+        "desk": None,
+    }
+    for b in chosen:
+        if str(b.get("kind") or "") in ("grand_pick", "GRAND PICK"):
+            card["grand_pick"] = b
+            break
+    if card["grand_pick"] is None:
+        gp = (ctx.get("bet_layer") or {}).get("GRAND PICK") or {}
+        if gp.get("selection"):
+            result, pnl = _settle_pick(gp["selection"], gp.get("price"),
+                                       gp.get("stake_m"),
+                                       gp.get("game_id"))
+            card["grand_pick"] = {
+                "game_id": gp.get("game_id"), "pick": gp["selection"],
+                "price": gp.get("price"), "stake_m": gp.get("stake_m"),
+                "kind": "grand_pick", "result": result, "pnl_m": pnl}
+    # the Grand Pick's running record across every graded slip: the
+    # tracker's own graded result where the tracker speaks, the
+    # ledger settle everywhere else; a slip whose Grand Pick no
+    # record settles is not counted.
+    gw = gl = 0
+    gpnl = 0.0
+    counted = 0
+    for s in sorted(graded, key=lambda x: x["number"]):
+        res = (s.get("results") or {}).get("grand_pick") or {}
+        result, pnl = res.get("result"), res.get("pnl_m")
+        if result not in ("WON", "LOST") or pnl is None:
+            gp = ((contexts.get(s["number"]) or {}).get("bet_layer")
+                  or {}).get("GRAND PICK") or {}
+            if gp.get("selection"):
+                result, pnl = _settle_pick(gp["selection"],
+                                           gp.get("price"),
+                                           gp.get("stake_m"),
+                                           gp.get("game_id"))
+        if result in ("WON", "LOST") and pnl is not None:
+            counted += 1
+            gpnl += pnl
+            if result == "WON":
+                gw += 1
+            else:
+                gl += 1
+    if counted:
+        card["grand_pick_record"] = {
+            "wins": gw, "losses": gl, "pnl_m": round(gpnl, 2),
+            "slips_counted": counted}
+    cands = (proving or {}).get("candidates") or []
+    by_id = {c.get("id"): c for c in cands if c.get("id")}
+    leader = by_id.get("inverse-vanguard")
+    if leader is not None:
+        card["leader"] = _receipts_on_slip(leader, n)
+    grad_ids = ((proving or {}).get("graduates") or {}).get("graduates") \
+        or []
+    for gid_ in grad_ids:
+        if gid_ == "inverse-vanguard":
+            continue
+        cand = by_id.get(gid_)
+        if cand is None:
+            continue
+        line = _receipts_on_slip(cand, n)
+        if line is not None:
+            card["graduates"].append(line)
+    if bankroll:
+        card["desk"] = {
+            "record": bankroll.get("record"),
+            "wins": bankroll.get("wins"),
+            "losses": bankroll.get("losses"),
+            "settled_pnl_m": bankroll.get("settled_pnl_m"),
+            "settled_staked_m": bankroll.get("settled_staked_m"),
+            "roi_pct": bankroll.get("roi_pct"),
+            "tracking_since": bankroll.get("tracking_since")}
+    return card
+
+
 _RECORDED_CHOSEN_RE = re.compile(
     r"^- CHOSEN BET: (.+?) @ ([\d.]+) \((S\d+-\d+)\) — (\d+)m, "
     r"(?:WON|LOST), [+\-−][\d.]+m\s*$", re.M)
@@ -5125,6 +5382,10 @@ def main():
     who_pays = parse_who_pays()
     if who_pays is not None:
         status["who_pays"] = who_pays
+    scorecard = build_scorecard(slips, contexts, proving,
+                                status["bankroll"])
+    if scorecard is not None:
+        status["scorecard"] = scorecard
     status["feed_health"] = parse_feed_health()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
