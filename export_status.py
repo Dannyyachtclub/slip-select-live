@@ -2776,6 +2776,111 @@ def parse_agents(kings, challengers, stakehunter=None):
 # hero — the newest slip's card, derived from the slip data built above
 # --------------------------------------------------------------------------
 
+def _hero_pick_result(pick, home, away, home_score, away_score):
+    """WON/LOST for one pick against a final score, or None when the
+    score cannot settle it. The pick must name the home team, the
+    away team or the draw exactly — a result is never guessed (the
+    same discipline the page's chosen-bet cards apply)."""
+    if pick is None or home_score is None or away_score is None:
+        return None
+    p = str(pick).strip()
+    if p.upper() == "DRAW":
+        return "WON" if home_score == away_score else "LOST"
+    if home and p == home:
+        return "WON" if home_score > away_score else "LOST"
+    if away and p == away:
+        return "WON" if away_score > home_score else "LOST"
+    return None
+
+
+def _hero_game_state(row, pick, price, stake):
+    """LOOK-26 (owner complaint, 2026-12-13): the clock-and-verdict
+    block for one hero-area bet — tip time, state (scheduled / live /
+    final), the current or final score, the winner, and once final
+    this pick's result and its money on the flat hero stake
+    (+stake x price - stake on a win, -stake on a loss). Derived
+    ONLY from the bet's own games_list row — the single source of
+    truth the slip accordions render from — never hardcoded and
+    never re-derived from a second path. Settlement discipline is
+    unchanged: where the row carries the graded winner text, the
+    result follows it via pick_won (the exporter's own rule); the
+    live overlay's score settles the DISPLAY verdict only where no
+    grade exists yet, exactly as display_final_score already does.
+    A game the row cannot place carries state None and no invented
+    fields."""
+    if not isinstance(row, dict):
+        return None
+    live = row.get("live") or {}
+    det = row.get("detail") or {}
+    gs = row.get("graded_score") or {}
+    home = det.get("home") or gs.get("home")
+    away = det.get("away") or gs.get("away")
+    if not home or not away:
+        parts = str(row.get("game") or "").split(" v ")
+        if len(parts) == 2:
+            home = home or parts[0].strip() or None
+            away = away or parts[1].strip() or None
+    state = {"game_id": row.get("game_id"), "tip_at": row.get("tip_at"),
+             "state": None, "home": home, "away": away,
+             "home_score": None, "away_score": None,
+             "final_score": None, "winner": None, "result": None,
+             "pnl_usd": None, "clock": None, "period": None,
+             "detail": None}
+    graded_winner = row.get("winner")
+    live_state = live.get("state")
+    if graded_winner or live_state == "final":
+        state["state"] = "final"
+    elif live_state == "in":
+        state["state"] = "live"
+    elif live_state == "scheduled":
+        state["state"] = "scheduled"
+    elif row.get("tip_at"):
+        try:
+            tip = datetime.fromisoformat(str(row["tip_at"]))
+            if tip.tzinfo is None:
+                tip = tip.replace(tzinfo=EDMONTON)
+            if tip > datetime.now(tz=timezone.utc):
+                state["state"] = "scheduled"
+        except ValueError:
+            pass
+    if state["state"] in ("live", "final"):
+        hs, aws = live.get("home_score"), live.get("away_score")
+        if hs is None:
+            hs, aws = gs.get("home_score"), gs.get("away_score")
+        if hs is None and row.get("final_score"):
+            m2 = re.match(r"^(\d+)-(\d+)$",
+                          str(row["final_score"]).strip())
+            if m2:
+                hs, aws = int(m2.group(1)), int(m2.group(2))
+        state["home_score"], state["away_score"] = hs, aws
+        state["clock"] = live.get("clock")
+        state["period"] = live.get("period")
+        state["detail"] = live.get("detail")
+    if state["state"] == "final":
+        state["final_score"] = row.get("display_final_score") \
+            or row.get("final_score")
+        hs, aws = state["home_score"], state["away_score"]
+        if state["final_score"] is None and hs is not None \
+                and aws is not None:
+            state["final_score"] = f"{hs}-{aws}"
+        if hs is not None and aws is not None:
+            state["winner"] = home if hs > aws else (
+                away if aws > hs else "Draw")
+        result = None
+        if graded_winner:
+            won = pick_won(pick, graded_winner)
+            if won is not None:
+                result = "WON" if won else "LOST"
+        if result is None:
+            result = _hero_pick_result(pick, home, away, hs, aws)
+        state["result"] = result
+        if result is not None and price is not None \
+                and stake is not None:
+            state["pnl_usd"] = round(stake * (price - 1), 2) \
+                if result == "WON" else -float(stake)
+    return state
+
+
 def build_hero(slips, contexts, bust_courts=None):
     """Hero block for the newest slip, derived ONLY from that slip's own
     built data (never hardcoded): slip/date/status from the slip entry,
@@ -2820,21 +2925,34 @@ def build_hero(slips, contexts, bust_courts=None):
         for t in cand.get("top3") or []:
             if t.get("kind") == "GRAND PICK" and t.get("pick"):
                 cand_gp = {"game": t.get("game"), "pick": t["pick"],
-                           "price": t.get("price")}
+                           "price": t.get("price"),
+                           "game_id": t.get("game_id")}
                 break
         if cand_gp is None and cand.get("grand_pick"):
             sel = cand["grand_pick"].get("selection")
             cand_gp = {"game": None, "pick": sel,
-                       "price": cand["grand_pick"].get("price")}
+                       "price": cand["grand_pick"].get("price"),
+                       "game_id": None}
         if cand_gp is not None and not cand_gp.get("game") \
                 and cand_gp.get("pick"):
             # the top-3 row's fixture name rides on its game_id, which a
             # tracker can fail to record; the slip's own games list
             # carries the same pick with its fixture — join on the pick,
             # invent nothing.
-            cand_gp["game"] = next(
-                (g.get("game") for g in cand.get("games_list")
+            joined = next(
+                (g for g in cand.get("games_list")
                  or [] if g.get("pick") == cand_gp["pick"]), None)
+            if joined is not None:
+                cand_gp["game"] = joined.get("game")
+                cand_gp["game_id"] = joined.get("game_id")
+        if cand_gp is not None and not cand_gp.get("game_id") \
+                and cand_gp.get("game"):
+            # a grand pick recorded without its game_id (the parsed
+            # grand_pick fallback) still joins to its games_list row
+            # by the fixture name the join above recovered.
+            cand_gp["game_id"] = next(
+                (g.get("game_id") for g in cand.get("games_list")
+                 or [] if g.get("game") == cand_gp["game"]), None)
         if cand_gp and cand_gp.get("pick"):
             slip, gp = cand, cand_gp
             break
@@ -2860,6 +2978,16 @@ def build_hero(slips, contexts, bust_courts=None):
                     "side": side, "price": ks[0].get("price"),
                     "agree": len(ks), "of": len(kings)})
     chosen_set, chosen_shortfall = parse_json_chosen_set(slip["number"])
+    # LOOK-26: every hero-area bet carries its clock-and-verdict
+    # block, joined to its games_list row by game_id — the grand
+    # pick and each chosen bet alike, from the one derivation.
+    gp["game_state"] = _hero_game_state(
+        games_by_id.get(gp.get("game_id")), gp.get("pick"),
+        gp.get("price"), HERO_STAKE_USD)
+    for bet in chosen_set or []:
+        bet["game_state"] = _hero_game_state(
+            games_by_id.get(bet.get("game_id")), bet.get("pick"),
+            bet.get("price"), HERO_STAKE_USD)
     return {"slip": slip["number"], "date": slip.get("date"),
             "status": slip.get("status"), "grand_pick": gp,
             "court_agrees": agrees, "best_king": None,

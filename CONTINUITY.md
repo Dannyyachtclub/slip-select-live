@@ -1,4 +1,30 @@
-Last updated: 2026-12-13 (improvement loop —
+Last updated: 2026-12-13 (site build —
+ITEM 317: LOOK-26 "GRAND PICK CLOCK &
+VERDICT" — THE GRAND PICK NOW SAYS
+WHEN ITS GAME PLAYS AND, ONCE FINAL,
+WHETHER IT WON AND THE MONEY: the
+owner found no win/lose on today's
+Grand Pick because the hero block
+carried no tip time, state or result;
+the game had not been played (tip
+4:00 PM Calgary). The exporter now
+derives a clock-and-verdict block
+from each hero-area bet's own
+games_list row — the one source —
+and the Grand Pick ticket, the hero
+card, the featured promo band and
+the YOUR BETS cards all print it:
+"Plays today 4:00 PM" before tip,
+LIVE with the score in play, WON or
+LOST in green/red with the final
+score and the flat-$5 money once
+final. Bench ALL PASS against slip
+58's graded Grand Pick (Denver WON
++$5.30); no data or settled figure
+moved. Full record: section 8
+item 317.
+
+Prior stamp: 2026-12-13 (improvement loop —
 ITEM 316: THE GRADING-LATENCY GATE'S
 EARLY-LOCK DEADLINE DEFECT IS FIXED AT
 ITS ROOT — THE DEADLINE IS NOW 23:15
@@ -31205,3 +31231,136 @@ below is fake-built):**
      proxy-env durable cure (item 308)
      remains owed server-side via the
      main chat.
+
+317. **LOOK-26 — GRAND PICK CLOCK &
+     VERDICT (owner complaint,
+     2026-12-13 ~2:07 PM Calgary).**
+     The owner looked at today's Grand
+     Pick (slip 60, Detroit Pistons @
+     1.9174, Indiana Pacers v Detroit
+     Pistons), believed the game was
+     that morning and long over, and
+     found no win or lose shown: "How
+     is it correct? Didn't show win or
+     lose." ROOT CAUSE, VERIFIED IN
+     THE FEED: the game had NOT been
+     played — tip_at 2026-12-13T16:00
+     -06:00 (4:00 PM Calgary), live
+     state "scheduled" — so there was
+     no result to show. THE DEFECT:
+     the hero block carried only
+     game/pick/price — no tip time, no
+     state, no result fields — so the
+     Grand Pick display gave the owner
+     no way to tell the game had not
+     started, while the game's own
+     games_list row (S60-24) already
+     carried everything needed.
+     BUILT: (1) EXPORTER — a new
+     derivation (_hero_game_state)
+     extends the hero block from each
+     bet's OWN games_list row, joined
+     by game_id (the grand pick's
+     game_id now rides on the hero
+     from its top-3 row): tip_at,
+     state (scheduled / live / final),
+     home/away names, current or final
+     score, winner, and once final the
+     pick's result and money on the
+     flat $5 hero stake (+$5 x price
+     - $5 on a win, -$5 on a loss).
+     The same block rides on the grand
+     pick and on each of the three
+     chosen bets. Single source of
+     truth, nothing hardcoded, no
+     second derivation: where the row
+     carries the graded winner text
+     the result follows it via the
+     exporter's own pick_won; the live
+     overlay settles the display
+     verdict only where no grade
+     exists yet, exactly as
+     display_final_score already does;
+     a game the row cannot place
+     carries state None and no
+     invented fields (slip 60's
+     S60-01, Kocaelispor, has no
+     overlay at all and reads None —
+     named, not papered over).
+     (2) SITE — one shared line
+     builder (gpStateLineHTML) prints
+     the block in plain words in every
+     Grand Pick home: the Grand Pick
+     ticket, the Picks-to-follow hero
+     card, the featured promo band
+     where the Grand Pick is crowned,
+     and the YOUR BETS chosen cards.
+     Before tip: "Plays today 4:00 PM"
+     (Calgary, 12-hour clock;
+     "tomorrow" or the date when not
+     today). Live: "LIVE" with the
+     current score. Final: "WON" or
+     "LOST" in the site's green/red
+     with the final score and the
+     money. Nothing else moved — no
+     layout change beyond the state
+     line, no other number touched;
+     the LOOK-21 scorecard block
+     (slip 58's graded Grand Pick) is
+     untouched and unmerged.
+     BENCH BEFORE SHIPPING
+     (hidden_files/look26_bench.py,
+     ALL PASS): the derivation fed
+     slip 58's graded Grand Pick facts
+     (Denver Pioneers @ 2.06, ledger
+     winner dog = Denver, in the
+     exporter's own winner-text form)
+     returns state final, result WON,
+     money +$5.30 — cross-checked
+     against the same export's
+     scorecard block (WON, 26.5m at
+     the 25m ledger stake; 26.5 / 5 =
+     5.30); the other side settles
+     LOST -$5.00; a live row reads
+     "live" with its score and no
+     result or money; the fresh
+     export's live hero reads slip 60,
+     Grand Pick scheduled, tip
+     2026-12-13T16:00:00-06:00, no
+     result — and the already-final
+     chosen bet S60-02 (Lazio, home,
+     final 2-1 off its own row)
+     settles WON +$11.50 end to end.
+     PROBE (look26_probe.js, ALL
+     PASS): "Plays today 4:00 PM"
+     renders in the promo band, the
+     YOUR BETS card, the Grand Pick
+     ticket and the hero card;
+     Lazio's card reads "WON · final
+     2-1 · +$11.50" carrying the green
+     class; the scorecard still shows
+     slip 58's 3-0 on Home.
+     VERIFICATION: LOOK-20 render
+     check ALL PASS (17 panes +
+     strategy pages, 360/390px, no
+     sideways scroll); harnesses at
+     baseline — LOOK-14 24/2 (the
+     pre-existing B6/B12 pair), parlay
+     18/18, follow-list 29/29 (its
+     /tmp fixtures rebuilt faithfully
+     via the item-261 bench after the
+     night's VM replacements wiped
+     them, the same rebuild item 313
+     recorded); tap audit 190 alive /
+     5 flagged, the same proven
+     false-alarm families as items
+     312-315 (ticker pause tap x2
+     scopes, two already-selected
+     chips, the scorecard's own-pane
+     button) — nothing newly dead,
+     nothing dead on the Grand Pick.
+     Bridge gate expectations
+     unchanged: the hero fields are
+     additive only. The hourly bridge
+     republishes status.json with the
+     new fields on its next pass.
