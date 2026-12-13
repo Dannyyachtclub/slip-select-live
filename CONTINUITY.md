@@ -1,4 +1,23 @@
-Last updated: 2026-12-13 (owner feedback —
+Last updated: 2026-12-13 (owner order —
+ITEMS 273-276: THE OBSIDIAN ADOPTION
+PACKAGE — FOUR OF THE OBSIDIAN DESK'S
+STRATEGY-BUILDING PRACTICES ADOPTED:
+A REHEARSAL GATE BEFORE ANY NEW
+TESTER SCORES A FRESH GAME (§5 RULE
+26), A DISCOVERY TAX ON PORTFOLIO
+CLAIMS, A WHO-PAYS LEDGER (15 OF 108
+CAN NAME THEIR PAYER), AND ERA
+STAMPS ON VERDICTS): plain summary:
+new ideas now earn their seat on old
+games before they may spend new
+ones, team claims are taxed for how
+many tries produced them, every
+strategy must say who pays it, and
+every verdict says whether it holds
+on both halves of its record. Full
+record: section 8 items 273-276.
+
+Prior stamp: 2026-12-13 (owner feedback —
 ITEM 272: LOOK-19.1 "OBSIDIAN SPORTS,
 BOLDER" — THE OWNER'S SAME-NIGHT
 REFINEMENT OF THE NEW FACE: WIN/LOSS
@@ -6837,6 +6856,47 @@ entry, never a quiet edit.
     as the ordering it imposes when a seat is
     needed, and as the plain label the owner
     reads. Nobody is purged for carrying it.
+26. **The rehearsal gate (owner programme —
+    the Obsidian adoption package, 2026-12-13,
+    item 273).** A new registration no longer
+    scores fresh games on arrival. Before a
+    seat, its frozen spec is REHEARSED on the
+    frozen graded record (the ledger plus the
+    sealed vault games, never double-counted)
+    by data_core/proving/rehearsal_gate.py,
+    and it is born ACTIVE only if the
+    rehearsal passes ALL three legs:
+    (a) it beats a coin-flip control replayed
+    on the same games it fired on (400 seeded
+    simulations, the median read against it);
+    (b) its rehearsal profit at flat 25m
+    clears +1.00% (one dollar per $100 bet);
+    (c) its total beats the 95th percentile
+    of 2,000 block shuffles of its own
+    per-game returns under the null (whole
+    slips sign-flipped together). A spec that
+    fails any leg, fires fewer than 30 priced
+    bets on the whole tape, or plays a kind
+    the per-game machinery cannot replay is
+    born STUDY-ONLY: it appears on the board
+    marked as a study, scores NO fresh games,
+    consumes no seat, and may re-rehearse
+    only when the tape has grown by at least
+    100 games since its last rehearsal (the
+    re-rehearsal is growth-checked in code).
+    The per-game replay is kept only when it
+    reproduces the production scorer's record
+    on the tape exactly — the board-receipts
+    discipline. GRANDFATHERING IS ABSOLUTE:
+    every candidate registered before this
+    rule keeps its seat and its record,
+    untouched. HONEST LABELLING, PART OF THE
+    RULE: the tape is 964 unique graded games
+    — far thinner than a real desk's — so the
+    gate is a SCREEN, not proof; passing earns
+    the right to accrue fresh games and
+    proves nothing, and that sentence rides
+    in every verdict the gate writes.
 
 ## 6. Integrity gates
 
@@ -28112,3 +28172,209 @@ below is fake-built):**
      track, a wallet-race fill) sit
      inside overflow-clipped rails, in
      both builds alike.
+273. **THE OBSIDIAN ADOPTION PACKAGE, PART 1 —
+     THE REHEARSAL GATE (§5 RULE 26) (owner
+     order, 2026-12-13: "Learn from obsidian
+     desk how they build strats. See if that
+     can apply to us too" — package approved
+     in the SLIP SELECT chat; items 273-276
+     are the four builds).** Obsidian's books
+     must survive a rehearsal gate on old tape
+     before they earn a live seat; ours scored
+     fresh games from the day they registered,
+     and fresh games are this programme's
+     scarcest resource (~27 a slip, 108
+     testers drawing on them). NOW LAW (§5
+     rule 26, text in §5): a new registration
+     is rehearsed on the frozen graded record
+     (ledger 872 rows + sealed vault 461
+     rows, never double-counted = 964 unique
+     graded games) by
+     data_core/proving/rehearsal_gate.py, and
+     is born ACTIVE only on passing all three
+     legs — (a) beats a coin-flip control
+     replayed on its own fired games (400
+     seeded simulations, median read), (b)
+     rehearsal ROI at flat 25m >= +1.00%,
+     (c) its total above the 95th percentile
+     of 2,000 block shuffles of its own
+     per-game returns (blocks = slips,
+     sign-flipped together). Anything else —
+     a failed leg, under 30 priced fires on
+     the tape, or a kind the per-game
+     machinery cannot replay (the staking
+     overlay, the top-3 portfolio, season
+     futures) — is born STUDY-ONLY: status
+     "study_only", on the board marked as a
+     study with its full verdict in a
+     `rehearsal` block, scoring NO fresh
+     games (the harness and self_check both
+     hold its record at the frozen zero; no
+     receipts are ever derived for it), and
+     eligible to re-rehearse only when the
+     tape has grown by 100+ games
+     (rehearsal_gate.py --re-rehearse,
+     growth-checked in code). The per-game
+     replay (board_extras.per_game_picks) is
+     trusted only when it reproduces the
+     merged production scorer's record on
+     the tape EXACTLY — the board-receipts
+     discipline. Wired as step 4b of
+     register_candidate.py, after the rule-23
+     mechanism step: a registration can no
+     more skip the rehearsal than the
+     mechanism statement. GRANDFATHERING IS
+     ABSOLUTE: the 108 registered candidates
+     keep seats and records untouched (the
+     bench asserts them byte-identical and
+     the live registry's hash unchanged).
+     HONEST LABELLING, IN THE RULE ITSELF:
+     964 games is a thin tape — the gate is
+     a SCREEN, not proof; passing earns the
+     right to accrue fresh games and proves
+     nothing, and that sentence rides in
+     every verdict (screen_note).
+     MACHINERY BENCH (goal hidden_files/
+     item273_rehearsal_gate_bench_2026-12-13
+     .py, run TWICE, output identical, ALL
+     PASS): a known-empty spec (always back
+     the favourite: 856 priced, -8.01%) is
+     STUDY-ONLY, failing the floor and
+     shuffle legs; a deliberately strong
+     historical spec (LIVE-LAG's frozen
+     spec, chosen because it is strong on
+     the tape: 61 priced, +60.05%, shuffle
+     percentile 99.2) PASSES all three legs;
+     a thin spec (SELECT-GAP20's: 12 priced)
+     is STUDY-ONLY as too thin; scratch-
+     registry registrations land study_only
+     and active respectively with the 108
+     originals byte-identical; a full
+     harness run over the scratch registry
+     boards the study-only fixture at zero
+     with no receipts and every real
+     candidate's record matching the live
+     board exactly. Two honest machinery
+     notes the bench surfaced: FORWARD-1's
+     own frozen spec would NOT pass on
+     today's tape (853 priced, -3.84% —
+     it fails the floor and the shuffle;
+     grandfathered, so its seat is not in
+     question, but the read is on record),
+     and the engine kind's per-game rebuild
+     does not reproduce its scorer exactly,
+     so a future engine-kind registration
+     would land study-only until that
+     replay path is exact. Self-check after
+     the build: all items ok. PROVING.md
+     carries the gate's charter section.
+274. **THE OBSIDIAN ADOPTION PACKAGE, PART 2 —
+     THE DISCOVERY TAX ON FAMILY / PORTFOLIO
+     CLAIMS (owner order, 2026-12-13).**
+     Obsidian widens the bar for a family
+     claim by how many siblings were tried;
+     our luck bar (item 230) taxed single
+     strategies only. lane3_studies.py now
+     computes a discovery tax for every
+     standing portfolio/study claim — the
+     item-230 formula (the luckiest of K
+     no-skill lines, Blom expected-max, the
+     claim's own recorded prices) with K =
+     the siblings the claim was picked from
+     — and publishes each claim WITH its
+     taxed bar and a plain label; nothing
+     is deleted, and the tax recomputes at
+     every grading. FIRST READS, on the
+     current 264 board: THE TOP-FIVE TEAM
+     +26.24% on 309 bets (+$405.33) against
+     a bar of +19.20% (47 siblings — every
+     candidate it could have picked its
+     five from): CLEARS its bar. THE
+     OTHER-WAY-ROUND FIVE +4.02% on 530
+     bets (+$106.61) against +7.14% (9
+     siblings): DOES NOT clear — labelled
+     "Not yet better than luck's best try"
+     on its face. THE TOP-3 PORTFOLIO
+     +18.82% on 127 bets (+$119.50) against
+     +14.43% (4 siblings — every registered
+     portfolio candidate plus the two
+     standing portfolio study lines):
+     CLEARS its bar. (The item-257 figures
+     — top-five +$339.62, anti-champion
+     +$488.68 — were the 246 board; both
+     lines re-pick their members from the
+     current board at every grading, so the
+     claims and their taxes move together.)
+     The three labels ride the site's two
+     study panels (Home and Leaders), in
+     plain words, beside the claims they
+     tax.
+275. **THE OBSIDIAN ADOPTION PACKAGE, PART 3 —
+     THE WHO-PAYS LEDGER (owner order,
+     2026-12-13).** Obsidian keeps a standing
+     ledger naming who pays each book; 130
+     of its 162 could not name a payer and
+     were flagged. Ours is
+     data_core/proving/who_pays.py ->
+     proving/who_pays.json, refreshed by
+     lane3_studies.py at every grading and
+     shipped by the exporter as
+     status.who_pays, rendered on Home as
+     the "Who pays each strategy" panel
+     (self-contained whoPaysHTML, hooked
+     beside the fingerprint panel so the
+     LOOK-19 face carries it). Derivation
+     is conservative and cited, never
+     invented: (1) the ten rule-23
+     registrations name their payer from
+     their own mechanism statements ("The
+     other side of this bet is ..."), and
+     (2) five pre-rule-23 candidates name
+     theirs from frozen specs that state
+     the counterparty plainly (FADE-REGIME
+     and BET AGAINST VANGUARD fade a named
+     king's picks; FADE-GRAND fades the
+     desk's Grand Pick; the two
+     ANTI-PORTFOLIOs and UNANIM-FADE bet
+     against the kings). FIRST READ: 15 of
+     108 can name their payer; 93 read
+     "Payer not named" and are flagged —
+     the flag list is written into the
+     ledger as rent_input_payer_unnamed, a
+     NAMED INPUT to the rent list (§5 rule
+     25): when a seat is needed, a strategy
+     that cannot say who pays it is looked
+     at first. The ledger changes no
+     record, status or verdict.
+276. **THE OBSIDIAN ADOPTION PACKAGE, PART 4 —
+     ERA STAMPS ON VERDICTS (owner order,
+     2026-12-13).** Obsidian stamps every
+     gate verdict with whether it holds on
+     both halves of its tape. lane3_studies
+     .py now computes an era stamp for
+     every candidate with 20+ priced
+     receipts (under 20: "too thin to
+     stamp"), carried in per_candidate
+     beside the split-half line and shown
+     on each strategy's page under its
+     split-half read; the prosecution —
+     the standing verdict carrier, re-run
+     at every grading — carries the
+     leader's stamp in its own block.
+     FIRST LIVE EXAMPLES, computed from
+     the current record and labelled as
+     examples (past verdicts are NOT
+     re-stamped): BET AGAINST VANGUARD
+     pooled (the leader): BOTH HALVES —
+     first half +26.20%, second half
+     +2.14% on 132 bets each. Its
+     basketball challenger line (item
+     264): BOTH HALVES — first half
+     +22.66% (52 bets), second half
+     +9.20% (53 bets). From this item
+     forward, every kill, challenger read
+     and graduation read produced by the
+     grading path carries its stamp the
+     same way. The stamp describes a
+     record; it changes no verdict by
+     itself.

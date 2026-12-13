@@ -4276,6 +4276,25 @@ def parse_lane3_studies():
     return doc if isinstance(doc, dict) else None
 
 
+def parse_who_pays():
+    """THE WHO-PAYS LEDGER (2026-12-13, item 275): every strategy
+    on the board with one plain line naming who is on the other
+    side of its bets, derived by data_core/proving/who_pays.py
+    from the strategy's own paperwork only — its rule-23
+    mechanism statement or its frozen spec. Where neither names
+    a payer the line reads "Payer not named" and the strategy is
+    flagged into the rent list's inputs. Display only; a missing
+    file ships nothing, never a guess."""
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "who_pays.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
 def parse_feed_health():
     """FEED HEALTH (existence-list L29, 2026-12-11): a heartbeat
     stamp for every capture feed, read from the feed's own capture
@@ -4717,6 +4736,9 @@ def main():
     lane3 = parse_lane3_studies()
     if lane3 is not None:
         status["lane3_studies"] = lane3
+    who_pays = parse_who_pays()
+    if who_pays is not None:
+        status["who_pays"] = who_pays
     status["feed_health"] = parse_feed_health()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
