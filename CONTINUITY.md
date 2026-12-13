@@ -30652,3 +30652,135 @@ below is fake-built):**
      the supervisor proxy-env durable
      cure (item 308) remains owed
      server-side via the main chat.
+312. **LOOK-24 "MAKE THE BANNER
+     CHARACTERS MOVE" — A LIVING CAST
+     INSIDE EVERY PANE BANNER (owner
+     feedback, 2026-12-13, on the
+     LOOK-20.3/21/22 site: "still the
+     images within the banners aren't
+     moving and having their the
+     characters within the banners
+     move").** The honest mechanics,
+     stated on the build's face: a
+     flat photograph cannot be made
+     to move from inside — LOOK-20.1
+     only drifted the camera over it
+     (and the old designed SVG scene
+     layer has stood display:none in
+     the current shell). So the art
+     was RE-CREATED as animation.
+     ROUTE 1 (16 of 17 banners): each
+     pane banner now carries a
+     character layer of its own — a
+     designed SVG figure (silhouette /
+     duotone, neon-on-violet, the
+     site's language) standing in
+     front of the photo, which keeps
+     only its slow backdrop drift.
+     The cast, each doing its pane's
+     job: Home's host waves beside a
+     rising chart; the slate's soccer
+     player kicks and the ball rolls
+     away; the Leaders champion lifts
+     the cup under twinkling stars;
+     the Kings' crown rocks on the
+     king's head, his sceptre-orb
+     glowing over a swaying cape;
+     Compare's two figures bob either
+     side of a tipping balance;
+     Strategy's chess knight hops
+     beside a pulsing target;
+     Proving's runner strides at a
+     hurdle, legs and arms pumping;
+     Sports' juggler keeps three
+     balls in orbit; the Vault's door
+     wheel turns while its guard's
+     lantern swings; the Graveyard
+     ghost haunts up and down, tail
+     swaying, beside a cracked stone;
+     Corrections' pencil writes its
+     line in real time; Slips' figure
+     holds a fluttering ticket; Bets'
+     figure flips a coin over a
+     growing stack; Activity's bell
+     rings with sounding arcs;
+     History's clock hands run
+     (minute hand sixty times the
+     hour hand) over a swinging
+     pendulum. ROUTE 2 (1 of 17):
+     the Today banner's cast member
+     is a real generated clip — a
+     dribbling silhouette on the
+     right of a dark violet arena,
+     the left kept empty for the
+     copy; 880x496 VP9, 6 seconds,
+     257,110 bytes (under the 300 KB
+     cap, the hero.webm precedent),
+     poster-backed (35,289 bytes),
+     its loop point chosen by
+     frame-difference analysis. A
+     small watcher of its own rests
+     the clip off-screen. Motion law
+     unchanged: transform/opacity
+     only, the .am-off watcher pauses
+     the whole cast off-screen, and
+     reduced motion stills every
+     figure and hides the clip (the
+     still photo backdrop returns in
+     its place). The stage is
+     pointer-blind — no banner tap
+     target changed. No data, number
+     or layout changed anywhere.
+     WEIGHT: index.html +32,367
+     bytes across this landing (both
+     builds), of which the cast layer
+     is about 22 KB; new assets
+     292,399 bytes (the clip and its
+     poster), carried by the Today
+     banner only. VERIFICATION: the
+     cast probe (hidden_files/
+     look24_cast_probe.js) passes
+     every line — all 17 banners
+     carry a living cast member with
+     every animation running, motion
+     proven by transforms sampled
+     twice, off-screen rest and
+     reduced-motion stillness proven;
+     the LOOK-20 render check passes
+     all 17 panes plus strategy pages
+     at 360/390px with no sideways
+     scroll; harnesses at baseline
+     (LOOK-14 24/2 pre-existing,
+     parlay 18/18, follow-list 29/29
+     — its C-feed fixture had been
+     overwritten with today's export
+     by the parallel build's prep and
+     was restored from this repo's
+     own Dec-11 status.json, commit
+     0cc2d57); the tap audit
+     click-tested 195 patterns over
+     2,331 elements: 190 alive, the
+     5 flags the same proven
+     false-alarm families as item
+     307's audit (the ticker's own
+     pause tap, two already-selected
+     filter chips, and the scorecard
+     button audited from its own
+     pane) — no dead target on the
+     cast or on LOOK-23's new doors.
+     PUBLISH: the code rode along in
+     slip-live 417bc15 (LOOK-23's
+     commit, whose message names the
+     ride-along plainly — the two
+     builds share index.html and
+     cannot be split at commit time);
+     this item is its filing, written
+     by its builder as that commit
+     promised. The build is LOOK-24,
+     not LOOK-23: the parallel build
+     took LOOK-23 for the strategy
+     doors while this one was in
+     flight, so the cast's classes
+     and filing were renumbered
+     before the push and no marker
+     collides.
