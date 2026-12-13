@@ -1,4 +1,26 @@
-Last updated: 2026-12-13 (daily overseer —
+Last updated: 2026-12-13 (improvement loop —
+ITEM 316: THE GRADING-LATENCY GATE'S
+EARLY-LOCK DEADLINE DEFECT IS FIXED AT
+ITS ROOT — THE DEADLINE IS NOW 23:15
+LOCAL ON THE SLIP'S SLATE DATE (THE
+LOCAL DATE OF ITS LAST KICKOFF, READ
+FROM ITS OWN LOCK FILES), WITH THE
+SLATE DATE ABLE ONLY TO EXTEND, NEVER
+SHORTEN, A DEADLINE AND A LOCK-DATE
+FALLBACK WHEN NO KICKOFF CAN BE READ;
+SELF-TEST 16/16 -> 20/20 TWICE, LIVE
+CENSUS PASS CHECKED 50 WITH SLIP 60
+GRADING_PENDING_60 TO TONIGHT 23:15,
+AND LOCK + TOTALS RE-CONFIRMED PASS —
+ALL THREE GATES CLEAN): plain summary:
+the one failing gate name was the
+gate's own deadline arithmetic on an
+early-locked slip, and it now reckons
+from the day the games play — slip 60
+is due tonight, not last night.
+Full record: section 8 item 316.
+
+Prior stamp: 2026-12-13 (daily overseer —
 ITEM 311: GATES RE-AUDITED LIVE ON
 SLIP 60 — LOCK PASS ON ALL THREE
 SPORTS WITH NO HARD FAILURES, TOTALS
@@ -31118,3 +31140,68 @@ below is fake-built):**
      on any banner. THE SET IS
      COMPLETE: all 17 pane banners
      now carry a real moving clip.
+316. IMPROVEMENT LOOP — THE
+     GRADING-LATENCY GATE'S EARLY-LOCK
+     DEADLINE DEFECT FIXED AT ITS ROOT
+     (2026-12-13, ~12:31 CST Regina run;
+     item 311's owed fix). THE DEFECT:
+     the gate reckoned a slip's grading
+     deadline as 23:15 local on its
+     LOCK DATE, so the early-lock lane
+     (item 267) — which locks the evening
+     before the slate — made slip 60
+     "overdue" at 2026-12-12 23:15 -06:00,
+     hours before its first tip (10:30Z
+     Dec 13), and the live census failed
+     on GRADING_OVERDUE_60 alone. THE
+     FIX (data_core/grading_latency_gate.py):
+     the deadline is now 23:15 local on
+     the slip's SLATE date — the local
+     date of its LAST kickoff, read from
+     its own lock files' kickoff_utc
+     fields (slip 60: last kickoff
+     2026-12-14T01:00Z = Dec 13 19:00
+     local, deadline 2026-12-13 23:15
+     -06:00). Two guards keep the gate
+     honest: the slate date can only
+     EXTEND a deadline, never shorten it
+     (max of lock date and slate date),
+     and when no kickoff can be read the
+     deadline falls back to the lock
+     date — missing slate data never
+     silently extends anything. Every
+     receipt row now carries its
+     deadline_basis (slate_last_kickoff
+     or lock_date). PROOF: self-test
+     16/16 -> 20/20 PASS, run twice
+     (four new cases: early-lock pending
+     on slate day, early-lock overdue
+     after the slate deadline, slate
+     date never shortens, no-slate-data
+     lock date governs — all original
+     cases unchanged and passing); LIVE
+     CENSUS NOW PASS — checked 50,
+     failures [], slip 60 reads
+     GRADING_PENDING_60 with deadline
+     2026-12-13T23:15:00-06:00, overdue
+     False. The other two gates
+     re-confirmed live on slip 60 in
+     the same run: lock PASS on all
+     three sport files (hard failures
+     []), totals PASS 20/20 COMPLETE.
+     ALL THREE GATES NOW PASS CLEAN —
+     the census failure item 311 filed
+     is closed, not waived: if slip 60
+     is still ungraded after tonight's
+     23:15 deadline the same name fires
+     as a real overdue. No ledger,
+     board, registry or settled figure
+     moved; fresh stays 264, and slip
+     60's grading tonight takes it to
+     293. QUEUE HEAD UNCHANGED: slip 60
+     grading after the last final
+     (~03:00Z Dec 14); slip 61 early-lock
+     this evening; the supervisor
+     proxy-env durable cure (item 308)
+     remains owed server-side via the
+     main chat.
