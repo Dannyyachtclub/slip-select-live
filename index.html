@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="slip-makeover" content="look11-2026-12-06">
-<title>Slip Select — Compact Live Desk</title>
+<meta name="slip-makeover" content="look19-2026-12-13">
+<title>Obsidian Sports — Live Betting Desk</title>
 <!-- MAKEOVER-2026-12-02 "VOLT": total visual redesign + plain-language pass.
      Same data contract (status.json, no-store, 60s in-place refresh),
      same numbers, new face: bottom app nav, volt-on-charcoal identity,
@@ -151,7 +151,21 @@
      these to follow this strategy"), and attributed picks
      elsewhere — the follow-along rows and the Today pane's
      king picks — carry the strategy's name beside the pick,
-     tappable into this same view. Build stamp: LOOK-13.1. -->
+     tappable into this same view. Build stamp: LOOK-13.1.
+     LOOK-19 "OBSIDIAN SPORTS" (2026-12-13): the owner ordered
+     the betting site to look like Obsidian Desk and to carry
+     its name — the site is now "Obsidian Sports". The whole
+     face takes the trading terminal's language: deep
+     violet-black ground, violet-tinted panel gradients on
+     hairline violet rules, bone-white text, neon green for
+     winning money, neon red against, gold for crowns and
+     chosen bets, violet as the brand accent, and every big
+     number in a heavy monospace. The desk-figures ticker and
+     the today's-games ticker (off since LOOK-15) glide again,
+     restyled, fed by the same real figures as always. Every
+     class, hook, panel and number from LOOK-11..18 is
+     preserved — this is a restyle and a rename, never a data
+     change. Build stamp: LOOK-19. -->
 <style>
 /* ================= LOOK-15 "PROFESSIONAL" (2026-12-07) =================
    Owner-directed full visual revamp: clean professional fintech.
@@ -595,18 +609,211 @@ th{background:var(--inset);color:var(--mut)}
 .ld-pv,.lb-bal .v{white-space:nowrap;font-size:.96rem}
 .ld-ps,.lb-bal .s{overflow-wrap:anywhere}
 footer{color:var(--mut)}
+/* ================= LOOK-19 "OBSIDIAN SPORTS" (2026-12-13) =================
+   Owner order: "Make our betting site look like obsidian desk
+   too! Lets call it obsidian sports." The face takes the Obsidian
+   Desk terminal language wholesale: a deep violet-black ground
+   (#05020A), panels as violet-tinted gradients over hairline
+   violet rules, bone-white text, neon green (#2DFF9F) for the
+   money that's winning, neon red (#FF4D6D) against, gold
+   (#FFB020) for crowns and chosen bets, violet (#9D6BFF) as the
+   brand accent — and the big numbers in a heavy monospace, the
+   way the trading terminal prints them (the LOOK-18 serif slots
+   now resolve to the mono stack). The two figure tickers the
+   Ledger look had switched off glide again, restyled: the desk
+   figures under the masthead and today's games on Home, both fed
+   by the same real figures as always. Every class and hook from
+   LOOK-11..18 is preserved; this layer re-draws them. Same data,
+   same numbers, new face. */
+:root{
+  --bg:#05020A; --bg2:#0B0616; --card:#0E0820; --card2:#150C2E; --inset:#0A0518;
+  --line:rgba(167,139,250,.22); --line-soft:rgba(167,139,250,.14); --line-faint:rgba(167,139,250,.08);
+  --ink:#F4F0FF; --mut:#C3B8EA; --dim:#8F83B8;
+  --gold:#FFB020; --gold-hi:#FFC95E; --gold-deep:#FFB020; --gold-ink:#1A1002;
+  --pos:#2DFF9F; --neg:#FF4D6D; --amb:#FFB020; --blu:#7DB4FF; --vio:#9D6BFF;
+  --volt:#2DFF9F; --volt-deep:#0FCE7C; --volt-ink:#08130C;
+  --serif:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(95% 34% at 85% 0%,rgba(109,40,217,.20),rgba(5,2,10,0) 60%),var(--bg);color:var(--ink)}
+::selection{background:rgba(157,107,255,.38)}
+a{color:var(--vio)}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+/* Masthead: the terminal's nameplate — dark glass, violet rule,
+   the bolt in a glowing violet tile, the wordmark in mono. */
+.topbar{background:rgba(5,2,10,.88);border-bottom:1px solid var(--line)}
+.l11-brandmark{border:1px solid var(--line);background:rgba(20,12,42,.9);color:var(--vio);border-radius:12px;box-shadow:0 0 18px rgba(109,40,217,.55)}
+.brand-name{font-family:var(--mono);font-weight:800;letter-spacing:.08em;font-size:.94rem}
+/* The longer OBSIDIAN SPORTS wordmark crowds the masthead on a
+   phone: the build stamp leaves the top bar (it still stands in
+   the footer and on the More pane's build tag). */
+@media(max-width:480px){.topbar .buildstamp{display:none}}
+.brand-name em{color:var(--vio)}
+.buildstamp{background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.dot{background:var(--pos);box-shadow:0 0 8px var(--pos)}
+.hdr-wallet{font-family:var(--mono)}
+.hdr-fresh{color:var(--pos)}
+/* System strip: a dark terminal line under the masthead */
+#cockpit{background:rgba(5,2,10,.92);border-block:1px solid var(--line-faint)}
+.ck-stamp{color:var(--vio)}
+.ck-dot{box-shadow:0 0 7px var(--pos)} .ck-dot.bad{box-shadow:0 0 7px var(--neg)}
+.livedot,.livedot2{box-shadow:0 0 6px var(--pos)}
+/* The tickers glide again — desk figures under the masthead,
+   today's games on Home — mono items on a near-black rail. */
+.l11-pulse{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+.l11-pulse-label{flex:0 0 auto;font-family:var(--mono);font-size:.64rem;font-weight:800;letter-spacing:.12em;color:var(--volt-ink);background:var(--pos);border-radius:999px;padding:2px 9px}
+.ticker{display:block;flex:1 1 auto;min-width:0;overflow:hidden;border:1px solid var(--line-soft);border-radius:10px;background:rgba(9,5,20,.85);cursor:grab}
+.ticker-track{display:flex;width:max-content;align-items:center;will-change:transform}
+.tick-item{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;font-family:var(--mono);font-size:.72rem;white-space:nowrap;color:var(--mut)}
+.tick-item .num{color:var(--ink);font-weight:700}
+.tick-dot{color:var(--vio);font-size:.72rem}
+.gticker{display:block;overflow:hidden;border:1px solid var(--line-soft);border-radius:10px;background:rgba(9,5,20,.85);margin:0 0 10px;cursor:pointer}
+.gticker-track{display:flex;width:max-content;align-items:center;animation-name:os19gt;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.gticker.paused .gticker-track{animation-play-state:paused}
+@keyframes os19gt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gt-item{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;font-size:.76rem;white-space:nowrap;color:var(--mut)}
+.gt-lg{color:var(--dim)} .gt-gm{color:var(--ink);font-weight:700} .gt-tm{color:var(--vio);font-family:var(--mono);font-size:.72rem}
+.gt-dot{color:var(--vio)}
+/* Pane banners and section heads: gradient panels, violet
+   kickers, headings back in the heavy sans the terminal uses. */
+.l11-banner{background:linear-gradient(165deg,rgba(38,20,80,.55),var(--card2) 48%,var(--card));border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px}
+.l11-banner.gold{border-color:rgba(255,176,32,.45)}
+.l11-kicker{color:var(--vio)}
+.l11-banner.gold .l11-kicker{color:var(--gold)}
+.l11-banner h2{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
+h2.sec{color:var(--dim);border-bottom:1px solid var(--line);letter-spacing:.16em;padding-bottom:6px}
+h3{font-family:var(--sans);font-weight:800}
+/* Cards: the terminal's panel gradient on hairline violet rules */
+.card,.gcard,.hcard,.s17-block,.lx-feed,.lx-gauge,.strat-head,.stat,.race-row,.secbtn,.since{background:linear-gradient(165deg,rgba(38,20,80,.38),var(--card2) 55%,var(--card));border:1px solid var(--line-soft);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+.row{border-bottom:1px solid var(--line-faint)}
+.badge,.pbadge{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.10);color:var(--gold-hi)}
+.tag{background:rgba(167,139,250,.08);color:var(--mut);border-color:var(--line)}
+.pbadge.ok{background:rgba(45,255,159,.09);color:var(--pos);border-color:rgba(45,255,159,.35)}
+.pbadge.warn{background:rgba(255,176,32,.09);color:var(--amb);border-color:rgba(255,176,32,.35)}
+.pbadge.bad{background:rgba(255,77,109,.09);color:var(--neg);border-color:rgba(255,77,109,.35)}
+.btn{background:linear-gradient(90deg,#6D28D9,#9D6BFF);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(109,40,217,.45);border-radius:999px}
+.btn-ghost{background:rgba(20,12,42,.85);color:var(--mut);border:1px solid var(--line);box-shadow:none}
+.brake{background:rgba(255,77,109,.10);color:#FF9DB0;border-color:rgba(255,77,109,.4)}
+.practice-tag{background:rgba(157,107,255,.12);color:var(--vio);border-color:rgba(157,107,255,.5)}
+details.blk,details.gamesdet,details.codebox{background:var(--inset);border-color:var(--line-faint);border-radius:12px}
+table{background:var(--card);border-color:var(--line-soft);border-radius:12px}
+th{background:var(--inset);color:var(--dim)}
+.err{background:rgba(255,77,109,.08);border-color:rgba(255,77,109,.45);color:#FFB3C0}
+.proof-note{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.07)}
+/* The hero wallet: the terminal's hero card — a violet bloom in
+   the top corner and the balance in display-size mono. */
+.hero-wallet{background:radial-gradient(90% 60% at 85% 0%,rgba(157,107,255,.22),rgba(21,12,46,0) 60%),linear-gradient(165deg,rgba(38,20,80,.55),var(--card2) 48%,var(--card));border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.40)}
+.hero-num{letter-spacing:-.02em;text-shadow:0 0 22px rgba(157,107,255,.25)}
+.hero-wallet .hw-l{color:var(--dim)}
+.hw-emblem,.l11-mark{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--vio)}
+.hero-wallet .hw-e2{border-top:1px solid var(--line-faint)}
+/* Tickets: dark panels; the grand and chosen carry the gold. */
+.bbt-ticket,.ticket,.spot-card{background:linear-gradient(165deg,rgba(38,20,80,.38),var(--card2) 55%,var(--card));border:1px solid var(--line-soft);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+.bbt-ticket.grand,.ticket:not(.plain){border-color:rgba(255,176,32,.55);background:linear-gradient(165deg,rgba(255,176,32,.13),rgba(21,12,46,.20) 55%),var(--card2)}
+.bbt-kind,.tk-k,.spot-flag{background:rgba(255,176,32,.12);color:var(--gold-hi);border-color:rgba(255,176,32,.40)}
+.bbt-ticket.grand .bbt-kind,.spot-flag{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.bbt-pick .num,.tk-pick .num{color:var(--gold-hi)}
+.bbt-stub,.tk-perf{border-top:2px dashed var(--line)}
+.bod-top{color:var(--gold-hi)}
+.pchip{background:rgba(8,4,18,.75);border-color:var(--line-faint)}
+.conf i{background:var(--line)} .conf i.on{background:var(--pos)}
+.standbadge{border-color:var(--line)}
+.standbadge.win{background:rgba(45,255,159,.12);color:var(--pos);border-color:rgba(45,255,159,.45)}
+.standbadge.lose{background:rgba(255,77,109,.11);color:#FF9DB0;border-color:rgba(255,77,109,.45)}
+.standbadge.level{background:rgba(255,176,32,.11);color:var(--amb);border-color:rgba(255,176,32,.45)}
+.standbadge.fin{background:rgba(125,180,255,.12);color:var(--blu);border-color:rgba(125,180,255,.45)}
+.standbadge.live{background:rgba(45,255,159,.12);color:var(--pos);border-color:rgba(45,255,159,.45)}
+.standbadge.open{color:var(--gold-hi);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.07)}
+.spot-card{border-color:rgba(255,176,32,.5)}
+.spot-backer{border-top:1px solid var(--line-faint)}
+.l11-grand{border:1px solid rgba(255,176,32,.55);border-radius:16px;background:linear-gradient(150deg,rgba(255,176,32,.12),rgba(21,12,46,.15) 60%),var(--card2)}
+/* Your bets, the follow list, the quiet strip: the chosen-bet
+   green leads the first two; the gold frames the watch lists. */
+.yb-card{background:linear-gradient(150deg,rgba(45,255,159,.10),rgba(21,12,46,.15) 60%),var(--card2);border:1px solid rgba(45,255,159,.5);border-radius:16px}
+.yb-num{background:var(--volt);color:var(--volt-ink)}
+.yb-price{background:var(--volt);color:var(--volt-ink);border-radius:8px}
+.follow-list,.quiet-strip{border:1px solid rgba(255,176,32,.5);border-radius:16px;background:linear-gradient(150deg,rgba(255,176,32,.08),rgba(21,12,46,.12) 60%),var(--card2)}
+.fl-sec,.fl-bet{color:var(--gold-hi)}
+.fl-tag{color:var(--gold-hi);background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.5)}
+.quiet-name,.quiet-go{color:var(--gold-hi)}
+.quiet-row{border-top:1px solid var(--line-faint)}
+.rare-badge{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.watchtag{border-color:var(--line);color:var(--mut)}
+/* Scoreboard rows */
+.sb-row{background:linear-gradient(165deg,rgba(38,20,80,.38),var(--card2) 55%,var(--card));border:1px solid var(--line-soft);border-radius:16px}
+.sb-row.chosen{border-color:rgba(255,176,32,.55);box-shadow:inset 3px 0 0 var(--gold)}
+.tk-live,.sb-row.live{border-color:rgba(45,255,159,.5)}
+.l11-glyph{border-color:var(--line);color:var(--vio);background:var(--inset)}
+.sb-score{letter-spacing:-.01em}
+.sb-pick{background:rgba(8,4,18,.75);border-color:var(--line)}
+.sb-row.chosen .sb-pick{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.5);color:var(--gold-hi)}
+.sb-stamp.won{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.sb-stamp.lost{color:#FF9DB0;border-color:rgba(255,77,109,.55)}
+.sb-stamp.level{color:var(--amb);border-color:rgba(255,176,32,.55)}
+.lx-acc-btn{border-color:var(--line);color:var(--vio)}
+.lx-acc-body{border-top:1px solid var(--line-faint)}
+/* Leaders: violet rank rail, gold podium crown, violet chips. */
+.ld-rank{color:var(--vio)}
+.ld-row{border-left:3px solid var(--vio)}
+.tally{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-radius:10px}
+.catchip{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--mut)}
+.catchip[aria-selected="true"]{background:linear-gradient(90deg,#6D28D9,#9D6BFF);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(109,40,217,.45)}
+.lx-pod-block{background:var(--card);border-color:var(--line-soft)}
+.lx-pod-1{background:linear-gradient(180deg,rgba(255,176,32,.14),rgba(21,12,46,.10));border-color:rgba(255,176,32,.5)}
+.lx-pod-step{background:rgba(167,139,250,.07)}
+.medal.m1{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.lb-card.first{border-color:rgba(255,176,32,.5)}
+.lb-port,.king-port,.l11-portrait{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--vio)}
+.race-rank{background:rgba(20,12,42,.9);border-color:var(--line)}
+.race-fill{box-shadow:0 0 10px rgba(45,255,159,.35)}
+.duel-side,.linebox,.sys-tile{background:rgba(8,4,18,.75);border-color:var(--line-faint)}
+.duel-side.win{border-color:rgba(45,255,159,.4)}
+.win-chip{background:var(--card);border-color:var(--line-soft)}
+.cc-badge{background:rgba(45,255,159,.08);color:var(--pos);border-color:rgba(45,255,159,.35)}
+.cc-badge.grand{background:var(--gold);color:var(--gold-ink)}
+.cc-badge.chosen{background:rgba(45,255,159,.10);color:var(--pos);border-color:rgba(45,255,159,.45)}
+.cc-price.hot{border-color:rgba(255,176,32,.5)}
+.riskgauge{background:var(--card);border-color:var(--line)}
+.winbanner{border-color:rgba(45,255,159,.45);background:rgba(45,255,159,.08)}
+.reschip.WON{background:rgba(45,255,159,.12);color:var(--pos)}
+.reschip.LOST{background:rgba(255,77,109,.11);color:#FF9DB0}
+.reschip.PUSH,.reschip.VOID{background:rgba(255,176,32,.11);color:var(--amb)}
+/* Strategy view */
+.strat-latest{border:1px solid rgba(255,176,32,.5);border-radius:16px;background:linear-gradient(150deg,rgba(255,176,32,.08),rgba(21,12,46,.12) 60%),var(--card2)}
+.strat-by{color:var(--volt-deep)}
+.strat-hint{color:var(--vio)}
+.strat-fchip{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--mut)}
+.strat-fchip[aria-selected="true"]{background:linear-gradient(90deg,#6D28D9,#9D6BFF);border-color:transparent;color:#fff}
+.s17-bar.pos{box-shadow:0 0 8px rgba(45,255,159,.30)}
+.s17-wl,.s17-sp-track{background:var(--inset);border-color:var(--line-faint)}
+.s17-zero{border-top:1px solid var(--line)}
+/* Bottom nav: dark glass, the live tab in violet. */
+.botnav{background:rgba(5,2,10,.90);border-top:1px solid var(--line)}
+.navbtn{color:var(--dim)}
+.navbtn[aria-selected="true"]{color:var(--vio);box-shadow:inset 0 2px 0 var(--vio)}
+.secbtn[aria-selected="true"]{border-color:rgba(157,107,255,.55)}
+footer{color:var(--dim)}
+/* LOOK-19 takes on the Ledger's new pieces */
+.regopen{background:linear-gradient(165deg,rgba(38,20,80,.38),var(--card2) 55%,var(--card));border:1px solid rgba(45,255,159,.40);border-left:5px solid var(--volt);border-radius:12px}
+.regopen .ro-t{color:var(--pos)}
+.luckflag{background:rgba(255,176,32,.16);color:var(--gold-hi)}
+.mechline{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-left:4px solid var(--volt);border-radius:10px}
+.mechline .ml-t{color:var(--pos)}
+.overlap-status{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-left:4px solid var(--amb);border-radius:10px}
+.luckmeter{background:var(--inset);border-color:var(--line-faint)}
+.luckmeter .lm-bar{background:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F5F1E8">
+<meta name="theme-color" content="#05020A">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="topbar"><div class="topbar-in">
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
-  <div><div class="brand-name">SLIP <em>SELECT</em></div></div>
+  <div><div class="brand-name">OBSIDIAN <em>SPORTS</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-18</span>
+  <span class="buildstamp">LOOK-19</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -619,7 +826,7 @@ footer{color:var(--mut)}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Slip Select — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-18 · The Ledger · Dec 10</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-19 · Obsidian Sports · Dec 13</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -5426,7 +5633,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-18 · The Ledger · Dec 10</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-19 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -5523,7 +5730,7 @@ function tabBanner(name){
   const b=CK_BANNERS[name]; if(!b) return "";
   const gold=(name==='leaderboard'||name==='kings'||name==='graveyard')?' gold':'';
   return '<header class="l11-banner'+gold+'" data-banner="'+esc(name)+'">'+l11BannerArt(name)
-    +'<div class="l11-banner-copy"><span class="l11-kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg>Slip Select · '+esc(name==='overview'?'Home':name)+'</span><h2>'+esc(b[0])+'</h2><p>'+esc(b[1])+'</p></div></header>';
+    +'<div class="l11-banner-copy"><span class="l11-kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg>Obsidian Sports · '+esc(name==='overview'?'Home':name)+'</span><h2>'+esc(b[0])+'</h2><p>'+esc(b[1])+'</p></div></header>';
 }
 function ckHeroSlip(){ return (S&&S.hero&&(S.slips||[]).find(function(x){ return x.number===S.hero.slip; }))||null; }
 function ckLiveGames(){
@@ -5581,7 +5788,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-18 \u00b7 THE LEDGER \u00b7 DEC 10</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-19 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in

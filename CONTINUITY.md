@@ -1,4 +1,22 @@
-Last updated: 2026-12-12 (owner order —
+Last updated: 2026-12-13 (owner order —
+ITEM 270: LOOK-19 "OBSIDIAN SPORTS" —
+THE SITE TAKES THE OBSIDIAN DESK
+TERMINAL'S FACE AND ITS NAME: DEEP
+VIOLET-BLACK GROUND, VIOLET PANEL
+GRADIENTS, NEON GREEN / RED / GOLD,
+HEAVY MONO NUMBERS, BOTH FIGURE
+TICKERS GLIDING AGAIN; THE DISPLAY
+NAME IS NOW "OBSIDIAN SPORTS"
+EVERYWHERE THE SITE NAMES ITSELF —
+REPO, URL AND FILE NAMES UNCHANGED):
+plain summary: the betting desk now
+looks like the trading desk and
+answers to its name, with every
+panel, number and function from
+LOOK-18 carried over untouched.
+Full record: section 8 item 270.
+
+Prior stamp: 2026-12-12 (owner order —
 ITEM 269: THE BIG-MONEY FINGERPRINT
 CATALOGUE IS BUILT AND LIVE IN THE
 FEED — EVERY GRADED FRESH GAME'S
@@ -27804,3 +27822,111 @@ below is fake-built):**
      18/18. NOT published by this act —
      the bridge publishes through its
      gate on its next run.
+270. **LOOK-19 "OBSIDIAN SPORTS" (owner
+     order, 2026-12-13, this chat:
+     "Make our betting site look like
+     obsidian desk too! Lets call it
+     obsidian sports").** A restyle and
+     a rename, never a data change.
+     THE NAME: the display name is now
+     "Obsidian Sports" everywhere the
+     site names itself — the page
+     title ("Obsidian Sports — Live
+     Betting Desk"), the masthead
+     wordmark (OBSIDIAN SPORTS), every
+     pane banner's kicker, the footer
+     line, the build stamps (LOOK-19 ·
+     Obsidian Sports · Dec 13, incl.
+     the cockpit strip), and the app
+     manifest (name / short_name /
+     theme colours). The repo, the
+     URL and every file name stay
+     slip-select-live; feed-carried
+     strings (the proving board's own
+     title inside status.json) are
+     data, not branding, and were not
+     touched. THE FACE: the Obsidian
+     Desk terminal's visual language,
+     taken from its own stylesheet —
+     ground #05020A (deep violet-
+     black) with a violet bloom at the
+     top; panels as 165-degree violet
+     gradients (#261450 tint over
+     #150C2E to #0E0820) on hairline
+     violet rules (rgba(167,139,250,
+     .14-.22)), 16px radius, deep
+     shadows; bone text #F4F0FF, dim
+     violet-grey #8F83B8; neon green
+     #2DFF9F for winning money and the
+     chosen-bet blocks, neon red
+     #FF4D6D against, gold #FFB020 for
+     crowns, the grand pick and chosen
+     game edges, violet #9D6BFF as the
+     brand accent (glowing bolt tile,
+     kickers, rank rail, selected
+     chips and the live nav tab as
+     violet gradients / violet rules).
+     Every big number now prints in a
+     heavy monospace (the LOOK-18
+     serif slots resolve to the mono
+     stack); headings return to the
+     heavy sans. THE TICKERS GLIDE
+     AGAIN: the desk-figures ticker
+     under the masthead and the
+     today's-games ticker on Home —
+     both switched off since LOOK-15 —
+     are re-enabled and restyled
+     (mono items on a near-black rail,
+     the green DESK chip), fed by the
+     same real figures as always; no
+     script was changed. One fit fix
+     the render check caught: the
+     longer OBSIDIAN SPORTS wordmark
+     crowded the masthead on phones,
+     so the wordmark is slightly
+     smaller and the top bar's build
+     stamp hides at 480px and under
+     (the stamp still stands in the
+     footer and on the More pane).
+     VERIFICATION: LOOK-14 harness
+     24 pass / 2 fail — byte-identical
+     fails to the pre-build baseline
+     (both pre-existing feed-state
+     items); parlay harness 18/18;
+     LOOK-13.1 harness 24 passed /
+     17 failed, same counts as
+     baseline — its E1 pane-diff
+     against the LOOK-13 build now
+     lists every pane because the
+     owner-ordered rename changed
+     every pane's banner line, which
+     is the rename working, not a
+     regression. Real render check
+     (Chromium headless shell over
+     CDP, local serve, the live feed):
+     at 390px and 360px every pane's
+     document width equals the
+     viewport (no sideways scrolling
+     anywhere); the only elements
+     past the edge sit inside the
+     intended scrollers (the wins
+     strip, the category chip rail,
+     the wallet-race tracks and the
+     two ticker tapes, all clipped by
+     their rails); masthead measured
+     overlap-free at both widths;
+     screenshots of Home show the
+     terminal face with YOUR BETS TO
+     PLACE leading in neon green.
+     Same check on the pre-build
+     LOOK-18 file confirmed the two
+     absences it shares with this
+     build (the hero wallet card does
+     not render on the current feed
+     in either build) — no function
+     was lost. Published by this act:
+     index.html + manifest.json +
+     this filing, pushed to
+     slip-select-live; CONTINUITY
+     synced byte-identical to
+     slip-select-system.
