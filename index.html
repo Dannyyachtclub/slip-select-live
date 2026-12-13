@@ -591,6 +591,11 @@ th{background:var(--inset);color:var(--mut)}
 .regopen .ro-t{font-weight:800;font-size:.95rem;color:var(--volt-deep)}
 .regopen .ro-s{font-size:.84rem;color:var(--mut);line-height:1.45;margin-top:2px}
 .luckline{font-size:.79rem;color:var(--mut);line-height:1.45}
+.team-head{border:2px solid var(--gold-hi);border-radius:14px;padding:14px;margin-bottom:14px;background:var(--inset)}
+.team-head .th-big{font-size:clamp(1.5rem,7vw,2rem);font-weight:800;line-height:1.15}
+.team-head .th-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:.9rem}
+.judge-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:.88rem}
+.judge-row .jr-name{overflow-wrap:anywhere}
 .luckline b{color:var(--ink)}
 .luckmeter{position:relative;height:8px;border-radius:999px;background:var(--inset);border:1px solid var(--line-faint);margin-top:6px;overflow:hidden}
 .luckmeter .lm-real{position:absolute;left:0;top:0;bottom:0;background:var(--volt)}
@@ -995,6 +1000,8 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
 /* 3 — the bets-first centrepiece: today's follow list rebuilt */
 .fl20{border:1px solid rgba(255,176,32,.5);border-radius:16px;background:var(--card2);padding:6px 14px 14px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(244,240,255,.05),0 12px 30px rgba(0,0,0,.42)}
 .fl20-sec{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--gold-hi);margin:14px 0 8px}
+.fl20-copy{display:block;width:100%;margin:10px 0 4px;padding:12px 13px;background:linear-gradient(150deg,#0D2E1E,#180D33 72%);color:var(--bone,#F4F0FF);border:2px solid rgba(45,255,159,.65);border-radius:12px;font-weight:800;font-size:.95rem;letter-spacing:.02em;box-shadow:3px 3px 0 rgba(0,0,0,.55);cursor:pointer}
+.fl20-copy:active{transform:translate(1px,1px);box-shadow:2px 2px 0 rgba(0,0,0,.55)}
 .fl20-note{font-size:.84rem;color:var(--mut);line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
 .fl20-bet{position:relative;background:linear-gradient(150deg,#0D2E1E,#180D33 72%);border:1px solid rgba(45,255,159,.5);border-radius:14px;padding:12px 13px;margin-bottom:10px;overflow:hidden}
 .fl20-bet-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1035,6 +1042,122 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
 @keyframes os20pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,255,159,.45)}50%{box-shadow:0 0 0 6px rgba(45,255,159,0)}}
 .hero-wallet::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(190,255,215,.07),transparent);transform:translateX(-170%);animation:os20sheen 7.5s ease-in-out infinite}
 @keyframes os20sheen{0%,55%{transform:translateX(-170%)}88%,100%{transform:translateX(330%)}}
+/* ================= LOOK-20.1 "MAKE THE ART MOVE" (2026-12-13) =================
+   Owner feedback on LOOK-20, same night: "Visual art needs
+   movement." The banner zoom alone read as a photograph stuck
+   on the page. This layer gives the art a designed motion
+   language — cinematic pans, a periodic light sweep, a second
+   image crossfading inside every picture band, a glow that
+   drifts across the bands, a slow shimmer on the Grand Pick's
+   gold, price blocks breathing almost below notice. Everything
+   here is transform/opacity only (no layout thrash), slow and
+   calm — a trading desk, not a slot machine. The standing
+   reduced-motion rule stills all of it, and the LOOK-20.1
+   watcher script pauses any banner or band off-screen
+   (.am-off). Presentation only — no data, no numbers. */
+/* Pane banners: the art pans and drifts across the frame
+   (not just scale), and a band of light sweeps the banner
+   every few seconds. The copy drifts a breath the other way —
+   the two layers moving against each other is the depth. */
+.l11-banner::before{animation:os201pan 38s ease-in-out infinite alternate}
+@keyframes os201pan{from{transform:scale(1.14) translate(-1.6%,-1%)}to{transform:scale(1.14) translate(1.6%,1.2%)}}
+.l11-banner::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(214,188,255,.13) 50%,transparent 58%);transform:translateX(-130%);animation:os201sweep 11s ease-in-out infinite}
+@keyframes os201sweep{0%,58%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.l11-banner-copy{animation:os201copy 38s ease-in-out infinite alternate}
+@keyframes os201copy{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+/* Picture bands: two images crossfade on a slow cycle while
+   both keep panning, and a violet glow drifts across the band
+   above the art, under the shade and the caption. */
+.pic-band img.pb-a{animation:os201bandA 34s ease-in-out infinite alternate}
+@keyframes os201bandA{from{transform:scale(1.12) translateX(-1.4%)}to{transform:scale(1.12) translateX(1.4%)}}
+.pic-band img.pb-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;animation:os201fade 26s ease-in-out infinite,os201bandB 43s ease-in-out infinite alternate}
+@keyframes os201fade{0%,36%{opacity:0}50%,86%{opacity:1}100%{opacity:0}}
+@keyframes os201bandB{from{transform:scale(1.15) translateX(1.5%)}to{transform:scale(1.15) translateX(-1.5%)}}
+.pic-band::before{content:"";position:absolute;inset:-25%;z-index:1;pointer-events:none;background:radial-gradient(36% 52% at 30% 42%,rgba(157,107,255,.22),rgba(157,107,255,0) 70%);animation:os201glow 17s ease-in-out infinite alternate}
+@keyframes os201glow{from{transform:translate(-4%,-2%)}to{transform:translate(5%,3%)}}
+.pic-band::after{z-index:2}
+.pic-band figcaption{z-index:3}
+/* The Grand Pick's gold edge shimmers — a slow glow breathing
+   on the gold cards only. */
+.bbt-ticket.grand,.l11-grand{animation:os201gold 5.5s ease-in-out infinite}
+@keyframes os201gold{0%,100%{box-shadow:inset 0 1px 0 rgba(255,201,94,.16),0 14px 34px rgba(0,0,0,.48),0 0 0 rgba(255,176,32,0)}50%{box-shadow:inset 0 1px 0 rgba(255,201,94,.22),0 14px 34px rgba(0,0,0,.48),0 0 22px rgba(255,176,32,.28)}}
+/* Chosen-bet price blocks breathe — a gold/violet halo that
+   swells and settles, subtle enough to feel rather than see. */
+.yb-price,.fl20-pick .num{animation:os201breath 4.5s ease-in-out infinite}
+@keyframes os201breath{0%,100%{text-shadow:0 0 0 rgba(255,201,94,0)}50%{text-shadow:0 0 14px rgba(255,201,94,.45)}}
+/* The same calm language on the chrome: the masthead bolt and
+   the section signposts glow on a slow cycle. */
+.l11-brandmark{animation:os201mark 6s ease-in-out infinite}
+@keyframes os201mark{0%,100%{box-shadow:0 0 12px rgba(109,40,217,.45)}50%{box-shadow:0 0 22px rgba(109,40,217,.8)}}
+h2.sec::before{animation:os201mark 7s ease-in-out infinite}
+/* Off-screen art rests: the watcher script tags banners and
+   bands the phone is not looking at, and their motion pauses. */
+.am-off,.am-off::before,.am-off::after,.am-off img,.am-off .l11-banner-copy{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){
+  .pic-band img.pb-b{display:none}
+}
+/* ================= LOOK-20.2 "EVERY CARD NAMES ITS STRATEGY" (2026-12-13) =================
+   Owner feedback, same night: "Cards dont feel like it tells
+   me which strat." Every card that shows a pick, a bet or a
+   result now carries its caller on a prominent line of its
+   own — bone-white, heavy, never small muted text. A desk
+   chosen bet wears a gold tag saying so, with the slot that
+   called it named beside it. Display only — the names come
+   from the feed's own fields. */
+.own-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.95rem;font-weight:800;color:var(--ink);line-height:1.35;margin-top:8px;overflow-wrap:anywhere}
+.own-tag{flex:0 0 auto;background:var(--gold);color:var(--gold-ink);font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:6px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.own-line .own-by{color:var(--gold-hi)}
+.fl20-bet .own-line{margin-top:9px}
+.win-chip .win-by{font-size:.86rem;font-weight:700;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.sb-name{font-size:1rem;font-weight:800}
+/* ================= LOOK-20.3 "THE VISUAL LANGUAGE" (2026-12-13) =================
+   Third owner addition, same night: "Use emoji, graphics,
+   sticks, moving visuals, moving images, moving videos,
+   banners, display promotion art etc." A consistent icon
+   language (an emoji means one thing everywhere it appears),
+   graphics inside the stickers, a real looping video on the
+   Home hero band (the repo's own hero.webm, 283 KB — inside
+   phone limits, poster-backed, stilled by reduced motion),
+   and promotion art generated from the live feed: the
+   featured card (the day's chosen bets as designed art) and
+   a featured treatment for the desk's leader. Emoji support
+   the words — they never replace them. Presentation only. */
+.own-tag::before{content:"🎯 "}
+.rare-badge::before{content:"🔥 "}
+.spot-flag::before{content:"🔥 "}
+.l11-pulse-label::before{content:"⚡ "}
+.l11-banner[data-banner="overview"] .l11-kicker::after{content:"🏟️";margin-left:auto;font-size:.95rem}
+.l11-banner[data-banner="today"] .l11-kicker::after{content:"⚡";margin-left:auto;font-size:.95rem}
+.l11-banner[data-banner="leaderboard"] .l11-kicker::after{content:"🏆";margin-left:auto;font-size:.95rem}
+.l11-banner[data-banner="kings"] .l11-kicker::after{content:"👑";margin-left:auto;font-size:.95rem}
+.l11-banner[data-banner="vault"] .l11-kicker::after{content:"🔒";margin-left:auto;font-size:.95rem}
+.l11-banner[data-banner="graveyard"] .l11-kicker::after{content:"🪦";margin-left:auto;font-size:.95rem}
+/* The Home hero band is a real moving picture now: a muted
+   looping video over its poster frame, with the band's glow
+   and shade layers riding above it like the still bands. */
+.pic-band video{display:block;width:100%;height:clamp(112px,24vw,190px);object-fit:cover;object-position:center;animation:os201bandA 34s ease-in-out infinite alternate}
+/* Promotion art: the featured card — the day's chosen bets
+   as a designed band, generated from the feed at render
+   time. An animated violet-gold gradient ground, a drifting
+   glow, the Grand Pick crowned and large, the rest of the
+   card as chips. No tap targets inside: it is a poster. */
+.promo-band{position:relative;overflow:hidden;border:1px solid rgba(255,176,32,.55);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(120deg,#2A1650,#4A1070,#2E2008,#2A1650);background-size:280% 280%;animation:os203grad 16s ease-in-out infinite;box-shadow:inset 0 1px 0 rgba(244,240,255,.09),0 14px 34px rgba(0,0,0,.48)}
+@keyframes os203grad{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+.promo-band::before{content:"";position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(36% 52% at 30% 42%,rgba(255,201,94,.20),rgba(255,201,94,0) 70%);animation:os201glow 17s ease-in-out infinite alternate}
+.promo-kicker{position:relative;font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.2em;color:var(--gold-hi)}
+.promo-gp{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.promo-crown{flex:0 0 auto;background:var(--gold);color:var(--gold-ink);font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:6px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.promo-team{font-size:1.5rem;font-weight:900;line-height:1.1;color:#FFF;overflow-wrap:anywhere}
+.promo-price{font-size:1.3rem;font-weight:900;color:var(--gold-hi)}
+.promo-fix{position:relative;font-size:.9rem;font-weight:600;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+.promo-rest{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.promo-chip{background:rgba(8,4,18,.72);border:1px solid rgba(45,255,159,.5);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.promo-chip .num{color:var(--gold-hi);font-weight:800}
+/* The featured leader: a gold-framed row and page head with
+   an animated star strip — the desk's #1 gets promotion art
+   wherever it stands. */
+.feat-strip{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:220% 100%;animation:os203grad 9s ease-in-out infinite;color:#FFF;font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:8px;margin-bottom:9px}
+.ld-row.featured{border-color:rgba(255,176,32,.75);box-shadow:inset 0 1px 0 rgba(255,201,94,.18),0 0 24px rgba(255,176,32,.16),0 12px 30px rgba(0,0,0,.45)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1046,7 +1169,7 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">OBSIDIAN <em>SPORTS</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-20</span>
+  <span class="buildstamp">LOOK-20.3</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -1059,7 +1182,7 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-20 · Obsidian Sports · Dec 13</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-20.3 · Obsidian Sports · Dec 13</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -1609,9 +1732,11 @@ function when(ts){
    cards, the sports donut, the today's-games mix bar. */
 const SPORT_STYLE={basketball:"#ff9f43",soccer:"#3ddc97",hockey:"#4cc3ff",tennis:"#A9C46A",badminton:"#b49aff",handball:"#ff6b7a"};
 function sportCol(s){ return SPORT_STYLE[String(s||"").toLowerCase()]||"#97a3bb"; }
+const SPORT_EMOJI={basketball:"🏀",soccer:"⚽",hockey:"🏒",tennis:"🎾"};
 function sportChip(s){
   if(!s) return "";
-  return '<span class="sportchip" style="--sc:'+sportCol(s)+'"><i></i>'+esc(String(s).toUpperCase())+'</span>';
+  const em=SPORT_EMOJI[String(s).toLowerCase()]||"🏅";
+  return '<span class="sportchip" style="--sc:'+sportCol(s)+'"><i></i>'+em+' '+esc(String(s).toUpperCase())+'</span>';
 }
 function resChip(o){ return o?'<span class="reschip '+esc(o)+'">'+esc(o)+'</span>':""; }
 function finalScoreLine(g){
@@ -2071,6 +2196,7 @@ function betTicketHTML(b,slip,i){
     +'<div><span class="bbt-kind">'+esc(pickKindLabel(b.kind||"CHOSEN BET"))+(grand?' — our #1 pick':'')+'</span>'
     +(g&&g.sport?'<span style="margin-left:8px">'+sportChip(g.sport)+(g.league?' <span class="mut" style="font-size:.8rem">'+esc(g.league)+'</span>':"")+'</span>':"")
     +'</div>'
+    +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span>Called by the desk — <span class="own-by">'+esc(flKindWords(b.kind))+'</span></span></div>'
     +(teams?'<div class="bbt-teams">'+esc(teams)+'</div>':"")
     +'<div class="bbt-pick">'+esc(b.pick)+' <span class="num">@ '+num(b.price)+'</span></div>'
     +(standLine?'<div style="font-size:.86rem;margin-top:2px">'+standLine+'</div>':"")
@@ -2136,6 +2262,7 @@ function yourBetCardHTML(b,g,i,graded){
   const stCls=ybSt==="won"?" st-won":(ybSt==="lost"?" st-lost":(ybSt==="live"?" st-live":""));
   return '<article class="yb-card'+stCls+'" style="animation-delay:'+(i*80)+'ms">'
     +'<div class="yb-top"><span class="yb-num">BET '+(i+1)+'</span>'+chip+'</div>'
+    +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span class="own-by">'+esc(flKindWords(b.kind))+'</span></div>'
     +'<div class="yb-team">'+esc(b.pick)+'</div>'
     +(match?'<div class="yb-match">'+esc(match)+'</div>':"")
     +'<div class="yb-meta">'
@@ -2373,6 +2500,20 @@ function luckLineHTML(id,real){
   if(!L) return "";
   return '<div class="ld-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — with '+num(L.n)+' strategies running, the luckiest of '+num(L.n)+' no-skill pickers making these same bets would expect about this much by pure chance.'+luckLabelHTML(id,real)+'</div>';
 }
+function leaderJudgeLinesHTML(id){
+  const J=judgingOf();
+  if(!J||!id||id!==J.leader_id) return "";
+  let h="";
+  const hb=J.honest_luck_bar||null;
+  if(hb&&typeof hb.bar_honest_pct==="number"){
+    h+='<div style="margin-top:4px">Counted honestly — allowing for strategies that pick alike, so the field is really about '+num(hb.effective_total)+' separate tries, not '+num(hb.testers_counted_before)+' — the luck bar is <b>'+luckPct(hb.bar_honest_pct)+'</b>. '+(hb.direction_plain?esc(hb.direction_plain):"")+'</div>';
+  }
+  const sq=J.sequential||null;
+  if(sq&&sq.plain){
+    h+='<div style="margin-top:4px"><b>The peek-proof check:</b> '+esc(sq.plain)+'</div>';
+  }
+  return h;
+}
 function luckBlockHTML(id,real){
   const L=luckOf(id);
   if(!L) return "";
@@ -2384,7 +2525,7 @@ function luckBlockHTML(id,real){
     :'Its real score sits under the luck bar — with this many strategies running, luck alone could produce a record like this, so the careful score and the wait for more games still rule.';
   return '<div class="strat-line luckline">Luck bar: <b>'+luckPct(L.bar)+'</b> — the luckiest of '+num(L.n)+' no-skill pickers making these same bets at these same prices would expect about '+luckPct(L.bar)+' by pure chance.'+luckLabelHTML(id,real)
     +'<div class="luckmeter"><div class="lm-real'+(real!=null&&real>L.bar?"":" below")+'" style="width:'+rw.toFixed(1)+'%"></div><div class="lm-bar" style="left:'+bw.toFixed(1)+'%"></div></div>'
-    +'<div style="margin-top:4px">The filled bar is this strategy\u2019s real score; the black tick is the luck bar. '+verdict+'</div></div>';
+    +'<div style="margin-top:4px">The filled bar is this strategy\u2019s real score; the black tick is the luck bar. '+verdict+'</div>'+leaderJudgeLinesHTML(id)+'</div>';
 }
 function mechLineHTML(id){
   const meta=(S&&S.strategy_meta&&id)?S.strategy_meta[id]:null;
@@ -2522,6 +2663,69 @@ function splitHalfHTML(cand){
   }
   return h;
 }
+/* PROGRAMME 3 BLOCK B — JUDGING INSTRUMENTS (items 18, 19, 20, 22).
+   Display only, every figure read from the feed: the closing-price
+   scoreboard, both luck bars and the peek-proof line come from
+   status.judging (exporter-computed from the board's own receipts
+   and the recorded closing prices); the team headline comes from
+   status.lane3_studies.portfolio_top5, the standing top-five study.
+   Plain words throughout: the game-time price is called the
+   closing price and spelled out; no shorthand. */
+function judgingOf(){ return (S&&S.judging)||null; }
+function teamHeadlineHTML(){
+  const L=lane3Of();
+  if(!L||!L.portfolio_top5) return "";
+  const p=L.portfolio_top5, c=p.combined||{};
+  const tx=p.discovery_tax||{};
+  let h='<div class="team-head"><div class="mut" style="font-size:.8rem;font-weight:700">THE TEAM — THE TOP FIVE, BETTING AS ONE</div>'
+    +'<div class="th-big">'+lane3Pct(c.roi_pct)+' · '+usd(c.pnl_usd||0)+' made</div>'
+    +'<p style="margin:6px 0 0">'+num(c.W||0)+' wins, '+num(c.L||0)+' losses on '+num(c.priced||0)+' bets at a flat $5 a bet, with games the five shared counted only once ('+num(p.overlap_bets_removed||0)+' shared bets removed). Five separate strategies, one shared record — judged as a team, not as five separate proofs.</p>';
+  for(const m of (p.members||[])){
+    const r=m.record||{};
+    h+='<div class="th-row"><span><b>'+esc(plainName(m.id))+'</b></span><span class="num">'+num(r.W||0)+'W · '+num(r.L||0)+'L · '+lane3Pct(r.roi_pct)+'</span></div>';
+  }
+  if(tx.label_plain){
+    h+='<p style="margin:8px 0 0"><b>'+(tx.clears_taxed_bar?'Clears its higher team bar. ':'Below its higher team bar for now. ')+'</b>'+esc(tx.label_plain)+'</p>';
+  }
+  return h+'</div>';
+}
+function judgingHTML(){
+  const J=judgingOf();
+  if(!J) return "";
+  let h="";
+  const hb=J.honest_luck_bar||null;
+  if(hb&&typeof hb.bar_before_pct==="number"&&typeof hb.bar_honest_pct==="number"){
+    h+='<h2 class="sec">The luck bar, counted honestly</h2><div class="card">'
+      +'<p style="margin:0 0 6px">The leader, <b>'+esc(plainName(hb.leader_id))+'</b>, stands at <b>'+lane3Pct(hb.leader_roi_pct)+'</b> on new games. The old luck bar — what the luckiest of '+num(hb.testers_counted_before)+' no-skill pickers would expect by pure chance — is <b>'+lane3Pct(hb.bar_before_pct)+'</b>. Counted honestly it is <b>'+lane3Pct(hb.bar_honest_pct)+'</b>: of the '+num(hb.testers_counted_before)+' strategies running, only '+num(hb.measurable_strategies)+' have long enough records to measure how alike their picks are, and those '+num(hb.measurable_strategies)+' really count as about '+num(hb.effective_in_measurable)+' separate tries — the rest are counted at full face value, which keeps this bar higher and safer. In total the field counts as about '+num(hb.effective_total)+' separate tries, not '+num(hb.testers_counted_before)+'.</p>'
+      +(hb.direction_plain?'<p style="margin:0 0 6px">'+esc(hb.direction_plain)+'</p>':"")
+      +'<p style="margin:0">The leader is '+(hb.leader_clears_honest?'<b>above</b>':'<b>below</b>')+' both bars for now, so the wait for more games still rules. This is a published check only — it does not change what a strategy must clear to graduate.</p>';
+    const sq=J.sequential||null;
+    if(sq&&sq.plain){
+      h+='<p style="margin:8px 0 0"><b>The peek-proof check.</b> '+esc(sq.plain)+' Read off the leader\'s own '+num(sq.bets||0)+' graded bets, in the order they were graded.</p>';
+    }
+    h+='</div>';
+  }
+  const sb=J.clv_scoreboard||[];
+  const covered=sb.filter(function(e){ return e.covered>0; });
+  if(covered.length){
+    const top=covered.slice(0,12);
+    h+='<h2 class="sec">Beating the closing price</h2>'
+      +'<p class="sec-sub">The closing price is the price at game time — the market\'s final word. A strategy that keeps taking better prices than the game-time price is earning its keep before profit can prove it: the edge below is how much better its price was, on average, per covered bet, and the beat rate is how often its price beat the game-time price at all. Only bets with a recorded game-time price count; a strategy with none is shown as not covered, never guessed.</p><div class="card">';
+    for(const e of top){
+      let right;
+      if(e.struck_at_close){
+        right='<span class="num">takes the game-time price itself — edge 0 by design</span>';
+      }else{
+        right='<span class="num">'+(typeof e.avg_edge_pct==="number"?((e.avg_edge_pct>0?"+":"")+e.avg_edge_pct.toFixed(2)+"% edge"):"edge not recorded")+' · beat it '+num(e.beat)+' of '+num(e.covered)+(typeof e.beat_rate_pct==="number"?(' ('+e.beat_rate_pct.toFixed(1)+'%)'):"")+'</span>';
+      }
+      h+='<div class="judge-row"><span class="jr-name"><b>'+esc(e.plain||plainName(e.id))+'</b></span>'+right+'</div>';
+    }
+    const nc=sb.length-covered.length;
+    if(nc>0) h+='<p class="mut" style="margin:8px 0 0">'+num(nc)+' strategies have no closing-price cover yet — not covered, and nothing is filled in for them.</p>';
+    h+='</div>';
+  }
+  return h;
+}
 function lane3PortfolioHTML(){
   const L=lane3Of();
   if(!L||!L.portfolio_top5) return "";
@@ -2646,9 +2850,9 @@ function leaderRowHTML(r,rank,fresh,extra){
   const bustLine=r.bust?'<div class="ld-line" style="color:#ff9db0"><b>Bust.</b> Its $100 wallet hit zero and is frozen'
     +(r.bustFrozen!=null?(' at <b>'+usd(r.bustFrozen)+'</b>'):'')
     +' — it no longer makes the picks, and its record keeps updating in the shadows so the loss is never hidden.</div>':"";
-  return '<article class="card ld-row'+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'">'
+  return '<article class="card ld-row'+(rank===1&&!r.bust?" featured":"")+(r.id?" strat-tap":"")+'"'+(r.id?(' onclick="stratTap(event,\''+esc(r.id)+'\')" role="button" title="See every bet this strategy made"'):"")+'">'
     +'<div class="ld-rank">'+num(rank)+'</div>'
-    +'<div class="ld-main"><div class="ld-name">'+esc(r.name)+tags+'</div>'
+    +'<div class="ld-main">'+(rank===1&&!r.bust?'<div class="feat-strip">⭐ FEATURED — THE DESK\u2019S LEADER</div>':"")+'<div class="ld-name">'+esc(r.name)+tags+'</div>'
     +'<div class="ld-line"><b>'+num(r.W)+' wins, '+num(r.L)+' losses</b> · '+num(r.priced)+' bets played · '
     +(r.every?'<b>Plays every game</b>':('<b>Picks its spots</b> — played '+num(r.priced)+' of '+num(fresh)+' games'))+'</div>'
     +tallyFromPnlM(r.priced,r.W,r.L,r.pnl)
@@ -2812,7 +3016,7 @@ function latestWinsHTML(){
   const shown=wins.slice(-8);
   let h='<h2 class="sec">Latest wins</h2><p class="sec-sub">Winning picks from the most recent graded games ('+esc(maxSlip.replace("S","Slip #"))+(slipDateShortOf(parseInt(maxSlip.slice(1),10))?(' · '+esc(slipDateShortOf(parseInt(maxSlip.slice(1),10)))):'')+'), credited to the highest-ranked leader that made each pick.</p><div class="wins">';
   for(const w of shown){
-    h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="mut" style="font-size:.76rem">'+esc(w.by)+'</div></div>';
+    h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="win-by">called by '+esc(w.by)+'</div></div>';
   }
   return h+'</div>';
 }
@@ -2946,8 +3150,50 @@ function flKindWords(kind){
 /* LOOK-20: a cinematic picture band in the DI pattern — a
    full-width art strip from the repo's own art folder, with a
    mono caption. Art only: no figures, nothing to reconcile. */
+const PIC_PAIR={"art/banner4.jpg":"assets/arena.jpg","assets/arena.jpg":"art/banner.jpg","assets/vault.jpg":"art/banner6.jpg"};
 function picBandHTML(src,cap){
-  return '<figure class="pic-band"><img src="'+esc(src)+'" alt="" loading="lazy"><figcaption>'+esc(cap)+'</figcaption></figure>';
+  const p2=PIC_PAIR[src]||null;
+  return '<figure class="pic-band"><img class="pb-a" src="'+esc(src)+'" alt="" loading="lazy">'
+    +(p2?'<img class="pb-b" src="'+esc(p2)+'" alt="" loading="lazy" aria-hidden="true">':"")
+    +'<figcaption>'+esc(cap)+'</figcaption></figure>';
+}
+/* LOOK-20.3: the Home hero band is a real moving picture —
+   the repo's own looping hero video (283 KB webm / 223 KB
+   mp4, already committed), muted and poster-backed. Under
+   reduced motion it renders as the still poster band. */
+function heroBandHTML(){
+  const cap="THE DESK AT WORK \u2014 EVERY BET ON THE BOARD";
+  if(typeof RM!=="undefined"&&RM) return picBandHTML("assets/hero-poster.webp",cap);
+  return '<figure class="pic-band vid-band"><video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video><figcaption>'+esc(cap)+'</figcaption></figure>';
+}
+/* LOOK-20.3: promotion art generated from the live feed —
+   the featured card. The current slip's Grand Pick crowned
+   and large, the rest of the desk's chosen bets as chips,
+   teams and prices in the art itself. A poster, not a
+   control: nothing inside it is a tap target. Renders
+   nothing when the feed carries no chosen bets. */
+function promoBandHTML(){
+  const hro=S.hero||null;
+  if(!hro||!hro.chosen_bets||!hro.chosen_bets.length) return "";
+  const slip=slipByNumber(hro.slip);
+  const byId={};
+  for(const g of ((slip&&slip.games_list)||[])) byId[g.game_id]=g;
+  const gp=hro.chosen_bets.find(function(b){ return b.kind==="GRAND PICK"||b.kind==="grand_pick"; })||null;
+  const rest=hro.chosen_bets.filter(function(b){ return b!==gp; });
+  const fix=function(b){
+    const g=byId[b.game_id]; const det=(g&&g.detail)||{};
+    return (det.away&&det.home)?(det.away+" @ "+det.home):((g&&g.game)||"");
+  };
+  let h='<section class="promo-band" aria-label="Featured bets — the desk\u2019s chosen bets on this slip">'
+    +'<div class="promo-kicker">🎯 THE FEATURED CARD · SLIP #'+num(hro.slip)+(hro.date?(' · '+esc(fmtSlipDate(hro.date))):'')+'</div>';
+  if(gp){
+    h+='<div class="promo-gp"><span class="promo-crown">👑 GRAND PICK</span><span class="promo-team">'+esc(gp.pick)+'</span><span class="promo-price num">@ '+num(gp.price)+'</span></div>'
+      +(fix(gp)?'<div class="promo-fix">'+esc(fix(gp))+'</div>':"");
+  }
+  if(rest.length){
+    h+='<div class="promo-rest">'+rest.map(function(b){ return '<span class="promo-chip"><b>'+esc(b.pick)+'</b> <span class="num">@ '+num(b.price)+'</span></span>'; }).join("")+'</div>';
+  }
+  return h+'</section>';
 }
 /* LOOK-20: why a chosen bet was chosen, in the same plain
    words betTicketHTML prints — shared by the YOUR BETS cards
@@ -2961,6 +3207,25 @@ function chosenWhy(kind){
   if(k==="graduate_first") return "a proven graduate strategy\u2019s strongest call — the desk follows its proven strategies first";
   if(k==="named_gap") return "the widest named gap on the slip — the desk\u2019s ratings and the price disagree here by more than anywhere else";
   return "one of the desk\u2019s chosen bets on this slip";
+}
+/* PROGRAMME 3 ITEM 30: copy the whole follow card as plain
+   text (the exporter's follow_list_text) in one tap. Falls
+   back to a textarea select on browsers without the async
+   clipboard; the button label reports what happened. */
+function copyFollowCard(btn){
+  const t=(S&&S.follow_list_text)||"";
+  if(!t){ btn.textContent="Card not on record"; return; }
+  const done=function(){ btn.textContent="Copied — the whole card"; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,function(){ fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t){
+  const ta=document.createElement("textarea");
+  ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
 }
 function followListHTML(){
   const fl=S.follow_list||null;
@@ -2979,16 +3244,18 @@ function followListHTML(){
   let h='<h2 class="sec">Today\u2019s follow list — every bet in one place</h2>'
     +'<p class="sec-sub">Slip #'+num(fl.slip)+(fl.date?(' · <span class="slip-date">'+esc(fmtSlipDate(fl.date))+'</span>'):'')
     +' — one numbered list to work down, in start-time order inside each part. Every card is copy-ready: game, start time, pick, price, and who called it.</p>'
+    +(S.follow_list_text?'<button class="fl20-copy" onclick="copyFollowCard(this)">Copy today\u2019s card — every bet, one tap</button>':"")
     +'<div class="follow-list fl20">'
     +'<div class="fl20-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
   if(main.length){
     for(const b of main){
       n++;
       h+=betCard(b,n)
-        +'<div class="fl20-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
-        +'<div class="fl20-sub">Called by the desk — '+esc(flKindWords(b.kind))
+        +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span>Called by the desk — <span class="own-by">'+esc(flKindWords(b.kind))+'</span>'
         +(b.also_called_by&&b.also_called_by.length?(' · also called by '+b.also_called_by.map(function(x){ return esc(x); }).join(", ")+' (specialist)'):'')
-        +'</div></div>';
+        +'</span></div>'
+        +'<div class="fl20-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
+        +'</div>';
     }
   } else {
     h+='<div class="fl20-sub" style="padding:6px 0">The desk has no chosen bets on this slip.</div>';
@@ -4282,8 +4549,16 @@ function catBoardsHTML(){
    .next_slip); until then the newest graded slip leads. */
 function stratTap(ev,id){
   /* Rows carry their own expanders (buttons, the games-behind-
-     this-score details) — a tap on one of those is not a row tap. */
-  if(ev&&ev.target&&ev.target.closest&&ev.target.closest("button,summary,a")) return;
+     this-score details) — a tap on one of those is not a row tap.
+     LOOK-20.2 fix: the guard used to fire on ANY button the tap
+     landed in — including a button that carries stratTap itself
+     (the follow list's strategy heads), which made those heads
+     dead. Only a tap on an INNER control that is not the
+     handler's own element is a non-row tap. */
+  if(ev&&ev.target&&ev.target.closest){
+    const inner=ev.target.closest("button,summary,a");
+    if(inner&&inner!==ev.currentTarget) return;
+  }
   openStrategy(id);
 }
 function openStrategy(id){
@@ -4693,8 +4968,9 @@ function strategyHTML(){
   const PBs=(S&&S.proving&&S.proving.candidates&&S.proving.candidates.length)?S.proving:PROVING;
   const freshTot=(PBs&&typeof PBs.fresh_games_available==="number")?PBs.fresh_games_available:null;
   const builtLine=(scTxt&&freshTot!=null)?'<div class="strat-line mut">Built for: '+esc(scTxt)+' · Played '+num(fr.priced||0)+' of '+num(freshTot)+' games</div>':"";
+  const leadRow=(leaderRows().rows||[]).filter(function(r){ return !r.bust; })[0]||null;
   let h=back
-    +'<div class="strat-head"><div class="strat-name">'+esc(plainName(cand.id))+tags+'</div>'
+    +'<div class="strat-head">'+((leadRow&&leadRow.id===cand.id)?'<div class="feat-strip">⭐ FEATURED — THE DESK\u2019S LEADER</div>':"")+'<div class="strat-name">'+esc(plainName(cand.id))+tags+'</div>'
     +(cand.name?'<div class="strat-code">'+esc(cand.name)+'</div>':"")
     +'<div class="strat-line"><b>'+num(fr.priced||0)+' bets played</b> · '+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses on new games</div>'
     +(roi!=null?'<div class="strat-line">Real score: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b> — '+esc(roiNote(roi))+'</div>':"")
@@ -5951,7 +6227,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-20 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-20.3 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -6106,7 +6382,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-20 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-20.3 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -6466,10 +6742,10 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+picBandHTML("art/banner4.jpg","THE DESK AT WORK \u2014 EVERY BET ON THE BOARD")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
-      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
-      +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
+      +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
       +pane("slips", tabBanner("slips")+slips2HTML())
@@ -6479,10 +6755,10 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+picBandHTML("art/banner4.jpg","THE DESK AT WORK \u2014 EVERY BET ON THE BOARD")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
-      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
-      +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
+      +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
       +pane("slips", tabBanner("slips")+slipsHTML())
@@ -6759,6 +7035,28 @@ function agoTick(){
   }
 }
 setInterval(agoTick, 1000);
+</script>
+<script>
+/* LOOK-20.1: pause the art motion on banners and picture bands
+   the phone is not looking at — the render cycle rebuilds the
+   DOM every minute, so a MutationObserver keeps the watch list
+   current. Reduced motion never reaches here (the standing
+   media rule stills the art anyway) and neither does a browser
+   without IntersectionObserver. Display only. */
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++) es[i].target.classList.toggle("am-off",!es[i].isIntersecting);
+  },{rootMargin:"120px"});
+  var seen=new WeakSet();
+  function scan(){
+    var els=document.querySelectorAll(".l11-banner,.pic-band");
+    for(var i=0;i<els.length;i++){ if(!seen.has(els[i])){ seen.add(els[i]); io.observe(els[i]); } }
+  }
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
 </script>
 <script>
 if ('serviceWorker' in navigator) {

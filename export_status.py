@@ -2891,6 +2891,52 @@ def _fl_norm_label(s):
     return " ".join(str(s or "").split()).casefold()
 
 
+def build_follow_list_text(follow_list):
+    """Copy-all text block for the follow list (Programme 3
+    item 30): one numbered plain-text line per bet — game, start
+    in Calgary time, pick, price, who called it — so the whole
+    card pastes into any notes app or message in one copy.
+    DISPLAY ONLY, built from the follow_list the exporter just
+    computed; a bet with no recorded price prints 'price not
+    recorded' rather than inventing one."""
+    from datetime import datetime as _dt
+    lines = [f"SLIP {follow_list.get('slip')} — FOLLOW LIST "
+             f"({follow_list.get('date')})"]
+    n = 0
+
+    def _line(b, who):
+        nonlocal n
+        n += 1
+        tip = b.get("tip_at") or ""
+        try:
+            tip = _dt.fromisoformat(tip).strftime("%a %I:%M %p")
+            tip = f"{tip} Calgary"
+        except ValueError:
+            pass
+        price = b.get("price")
+        price_txt = (f"@ {price}" if isinstance(price, (int, float))
+                     else "@ price not recorded")
+        return (f"{n}. {b.get('fixture')} — {tip} — pick: "
+                f"{b.get('pick')} {price_txt} — {who}")
+
+    for b in follow_list.get("main_card") or []:
+        who = "desk chosen bet"
+        if b.get("kind"):
+            who += f" ({b['kind']})"
+        extra = b.get("also_called_by") or []
+        if extra:
+            who += "; also called by: " + ", ".join(
+                str(x.get("plain_name") or x.get("id") or x)
+                if isinstance(x, dict) else str(x) for x in extra)
+        lines.append(_line(b, who))
+    for b in follow_list.get("specialist_calls") or []:
+        who = "called by: " + ", ".join(
+            str(s.get("plain_name") or s.get("id") or "")
+            for s in b.get("strategies") or [])
+        lines.append(_line(b, who))
+    return "\n".join(lines)
+
+
 def parse_follow_list(proving, hero, slips, bankroll):
     """The follow list (owner-directed 2026-12-11, CONTINUITY §8
     item 261): ONE numbered list of the day's followable bets for
@@ -3360,6 +3406,342 @@ def parse_desk_process(proving, slips=None):
             } for c in top],
             "pairs": pairs,
         },
+    }
+
+
+def _ledger_closing_prices():
+    """Programme 3 Block B (item 18): the recorded closing prices
+    (the price at game time) from the graded ledger — the same
+    ledger rows the proving harness scores. Returns
+    {game_id: {"fav": float|None, "dog": float|None,
+               "fav_team": str, "dog_team": str}} or {} when the
+    ledger cannot be read, so the caller ships nothing rather
+    than a guess. The ledger carries no closing draw price, so
+    draw picks honestly have no closing-price cover here."""
+    path = os.path.join(BACKTEST, "ledger_games.csv")
+    out = {}
+    try:
+        with open(path, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                gid = row.get("game_id")
+                if not gid:
+                    continue
+                def _num(key):
+                    try:
+                        v = float(row.get(key) or "")
+                    except (TypeError, ValueError):
+                        return None
+                    return v if v > 1.0 else None
+                out[gid] = {
+                    "fav": _num("closing_price_fav"),
+                    "dog": _num("closing_price_dog"),
+                    "fav_team": row.get("favourite_team") or "",
+                    "dog_team": row.get("dog_team") or "",
+                }
+    except (OSError, ValueError):
+        return {}
+    return out
+
+
+def parse_judging_instruments(proving, desk_process, lane3):
+    """SLIP SELECT Full-Send Programme 3, Block B — JUDGING
+    INSTRUMENTS (items 18, 19, 20). Display only: no board figure,
+    luck bar or graduation rule is changed by anything here.
+
+    ITEM 18 — THE CLOSING-PRICE SCOREBOARD: per candidate, its
+    record against the closing price (the price at game time).
+    The beat rate and covered count come from the board's own
+    closing-price lens (clv_lens, computed by clv_lens.py from the
+    graded rows). The average price edge per bet — how much
+    better, in percent, the price it took was than the game-time
+    price, averaged over its covered bets — is computed here by
+    joining the candidate's own graded receipts to the ledger's
+    recorded closing prices, and is published ONLY where that
+    join reproduces the lens's covered count and beat count
+    exactly (a bench-verified join; see the Block B bench), or,
+    for candidates the lens has no deriver for, where the join
+    itself covers at least 5 bets (labelled as receipt-joined).
+    Candidates with no closing-price cover are listed as not
+    covered; an edge is never invented.
+
+    ITEM 19 — THE CORRELATION-HONEST LUCK BAR: the scaled luck
+    bar (item 230) charges for every active candidate as if each
+    were a separate try. The board's own overlap data says some
+    are near-copies. From the graded receipts, take the
+    measurable field — candidates with at least 20 recorded
+    favourite/underdog picks — and every pair sharing at least
+    10 games: the correlation of their pick patterns (favourite
+    = 1, underdog = 0) on the shared games. Pairs sharing fewer
+    than 10 games are counted as uncorrelated (stated on the
+    face: their picks barely meet). The effective number of
+    separate tries in the measurable field is
+    N^2 / (N + 2 * sum of pairwise correlations) — the standard
+    effective-count formula for correlated tries. Candidates
+    outside the measurable field are counted at full face value
+    (the cautious choice: it keeps the honest bar higher). Both
+    bars are published for the leader; the honest bar is the
+    LOWER of the two whenever the field really is correlated,
+    because fewer separate tries means luck's best expected
+    score is a little lower. This is an indicator, not law.
+
+    ITEM 20 — THE PEEK-PROOF CHECK: an always-valid evidence
+    number (an e-value) for the leader, built bet by bet in
+    graded order from its receipts. Each bet compares the fair
+    chance implied by its own price (1 / price) with a fixed,
+    pre-set hopeful chance 5 points of the remaining way higher;
+    a win multiplies the evidence by hopeful/fair, a loss by
+    (1-hopeful)/(1-fair). Because the hopeful chance is fixed
+    before any bet is read, the running product stays honest no
+    matter how often it is looked at — daily peeking cannot
+    inflate it. 20 or more counts as strong evidence (the
+    always-valid mirror of the usual 1-in-20 line). Indicator
+    only; the graduation law is unchanged."""
+    if not isinstance(proving, dict):
+        return None
+    cands = [c for c in (proving.get("candidates") or [])
+             if isinstance(c, dict)]
+    if not cands:
+        return None
+    closing = _ledger_closing_prices()
+
+    # ---------- item 18: closing-price scoreboard ----------
+    scoreboard = []
+    for c in cands:
+        lens = c.get("clv_lens") or {}
+        picks = lens.get("picks") or 0
+        # receipts joined to the ledger closing prices
+        j_cov = j_pos = 0
+        j_edge_sum = 0.0
+        for r in c.get("receipts") or []:
+            row = closing.get(r.get("game_id") or "")
+            price = r.get("price")
+            if row is None or not isinstance(price, (int, float)):
+                continue
+            side = r.get("pick")
+            if side not in ("fav", "dog"):
+                pt = r.get("pick_team") or ""
+                if pt and pt == row.get("fav_team"):
+                    side = "fav"
+                elif pt and pt == row.get("dog_team"):
+                    side = "dog"
+                else:
+                    continue
+            cp = row.get(side)
+            if cp is None:
+                continue
+            j_cov += 1
+            if price > cp:
+                j_pos += 1
+            j_edge_sum += (float(price) / cp - 1.0) * 100.0
+        lens_cov = lens.get("clv_priced") or 0
+        lens_pos = lens.get("clv_positive") or 0
+        entry = {
+            "id": c.get("id"),
+            "plain": _follow_along_plain_name(c),
+            "picks": picks,
+            "covered": 0,
+            "beat": 0,
+            "beat_rate_pct": None,
+            "avg_edge_pct": None,
+            "source": None,
+            "note": lens.get("note") or "",
+        }
+        if "struck at the closing price by design" in (lens.get("note") or ""):
+            # its price IS the game-time price, so the edge is
+            # zero by construction — shown as such, never as a
+            # 0% beat rate
+            entry["covered"] = lens_cov
+            entry["beat"] = lens_pos
+            entry["avg_edge_pct"] = 0.0
+            entry["source"] = "board closing-price lens"
+            entry["struck_at_close"] = True
+        elif lens_cov > 0 and lens.get("clv_positive_rate_pct") is not None:
+            entry["covered"] = lens_cov
+            entry["beat"] = lens_pos
+            entry["beat_rate_pct"] = lens.get("clv_positive_rate_pct")
+            entry["source"] = "board closing-price lens"
+            if j_cov == lens_cov and j_pos == lens_pos and j_cov:
+                entry["avg_edge_pct"] = round(j_edge_sum / j_cov, 2)
+        elif j_cov >= 5:
+            entry["covered"] = j_cov
+            entry["beat"] = j_pos
+            entry["beat_rate_pct"] = round(100.0 * j_pos / j_cov, 1)
+            entry["avg_edge_pct"] = round(j_edge_sum / j_cov, 2)
+            entry["source"] = "receipts joined to recorded closing prices"
+        scoreboard.append(entry)
+    scoreboard.sort(key=lambda e: (-(e["covered"] or 0),
+                                   -(e["avg_edge_pct"] or 0),
+                                   e["id"] or ""))
+
+    # ---------- leader (items 19 + 20) ----------
+    leader_id = None
+    if isinstance(lane3, dict):
+        leader_id = ((lane3.get("prosecution") or {})
+                     .get("candidate_id"))
+    leader = next((c for c in cands if c.get("id") == leader_id),
+                  None)
+    if leader is None:
+        pool = [c for c in cands
+                if ((c.get("forward_record") or {}).get("priced")
+                    or 0) >= 100]
+        if pool:
+            leader = max(pool, key=lambda c: (
+                (c.get("forward_record") or {}).get("roi_pct")
+                or -1e9))
+    if leader is None:
+        return {"clv_scoreboard": scoreboard}
+    leader_id = leader.get("id")
+    fr = leader.get("forward_record") or {}
+    leader_roi = fr.get("roi_pct")
+
+    # ---------- item 19: correlation-honest luck bar ----------
+    import math as _math
+    def _pick_vec(c):
+        d = {}
+        for r in c.get("receipts") or []:
+            if r.get("pick") in ("fav", "dog") and r.get("game_id"):
+                d[r["game_id"]] = 1 if r["pick"] == "fav" else 0
+        return d
+    vecs = {}
+    for c in cands:
+        v = _pick_vec(c)
+        if len(v) >= 20:
+            vecs[c.get("id")] = v
+    meas_ids = sorted(vecs)
+    n_meas = len(meas_ids)
+    rho_sum = 0.0
+    pairs_measured = 0
+    pairs_total = n_meas * (n_meas - 1) // 2
+    strongest = None
+    for i in range(n_meas):
+        for j in range(i + 1, n_meas):
+            a, b = meas_ids[i], meas_ids[j]
+            da, db = vecs[a], vecs[b]
+            shared = set(da) & set(db)
+            if len(shared) < 10:
+                continue
+            xa = [da[g] for g in shared]
+            xb = [db[g] for g in shared]
+            ma = sum(xa) / len(xa)
+            mb = sum(xb) / len(xb)
+            va = sum((x - ma) ** 2 for x in xa)
+            vb = sum((x - mb) ** 2 for x in xb)
+            if va <= 0 or vb <= 0:
+                continue
+            rho = (sum((x - ma) * (y - mb) for x, y in zip(xa, xb))
+                   / _math.sqrt(va * vb))
+            rho_sum += rho
+            pairs_measured += 1
+            if strongest is None or rho > strongest["rho"]:
+                strongest = {"a": a, "b": b, "shared": len(shared),
+                             "rho": round(rho, 3)}
+    n_eff_meas = None
+    if n_meas:
+        denom = n_meas + 2.0 * rho_sum
+        n_eff_meas = (n_meas * n_meas / denom) if denom > 0 else float(n_meas)
+        n_eff_meas = max(1.0, min(float(n_meas), n_eff_meas))
+    testers = (desk_process or {}).get("testers_active") or len(
+        [c for c in cands if c.get("status") == "active"]) or n_meas
+    n_eff_total = None
+    if n_eff_meas is not None:
+        n_eff_total = max(1.0, (testers - n_meas) + n_eff_meas)
+    luck = (desk_process or {}).get("luck_bar") or {}
+    leader_luck = luck.get(leader_id) or {}
+    bar_old = leader_luck.get("luck_roi_pct")
+    bar_honest = None
+    if bar_old is not None and testers > 1 and n_eff_total:
+        # same per-bet spread as the published bar, re-scaled by
+        # the effective count's expected-max factor alone
+        e_old = _expected_max_normal(testers)
+        e_new = _expected_max_normal(n_eff_total)
+        if e_old > 0:
+            bar_honest = round(bar_old * e_new / e_old, 2)
+    honest = {
+        "testers_counted_before": testers,
+        "measurable_strategies": n_meas,
+        "pairs_measured": pairs_measured,
+        "pairs_total": pairs_total,
+        "effective_in_measurable": (round(n_eff_meas, 1)
+                                    if n_eff_meas is not None else None),
+        "effective_total": (round(n_eff_total, 1)
+                            if n_eff_total is not None else None),
+        "strongest_pair": strongest,
+        "leader_id": leader_id,
+        "leader_roi_pct": leader_roi,
+        "bar_before_pct": bar_old,
+        "bar_honest_pct": bar_honest,
+        "leader_clears_before": (leader_roi is not None
+                                 and bar_old is not None
+                                 and leader_roi > bar_old),
+        "leader_clears_honest": (leader_roi is not None
+                                 and bar_honest is not None
+                                 and leader_roi > bar_honest),
+        "direction_plain": None,
+    }
+    if bar_old is not None and bar_honest is not None:
+        if bar_honest < bar_old:
+            honest["direction_plain"] = (
+                "The honest bar is LOWER than the old bar: some "
+                "strategies pick so alike that they are really "
+                "fewer separate tries than the headcount, and "
+                "fewer separate tries means the luckiest no-skill "
+                "run is expected to reach a little less.")
+        elif bar_honest > bar_old:
+            honest["direction_plain"] = (
+                "The honest bar is HIGHER than the old bar: the "
+                "measurable strategies pick differently enough "
+                "that the field counts as more separate tries "
+                "than the raw headcount suggested.")
+        else:
+            honest["direction_plain"] = (
+                "The honest bar matches the old bar: measured "
+                "pick overlap does not change the count of "
+                "separate tries.")
+
+    # ---------- item 20: peek-proof evidence for the leader ----------
+    def _receipt_key(r):
+        m = re.match(r"S(\d+)-(\d+)", str(r.get("game_id") or ""))
+        return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    log_e = 0.0
+    seq_bets = 0
+    for r in sorted(leader.get("receipts") or [], key=_receipt_key):
+        price = r.get("price")
+        res = r.get("result")
+        if res not in ("won", "lost"):
+            continue
+        if not (isinstance(price, (int, float)) and price > 1.0):
+            continue
+        fair = 1.0 / float(price)
+        hopeful = min(0.99, fair + 0.05 * (1.0 - fair))
+        if res == "won":
+            log_e += _math.log(hopeful / fair)
+        else:
+            log_e += _math.log((1.0 - hopeful) / (1.0 - fair))
+        seq_bets += 1
+    e_value = round(_math.exp(log_e), 2) if seq_bets else None
+    sequential = {
+        "leader_id": leader_id,
+        "bets": seq_bets,
+        "e_value": e_value,
+        "strong_line": 20,
+        "strong": bool(e_value is not None and e_value >= 20),
+        "plain": (
+            "Peek-proof evidence: " + (
+                "not enough graded bets yet to read."
+                if e_value is None else
+                ("%.2f — strong evidence (20 or more) that this "
+                 "record is not just luck, and safe to check every "
+                 "day: looking often cannot inflate it."
+                 % e_value) if e_value >= 20 else
+                ("%.2f — not strong yet (strong is 20 or more). "
+                 "It is safe to check every day: looking often "
+                 "cannot inflate this number." % e_value))),
+    }
+    return {
+        "clv_scoreboard": scoreboard,
+        "honest_luck_bar": honest,
+        "sequential": sequential,
+        "leader_id": leader_id,
     }
 
 
@@ -4727,6 +5109,7 @@ def main():
                                     status["bankroll"])
     if follow_list is not None:
         status["follow_list"] = follow_list
+        status["follow_list_text"] = build_follow_list_text(follow_list)
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history
@@ -4736,6 +5119,9 @@ def main():
     lane3 = parse_lane3_studies()
     if lane3 is not None:
         status["lane3_studies"] = lane3
+    judging = parse_judging_instruments(proving, desk_process, lane3)
+    if judging is not None:
+        status["judging"] = judging
     who_pays = parse_who_pays()
     if who_pays is not None:
         status["who_pays"] = who_pays

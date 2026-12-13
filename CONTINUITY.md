@@ -1,4 +1,33 @@
-Last updated: 2026-12-13 (owner critique —
+Last updated: 2026-12-13 (owner order —
+ITEMS 278-306: FULL-SEND PROGRAMME
+#3 — THE 33-ITEM EXISTENCE LIST #2
+EXECUTED IN FULL: THE CAPTURE CHAIN
+SUPERVISES ITSELF AND THE LOCK HAS
+A DEADLINE ALARM; BEATING THE
+CLOSING PRICE BECOMES THE FAST
+SCOREBOARD AND THE LUCK BAR IS
+CORRECTED FOR COPYING; TENNIS IS
+PROVEN CAPTURABLE ON THE SHARP
+FEED (~55-62 PRICED MATCHES A DAY)
+THOUGH ESPN CARRIES NO TENNIS
+ODDS; TWO SLATES A DAY FROM SLIP
+61 AND THE DROP CAPS ARE OFF;
+EVERY GAME GRADES THREE WAYS; THE
+LEADER READS COOLING, ITS FLIP
+RULE IS PRE-REGISTERED AND ITS
+ROLLING 100 ALREADY READS -1.90%;
+THE EXTERNAL CORPSE HUNT OPENS ON
+COVERS; HOCKEY'S TRAIL IS FIXED;
+THE LOOK-AHEAD AUDIT FINDS NO
+LEAKS): plain summary: the system
+now guards its own evidence,
+judges faster, and hunts wider —
+and its leader is cooling on the
+record, with the flip procedure
+written before it is needed. Full
+record: section 8 items 278-306.
+
+Prior stamp: 2026-12-13 (owner critique —
 ITEM 277: LOOK-20 "OBSIDIAN SPORTS,
 SHOW ME THE BETS" — THE TRANSPARENT
 GLASS IS GONE: SOLID CARDS, REAL
@@ -17,7 +46,7 @@ around solid surfaces, pictures,
 and the bets themselves. Full
 record: section 8 item 277.
 
-Prior stamp: 2026-12-13 (owner order —
+Earlier stamp: 2026-12-13 (owner order —
 ITEMS 273-276: THE OBSIDIAN ADOPTION
 PACKAGE — FOUR OF THE OBSIDIAN DESK'S
 STRATEGY-BUILDING PRACTICES ADOPTED:
@@ -28526,3 +28555,977 @@ below is fake-built):**
      correctly carries none). Screenshots
      in /tmp/render20 (ephemeral).
      Build stamps read LOOK-20.
+278. **FULL-SEND PROGRAMME #3 (owner:
+     "Full send", 2026-12-13) — THE
+     33-ITEM EXISTENCE LIST #2,
+     EXECUTED IN FULL.** Items 278-306
+     below are its record, filed by
+     block: never-again first, then
+     the judging instruments, volume,
+     the leader's cooling, corpse-
+     hunting, fingerprints, feeds,
+     money, deep water. Every new
+     registration passed rule 23 +
+     rule 26 or landed study-only on
+     the gate's own verdict; every
+     verdict-shaped item was
+     pre-registered before its first
+     graded game; honest nulls carry
+     their named blockers. Working
+     papers: hidden_files/programme3/
+     (blockA-F outcome files + draft
+     filings). Slip 60 (live) and
+     slip 61's intake were not
+     disturbed by any of it.
+279. **ITEM 26 — THE CAPTURE CHAIN
+     SUPERVISES ITSELF (programme
+     item 26): a slip-agnostic
+     backstop supervisor
+     (hidden_files/programme3's
+     backstop_supervisor.py, installed
+     beside the arm scripts) discovers
+     the currently locked slip each
+     cycle — slip_state.json first,
+     the LOCKED files as fallback —
+     and runs that slip's own
+     backstop, flock-guarded so it can
+     never double-run a chain. Its
+     systemd unit
+     (slip-backstop-supervisor.service)
+     is installed and daemon-reloaded
+     but left DISABLED for today:
+     slip 60's chain rides a
+     hand-started loop mid-slate and
+     a live cutover was judged an
+     unnecessary risk to a live
+     slate. RECOVERY PROVEN on a
+     dummy target (a scratch slip-999
+     tree): the supervisor was
+     SIGKILLed and systemd's
+     Restart=always revived it with
+     cycles resuming; a clean
+     systemctl restart was verified
+     too; the dummy was removed and
+     slip 60's four chain processes
+     verified untouched. THE
+     HEARTBEAT ALARM IS LIVE NOW:
+     chain_heartbeat_check.py (fresh
+     backstop status within 20
+     minutes, the designed
+     window-closed silence exempted)
+     runs every 30 minutes as the
+     cron slip-chain-heartbeat-watch;
+     verified end to end — the live
+     heartbeat read OK (3.3 minutes
+     old, exit 0) and a synthetic
+     stale heartbeat (182.6 minutes,
+     on a /tmp copy — the live file
+     was never touched) fired exit 2
+     with the alarm written. NAMED
+     RESIDUAL, stated plainly: boot
+     persistence becomes real at the
+     NEXT slip's arming, when the
+     daily intake enables the unit
+     (systemctl enable --now) instead
+     of hand-starting a loop; until
+     then the heartbeat alarm is the
+     net under slip 60.
+280. **ITEM 27 — THE LOCK DEADLINE
+     ALARM (programme item 27): if
+     tomorrow's slip is not locked by
+     8:00 PM Calgary, the alarm fires
+     that evening — it can no longer
+     be discovered the next morning.**
+     lock_deadline_check.py reads a
+     lock as a slipNN_LOCKED.json
+     whose slate carries at least one
+     game kicking off on the target
+     Calgary date. Verified both
+     ways: pointed at 2026-12-20 (no
+     lock) it fires ALARM, exit 2;
+     pointed at slip 60's 2026-12-13
+     slate it stays silent, exit 0.
+     Registered as the cron
+     slip-lock-deadline-alarm, daily
+     20:05 America/Edmonton. The
+     daily intake job it complements
+     was located and NOT rewritten:
+     cron slip-daily-intake,
+     daily@17:24:47, definition in
+     the goal's crons/daily folder.
+281. **ITEM 18 — BEATING THE CLOSING
+     PRICE: THE FAST SCOREBOARD
+     (programme item 18). The
+     exporter now ships
+     status.judging.clv_scoreboard
+     for all 108 candidates and the
+     site carries a "Beating the
+     closing price" panel on the
+     Leaders pane: how often a
+     strategy's taken price beat the
+     price at game time, and its
+     average price edge per bet —
+     published only where the
+     receipts-to-closing join exactly
+     reproduces the board's own
+     closing-price lens counts (or
+     the strategy self-covers at
+     least 5 bets, labelled as such).
+     THE LEADER: INVERSE-VANGUARD,
+     193 bets covered, beat the
+     close on 31.1%, average edge
+     +3.19% a bet. 53 of 108
+     candidates are covered, 46 with
+     a published edge; the rest read
+     not covered — never invented.
+     Strategies struck at the close
+     show edge 0 by design, never a
+     fake 0% beat rate. Bench: 6
+     hand-checked games against the
+     ledger plus 3 full-line rebuilds
+     — 11/11 PASS. The panel's plain
+     words: a strategy that keeps
+     taking better prices than the
+     game-time price is earning its
+     keep before profit can prove it.
+     Display only — no law reads it.
+282. **ITEM 19 — THE LUCK BAR,
+     CORRECTED FOR STRATEGIES THAT
+     COPY EACH OTHER (programme
+     item 19), AND ITEM 20 — THE
+     PEEK-PROOF LINE (programme
+     item 20). The scaled luck bar
+     assumed every candidate is an
+     independent guesser; the board's
+     own overlap says otherwise. On
+     the measurable field of 31
+     strategies (116 of 465 pairs
+     measurable; the strongest pair,
+     anti-portfolio / anti-portfolio-2,
+     agrees perfectly, correlation
+     1.000) the effective number of
+     independent tries is 24.5, and
+     counting unmeasured strategies
+     at full face value the board's
+     effective total is 87.5 of 94.
+     The honest bar therefore reads
+     +24.45% against the old bar's
+     +24.71% — it moved DOWN, because
+     correlated strategies are fewer
+     separate tries, so luck's best
+     expected score is lower. The
+     exporter publishes both bars;
+     the leader at +14.17% on 264
+     stands below BOTH. An indicator,
+     not a law change — graduation
+     still reads the standing bar.
+     (The current board's overlap row
+     for the leader / PORTFOLIO-TOP3
+     pair reads 82.5% on 120 shared
+     games; the 88.2% / 119 figure
+     was an earlier grading's.)
+     ITEM 20: an always-valid e-value
+     for the leader over its 264
+     graded receipts reads 3.31 —
+     published in plain words as
+     "not strong yet" (strong = 20) —
+     so daily checking no longer
+     inflates luck. It sits beside
+     the luck bar on the panel and
+     on the leader's strategy page.
+283. **ITEM 22 — THE TEAM IS THE
+     HEADLINE (programme item 22).**
+     Home now leads its studies with
+     a gold-bordered team panel taken
+     from the standing lane-3 study
+     output only (no new selection
+     logic): the overlap-free top-five
+     team stands at +26.24% —
+     $405.33 made at flat $5, 151 won
+     / 158 lost on 309 bets — its
+     five members named, and its
+     discovery-taxed bar (+19.20%,
+     the luckiest of 47 tries) shown
+     beside it: the team CLEARS its
+     taxed bar. Display only; the
+     desk is graded on this line
+     first from here on, graduations
+     as supporting evidence.
+284. **ITEM 1 — TENNIS: THE PRICED
+     ROUTE IS THE SHARP FEED; THE
+     ESPN ROUTE IS AN HONEST NULL
+     (programme item 1). Probed
+     live: ESPN's tennis scoreboard
+     serves complete fixtures (names,
+     times, rounds) but carries NO
+     odds object at any level on any
+     probed day — 239 competitions
+     across the ASB Classic 2026 and
+     the 2025 slams, odds null
+     everywhere; the summary endpoint
+     answers HTTP 400 and the core
+     odds API counts 0. A slam day
+     (Calgary 2025-01-19) offers 42
+     fixtures, 0 priceable through
+     ESPN — DraftKings-via-ESPN does
+     not exist for tennis, and that
+     is the named blocker. The
+     working priced route is the
+     desk's own sharp feed (the
+     Pinnacle guest API already used
+     by the reference-price capture
+     and the round-16 tennis ghost
+     arm): filmed days show 124
+     fixtures / 62 priced (Dec 3)
+     and 115 / 55 (Dec 7). Landed:
+     data_core/tennis_intake.py on
+     top of the existing
+     tennis_capture.py — intake-ready
+     game records in the standard
+     shape, the provider honestly
+     stamped as the sharp feed, every
+     drop named; an off-season dry
+     run on Dec 12 pulled 2 fixtures,
+     0 priced, both named drops.
+     The 5-step integration spec is
+     in programme3/blockC.md. NOT
+     wired into the live lock path —
+     tennis enters a slip only by a
+     separate landing; what this item
+     proves is that on a normal day
+     the feed offers roughly 55-62
+     priced matches, which is the
+     volume case in real numbers.
+285. **ITEMS 2+5 — TWO SLATES A DAY
+     BY DEFAULT, THREE ON BIG
+     WEEKENDS (programme items 2
+     and 5), AND ITEM 3 — THE DROP
+     CAPS ARE OFF (programme item
+     3). Policy written into the
+     intake path the daily job reads,
+     binding from slip 61:
+     data_core/intake_policy.py
+     (BIND_FROM_SLIP = 61, imported
+     by auto_slip) plus the written
+     amendment at
+     programme3/intake_amendment_
+     slip61.md. Weekdays run two
+     slates split at 17:00 Calgary;
+     Saturday/Sunday run three
+     (12:00 / 17:00 splits) when the
+     day offers at least 45 priced
+     games; the item-237 60+ rule
+     stays as a floor, not the
+     trigger. Bench, all pass: slip
+     60's 29 games split morning 24 /
+     evening 5 (a Sunday under the
+     triple threshold); slip 57's 40
+     split 11 / 29; a synthetic
+     50-game Saturday splits
+     24 / 17 / 9. ITEM 3: the soccer
+     (20), college basketball (6) and
+     total (40) capture caps are
+     removed in auto_slip.capture_day
+     (caps set to None behind an
+     assert guard); the drop-by-name
+     discipline is untouched — every
+     drop still carries its name and
+     reason. Slip-56 bench: of its
+     48 named drops, 28 were priced
+     cap drops (every one college
+     basketball) and all 28 would now
+     be carried; the 20
+     incomplete-price drops stay
+     dropped, as they should.
+286. **ITEM 4 — EVERY GAME NOW
+     GRADES THREE WAYS (programme
+     item 4). data_core/proving/
+     market_records.py is wired into
+     auto_grade as stage 11b and
+     writes proving/market_records.
+     json — spread and totals records
+     kept strictly SEPARATE from the
+     moneyline proving board, whose
+     fresh count it never touches.
+     Bench on slips 49-58: the
+     leader's spread record
+     REPRODUCES the item-257 study
+     exactly — INVERSE-VANGUARD
+     100-67, +17.19% against the
+     frozen spread; its totals study
+     line reads 83-74, -3.06%, also
+     matching. The kings' spread
+     lines (37 priced each): Legacy
+     21-16 +26.11%, Regime 18-19
+     +6.98%, Quantum 17-20 +4.89%,
+     Selector 16-21 -0.38%, Vanguard
+     19-18 -20.76%. The kings share
+     one totals study line (24-13,
+     +17.65%) because a totals line
+     does not depend on the pick and
+     they played the same 37 games —
+     expected, and stated on the
+     record rather than dressed as
+     five separate results.
+287. **ITEM 6 — THE FLIP RULE FOR
+     INVERSE-VANGUARD, PRE-REGISTERED
+     (programme item 6; full text
+     programme3/draft_item6.md, judged
+     later exactly as written). THE
+     TRIGGER: at any grading, take
+     the leader's last 100 priced
+     fresh receipts in board order,
+     flat 25m at recorded prices; the
+     rule fires if and only if that
+     rolling-100 return is strictly
+     below 0.00% (exactly 0.00% does
+     not fire; fewer than 100 priced
+     receipts cannot fire). FIRING
+     DOES THREE THINGS AND NOTHING
+     ELSE: (a) the fade's twin — the
+     line backing Vanguard's own
+     picks, measured by the existing
+     twin machinery — is named in
+     that grading's words the
+     STANDING CHALLENGER LINE TO
+     WATCH (a naming, not a seat);
+     (b) the fade's chosen-bet
+     feeding stops from that grading,
+     its board scoring untouched;
+     (c) NO AUTOMATIC FLIP — the next
+     grading must state a verdict in
+     words: "flip", "hold the fade",
+     or "retire both lines". NOT
+     triggers: the pooled record
+     crossing zero, any other window,
+     a cooling read alone, the twin
+     leading on its own, any single
+     sport or band, the luck bar
+     moving. THE CURRENT READ,
+     information only: at the last
+     board the rolling 100 (receipts
+     S54-29..S58-18) already reads
+     -1.90% (-47.55m, 45W/55L). The
+     rule is first evaluated at the
+     first grading after this filing
+     — it is NOT applied to that
+     board retroactively — and on
+     unchanged form it may fire at
+     that first evaluation, with
+     exactly the three consequences
+     above.
+288. **ITEM 9 — THE COOLING
+     PROTOCOL, PRE-REGISTERED LAW
+     (programme item 9; full text
+     programme3/draft_item9.md), AND
+     ITS FIRST READ. THE LAW: for
+     any candidate holding the
+     proven-leader seat, at each
+     grading split its priced fresh
+     receipts in board order into two
+     halves (first floor(n/2), then
+     the rest), each half's return
+     computed flat at recorded
+     prices. The leader reads
+     COOLING if and only if n is at
+     least 100, the first half is
+     positive, and the second half
+     is strictly below half the
+     first. A COOLING read does
+     three things: (a) the era stamp
+     is flagged COOLING on the board
+     with both halves published;
+     (b) up to two challenger
+     registrations from the leader's
+     own cell autopsy are
+     commissioned through rules 23
+     and 26 — a cap, not a quota;
+     (c) the leader's follow-list
+     prominence is UNCHANGED —
+     cooling is never a silent
+     demotion. It is not a kill, a
+     bust or a parking, and it is
+     re-read fresh at every grading,
+     never latched. FIRST READ:
+     INVERSE-VANGUARD IS COOLING at
+     the current board — first half
+     +26.20% (132 priced, +864.71m),
+     second half +2.14% (132 priced,
+     +70.70m), and +2.14% is below
+     half of +26.20%. The read only;
+     its commissioning is discharged
+     by item 289's two registrations.
+289. **ITEM 7 — THE FADE, CUT INTO
+     CELLS (programme item 7). The
+     leader's 264 receipts cut by
+     sport x price band (the board's
+     round-20 bands) x which side of
+     the favourite it sat on,
+     published at data_core/proving/
+     fade_cell_autopsy_inverse_
+     vanguard.md/.json. THE FINDING:
+     the edge is spread thin, not
+     concentrated — only one cell
+     with 30+ priced bets is positive
+     at all, and it is flat (hockey,
+     prices 1.50-1.99, home side: 30
+     priced, +0.55%). The engine is
+     the 2.50-3.49 band as a whole
+     (pooled 59 priced, +40.44%).
+     Two sport x band cells were
+     drafted with rule-23 mechanisms
+     naming the payer (soccer
+     2.50-3.49: 30 priced, +43.67%;
+     basketball 2.50-3.49: 29 priced,
+     +37.10%) and registered through
+     the real path (registry 108 to
+     110, the originals verified
+     byte-identical). THE GATE'S
+     VERDICT ON BOTH, VERBATIM:
+     STUDY-ONLY — "kind
+     'inverse_vanguard_cell' is not
+     scorable by any merged module."
+     No pass was forced; the two
+     lines sit as studies. NAMED
+     FOLLOW-UP OWED: merging the
+     cell scorer (kept at
+     programme3/blockD_specs/) at the
+     four merge points named in
+     draft_item7.md is a separate
+     act; until it lands, these two
+     studies cannot score a game.
+290. **ITEM 8 — WHAT VANGUARD IS
+     ACTUALLY WRONG ABOUT
+     (programme item 8). The bias
+     study is published at
+     data_core/proving/vanguard_bias_
+     study.md/.json. VERDICT: there
+     is no single pooled bias —
+     favourites/dogs and home/away
+     both read flat (pooled +1.61%;
+     soccer draws burn both sides,
+     so the king's record and the
+     fade's are not mirrors). The
+     one systematic bias is
+     sport-conditional: Vanguard is
+     an anti-signal in hockey
+     (-33.45% on 59 picks, every one
+     of them a dog) and basketball
+     (-19.64%), and a genuine signal
+     in soccer (+44.60%) — the fade
+     works where the king is worst
+     and is dragged by the sport
+     where he is right. A direct-bet
+     spec, VG-FADE-NONSOCCER, is
+     drafted in draft_item8.md and
+     left UNREGISTERED, as the item
+     prescribed: it registers only
+     when its own registration act
+     runs it through rules 23 and 26.
+291. **ITEM 21 — PROVE-OR-PARK
+     SEASON, PRE-REGISTERED
+     (programme item 21; full text
+     programme3/draft_item21.md).
+     NOTHING IS PARKED BY THIS
+     FILING. THE POPULATION: the 93
+     candidates whose who-pays line
+     reads "Payer not named"
+     (who_pays.json is the source of
+     truth), read as they stand AT
+     the deadline grading — a
+     candidate that files a
+     payer-naming mechanism before
+     the deadline leaves the
+     population by doing so, which
+     is the point of the season. THE
+     DEADLINE, DATED BY GAMES: the
+     first grading at which the
+     board's fresh-game count
+     reaches 400 priced fresh games
+     (264 today). AT THAT GRADING,
+     every population candidate with
+     fewer than 100 priced fresh bets
+     that is not exempt is PARKED to
+     study-only, by name, in that
+     grading's report: its record
+     frozen and published as it
+     stands, no further scoring, no
+     seat — parking, not burial (no
+     family ban); revival only by a
+     payer-naming rule-23 filing
+     plus a rule-26 pass, earning a
+     NEW record from zero while the
+     frozen one stays as history.
+     EXEMPT, exactly: sitting kings;
+     the proven leader at the
+     deadline; graduates; and any
+     candidate at 100+ priced.
+     Challengers, parents, recent
+     registrations and small positive
+     records are NOT exempt. Read at
+     today's board: five of the 93
+     already stand at 100+ priced
+     (forward-1 175, totals-extreme-
+     fade 114, margin-elo 246,
+     fade-all 187, portfolio-top3
+     127); the leader is not in the
+     population at all.
+292. **ITEM 10 — THE EXTERNAL
+     CORPSE HUNT OPENS: COVERS
+     WORKS, OLBG DOES NOT
+     (programme item 10). Covers'
+     public consensus pages are
+     plain server-rendered HTML
+     (HTTP 200 on a direct read;
+     their robots file does not bar
+     the consensus paths). Built:
+     data_core/proving/external_
+     corpses/capture_covers_
+     consensus.py; its first kept
+     snapshot (covers_consensus_
+     20261213-070415Z.json) holds 64
+     matchup rows — NFL 30, college
+     basketball 18, NBA 8, college
+     football 4, NHL 4 — stamped
+     07:04:15Z with every game
+     tipping at 18:00Z or later:
+     pre-tip capture proven by the
+     stamps themselves. The picker
+     here is the crowd, not a named
+     person. OLBG IS AN HONEST
+     NULL for per-picker capture:
+     its public pages surface only
+     profitable tipsters, the full
+     tables are a script-only shell
+     (161 KB of page, zero table
+     data), and profiles carry
+     season aggregates — no dated
+     per-pick rows exist to capture.
+     Nothing was scraped behind a
+     wall, no account was made.
+293. **ITEM 13 — A NAMED CORPSE:
+     THE WATCH NAME AND THE
+     FALLBACK (programme item 13).
+     No external picker is nameable
+     as a corpse under the standing
+     scope (a corpse needs at least
+     100 dated pre-game picks graded
+     by the desk; no reachable
+     source publishes them). Filed
+     as a WATCH name only:
+     "bowhillbear" (OLBG football —
+     annual profit -1097 to a
+     10-point stake, 38% strike
+     rate, read live on the day):
+     watched, not faded, until a
+     capturable pick record exists.
+     THE INTERNAL FALLBACK, named
+     and verified from the day's own
+     records: Dissent-VG, -40.88%
+     on 30 priced (8 won / 22 lost).
+     CORRECTION ON THE RECORD: the
+     -43.87% figure carried for
+     Dissent-VG since the item-257
+     corpse scan does not match
+     today's records; -40.88% on 30
+     priced is the verified line and
+     supersedes it wherever the two
+     disagree.
+294. **ITEM 12 — THE OPENER IS A
+     PICKER, AND IN BASKETBALL IT
+     IS A CORPSE (programme item
+     12). data_core/proving/opener_
+     catalogue.py writes opener_
+     catalogue.json. Coverage,
+     exact: an opening price pair
+     stands on 536 of 872 ledger
+     rows — all 264 fresh games
+     complete; 272 of 608 baseline
+     rows (the other 336 are honest
+     nulls, no opener was ever
+     recorded for them). On the
+     fresh record the opener's own
+     pick returns -7.04% overall —
+     mostly the bookmaker's margin.
+     But BASKETBALL is wrong beyond
+     the margin BOTH ways: backing
+     the opener's pick returns
+     -16.05%, fading it +11.15%, on
+     105 games. A lead, not a
+     verdict — nothing is registered
+     on it here. Hockey's opener was
+     RIGHT (+16.85%; fading it
+     -37.07%), and soccer has no
+     corpse in its opener (draws eat
+     both sides).
+295. **ITEMS 14+15 — THE LATE-RUSH
+     TWINS SIT AS STUDIES, AND THE
+     STEAM-CLUSTER HUNT FINDS NONE
+     (programme items 14 and 15).
+     ITEM 14: late-rush-follow and
+     late-rush-fade were specified
+     (data_core/proving/lane2_specs/
+     late-rush-{follow,fade}-5.json)
+     with rule-23 mechanisms; the
+     no-news leg reads only fields
+     the capture actually writes
+     (the item-269 join). Both were
+     registered through the real
+     path (registry 110 to 112,
+     seals verify, originals
+     byte-identical). THE GATE'S
+     VERDICT ON BOTH: STUDY-ONLY —
+     0 priced fires on the 964-game
+     rehearsal tape, so there was
+     nothing to rehearse on. They
+     sit as studies; the fresh
+     record will either give the
+     rehearsal tape fires to judge
+     or it will not. Noted tooling
+     lag, named: register_candidate.
+     py's kind list omits lane-2 /
+     reason-first modules that the
+     proving harness itself merges;
+     the registrations ran with
+     --scorer-module pointed at the
+     production modules.
+     ITEM 15: steam clusters —
+     three or more games in one
+     league rushing the same way
+     inside one clock hour —
+     catalogued over the 193
+     trail-carrying games
+     (data_core/proving/steam_
+     clusters.py/.json, a sibling
+     file; the fingerprint catalogue
+     itself untouched). HONEST
+     NULL: ZERO clusters at both
+     the 3-point and 5-point sizes;
+     the largest same-hour group is
+     2 (Liga BetPlay, slip 56 games
+     10 and 11). Sensitivity
+     variants (tip-hour anchor,
+     sport-only grouping) also read
+     zero. The small-sample warning
+     stands on the file's face.
+296. **ITEM 17 — TWO-BOOK TRUTH:
+     THE SHARP BOOK NOW WATCHES
+     ALONGSIDE (programme item 17).
+     What the frozen record holds:
+     a sharp-book reference price on
+     268 of 872 ledger rows, but
+     only 47 of the 264 fresh games
+     (the prediction-market witness
+     covers 45 rows, none fresh).
+     The route probe (data_core/
+     proving/second_book_probe.py,
+     its result kept beside it)
+     found the sharp book's public
+     feed live — 18 basketball and
+     88 soccer matchups on read —
+     and on copies of slip 60 it
+     captured basketball 5 of 5,
+     soccer 14 of 20, hockey 0 of 4:
+     the reference route carries no
+     hockey sport code (the item-240
+     hockey fallback lives in the
+     closing-price route, not this
+     one — the named gap). Landed
+     ALONGSIDE the closing chain,
+     never inside it:
+     data_core/second_book_watcher.py
+     (read-only on slip files, its
+     own side-file output); its
+     first live run, pre-tip, put
+     sharp-book pairs on 19 of slip
+     60's 29 games (data_core/
+     second_book/second_book_slip60_
+     20261213-070840Z.json), the
+     slip's own files asserted
+     byte-identical afterwards.
+297. **ITEM 16 — HOCKEY'S PRICE
+     TRAIL IS FIXED AT THE WRITER
+     (programme item 16). Root
+     cause, two cuts: the live
+     trail writer's slip-game loader
+     filtered to basketball and
+     soccer only, and the halftime
+     board path has no hockey
+     branch — so hockey games were
+     never even attempted. The fix
+     lives in the writer itself
+     (a trail-sports set plus the
+     NHL board path and its own
+     board-path wrapper; the
+     halftime arm unchanged) and in
+     the backstop template the next
+     slips' arms are built from
+     (arm_backstop_template.py now
+     carries hockey as
+     trail-eligible). Those are
+     exactly the files future arms
+     inherit; slip 60's running
+     backstop file was NOT touched.
+     Bench: replaying slip 58's
+     route wrote 4 priced NHL trail
+     rows (e.g. slip 58 game 9,
+     Detroit at New York Rangers,
+     Final/OT, at 1.7407 / 2.14).
+     From the next slip onward the
+     fingerprint study can see
+     hockey; slips 49-60's missing
+     hockey trails stay missing
+     history, never back-filled.
+298. **ITEM 23 — NEWS BEYOND THE
+     NBA: HOCKEY WIRED ON THE
+     FALLBACK, COLLEGE BASKETBALL
+     AN HONEST NULL (programme item
+     23). news_capture_beyond_nba.py
+     now sits beside the NBA
+     fetcher. NHL: no official
+     league injury report exists —
+     the named missing source (the
+     league's own API carries no
+     injury product and timed out on
+     read) — so the ESPN injuries
+     feed is wired as the named
+     fallback and live-verified:
+     29 teams, 112 player rows, 18
+     listed out. College basketball:
+     the ESPN endpoint returns an
+     empty list and no official
+     NCAA source exists — recorded
+     as a null, not dressed as
+     coverage.
+299. **ITEM 24 — LINEUP-DROP MOVES:
+     THE DESIGN IS FILED, THE
+     PILOT IS AN HONEST NULL
+     (programme item 24). ESPN's
+     match summaries do carry
+     lineups (starters and
+     formations verified live) but
+     publish NO timestamp for when
+     the lineup dropped, and our
+     trail writer only fetches
+     prices in and after the game
+     window: of 83 soccer games with
+     trails, 62 carry rows in the
+     75-to-45-minutes-before window
+     and ZERO of those rows are
+     priced. Pilot count: 0. The
+     blocker is named exactly —
+     no lineup publication time and
+     no priced rows in the window —
+     and the extension design
+     (draft_item24.md) waits on a
+     pre-game priced trail, which
+     is a capture change, not a
+     study change.
+300. **ITEM 25 — TRAVEL, REST AND
+     ALTITUDE, FROZEN PER GAME
+     (programme item 25). The old
+     altitude freeze step was
+     inspected first: it holds a
+     round-32 differential only and
+     has never captured a game — it
+     was left untouched. Built
+     instead from lock-time fixture
+     facts only: data_core/
+     travel_features.py writes
+     data_core/travel_features.json
+     covering all 264 graded games —
+     rest days on 293 of 528 team
+     rows, travel between
+     consecutive venues on 187 of
+     528, altitude on the 4 games
+     that have it (Utah's teams at
+     1,288 m, Denver's Nuggets at
+     1,609 m), and 26 back-to-back
+     games flagged. Ten sample games
+     benched with their sources.
+     Future registrations may read
+     these fields; no existing
+     frozen spec was changed to
+     use them.
+301. **ITEM 28 — THE PARLAY LAB
+     GOES FORWARD, PRE-REGISTERED
+     FROM SLIP 61 (programme item
+     28; full text draft_item28.md).
+     From slip 61 onward, the daily
+     picks of whoever the proven-
+     leader record names at that
+     slip are bundled chronologically
+     (kickoff, then game id) into
+     non-overlapping 3/4/5/6/7-leg
+     parlays at lock prices, flat $5
+     a parlay, graded as they settle;
+     a parlay grades only when every
+     leg's game is graded, and a leg
+     on a game that never grades
+     leaves the parlay open and
+     named — never dropped, never
+     re-bundled. Compute:
+     lane3_studies.forward_parlay(),
+     emitted at each grading beside
+     the what-if study. A
+     portfolio-style leader with no
+     picks of its own forms its legs
+     from its board receipts once
+     graded, never invented before.
+     Bench (machinery, not scored):
+     slip 60's picks as a dry fixture
+     form 9/7/5/4/4 parlays, all
+     open; on graded slip-58 legs the
+     same code settles bundles
+     (3-leg: 6 graded, 2 hits,
+     +$66.91 on $30). The live call
+     today returns 0 legs — waiting
+     for slip 61, honestly. Not a
+     desk bet, not a staking change,
+     not a tip.
+302. **ITEM 29 — THE SIZING SHADOW:
+     CAREFUL SIZING WOULD HAVE PAID
+     LESS, SO FAR (programme item
+     29). sizing_shadow.py adds a
+     quarter-Kelly shadow column to
+     the would-be-live ledger
+     (data_core/proving/lane3_shadow_
+     ledger.json; sizing_shadow.json
+     beside it), computed only from
+     games already graded at the
+     time of each bet — no
+     look-ahead. The shadow's own
+     window (slip 59 onward) has 0
+     graded fires so far: $0.00
+     against $0.00, stated as such.
+     The bench window (slips 49-58)
+     is the information: the leader
+     flat-$5 returned +$187.09
+     against careful sizing's
+     +$30.73; Portfolio Top 3 flat
+     +$119.51 against +$2.16. On
+     this evidence careful sizing
+     mostly shrinks the bets that
+     won. Flat $5 remains the law;
+     this is a study, filed as
+     draft_item29.md.
+303. **ITEM 30 — COPY TODAY'S CARD
+     IN ONE TAP (programme item 30).
+     The exporter now emits
+     status.follow_list_text — the
+     whole follow list as numbered
+     plain-text lines (game, start
+     in Calgary time, pick, price,
+     who called it; a bet with no
+     recorded price prints "price
+     not recorded", never an
+     invented one) — and the follow
+     panel carries a "Copy today's
+     card" button that copies it in
+     one tap, with a fallback for
+     browsers without the clipboard
+     API. Proven on the live slip-60
+     card (13 numbered lines: the
+     main card plus the specialist
+     calls). Harnesses after the
+     change: LOOK-14 24 pass / 2
+     fail (the two pre-existing
+     feed-state items), parlay
+     18/18, follow-list 29/29 — the
+     baselines, unchanged.
+304. **ITEM 31 — THE LOOK-AHEAD
+     AUDIT: NO LEAKS, 29 SUSPECTS
+     NAMED (programme item 31). All
+     112 registry entries audited
+     (the 108 standing specs plus
+     the controls and this
+     programme's new registrations)
+     for any rule reading a field
+     only knowable after tip-off;
+     the table stands at
+     data_core/proving/lookahead_
+     audit.json. VERDICTS: CLEAN 80,
+     SUSPECT 29, UNMAPPED 3, LEAK 0.
+     The suspect class, named: the
+     closing-price-strike strategies
+     — their signal is read pre-tip
+     but the bet is struck at the
+     closing price, so their records
+     carry an execution assumption
+     a live bet could not have had
+     (exposures: sharp-follow-3 on
+     90 priced, sharp-fade-3 on 94,
+     steam-late on 5, fade-late-drift
+     on 7, five more at 0) — and
+     live-lag (61 priced), which is
+     in-game by design and says so.
+     Settlement-side reads were
+     hand-verified as grading, not
+     signal. The 3 unmapped —
+     existence-1 and this programme's
+     two cell studies — are flagged
+     for hand-mapping before anyone
+     relies on them. NO frozen spec
+     was edited; a suspect is a
+     label on the record, not a
+     quiet repair.
+305. **ITEM 32 — THE RED TEAM HAS
+     RUN ONCE, AND FOUND THE BOARD
+     HONEST (programme item 32).
+     data_core/proving/red_team.py
+     recomputes receipts from the
+     ledger independently, checks
+     the board's arithmetic, and
+     hunts stale-data and look-ahead
+     explanations for the leader's
+     record; its charter stands as
+     draft_item32.md (it runs after
+     each grading; it may never
+     touch a frozen spec, a record,
+     or a law). FIRST RUN: 0
+     defects. Two warnings carried
+     on its face: 16 candidates hold
+     records but no board receipts,
+     so they cannot be
+     receipt-audited; and the
+     follow-along's shape mismatches
+     Portfolio Top 3's structure in
+     a named way. One fragility note
+     that deserves its own line: the
+     leader's +597.51m falls to
+     +63.90m if slip 53 is removed —
+     one slip carries most of the
+     leader's profit, which is
+     exactly the kind of fact the
+     red team exists to say out loud.
+306. **ITEM 33 — GRADING THE
+     GRADERS: THE BAR'S CALLS HAVE
+     BEEN RIGHT, ON A THIN SAMPLE
+     (programme item 33). No archive
+     of past luck-bar stamps exists,
+     so the retrospective is a
+     split-stamp reconstruction: the
+     bar's stamps read at the
+     slip-53/54 boundary, then graded
+     on what those candidates did on
+     slips 54-58. Above the bar at
+     the stamp: exactly 1 candidate
+     (live-lag), which afterwards
+     returned +21.52% on 30 bets.
+     Stamped "not yet better than
+     luck": 24 candidates, which
+     afterwards returned -1.23% on
+     854 bets between them. 83 were
+     too thin to stamp either way.
+     The sample is on the study's
+     face — one name above the bar
+     is an anecdote with good
+     posture, not a validation. THE
+     INSTRUMENT IS WHAT LANDS: a
+     stamp log (data_core/proving/
+     stamp_log.jsonl) now records
+     every stamp as it is made —
+     44 recorded for the current
+     board — so the next grading of
+     the graders is evidence, not
+     reconstruction.
