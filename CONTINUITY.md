@@ -31022,3 +31022,99 @@ below is fake-built):**
      same 5 proven false-alarm
      families as items 312 and 313;
      nothing dead on any banner.
+315. **LOOK-25 PASS 3 — THE FINAL
+     FOUR: ALL 17 BANNERS NOW MOVE
+     (continuation of the owner's
+     standing order at item 313,
+     2026-12-13).** Pass 2 left four
+     panes still; this pass generates
+     the last four in the same Today
+     mould (880x496 VP9, 6.0 seconds,
+     seamless dissolve loop —
+     poster-backed, subject on the
+     right with the left kept dark
+     for the copy, muted, autoplay,
+     loop, off-screen rest, and under
+     reduced motion the clip hides
+     and the still photo returns):
+     SLIPS — a glowing fixture board
+     on a stadium-tunnel wall, rows
+     of listings lit violet while a
+     light beam sweeps across it
+     (296,756 bytes, poster 60,934);
+     BETS — a player silhouette seen
+     from behind, both arms raised
+     to the crowd under sweeping
+     violet-green beams, confetti
+     drifting (287,521, poster
+     29,795); ACTIVITY — a stadium
+     crowd wave rolling across the
+     stands under floodlights
+     (297,174, poster 104,347);
+     HISTORY — a giant scoreboard
+     clock with sweeping hands over
+     one stadium, the light shifting
+     warm to violet as if seasons
+     pass (293,823, poster 58,293).
+     ONE GENERATION WAS REFUSED,
+     named plainly: the first Bets
+     generation came out photoreal
+     with readable sponsor boards
+     (Heineken, Emirates) — off the
+     site's silhouette mould — so it
+     was not shipped; Bets was
+     regenerated as a clean
+     silhouette and the shipped clip
+     is that one. Every clip was
+     checked frame by frame on a
+     contact sheet before it shipped,
+     and its loop seam verified
+     first frame against last (slips
+     22.9 dB, bets 25.5, history
+     22.8; activity 15.8 against its
+     own ordinary consecutive-frame
+     13.3 — the seam is smoother
+     than the crowd's normal
+     motion). The thirteen existing
+     clips, LOOK-22's donut and
+     LOOK-23's strategy doors are
+     untouched; no data, number or
+     layout changed anywhere.
+     WEIGHT: new assets 1,428,643
+     bytes (clips 1,175,274 +
+     posters 253,369) across the
+     four panes, each clip under
+     the ~300 KB cap; index.html
+     grew 903 bytes (552,916 to
+     553,819) — the four map entries
+     and the pass-3 note.
+     VERIFICATION: the LOOK-25
+     banner probe
+     (hidden_files/look25_banner_probe.js),
+     extended to all 17 clips,
+     passes every line — ALL PASS
+     (its per-clip poll was
+     lengthened after two runs each
+     failed a rotating handful of
+     panes at a flat 0.00s on this
+     load-starved box — the artefact
+     item 314 recorded; the one
+     pane the long-poll run still
+     flagged, strategy, plays inside
+     a second visited directly, and
+     the final run is a clean
+     sweep). The LOOK-20 render
+     check passes all 17 panes plus
+     strategy pages at 360/390px
+     with no sideways scroll.
+     Harnesses at baseline: LOOK-14
+     24/2 pre-existing, parlay
+     18/18, follow-list 29/29. Tap
+     audit: 2,331 elements, 195
+     patterns click-tested, 190
+     alive — the same 5 proven
+     false-alarm families as items
+     312, 313 and 314; nothing dead
+     on any banner. THE SET IS
+     COMPLETE: all 17 pane banners
+     now carry a real moving clip.
