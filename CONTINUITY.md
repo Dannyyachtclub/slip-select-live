@@ -1,4 +1,25 @@
-Last updated: 2026-12-13 (owner order —
+Last updated: 2026-12-13 (improvement loop —
+ITEM 271: SLIP 60'S CAPTURE CHAIN WAS
+DEAD AFTER THE 05:35Z REBOOT — ALL
+THREE ARMS STALE-BOOT WITH NO
+BACKSTOP LOOP RUNNING TO HEAL THEM;
+RESTARTED BY HAND AT 06:32:49Z,
+BACKSTOP BACK ON ITS ~5-MINUTE LOOP,
+NEXT CYCLE ALL-OK WITH 0 RESTARTS,
+CLV'S FIRST POST-RESTART RUN 28
+CAPTURED / 29 RECEIPTS, TRAIL WRITING
+THE DEC-13 FILE — 3H57M BEFORE THE
+FIRST TIP, NO CLOSING WINDOW LOST):
+plain summary: the day's slip was
+locked and armed but its capture
+chain had been silently dead since
+the morning reboot; it is alive and
+proven now, and the named residual
+is that the backstop loop itself has
+no boot persistence. Full record:
+section 8 item 271.
+
+Prior stamp: 2026-12-13 (owner order —
 ITEM 270: LOOK-19 "OBSIDIAN SPORTS" —
 THE SITE TAKES THE OBSIDIAN DESK
 TERMINAL'S FACE AND ITS NAME: DEEP
@@ -27930,3 +27951,54 @@ below is fake-built):**
      slip-select-live; CONTINUITY
      synced byte-identical to
      slip-select-system.
+
+271. **SLIP 60'S CAPTURE CHAIN WAS
+     DEAD AFTER THE 05:35Z REBOOT —
+     RESTARTED AND LIVE-PROVED BEFORE
+     THE FIRST TIP (improvement loop,
+     2026-12-13).** The pre-tip audit
+     found the backstop's last cycle
+     at 01:08:10Z and no arm process
+     alive: the VM rebooted at
+     05:35:35Z and every slip-60 arm
+     (CLV, in-window, live trail) died
+     with it; the backstop loop itself
+     was not running, so nothing was
+     left to heal them — the slip-59
+     failure shape in capture form,
+     caught 3H57M before the first
+     tip (S60-01, 10:30Z). One
+     backstop cycle run by hand at
+     06:32:49Z judged all three arms
+     STALE (stale-boot — last signals
+     01:01–01:10Z predate the boot,
+     no process running) and restarted
+     each detached; the backstop was
+     then put back on its standing
+     ~5-minute loop. LIVE PROOF: the
+     loop's next cycle (06:34:09Z)
+     reads all three arms ok,
+     proc_alive true, restarts 0,
+     ghost ok; the restarted CLV
+     watcher's first full run appended
+     29 receipts (28 CAPTURED; the one
+     NOT_CAPTURED is S60-11, the same
+     route-exhausted game as before
+     the reboot, ghost lens standing);
+     the trail writes the Dec-13 file
+     with all 25 eligible games
+     scheduled. No closing window was
+     lost: every tip is 10:30Z or
+     later and all closing passes are
+     still ahead. The 01:14–06:32Z
+     polling gap is on the record,
+     not hidden. Fresh stays 264;
+     slip 60's grading (after the last
+     final, ~2026-12-14T03:00Z) takes
+     it to 293. NAMED RESIDUAL: the
+     backstop loop has no boot
+     persistence — a reboot between
+     lock and grading kills it until
+     a loop run or a hand restarts it;
+     this run's restart is the proof,
+     not the cure.
