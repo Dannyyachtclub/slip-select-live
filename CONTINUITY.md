@@ -1,4 +1,48 @@
-Last updated: 2026-12-13 (site build —
+Last updated: 2026-12-13 (daily intake —
+ITEM 318: SLIP 61 LOCKED THE EVENING
+BEFORE ITS SLATE ON THE EARLY-LOCK
+LANE — 18 GAMES FOR MON DEC 14,
+LOCKED 23:34:31Z (FIRST TIP 16:00Z,
+10:00 AM CALGARY, ~16.5H OF LEAD);
+FREEZE PASS (TOTALS 6/6 COMPLETE),
+LOCK GATE PASS ON ALL THREE
+PARTITIONS, INTAKE VALIDATION PASS;
+GRAND PICK SACRED HEART PIONEERS
+@ 2.56 (QUEENS UNIVERSITY ROYALS
+AT SACRED HEART); CHOSEN THREE SET
+GRADUATES-FIRST — SACRED HEART
+@ 2.56, GAZIANTEP FK @ 5.5,
+CHARLESTON COUGARS @ 1.9434, ALL
+ABOVE THE 1.20 FLOOR; ARMS LIVE,
+BACKSTOP CYCLE 23:40:32Z ALL-OK
+WITH 0 RESTARTS; TODAY'S SLIP 60
+WAS ALREADY LOCKED AND IN PLAY —
+NO TODAY GAP; NAMED ON THE RECORD:
+20 FIXTURES DROPPED BY NAME FOR
+INCOMPLETE DRAFTKINGS SETS AT
+CAPTURE (10 NBA LINES STILL
+POSTING — PRICED NBA COUNT ROSE
+0 -> 1 ACROSS THREE EVENING
+BUILDS, THE ONE PRICED GAME
+CARRIED, NEWS CAPTURED 8 EVENTS),
+THE PROGRAMME-3 TWO-SLATE SPLIT
+NOT APPLIED TO THIS 18-GAME SLATE
+(NO SPLIT-LOCK TEMPLATE LANDED;
+THE INTAKE BODY'S 60-GAME VOLUME
+RULE DID NOT TRIGGER), AND THE
+INTAKE VALIDATOR'S SECOND
+ITEM-264 SHAPE (TWO STUDY
+CANDIDATES' KIND IN NO SCORER
+MODULE) FIXED IN INTAKE_SLIP61 BY
+NAME-SKIP, HARNESS-IDENTICAL):
+plain summary: tomorrow's slip
+exists, is locked and is being
+captured a full evening early —
+the owner places Sacred Heart,
+Gaziantep and Charleston by hand.
+Full record: section 8 item 318.
+
+Prior stamp: 2026-12-13 (site build —
 ITEM 317: LOOK-26 "GRAND PICK CLOCK &
 VERDICT" — THE GRAND PICK NOW SAYS
 WHEN ITS GAME PLAYS AND, ONCE FINAL,
@@ -31364,3 +31408,179 @@ below is fake-built):**
      additive only. The hourly bridge
      republishes status.json with the
      new fields on its next pass.
+
+318. **SLIP 61 LOCKED — EARLY-LOCK
+     LANE, DAILY INTAKE (2026-12-13
+     evening Calgary).** TODAY CHECK
+     FIRST: slip 60 (today's Sun
+     Dec 13 slate) stands LOCKED
+     (2026-12-13T00:43:13Z, freeze
+     PASS) and in play, its backstop
+     cycling all-ok — no today gap,
+     nothing to repair. TOMORROW
+     BUILT AND LOCKED: slip 61, Mon
+     Dec 14, 2026 Calgary slate,
+     LOCKED 2026-12-13T23:34:31Z —
+     first tip 2026-12-14T16:00Z
+     (10:00 AM Calgary), last tip
+     2026-12-15T03:00Z (9:00 PM
+     Calgary); ~16.5 hours of lead.
+     18 GAMES: basketball 7 (NBA 1 +
+     NCAAM 6), soccer 6 (Premier
+     League 1, Serie A 2, La Liga 1,
+     Primeira Liga 1, Super Lig 1),
+     hockey 5 (NHL). Built by
+     auto_slip (three builds the same
+     evening, final 23:29Z) and
+     locked by lock_slip61.py through
+     the item-168 template: partitions
+     -> totals freeze -> verdict ->
+     LOCKED. TOTALS FREEZE PASS
+     (wrapper exit 0; totals gate
+     re-run live PASS 6/6 COMPLETE);
+     LOCK GATE PASS on all three
+     partitions, no hard failures.
+     GRAND PICK: Sacred Heart
+     Pioneers @ 2.56 (S61-01, Queens
+     University Royals at Sacred
+     Heart Pioneers, NCAAM, tips
+     10:00 AM Calgary). CHOSEN THREE
+     (graduates-first ran for real —
+     the board's two graduates,
+     inverse-vanguard +14.17% and
+     worst-king-fade +13.51% on 264
+     priced, filled the first two
+     slots in ROI order): Sacred
+     Heart Pioneers @ 2.56
+     (graduate_first; also the Grand
+     Pick), Gaziantep FK @ 5.5
+     (graduate_first; Besiktas at
+     Gaziantep FK, Super Lig, 11:00
+     AM Calgary), Charleston Cougars
+     @ 1.9434 (named_gap desk fill;
+     Charleston at Belmont Bruins,
+     NCAAM, 6:30 PM Calgary) — all
+     clear the 1.20 floor, the lock
+     template's floor guard re-checked
+     the final layer (0 drops), no
+     slot empty, no two slots the
+     same bet. The desk's own
+     pre-graduates list (Sacred Heart
+     @ 2.56, Charleston @ 1.9434,
+     Oregon State Beavers @ 1.9709)
+     is preserved verbatim in
+     bet_layer.graduates_first; Oregon
+     State stands in the reserve.
+     LOCK-TIME PICKS PASS RAN
+     (follow_along exit 0 — 18 locked
+     games, 112 strategies read, 42
+     with fires; proven_leader exit 0
+     — leader portfolio-top3, 0 picks
+     on slip 61; follow_list
+     production rides the same pass).
+     INTAKE: intake_slip61.py adapted
+     from the validated slip-60 path;
+     validation PASS (18 rows, blank
+     model_p mode, locked picks
+     reproduce). ONE ROOT FIX INSIDE
+     IT, the item-264 defect class in
+     its second shape: two candidates
+     registered 2026-12-13 under
+     Programme 3 (inv-vg-cell-soccer-
+     mid, inv-vg-cell-bball-mid) carry
+     kind inverse_vanguard_cell, which
+     NO merged scorer module
+     implements — their own
+     registration record states the
+     kind is not scorable and the
+     harness's rehearsal gate scores
+     them no fresh games. The slip-60
+     validator would KeyError on them
+     (it did, first lock attempt,
+     before any partition was
+     written); intake_slip61 skips
+     kinds absent from the merged
+     SCORERS BY NAME in its checks
+     (unscorable_skipped), exactly
+     the harness's treatment — named,
+     never silent, never forced.
+     CAPTURE ARMS: benched BEFORE
+     lock against the slip-56/60
+     template shape (slip61 arm bench
+     22/22 PASS twice — every judge
+     regex proven against the scripts'
+     own signal lines); CLV + in-window
+     arms started at lock; per-slip
+     backstop loop running every
+     ~5 min (arm_backstop_slip61.py;
+     the boot-persistent supervisor
+     discovers slip 61 as the highest
+     LOCKED slip on its own cycle).
+     FIRST CYCLES: 23:35:31Z cycle
+     restarted the trail writer once
+     (no signal yet — its first pass
+     then wrote live_slip61 rows from
+     23:35:37Z) and its ghost read
+     failed on flock contention with
+     slip 60's live ghost passes
+     (standalone ghost run for
+     2026-12-14 exits 0, no pass due);
+     the 23:40:32Z cycle reads ALL
+     THREE ARMS OK with 0 restarts
+     and ghost ok — the first clean
+     cycle. Trail eligible 18/18
+     (hockey included under the
+     Block-F fix), 1 not-trackable
+     game named and accounted in the
+     done sidecar. NAMED CAPTURE
+     FACTS, NOT PAPERED: 20 fixtures
+     dropped by name at capture, each
+     an incomplete DraftKings
+     moneyline set on the ESPN feed
+     (research_slip61_draft): 10 NBA
+     (next-day lines still posting —
+     the priced NBA count rose 0 -> 1
+     across the evening's three
+     builds; the one priced game,
+     Philadelphia 76ers at Orlando
+     Magic, IS carried, its news
+     CAPTURED with 8 events) and 10
+     NCAAM. Soccer standings-at-lock
+     NOT_CAPTURED for all 6 soccer
+     games (named per game); props
+     capture returned no rows (no
+     Pinnacle matchup for the one NBA
+     game). SLATE SHAPE, NAMED: the
+     Programme-3 two-slate default
+     (intake_policy, binding from
+     slip 61) would split this slate
+     8 morning / 10 evening at 17:00
+     Calgary — NOT applied: no
+     split-lock template has landed,
+     both halves would be sub-scale,
+     and the daily intake body's own
+     volume rule (60+ priceable ->
+     second slip) did not trigger at
+     18 games. Slip 61 locks as ONE
+     slip; the tension is on the
+     record for the overseer, and a
+     split-lock template is the owed
+     build if the two-slate default
+     is to bind on small slates.
+     FRESH COUNT: slip 61 grading
+     takes the board 293 -> 311
+     (after slip 60 grades 264 ->
+     293 tonight). Slip 61's grading
+     deadline under the item-316 rule
+     is 23:15 local on its slate
+     date (Dec 14). Hero facts for
+     the refresh bridge gate: slip
+     61; Grand Pick Sacred Heart
+     Pioneers @ 2.56, Queens
+     University Royals at Sacred
+     Heart Pioneers; slate date
+     2026-12-14; locked_at
+     2026-12-13T23:34:31Z (template
+     LOCKED declaration
+     2026-12-13T23:34:53Z); totals
+     verdict PASS.
