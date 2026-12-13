@@ -1,4 +1,37 @@
 Last updated: 2026-12-12 (improvement loop —
+ITEM 267: THE EARLY-LOCK LANE LANDS —
+SLIP 60 LOCKED THE EVENING BEFORE ITS
+SLATE (LOCKED 00:43:13Z, FIRST TIP
+10:30Z, 9H47M OF LEAD; 29 GAMES,
+FREEZE PASS, INTAKE PASS); THE NEWS
+FETCHER'S GENERIC-HEAD WRAP FIXED AT
+ITS ROOT (THE 'RETURN TO COMPETITION'
+HEAD THAT STAMPED SLIP 60'S FIRST
+DRAFT NOT_CAPTURED — BENCH 9/9 TWICE,
+REBUILT DRAFT NEWS CAPTURED, 15 EVENTS
+OVER 2 NBA GAMES); GRADUATES-FIRST
+RAN FOR REAL (TWO GRADUATES ON THE
+264 BOARD — THE CHOSEN THREE ARE
+KOCAELISPOR AND LAZIO FROM THE
+GRADUATE FILL PLUS THE DETROIT GRAND
+PICK, ALL ABOVE THE 1.20 FLOOR); ARMS
+LIVE UNDER THE DONE-AWARE BACKSTOP
+WITH A DATE-ROLL JUDGE FIX IN THE
+SLIP-60 COPY (BENCH 23/23 TWICE,
+FIRST FULL CYCLE ALL-OK, 0 RESTARTS);
+SLIP 59 STAYS AN UNLOCKED DRAFT —
+ITS SLATE IS PLAYED AND IT WILL
+NEVER LOCK; FRESH STAYS 264, SLIP 60
+GRADING TAKES IT TO 293, 7 SHORT OF
+THE 300-GAME LINE): plain summary:
+the slip that replaces the missed one
+was built, news-fixed, locked and
+armed the night before it plays —
+the early-lock lane is no longer a
+plan, it is a record. Full record:
+section 8 item 267.
+
+Prior stamp: 2026-12-12 (improvement loop —
 ITEM 266: THE MORNING READ'S FALSE
 SELF-CHECK FAIL FIXED AT ITS ROOT
 (system_state.py read only the nightly
@@ -26949,6 +26982,135 @@ Checklist amendment text (draft, for the §5 / checklist filing)
      lock was honestly missed on time —
      named, with its cause, instead of
      being forced after the first tips.
+
+267. 2026-12-12 (improvement loop) — THE
+     EARLY-LOCK LANE LANDS: SLIP 60 IS
+     LOCKED THE EVENING BEFORE ITS SLATE,
+     AND THE NEWS FETCHER'S NEXT WRAP
+     VARIANT IS FIXED AT ITS ROOT ON THE
+     WAY. PROVING BOARD FIRST: ledger
+     872 rows, board fresh 264 (generated
+     2026-12-12T06:36 Calgary), no graded
+     games beyond it (slip 59 never
+     locked, no new vault period) — the
+     harness was not re-run and no
+     kill/challenger verdict was
+     reachable. (a) NEWS ROOT FIX: slip
+     60's first draft (built
+     2026-12-13T00:33:40Z) stamped news
+     NOT_CAPTURED — the 2026-12-12
+     07:30 PM ET edition wraps Furphy's
+     reason 'Return to Competition
+     Reconditioning' with a HEAD fragment
+     ('Return to Competition') that does
+     not start 'Injury/Illness', the only
+     head shape item 258's parser
+     accepted. The parser now also
+     accepts a head at the reason-column
+     indent (>= 70 cols in -layout
+     output; player rows sit at 23–52),
+     with no comma, only when no wrapped
+     row awaits its tail, and the
+     item-259 cross-page tail check runs
+     BEFORE the head rule so a page-foot
+     tail is never stolen as a head.
+     Bench 9/9 twice
+     (hidden_files/item267_news_fetcher_
+     generic_head_bench_2026-12-12.py:
+     live edition parses 134 rows,
+     Furphy reassembles exactly, Reed /
+     Duren / Prince intact, 4 tamper
+     controls refuse). (b) SLIP 60
+     LOCKED: draft rebuilt 00:38:16Z
+     with news CAPTURED (15 events over
+     the slate's 2 NBA games); 29 games
+     (basketball 5 = NBA 2 + NCAAM 3,
+     soccer 20, hockey 4), all partition
+     content gates PASS, our-opener
+     29/29, desk chosen three all above
+     the 1.20 floor with zero floor
+     drops. intake_slip60 built from
+     the validated slip-58 path; the
+     lock ran through the item-168
+     template (lock_slip60.py): LOCKED
+     2026-12-13T00:43:13Z, totals freeze
+     verdict PASS, intake validation
+     PASS (29 rows, blank model_p mode,
+     picks reproduce), first tip
+     2026-12-13T10:30Z — 9h47m of lead,
+     against slip 59's lock missed by
+     hours. GRADUATES-FIRST RAN FOR
+     REAL: the 264 board carries two
+     graduates (inverse-vanguard
+     +14.17%, worst-king-fade +13.51%,
+     both 264 priced); the chosen three
+     are Kocaelispor @ 1.7692 and Lazio
+     @ 3.3 from the graduate fill plus
+     the desk grand pick Detroit
+     Pistons @ 1.9174 — the floor guard
+     re-checked the final layer, drops
+     none. NAMED OBSERVATION: every
+     graduate fire on this slate carries
+     strength None, so the template's
+     fill fell back to its earliest-tip
+     order — the standing template
+     behaviour, recorded, not altered
+     at lock time. Concentration named
+     before lock: draw family 20 of 29
+     (69.0%). Pre-mortem at flat $5:
+     worst -$145.00, likely -$7.35,
+     best +$377.54. Lock-time picks
+     pass ran (follow-along carries
+     slip 60; proven leader
+     portfolio-top3 has 0 picks on it).
+     (c) ARMS + A DATE-ROLL JUDGE FIX:
+     arm bench 23/23 twice
+     (slip60_arm_bench_2026-12-12.py);
+     CLV and in-window arms started at
+     the lock (CLV capturing from its
+     first pass, lineups 20 rows), the
+     backstop's first cycle started the
+     live-trail writer. The writer
+     names its file by CALGARY date per
+     pass, so an early lock writes two
+     dated files across the midnight
+     roll (2026-12-12 tonight, 2026-12-13
+     on slate day) while the template
+     judge read only the slate-date
+     file — it would have restarted a
+     healthy writer every cycle all
+     evening (the item-228 churn shape
+     in date-roll form). The slip-60
+     backstop copy (template untouched)
+     now reads every dated trail file
+     for both the last-row signal and
+     the tracked-ids set; the
+     00:51:26Z cycle reads all three
+     arms ok with 0 restarts, ghost ok.
+     Trail universe accounted: 25
+     eligible (basketball + soccer),
+     S60-01 named not-trackable in the
+     writer's done sidecar (Super Lig,
+     no ESPN board path — the slip-54
+     shape), hockey 4 not trail-tracked.
+     (d) SLIP 59 CLOSES AS A LOSS OF
+     INTAKE, NOT A LOCK: its slate is
+     played; the draft stands on file
+     as the record and it will never
+     lock or grade. Fresh stays 264;
+     slip 60's grading takes it to 293,
+     7 short of the 300-game line, so
+     item 244's housekeeping review
+     rides on the slip after 60. Plain
+     summary: the answer to a missed
+     lock was not a faster lock on the
+     day — it was a lock the night
+     before, with the news fix the
+     early build exposed landed first,
+     and the capture chain proven
+     against the one new shape (a
+     midnight date roll) the early
+     hour created.
 
 ## 9. Keeping this manual (and GitHub) current — REQUIRED
 
