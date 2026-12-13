@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:56:51.766041-06:00",
+  "generated_at": "2026-12-12T18:56:55.757297-06:00",
   "kings": [
     {
       "court": "Legacy",
@@ -28898,6 +28898,25 @@
           "user_price": null
         }
       ]
+    },
+    {
+      "number": 60,
+      "status": null,
+      "games": null,
+      "grand_pick": null,
+      "confidence_bet": null,
+      "underdog_desk": null,
+      "draw_desk": null,
+      "results": null,
+      "user_bets": null,
+      "date": null,
+      "games_status": {
+        "games_total": null,
+        "games_ended": 0,
+        "games_live_final": 0,
+        "games_live_in": 0
+      },
+      "games_list": []
     }
   ],
   "bets": [
@@ -30571,6 +30590,11 @@
         "slip": 33,
         "date": "2026-11-17",
         "reason": "dated before tracking began"
+      },
+      {
+        "slip": 60,
+        "date": null,
+        "reason": "no date on the tracker — cannot be placed in the date scope"
       }
     ],
     "balance_m": null,
@@ -92887,211 +92911,6 @@
       }
     ]
   },
-  "proven_leader": {
-    "generated_at": "2026-12-11T10:21:15.117299-06:00",
-    "rule": "Best real score (forward ROI) among testers with 100+ priced fresh games; follows the board automatically.",
-    "slip": 58,
-    "leader": {
-      "id": "inverse-vanguard",
-      "name": "INVERSE-VANGUARD",
-      "roi_pct": 14.17,
-      "shrunk_roi_pct": 12.72,
-      "W": 125,
-      "L": 139,
-      "priced": 264,
-      "lock_time_figures": {
-        "roi_pct": 14.87,
-        "shrunk_roi_pct": 13.25,
-        "W": 117,
-        "L": 129,
-        "priced": 246,
-        "as_of": "2026-12-11T10:21:15.117299-06:00"
-      },
-      "figures_board_generated_at": "2026-12-12T06:36:46.942465-06:00"
-    },
-    "picks": [
-      {
-        "game_id": "S58-01",
-        "label": "Amed SFK",
-        "side": "dog",
-        "price": 2.8,
-        "fixture": "Amed SFK @ Çorum FK",
-        "tip_at": "2026-12-11T17:00Z",
-        "sport": "soccer",
-        "league": "Super Lig"
-      },
-      {
-        "game_id": "S58-02",
-        "label": "Denver Pioneers",
-        "side": "dog",
-        "price": 2.06,
-        "fixture": "Denver Pioneers @ UTSA Roadrunners",
-        "tip_at": "2026-12-11T17:00Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-03",
-        "label": "Schalke 04",
-        "side": "dog",
-        "price": 2.95,
-        "fixture": "Schalke 04 @ Hamburg SV",
-        "tip_at": "2026-12-11T19:30Z",
-        "sport": "soccer",
-        "league": "Bundesliga"
-      },
-      {
-        "game_id": "S58-04",
-        "label": "Udinese",
-        "side": "dog",
-        "price": 2.85,
-        "fixture": "Frosinone @ Udinese",
-        "tip_at": "2026-12-11T19:45Z",
-        "sport": "soccer",
-        "league": "Serie A"
-      },
-      {
-        "game_id": "S58-05",
-        "label": "Toulouse",
-        "side": "fav",
-        "price": 1.8696,
-        "fixture": "Toulouse @ AJ Auxerre",
-        "tip_at": "2026-12-11T19:45Z",
-        "sport": "soccer",
-        "league": "Ligue 1"
-      },
-      {
-        "game_id": "S58-06",
-        "label": "OH Leuven",
-        "side": "dog",
-        "price": 4.9,
-        "fixture": "OH Leuven @ Racing Genk",
-        "tip_at": "2026-12-11T19:45Z",
-        "sport": "soccer",
-        "league": "Belgian Pro League"
-      },
-      {
-        "game_id": "S58-07",
-        "label": "Sevilla",
-        "side": "fav",
-        "price": 1.9091,
-        "fixture": "Sevilla @ Elche",
-        "tip_at": "2026-12-11T20:00Z",
-        "sport": "soccer",
-        "league": "La Liga"
-      },
-      {
-        "game_id": "S58-08",
-        "label": "Académico de Viseu",
-        "side": "dog",
-        "price": 2.9,
-        "fixture": "Arouca @ Académico de Viseu",
-        "tip_at": "2026-12-11T20:15Z",
-        "sport": "soccer",
-        "league": "Primeira Liga"
-      },
-      {
-        "game_id": "S58-09",
-        "label": "Detroit Red Wings",
-        "side": "fav",
-        "price": 1.8197,
-        "fixture": "New York Rangers @ Detroit Red Wings",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "hockey",
-        "league": "NHL"
-      },
-      {
-        "game_id": "S58-10",
-        "label": "Philadelphia Flyers",
-        "side": "fav",
-        "price": 1.5208,
-        "fixture": "Calgary Flames @ Philadelphia Flyers",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "hockey",
-        "league": "NHL"
-      },
-      {
-        "game_id": "S58-11",
-        "label": "Carolina Hurricanes",
-        "side": "fav",
-        "price": 1.2532,
-        "fixture": "New York Islanders @ Carolina Hurricanes",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "hockey",
-        "league": "NHL"
-      },
-      {
-        "game_id": "S58-12",
-        "label": "Northern Kentucky Norse",
-        "side": "fav",
-        "price": 1.2415,
-        "fixture": "South Carolina State Bulldogs @ Northern Kentucky Norse",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-13",
-        "label": "UNC Greensboro Spartans",
-        "side": "dog",
-        "price": 23.0,
-        "fixture": "UNC Greensboro Spartans @ NC State Wolfpack",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-14",
-        "label": "Army Black Knights",
-        "side": "dog",
-        "price": 5.62,
-        "fixture": "Army Black Knights @ Columbia Lions",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-15",
-        "label": "Western Illinois Leathernecks",
-        "side": "dog",
-        "price": 6.31,
-        "fixture": "Tennessee State Tigers @ Western Illinois Leathernecks",
-        "tip_at": "2026-12-12T00:00Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-16",
-        "label": "North Carolina Central Eagles",
-        "side": "dog",
-        "price": 13.8,
-        "fixture": "North Carolina Central Eagles @ Drake Bulldogs",
-        "tip_at": "2026-12-12T00:30Z",
-        "sport": "basketball",
-        "league": "NCAAB"
-      },
-      {
-        "game_id": "S58-17",
-        "label": "Boston Celtics",
-        "side": "dog",
-        "price": 2.1,
-        "fixture": "San Antonio Spurs @ Boston Celtics",
-        "tip_at": "2026-12-12T01:00Z",
-        "sport": "basketball",
-        "league": "NBA"
-      },
-      {
-        "game_id": "S58-18",
-        "label": "Los Angeles Kings",
-        "side": "fav",
-        "price": 1.7407,
-        "fixture": "Los Angeles Kings @ San Jose Sharks",
-        "tip_at": "2026-12-12T03:00Z",
-        "sport": "hockey",
-        "league": "NHL"
-      }
-    ]
-  },
   "strategy_history": {
     "games": {
       "S49-01": {
@@ -94749,7 +94568,2624 @@
         "away": "Los Angeles Kings"
       }
     },
-    "graded_through_slip": 58
+    "graded_through_slip": 58,
+    "next_slip": {
+      "slip": 60,
+      "date": "2026-12-13",
+      "games": {
+        "S60-01": {
+          "home": "Kocaelispor",
+          "away": "Genclerbirligi",
+          "tip": "2026-12-13T10:30Z",
+          "sport": "soccer",
+          "league": "Super Lig"
+        },
+        "S60-02": {
+          "home": "Lazio",
+          "away": "AS Roma",
+          "tip": "2026-12-13T11:30Z",
+          "sport": "soccer",
+          "league": "Serie A"
+        },
+        "S60-03": {
+          "home": "Atlético Madrid",
+          "away": "Valencia",
+          "tip": "2026-12-13T13:00Z",
+          "sport": "soccer",
+          "league": "La Liga"
+        },
+        "S60-04": {
+          "home": "Arsenal",
+          "away": "AFC Bournemouth",
+          "tip": "2026-12-13T14:00Z",
+          "sport": "soccer",
+          "league": "Premier League"
+        },
+        "S60-05": {
+          "home": "Brighton & Hove Albion",
+          "away": "Everton",
+          "tip": "2026-12-13T14:00Z",
+          "sport": "soccer",
+          "league": "Premier League"
+        },
+        "S60-06": {
+          "home": "Sunderland",
+          "away": "Nottingham Forest",
+          "tip": "2026-12-13T14:00Z",
+          "sport": "soccer",
+          "league": "Premier League"
+        },
+        "S60-07": {
+          "home": "Internazionale",
+          "away": "Torino",
+          "tip": "2026-12-13T14:00Z",
+          "sport": "soccer",
+          "league": "Serie A"
+        },
+        "S60-08": {
+          "home": "Lorient",
+          "away": "Lille",
+          "tip": "2026-12-13T14:00Z",
+          "sport": "soccer",
+          "league": "Ligue 1"
+        },
+        "S60-09": {
+          "home": "Mainz",
+          "away": "SC Freiburg",
+          "tip": "2026-12-13T14:30Z",
+          "sport": "soccer",
+          "league": "Bundesliga"
+        },
+        "S60-10": {
+          "home": "Deportivo",
+          "away": "Athletic Club",
+          "tip": "2026-12-13T15:15Z",
+          "sport": "soccer",
+          "league": "La Liga"
+        },
+        "S60-11": {
+          "home": "Stade Rennais",
+          "away": "AS Monaco",
+          "tip": "2026-12-13T16:15Z",
+          "sport": "soccer",
+          "league": "Ligue 1"
+        },
+        "S60-12": {
+          "home": "Coventry City",
+          "away": "Aston Villa",
+          "tip": "2026-12-13T16:30Z",
+          "sport": "soccer",
+          "league": "Premier League"
+        },
+        "S60-13": {
+          "home": "TSG Hoffenheim",
+          "away": "Bayern Munich",
+          "tip": "2026-12-13T16:30Z",
+          "sport": "soccer",
+          "league": "Bundesliga"
+        },
+        "S60-14": {
+          "home": "Parma",
+          "away": "Fiorentina",
+          "tip": "2026-12-13T17:00Z",
+          "sport": "soccer",
+          "league": "Serie A"
+        },
+        "S60-15": {
+          "home": "Real Sociedad",
+          "away": "Getafe",
+          "tip": "2026-12-13T17:30Z",
+          "sport": "soccer",
+          "league": "La Liga"
+        },
+        "S60-16": {
+          "home": "Carolina Hurricanes",
+          "away": "Boston Bruins",
+          "tip": "2026-12-13T18:00Z",
+          "sport": "hockey",
+          "league": "NHL"
+        },
+        "S60-17": {
+          "home": "Werder Bremen",
+          "away": "Bayer Leverkusen",
+          "tip": "2026-12-13T18:30Z",
+          "sport": "soccer",
+          "league": "Bundesliga"
+        },
+        "S60-18": {
+          "home": "Crystal Palace",
+          "away": "Manchester United",
+          "tip": "2026-12-13T19:00Z",
+          "sport": "soccer",
+          "league": "Premier League"
+        },
+        "S60-19": {
+          "home": "Texas Tech Red Raiders",
+          "away": "USC Trojans",
+          "tip": "2026-12-13T19:00Z",
+          "sport": "basketball",
+          "league": "NCAAB"
+        },
+        "S60-20": {
+          "home": "Napoli",
+          "away": "AC Milan",
+          "tip": "2026-12-13T19:45Z",
+          "sport": "soccer",
+          "league": "Serie A"
+        },
+        "S60-21": {
+          "home": "Lyon",
+          "away": "Marseille",
+          "tip": "2026-12-13T19:45Z",
+          "sport": "soccer",
+          "league": "Ligue 1"
+        },
+        "S60-22": {
+          "home": "Real Madrid",
+          "away": "Osasuna",
+          "tip": "2026-12-13T20:00Z",
+          "sport": "soccer",
+          "league": "La Liga"
+        },
+        "S60-23": {
+          "home": "Houston Cougars",
+          "away": "LSU Tigers",
+          "tip": "2026-12-13T20:30Z",
+          "sport": "basketball",
+          "league": "NCAAB"
+        },
+        "S60-24": {
+          "home": "Indiana Pacers",
+          "away": "Detroit Pistons",
+          "tip": "2026-12-13T22:00Z",
+          "sport": "basketball",
+          "league": "NBA"
+        },
+        "S60-25": {
+          "home": "Chicago Bulls",
+          "away": "Houston Rockets",
+          "tip": "2026-12-13T23:00Z",
+          "sport": "basketball",
+          "league": "NBA"
+        },
+        "S60-26": {
+          "home": "New York Rangers",
+          "away": "Columbus Blue Jackets",
+          "tip": "2026-12-13T23:00Z",
+          "sport": "hockey",
+          "league": "NHL"
+        },
+        "S60-27": {
+          "home": "Toronto Maple Leafs",
+          "away": "Anaheim Ducks",
+          "tip": "2026-12-14T00:00Z",
+          "sport": "hockey",
+          "league": "NHL"
+        },
+        "S60-28": {
+          "home": "St. Louis Blues",
+          "away": "Tampa Bay Lightning",
+          "tip": "2026-12-14T01:00Z",
+          "sport": "hockey",
+          "league": "NHL"
+        },
+        "S60-29": {
+          "home": "Washington Huskies",
+          "away": "UCLA Bruins",
+          "tip": "2026-12-14T01:00Z",
+          "sport": "basketball",
+          "league": "NCAAB"
+        }
+      },
+      "candidates": {
+        "legacy-tightenovr93": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "regime-tightenovr93": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "quantum-sitting": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "selector-g456-r4": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "vanguard-sitting": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "forward-1": {
+          "picks": [
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-01",
+              "label": "Genclerbirligi",
+              "price": 4.4
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Everton",
+              "price": 4.6
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Getafe",
+              "price": 5.75
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            }
+          ]
+        },
+        "vgdog-homefav": {
+          "picks": [
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            }
+          ]
+        },
+        "totals-gap": {
+          "picks": [
+            {
+              "game_id": "S60-23",
+              "label": "Over 144.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Over 224.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Over 145.5",
+              "price": null
+            }
+          ]
+        },
+        "totals-extreme-fade": {
+          "picks": [
+            {
+              "game_id": "S60-23",
+              "label": "Over 144.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Over 145.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Over 145.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Over 6.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Over 5.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Over 6.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Over 6.5",
+              "price": null
+            }
+          ]
+        },
+        "select-gap10": {
+          "picks": [
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Valencia",
+              "price": 8.5
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-09",
+              "label": "Mainz",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Lyon",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Torino",
+              "price": 9.0
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Napoli",
+              "price": 2.25
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            }
+          ]
+        },
+        "select-gap20": {
+          "picks": [
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Valencia",
+              "price": 8.5
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            }
+          ]
+        },
+        "fade-regime": {
+          "picks": [
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            }
+          ]
+        },
+        "unanim-follow": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Texas Tech Red Raiders",
+              "price": 1.5208
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "unanim-fade": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            }
+          ]
+        },
+        "dissent-vg": {
+          "picks": [
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "hotking-50": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Draw",
+              "price": 3.7
+            },
+            {
+              "game_id": "S60-02",
+              "label": "AS Roma",
+              "price": 2.05
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Draw",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Draw",
+              "price": 4.1
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Draw",
+              "price": 3.95
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Draw",
+              "price": 6.0
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-09",
+              "label": "Mainz",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Athletic Club",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Bayer Leverkusen",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Manchester United",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Napoli",
+              "price": 2.25
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Lyon",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "ensemble-7030": {
+          "picks": [
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "rest-edge": {
+          "picks": [
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "draw-band": {
+          "picks": [
+            {
+              "game_id": "S60-06",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Draw",
+              "price": 3.3
+            }
+          ]
+        },
+        "boredom-1": {
+          "picks": [
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            }
+          ]
+        },
+        "conf-band": {
+          "picks": [
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            }
+          ]
+        },
+        "stake-kelly25": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Genclerbirligi",
+              "price": 4.4
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Everton",
+              "price": 4.6
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Getafe",
+              "price": 5.75
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            }
+          ]
+        },
+        "meta-follower": {
+          "picks": [
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "anti-portfolio": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            }
+          ]
+        },
+        "existence-1": {
+          "picks": [
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            }
+          ]
+        },
+        "anti-portfolio-2": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            }
+          ]
+        },
+        "draw-hedge": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Genclerbirligi",
+              "price": 4.4
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Valencia",
+              "price": 8.5
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Everton",
+              "price": 4.6
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Torino",
+              "price": 9.0
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Getafe",
+              "price": 5.75
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            }
+          ]
+        },
+        "inverse-vanguard": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Valencia",
+              "price": 8.5
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Nottingham Forest",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Torino",
+              "price": 9.0
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Aston Villa",
+              "price": 1.9524
+            },
+            {
+              "game_id": "S60-13",
+              "label": "Bayern Munich",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Getafe",
+              "price": 5.75
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            }
+          ]
+        },
+        "totals-gap-p3": {
+          "picks": [
+            {
+              "game_id": "S60-23",
+              "label": "Over 144.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Over 224.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Over 145.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Under 145.5",
+              "price": null
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Over 218.5",
+              "price": null
+            }
+          ]
+        },
+        "totals-gap-p7": {
+          "picks": [
+            {
+              "game_id": "S60-23",
+              "label": "Over 144.5",
+              "price": null
+            }
+          ]
+        },
+        "market-blend-5050": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Arsenal",
+              "price": 1.6452
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Texas Tech Red Raiders",
+              "price": 1.5208
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Lyon",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "market-blend-8515": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Arsenal",
+              "price": 1.6452
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Texas Tech Red Raiders",
+              "price": 1.5208
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "coinflip-ctrl": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Everton",
+              "price": 4.6
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Nottingham Forest",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lille",
+              "price": 2.5
+            },
+            {
+              "game_id": "S60-09",
+              "label": "Mainz",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Aston Villa",
+              "price": 1.9524
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Bayer Leverkusen",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Manchester United",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Texas Tech Red Raiders",
+              "price": 1.5208
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Napoli",
+              "price": 2.25
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "confluence-2": {
+          "picks": [
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Anaheim Ducks",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-28",
+              "label": "St. Louis Blues",
+              "price": 2.1
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            }
+          ]
+        },
+        "fade-all": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Genclerbirligi",
+              "price": 4.4
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Arsenal",
+              "price": 1.6452
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Everton",
+              "price": 4.6
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Sunderland",
+              "price": 3.75
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lille",
+              "price": 2.5
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Coventry City",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-13",
+              "label": "TSG Hoffenheim",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Bayer Leverkusen",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Manchester United",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Napoli",
+              "price": 2.25
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-26",
+              "label": "Columbus Blue Jackets",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "longshot-fade-4": {
+          "picks": [
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Arsenal",
+              "price": 1.6452
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "trap-fav-fade": {
+          "picks": [
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            }
+          ]
+        },
+        "dissent-3": {
+          "picks": [
+            {
+              "game_id": "S60-02",
+              "label": "AS Roma",
+              "price": 2.05
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Athletic Club",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Lyon",
+              "price": 2.2
+            }
+          ]
+        },
+        "ml-shadow-2": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            }
+          ]
+        },
+        "weighted-coin": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "AS Roma",
+              "price": 2.05
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Atlético Madrid",
+              "price": 1.3571
+            },
+            {
+              "game_id": "S60-04",
+              "label": "Arsenal",
+              "price": 1.6452
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Nottingham Forest",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Internazionale",
+              "price": 1.2353
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lille",
+              "price": 2.5
+            },
+            {
+              "game_id": "S60-09",
+              "label": "Mainz",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Athletic Club",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-11",
+              "label": "Stade Rennais",
+              "price": 2.35
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Aston Villa",
+              "price": 1.9524
+            },
+            {
+              "game_id": "S60-13",
+              "label": "Bayern Munich",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Fiorentina",
+              "price": 1.5714
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Real Sociedad",
+              "price": 1.5556
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Bayer Leverkusen",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Manchester United",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "Texas Tech Red Raiders",
+              "price": 1.5208
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Napoli",
+              "price": 2.25
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Lyon",
+              "price": 2.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Real Madrid",
+              "price": 1.1111
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "public-heavy-fade": {
+          "picks": [
+            {
+              "game_id": "S60-16",
+              "label": "Boston Bruins",
+              "price": 3.85
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            },
+            {
+              "game_id": "S60-23",
+              "label": "LSU Tigers",
+              "price": 5.98
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Chicago Bulls",
+              "price": 4.65
+            },
+            {
+              "game_id": "S60-29",
+              "label": "Washington Huskies",
+              "price": 4.2
+            }
+          ]
+        },
+        "worst-king-fade": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Kocaelispor",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-02",
+              "label": "Lazio",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-03",
+              "label": "Valencia",
+              "price": 8.5
+            },
+            {
+              "game_id": "S60-04",
+              "label": "AFC Bournemouth",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-05",
+              "label": "Brighton & Hove Albion",
+              "price": 1.7407
+            },
+            {
+              "game_id": "S60-06",
+              "label": "Nottingham Forest",
+              "price": 2.15
+            },
+            {
+              "game_id": "S60-07",
+              "label": "Torino",
+              "price": 9.0
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Lorient",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-09",
+              "label": "SC Freiburg",
+              "price": 2.75
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Deportivo",
+              "price": 3.3
+            },
+            {
+              "game_id": "S60-11",
+              "label": "AS Monaco",
+              "price": 2.85
+            },
+            {
+              "game_id": "S60-12",
+              "label": "Aston Villa",
+              "price": 1.9524
+            },
+            {
+              "game_id": "S60-13",
+              "label": "Bayern Munich",
+              "price": 1.8333
+            },
+            {
+              "game_id": "S60-14",
+              "label": "Parma",
+              "price": 5.25
+            },
+            {
+              "game_id": "S60-15",
+              "label": "Getafe",
+              "price": 5.75
+            },
+            {
+              "game_id": "S60-16",
+              "label": "Carolina Hurricanes",
+              "price": 1.2778
+            },
+            {
+              "game_id": "S60-17",
+              "label": "Werder Bremen",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-18",
+              "label": "Crystal Palace",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-19",
+              "label": "USC Trojans",
+              "price": 2.58
+            },
+            {
+              "game_id": "S60-20",
+              "label": "AC Milan",
+              "price": 3.0
+            },
+            {
+              "game_id": "S60-21",
+              "label": "Marseille",
+              "price": 3.2
+            },
+            {
+              "game_id": "S60-22",
+              "label": "Osasuna",
+              "price": 19.0
+            },
+            {
+              "game_id": "S60-23",
+              "label": "Houston Cougars",
+              "price": 1.1493
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Detroit Pistons",
+              "price": 1.9174
+            },
+            {
+              "game_id": "S60-25",
+              "label": "Houston Rockets",
+              "price": 1.211
+            },
+            {
+              "game_id": "S60-26",
+              "label": "New York Rangers",
+              "price": 1.7042
+            },
+            {
+              "game_id": "S60-27",
+              "label": "Toronto Maple Leafs",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-28",
+              "label": "Tampa Bay Lightning",
+              "price": 1.7692
+            },
+            {
+              "game_id": "S60-29",
+              "label": "UCLA Bruins",
+              "price": 1.2463
+            }
+          ]
+        },
+        "fade-the-desk": {
+          "picks": [
+            {
+              "game_id": "S60-01",
+              "label": "Genclerbirligi",
+              "price": 4.4
+            },
+            {
+              "game_id": "S60-02",
+              "label": "AS Roma",
+              "price": 2.05
+            },
+            {
+              "game_id": "S60-24",
+              "label": "Indiana Pacers",
+              "price": 1.9174
+            }
+          ]
+        },
+        "draws-only-soccer": {
+          "picks": [
+            {
+              "game_id": "S60-06",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-08",
+              "label": "Draw",
+              "price": 3.15
+            },
+            {
+              "game_id": "S60-10",
+              "label": "Draw",
+              "price": 3.5
+            },
+            {
+              "game_id": "S60-20",
+              "label": "Draw",
+              "price": 3.3
+            }
+          ]
+        }
+      }
+    }
   },
   "desk_process": {
     "testers_active": 94,
@@ -100641,31 +103077,31 @@
     "note": "Study figures computed from the proving board's own graded receipts; display only — no board figure, ledger row or verdict is changed."
   },
   "feed_health": {
-    "generated_at": "2026-12-12T17:56:51.930141-06:00",
+    "generated_at": "2026-12-12T18:56:55.938497-06:00",
     "feeds": {
       "prices": {
         "label": "Prices (slip locks)",
-        "last_success_at": "2026-12-11T10:21:09-06:00",
+        "last_success_at": "2026-12-12T18:43:13-06:00",
         "last_success_stamp": null,
-        "age_hours": 31.6,
+        "age_hours": 0.2,
         "expected_within_hours": 26,
-        "silent": true,
-        "source": "slip58_LOCKED.json"
+        "silent": false,
+        "source": "slip60_LOCKED.json"
       },
       "totals_freeze": {
         "label": "Totals freeze at lock",
-        "last_success_at": "2026-12-11T10:21:09-06:00",
+        "last_success_at": "2026-12-12T18:43:13-06:00",
         "last_success_stamp": null,
-        "age_hours": 31.6,
+        "age_hours": 0.2,
         "expected_within_hours": 26,
-        "silent": true,
-        "source": "slip58_totals_freeze_verdict.json"
+        "silent": false,
+        "source": "slip60_totals_freeze_verdict.json"
       },
       "news": {
         "label": "News reports",
         "last_success_at": "2026-12-11T12:35:28.353176-06:00",
         "last_success_stamp": null,
-        "age_hours": 29.4,
+        "age_hours": 30.4,
         "expected_within_hours": 48,
         "silent": false,
         "source": "news_report_2026-12-11_0130ET.json"
@@ -100674,25 +103110,22 @@
         "label": "Hockey closing prices",
         "last_success_at": "2026-12-12T06:35:35.069733-06:00",
         "last_success_stamp": null,
-        "age_hours": 11.4,
+        "age_hours": 12.4,
         "expected_within_hours": 26,
         "silent": false,
         "source": "closing_index.json"
       },
       "clv": {
         "label": "Watcher closing prices",
-        "last_success_at": "2026-12-11T20:48:55.154830-06:00",
+        "last_success_at": "2026-12-12T18:44:37.620457-06:00",
         "last_success_stamp": null,
-        "age_hours": 21.1,
+        "age_hours": 0.2,
         "expected_within_hours": 26,
         "silent": false,
         "source": "clv_receipts.jsonl"
       }
     },
-    "silent": [
-      "Prices (slip locks)",
-      "Totals freeze at lock"
-    ],
+    "silent": [],
     "note": "Each stamp is read from that feed's own capture files. A feed with no capture file on record reads 'no stamp on record'."
   },
   "strategy_meta": {
@@ -102146,8 +104579,8 @@
       "settled": true
     },
     "liar_test_ok": true,
-    "published_board_refreshed_at": "2026-12-12T17:56:52.162199-06:00",
-    "ledger_totals_refreshed_at": "2026-12-12T17:56:52.179397-06:00"
+    "published_board_refreshed_at": "2026-12-12T18:56:56.235818-06:00",
+    "ledger_totals_refreshed_at": "2026-12-12T18:56:56.257880-06:00"
   },
   "corrections": {
     "entries": [
@@ -102296,23 +104729,23 @@
   },
   "system_health": {
     "board_generated_at": "2026-12-12T06:36:46.942465-06:00",
-    "board_age_hours": 11.33,
-    "previous_publish_age_hours": 1.0,
+    "board_age_hours": 12.34,
+    "previous_publish_age_hours": null,
     "arm_backstop": {
-      "slip": 58,
-      "checked_at": "2026-12-12T06:58:38Z",
+      "slip": 60,
+      "checked_at": "2026-12-13T00:53:51Z",
       "arms_ok": true,
       "arms": {
-        "clv": "done",
-        "inwindow": "done",
-        "live_trail": "done"
+        "clv": "ok",
+        "inwindow": "ok",
+        "live_trail": "ok"
       },
       "restarts_this_cycle": 0,
       "ghost": "ok",
-      "trail_done": 12,
-      "trail_eligible": 14,
-      "trail_not_trackable": 2,
-      "trail_done_complete": true
+      "trail_done": 0,
+      "trail_eligible": 25,
+      "trail_not_trackable": 1,
+      "trail_done_complete": false
     }
   },
   "research": {
