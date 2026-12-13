@@ -30784,3 +30784,140 @@ below is fake-built):**
      and filing were renumbered
      before the push and no marker
      collides.
+313. **LOOK-25 "REAL MOVING BANNERS,
+     STICKERS GONE" — THE BANNER CAST
+     REMOVED; REAL GENERATED CLIPS IN
+     ITS PLACE (owner feedback,
+     2026-12-13, on LOOK-24: "images
+     should move like that basketball
+     banner and not just emojis that
+     are stickered on top of the
+     banner moving. Get rid of those
+     weird ass stickers on the banner.
+     Make the actual banner image move
+     like the basketball player or use
+     other images within the other
+     banners if it's should be more
+     sport related anyways").** The
+     LOOK-24 animated SVG cast is
+     REMOVED ENTIRELY: all 17 figures
+     (L24_FIG), the stage builder,
+     every .l24 style and keyframe,
+     and the cast's share of the
+     watcher — grep-clean, zero
+     l24/L24 markers left in
+     index.html or anywhere else in
+     the repo, and the live-page probe
+     counts zero cast nodes in the
+     DOM. The Today clip — the owner's
+     approved standard — is untouched:
+     same files, same treatment; only
+     its class names moved from l24 to
+     l25 with the rest of the video
+     wiring. SIX NEW CLIPS in the same
+     mould (880x496 VP9, 6.0 seconds,
+     seamless dissolve loop — the
+     dissolve ends on the very frame
+     the loop starts with —
+     poster-backed, subject on the
+     right with the left kept dark for
+     the copy, muted, autoplay, loop,
+     off-screen rest, and under
+     reduced motion the clip hides and
+     the still photo returns):
+     OVERVIEW — a basketball player
+     walking out of a glowing arena
+     tunnel into the crowd lights
+     (290,665 bytes, poster 26,204);
+     LEADERBOARD — a gold trophy on a
+     podium under sweeping arena
+     spotlights (291,268, poster
+     31,589); KINGS — a champion
+     raising a championship belt
+     overhead, confetti drifting in
+     the beams (292,690, poster
+     24,107); SLATE — a soccer player
+     doing kick-ups under floodlights
+     (292,516, poster 26,716); PROVING
+     — a hurdler in a sprint cycle on
+     a floodlit track (292,272, poster
+     27,216); MORE — a stadium
+     panorama at dusk, floodlight
+     towers blazing and sweeping
+     (269,042, poster 44,350). Every
+     clip was checked frame by frame
+     on a contact sheet before it
+     shipped, and its loop seam
+     verified first-frame against
+     last. TEN PANES STAY STILL, named
+     plainly: strategy, compare,
+     sports, vault, graveyard,
+     corrections, slips, bets,
+     activity and history keep their
+     still photo backdrop with its
+     slow drift and NO sticker layer.
+     The reason is a hard tooling
+     limit, not a choice: the video
+     generator allows at most six
+     generated clips in one pass, and
+     this pass used all six on the
+     panes above — the landing page,
+     the remaining bottom-nav panes,
+     and the most-visited sections.
+     The ten stills are a continuation
+     away: two more passes in the same
+     mould finish the set, and nothing
+     about their treatment changes
+     when they land. WEIGHT: new
+     assets 1,908,635 bytes (clips
+     1,728,453 + posters 180,182)
+     across the six panes, each clip
+     under the ~300 KB cap; index.html
+     SHRANK 23,159 bytes (574,576 to
+     551,417) — the cast's removal
+     outweighs the clip wiring. No
+     data, number or layout changed
+     anywhere; banner copy and
+     legibility unchanged (the same
+     mask and shade treatment as
+     Today); LOOK-22's donut and
+     LOOK-23's strategy doors
+     re-verified in the checks below,
+     not disturbed. VERIFICATION: the
+     LOOK-25 banner probe
+     (hidden_files/look25_banner_probe.js)
+     passes every line — zero sticker
+     residue in the DOM; all 7 clip
+     banners load, play on screen and
+     advance, with the correct source
+     and poster; all 10 still banners
+     carry no video and no sticker;
+     off-screen rest and on-screen
+     resume proven; reduced motion
+     hides the clips. The LOOK-20
+     render check passes all 17 panes
+     plus strategy pages at 360/390px
+     with no sideways scroll.
+     Harnesses at baseline: LOOK-14
+     24/2 pre-existing, parlay 18/18,
+     follow-list 29/29 (its /tmp
+     fixtures had been wiped by the
+     night's machine replacements;
+     rebuilt faithfully — fl_check58
+     restored from this repo's own
+     Dec-11 status.json at commit
+     0cc2d57 and the item-261 bench
+     re-run, ALL PASS, before the
+     harness ran). Tap audit: 2,331
+     elements, 195 patterns
+     click-tested, 190 alive — the 5
+     flags are the same proven
+     false-alarm families as item
+     312's audit (the ticker's own
+     pause tap in two scopes, two
+     already-selected filter chips,
+     and the scorecard button audited
+     from its own pane); nothing dead
+     on any banner, and the clip layer
+     is pointer-blind and aria-hidden
+     exactly as the cast's stage was.
