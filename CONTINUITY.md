@@ -1,4 +1,26 @@
-Last updated: 2026-12-13 (owner order —
+Last updated: 2026-12-13 (owner feedback —
+ITEM 307: LOOK-20.1/20.2/20.3 — THREE
+ADDITIONS ON THE LOOK-20 FACE IN ONE
+BUILD: THE ART MOVES (BANNER PANS
+AND LIGHT SWEEPS, CROSSFADING
+PICTURE BANDS, A DRIFTING GLOW),
+EVERY CARD NAMES ITS STRATEGY AND
+A FULL DEAD-TAP AUDIT FIXED THE ONE
+DEAD CONTROL IT FOUND (THE FOLLOW
+LIST'S STRATEGY HEADS), AND A
+VISUAL LANGUAGE LANDS (EMOJI
+MARKERS WITH ONE MEANING EACH, A
+REAL LOOPING VIDEO ON THE HOME
+HERO BAND, PROMOTION ART GENERATED
+FROM THE FEED): plain summary: the
+site now moves, every pick says who
+called it, every tap target was
+click-tested in a real browser, and
+the day's card is promoted as
+designed art. Full record: section
+8 item 307.
+
+Prior stamp: 2026-12-13 (owner order —
 ITEMS 278-306: FULL-SEND PROGRAMME
 #3 — THE 33-ITEM EXISTENCE LIST #2
 EXECUTED IN FULL: THE CAPTURE CHAIN
@@ -29529,3 +29551,208 @@ below is fake-built):**
      board — so the next grading of
      the graders is evidence, not
      reconstruction.
+307. **LOOK-20.1 / 20.2 / 20.3 — THREE
+     OWNER ADDITIONS ON THE LOOK-20
+     FACE, ONE BUILD (owner feedback,
+     2026-12-13, this chat; the code
+     landed inside commit 1f579b1,
+     swept in with Programme #3's
+     commit while this build was in
+     flight — verified intact and
+     re-verified whole after).**
+     (1) LOOK-20.1 "MAKE THE ART MOVE"
+     (owner: "Visual art needs
+     movement"): pane banner art now
+     pans and drifts across the frame
+     on a 38-second cycle (scale held
+     at 1.14 so the pan never shows an
+     edge), a band of light sweeps
+     every banner every 11 seconds,
+     and the banner copy drifts a
+     breath the other way — the two
+     layers moving against each other
+     is the depth. Every picture band
+     now carries TWO images from the
+     repo's own art (a pairing map:
+     the tunnel band fades to the
+     arena, the arena bands to the
+     stadium, the vault band to the
+     floodlit vault) crossfading on a
+     26-second cycle while both keep
+     panning at different rates, with
+     a violet glow drifting across
+     the band above the art. The Grand
+     Pick's gold cards breathe a slow
+     gold glow; chosen-bet price
+     blocks carry a subtle halo pulse;
+     the masthead bolt and the section
+     signposts glow on slow cycles.
+     All motion is transform/opacity
+     only. A small watcher script
+     (IntersectionObserver +
+     MutationObserver, so it survives
+     the minute-by-minute re-render)
+     pauses any banner or band the
+     phone is not looking at; the
+     standing reduced-motion rule
+     stills everything, and under it
+     the crossfade's second image is
+     not shown at all. No new image
+     files; no data, field or number
+     changed.
+     (2) LOOK-20.2 "EVERY CARD NAMES
+     ITS STRATEGY" (owner: "Cards
+     dont feel like it tells me which
+     strat") + THE DEAD-TAP AUDIT
+     (owner: "some expandable or links
+     dont take you anywhere or open
+     anything"). A prominent owner
+     line (.own-line: bone-white,
+     weight 800, a gold DESK'S CHOSEN
+     BET tag) now sits on every YOUR
+     BETS card (naming the slot that
+     called it — the Grand Pick, the
+     graduate's pick, a named-gap
+     call), on every Bets-to-bet
+     ticket, and on the follow list's
+     main card (which also still names
+     a duplicating specialist on the
+     same line, per item 261). The
+     latest-wins chips' credit line
+     was promoted out of .76rem muted
+     text to a legible "called by"
+     line, and the spotlight cards'
+     backer names were promoted to
+     1rem/800. Card families audited
+     and already naming their caller
+     legibly: the follow list's
+     specialist heads, Bet of the Day
+     tickets, the leaders' tickets
+     (picker chips), the race rows,
+     the leaderboard rows, the quiet
+     strips. THE AUDIT (new script,
+     hidden_files/look202_tap_audit.js
+     — serves the repo, drives
+     headless Chromium, click-tests
+     every tappable-looking element
+     on all 17 panes + the chrome +
+     a strategy page, judging a click
+     dead when the page state is
+     completely unchanged): 1,772
+     elements counted, 146 distinct
+     tap patterns click-tested
+     (repeats sampled 3x per pane).
+     FIRST PASS: 13 flags, 3 unique
+     findings. THE ONE REAL BUG: the
+     follow list's strategy heads were
+     dead — stratTap's inner-control
+     guard fired on the head button
+     itself (the guard exists so taps
+     on a row's own buttons don't
+     count as row taps; applied to a
+     button carrying stratTap, it ate
+     every tap). Fixed at the root:
+     the guard now only stops a tap
+     whose inner control is NOT the
+     handler's own element. The other
+     two findings were proven false
+     alarms by targeted probes: the
+     games ticker (its tap toggles
+     its own paused class, exactly as
+     its label promises — the state
+     signature simply can't see a
+     class on the ticker itself) and
+     the strategy filter's "All" chip
+     (a no-op only because it was
+     already selected; the chips were
+     probe-verified switching both
+     ways). RE-RUN AFTER THE FIX: 142
+     of 146 patterns alive, the only
+     4 remaining flags the two proven
+     false alarms (each in two
+     scopes). No element needed
+     de-styling.
+     (3) LOOK-20.3 "THE VISUAL
+     LANGUAGE" (owner: "Use emoji,
+     graphics, sticks, moving visuals,
+     moving images, moving videos,
+     banners, display promotion art
+     etc"). One emoji, one meaning,
+     everywhere: sport chips carry
+     their sport (🏀 basketball,
+     ⚽ soccer, 🏒 hockey, 🎾 tennis
+     — 🏅 otherwise);
+     🎯 marks the desk's chosen bets;
+     🔥 marks rare/specialist heat
+     (and already marked win streaks);
+     ⚡ is the live/desk mark (ticker
+     label, Today banner); 👑 is the
+     crown (Kings banner, the Grand
+     Pick); 🏆 Leaders, 🔒 Vault,
+     🪦 Graveyard, 🏟️ Home on the
+     pane-banner kickers. The stickers
+     carry the graphics (the chosen
+     tag wears 🎯, the rare badge and
+     specialist flag wear 🔥). MOVING
+     VIDEO — the genuine route was
+     available and taken: the repo
+     already held hero.webm (283 KB)
+     / hero.mp4 (223 KB) + poster, so
+     the Home hero band is now a
+     muted, looping, poster-backed
+     video (Home only; under reduced
+     motion it renders as the still
+     poster band). PROMOTION ART: a
+     featured-card band generated
+     from the live feed at render
+     time (promoBandHTML — the slip's
+     Grand Pick crowned and large
+     with its fixture and price, the
+     other chosen bets as chips, on
+     an animated violet-gold ground)
+     leads the follow list on Home
+     and Today in both render paths;
+     it is a poster — probe-verified
+     to carry zero tap targets. The
+     desk's leader (Bet against
+     Vanguard on the current board)
+     gets a featured treatment: a
+     gold-framed row with an animated
+     ⭐ FEATURED strip on the
+     leaderboard, and the same strip
+     on its strategy page head.
+     PAGE WEIGHT: index.html +22.5 KB
+     (490.4 → 512.9 KB); Home
+     additionally loads the 283 KB
+     webm when motion is allowed —
+     the video files were already in
+     the repo, so repo weight is
+     unchanged. VERIFICATION, final
+     build: LOOK-14 harness 24 pass /
+     2 fail — the baseline pair (B6
+     no proven leader in feed, B12
+     'devig', pre-existing feed-state
+     items); parlay harness 18/18;
+     follow-list harness 29/29 (one
+     mid-build failure — the A8
+     duplicated-specialist line —
+     was this build's own wording
+     change and was corrected by
+     carrying the line verbatim on
+     the new owner line); the LOOK-20
+     render check ALL PASS (17 panes
+     + strategy pages at 360px and
+     390px, no sideways scrolling);
+     12/12 targeted probes (strategy
+     heads open, ticker pause toggles,
+     filter chips switch both ways,
+     crossfade images present, glow +
+     sweep animations live, owner
+     lines on Home, promo band
+     renders from the feed with the
+     Grand Pick in it, hero video
+     present, sport emoji present,
+     featured strip on the #1 row).
+     Screenshots in /tmp/render20
+     (ephemeral). Build stamps read
+     LOOK-20.3.
