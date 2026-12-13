@@ -1,4 +1,34 @@
-Last updated: 2026-12-13 (owner orders —
+Last updated: 2026-12-13 (daily overseer —
+ITEM 311: GATES RE-AUDITED LIVE ON
+SLIP 60 — LOCK PASS ON ALL THREE
+SPORTS WITH NO HARD FAILURES, TOTALS
+PASS 20/20 COMPLETE; GRADING-LATENCY
+SELF-TEST 16/16 BUT ITS LIVE CENSUS
+FAILS ON ONE NAME ONLY,
+GRADING_OVERDUE_60 — SLIP 60 WAS
+EARLY-LOCKED THE EVENING BEFORE ITS
+SLATE (00:42:50Z, FIRST TIP 10:30Z),
+SO THE GATE'S 23:15 DEADLINE ON THE
+LOCK DATE FELL BEFORE ITS GAMES
+PLAYED; GRADING IS NOT DUE IN
+SUBSTANCE UNTIL THE LAST FINAL
+(~03:00Z DEC 14), AND NO LOOP IS
+HELD ON THIS NAME ALONE — THE
+DEADLINE RULE'S EARLY-LOCK SHAPE IS
+NAMED AS THE OWED FIX; THE BODY'S
+DEC-1 PREMISES ARE STALE AND NOT
+RE-RUN — VAULT OPENING ALREADY RAN
+DEC 1, FORWARD-1 KILLED AT ITEM 163;
+FRESH STAYS 264, SLIP 60 GRADING
+TAKES IT TO 293): plain summary:
+two gates pass clean on the live
+slip, and the third flags only the
+early-locked slip whose games have
+not finished — its deadline, not
+its grading, is what is wrong.
+Full record: section 8 item 311.
+
+Prior stamp: 2026-12-13 (owner orders —
 ITEM 310: LOOK-23 "EVERY STRATEGY
 NAME IS A DOOR" + "LESS SCROLLY" —
 EVERY STRATEGY NAME ON EVERY PICK
@@ -30542,3 +30572,83 @@ below is fake-built):**
      own filing is its builder's to
      make. The combined tree is what
      every check above ran against.
+311. DAILY OVERSEER — GATES AUDIT ON
+     SLIP 60 (2026-12-13, ~09:48
+     Calgary run). LOCK GATE:
+     lock_gate.py run live on all
+     three slip-60 files — basketball
+     (5 games), soccer and hockey —
+     each PASS, hard_failures empty;
+     the only NOT_AVAILABLE entries
+     are reasoned congestion /
+     pinnacle fields, the standing
+     soft-pass shape. TOTALS GATE:
+     totals_freeze_gate.py 60 PASS —
+     20 soccer games, all totals
+     COMPLETE (freeze verdict file
+     slip60_totals_freeze_verdict.json,
+     written at lock 00:43:13Z, agrees).
+     GRADING-LATENCY GATE: self-test
+     16/16 PASS; live census checked
+     50, FAIL on one name only —
+     GRADING_OVERDUE_60 (receipt
+     grading_latency_receipt.json,
+     checked 2026-12-13T15:48:30Z).
+     JUDGEMENT ON THAT NAME: slip 60
+     was early-locked 2026-12-13
+     00:42:50Z for a slate whose first
+     tip was 10:30Z the same day and
+     whose last final is expected
+     ~2026-12-14T03:00Z (item 308);
+     the gate computes its deadline
+     as 23:15 local on the lock date
+     (2026-12-12 23:15 -06:00), which
+     fell before any slip-60 game
+     played. The grading is therefore
+     not late in substance — the
+     deadline rule does not account
+     for the early-lock lane (item
+     267). This is filed as a NAMED
+     GATE-RULE DEFECT, not a grading
+     failure and not a broken gate of
+     the Integrity Run 85 class: no
+     programme loop is held on it,
+     and the owed fix is to reckon
+     the deadline from the slip's
+     playing date / last tip, not
+     its lock date. If slip 60 is
+     still ungraded after its games
+     complete plus the standing
+     nightly window, the same name
+     becomes a real overdue.
+     STALE BODY PREMISES, NOT RE-RUN:
+     the vault opening already ran
+     2026-12-01 (status vault count
+     461, next_opening stamp is the
+     old 2026-12-01 date) — the vault
+     is NOT re-opened; FORWARD-1 was
+     killed at item 163 — no
+     FORWARD-1 / FORWARD-1b test is
+     run or revived. TODAY'S ROI
+     EVIDENCE: none new — the proving
+     board stands at fresh 264
+     (generated 2026-12-12 06:36
+     Calgary), leader INVERSE-VANGUARD
+     pooled +14.17% (item 264, cooling
+     per items 278-306); the next
+     out-of-sample read is slip 60's
+     grading, fresh 264 -> 293, 7
+     short of the 300-game line.
+     SITE: status.json generated
+     2026-12-13T08:57 Calgary, hero
+     slip 60 LOCKED, self_check ok
+     TRUE with all six items true and
+     both refresh stamps in the same
+     run. QUEUE HEAD: slip 60 grading
+     tonight after the last final;
+     slip 61 early-lock lane this
+     evening (two slates/day from
+     slip 61 per Programme 3 policy);
+     the supervisor proxy-env durable
+     cure (item 308) remains owed
+     server-side via the main chat.
