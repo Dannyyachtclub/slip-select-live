@@ -1,4 +1,25 @@
-Last updated: 2026-12-12 (improvement loop —
+Last updated: 2026-12-12 (owner order —
+ITEM 269: THE BIG-MONEY FINGERPRINT
+CATALOGUE IS BUILT AND LIVE IN THE
+FEED — EVERY GRADED FRESH GAME'S
+PRICE TRAIL CATALOGUED BY SHAPE
+(EARLY, KEEPS-PUSHING, LATE RUSH,
+WHOLE-GAME DRIFT) WITH THE MOVED
+SIDE'S WIN RATE AT 3 AND 5 POINTS;
+THE STARVED LATE-MOVE PAIR'S BLOCKER
+NAMED AND ITS JOIN FIXED (NEWS-FLAG
+EXTENSION, 18 GAMES); A STUDY PANEL
+ON THE SITE'S HOME PAGE): plain
+summary: the hunt for big money's
+fingerprints is now a standing
+system, not a question — and its
+first honest finding is that the
+late rush is the only shape that
+leans the money's way, on counts
+still too small to prove anything.
+Full record: section 8 item 269.
+
+Prior stamp: 2026-12-12 (improvement loop —
 ITEM 267: THE EARLY-LOCK LANE LANDS —
 SLIP 60 LOCKED THE EVENING BEFORE ITS
 SLATE (LOCKED 00:43:13Z, FIRST TIP
@@ -31,7 +52,7 @@ the early-lock lane is no longer a
 plan, it is a record. Full record:
 section 8 item 267.
 
-Prior stamp: 2026-12-12 (improvement loop —
+Earlier stamp: 2026-12-12 (improvement loop —
 ITEM 266: THE MORNING READ'S FALSE
 SELF-CHECK FAIL FIXED AT ITS ROOT
 (system_state.py read only the nightly
@@ -27626,3 +27647,160 @@ below is fake-built):**
      over 390px). NOT published by this
      act — the bridge publishes through
      its gate on its next run.
+269. **THE BIG-MONEY FINGERPRINT CATALOGUE
+     (owner order, 2026-12-12, voice call —
+     scope confirmed "all of it": the full
+     price timeline, not only the late
+     windows).** The owner asked for a
+     standing discovery system that hunts
+     games where big capital visibly moved
+     the price — who owns the capital,
+     where it is from, how often it wins.
+     HONEST SCOPE, written into the build
+     itself: sportsbooks publish prices,
+     not bettors — the identity and origin
+     of capital is NOT observable from any
+     feed the programme captures and is
+     never invented. What is observable:
+     the size, timing and direction of
+     price moves, whether captured news
+     stands behind the game, and whether
+     the side the price ran toward won.
+     On-chain / prediction venues with
+     public wallets are a named future
+     source only; nothing was scraped.
+     BUILT: proving/fingerprint_catalogue
+     .py — over all 264 graded fresh games
+     (slips 49–58), every game with a
+     usable CLV receipt series (193; by
+     sport: basketball 105/105, soccer
+     84/100, hockey 4/59 — the hockey
+     closing-series gap is the known
+     capture hole, stated on the study's
+     face) gets its favourite de-vig path
+     measured with the exact steam-late
+     arithmetic: final-hour and final-30
+     moves, an EARLY move (first capture
+     to the time midpoint), whole-game
+     DRIFT (first capture to close), and
+     the largest REVERSAL leg against
+     the drift. Shapes at >= 3 and
+     >= 5 points, moved side's win rate
+     (a draw counts as the moved side
+     NOT winning), each rate with its
+     game count and the small-sample
+     warning printed on it. HEADLINE
+     NUMBERS (63 games flagged at
+     >= 3 points on some measure):
+     late rush, final hour — >= 5pp:
+     5 games, moved side won 3 (60.0%);
+     >= 3pp: 19 games, won 10 (52.6%).
+     Final 30 minutes >= 3pp: 7 games,
+     won 5 (71.4%); >= 5pp: none.
+     Early-only (ran early, then stopped)
+     >= 3pp: 6 games, won 1 (16.7%);
+     >= 5pp: 2 games, won 0. Early money
+     that KEEPS PUSHING to the close
+     >= 3pp: 2 games, won 2; >= 5pp:
+     none. Late-only >= 3pp: 12 games,
+     won 8 (66.7%); >= 5pp: 4, won 2.
+     Whole-game drift >= 3pp: 57 games,
+     won 26 (45.6%); >= 5pp: 29, won 14
+     (48.3%) — the drift side is a coin
+     flip; the late shapes lean the
+     money's way on counts far too small
+     to prove anything, and the study
+     says exactly that. NEWS SPLIT on
+     the late-hour flags: at >= 5pp,
+     captured news stands behind 1,
+     a captured no-news state stands
+     on 0, and 4 are UNKNOWN (no news
+     capture) — unknown is never
+     counted as no news. STARVED-TESTER
+     DIAGNOSIS (late-move-no-news-fade
+     and its mirror follow-the-move,
+     both at zero fires since their
+     2026-12-11 registration): the MOVE
+     leg stands — 14 graded fresh games
+     moved >= the frozen 4.0 points in
+     the final hour with a recorded
+     closing price. The NEWS leg starves
+     the pair: a captured no-news state
+     stands on ZERO of the 264 fresh
+     games (present 18, unknown 246), so
+     the frozen gate (news_flag == '0')
+     can never open on this set — the
+     lock intake stamped NOT_CAPTURED
+     where no scan ran and RECORDED
+     where news stood; the NO_NEWS
+     state the rule needs was never
+     written, and what was written never
+     reached the ledger row. THE JOIN
+     FIX (frozen spec untouched, no
+     threshold lowered): proving/
+     news_flag_extension.py derives
+     news_flag from the frozen record
+     (freeze-step output where it
+     stands, else the slip files'
+     availability_news blocks) and
+     writes slipNN_newsflag_extension
+     .csv for slips 50–53 — 18 games at
+     '1' (news stands); unknown games
+     get NO row, never a written '0'.
+     The harness's canonical extension
+     merge fills blanks only and can
+     never overwrite a recorded value.
+     Harness dry-run proof: ZERO of 108
+     candidates' forward records change
+     with the extensions loaded, and
+     the pair still stands at 0 priced —
+     the join is repaired, the coverage
+     is the remaining truth: the only
+     lock-time scan wired is the NBA
+     injury route, so every other
+     sport/league is UNKNOWN by
+     construction. Going forward the
+     NBA route writes RECORDED / NO_NEWS
+     blocks per game (auto_slip draft +
+     lock template, items 240/258/259),
+     so scanned-clean NBA games can
+     lawfully carry '0' from slip 60 on
+     and the pair's first possible fires
+     are those games; the extension
+     builder runs at each grading
+     alongside the other extension
+     builders. SITE: the catalogue is
+     wired as a standing study in
+     lane3_studies.py (recomputes at
+     every grading through auto_grade's
+     studies stage; shipped as
+     lane3_studies.fingerprint) and the
+     Home page carries a new panel,
+     "The big-money fingerprint — a
+     study", in plain words with the
+     scope line (prices, not people)
+     and the small-numbers warning on
+     its face. BENCH: hidden_files/
+     item269_fingerprint_bench_2026-12
+     -12.py ALL PASS twice — catalogue
+     deterministic; the catalogue
+     reproduces steam-late's own record
+     exactly (same 5 games, 3 moved-
+     side wins) and fade-late-drift's
+     mirror (7 games, moved side won
+     5 = the fade's 2-5 read from the
+     other side); extension rows lawful
+     (18, ledger games, captured states
+     only); diagnosis consistent with
+     the board. Render check (item269_
+     render_check.js, temp export,
+     360px): ALL PASS — panel title,
+     the late-rush figures (won 3 of
+     5, 60%), the drift line, the scope
+     and warning lines, no sideways
+     scroll. LOOK-14 harness 24 pass /
+     2 fail, identical to item 268's
+     pre-existing state; parlay harness
+     18/18. NOT published by this act —
+     the bridge publishes through its
+     gate on its next run.

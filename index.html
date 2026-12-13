@@ -2098,6 +2098,27 @@ function lane3AntiHTML(){
   return '<h2 class="sec">The other way round — a study</h2><div class="card">'
     +'<p style="margin:0">Betting <b>against</b> the five worst current records ('+names+') — each bet placed the other way, at the other side\u2019s own frozen price — would have made <b>'+lane3Pct(c.roi_pct)+'</b> on '+num(c.priced||0)+' bets ('+num(c.W||0)+' wins, '+num(c.L||0)+' losses), '+usd(c.pnl_usd||0)+' at a flat $5. This is a study line, not a strategy you can follow — it is here so the desk can see whether being reliably wrong is worth as much as being right.</p></div>';
 }
+function fingerprintHTML(){
+  const L=lane3Of();
+  if(!L||!L.fingerprint||L.fingerprint.status==="unavailable") return "";
+  const F=L.fingerprint, sh=F.shapes||{}, wn=F.windows||{}, ns=F.news_split_late60||{};
+  function cell(tbl,band){ return (tbl&&tbl[band]&&tbl[band].overall)||null; }
+  function line(label,c){
+    if(!c||!c.flags) return '<p style="margin:0 0 6px">'+label+': <b>none yet</b> on the graded games.</p>';
+    return '<p style="margin:0 0 6px">'+label+': <b>'+num(c.flags)+' games</b> — the side the money ran to won <b>'+num(c.moved_side_wins)+' of '+num(c.flags)+'</b> ('+c.win_rate_pct+'%).</p>';
+  }
+  const n5=ns["5"]||{}, np=n5.present||{}, na=n5.absent||{}, nu=n5.unknown||{};
+  return '<h2 class="sec">The big-money fingerprint — a study</h2><div class="card">'
+    +'<p style="margin:0 0 6px">When a game\u2019s price runs hard toward one side, that run is the visible trace of big money. This study tracks every such run on our '+num(F.fresh_games||0)+' graded games — '+num(F.games_with_series||0)+' of them carry a full price trail — and asks one question: did the side the money ran to win? A study, not a strategy, and not proof.</p>'
+    +line('Late rush — the price runs 5 or more points in the final hour', cell(wn.late60,"5"))
+    +line('Late rush at 3 or more points', cell(wn.late60,"3"))
+    +line('Early money — runs 5 or more points early, then stops', cell(sh.early_only,"5"))
+    +line('Early money that keeps pushing the same way to the close, 3 or more points', cell(sh.early_and_pushing,"3"))
+    +line('Whole-game drift of 5 or more points, first price to last', cell(sh.full_game_drift,"5"))
+    +'<p style="margin:0 0 6px">Of the late-rush games at 5 or more points: captured news stands behind '+num(np.flags||0)+', a captured no-news state stands on '+num(na.flags||0)+', and for '+num(nu.flags||0)+' no news was captured — unknown is never counted as no news.</p>'
+    +'<p class="mut" style="margin:0 0 6px">Books publish prices, not people: who placed the money is not visible in any feed we have, so this study follows the pattern only — it never names a person or a wallet.</p>'
+    +'<p class="mut" style="margin:0">Small numbers — a win rate here is a lead to test on fresh games, not proof.</p></div>';
+}
 function lane3FightHTML(){
   const L=lane3Of();
   if(!L||!L.disagreement||!L.disagreement.games_fought) return "";
@@ -5920,7 +5941,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -5933,7 +5954,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
