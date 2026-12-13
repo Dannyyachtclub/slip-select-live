@@ -1,4 +1,36 @@
-Last updated: 2026-12-13 (owner feedback —
+Last updated: 2026-12-13 (improvement loop —
+ITEM 308: SLIP 60'S TRAIL WRITER WAS
+SILENTLY DEAD FOR 51 MINUTES AFTER
+THE 11:51Z REBOOT — THE SUPERVISOR
+THAT NOW SURVIVES REBOOTS CARRIES NO
+EGRESS-PROXY ENVIRONMENT, SO EVERY
+ESPN READ BY ITS RESTARTED WRITER
+FAILED (SSL WRONG_VERSION_NUMBER,
+PROVEN 5/5 CLEAN-ENV VS OK WITH
+PROXY) AND EVERY PASS WROTE ZERO
+ROWS WHILE THE BACKSTOP CHURNED IT;
+THE WRITER WAS RELAUNCHED FROM AN
+ENV-CARRYING SHELL, FIRST PASS 28
+ROWS, AND THE 12:45:39Z BACKSTOP
+CYCLE READS ALL THREE ARMS OK WITH
+0 RESTARTS — THE FIRST CLEAN CYCLE
+SINCE THE REBOOT; THE 51-MINUTE
+TRAIL GAP ON S60-02 IS NAMED, ITS
+HALF-TIME STANDS FROM THE HALFTIME
+ARM, AND THE DURABLE CURE (PROXY
+ENV ON THE SUPERVISOR SERVICE) IS
+OWED SERVER-SIDE VIA THE MAIN CHAT):
+plain summary: the reboot-proofing
+worked and exposed the next layer —
+the supervisor lives but launches
+the trail writer into an environment
+where ESPN is unreachable, so the
+writer ran healthy-looking and wrote
+nothing; it is writing now, proven
+on the backstop's own cycle. Full
+record: section 8 item 308.
+
+Prior stamp: 2026-12-13 (owner feedback —
 ITEM 307: LOOK-20.1/20.2/20.3 — THREE
 ADDITIONS ON THE LOOK-20 FACE IN ONE
 BUILD: THE ART MOVES (BANNER PANS
@@ -29756,3 +29788,251 @@ below is fake-built):**
      Screenshots in /tmp/render20
      (ephemeral). Build stamps read
      LOOK-20.3.
+308. **LOOK-21 "YESTERDAY'S
+     SCORECARD + LIVING FIGURES"
+     (owner asks, 2026-12-13, this
+     chat, on the live LOOK-20.3
+     face).** (1) THE SCORECARD: the
+     owner asked "Where do I see how
+     well yesterday's picks were like
+     from grandpick etc" and "Need a
+     section" — the last graded slip's
+     results were scattered (feed
+     lines, latest wins, the slip's
+     own history) with no single
+     answer. The exporter now computes
+     a `scorecard` block at every
+     export (build_scorecard, beside
+     the who-pays hook): the most
+     recent GRADED slip's chosen bets
+     settled line by line from the
+     graded records — the lock files'
+     chosen sets (tracker-era slips
+     assemble the same set from the
+     bet layer) settled against the
+     ledger's winners, never a
+     hardcoded figure — plus the
+     Grand Pick's running record
+     across every graded slip (the
+     tracker's own graded result
+     where the tracker speaks, the
+     ledger settle everywhere else; a
+     slip whose Grand Pick no record
+     settles is not counted), the
+     leader's and the other standing
+     graduates' receipts on that slip
+     from the proving board, and the
+     desk's settled chosen-bet record
+     carried from the bankroll block.
+     The page renders ONE section
+     from that block (scorecardHTML)
+     in two homes — Home directly
+     under the featured promo band,
+     and the top block of the Slips
+     pane — both instances generated
+     by the same builder off the same
+     feed block, so the numbers
+     cannot drift apart. First board:
+     slip 58 (played Dec 11) — chosen
+     bets 3-0, +$19.40 (Denver
+     Pioneers 👑 Grand Pick @ 2.06,
+     Amed SFK @ 2.80, New York Rangers
+     @ 2.02, all WON); the Grand
+     Pick's running record 13-13,
+     +$30.82 across 26 graded slips
+     (33–58; slips 18–32 carry no
+     Grand Pick on record and are not
+     counted); the leader (Bet against
+     Vanguard) 18 bets, 8-10, +$4.13
+     on the slip; the other graduate
+     (worst-king-fade) 18 bets, 7-11,
+     −$6.76; the desk's settled record
+     19-25, −$48.71 on $184.00 since
+     Nov 18. The section rolls
+     forward on its own at every
+     grading (slip 60's grading makes
+     it the headline slip). Its only
+     tap target is a working button
+     to the full slip; probe-verified
+     (1 target, lands on the Slips
+     pane). (2) LIVING FIGURES: the
+     owner asked "Why aren't the
+     figures in the banners moving" —
+     LOOK-20.1 moved the art; the
+     numbers sat still, and the old
+     ccCountUps only ever moved
+     Home's stat row, once. The
+     figure system is now general:
+     every pane's banner stat lines
+     (.stats rows), the Home hero
+     figures, the kings banner chips,
+     the header wallet, the featured
+     band's prices and the
+     scorecard's money count up
+     (~0.8s, ease-out) when they
+     scroll into view, and a figure
+     the 60-second refresh changes
+     pulses gold once and counts from
+     its old value to the new one.
+     A figure is only "known" once
+     its animation has actually run,
+     so a figure waiting below the
+     fold keeps its count-up owed
+     across re-scans and re-renders
+     until it is seen; values are
+     never altered — the walk lands
+     on the exact string the feed
+     printed. Only one-clean-number
+     texts qualify (records, dates
+     and body copy are never
+     touched); reduced motion leaves
+     every figure at its final value.
+     VERIFICATION: exporter output
+     hand-checked against the graded
+     record (slip 58's 3-0 / +$19.40
+     exact; leader and graduate lines
+     reproduced from the board's
+     receipts to the cent; the Grand
+     Pick tally re-derived slip by
+     slip, 26 slips, agreeing);
+     self-check ok:true on the
+     regenerated feed; no other feed
+     field changed value. LOOK-14
+     harness 24/2 (the baseline
+     pair), parlay 18/18, follow-list
+     29/29; the LOOK-20 render check
+     ALL PASS (17 panes + strategy
+     pages at 360/390px, no sideways
+     scrolling); a dedicated LOOK-21
+     probe ALL PASS (scorecard
+     content + placement on both
+     homes, caller tags, the button
+     navigates, figure parser unit
+     checks incl. "-$48.71" / "+$5.30"
+     / record and date rejection, a
+     stat figure observed mid-count
+     landing exact, a simulated
+     refresh change pulsing and
+     counting −$48.71 → −$40.00
+     landing exact, reduced-motion
+     emulation leaving figures at
+     final values with no pulse).
+     Build stamps read LOOK-21.
+     NOTE for the bridge gate: the
+     feed gains one new top-level
+     field, `scorecard` — additive
+     only; no existing field changed
+     shape or value.
+
+308. **SLIP 60'S TRAIL WRITER SILENTLY
+     DEAD 51 MINUTES AFTER THE 11:51Z
+     REBOOT — ROOT CAUSE: THE REBOOT-
+     PROOF SUPERVISOR LAUNCHES ARMS
+     WITHOUT THE EGRESS-PROXY
+     ENVIRONMENT, AND ESPN IS ONLY
+     REACHABLE THROUGH THAT PROXY
+     (improvement loop, 2026-12-13).**
+     Item 271's residual (the backstop
+     loop had no boot persistence) was
+     cured by Programme 3 item 26's
+     systemd supervisor — and the cure
+     carried this defect in: the
+     supervisor service (started
+     12:25:28Z by systemd after the
+     11:51:36Z boot) runs with a clean
+     environment, so every arm IT
+     restarts inherits no http_proxy /
+     https_proxy. On this box a direct
+     ESPN read fails at the TLS layer
+     (URLError SSL WRONG_VERSION_NUMBER
+     — the egress middlebox intercepts
+     direct 443); through the proxy the
+     same read returns in ~2s. Proven
+     both ways in this run: clean-env
+     fetch_json 5/5 SSL failures and
+     find_event -> None; with-env the
+     same calls return the event.
+     The trail writer therefore ran
+     "alive" from 11:52Z while every
+     pass collected zero rows (each
+     find_event exception swallowed by
+     design, pass deadline reached,
+     nothing written, writer log EMPTY
+     — its prints are block-buffered
+     under redirect), and the backstop
+     judged stale-age and killed /
+     restarted it at 12:25 / 12:30 /
+     12:35 / 12:40Z into the same
+     broken environment. The bash arms
+     escaped by accident: the CLV and
+     in-window arms running since
+     12:25:27Z carry the full proxy
+     environment (relaunched by an
+     env-carrying watcher, not by the
+     supervisor), so CLV captured
+     28/29 at 12:27Z and the halftime
+     arm filed S60-02's half-time
+     (Lazio 1-1 Roma, 12:26:02Z) —
+     both verified from their own
+     files in this run.
+     THE GAP, NAMED: trail rows
+     11:52:03Z -> 12:42:59Z (50m56s).
+     The only game in play inside it
+     was S60-02 (Lazio v AS Roma,
+     tipped 11:30Z): its second-half
+     trail is missing; its half-time
+     stands from the halftime arm and
+     its final (~13:20Z) is still
+     ahead of the fix, so grading is
+     not blind on it. No other slip-60
+     game had tipped inside the gap;
+     S60-03 (13:00Z) and all later
+     games capture whole.
+     THE FIX EXECUTED: the backstop's
+     writer (pid 8157) killed and the
+     writer relaunched detached from
+     an env-carrying shell at 12:42Z
+     (pid 8343, python3 -u so its log
+     lines land live), timed just
+     after a backstop cycle so its
+     first pass (28 rows, 1 in play)
+     landed before the next judging.
+     LIVE PROOF: backstop cycle
+     12:45:39Z — clv ok, inwindow ok,
+     live_trail ok (last signal
+     0.7 min), restarts_this_cycle 0,
+     ghost ok — the first all-ok
+     cycle since the reboot; the
+     writer has written 28 rows on
+     every pass since (file 865,941
+     -> 885,007 bytes by 12:45:32Z).
+     Before: trail frozen at 11:52Z,
+     four futile restarts, S60-02's
+     second half uncaptured. After:
+     capture live and judged ok on
+     the system's own stamps.
+     DURABLE CURE OWED (server-side,
+     coordinate through the main chat
+     per charter — NOT done here):
+     the supervisor service must
+     launch with the egress-proxy
+     environment (unit Environment /
+     EnvironmentFile), or the arms
+     must stop depending on ambient
+     env. Until it lands, ANY arm the
+     supervisor itself restarts after
+     a death or reboot risks the same
+     silent zero-row shape; the
+     interim cover is an env-carrying
+     relaunch, as executed here.
+     SECOND NAMED DEFECT (queued):
+     the writer's zero-row passes are
+     invisible in its own log (buffered
+     prints, exceptions swallowed per
+     game) — a loud zero-row alarm
+     line (flushed) when a pass writes
+     0 rows while unfinished trackable
+     games remain is the writer-side
+     fix shape. No ledger, board,
+     registry or settled figure moved;
+     nothing published by this run.
