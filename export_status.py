@@ -123,8 +123,11 @@ def discover_slips():
     numbers are parsed from filenames — no filename or date is invented.
     A hardcoded tracker path wins while its file exists; a discovered
     file replaces a hardcoded path whose file is missing. A slip locked
-    only as JSON (no tracker file) maps to a None tracker: every tracker
-    consumer then degrades to nulls, exactly as for a missing file."""
+    only as JSON (no tracker file) maps to a None tracker: the tracker-
+    only fields (tracker bet layer, tracker grade) then degrade to
+    nulls, while everything the lock JSONs themselves carry — games,
+    the JSON bet layer, chosen bets, lock status and date — is still
+    ingested from those files."""
     trackers = dict(SLIP_TRACKERS)
     jsons = {n: list(rels) for n, rels in SLIP_JSONS.items()}
     try:
@@ -597,7 +600,14 @@ def parse_slip(number, relpath):
         "results": None, "user_bets": None,
     }
     if text is None:
-        return slip
+        # No tracker file: a slip locked only in the JSON bet-layer
+        # form (the early-lock lane writes no tracker) still records
+        # its headline calls in the lock files. Fall through with an
+        # empty tracker text — every tracker regex below finds
+        # nothing — so the JSON bet-layer fill at the end of this
+        # function still runs, instead of returning an all-null
+        # placeholder slip.
+        text = ""
     first_line = text.split("\n", 1)[0]
     counts = [int(x) for x in re.findall(r"\((\d+)(?:\s*new)?\s*games?\)", first_line)]
     if not counts:
@@ -707,6 +717,11 @@ def parse_slip(number, relpath):
         slip["draw_desk"] = {"pick_no": dd["pick_no"],
                              "selection": dd["selection"],
                              "price": dd["price"], "paper": True}
+    if slip["status"] is None:
+        # the tracker states the status where a tracker exists; a
+        # slip locked only as JSON has none, so take the status its
+        # own lock record (slip<N>_LOCKED.json) carries.
+        slip["status"] = parse_lock_status(number)
     return slip
 
 
@@ -1320,6 +1335,24 @@ def parse_tip_times(number):
     return tips
 
 
+def parse_lock_status(number):
+    """The slip's status from its own lock record (slip<N>_LOCKED.json,
+    e.g. "LOCKED"), for slips whose tracker never states one — a
+    JSON-only lock has no tracker at all. None when no lock record
+    carries a status; nothing is invented."""
+    rel = f"slips/slip{number}_LOCKED.json"
+    if rel not in SLIP_JSONS.get(number, []):
+        return None
+    try:
+        with open(os.path.join(BACKTEST, "data_core", rel),
+                  encoding="utf-8") as fh:
+            lock = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    status = lock.get("status") if isinstance(lock, dict) else None
+    return status if isinstance(status, str) and status else None
+
+
 def parse_json_bet_layer(number):
     """(bet layer, ledger bets) recorded in the locked slip JSON's own
     bet_layer block. Slip #37 is the first slip locked in this form:
@@ -1608,7 +1641,13 @@ def slip_context(number, relpath):
            "date": None, "json_games": {}, "ledger_bets": [],
            "confidence_fires": [], "chosen_bets": [], "detail": {}}
     if text is None:
-        return ctx
+        # No tracker file (JSON-only lock — the early-lock lane writes
+        # none): the tracker parses below all degrade to empty on an
+        # empty text, while the JSON-derived context (games, bet
+        # layer, chosen bets, detail, tips, and the lock-file date
+        # fallback) is tracker-independent and must still run.
+        text = ""
+        ctx["text"] = text
     ctx["games_table"] = parse_games_table(text)
     ctx["json_games"] = parse_slip_json_games(number, text)
     ctx["graded"] = parse_results_table(text)
@@ -1708,6 +1747,14 @@ def slip_context(number, relpath):
                 ctx["date"] = (f"{int(yr):04d}-{int(mo):02d}-"
                                f"{int(dy):02d}")
                 break
+    if not ctx["date"] and ctx["tips"]:
+        # A slip locked ahead of its slate (the early-lock lane) has
+        # no tracker header to date it, and its lock stamp falls on
+        # the evening before the games. The slip's date is its slate
+        # day: the Calgary date of its first kickoff, from the lock
+        # files' own recorded tip times.
+        first_tip = min(ctx["tips"].values())
+        ctx["date"] = first_tip.astimezone(EDMONTON).date().isoformat()
     if not ctx["date"]:
         for rel in sorted(SLIP_JSONS.get(number, [])):
             try:

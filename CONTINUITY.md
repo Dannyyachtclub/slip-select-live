@@ -27558,3 +27558,71 @@ below is fake-built):**
      21/21 PASS twice before lock (item 238; bench script
      hidden_files/slip58_arm_bench_2026-12-11.py is the
      reference implementation for future slips).
+268. **EXPORTER SLIP-60 INGESTION FIXED AT THE
+     ROOT (2026-12-12).** The refresh bridge's
+     7:56 PM Calgary gate check FAILED and
+     correctly refused to publish: the export
+     carried slip 60 as an empty placeholder
+     (status/date/grand pick null, zero games)
+     and the hero fell back to slip 58, while
+     slip 60's own lock files are complete
+     (LOCKED 2026-12-13T00:43:13Z, totals
+     freeze PASS, grand pick Detroit Pistons
+     @ 1.9174). ROOT CAUSE: slip 60 is the
+     first slip locked with NO tracker file —
+     the early-lock lane (item 267) writes
+     JSON only — and export_status.py's
+     parse_slip and slip_context both
+     early-returned an all-null record when
+     the tracker text was missing, skipping
+     the tracker-independent JSON ingestion
+     (games, JSON bet layer, chosen bets,
+     detail, tip times, date) that every
+     JSON-era slip relies on; the discovery
+     docstring's old assumption that a
+     tracker-less slip "degrades to nulls"
+     was the defect's cover. FIX (the general
+     path; no slip number is special-cased):
+     both functions now fall through with an
+     empty tracker text — every tracker parse
+     degrades to empty on it, exactly as
+     before — so the JSON ingestion runs; a
+     new parse_lock_status helper takes a
+     slip's status from its own
+     slip<N>_LOCKED.json record when no
+     tracker states one; and a new date
+     fallback ahead of the lock-stamp one
+     dates a header-less slip by its slate
+     day — the Calgary date of its first
+     recorded kickoff — because an early
+     lock's stamp falls on the evening
+     before its games. BENCH (exporter run
+     to a temp file, before/after diffed):
+     slip 60 exports status LOCKED, date
+     2026-12-13, 29 games, grand pick
+     Detroit Pistons @ 1.9174; the hero is
+     slip 60 (fixture "Indiana Pacers v
+     Detroit Pistons"); slips 33–58 and 60
+     present, 59 absent; bankroll settled
+     −243.53 / 19-25 / 920.0 unchanged
+     (pending 0 → 25m is slip 60's own
+     called stake, the standing locked-slip
+     behaviour); vault 461; kings exact
+     (Legacy 392-216, Regime 399-209,
+     Quantum 400-208, Selector 411-197,
+     Vanguard 191-48); ZERO diffs on slips
+     33–58 and every static section — the
+     only additions are slip 60's two bet
+     rows and its follow-along, player-watch
+     and slate-risk sections now keyed to
+     slip 60 instead of slip 58. LOOK-14
+     harness 24 pass / 2 fail, identical
+     before and after (pre-existing
+     feed-state fails); parlay harness
+     18/18; a jsdom render check of the
+     hero panel passes 7/7 (Detroit
+     Pistons, 1.92, Dec 13 2026, chosen
+     bets Kocaelispor and Lazio, no element
+     over 390px). NOT published by this
+     act — the bridge publishes through
+     its gate on its next run.
