@@ -1,4 +1,23 @@
-Last updated: 2026-12-13 (owner order —
+Last updated: 2026-12-13 (owner critique —
+ITEM 277: LOOK-20 "OBSIDIAN SPORTS,
+SHOW ME THE BETS" — THE TRANSPARENT
+GLASS IS GONE: SOLID CARDS, REAL
+BANNER ART AND PICTURE BANDS IN THE
+IMRAN BETS (DI) PATTERN, THE FOLLOW
+LIST REBUILT AS THE BETS-FIRST
+CENTREPIECE WITH TAPPABLE STRATEGY
+RECORDS, A "WHY THIS BET" LINE ON
+EVERY CHOSEN BET, AND THE CHARTS
+ANIMATED): plain summary: the owner
+found LOOK-19/19.1 hard to read and
+boring — grey text, see-through
+cards, no pictures, bets hard to
+find — so the face was rebuilt
+around solid surfaces, pictures,
+and the bets themselves. Full
+record: section 8 item 277.
+
+Prior stamp: 2026-12-13 (owner order —
 ITEMS 273-276: THE OBSIDIAN ADOPTION
 PACKAGE — FOUR OF THE OBSIDIAN DESK'S
 STRATEGY-BUILDING PRACTICES ADOPTED:
@@ -28378,3 +28397,132 @@ below is fake-built):**
      same way. The stamp describes a
      record; it changes no verdict by
      itself.
+277. **LOOK-20 "OBSIDIAN SPORTS, SHOW ME
+     THE BETS" (owner critique of
+     LOOK-19/19.1, 2026-12-13).** The
+     owner's words, binding: "Grey text
+     hard to see. Where to look hard to
+     see... feels like its not visually
+     graphically designed... missing
+     alot of pictures and banners I want
+     it like creative visuals like imran
+     bets website. There should be
+     easier ways to find bets, if rare
+     strats have bets and have a certain
+     amount of games and success than I
+     should easily click it and know
+     exactly what bets I chose today...
+     Cards and visuals are so transparent
+     It feels kinda boring hard to read
+     and not grasping my attention.
+     Missing moving visuals graphs,
+     charts, system reasoning. Live
+     feeds charts etc." The DI Quantum
+     Core dashboard (betbot-dash-clone)
+     was read as the reference: solid
+     bet cards (#121419; won solid deep
+     green, lost solid deep red),
+     picture bands with captions, banner
+     art behind pane headers, moving
+     ticker strips, animated glows.
+     FIVE MOVES, presentation only —
+     same data, fields and numbers:
+     (1) SOLID CARDS: the translucent
+     violet glass is replaced across
+     every card family by opaque
+     deep-violet fills; secondary text
+     brightened (--mut #DCD5F8, --dim
+     #BDB2E4); section heads become
+     signposts (bone-white, violet bolt
+     block, full rule); YOUR BETS cards
+     take the DI state discipline —
+     solid deep green while winning /
+     once won, solid deep red once lost.
+     (2) PICTURES AND BANNERS: every
+     pane banner now carries real art
+     from the repo's own art/assets
+     folders (stadium, arena, vault,
+     discovery, the king set) on its
+     right side under a solid shade,
+     breathing on a slow zoom; Home
+     gains two cinematic picture bands
+     (DI pattern, mono captions), the
+     Slate and Vault panes one each.
+     All imagery was already committed
+     to the repo — no hotlinks, no new
+     page weight of note.
+     (3) BETS FIRST: followListHTML is
+     rebuilt — the main card as big
+     solid bet cards (fixture, pick and
+     price large, start time, who
+     called it, and the why line), and
+     every specialist call carrying its
+     calling strategy as a big tappable
+     block at the top of its card
+     stating the whole record in plain
+     words (bets on its whole record,
+     won, lost, made $X for every $100
+     bet); one tap opens the strategy's
+     page, whose "Betting today" section
+     already pins exactly its bets. The
+     item-261 law stands untouched: one
+     numbered list, start-time order,
+     a shared call once naming both
+     callers, the honesty lines verbatim.
+     (4) REASONING ON THE CARDS: every
+     chosen bet prints "Why this bet:"
+     on its own card (a shared
+     chosenWhy() — the same plain words
+     the bet tickets already used, by
+     kind: Grand Pick, graduate-first,
+     confidence, named gap), on YOUR
+     BETS and on the follow list's main
+     card; the strategy pages' "Why
+     this should work" line becomes a
+     designed reasoning panel (heading
+     block, green edge, solid ground).
+     (5) MOTION: the strategy money
+     line draws itself in (pathLength
+     draw + dot fade), the per-slip
+     bars grow, the win/loss and
+     per-sport fills sweep in, live
+     dots pulse, the hero wallet
+     carries a slow sheen; the tickers
+     already glide; the standing
+     reduced-motion rule stills all.
+     KEPT from LOOK-19.1, per the owner:
+     the OBSIDIAN SPORTS name, win =
+     green / loss = red, bolder type,
+     sticker badges, depth. The
+     who-pays panel (items 273-276)
+     stands as landed. VERIFICATION:
+     LOOK-14 harness 24 pass / 2 fail —
+     byte-identical to the LOOK-19
+     baseline (B6 no proven leader in
+     feed, B12 'devig', both pre-existing
+     feed-state items); parlay harness
+     18/18; the item-261 follow-list
+     harness, its /tmp fixtures rebuilt
+     by its own bench (ALL PASS), runs
+     29/29 against the new build. Real
+     Chromium render check (new script,
+     hidden_files/look20_render_check.js,
+     serving the repo itself so the art
+     loads): ALL 17 panes + 3 strategy
+     pages at BOTH 360px and 390px —
+     no sideways scrolling anywhere;
+     probes confirm 2 picture bands on
+     Home with images loaded, 13
+     follow-list bet cards and 13
+     tappable specialist heads on the
+     live slip-60 feed, why lines on
+     the chosen-bet cards, banner art
+     set on the Home banner, the money
+     line carrying its draw class, and
+     the reasoning panel present on a
+     rule-23 strategy page (it is
+     lawful only there — the leader
+     predates rule 23, so its page
+     correctly carries none). Screenshots
+     in /tmp/render20 (ephemeral).
+     Build stamps read LOOK-20.

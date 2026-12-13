@@ -165,7 +165,9 @@
      restyled, fed by the same real figures as always. Every
      class, hook, panel and number from LOOK-11..18 is
      preserved — this is a restyle and a rename, never a data
-     change. Build stamp: LOOK-19 (refined same night by LOOK-19.1). -->
+     change. Build stamp: LOOK-19 (refined same night by LOOK-19.1,
+     then rebuilt as LOOK-20 "SHOW ME THE BETS" — see the LOOK-20
+     layer at the end of this stylesheet). -->
 <style>
 /* ================= LOOK-15 "PROFESSIONAL" (2026-12-07) =================
    Owner-directed full visual revamp: clean professional fintech.
@@ -900,6 +902,139 @@ h2.sec{font-weight:800}
 .hero-wallet{box-shadow:inset 0 1px 0 rgba(244,240,255,.09),inset 0 0 64px rgba(157,107,255,.07),0 18px 44px rgba(0,0,0,.55)}
 .yb-card{box-shadow:inset 0 1px 0 rgba(244,240,255,.07),inset 0 0 48px rgba(45,255,159,.06),0 16px 40px rgba(0,0,0,.52)}
 .follow-list,.quiet-strip,.strat-latest{box-shadow:inset 0 1px 0 rgba(244,240,255,.05),0 12px 30px rgba(0,0,0,.42)}
+/* ================= LOOK-20 "OBSIDIAN SPORTS, SHOW ME THE BETS" (2026-12-13) =================
+   Owner critique of LOOK-19/19.1, same night: "Grey text hard
+   to see. Where to look hard to see... feels like its not
+   visually graphically designed... missing alot of pictures
+   and banners I want it like creative visuals like imran bets
+   website. There should be easier ways to find bets, if rare
+   strats have bets and have a certain amount of games and
+   success than I should easily click it and know exactly what
+   bets I chose today... Cards and visuals are so transparent
+   It feels kinda boring hard to read and not grasping my
+   attention. Missing moving visuals graphs, charts, system
+   reasoning. Live feeds charts etc."
+   Five moves, presentation only — same data, same numbers:
+   1. SOLID CARDS. The translucent violet glass is gone: every
+      card family sits on an opaque deep-violet fill (the DI
+      dashboard's own discipline — its bet cards are solid
+      #121419, its won cards solid deep green, its lost cards
+      solid deep red). Secondary text is brightened until it
+      reads at arm's length; grey survives nowhere on a card.
+   2. PICTURES AND BANNERS. Every pane banner carries real
+      banner art from the repo's own art folder (the stadium,
+      the arena, the vault, the king portraits' set) under a
+      solid shade, and Home gains cinematic picture bands in
+      the DI pattern — a full-width art strip with a caption.
+   3. BETS FIRST. The follow list is rebuilt as the visual
+      centrepiece: the main card as big solid bet cards with
+      the reason printed on each, and every specialist call
+      carrying its calling strategy as a big tappable block
+      at the top of its card, stating the strategy's whole
+      record (bets, wins, losses, what it made per $100) —
+      one tap opens the strategy's own page, where its bets
+      for today sit at the top. The item-261 law stands: one
+      numbered list, start-time order, a shared call once.
+   4. REASONING ON THE CARDS. Every chosen bet now prints its
+      "Why this bet" line on the card itself, and the strategy
+      pages' "Why this should work" line becomes a designed
+      reasoning panel instead of a footnote.
+   5. MOTION. The strategy money line draws itself in, the
+      per-slip bars and split fills grow, live dots pulse, the
+      hero wallet carries a slow sheen, the banner art breathes
+      (a slow zoom). The tickers already glide. The standing
+      reduced-motion rule still stills all of it. */
+/* 1 — solid surfaces, readable text */
+:root{
+  --card:#150C2E; --card2:#1C1138; --inset:#0F0921;
+  --mut:#DCD5F8; --dim:#BDB2E4;
+}
+body{background:radial-gradient(95% 34% at 85% 0%,rgba(109,40,217,.20),rgba(5,2,10,0) 60%),var(--bg)}
+.card,.gcard,.hcard,.s17-block,.lx-feed,.lx-gauge,.strat-head,.stat,.race-row,.secbtn,.since,.win-chip,.lx-pod-block{background:var(--card2);border-color:var(--line)}
+.bbt-ticket,.ticket,.spot-card,.sb-row{background:var(--card2)}
+.bbt-ticket.grand,.ticket:not(.plain){background:linear-gradient(165deg,#2E2008,#1C1138 62%)}
+.l11-grand{background:linear-gradient(150deg,#2E2008,#1C1138 62%)}
+.hero-wallet{background:linear-gradient(165deg,#2A1650,#180D33 58%)}
+.yb-card{background:linear-gradient(150deg,#0D2E1E,#180D33 68%);border-color:rgba(45,255,159,.55)}
+.yb-card.st-won{background:linear-gradient(150deg,#0E3A22,#123324 70%);border-color:#2DFF9F}
+.yb-card.st-lost{background:linear-gradient(150deg,#3A0F1E,#2B0E26 70%);border-color:rgba(255,77,109,.65)}
+.yb-card.st-live{background:linear-gradient(150deg,#0D2E1E,#180D33 68%);border-color:#2DFF9F}
+.follow-list,.quiet-strip,.strat-latest{background:var(--card2)}
+.duel-side,.linebox,.sys-tile,.tally,.pchip,.sb-pick,.mechline,.overlap-status,.luckmeter,.duel-side.win{background:var(--inset)}
+.pchip span,.lx-feed-d,.note,.sec-sub,.row .k,.lb-tag,.ld-line,.lb-stats,.strat-bet-meta,.strat-code,.lx-feed-sub,.si-row,.fl-sub{color:var(--mut)}
+.catchip,.strat-fchip,.btn-ghost{background:#241647;color:var(--mut)}
+.topbar{background:rgba(5,2,10,.96)} .botnav{background:rgba(5,2,10,.97)} #cockpit{background:rgba(5,2,10,.96)}
+/* Where to look: section heads become signposts — bone-white,
+   bigger, with a violet bolt block and a full rule under. */
+h2.sec{color:var(--ink);font-size:1.06rem;letter-spacing:.05em;border-bottom:2px solid rgba(157,107,255,.5);padding-bottom:7px}
+h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--vio);box-shadow:0 0 10px rgba(157,107,255,.8);margin-right:10px;vertical-align:1px}
+/* 2 — pane banners carry real art: a picture on the right,
+   the words on a solid shade at the left. */
+.l11-banner{position:relative;overflow:hidden;background:var(--card2);min-height:118px}
+.l11-banner::before{content:"";position:absolute;inset:0;background-image:var(--bart,url(art/banner4.jpg));background-size:cover;background-position:center 32%;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 26%,#000 74%);mask-image:linear-gradient(90deg,transparent 26%,#000 74%);animation:os20kb 30s ease-in-out infinite alternate}
+.l11-banner[data-banner="overview"]{--bart:url(art/banner.jpg)}
+.l11-banner[data-banner="leaderboard"]{--bart:url(assets/discovery.jpg)}
+.l11-banner[data-banner="kings"]{--bart:url(assets/legacy.jpg)}
+.l11-banner[data-banner="compare"]{--bart:url(assets/director.jpg)}
+.l11-banner[data-banner="today"]{--bart:url(assets/arena.jpg)}
+.l11-banner[data-banner="slate"]{--bart:url(assets/arena.jpg)}
+.l11-banner[data-banner="strategy"]{--bart:url(assets/selector.jpg)}
+.l11-banner[data-banner="proving"]{--bart:url(assets/edgefinder.jpg)}
+.l11-banner[data-banner="sports"]{--bart:url(assets/stakehunter.jpg)}
+.l11-banner[data-banner="vault"]{--bart:url(assets/vault.jpg)}
+.l11-banner[data-banner="graveyard"]{--bart:url(assets/autopsy.jpg)}
+.l11-banner-copy{position:relative;z-index:1;max-width:72%}
+.l11-banner p{color:var(--mut)}
+@keyframes os20kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* Cinematic picture bands (the DI pattern): a full-width art
+   strip with a mono caption, set between sections. */
+.pic-band{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:0 0 12px;background:var(--inset);box-shadow:inset 0 1px 0 rgba(244,240,255,.06),0 14px 34px rgba(0,0,0,.48)}
+.pic-band img{display:block;width:100%;height:clamp(112px,24vw,190px);object-fit:cover;object-position:center;animation:os20kb 32s ease-in-out infinite alternate}
+.pic-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,2,10,.20),rgba(5,2,10,0) 34%,rgba(5,2,10,0) 58%,rgba(5,2,10,.55))}
+.pic-band figcaption{position:absolute;left:14px;bottom:10px;z-index:2;font-family:var(--mono);font-size:.64rem;font-weight:800;letter-spacing:.22em;color:#F4F0FF;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+/* 3 — the bets-first centrepiece: today's follow list rebuilt */
+.fl20{border:1px solid rgba(255,176,32,.5);border-radius:16px;background:var(--card2);padding:6px 14px 14px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(244,240,255,.05),0 12px 30px rgba(0,0,0,.42)}
+.fl20-sec{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--gold-hi);margin:14px 0 8px}
+.fl20-note{font-size:.84rem;color:var(--mut);line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+.fl20-bet{position:relative;background:linear-gradient(150deg,#0D2E1E,#180D33 72%);border:1px solid rgba(45,255,159,.5);border-radius:14px;padding:12px 13px;margin-bottom:10px;overflow:hidden}
+.fl20-bet-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl20-kind{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-hi)}
+.fl20-fix{font-size:1.02rem;font-weight:750;line-height:1.3;margin-top:7px;overflow-wrap:anywhere}
+.fl20-pick{font-size:1.24rem;font-weight:800;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.fl20-pick .num{color:var(--gold-hi)}
+.fl20-meta{font-size:.82rem;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
+.fl20-why{font-size:.88rem;line-height:1.45;margin-top:7px;padding-top:7px;border-top:1px solid var(--line-faint);overflow-wrap:anywhere}
+.fl20-why b{color:var(--pos)}
+.fl20-sub{font-size:.8rem;color:var(--mut);line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.fl20-bet.in-strat{background:linear-gradient(150deg,#16294D,#180D33 74%);border-color:rgba(125,180,255,.5)}
+.fl20-strat-head{display:block;width:100%;text-align:left;background:#0F0921;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:9px;cursor:pointer;color:var(--ink);font:inherit}
+.fl20-strat-head + .fl20-strat-head{margin-top:6px}
+.fl20-strat-name{font-size:1.14rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.fl20-rec{display:block;font-size:.92rem;font-weight:700;line-height:1.45;margin-top:5px;overflow-wrap:anywhere}
+.fl20-rec .pos,.fl20-rec .neg{font-weight:800}
+.fl20-open{display:block;color:var(--vio);font-weight:700;font-size:.8rem;margin-top:5px}
+/* 4 — reasoning, designed: the chosen bet's why on its card,
+   the strategy's why as a panel with a heading. */
+.yb-why{font-size:.9rem;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-faint);overflow-wrap:anywhere}
+.yb-why b{color:var(--pos)}
+.mechline{font-size:.95rem;line-height:1.55;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--pos);border-radius:12px;background:var(--inset)}
+.mechline .ml-t{display:block;font-size:.7rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--pos);margin-bottom:3px}
+/* 5 — motion: charts draw, bars grow, live dots pulse, the
+   hero sheens. The reduced-motion rule above stills all. */
+.s17-line{stroke-dasharray:1;stroke-dashoffset:1;animation:os20draw 1.5s .15s ease forwards}
+@keyframes os20draw{to{stroke-dashoffset:0}}
+.s17-svg circle{opacity:0;animation:os20fade .5s 1s ease forwards}
+@keyframes os20fade{to{opacity:1}}
+.s17-bar{animation:os20grow .8s ease both}
+.s17-bar.pos{transform-origin:50% 100%} .s17-bar.neg{transform-origin:50% 0}
+@keyframes os20grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.s17-wl-w,.s17-wl-l,.s17-sp-fill,.wfill-bar,.lx-gauge-fill,.lx-mbar-fill,.bar-fill,.roi-bar{transform-origin:left center;animation:os20fill .9s ease both}
+@keyframes os20fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.livedot,.livedot2,.ck-dot{animation:os20pulse 1.8s ease-in-out infinite}
+.standbadge.live{animation:os20pulse 1.8s ease-in-out infinite}
+@keyframes os20pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,255,159,.45)}50%{box-shadow:0 0 0 6px rgba(45,255,159,0)}}
+.hero-wallet::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(190,255,215,.07),transparent);transform:translateX(-170%);animation:os20sheen 7.5s ease-in-out infinite}
+@keyframes os20sheen{0%,55%{transform:translateX(-170%)}88%,100%{transform:translateX(330%)}}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -911,7 +1046,7 @@ h2.sec{font-weight:800}
   <span class="l11-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/></svg></span>
   <div><div class="brand-name">OBSIDIAN <em>SPORTS</em></div></div>
   <span class="dot" id="dot"></span>
-  <span class="buildstamp">LOOK-19.1</span>
+  <span class="buildstamp">LOOK-20</span>
   <div class="hdr-figs"><span class="hdr-wallet" id="hdr-wallet"></span><span class="hdr-fresh" id="hdr-fresh"></span><span class="updated" id="updated">Loading…</span></div>
 </div></header>
 
@@ -924,7 +1059,7 @@ h2.sec{font-weight:800}
 <main class="wrap" id="app">
   <div id="cockpit" aria-label="System strip — health, next game, and the last update"></div>
   <div id="content"><p class="mut">Loading the desk…</p></div>
-  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-19.1 · Obsidian Sports · Dec 13</span></footer>
+  <footer><span class="l11-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><br>Obsidian Sports — every number on this page comes straight from the programme's own record. Nothing here is a promise: practice scores are labelled practice, and only real, graded games count as proof.<br><span class="buildstamp" style="margin-top:8px">LOOK-20 · Obsidian Sports · Dec 13</span></footer>
 </main>
 
 <nav class="botnav" aria-label="Main sections"><div class="botnav-in">
@@ -1994,7 +2129,12 @@ function yourBetCardHTML(b,g,i,graded){
     }
   }
   const hro=S.hero||{};
-  return '<article class="yb-card" style="animation-delay:'+(i*80)+'ms">'
+  /* LOOK-20: the card itself takes the state colour — solid
+     deep green while winning / once won, solid deep red once
+     lost (the DI dashboard's bet-card discipline). */
+  const ybSt=ybStateOf(b,g,graded);
+  const stCls=ybSt==="won"?" st-won":(ybSt==="lost"?" st-lost":(ybSt==="live"?" st-live":""));
+  return '<article class="yb-card'+stCls+'" style="animation-delay:'+(i*80)+'ms">'
     +'<div class="yb-top"><span class="yb-num">BET '+(i+1)+'</span>'+chip+'</div>'
     +'<div class="yb-team">'+esc(b.pick)+'</div>'
     +(match?'<div class="yb-match">'+esc(match)+'</div>':"")
@@ -2004,6 +2144,7 @@ function yourBetCardHTML(b,g,i,graded){
     +'</div>'
     +'<div class="yb-price">@ '+esc(ybPriceTxt(b.price))+'</div>'
     +'<div class="yb-instr">'+esc(instr)+'</div>'
+    +'<div class="yb-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
     +'</article>';
 }
 /* LOOK-14: one chosen bet's state for the panel tally, worked
@@ -2802,44 +2943,91 @@ function flKindWords(kind){
   if(k==="graduate_first") return "the graduate\u2019s pick";
   return "a chosen bet";
 }
+/* LOOK-20: a cinematic picture band in the DI pattern — a
+   full-width art strip from the repo's own art folder, with a
+   mono caption. Art only: no figures, nothing to reconcile. */
+function picBandHTML(src,cap){
+  return '<figure class="pic-band"><img src="'+esc(src)+'" alt="" loading="lazy"><figcaption>'+esc(cap)+'</figcaption></figure>';
+}
+/* LOOK-20: why a chosen bet was chosen, in the same plain
+   words betTicketHTML prints — shared by the YOUR BETS cards
+   and the follow list's main card, so a reason reads the same
+   wherever the bet appears. Kind-based: the feed's chosen set
+   carries the kind, never a typed-in story. */
+function chosenWhy(kind){
+  const k=String(kind||"");
+  if(k==="GRAND PICK"||k==="grand_pick") return "the desk\u2019s #1 pick on this slip — the strongest call of the day";
+  if(k==="CONFIDENCE") return "the desk\u2019s highest-confidence pick on this slip";
+  if(k==="graduate_first") return "a proven graduate strategy\u2019s strongest call — the desk follows its proven strategies first";
+  if(k==="named_gap") return "the widest named gap on the slip — the desk\u2019s ratings and the price disagree here by more than anywhere else";
+  return "one of the desk\u2019s chosen bets on this slip";
+}
 function followListHTML(){
   const fl=S.follow_list||null;
   if(!fl) return "";
   const main=fl.main_card||[], spec=fl.specialist_calls||[];
   let n=0;
   const when=function(t){ return t?(esc(ccTime(t))+" Calgary"):"start time not on record"; };
+  const betCard=function(b,numN,cls){
+    return '<div class="fl20-bet'+(cls?(" "+cls):"")+'"><div class="fl20-bet-top"><span class="fl-bet">BET '+numN+'</span>'
+      +(b.sport?'<span class="fl20-kind">'+esc(b.sport)+(b.league?(' · '+esc(b.league)):"")+'</span>':"")
+      +'</div>'
+      +'<div class="fl20-fix">'+esc(b.fixture||b.game_id||"")+'</div>'
+      +'<div class="fl20-pick">pick <b>'+esc(b.pick||"")+'</b> <span class="num">@ '+num(b.price)+'</span></div>'
+      +'<div class="fl20-meta">starts '+when(b.tip_at)+'</div>';
+  };
   let h='<h2 class="sec">Today\u2019s follow list — every bet in one place</h2>'
     +'<p class="sec-sub">Slip #'+num(fl.slip)+(fl.date?(' · <span class="slip-date">'+esc(fmtSlipDate(fl.date))+'</span>'):'')
-    +' — one numbered list to work down, in start-time order inside each part. Every line is copy-ready: game, start time, pick, price, and who called it.</p>'
-    +'<div class="follow-list">'
-    +'<div class="fl-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
+    +' — one numbered list to work down, in start-time order inside each part. Every card is copy-ready: game, start time, pick, price, and who called it.</p>'
+    +'<div class="follow-list fl20">'
+    +'<div class="fl20-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
   if(main.length){
     for(const b of main){
       n++;
-      h+='<div class="fl-row"><span class="fl-bet">BET '+n+'</span><div class="fl-main">'
-        +'<span class="fl-line">'+esc(b.fixture||b.game_id||"")+' · starts '+when(b.tip_at)+' · pick <b>'+esc(b.pick||"")+' @ '+num(b.price)+'</b></span>'
-        +'<div class="fl-sub">Called by the desk — '+esc(flKindWords(b.kind))
+      h+=betCard(b,n)
+        +'<div class="fl20-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
+        +'<div class="fl20-sub">Called by the desk — '+esc(flKindWords(b.kind))
         +(b.also_called_by&&b.also_called_by.length?(' · also called by '+b.also_called_by.map(function(x){ return esc(x); }).join(", ")+' (specialist)'):'')
-        +'</div></div></div>';
+        +'</div></div>';
     }
   } else {
-    h+='<div class="fl-sub" style="padding:6px 0">The desk has no chosen bets on this slip.</div>';
+    h+='<div class="fl20-sub" style="padding:6px 0">The desk has no chosen bets on this slip.</div>';
   }
-  h+='<div class="fl-sec">SPECIALIST CALLS</div>'
-    +'<div class="fl-sub">Quiet strategies that rarely bet but are in profit on the few bets they have made — extra chances, not the desk\u2019s official bets. Their calls sit apart from the desk\u2019s record.</div>';
+  h+='<div class="fl20-sec">SPECIALIST CALLS</div>'
+    +'<p class="fl20-note">Quiet strategies that rarely bet but are in profit on the few bets they have made — extra chances, not the desk\u2019s official bets. Their calls sit apart from the desk\u2019s record. Tap a strategy\u2019s card to open it — its bets for today sit at the top of its page.</p>';
   if(spec.length){
+    /* One numbered list in start-time order (the item-261 law:
+       a call two strategies share appears once, naming both).
+       LOOK-20 puts the calling strategy at the top of each
+       card as a big tappable block — its whole record stated
+       plainly (bets, wins, losses, what it made per $100) —
+       and one tap opens the strategy's own page, where its
+       bets for today sit at the top. */
     for(const b of spec){
       n++;
+      let heads="";
+      for(const st of (b.strategies||[])){
+        const made=(typeof st.made_per_100_usd==="number")?st.made_per_100_usd:null;
+        heads+='<button type="button" class="fl20-strat-head strat-tap" onclick="stratTap(event,\''+esc(st.id)+'\')" title="See every bet this strategy made">'
+          +'<span class="fl20-strat-name">'+esc(st.plain_name||"")+'</span>'
+          +'<span class="fl20-rec">'+num(st.priced)+' bets on its whole record · '+num(st.W||0)+' won · '+num(st.L||0)+' lost'
+          +(made!=null?(' · <span class="'+(made>=0?"pos":"neg")+'">made '+usd(made)+' for every $100 bet</span>'):"")
+          +'</span>'
+          +'<span class="fl20-open">Tap to open this strategy — its bets for today sit at the top of its page ›</span>'
+          +'</button>';
+      }
       const sts=(b.strategies||[]).map(function(st){
         return esc(st.plain_name)+' — made '+usd(st.made_per_100_usd)+' for every $100 bet · '+num(st.priced)+' bets on its whole record';
       }).join(" · ");
-      h+='<div class="fl-row"><span class="fl-bet">BET '+n+'</span><div class="fl-main">'
-        +'<span class="fl-line">'+esc(b.fixture||b.game_id||"")+' · starts '+when(b.tip_at)+' · pick <b>'+esc(b.pick||"")+' @ '+num(b.price)+'</b></span>'
-        +'<span class="fl-tag">SPECIALIST — SMALL RECORD, BIGGER SWING</span>'
-        +'<div class="fl-sub">Called by '+sts+'</div></div></div>';
+      h+='<div class="fl20-bet in-strat"><div class="fl20-bet-top"><span class="fl-bet">BET '+n+'</span><span class="fl-tag">SPECIALIST — SMALL RECORD, BIGGER SWING</span></div>'
+        +heads
+        +'<div class="fl20-fix">'+esc(b.fixture||b.game_id||"")+'</div>'
+        +'<div class="fl20-pick">pick <b>'+esc(b.pick||"")+'</b> <span class="num">@ '+num(b.price)+'</span></div>'
+        +'<div class="fl20-meta">starts '+when(b.tip_at)+'</div>'
+        +'<div class="fl20-sub">Called by '+sts+'</div></div>';
     }
   } else {
-    h+='<div class="fl-sub" style="padding:6px 0">No quiet strategy is betting today — no specialist calls on this slip.</div>';
+    h+='<div class="fl20-sub" style="padding:6px 0">No quiet strategy is betting today — no specialist calls on this slip.</div>';
   }
   return h+'</div>';
 }
@@ -4390,7 +4578,7 @@ function s17LineSVG(series){
   s+='<text x="'+PL+'" y="'+(Y(100)-4).toFixed(1)+'" font-size="9" fill="var(--gold)">start $100</text>';
   let d="";
   pts.forEach(function(v,i){ d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" "; });
-  s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<path class="s17-line" pathLength="1" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
   pts.forEach(function(v,i){ s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="2.6" fill="'+col+'"/>'; });
   const last=pts.length-1;
   s+='<text x="'+Math.max(PL,Math.min(X(last),W-70)).toFixed(1)+'" y="'+Math.max(11,Y(pts[last])-7).toFixed(1)+'" font-size="10.5" font-weight="700" fill="var(--ink)">'+usd(pts[last])+' now</text>';
@@ -5763,7 +5951,7 @@ function moreIndexHTML(){
   for(const s of SECTIONS){
     h+='<button class="secbtn" data-tabbtn="'+s[0]+'" aria-selected="'+(activeTab===s[0]?"true":"false")+'" onclick="showTab(\''+s[0]+'\')"'+(s[0]==="history"?' id="secbtn-history"':"")+'><div class="sb-t">'+esc(s[1])+'</div><div class="sb-s">'+esc(s[2])+'</div></button>';
   }
-  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-19.1 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
+  return h+'</div><p class="sec-sub" style="margin-top:16px"><span class="buildstamp">LOOK-20 · Obsidian Sports · Dec 13</span></p><p class="sec-sub">This tag is how you know the newest build loaded. If it is missing, the app is showing a saved old copy — fully close the app and reopen it.</p>';
 }
 
 /* ---------- tabs / navigation ---------- */
@@ -5918,7 +6106,7 @@ function ckStripHTML(){
   }
   return '<div class="ck-row"><span class="ck-health">'+health+'</span>'+nextBit+dayBit
     +'<span class="ck-clock">Updated <b>'+esc(updTxt)+'</b> Calgary · <span data-ago-for="'+esc(S.generated_at||"")+'">just now</span></span>'
-    +'<span class="ck-stamp">LOOK-19.1 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
+    +'<span class="ck-stamp">LOOK-20 \u00b7 OBSIDIAN SPORTS \u00b7 DEC 13</span>'+backstopBit+'</div>';
 }
 /* A leader's wallet curve, drawn from its own graded receipts —
    the $100 start, then the balance after every graded game, in
@@ -6278,7 +6466,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+picBandHTML("art/banner4.jpg","THE DESK AT WORK \u2014 EVERY BET ON THE BOARD")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -6287,11 +6475,11 @@ function render(){
       +pane("slips", tabBanner("slips")+slips2HTML())
       +pane("bets", tabBanner("bets")+bets2HTML()+activityHTML())
       +pane("history", tabBanner("history")+historyHTML())
-      +pane("slate", tabBanner("slate")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
+      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+picBandHTML("art/banner4.jpg","THE DESK AT WORK \u2014 EVERY BET ON THE BOARD")+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -6299,7 +6487,7 @@ function render(){
       +pane("compare", tabBanner("compare")+compareHTML())
       +pane("slips", tabBanner("slips")+slipsHTML())
       +pane("bets", tabBanner("bets")+betsHTML()+activityHTML())
-      +pane("slate", tabBanner("slate")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
+      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
   }
   if(bn){
     const ov=document.querySelector('.tabpane[data-pane="overview"]');
