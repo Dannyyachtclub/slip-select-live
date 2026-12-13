@@ -1492,6 +1492,13 @@ def parse_json_chosen_set(number):
             bets.append({"game_id": b["game_id"], "pick": b["team"],
                          "price": b.get("price"),
                          "kind": b.get("kind")})
+            # LOOK-23: a graduate_first bet's lock entry names the
+            # graduate that called it ("graduate": a candidate id,
+            # recorded in the bet layer at the lock). Carry it so
+            # the page can name that graduate on the card and link
+            # the name to its page. Absent on every other kind.
+            if b.get("graduate"):
+                bets[-1]["graduate"] = b["graduate"]
         if shortfall is None:
             sf = layer.get("chosen_shortfall")
             if isinstance(sf, str) and sf.strip():
@@ -1595,6 +1602,8 @@ def _chosen_set_full(number):
             bets.append({"game_id": b["game_id"], "pick": b["team"],
                          "price": b.get("price"), "kind": b.get("kind"),
                          "stake_m": b.get("stake_m") or 25})
+            if b.get("graduate"):
+                bets[-1]["graduate"] = b["graduate"]
     return bets
 
 
@@ -1645,6 +1654,8 @@ def _scorecard_chosen(number, ctx):
         out.append({"game_id": gid, "game": game, "pick": b["pick"],
                     "price": b.get("price"), "stake_m": b.get("stake_m"),
                     "kind": b.get("kind"), "result": result, "pnl_m": pnl})
+        if b.get("graduate"):
+            out[-1]["graduate"] = b["graduate"]
     return out
 
 
@@ -3269,6 +3280,26 @@ def parse_follow_list(proving, hero, slips, bankroll):
             "also_called_by": [],
         })
     main_card.sort(key=lambda b: _fl_tip_key(b.get("tip_at")))
+    # LOOK-23: name the graduate behind a graduate_first main-card
+    # bet, joined from the slip's own chosen set (the lock files'
+    # recorded "graduate" field, carried by parse_json_chosen_set)
+    # on game + pick. A row with no recorded graduate stays as it
+    # was — the join never guesses.
+    try:
+        _cs, _sf = parse_json_chosen_set(hero_no)
+    except Exception:
+        _cs = []
+    _grad_by_key = {}
+    for _cb in _cs or []:
+        if _cb.get("graduate"):
+            _grad_by_key[(_cb.get("game_id"),
+                          _fl_norm_label(_cb.get("pick")))] = \
+                _cb["graduate"]
+    for b in main_card:
+        _gid = _grad_by_key.get((b.get("game_id"),
+                                 _fl_norm_label(b.get("pick"))))
+        if _gid:
+            b["graduate"] = _gid
     main_keys = {}
     for b in main_card:
         main_keys[(b.get("game_id"), _fl_norm_label(b.get("pick")))] = b

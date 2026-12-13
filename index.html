@@ -1184,6 +1184,28 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 .sc-bet{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:9px 12px}
 .sc-bet-main{flex:1 1 190px;min-width:0}
 .sc-caller{display:inline-block;background:var(--gold);color:var(--gold-ink);font-size:.66rem;font-weight:800;letter-spacing:.07em;padding:2px 8px;border-radius:6px;box-shadow:2px 2px 0 rgba(0,0,0,.55);margin-bottom:4px}
+.sc-gradby{font-size:.82rem;margin-left:6px}
+/* LOOK-23 (second half) "LESS SCROLLY" (owner order, voice
+   call 2026-12-13): long per-game history lists live in
+   inner-scroll windows — the summary stays on the page, the
+   history scrolls inside its own framed window (touch + wheel;
+   the window scrolls when the gesture starts on it and hands
+   the scroll back to the page at its ends — no overscroll
+   trap). The bottom fade and the gold hint chip say "this is
+   a window, not a cut-off", and the slim violet scrollbar
+   shows where you are in it. Short lists (8 rows or fewer)
+   are never windowed — they stay flat. */
+.winwrap{position:relative;margin:0 0 14px}
+.scrollwin{max-height:430px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(8,4,18,.35);scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+.scrollwin::-webkit-scrollbar{width:5px}
+.scrollwin::-webkit-scrollbar-thumb{background:var(--violet);border-radius:3px}
+.scrollwin::-webkit-scrollbar-track{background:transparent}
+.winfade{position:absolute;left:1px;right:1px;bottom:1px;height:40px;border-radius:0 0 13px 13px;background:linear-gradient(rgba(5,2,10,0),rgba(5,2,10,.88));pointer-events:none}
+.winhint{position:absolute;left:50%;transform:translateX(-50%);bottom:7px;background:var(--gold);color:var(--gold-ink);font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:2px 9px;border-radius:999px;box-shadow:2px 2px 0 rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
+.scrollwin .strat-slip{margin-bottom:14px}
+.scrollwin .strat-slip:last-child{margin-bottom:0}
+.gamesdet .winwrap{margin:8px 0 2px}
+.gamesdet .scrollwin{max-height:380px}
 .sc-pick{display:block;font-size:1.06rem;font-weight:900;color:#FFF;line-height:1.15;overflow-wrap:anywhere}
 .sc-fix{display:block;font-size:.84rem;font-weight:600;color:var(--mut);overflow-wrap:anywhere}
 .sc-bet-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1240,6 +1262,109 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 @keyframes figpulse{0%{color:var(--gold-hi);text-shadow:0 0 16px rgba(255,201,94,.8)}100%{}}
 .fig-pulse{animation:figpulse .8s ease-out}
 .fig-anim{font-variant-numeric:tabular-nums}
+/* ================= LOOK-24 "MAKE THE BANNER CHARACTERS MOVE" (2026-12-13) =================
+   Owner feedback on LOOK-20.1/21/22, same day: "still the images
+   within the banners aren't moving and having their the characters
+   within the banners move." Honest mechanics: a flat photograph
+   cannot be made to move from inside — LOOK-20.1 only drifted the
+   camera over it. So every pane banner now carries a living
+   CHARACTER layer of its own: a designed SVG figure (silhouette /
+   duotone, neon-on-violet, the site's language) standing in front
+   of the photo backdrop, doing its pane's job — the dribbler
+   dribbles, the kicker kicks, the champion lifts the cup, the
+   ghost haunts, the vault wheel turns, the clock's hands run.
+   The photo keeps its slow drift as the BACKDROP layer only.
+   Motion is transform/opacity only; the off-screen watcher
+   (.am-off) pauses the cast with the rest of the banner, and the
+   standing reduced-motion rule stills every figure. The Today
+   banner's cast member is a real generated clip (see .l24-vid)
+   where that route produced a usable loop. Presentation only —
+   no data, no numbers, no layout change. */
+.l24-stage{position:absolute;right:0;top:0;bottom:0;width:min(47%,215px);z-index:0;pointer-events:none;overflow:hidden}
+.l24-stage svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 7px rgba(10,4,24,.6))}
+.l24-stage g,.l24-stage circle,.l24-stage path,.l24-stage rect,.l24-stage ellipse,.l24-stage line,.l24-stage polyline,.l24-stage polygon{transform-box:fill-box}
+.l24-stage .l24-piv{transform-box:view-box}
+.am-off .l24-stage *{animation-play-state:paused!important}
+.l24-bob{animation:l24bob 2.6s ease-in-out infinite}
+@keyframes l24bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.l24-bobf{animation:l24bob 1.24s ease-in-out infinite}
+.l24-wave{transform-origin:bottom left;animation:l24wave 1.8s ease-in-out infinite}
+@keyframes l24wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(16deg)}}
+.l24-drift{animation:l24drift 5s ease-in-out infinite}
+@keyframes l24drift{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+.l24-drib{transform-origin:top center;animation:l24drib .62s ease-in-out infinite alternate}
+@keyframes l24drib{from{transform:rotate(3deg)}to{transform:rotate(-7deg)}}
+.l24-ball{animation:l24ball .62s cubic-bezier(.45,0,.65,1) infinite alternate}
+@keyframes l24ball{0%{transform:translateY(0) scale(1,1)}82%{transform:translateY(23px) scale(1,1)}100%{transform:translateY(26px) scale(1.14,.78)}}
+.l24-kick{transform-origin:top left;animation:l24kick .95s ease-in-out infinite}
+@keyframes l24kick{0%,55%,100%{transform:rotate(0deg)}78%{transform:rotate(-26deg)}}
+.l24-roll{animation:l24roll 1.9s ease-in infinite}
+@keyframes l24roll{0%{transform:translate(0,0) rotate(0deg);opacity:1}55%{transform:translate(30px,-2px) rotate(160deg);opacity:1}72%,100%{transform:translate(38px,-2px) rotate(200deg);opacity:0}}
+.l24-lift{animation:l24lift 1.7s ease-in-out infinite}
+@keyframes l24lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l24-twinkle{transform-origin:center;animation:l24twk 2.2s ease-in-out infinite}
+@keyframes l24twk{0%,100%{transform:scale(.55);opacity:.25}50%{transform:scale(1.1);opacity:1}}
+.l24-crown{transform-origin:bottom center;animation:l24crown 3.2s ease-in-out infinite}
+@keyframes l24crown{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.l24-sway{transform-origin:top center;animation:l24sway 3.6s ease-in-out infinite}
+@keyframes l24sway{0%,100%{transform:skewX(-1.6deg)}50%{transform:skewX(1.6deg)}}
+.l24-glowp{animation:l24glowp 2.4s ease-in-out infinite}
+@keyframes l24glowp{0%,100%{opacity:.18}50%{opacity:.55}}
+.l24-tilt{transform-origin:top center;animation:l24tilt 3.4s ease-in-out infinite}
+@keyframes l24tilt{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+.l24-hop{animation:l24hop 1.5s ease-in-out infinite}
+@keyframes l24hop{0%,52%,100%{transform:translateY(0) rotate(0deg)}72%{transform:translateY(-8px) rotate(-3deg)}}
+.l24-pulp{transform-origin:center;animation:l24pulp 2s ease-in-out infinite}
+@keyframes l24pulp{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.16);opacity:.4}}
+.l24-legA{transform-origin:top center;animation:l24legA .56s ease-in-out infinite alternate}
+.l24-legB{transform-origin:top center;animation:l24legB .56s ease-in-out infinite alternate}
+@keyframes l24legA{from{transform:rotate(-17deg)}to{transform:rotate(15deg)}}
+@keyframes l24legB{from{transform:rotate(15deg)}to{transform:rotate(-17deg)}}
+.l24-armA{transform-origin:top center;animation:l24legB .56s ease-in-out infinite alternate}
+.l24-armB{transform-origin:top center;animation:l24legA .56s ease-in-out infinite alternate}
+.l24-dash{animation:l24dash 1.12s linear infinite}
+@keyframes l24dash{0%,100%{opacity:.1}50%{opacity:.8}}
+.l24-juggle{transform-origin:center;animation:l24jug 2.3s linear infinite}
+@keyframes l24jug{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.l24-spin{transform-origin:center;animation:l24spin 16s linear infinite}
+@keyframes l24spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.l24-swing{transform-origin:top center;animation:l24swing 2.8s ease-in-out infinite}
+@keyframes l24swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.l24-haunt{animation:l24haunt 3.4s ease-in-out infinite}
+@keyframes l24haunt{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+.l24-tail{transform-origin:top center;animation:l24sway 1.7s ease-in-out infinite}
+.l24-write{stroke-dasharray:1;stroke-dashoffset:1;animation:l24write 3.2s ease-in-out infinite}
+@keyframes l24write{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+.l24-scrib{animation:l24scrib 3.2s ease-in-out infinite}
+@keyframes l24scrib{0%{transform:translate(0,0) rotate(0deg)}18%{transform:translate(7px,1px) rotate(2deg)}36%{transform:translate(14px,0) rotate(-2deg)}55%,100%{transform:translate(17px,2px) rotate(0deg)}}
+.l24-flutter{transform-origin:left center;animation:l24flut 1.9s ease-in-out infinite}
+@keyframes l24flut{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+.l24-flip{transform-origin:center;animation:l24flip 1s ease-in-out infinite}
+@keyframes l24flip{0%{transform:translateY(0) scaleX(1)}30%{transform:translateY(-11px) scaleX(.12)}55%{transform:translateY(-13px) scaleX(1)}80%{transform:translateY(-4px) scaleX(.12)}100%{transform:translateY(0) scaleX(1)}}
+.l24-ring{transform-origin:top center;animation:l24ring 1.7s ease-in-out infinite}
+@keyframes l24ring{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-11deg)}}
+.l24-arc{animation:l24glowp 1.7s ease-in-out infinite}
+.l24-hour{transform-origin:center;animation:l24spin 36s linear infinite}
+.l24-min{transform-origin:center;animation:l24spin 6s linear infinite}
+.l24-hover{animation:l24hover 2.9s ease-in-out infinite}
+@keyframes l24hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.l24-flame{transform-origin:top center;animation:l24flame .16s ease-in-out infinite alternate}
+@keyframes l24flame{from{transform:scaleY(.72) scaleX(.92)}to{transform:scaleY(1.18) scaleX(1.05)}}
+/* The Today banner's cast member is a real generated clip
+   (route 2): a dribbling silhouette on the right, the left kept
+   dark for the copy — 880x496 VP9, 6s, 257 KB, poster-backed.
+   It takes the photo backdrop's place and its treatment; the
+   SVG dribbler in L24_FIG stays as the design it was cast from.
+   Under reduced motion the clip hides and the still photo
+   backdrop returns — the standing stillness rule. */
+.l24-backvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.55;pointer-events:none}
+@media (prefers-reduced-motion: no-preference){
+  .l11-banner.l24-vid::before{display:none}
+  .l24-backvid{-webkit-mask-image:linear-gradient(90deg,transparent 26%,#000 74%);mask-image:linear-gradient(90deg,transparent 26%,#000 74%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .l24-backvid{display:none}
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2249,6 +2374,15 @@ function chosenBetsList(){
   if(!bets.length&&slip){
     bets=(slip.choices||slip.top3||[]).map(function(c){ return {kind:c.kind,pick:c.pick,price:c.price,game_id:c.game_id,stake_m:c.stake_m,tip_at:c.tip_at}; });
   }
+  /* LOOK-23: the pending/choices rows the tickets are built
+     from do not carry the graduate behind a graduate_first bet,
+     but the hero's chosen set — the same slip's chosen bets,
+     from the same lock files — does. Join it across on game +
+     pick so a ticket can name and link its graduate; a bet with
+     no recorded graduate simply gets none. */
+  const gradOf={};
+  for(const cb of (hro.chosen_bets||[])){ if(cb&&cb.graduate) gradOf[cb.game_id+"|"+cb.pick]=cb.graduate; }
+  for(const b of bets){ const g=gradOf[b.game_id+"|"+b.pick]; if(g) b.graduate=g; }
   const ORD={"GRAND PICK":0,"CONFIDENCE":1,"CHOSEN BET":2};
   bets.sort(function(a,b){ const oa=(ORD[a.kind]!=null?ORD[a.kind]:3), ob=(ORD[b.kind]!=null?ORD[b.kind]:3); return oa-ob; });
   return {slip:slip,bets:bets};
@@ -2278,7 +2412,7 @@ function betTicketHTML(b,slip,i){
     +'<div><span class="bbt-kind">'+esc(pickKindLabel(b.kind||"CHOSEN BET"))+(grand?' — our #1 pick':'')+'</span>'
     +(g&&g.sport?'<span style="margin-left:8px">'+sportChip(g.sport)+(g.league?' <span class="mut" style="font-size:.8rem">'+esc(g.league)+'</span>':"")+'</span>':"")
     +'</div>'
-    +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span>Called by the desk — <span class="own-by">'+esc(flKindWords(b.kind))+'</span></span></div>'
+    +ownLineHTML(b)
     +(teams?'<div class="bbt-teams">'+esc(teams)+'</div>':"")
     +'<div class="bbt-pick">'+esc(b.pick)+' <span class="num">@ '+num(b.price)+'</span></div>'
     +(standLine?'<div style="font-size:.86rem;margin-top:2px">'+standLine+'</div>':"")
@@ -2344,7 +2478,7 @@ function yourBetCardHTML(b,g,i,graded){
   const stCls=ybSt==="won"?" st-won":(ybSt==="lost"?" st-lost":(ybSt==="live"?" st-live":""));
   return '<article class="yb-card'+stCls+'" style="animation-delay:'+(i*80)+'ms">'
     +'<div class="yb-top"><span class="yb-num">BET '+(i+1)+'</span>'+chip+'</div>'
-    +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span class="own-by">'+esc(flKindWords(b.kind))+'</span></div>'
+    +ownLineHTML(b)
     +'<div class="yb-team">'+esc(b.pick)+'</div>'
     +(match?'<div class="yb-match">'+esc(match)+'</div>':"")
     +'<div class="yb-meta">'
@@ -2633,7 +2767,7 @@ function teamOverlapHTML(){
   const indep=rest.length?rest[rest.length-1]:null;
   const row=function(p){
     const agree=p.both_won+p.both_lost;
-    return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(names[p.a]||plainName(p.a))+'</b> and <b>'+esc(names[p.b]||plainName(p.b))+'</b> — won and lost together in '+num(agree)+' of their '+num(p.shared)+' shared games ('+num(p.both_won)+' both won, '+num(p.both_lost)+' both lost).</div><div class="overlap-pct num">'+p.agree_pct.toFixed(0)+'%</div></div>';
+    return '<div class="overlap-row"><div class="overlap-pair"><b>'+stratDoor(p.a,names[p.a])+'</b> and <b>'+stratDoor(p.b,names[p.b])+'</b> — won and lost together in '+num(agree)+' of their '+num(p.shared)+' shared games ('+num(p.both_won)+' both won, '+num(p.both_lost)+' both lost).</div><div class="overlap-pct num">'+p.agree_pct.toFixed(0)+'%</div></div>';
   };
   /* Site item 8: the headline pair's status in plain words —
      Bet against Vanguard and the top-3 portfolio move together
@@ -2641,7 +2775,7 @@ function teamOverlapHTML(){
      winner for graduation, not two. Numbers read off the feed's
      own pair row, never typed by hand. */
   const hp=pairs.find(function(p){ return (p.a==="inverse-vanguard"&&p.b==="portfolio-top3")||(p.a==="portfolio-top3"&&p.b==="inverse-vanguard"); });
-  const hpLine=hp?'<p class="overlap-status"><b>'+esc(names[hp.a]||plainName(hp.a))+'</b> and <b>'+esc(names[hp.b]||plainName(hp.b))+'</b> agree on <b>'+hp.agree_pct.toFixed(1)+'%</b> of their '+num(hp.shared)+' shared games — near enough the same bet that the desk counts them as <b>one</b> independent winner for graduation, not two.</p>':"";
+  const hpLine=hp?'<p class="overlap-status"><b>'+stratDoor(hp.a,names[hp.a])+'</b> and <b>'+stratDoor(hp.b,names[hp.b])+'</b> agree on <b>'+hp.agree_pct.toFixed(1)+'%</b> of their '+num(hp.shared)+' shared games — near enough the same bet that the desk counts them as <b>one</b> independent winner for graduation, not two.</p>':"";
   let h='<h2 class="sec">Playing the same games</h2>'
     +'<p class="sec-sub">Strategies that win and lose on the same games are really one bet wearing two coats — the desk counts them as a team, not as two separate proofs. These are the busiest strategies, paired on the games both of them played.</p><div class="card">'
     +hpLine
@@ -2764,7 +2898,7 @@ function teamHeadlineHTML(){
     +'<p style="margin:6px 0 0">'+num(c.W||0)+' wins, '+num(c.L||0)+' losses on '+num(c.priced||0)+' bets at a flat $5 a bet, with games the five shared counted only once ('+num(p.overlap_bets_removed||0)+' shared bets removed). Five separate strategies, one shared record — judged as a team, not as five separate proofs.</p>';
   for(const m of (p.members||[])){
     const r=m.record||{};
-    h+='<div class="th-row"><span><b>'+esc(plainName(m.id))+'</b></span><span class="num">'+num(r.W||0)+'W · '+num(r.L||0)+'L · '+lane3Pct(r.roi_pct)+'</span></div>';
+    h+='<div class="th-row"><span><b>'+stratDoor(m.id)+'</b></span><span class="num">'+num(r.W||0)+'W · '+num(r.L||0)+'L · '+lane3Pct(r.roi_pct)+'</span></div>';
   }
   if(tx.label_plain){
     h+='<p style="margin:8px 0 0"><b>'+(tx.clears_taxed_bar?'Clears its higher team bar. ':'Below its higher team bar for now. ')+'</b>'+esc(tx.label_plain)+'</p>';
@@ -2800,7 +2934,7 @@ function judgingHTML(){
       }else{
         right='<span class="num">'+(typeof e.avg_edge_pct==="number"?((e.avg_edge_pct>0?"+":"")+e.avg_edge_pct.toFixed(2)+"% edge"):"edge not recorded")+' · beat it '+num(e.beat)+' of '+num(e.covered)+(typeof e.beat_rate_pct==="number"?(' ('+e.beat_rate_pct.toFixed(1)+'%)'):"")+'</span>';
       }
-      h+='<div class="judge-row"><span class="jr-name"><b>'+esc(e.plain||plainName(e.id))+'</b></span>'+right+'</div>';
+      h+='<div class="judge-row"><span class="jr-name"><b>'+stratDoor(e.id,e.plain)+'</b></span>'+right+'</div>';
     }
     const nc=sb.length-covered.length;
     if(nc>0) h+='<p class="mut" style="margin:8px 0 0">'+num(nc)+' strategies have no closing-price cover yet — not covered, and nothing is filled in for them.</p>';
@@ -2812,12 +2946,12 @@ function lane3PortfolioHTML(){
   const L=lane3Of();
   if(!L||!L.portfolio_top5) return "";
   const p=L.portfolio_top5, c=p.combined||{};
-  const names=(p.members||[]).map(function(m){ return esc(plainName(m.id)); }).join(", ");
+  const names=(p.members||[]).map(function(m){ return stratDoor(m.id); }).join(", ");
   let h='<h2 class="sec">The top five, betting as one team</h2><div class="card">'
     +'<p style="margin:0 0 6px">The five leaders by careful score — '+names+' — with their shared games counted once: <b>'+num(c.W||0)+' wins, '+num(c.L||0)+' losses</b> on '+num(c.priced||0)+' bets, <b>'+lane3Pct(c.roi_pct)+'</b>, which is <b>'+usd(c.pnl_usd||0)+'</b> made at a flat $5 a bet. '+num(p.overlap_bets_removed||0)+' bets were shared between them and counted once.</p>';
   const sh=L.shadow_ledger||{};
   if(sh&&sh.from_slip){
-    h+='<p class="mut" style="margin:0 0 6px">Shadow ledger: the proven strategies at 100+ bets ('+(sh.members||[]).map(function(id){ return esc(plainName(id)); }).join(", ")+') are being followed on paper from slip '+num(sh.from_slip)+' onward, exactly as if the desk were live — '+num(sh.bets||0)+' bets so far, '+usd(sh.made_usd||0)+' made. It starts when slip '+num(sh.from_slip)+' is graded; until then the line honestly reads zero.</p>';
+    h+='<p class="mut" style="margin:0 0 6px">Shadow ledger: the proven strategies at 100+ bets ('+(sh.members||[]).map(function(id){ return stratDoor(id); }).join(", ")+') are being followed on paper from slip '+num(sh.from_slip)+' onward, exactly as if the desk were live — '+num(sh.bets||0)+' bets so far, '+usd(sh.made_usd||0)+' made. It starts when slip '+num(sh.from_slip)+' is graded; until then the line honestly reads zero.</p>';
   }
   const tx=p.discovery_tax||{};
   if(tx.label_plain){
@@ -2837,7 +2971,7 @@ function lane3AntiHTML(){
   const L=lane3Of();
   if(!L||!L.anti_champion) return "";
   const a=L.anti_champion, c=a.inverted_combined||{};
-  const names=(a.members||[]).map(function(m){ return esc(plainName(m.id)); }).join(", ");
+  const names=(a.members||[]).map(function(m){ return stratDoor(m.id); }).join(", ");
   let h='<h2 class="sec">The other way round — a study</h2><div class="card">'
     +'<p style="margin:0'+((a.discovery_tax&&a.discovery_tax.label_plain)?' 0 6px':'')+'">Betting <b>against</b> the five worst current records ('+names+') — each bet placed the other way, at the other side\u2019s own frozen price — would have made <b>'+lane3Pct(c.roi_pct)+'</b> on '+num(c.priced||0)+' bets ('+num(c.W||0)+' wins, '+num(c.L||0)+' losses), '+usd(c.pnl_usd||0)+' at a flat $5. This is a study line, not a strategy you can follow — it is here so the desk can see whether being reliably wrong is worth as much as being right.</p>';
   if(a.discovery_tax&&a.discovery_tax.label_plain){
@@ -2872,7 +3006,7 @@ function whoPaysHTML(){
   const named=W.candidates.filter(function(r){ return r.payer_named; });
   const unnamed=W.candidates.filter(function(r){ return !r.payer_named; });
   function row(r){
-    return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(plainName(r.id))+'</b> — '+esc(r.payer_line)+'</div></div>';
+    return '<div class="overlap-row"><div class="overlap-pair"><b>'+stratDoor(r.id)+'</b> — '+esc(r.payer_line)+'</div></div>';
   }
   let h='<h2 class="sec">Who pays each strategy</h2><div class="card">'
     +'<p style="margin:0 0 6px">Every strategy has to be paid by somebody when it wins. These lines name who that is — taken only from each strategy\u2019s own paperwork, never invented. '+num(W.named_count||0)+' of '+num(W.candidates.length)+' can name their payer.</p>'
@@ -2889,7 +3023,7 @@ function lane3FightHTML(){
   const d=L.disagreement, t=d.tally_in_fights||{};
   const rows=(d.top_ten||[]).map(function(id){
     const r=t[id]||{won:0,lost:0};
-    return '<div class="overlap-row"><div class="overlap-pair"><b>'+esc(plainName(id))+'</b> — right '+num(r.won)+' times, wrong '+num(r.lost)+' times in those fights</div><div class="overlap-pct num">'+num(r.won+r.lost)+'</div></div>';
+    return '<div class="overlap-row"><div class="overlap-pair"><b>'+stratDoor(id)+'</b> — right '+num(r.won)+' times, wrong '+num(r.lost)+' times in those fights</div><div class="overlap-pct num">'+num(r.won+r.lost)+'</div></div>';
   }).join("");
   return '<h2 class="sec">When they fight</h2>'
     +'<p class="sec-sub">Games where the top ten leaders backed different sides — and who turned out right. '+num(d.games_fought)+' of their shared games were fights.</p><div class="card">'+rows+'</div>';
@@ -3090,7 +3224,7 @@ function latestWinsHTML(){
       const k=x.game_id+"|"+(x.pick_team||x.pick||"");
       if(seen[k]) continue;
       seen[k]=1;
-      wins.push({game_id:x.game_id,team:x.pick_team||x.pick||"",price:x.price,by:r.name});
+      wins.push({game_id:x.game_id,team:x.pick_team||x.pick||"",price:x.price,by:r.name,id:r.id});
     }
   }
   if(!wins.length) return "";
@@ -3098,7 +3232,7 @@ function latestWinsHTML(){
   const shown=wins.slice(-8);
   let h='<h2 class="sec">Latest wins</h2><p class="sec-sub">Winning picks from the most recent graded games ('+esc(maxSlip.replace("S","Slip #"))+(slipDateShortOf(parseInt(maxSlip.slice(1),10))?(' · '+esc(slipDateShortOf(parseInt(maxSlip.slice(1),10)))):'')+'), credited to the highest-ranked leader that made each pick.</p><div class="wins">';
   for(const w of shown){
-    h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="win-by">called by '+esc(w.by)+'</div></div>';
+    h+='<div class="win-chip"><b>✓ '+esc(w.team)+'</b> <span class="num">@ '+(typeof w.price==="number"?(Math.round(w.price*100)/100):"—")+'</span><div class="win-by">called by '+stratDoor(w.id,w.by)+'</div></div>';
   }
   return h+'</div>';
 }
@@ -3180,7 +3314,7 @@ function followAlongHTML(forSlip){
   let h='<h2 class="sec">Follow the winners — their own picks, for fun<span class="watchtag">WATCH ONLY</span></h2>'
     +'<p class="sec-sub">The strategies making money on new games right now, each with its own picks on Slip #'+num(fa.slip)+(fa.date?(' · '+esc(fmtSlipDate(fa.date))):'')+' — shown so you can follow along by hand. <b>These are the strategies\u2019 own paper picks, not the desk\u2019s bets</b> — the desk\u2019s chosen bets are on the slip below, running exactly as before. Ranked carefully: a short lucky run can\u2019t jump the queue.</p>';
   for(const st of fa.strategies){
-    h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+esc(plainName(st.id))+'</b>'
+    h+='<article class="card" style="margin-bottom:12px"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:1.12rem">'+stratDoor(st.id)+'</b>'
       +'<span class="strat-hint strat-by" style="margin-top:0" onclick="openStrategy(\''+esc(st.id)+'\')" role="button" title="See every bet this strategy made">See every bet this strategy made ›</span>'
       +(st.proven?'<span class="badge">PROVEN — 100+ bets</span>':'<span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>')
       +'</div>'
@@ -3310,6 +3444,7 @@ function scorecardHTML(){
   h+='<div class="sc-bets">';
   for(const b of sc.chosen_bets){
     h+='<div class="sc-bet"><div class="sc-bet-main"><span class="sc-caller">'+scCaller(b.kind)+'</span>'
+      +(b.graduate?'<span class="sc-gradby">by '+stratDoor(b.graduate)+'</span>':"")
       +'<span class="sc-pick">'+esc(b.pick||"")+'</span>'
       +(b.game?'<span class="sc-fix">'+esc(b.game)+'</span>':"")
       +'</div><div class="sc-bet-side">'
@@ -3330,10 +3465,10 @@ function scorecardHTML(){
   }
   if(sc.leader){
     const L=sc.leader;
-    h+='<div class="sc-line">⭐ <b>'+esc(plainName(L.id))+'</b> — the desk\u2019s leader — on this slip: '+num(L.bets)+' bets, '+rec(L.wins,L.losses)+', '+scMoney(L.pnl_m)+'.</div>';
+    h+='<div class="sc-line">⭐ '+stratDoor(L.id)+' — the desk\u2019s leader — on this slip: '+num(L.bets)+' bets, '+rec(L.wins,L.losses)+', '+scMoney(L.pnl_m)+'.</div>';
   }
   for(const g of (sc.graduates||[])){
-    h+='<div class="sc-line">🎓 <b>'+esc(plainName(g.id))+'</b> — a proven graduate — on this slip: '+num(g.bets)+' bets, '+rec(g.wins,g.losses)+', '+scMoney(g.pnl_m)+'.</div>';
+    h+='<div class="sc-line">🎓 '+stratDoor(g.id)+' — a proven graduate — on this slip: '+num(g.bets)+' bets, '+rec(g.wins,g.losses)+', '+scMoney(g.pnl_m)+'.</div>';
   }
   if(sc.desk){
     const d=sc.desk;
@@ -3461,11 +3596,11 @@ function brainDonutHTML(){
     +'<div class="bd-centre"><div class="bd-brain">🧠</div>'
     +'<div class="bd-c1 num">'+num(fresh)+' fresh games</div>'
     +(hero&&hero.slip?'<div class="bd-c2">SLIP #'+num(hero.slip)+(hero.status?(' · '+esc(hero.status)):"")+'</div>':"")
-    +'<div class="bd-c3">⭐ '+esc(plainName(leader.id))+'<span class="num bd-cscore">'+luckPct(leader.forward_record.roi_pct)+'</span></div>'
+    +'<div class="bd-c3">⭐ '+stratDoor(leader.id)+'<span class="num bd-cscore">'+luckPct(leader.forward_record.roi_pct)+'</span></div>'
     +'</div>'
     +pillHTML
     +'</div>'
-    +'<p class="bd-cap">⭐ <b>'+esc(plainName(leader.id))+'</b> leads the board — '+capLead+' across '+num(leader.forward_record.priced)
+    +'<p class="bd-cap">⭐ <b>'+stratDoor(leader.id)+'</b> leads the board — '+capLead+' across '+num(leader.forward_record.priced)
     +' priced bets. The board has scored <b>'+num(total)+'</b> priced bets from '+num(P.candidates.length)+' testers on '+num(fresh)+' fresh games.'
     +(restSeg?(' The muted arc is the other '+num(rest.length)+' testers together — '+num(restSeg.priced)+' priced bets at '+luckPct(restSeg.roi)+'.'):"")
     +'</p>'
@@ -3564,6 +3699,21 @@ function followListHTML(){
   if(!fl) return "";
   const main=fl.main_card||[], spec=fl.specialist_calls||[];
   let n=0;
+  /* LOOK-23: the main card's "also called by" names arrive as
+     plain names — the feed carries no id for them. Resolve a
+     name to its strategy only when exactly one candidate on
+     the board carries that plain name; an ambiguous or
+     unmatched name stays plain text, never a guessed link. */
+  const nameToId={};
+  for(const c of catCand()){
+    const nm=plainName(c.id);
+    if(!nm) continue;
+    nameToId[nm]=(nameToId[nm]&&nameToId[nm]!==c.id)?null:c.id;
+  }
+  const alsoDoor=function(x){
+    const id=nameToId[x];
+    return id?stratDoor(id,x,true):esc(x);
+  };
   const when=function(t){ return t?(esc(ccTime(t))+" Calgary"):"start time not on record"; };
   const betCard=function(b,numN,cls){
     return '<div class="fl20-bet'+(cls?(" "+cls):"")+'"><div class="fl20-bet-top"><span class="fl-bet">BET '+numN+'</span>'
@@ -3582,10 +3732,10 @@ function followListHTML(){
   if(main.length){
     for(const b of main){
       n++;
+      const also=(b.also_called_by&&b.also_called_by.length)
+        ?(' · also called by '+b.also_called_by.map(alsoDoor).join(", ")+' (specialist)'):"";
       h+=betCard(b,n)
-        +'<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span>Called by the desk — <span class="own-by">'+esc(flKindWords(b.kind))+'</span>'
-        +(b.also_called_by&&b.also_called_by.length?(' · also called by '+b.also_called_by.map(function(x){ return esc(x); }).join(", ")+' (specialist)'):'')
-        +'</span></div>'
+        +ownLineHTML(b,also)
         +'<div class="fl20-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
         +'</div>';
     }
@@ -3616,7 +3766,13 @@ function followListHTML(){
           +'</button>';
       }
       const sts=(b.strategies||[]).map(function(st){
-        return esc(st.plain_name)+' — made '+usd(st.made_per_100_usd)+' for every $100 bet · '+num(st.priced)+' bets on its whole record';
+        /* The door's label is the name the strategy's own page
+           carries (PLAIN_NAMES first — the same source the page
+           title uses): the follow feed's plain_name for an id
+           can differ from it (stake-kelly25 reads "The simple
+           rule..." in the feed, "The price rule..." on its
+           page), and a door must name the page it opens. */
+        return stratDoor(st.id,PLAIN_NAMES[st.id]||st.plain_name,true)+' — made '+usd(st.made_per_100_usd)+' for every $100 bet · '+num(st.priced)+' bets on its whole record';
       }).join(" · ");
       h+='<div class="fl20-bet in-strat"><div class="fl20-bet-top"><span class="fl-bet">BET '+n+'</span><span class="fl-tag">SPECIALIST — SMALL RECORD, BIGGER SWING</span></div>'
         +heads
@@ -3954,8 +4110,15 @@ function slipCard(s,fresh,usdMode){
     h+='</div>';
   }
   if(gl.length){
-    h+='<details class="gamesdet"><summary>Every game on this slip ('+gl.length+') — tap to open</summary><div class="inner">'
-      +gl.map(slipGameRowHTML).join("")+'</div></details>';
+    /* LOOK-23 (second half): a long slip's game list scrolls
+       inside its own window once opened, instead of stretching
+       the Slips page; 8 games or fewer stay flat. */
+    const rowsHTML=gl.map(slipGameRowHTML).join("");
+    h+='<details class="gamesdet"><summary>Every game on this slip ('+gl.length+') — tap to open</summary>'
+      +(gl.length>8
+        ?'<div class="winwrap"><div class="inner scrollwin">'+rowsHTML+'</div><div class="winfade" aria-hidden="true"></div><div class="winhint" aria-hidden="true">SCROLL INSIDE FOR MORE ↕</div></div>'
+        :'<div class="inner">'+rowsHTML+'</div>')
+      +'</details>';
   }
   return h+'</div>';
 }
@@ -4901,6 +5064,54 @@ function openStrategy(id){
   render();
   if(typeof window!=="undefined"&&window.scrollTo) window.scrollTo(0,0);
 }
+/* LOOK-23 "EVERY STRATEGY NAME IS A DOOR" (owner order,
+   2026-12-13 voice call): wherever a card prints a strategy's
+   name, the name itself is the tap target to that strategy's
+   page — the same .strat-by treatment the older "pick by X ›"
+   links already use, so a door looks like a door everywhere.
+   A name with no strategy id behind it renders as plain text:
+   nothing may look tappable that is not (the LOOK-20.2 rule). */
+function stratDoor(id,label,bare){
+  const txt=(label!=null&&label!=="")?label:(id?plainName(id):"");
+  if(!id) return esc(txt);
+  /* bare: the name sits inside a running sentence whose shape
+     is already set (a "called by" line) — the door is the
+     .strat-by colour and cursor alone, no chevron, so the
+     sentence reads exactly as it did. */
+  return '<span class="strat-by" onclick="openStrategy(\''+esc(id)+'\')" role="button" title="See every bet this strategy made">'+esc(txt)+(bare?"":" ›")+'</span>';
+}
+/* The desk's own-line for a chosen bet, shared by the YOUR
+   BETS cards, the Bets-to-bet tickets and the follow list's
+   main card so the line reads the same everywhere. The gold
+   DESK'S CHOSEN BET tag is a tag, never a tap target. What
+   follows it becomes a door only when it names something with
+   a page: a graduate_first bet whose lock recorded the
+   graduate (the feed carries that id on the bet) names and
+   links that graduate; the Grand Pick links to its record on
+   the scorecard (top of the Slips pane). Any other slot —
+   named-gap, confidence, or a graduate the record does not
+   name — stays plain words with no link styling. */
+/* LOOK-23 (second half): wrap a long history list in its
+   inner-scroll window — summary stays on the page above it,
+   the rows scroll inside. Callers only invoke this when the
+   list is long (>8 rows); short lists stay flat. Row content
+   is passed through untouched: same games, same order, same
+   figures — compression of layout only. */
+function scrollWinHTML(inner,label){
+  return '<div class="winwrap"><div class="scrollwin" tabindex="0" role="region" aria-label="'+esc(label||"More results — scroll inside this window")+'">'+inner+'</div><div class="winfade" aria-hidden="true"></div><div class="winhint" aria-hidden="true">SCROLL INSIDE FOR MORE ↕</div></div>';
+}
+function ownLineHTML(b,alsoHTML){
+  const k=String((b&&b.kind)||"");
+  let by;
+  if(b&&b.graduate){
+    by='Called by the desk — the graduate\u2019s pick, by '+stratDoor(b.graduate);
+  }else if(k==="GRAND PICK"||k==="grand_pick"){
+    by='Called by the desk — <span class="own-by strat-by" onclick="showTab(\'slips\')" role="button" title="See the Grand Pick\u2019s record — Yesterday\u2019s Scorecard, top of the Slips page">the Grand Pick — our #1 pick ›</span>';
+  }else{
+    by='Called by the desk — <span class="own-by">'+esc(flKindWords(k))+'</span>';
+  }
+  return '<div class="own-line"><span class="own-tag">DESK\u2019S CHOSEN BET</span><span>'+by+(alsoHTML||"")+'</span></div>';
+}
 function stratMeta(gid){
   const g=(S&&S.strategy_history&&S.strategy_history.games)||{};
   return g[gid]||{};
@@ -5291,6 +5502,18 @@ function strategyHTML(){
   else if((fr.priced||0)>0) tags+=' <span class="badge" style="background:#5a4512;color:#ffd97a">NOT PROVEN YET</span>';
   if(!(cand.king_bust&&cand.king_bust.bust)) tags+=rareBadgeById(cand.id);
   if(cand.status&&cand.status!=="active") tags+=' <span class="badge" style="background:#4a1620;color:#ff9db0">Retired</span>';
+  /* LOOK-23: the standings the owner judges by, from the feed's
+     own fields only — the proving court's graduate list and the
+     candidate's own challenger flags. (The cooling read filed
+     at item 288 has no feed field; the era-stamp line lower in
+     this header carries its two halves in words, and no
+     standing badge is invented for it here.) */
+  const gradList=((S&&S.proving&&S.proving.graduates&&S.proving.graduates.graduates)||[]);
+  if(gradList.indexOf(cand.id)>=0) tags+=' <span class="badge" style="background:#0d5c38;color:#8dffc9">🎓 PROVEN GRADUATE</span>';
+  const sportChal=Object.keys(cand.by_sport||{}).filter(function(sp){ return cand.by_sport[sp]&&cand.by_sport[sp].challenger; });
+  if(cand.challenger) tags+=' <span class="badge" style="background:#123a5c;color:#9fd0ff">CHALLENGER</span>';
+  else if(sportChal.length) tags+=' <span class="badge" style="background:#123a5c;color:#9fd0ff">CHALLENGER — '+esc(sportChal.join(" & ").toUpperCase())+'</span>';
+  const wBal=catWallet(cand), wStart=(cand.wallet&&typeof cand.wallet.start_usd==="number")?cand.wallet.start_usd:100, wDiff=Math.round((wBal-wStart)*100)/100;
   /* Owner-approved follow-up (2026-12-07): the "Built for"
      line — what this strategy is built for (the exporter's
      strategy_scopes, read off its registered spec) and how
@@ -5306,11 +5529,11 @@ function strategyHTML(){
     +(cand.name?'<div class="strat-code">'+esc(cand.name)+'</div>':"")
     +'<div class="strat-line"><b>'+num(fr.priced||0)+' bets played</b> · '+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses on new games</div>'
     +(roi!=null?'<div class="strat-line">Real score: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b> — '+esc(roiNote(roi))+'</div>':"")
-    +(typeof cand.shrunk_roi_pct==="number"?'<div class="strat-line mut">Careful score: '+esc(roiNote(cand.shrunk_roi_pct))+'</div>':"")
+    +(typeof cand.shrunk_roi_pct==="number"?'<div class="strat-line mut">Careful score: <b class="num '+cls(cand.shrunk_roi_pct)+'">'+(cand.shrunk_roi_pct>0?"+":"")+cand.shrunk_roi_pct.toFixed(2)+'%</b> — '+esc(roiNote(cand.shrunk_roi_pct))+'</div>':"")
     +luckBlockHTML(cand.id,roi)
     +splitHalfHTML(cand)
     +prosecutionHTML(cand)
-    +'<div class="strat-line mut">Wallet stands at '+usd(catWallet(cand))+' from the $100 start (flat $5 a bet).</div>'
+    +'<div class="strat-line mut">Wallet stands at '+usd(wBal)+' from the $100 start (flat $5 a bet)'+(wDiff>0?(' — <b class="num pos">'+usd(wDiff)+'</b> made on that start'):(wDiff<0?(' — <b class="num neg">'+usd(-wDiff)+'</b> lost of that start'):(' — dead even')))+'.</div>'
     +builtLine
     +mechLineHTML(cand.id)
     +'</div>'
@@ -5396,7 +5619,13 @@ function strategyHTML(){
     }
     order.sort(function(a,b){ return b-a; });
     h+='<p class="sec-sub" style="margin-top:14px">Every bet below is from the proving slips — slips '+num(order[order.length-1])+' to '+num(order[0])+', the new games that count as proof. Practice-era games are not in this list.</p>';
-    let headingDone=false;
+    /* LOOK-23 (second half): the earlier slips' groups are the
+       page's long tail — they are collected and, when they hold
+       more than 8 bets, rendered inside one inner-scroll window
+       under their heading, so the page stops stretching with
+       every graded slip. The latest slip's section above stays
+       on the page, outside the window. */
+    let histHTML="", histCount=0;
     order.forEach(function(sn,idx){
       if(idx===0&&!latestDone){
         /* LOOK-13.1: the pinned latest slip is the current
@@ -5414,11 +5643,14 @@ function strategyHTML(){
           +stratFilterHTML(counts)
           +inner+'</div>';
       }else{
-        const inner=stratSlipGroupHTML(sn,groups[sn]);
-        if(!headingDone){ h+='<h2 class="sec">'+(latestDone?"Its graded record":"Every earlier slip")+'</h2>'; headingDone=true; }
-        h+='<div class="strat-slip">'+inner+'</div>';
+        histHTML+='<div class="strat-slip">'+stratSlipGroupHTML(sn,groups[sn])+'</div>';
+        histCount+=groups[sn].length;
       }
     });
+    if(histHTML){
+      h+='<h2 class="sec">'+(latestDone?"Its graded record":"Every earlier slip")+'</h2>';
+      h+=(histCount>8)?scrollWinHTML(histHTML,"Earlier results — scroll inside the window"):histHTML;
+    }
   }else if((fr.priced||0)>0){
     h+='<div class="card" style="margin-top:14px"><b>No pick-by-pick list is kept for this strategy.</b><p class="mut" style="font-size:.9rem;margin:6px 0 0">Its score above is real — '+num(fr.priced||0)+' bets played, '+num(fr.W||0)+' wins, '+num(fr.L||0)+' losses — but the way it bets does not expose a game-by-game pick list at recorded prices, so there is nothing honest to list here. Nothing is filled in or guessed.</p></div>';
   }else{
@@ -6747,10 +6979,43 @@ function l11BannerArt(name){
     +'<g class="l11-beam b3"><polygon points="326,8 344,8 382,104 346,104" fill="rgba(255,232,154,.11)"/><circle cx="335" cy="10" r="18" fill="url(#'+id+'l)"/><circle class="l11-lamp" cx="335" cy="10" r="5" fill="#ffe89a"/></g>'
     +trophy+ball+'</svg>';
 }
+/* ---------- LOOK-24 "MAKE THE BANNER CHARACTERS MOVE" ----------
+   The cast: one designed figure per pane, drawn in the site's
+   silhouette/duotone neon language, each doing its pane's job in
+   front of the photo backdrop. A flat photo cannot move from
+   inside, so the life is a real animated layer, not a camera
+   drift. Figures are pure SVG + the LOOK-24 CSS above; the stage
+   is pointer-blind and aria-hidden, and the standing watcher +
+   reduced-motion rules pause/still the whole cast. */
+const L24_FIG={
+overview:'<g class="l24-drift"><polyline points="18,46 32,34 42,40 58,22" fill="none" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round"/><path d="M52 20h9v9" fill="none" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="46" r="2.4" fill="#FFB020"/><circle cx="32" cy="34" r="2.4" fill="#FFB020"/><circle cx="42" cy="40" r="2.4" fill="#FFB020"/></g><ellipse cx="104" cy="111" rx="21" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><path d="M97 76 L94 110 M111 76 L115 110" stroke="#9D6BFF" stroke-width="8" stroke-linecap="round"/><path d="M97 76 L94 110 M111 76 L115 110" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M94 44 h20 l3 36 h-26 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><circle cx="104" cy="34" r="8.5" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M95 50 L85 74" stroke="#1B0B38" stroke-width="6" stroke-linecap="round"/><g class="l24-wave l24-piv" style="transform-origin:113px 48px"><path d="M113 48 L127 29" stroke="#1B0B38" stroke-width="6" stroke-linecap="round"/><circle cx="129" cy="26" r="3.6" fill="#FFB020"/></g></g>',
+today:'<ellipse cx="106" cy="111" rx="22" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bobf"><path d="M99 76 L95 110 M112 76 L120 110" stroke="#9D6BFF" stroke-width="8" stroke-linecap="round"/><path d="M99 76 L95 110 M112 76 L120 110" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M95 42 h19 l3 36 h-25 z" fill="rgba(21,8,48,.92)" stroke="#FFB020" stroke-width="2"/><circle cx="104" cy="32" r="8.5" fill="#241254" stroke="#FFB020" stroke-width="2"/><path d="M96 48 L85 60 L91 73" fill="none" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><g class="l24-drib l24-piv" style="transform-origin:113px 46px"><path d="M113 46 L125 64" stroke="#FFB020" stroke-width="8.5" stroke-linecap="round"/><path d="M113 46 L125 64" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/></g></g><g class="l24-ball"><circle cx="128" cy="76" r="7.5" fill="rgba(255,176,32,.2)" stroke="#FFB020" stroke-width="2"/><path d="M121 71c5 3 9 3 14 0M121 81c5-3 9-3 14 0" fill="none" stroke="#FFB020" stroke-width="1.2"/></g>',
+slate:'<ellipse cx="86" cy="111" rx="24" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><path d="M76 76 L72 110" stroke="#2DFF9F" stroke-width="8" stroke-linecap="round"/><path d="M76 76 L72 110" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M71 42 h19 l3 36 h-25 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><circle cx="80" cy="32" r="8.5" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M72 48 L58 58 M89 48 L100 40" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round" fill="none"/><g class="l24-kick l24-piv" style="transform-origin:86px 76px"><path d="M86 76 L102 92 L110 90" fill="none" stroke="#2DFF9F" stroke-width="8.5" stroke-linecap="round"/><path d="M86 76 L102 92 L110 90" fill="none" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/></g></g><g class="l24-roll"><circle cx="116" cy="103" r="6.5" fill="rgba(45,255,159,.18)" stroke="#2DFF9F" stroke-width="2"/><path d="M112 99l4 3-1 5M120 99l-4 3 1 5" stroke="#2DFF9F" stroke-width="1.1" fill="none"/></g>',
+leaderboard:'<ellipse cx="104" cy="111" rx="22" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><path d="M98 78 L95 110 M110 78 L114 110" stroke="#FFB020" stroke-width="8" stroke-linecap="round"/><path d="M98 78 L95 110 M110 78 L114 110" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M94 46 h20 l3 34 h-26 z" fill="rgba(21,8,48,.92)" stroke="#FFB020" stroke-width="2"/><circle cx="104" cy="38" r="8" fill="#241254" stroke="#FFB020" stroke-width="2"/><path d="M95 50 L97 22 M113 50 L111 22" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round" fill="none"/><g class="l24-lift"><path d="M95 6 h18 v7 c0 6-4 10-9 10 s-9-4-9-10 z" fill="rgba(255,176,32,.28)" stroke="#FFD34D" stroke-width="2"/><path d="M95 9 h-6 c0 6 3 9 7 10 M113 9 h6 c0 6-3 9-7 10 M104 23 v5 M98 31 h12" fill="none" stroke="#FFD34D" stroke-width="2" stroke-linecap="round"/></g></g><path class="l24-twinkle" d="M134 12 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8-4.6 -4.6-1.8 4.6-1.8 z" fill="#FFD34D"/><path class="l24-twinkle" style="animation-delay:-1.1s" d="M70 20 l1.3 3.3 3.3 1.3 -3.3 1.3 -1.3 3.3 -1.3-3.3 -3.3-1.3 3.3-1.3 z" fill="#2DFF9F"/>',
+kings:'<ellipse cx="104" cy="111" rx="24" ry="3" fill="rgba(0,0,0,.35)"/><path class="l24-sway" d="M92 50 C84 74 82 92 84 110 h40 c2-18 0-36-8-60 z" fill="rgba(157,107,255,.16)"/><g class="l24-bob"><path d="M93 44 h22 l5 66 h-32 z" fill="rgba(21,8,48,.92)" stroke="#9D6BFF" stroke-width="2"/><circle cx="104" cy="34" r="8.5" fill="#241254" stroke="#9D6BFF" stroke-width="2"/><g class="l24-crown l24-piv" style="transform-origin:104px 27px"><path d="M94 27 L95 14 L100 21 L104 11 L108 21 L113 14 L114 27 Z" fill="#FFB020" stroke="#FFD34D" stroke-width="1.6"/><circle cx="104" cy="21" r="2.1" fill="#FF4D6D"/></g><path d="M115 52 L126 66" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M124 68 L131 38" stroke="#FFB020" stroke-width="2.6" stroke-linecap="round"/><circle cx="132" cy="34" r="7" fill="#FFB020" class="l24-glowp"/><circle cx="132" cy="34" r="4" fill="#FFD34D"/></g>',
+compare:'<path d="M104 16 v36" stroke="#9D6BFF" stroke-width="3"/><circle cx="104" cy="13" r="3.4" fill="#9D6BFF"/><g class="l24-tilt l24-piv" style="transform-origin:104px 26px"><path d="M62 26 h84" stroke="#FFB020" stroke-width="2.6" stroke-linecap="round"/><path d="M70 26 l-5 12 M70 26 l5 12 M138 26 l-5 12 M138 26 l5 12" stroke="#FFB020" stroke-width="1.6" fill="none"/><path d="M56 38 a9 4 0 0 0 18 0 M129 38 a9 4 0 0 0 18 0" fill="rgba(255,176,32,.2)" stroke="#FFD34D" stroke-width="1.8"/></g><g class="l24-bob"><circle cx="76" cy="62" r="7" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M69 70 h14 l2 26 h-18 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><path d="M72 96 l-2 14 M81 96 l2 14" stroke="#1B0B38" stroke-width="5" stroke-linecap="round"/></g><g class="l24-bob" style="animation-delay:-1.3s"><circle cx="132" cy="62" r="7" fill="#241254" stroke="#FF4D6D" stroke-width="2"/><path d="M125 70 h14 l2 26 h-18 z" fill="rgba(21,8,48,.92)" stroke="#FF4D6D" stroke-width="2"/><path d="M128 96 l-2 14 M137 96 l2 14" stroke="#1B0B38" stroke-width="5" stroke-linecap="round"/></g>',
+strategy:'<ellipse cx="103" cy="111" rx="26" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-pulp"><circle cx="42" cy="40" r="11" fill="none" stroke="#FF4D6D" stroke-width="2"/><path d="M42 24 v7 M42 49 v7 M26 40 h7 M51 40 h7" stroke="#FF4D6D" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="40" r="2" fill="#FF4D6D"/></g><g class="l24-hop"><path d="M84 104 L84 94 C93 92 97 86 98 77 L99 62 L87 52 L97 41 C101 32 109 25 119 22 L115 35 C124 40 128 49 128 60 C128 74 121 85 110 91 L120 91 L120 104 Z" fill="rgba(21,8,48,.92)" stroke="#9D6BFF" stroke-width="2"/><circle cx="106" cy="44" r="2.2" fill="#2DFF9F"/><path d="M119 22 l7-6 M115 35 l10-2" stroke="#9D6BFF" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="78" y="104" width="48" height="6" rx="2.5" fill="#241254" stroke="#9D6BFF" stroke-width="1.6"/></g><path class="l24-twinkle" style="animation-delay:-.6s" d="M138 66 l1.3 3.3 3.3 1.3 -3.3 1.3 -1.3 3.3 -1.3-3.3 -3.3-1.3 3.3-1.3 z" fill="#FFB020"/>',
+proving:'<g stroke="#FFB020" stroke-width="2" stroke-linecap="round" fill="none"><path class="l24-dash" d="M14 52 h14"/><path class="l24-dash" style="animation-delay:-.37s" d="M8 66 h16"/><path class="l24-dash" style="animation-delay:-.74s" d="M14 80 h12"/></g><path d="M138 110 V74 M152 110 V74 M138 78 h14" stroke="#FFB020" stroke-width="2.6" fill="none"/><g class="l24-bobf"><circle cx="112" cy="28" r="7.5" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M96 40 L110 36 L106 62 L94 60 Z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><g class="l24-armA l24-piv" style="transform-origin:100px 42px"><path d="M100 42 L88 56 L96 64" fill="none" stroke="#1B0B38" stroke-width="5" stroke-linecap="round"/></g><g class="l24-armB l24-piv" style="transform-origin:106px 40px"><path d="M106 40 L118 50 L112 60" fill="none" stroke="#1B0B38" stroke-width="5" stroke-linecap="round"/></g><g class="l24-legA l24-piv" style="transform-origin:99px 60px"><path d="M99 60 L118 74 L114 92" fill="none" stroke="#2DFF9F" stroke-width="8.5" stroke-linecap="round"/><path d="M99 60 L118 74 L114 92" fill="none" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/></g><g class="l24-legB l24-piv" style="transform-origin:99px 60px"><path d="M99 60 L82 76 L86 94" fill="none" stroke="#2DFF9F" stroke-width="8.5" stroke-linecap="round"/><path d="M99 60 L82 76 L86 94" fill="none" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/></g></g>',
+sports:'<ellipse cx="104" cy="111" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><path d="M98 76 L95 110 M110 76 L114 110" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M94 44 h20 l3 34 h-26 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><circle cx="104" cy="34" r="8.5" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M95 48 L82 38 M113 48 L126 38" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round" fill="none"/></g><g class="l24-juggle"><circle cx="104" cy="14" r="6" fill="rgba(255,176,32,.3)" stroke="#FFB020" stroke-width="2"/><circle cx="85" cy="34" r="6" fill="rgba(45,255,159,.25)" stroke="#2DFF9F" stroke-width="2"/><circle cx="123" cy="34" r="6" fill="rgba(157,107,255,.3)" stroke="#9D6BFF" stroke-width="2"/></g><path class="l24-twinkle" style="animation-delay:-.9s" d="M140 84 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2-3 -3-1.2 3-1.2 z" fill="#FFB020"/>',
+vault:'<rect x="30" y="26" width="58" height="76" rx="9" fill="rgba(21,8,48,.55)" stroke="#9D6BFF" stroke-width="2"/><g class="l24-spin"><circle cx="59" cy="64" r="19" fill="none" stroke="#9D6BFF" stroke-width="4"/><path d="M59 45 v38 M43 54 l32 20 M75 54 l-32 20" stroke="#9D6BFF" stroke-width="3" fill="none"/><circle cx="59" cy="64" r="4.5" fill="#FFB020"/></g><circle cx="122" cy="34" r="8" fill="#241254" stroke="#9D6BFF" stroke-width="2"/><path d="M113 44 h18 l3 34 h-24 z" fill="rgba(21,8,48,.92)" stroke="#9D6BFF" stroke-width="2"/><path d="M116 78 l-2 32 M128 78 l3 32" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M115 52 L128 62 M129 52 L117 63" stroke="#1B0B38" stroke-width="5" stroke-linecap="round" fill="none"/><g class="l24-swing"><path d="M134 54 v12" stroke="#FFB020" stroke-width="2"/><rect x="128" y="66" width="12" height="14" rx="2" fill="rgba(255,176,32,.35)" stroke="#FFD34D" stroke-width="1.8"/><circle cx="134" cy="73" r="6" fill="#FFB020" class="l24-glowp"/></g>',
+graveyard:'<g class="l24-haunt"><path class="l24-tail" d="M86 110 V62 a17 17 0 0 1 34 0 V110 l-5.5-7 -6 7 -5.5-7 -6 7 -5.5-7 z" fill="rgba(237,230,255,.92)" stroke="#9D6BFF" stroke-width="2"/><ellipse cx="97" cy="58" rx="2.6" ry="4" fill="#150830"/><ellipse cx="109" cy="58" rx="2.6" ry="4" fill="#150830"/><ellipse cx="103" cy="70" rx="3" ry="4.4" fill="#150830"/><circle cx="91" cy="67" r="3" fill="#FF4D6D" opacity=".45"/><circle cx="115" cy="67" r="3" fill="#FF4D6D" opacity=".45"/></g><path d="M132 110 v-22 a7 7 0 0 1 14 0 v22 z" fill="rgba(21,8,48,.85)" stroke="#9D6BFF" stroke-width="1.8"/><path d="M136 96 l5 6 M141 96 l-5 6" stroke="#9D6BFF" stroke-width="1.4" fill="none"/><path class="l24-twinkle" d="M52 30 l1.5 3.8 3.8 1.5 -3.8 1.5 -1.5 3.8 -1.5-3.8 -3.8-1.5 3.8-1.5 z" fill="#9D6BFF"/>',
+corrections:'<g transform="rotate(-4 84 82)"><rect x="56" y="58" width="56" height="46" rx="3" fill="rgba(27,11,56,.9)" stroke="#9D6BFF" stroke-width="2"/><path d="M63 70 h42 M63 80 h42" stroke="#2DFF9F" stroke-width="1.8" opacity=".55"/><path class="l24-write" pathLength="1" d="M63 90 h30" stroke="#2DFF9F" stroke-width="2" fill="none"/></g><circle cx="132" cy="36" r="8" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M123 46 h18 l3 32 h-24 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><path d="M126 78 l-2 32 M137 78 l3 32" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M124 50 L110 66" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><g class="l24-scrib"><g transform="rotate(38 108 68)"><rect x="104" y="48" width="7" height="26" fill="#FFB020"/><path d="M104 74 h7 l-3.5 8 z" fill="#F4F0FF"/><path d="M106.2 79 l1.3 3 1.3-3 z" fill="#150830"/><rect x="104" y="44" width="7" height="5" fill="#FF4D6D"/></g></g><path class="l24-twinkle" style="animation-delay:-1.8s" d="M36 34 l1.3 3.3 3.3 1.3 -3.3 1.3 -1.3 3.3 -1.3-3.3 -3.3-1.3 3.3-1.3 z" fill="#9D6BFF"/>',
+slips:'<ellipse cx="88" cy="111" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><circle cx="84" cy="36" r="8.5" fill="#241254" stroke="#FFB020" stroke-width="2"/><path d="M74 46 h20 l3 34 h-26 z" fill="rgba(21,8,48,.92)" stroke="#FFB020" stroke-width="2"/><path d="M78 80 l-2 30 M90 80 l3 30" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M75 50 L64 68" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M93 48 L102 38" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><g class="l24-flutter"><rect x="100" y="16" width="38" height="24" rx="3" fill="rgba(255,176,32,.22)" stroke="#FFD34D" stroke-width="2"/><path d="M110 17 v22" stroke="#FFD34D" stroke-width="1.6" stroke-dasharray="3 3"/><path class="l24-twinkle" d="M124 22 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6-3.4 -3.4-1.6 3.4-1.6 z" fill="#FFD34D"/></g></g>',
+bets:'<ellipse cx="90" cy="111" rx="20" ry="3" fill="rgba(0,0,0,.35)"/><g class="l24-bob"><circle cx="86" cy="34" r="8.5" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M76 44 h20 l3 36 h-26 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/><path d="M80 80 l-2 30 M92 80 l3 30" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M77 50 L66 66" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M95 48 L108 58 L114 56" fill="none" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/></g><g class="l24-flip"><circle cx="116" cy="46" r="8" fill="rgba(255,176,32,.3)" stroke="#FFD34D" stroke-width="2"/><circle cx="116" cy="46" r="4.4" fill="none" stroke="#FFD34D" stroke-width="1.6"/></g><g stroke="#FFB020" stroke-width="1.8" fill="rgba(255,176,32,.16)"><ellipse cx="134" cy="107" rx="10" ry="3.4"/><ellipse cx="134" cy="101" rx="10" ry="3.4"/><ellipse cx="134" cy="95" rx="10" ry="3.4"/></g><path class="l24-twinkle" style="animation-delay:-1.5s" d="M52 26 l1.3 3.3 3.3 1.3 -3.3 1.3 -1.3 3.3 -1.3-3.3 -3.3-1.3 3.3-1.3 z" fill="#2DFF9F"/>',
+activity:'<path d="M58 14 h92" stroke="#9D6BFF" stroke-width="3" stroke-linecap="round"/><g class="l24-ring l24-piv" style="transform-origin:104px 14px"><path d="M104 14 v6" stroke="#FFB020" stroke-width="3"/><path d="M104 20 c9 0 13 7 13 16 l2.5 11 h-31 L91 36 c0-9 4-16 13-16 z" fill="rgba(255,176,32,.25)" stroke="#FFD34D" stroke-width="2"/><circle cx="104" cy="51" r="3.2" fill="#FFD34D"/></g><path class="l24-arc" d="M80 22 q-8 12 0 24" fill="none" stroke="#2DFF9F" stroke-width="2" stroke-linecap="round"/><path class="l24-arc" style="animation-delay:-.85s" d="M128 22 q8 12 0 24" fill="none" stroke="#2DFF9F" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="78" r="7" fill="#241254" stroke="#2DFF9F" stroke-width="2"/><path d="M23 86 h14 l2 24 h-18 z" fill="rgba(21,8,48,.92)" stroke="#2DFF9F" stroke-width="2"/>',
+history:'<circle cx="84" cy="50" r="25" fill="rgba(21,8,48,.9)" stroke="#9D6BFF" stroke-width="2.6"/><circle cx="84" cy="50" r="2.6" fill="#FFB020"/><path d="M84 29 v4 M84 67 v4 M63 50 h4 M101 50 h4" stroke="#9D6BFF" stroke-width="2"/><g class="l24-hour l24-piv" style="transform-origin:84px 50px"><path d="M84 50 L84 39" stroke="#F4F0FF" stroke-width="3.4" stroke-linecap="round"/></g><g class="l24-min l24-piv" style="transform-origin:84px 50px"><path d="M84 50 L95 57" stroke="#2DFF9F" stroke-width="2.6" stroke-linecap="round"/></g><g class="l24-swing"><path d="M84 75 v16" stroke="#FFB020" stroke-width="2"/><circle cx="84" cy="95" r="4.6" fill="#FFB020"/></g><g class="l24-bob"><circle cx="132" cy="40" r="7.5" fill="#241254" stroke="#9D6BFF" stroke-width="2"/><path d="M123 50 h18 l3 32 h-24 z" fill="rgba(21,8,48,.92)" stroke="#9D6BFF" stroke-width="2"/><path d="M126 82 l-2 28 M138 82 l3 28" stroke="#1B0B38" stroke-width="5.5" stroke-linecap="round"/><path d="M124 56 L110 50" stroke="#1B0B38" stroke-width="5" stroke-linecap="round"/></g>',
+more:'<path class="l24-twinkle" d="M30 22 l1.4 3.5 3.5 1.4 -3.5 1.4 -1.4 3.5 -1.4-3.5 -3.5-1.4 3.5-1.4 z" fill="#9D6BFF"/><path class="l24-twinkle" style="animation-delay:-.7s" d="M138 16 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2-3 -3-1.2 3-1.2 z" fill="#2DFF9F"/><path class="l24-twinkle" style="animation-delay:-1.4s" d="M46 58 l1.1 2.7 2.7 1.1 -2.7 1.1 -1.1 2.7 -1.1-2.7 -2.7-1.1 2.7-1.1 z" fill="#FFB020"/><g class="l24-hover"><path d="M104 10 c9 9 12 20 12 33 l-7 13 h-10 l-7-13 c0-13 3-24 12-33 z" fill="rgba(36,18,84,.95)" stroke="#9D6BFF" stroke-width="2"/><circle cx="104" cy="34" r="5" fill="rgba(45,255,159,.35)" stroke="#2DFF9F" stroke-width="2"/><path d="M92 43 l-8 12 8-2 M116 43 l8 12 -8-2" fill="rgba(255,77,109,.35)" stroke="#FF4D6D" stroke-width="1.8"/><g class="l24-flame"><path d="M97 58 l7 16 7-16 z" fill="#FFB020"/><path d="M100.5 58 l3.5 9 3.5-9 z" fill="#FF4D6D"/></g></g><ellipse cx="104" cy="106" rx="17" ry="4" fill="rgba(157,107,255,.18)" class="l24-glowp"/><ellipse cx="88" cy="110" rx="10" ry="3" fill="rgba(244,240,255,.1)" class="l24-glowp" style="animation-delay:-1.2s"/>'
+};
+function l24Stage(name){
+  const f=L24_FIG[name]; if(!f) return "";
+  return '<div class="l24-stage" aria-hidden="true"><svg viewBox="0 0 160 118" preserveAspectRatio="xMaxYMax meet" focusable="false">'+f+'</svg></div>';
+}
+const L24_VID={today:'<video class="l24-backvid" autoplay muted loop playsinline preload="metadata" poster="assets/banner-today-poster.jpg" aria-hidden="true"><source src="assets/banner-today.webm" type="video/webm"></video>'};
 function tabBanner(name){
   const b=CK_BANNERS[name]; if(!b) return "";
   const gold=(name==='leaderboard'||name==='kings'||name==='graveyard')?' gold':'';
-  return '<header class="l11-banner'+gold+'" data-banner="'+esc(name)+'">'+l11BannerArt(name)
+  const vid=L24_VID[name]||"";
+  return '<header class="l11-banner'+gold+(vid?' l24-vid':'')+'" data-banner="'+esc(name)+'">'+l11BannerArt(name)+(vid||l24Stage(name))
     +'<div class="l11-banner-copy"><span class="l11-kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg>Obsidian Sports · '+esc(name==='overview'?'Home':name)+'</span><h2>'+esc(b[0])+'</h2><p>'+esc(b[1])+'</p></div></header>';
 }
 function ckHeroSlip(){ return (S&&S.hero&&(S.slips||[]).find(function(x){ return x.number===S.hero.slip; }))||null; }
@@ -6982,7 +7247,7 @@ function ckTicketHTML(pk,i,byId,gamesById){
   const chips=pk.pickers.map(function(id){
     const st=byId[id]||{};
     const line=(typeof st.roi_pct==="number")?(((st.roi_pct>0?"+":"")+st.roi_pct.toFixed(2)+"% \u00b7 "+roiNote(st.roi_pct))):"";
-    return '<span class="pchip"><b>'+esc(plainName(id))+'</b><span>'+esc(line)+' \u00b7 '+num(st.W||0)+'-'+num(st.L||0)+((st.priced||0)>=100?' \u00b7 proven':' \u00b7 not proven yet')+'</span></span>';
+    return '<span class="pchip"><b>'+stratDoor(id)+'</b><span>'+esc(line)+' \u00b7 '+num(st.W||0)+'-'+num(st.L||0)+((st.priced||0)>=100?' \u00b7 proven':' \u00b7 not proven yet')+'</span></span>';
   }).join("");
   const why=((pk.agree>=2)?(num(pk.agree)+' of the leaders agree on this pick'):('one leader\u2019s pick'))
     +' \u00b7 the most-tested backer has '+num(pk.maxPriced)+' bets behind it'
@@ -7016,7 +7281,7 @@ function provenLeaderHTML(){
   if(!PL||!PL.leader||!PL.picks||!PL.picks.length) return "";
   const L=PL.leader;
   let h='<h2 class="sec">Proven leader — the best record with real volume behind it<span class="watchtag">WATCH ONLY</span></h2>';
-  h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+esc(plainName(L.id))+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
+  h+='<p class="sec-sub">For Slip #'+num(PL.slip)+(slipDateOf(PL.slip)?(' · <span class="slip-date">'+esc(slipDateOf(PL.slip))+'</span>'):'')+'. <b>'+stratDoor(L.id)+'</b> leads every tester with at least 100 priced bets on new games: <b class="num pos">+'+num(L.roi_pct)+'%</b> profit, '+num(L.W)+' wins and '+num(L.L)+' losses over '+num(L.priced)+' priced bets (careful score +'+num(L.shrunk_roi_pct)+'%). These are all of its picks on this slip, at the prices frozen at the lock. When another tester takes the lead at that volume, this panel follows it.</p>';
   /* LOOK-14: the leader's own tally, in the owner's shape —
      counts off the panel's own figures, the money off the same
      leader's record on the proving board (looked up by id; if
@@ -7025,14 +7290,19 @@ function provenLeaderHTML(){
   const plPnlM=(plCand&&typeof (plCand.forward_record||{}).pnl_m==="number")?plCand.forward_record.pnl_m:null;
   h+=tallyFromPnlM(L.priced||0,L.W||0,L.L||0,plPnlM);
   if(L.id) h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="openStrategy(\''+esc(L.id)+'\')">See every bet '+esc(plainName(L.id))+' has made ›</button></p>';
+  /* LOOK-23 (second half): the leader's full pick list for the
+     slip is a long history list — past 8 picks it scrolls
+     inside its own window under the panel's summary. */
+  let picksHTML="";
   for(const p of PL.picks){
-    h+='<article class="spot-card">'
+    picksHTML+='<article class="spot-card">'
       +'<div><span class="spot-flag">Proven leader pick</span> '+(p.sport?('<span>'+sportChip(p.sport)+'</span> '):"")+(p.league?'<span class="mut" style="font-size:.8rem">'+esc(p.league)+'</span>':"")
       +' <span class="bod-when">'+(p.tip_at?('Tips '+esc(ccTime(p.tip_at))+' Calgary'):'Start time not on record')+'</span></div>'
       +(p.fixture?'<div class="spot-teams">'+esc(p.fixture)+'</div>':"")
       +'<div class="spot-pick">'+esc(p.label||"")+((typeof p.price==="number")?' <span class="num">@ '+num(p.price)+'</span>':'')+'</div>'
       +'</article>';
   }
+  h+=((PL.picks||[]).length>8)?scrollWinHTML(picksHTML,"The leader's picks on this slip — scroll inside the window"):picksHTML;
   return h;
 }
 /* The specialist spotlight (owner-directed 2026-12-05): the hero
@@ -7081,7 +7351,7 @@ function spotCardHTML(c,i,gamesById){
   const g=gamesById[c.game_id];
   const isLive=!!(g&&g.live&&g.live.state==="in"&&typeof g.live.home_score==="number");
   const backers=c.backers.slice().sort(function(a,b){ return b.roi_pct-a.roi_pct; }).map(function(st){
-    return '<div class="spot-backer"><span class="sb-name">'+esc(plainName(st.id))+'</span>'
+    return '<div class="spot-backer"><span class="sb-name">'+stratDoor(st.id)+'</span>'
       +'<div class="sb-line"><b class="num pos">+'+st.roi_pct.toFixed(2)+'%</b> · '+esc(roiNote(st.roi_pct))+' · '+num(st.W||0)+' wins, '+num(st.L||0)+' losses</div>'
       +'<div class="sb-warn">Only '+num(st.priced||0)+' bets behind this — not proven yet</div></div>';
   }).join("");
@@ -7120,24 +7390,24 @@ function twinsHTML(){
   }
   if(TW.resurrection&&TW.resurrection.length){
     h+='<h3 style="margin:18px 0 10px">Buried ideas whose opposite would have won</h3>'+TW.resurrection.slice(0,6).map(function(r){
-      return '<div class="card" style="margin-bottom:8px"><b>'+esc(plainName(r.id))+'</b><div class="mut" style="font-size:.9rem;margin-top:2px">The original was buried; its opposite went '+num(r.twin.W)+'-'+num(r.twin.L)+' ('+esc(roiNote(r.twin.roi_pct))+') on the same games. That is history, not proof — if it comes back, it registers fresh and earns its record on new games only.</div></div>';
+      return '<div class="card" style="margin-bottom:8px"><b>'+stratDoor(r.id)+'</b><div class="mut" style="font-size:.9rem;margin-top:2px">The original was buried; its opposite went '+num(r.twin.W)+'-'+num(r.twin.L)+' ('+esc(roiNote(r.twin.roi_pct))+') on the same games. That is history, not proof — if it comes back, it registers fresh and earns its record on new games only.</div></div>';
     }).join("");
   }
   return h;
 }
 function duelHTML(t){
   const o=t.original||{}, w=t.twin||{};
-  const side=function(name,rec,tag){
+  const side=function(nameHTML,rec,tag){
     const win=typeof rec.roi_pct==="number"&&rec.roi_pct>0;
-    return '<div class="duel-side'+(win?" win":"")+'"><div class="duel-name">'+esc(name)+'</div>'
+    return '<div class="duel-side'+(win?" win":"")+'"><div class="duel-name">'+nameHTML+'</div>'
       +'<div class="duel-line"><b>'+num(rec.W||0)+' wins, '+num(rec.L||0)+' losses</b> \u00b7 '+num(rec.priced||0)+' bets</div>'
       +'<div class="duel-line num '+cls(rec.roi_pct)+'"><b>'+(typeof rec.roi_pct==="number"?((rec.roi_pct>0?"+":"")+rec.roi_pct.toFixed(2)+"%"):"\u2014")+'</b></div>'
       +'<div class="duel-line mut">'+esc(roiNote(rec.roi_pct))+'</div>'
       +'<div class="duel-line"><span class="badge">'+esc(tag)+'</span></div></div>';
   };
-  return '<div class="duel">'+side(plainName(t.id),o,"The strategy")
+  return '<div class="duel">'+side(stratDoor(t.id),o,"The strategy")
     +'<div class="duel-vs">VS</div>'
-    +side("The opposite of "+plainName(t.id),w,"The shadow")+'</div>';
+    +side(esc("The opposite of "+plainName(t.id)),w,"The shadow")+'</div>';
 }
 
 /* ---------- render ---------- */
@@ -7480,6 +7750,30 @@ setInterval(agoTick, 1000);
   var seen=new WeakSet();
   function scan(){
     var els=document.querySelectorAll(".l11-banner,.pic-band");
+    for(var i=0;i<els.length;i++){ if(!seen.has(els[i])){ seen.add(els[i]); io.observe(els[i]); } }
+  }
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
+</script>
+<script>
+/* LOOK-24: the Today banner clip rests off-screen like the rest
+   of the cast — a tiny watcher of its own (the .am-off CSS can
+   pause animations, not a video element). Reduced motion never
+   reaches here: the CSS hides the clip outright there. */
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){
+      var v=es[i].target;
+      if(es[i].isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+      else v.pause();
+    }
+  },{rootMargin:"120px"});
+  var seen=new WeakSet();
+  function scan(){
+    var els=document.querySelectorAll("video.l24-backvid");
     for(var i=0;i<els.length;i++){ if(!seen.has(els[i])){ seen.add(els[i]); io.observe(els[i]); } }
   }
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});

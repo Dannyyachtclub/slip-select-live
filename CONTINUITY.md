@@ -1,4 +1,30 @@
-Last updated: 2026-12-13 (owner order —
+Last updated: 2026-12-13 (owner orders —
+ITEM 310: LOOK-23 "EVERY STRATEGY
+NAME IS A DOOR" + "LESS SCROLLY" —
+EVERY STRATEGY NAME ON EVERY PICK
+CARD NOW TAPS THROUGH TO THAT
+STRATEGY'S OWN PAGE, WHERE THE
+HEADER CARRIES THE FULL JUDGE'S
+RECORD (BET COUNT, WINS, LOSSES,
+REAL SCORE, CAREFUL SCORE WITH ITS
+FIGURE, THE WALLET WITH THE MONEY
+MADE OR LOST, AND THE GRADUATE /
+CHALLENGER STANDINGS), AND LONG
+RESULT LISTS NOW SCROLL INSIDE
+THEIR OWN WINDOWS — THE LEADER'S
+STRATEGY PAGE DROPPED FROM 33,324PX
+TO 6,323PX WITH ALL 264 GRADED
+RECEIPTS INSIDE THE WINDOW):
+plain summary: tap any strategy's
+name on any card and you land on
+its page with everything needed to
+judge it; yesterday's results and
+old slip lists no longer stretch
+the pages — they scroll inside a
+framed window under the summary.
+Full record: section 8 item 310.
+
+Prior stamp: 2026-12-13 (owner order —
 ITEM 309: LOOK-22 "THE BRAIN DONUT" —
 THE OBSIDIAN DESK'S DONUT-BRAIN
 VISUAL WIRED TO THIS DESK'S PROVING
@@ -30203,3 +30229,316 @@ below is fake-built):**
      two builds share the same two
      files and cannot be split apart
      at commit time.
+
+310. LOOK-23 "EVERY STRATEGY NAME IS
+     A DOOR" + "LESS SCROLLY" (two
+     owner orders, voice call
+     2026-12-13: ~7:40 AM Calgary —
+     on game pick cards the printed
+     strategy name must be clickable
+     and take him to that strategy's
+     page, where he can judge how
+     much it won, how much it lost,
+     total games, ROI and the rest of
+     its record; clarified ~8:39 AM
+     "just on game pick cards — when
+     you have the strategy name I
+     want to be able to click it";
+     ~7:44 AM — "make the website
+     less scrolly": previous game
+     results for strategies should be
+     compressed into a window that
+     scrolls within itself instead of
+     forcing a scroll down the whole
+     page). NUMBERING: LOOK-22 is the
+     brain donut (item 309); this
+     combined build is LOOK-23 and
+     takes item 310, the next free
+     number after 309.
+     PART ONE — THE DOOR. One helper,
+     stratDoor(), renders a strategy's
+     name in the site's established
+     .strat-by link treatment (link
+     colour, pointer cursor, "See
+     every bet this strategy made"
+     title, a trailing › where the
+     name stands as its own line; a
+     bare variant without the chevron
+     where the name sits inside a
+     running sentence whose wording
+     is already set, so no sentence
+     changed its shape). Tapping it
+     calls the existing
+     openStrategy() — the same page
+     the follow list and the donut
+     already route to. A name with no
+     strategy id behind it renders as
+     plain text: nothing looks
+     tappable that is not (the
+     LOOK-20.2 rule).
+     CARD FAMILIES THAT GOT DOORS:
+     (1) YOUR BETS cards, the
+     Bets-to-bet tickets and the
+     follow list's main card now
+     share one own-line (ownLineHTML):
+     the gold DESK'S CHOSEN BET tag
+     stays a tag and is never a tap
+     target; what follows it becomes
+     a door when it names something
+     with a page — see THE GRADUATE'S
+     NAME below; the Grand Pick slot
+     words route to the Grand Pick's
+     record (Yesterday's Scorecard,
+     top of the Slips pane); named-
+     gap / confidence slots and any
+     graduate the record does not
+     name stay plain words with no
+     link styling. (2) The follow
+     list's "also called by" names
+     (the feed carries plain names
+     only) resolve to a strategy only
+     when exactly one board candidate
+     carries that plain name — an
+     ambiguous or unmatched name stays
+     plain; the specialist cards'
+     "Called by NAME — made $X..."
+     lines door each named caller,
+     labelled with the name the
+     strategy's own page carries
+     (PLAIN_NAMES first): the feed's
+     follow name for stake-kelly25
+     ("The simple rule...") differs
+     from its page name ("The price
+     rule..."), and a door must name
+     the page it opens — the mismatch
+     is the feed's, recorded here.
+     (3) Yesterday's Scorecard: the
+     leader line and each graduate
+     line name their strategy as a
+     door; a chosen-bet row whose
+     lock recorded a graduate gains
+     "by NAME ›" beside its caller
+     sticker (the sticker itself
+     stays non-tappable). (4) Latest
+     wins: the "called by" credit is
+     a door (the win objects now keep
+     the leader row's id). (5)
+     Follow-along cards: the strategy
+     name in the card header is a
+     door (its per-pick "pick by X ›"
+     lines already were). (6)
+     Spotlight cards: backer names
+     are doors. (7) Cockpit /
+     Bet-of-the-Day tickets: the
+     picker chips name their backing
+     strategies as doors. (8) The
+     Brain Donut: its pills and named
+     arcs were already doors
+     (verified, not regressed —
+     probe ALL PASS); the centre
+     readout's leader name and the
+     caption's leader name are doors
+     now too. (9) Rows that name a
+     strategy: the duel's original
+     side (the shadow side stays
+     plain — it has no page, and
+     routing it to the original's
+     would be wrong), resurrection
+     cards, the closing-price
+     scoreboard rows, the team
+     headline's member rows, the
+     who-pays rows, the overlap
+     board's pair names and status
+     line, the team / anti-team
+     member lists, the head-to-head
+     study rows, and the proven-
+     leader panel's leader name.
+     Board and race rows that were
+     already whole-row doors (leader
+     rows, leaderboard rows, category
+     rows, wallet-race rows, slate
+     king chips) are unchanged.
+     NO DOOR, BY DESIGN: the featured
+     promo band names no strategy
+     (its chips name picks and teams
+     only) and is a poster, not a
+     control — nothing to door; the
+     Grand Pick ticket names no
+     strategy; mid-sentence prose
+     mentions stay prose.
+     THE GRADUATE'S NAME — ONE
+     EXPORTER CARRY, NO NEW NUMBERS:
+     the feed's chosen bets named
+     only a slot kind; the graduate
+     behind a graduate_first bet is
+     recorded in the slip's own lock
+     files (slip60_betlayer.json's
+     structured "graduate" field:
+     Kocaelispor → inverse-vanguard,
+     Lazio → worst-king-fade) and the
+     exporter dropped it. The
+     exporter now carries that
+     recorded field, additively and
+     only where the lock recorded it:
+     parse_json_chosen_set (hero
+     chosen bets), _chosen_set_full
+     (→ the scorecard's chosen rows),
+     and parse_follow_list joins it
+     onto main-card rows on game +
+     pick from the same chosen set.
+     No figure changed value; the
+     bridge's own refresh committed
+     the regenerated feed (317f7b0)
+     before this item was filed.
+     STRATEGY PAGE — THE JUDGE'S
+     HEADER (the order's second
+     ask): audited against the
+     owner's list. Already present
+     near the top: bets played, wins,
+     losses, real score (figure +
+     "made $X for every $100 bet"),
+     the luck line, split-half + era
+     stamp, the wallet line, the
+     record lines. Three gaps closed
+     from feed fields only: (a) the
+     careful score printed its words
+     but no figure — it now leads
+     with its percentage (+12.72% on
+     the leader), mirroring the real
+     score line; (b) the wallet line
+     now states the money itself —
+     "Wallet stands at $287.09 from
+     the $100 start (flat $5 a bet) —
+     $187.09 made on that start"
+     (lost wording when under
+     water); (c) the standing badges
+     did not include graduate or
+     challenger — the header now
+     carries 🎓 PROVEN GRADUATE when
+     the id stands in the feed's
+     proving.graduates list, and
+     CHALLENGER (the pooled flag,
+     else the per-sport flags named).
+     ONE STANDING NOT SHOWN: COOLING
+     (item 288's read) has no feed
+     field — the word appears
+     nowhere in status.json — so no
+     badge was invented for it; the
+     era-stamp sentence already on
+     the page carries its two halves
+     in words (+26.20% / +2.14% for
+     the leader). Study-only
+     candidates (the two cell fades,
+     the two late-rush twins) are not
+     on the proving board and have no
+     page; no card names them, so
+     nothing doors to them.
+     PART TWO — LESS SCROLLY. One
+     pattern (scrollWinHTML +
+     .scrollwin): a framed window,
+     max-height 430px (380px inside
+     slip details), slim violet
+     scrollbar, a fade at the bottom
+     edge and a gold SCROLL INSIDE
+     FOR MORE chip, so it reads as a
+     window, not a cut-off. The
+     window scrolls when the gesture
+     starts on it and hands the
+     scroll back to the page at its
+     ends (no overscroll-behaviour
+     trap set). Lists of 8 rows or
+     fewer are never windowed. Row
+     content is passed through
+     untouched — same games, same
+     order, same figures; layout
+     compression only. WINDOWED:
+     (1) each strategy page's graded
+     record — the earlier slips'
+     groups now scroll inside one
+     window under their heading,
+     while the header stats and the
+     latest slip's section stay on
+     the page above it. The leader's
+     page measured 33,324px tall
+     before and 6,323px after, and
+     the window holds exactly the
+     feed's 264 graded receipts for
+     it (the pinned latest slip's 29
+     rows stay outside, above).
+     (2) Slips pane: a slip card's
+     "Every game on this slip" list,
+     when over 8 games, scrolls
+     inside its own window once
+     opened (slip 60's: 29 of 29
+     rows inside, scroll reaches the
+     last). (3) The proven leader's
+     full pick list on Home windows
+     past 8 picks — armed but idle
+     today: the feed's proven_leader
+     block is null on the current
+     feed, so the panel renders
+     nothing; the branch is exercised
+     by the LOOK-14 harness's fixture
+     feed. NOT WINDOWED: Today's
+     live game card (slateHTML) — it
+     is the day's live card, not a
+     history list; the boards and
+     the catalogue are ranked lists,
+     the pages' purpose, not per-game
+     histories.
+     VERIFICATION: doors probe
+     (hidden_files/look23_doors_
+     probe.js) 28/28 ALL PASS — every
+     new door click-tested to land on
+     the page of the strategy it
+     names, the desk tag and the
+     caller sticker proven
+     non-tappable, and the leader's
+     header carrying all eleven
+     judgement figures/standings.
+     Windows probe (look23_windows_
+     probe.js) 12/12 ALL PASS — row
+     parity (264/264), window scroll
+     reaches the last row on both
+     windowed surfaces, header stats
+     outside the window, page still
+     scrolls end-to-end. LOOK-20
+     render check ALL PASS (360/390,
+     no sideways scroll). LOOK-22
+     donut probe ALL PASS. Tap audit
+     (LOOK-20.2 script) on the final
+     tree: 2,331 elements counted,
+     195 patterns click-tested, 191
+     alive, 4 dead — and the 4 are
+     the standing proven false alarms
+     (the already-selected Overall
+     chip, the games ticker's pause
+     tap, the scorecard's own-tab
+     button on the Slips pane, the
+     strategy filter's already-
+     selected All chip); no door and
+     no windowed row flagged.
+     Harnesses: LOOK-14 24
+     pass / 2 pre-existing fails (B6,
+     B12) — baseline; parlay 18/18;
+     follow-list 29/29 on the final
+     tree (earlier the same day it
+     read 27/2 — its two section-C
+     checks read the live feed, which
+     moved as slip 60 settled; two
+     mid-build fails, A8/A10, caused
+     by the door chevron changing two
+     asserted sentence shapes, were
+     fixed at the root by the bare-
+     door variant and did not recur).
+     RIDING ALONG: this commit also
+     carries the LOOK-24 banner-cast
+     build (index.html + assets/
+     banner-today.webm + poster),
+     found complete in the working
+     tree — the two builds share
+     index.html and cannot be split
+     apart at commit time; LOOK-24's
+     own filing is its builder's to
+     make. The combined tree is what
+     every check above ran against.
