@@ -2793,6 +2793,55 @@ def _hero_pick_result(pick, home, away, home_score, away_score):
     return None
 
 
+def _row_teams(row):
+    """(home, away) team names for one games_list row — the frozen
+    detail first, then the graded score split, then the fixture
+    string's ' v ' split. Shared by the hero game-state block and
+    the per-game display verdict so the two can never resolve a
+    game's teams differently."""
+    det = row.get("detail") or {}
+    gs = row.get("graded_score") or {}
+    home = det.get("home") or gs.get("home")
+    away = det.get("away") or gs.get("away")
+    if not home or not away:
+        parts = str(row.get("game") or "").split(" v ")
+        if len(parts) == 2:
+            home = home or parts[0].strip() or None
+            away = away or parts[1].strip() or None
+    return home, away
+
+
+def _display_verdict(row):
+    """LOOK-27 (owner complaint, 2026-12-13): the DISPLAY-ONLY
+    verdict for one games_list row's own pick — "WON" / "LOST" /
+    None. The graded outcome, where the tracker grade has landed,
+    is the truth and is mirrored exactly. Otherwise the verdict is
+    read off the SAME display_final_score the game cards print,
+    via _hero_pick_result — the one read-off rule the hero block
+    already uses: the pick must name the home team, the away team
+    or the draw exactly, so a totals / spread / otherwise ambiguous
+    pick gets NO verdict rather than an invented one. Display only:
+    this never touches settlement — outcome / winner / pnl stay
+    with the two-source grade alone, exactly as display_final_score
+    already does."""
+    if not isinstance(row, dict):
+        return None
+    outcome = row.get("outcome")
+    if outcome in ("WON", "LOST"):
+        return outcome
+    if row.get("display_state") != "final":
+        return None
+    fs = row.get("display_final_score")
+    if not fs:
+        return None
+    m = re.match(r"^(\d+)-(\d+)$", str(fs).strip())
+    if not m:
+        return None
+    home, away = _row_teams(row)
+    return _hero_pick_result(row.get("pick"), home, away,
+                             int(m.group(1)), int(m.group(2)))
+
+
 def _hero_game_state(row, pick, price, stake):
     """LOOK-26 (owner complaint, 2026-12-13): the clock-and-verdict
     block for one hero-area bet — tip time, state (scheduled / live /
@@ -2811,15 +2860,8 @@ def _hero_game_state(row, pick, price, stake):
     if not isinstance(row, dict):
         return None
     live = row.get("live") or {}
-    det = row.get("detail") or {}
     gs = row.get("graded_score") or {}
-    home = det.get("home") or gs.get("home")
-    away = det.get("away") or gs.get("away")
-    if not home or not away:
-        parts = str(row.get("game") or "").split(" v ")
-        if len(parts) == 2:
-            home = home or parts[0].strip() or None
-            away = away or parts[1].strip() or None
+    home, away = _row_teams(row)
     state = {"game_id": row.get("game_id"), "tip_at": row.get("tip_at"),
              "state": None, "home": home, "away": away,
              "home_score": None, "away_score": None,
@@ -5336,6 +5378,11 @@ def main():
         for g in glist:
             det = ctx["detail"].get(g["game_id"]) or {}
             jg = ctx["json_games"].get(g["game_id"], {})
+            # LOOK-27 (display only): every finished game row carries
+            # its pick's verdict read off the displayed final score,
+            # so the game cards can show WON / LOST before the grade
+            # lands; None wherever the score cannot settle the pick.
+            g["display_verdict"] = _display_verdict(g)
             g["live_standing"] = live_standing_for(
                 g.get("pick"), jg.get("home") or det.get("home"),
                 jg.get("away") or det.get("away"), g.get("live"))

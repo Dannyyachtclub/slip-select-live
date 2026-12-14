@@ -1411,7 +1411,7 @@ function slateHTML(){
     }).join("");
     h+='<article class="card cc-game"><div style="margin-bottom:6px">'+sportChip(g.sport)+'</div><div class="mut" style="font-size:.72rem;font-weight:700;letter-spacing:.07em">'+esc(g.game_id)+(g.league?' · '+esc(g.league):'')+' · STARTS '+esc(ccTime(g.tip_at))+' CALGARY · '+esc(g.status||"")+'</div>'
       +'<h3>'+esc(det.away||"")+' <span style="color:var(--gold)">@</span> '+esc(det.home||"")+'</h3>'
-      +(slateScoreHTML(g,det)||finalScoreLine(g))
+      +(slateScoreHTML(g,det,true)||finalScoreLine(g))
       +'<div class="cc-prices"><div class="cc-price"><label>'+esc(det.home||"")+'</label><strong>'+num(prices.home)+'</strong><small>fair chance '+num((det.devig_pct||{}).home)+'%</small></div>'
       +'<div class="cc-price hot"><label>'+esc(det.away||"")+'</label><strong>'+num(prices.away)+'</strong><small>fair chance '+num((det.devig_pct||{}).away)+'%</small></div></div>'
       +'<div class="cc-badges">'+badges+'</div><div class="cc-splits">'+splits+'</div></article>';
@@ -1877,8 +1877,12 @@ function resChip(o){ return o?'<span class="reschip '+esc(o)+'">'+esc(o)+'</span
 function finalScoreLine(g){
   const fs=(g&&(g.display_final_score||g.final_score))||null;
   if(!fs) return "";
+  /* LOOK-27: the verdict chip reads the graded outcome first and
+     the exporter's display_verdict (read off this same final
+     score) until the grade lands — one derivation, in the feed. */
+  const vd=g.outcome||g.display_verdict;
   return '<div class="finalline">Final score <span class="num">'+esc(fs)+'</span>'
-    +(g.outcome?' &nbsp;'+resChip(g.outcome):"")+'</div>';
+    +(vd?' &nbsp;'+resChip(vd):"")+'</div>';
 }
 function sportMixLine(gl){
   const counts={};
@@ -2187,7 +2191,7 @@ function gameCard(s,g){
   if(kings.length){
     h+='<div class="kchips">'+kings.map(k=>'<span class="kchip"><b>'+esc(k.court)+'</b>: '+esc(k.pick)+(k.price!=null?' <span class="num">@ '+num(k.price)+'</span>':"")+'</span>').join("")+'</div>';
   }
-  const scG=slateScoreHTML(g,det);
+  const scG=slateScoreHTML(g,det,true);
   h+=(scG||finalScoreLine(g));
   const ch=(s.choices||[]).find(c=>c.game_id===g.game_id);
   if(ch&&ch.price!=null){
@@ -4042,9 +4046,9 @@ function slipGameRowHTML(g){
     +(g.tip_at?('Starts '+esc(ccTime(g.tip_at))+' Calgary · '):"")
     +(g.pick?('Our pick: <strong style="color:var(--ink)">'+esc(g.pick)+'</strong>'+(g.price!=null?' <span class="num">@ '+num(g.price)+'</span>':"")):'No pick recorded for this game')
     +'</div>';
-  const sc=slateScoreHTML(g,det);
+  const sc=slateScoreHTML(g,det,true);
   s+=(sc||finalScoreLine(g));
-  if(!sc&&!((g.display_final_score||g.final_score))&&g.outcome) s+='<div class="finalline">'+resChip(g.outcome)+'</div>';
+  if(!sc&&!((g.display_final_score||g.final_score))&&(g.outcome||g.display_verdict)) s+='<div class="finalline">'+resChip(g.outcome||g.display_verdict)+'</div>';
   return s+'</div>';
 }
 function slipCard(s,fresh,usdMode){
@@ -4649,7 +4653,7 @@ function provingRaceHTML(PB){
   }
   return h+'</div>';
 }
-function slateScoreHTML(g,det){
+function slateScoreHTML(g,det,showVerdict){
   const lv=(g&&g.live)||{};
   if(typeof lv.home_score!=="number"||typeof lv.away_score!=="number") return "";
   const hs=lv.home_score, as=lv.away_score, tot=Math.max(1,hs+as);
@@ -4659,9 +4663,15 @@ function slateScoreHTML(g,det){
   const margin=hs-as;
   const mtxt=margin===0?"Level":((margin>0?home:away)+" +"+Math.abs(margin));
   const stateLab=isLive?("LIVE"+(lv.detail?(" · "+lv.detail):"")+(lv.clock?(" · "+lv.clock):"")):(lv.detail||"Final");
+  /* LOOK-27: game cards (showVerdict) carry the pick's verdict
+     chip beside the final score — the feed's display_verdict, or
+     the graded outcome once it lands. Live games get no chip;
+     their standing treatment is unchanged. */
+  const vd=(!isLive&&showVerdict)?(g.outcome||g.display_verdict):null;
   return '<div class="cc-score">'+(isLive?'<span class="livedot" aria-hidden="true"></span>':"")
     +'<span class="cc-livelab"'+(isLive?"":' style="color:var(--dim)"')+'>'+esc(stateLab)+'</span>'
-    +'<span class="cc-scoreline num">'+esc(home)+' '+hs+' — '+as+' '+esc(away)+'</span></div>'
+    +'<span class="cc-scoreline num">'+esc(home)+' '+hs+' — '+as+' '+esc(away)+'</span>'
+    +(vd?' '+resChip(vd):"")+'</div>'
     +'<div class="margin-track"><div class="margin-h" style="width:'+hp+'%"></div><div class="margin-a" style="width:'+(100-hp)+'%"></div><i class="margin-mid"></i></div>'
     +'<div class="cc-barlab"><span>'+esc(home)+' '+hs+'</span><span>'+esc(mtxt)+'</span><span>'+as+' '+esc(away)+'</span></div>';
 }
@@ -6706,7 +6716,7 @@ function todaySlipHTML(){
         priceLine=bits.length?'<div class="mut" style="font-size:.8rem;margin-top:6px">Prices: '+bits.join(' · ')+'</div><div class="mut" style="font-size:.8rem">No pick from us in the feed for this game — it is priced for the proving court to judge.</div>'
                              :'<div class="mut" style="font-size:.8rem;margin-top:6px">No pick from us in the feed for this game.</div>';
       }
-      const scH=slateScoreHTML(g,det);
+      const scH=slateScoreHTML(g,det,true);
       /* Round-9: the half-time line, from the frozen halftime
          capture (the exporter's halftime field) — the score at
          the break and the lines as they were served then. A

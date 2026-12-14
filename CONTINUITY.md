@@ -1,4 +1,32 @@
-Last updated: 2026-12-13 (improvement loop —
+Last updated: 2026-12-13 (site build —
+ITEM 320: LOOK-27 "EVERY GAME CARD
+SHOWS ITS VERDICT" — EVERY FINISHED
+GAME CARD NOW CARRIES ITS PICK'S
+WON / LOST CHIP BESIDE THE FINAL
+SCORE: LOOK-26 fixed the hero-area
+bets only and the per-game cards
+still showed a final score with no
+verdict, because a games_list row's
+outcome fills only at grading. The
+exporter now derives ONE display
+verdict per row (_display_verdict:
+the graded outcome mirrored where
+it exists, else read off the same
+display_final_score the card prints
+via the hero block's own read-off
+rule; a pick that is not a side or
+the draw gets none — never
+invented), and every game-card
+surface prints it in the site's
+green/red result chip. Slip 60's
+bench: 23 finished games, 5 WON /
+18 LOST, all 23 matching the hand
+bench; 545 graded rows feed-wide
+agree with their graded outcomes
+exactly. No settled figure moved.
+Full record: section 8 item 320.
+
+Prior stamp: 2026-12-13 (improvement loop —
 ITEM 319: SLIP 60 GRADING PREP BANKED —
 24 OF 29 FINALS ON FILE (23 TRAIL-
 RECORDED, SECOND SOURCE OWED AT
@@ -31688,3 +31716,174 @@ below is fake-built):**
      last five finals land inside
      the window the grading lane
      already owns.
+
+320. **LOOK-27 — EVERY GAME CARD
+     SHOWS ITS VERDICT (owner
+     complaint, 2026-12-13 ~8:23 PM
+     Calgary).** The owner: "I dont
+     see on the game cards if games
+     won or lost." ROOT CAUSE,
+     VERIFIED IN THE LIVE FEED: slip
+     60's finished games carry
+     display_state "final" and
+     display_final_score (e.g.
+     "2-1") but outcome null and
+     winner null — the outcome field
+     fills only at grading — and the
+     game-card renderers printed a
+     result chip only when outcome
+     exists, so every finished game
+     card showed a final score with
+     NO won/lost verdict for the
+     pick on the card. LOOK-26
+     (item 317) fixed this for the
+     hero-area bets only; the
+     per-game cards were left bare.
+     BUILT: (1) EXPORTER — one new
+     derivation, _display_verdict,
+     computed once per games_list
+     row in the same post-pass that
+     sets live_standing: where the
+     graded outcome exists it is
+     mirrored exactly (the grade is
+     the truth); otherwise the
+     verdict is read off the SAME
+     display_final_score the card
+     prints, via _hero_pick_result —
+     the one read-off rule the
+     LOOK-26 hero block already
+     uses: the pick must name the
+     home team, the away team or
+     the draw exactly (home pick
+     wins on a home win, away pick
+     on an away win, Draw pick on a
+     draw; a side pick on a drawn
+     game reads LOST). Team names
+     resolve through one shared
+     helper (_row_teams, extracted
+     from _hero_game_state, which
+     now calls it too) — exactly one
+     derivation, no per-surface
+     copies. DISCIPLINE: a pick that
+     is not a side or the draw
+     (totals, spreads, anything
+     ambiguous), a game with no
+     display final score, and every
+     live or scheduled game carry
+     display_verdict None and show
+     NO verdict — "Final · 2-1"
+     without a chip rather than an
+     invented one. Display only,
+     like display_final_score before
+     it: outcome / winner / pnl stay
+     with the two-source grade
+     alone; no settled figure moved.
+     (2) SITE — the verdict prints
+     in the site's own result chip
+     (resChip: WON green, LOST red)
+     through the two shared score
+     renderers every game card
+     funnels through: finalScoreLine
+     now chips outcome-or-display_
+     verdict, and slateScoreHTML
+     takes a showVerdict flag that
+     appends the chip beside the
+     final score on game cards only
+     (the Today slate cards, the
+     Today game cards, the Today
+     "all of today's games" grid,
+     and the slip game rows, whose
+     no-score fallback line reads
+     the same field). The leader
+     tickets keep their own standing
+     badge untouched (their pick is
+     a strategy's, not the row's)
+     and live games keep their LIVE
+     treatment — no chip in play.
+     BENCH BEFORE SHIPPING (fresh
+     export, hand-checked): slip
+     60's 23 display-final games —
+     all 23 verdicts match a hand
+     read-off of pick vs score,
+     including a Draw pick that drew
+     (S60-03, 2-2, WON), Draw picks
+     that did not (S60-04, 4-1,
+     LOST), a home pick (S60-24
+     Indiana, 122-108, WON), away
+     picks (S60-02 Roma, 2-1, LOST;
+     S60-25 Houston Rockets,
+     115-107, LOST) and a side pick
+     on a drawn game (S60-10
+     Athletic Club, 1-1, LOST):
+     5 WON / 18 LOST / 0 without a
+     verdict. Feed-wide, all 545
+     graded rows carry
+     display_verdict exactly equal
+     to their graded outcome; slip
+     60's non-final rows and all of
+     slip 61's scheduled rows carry
+     none. PROBE (look27_probe.js,
+     ALL PASS, 19/19): the slips
+     pane's slip-60 card shows 29
+     game rows with exactly the 23
+     finished rows chipped (spot
+     rows Lazio/Roma LOST, Atlético
+     Draw WON, Arsenal Draw LOST,
+     Indiana WON with the green
+     class), slip 61's rows carry no
+     chip, the flagged renderer
+     chips a final and the unflagged
+     ticket path does not, and a
+     live game renders no chip.
+     VERIFICATION: LOOK-20 render
+     check ALL PASS (17 panes +
+     strategy pages, 360/390px, no
+     sideways scroll); harnesses at
+     baseline — LOOK-14 24/2 (the
+     pre-existing B6/B12 pair),
+     parlay 18/18, follow-list 29/29
+     (its /tmp fixtures rebuilt
+     faithfully — fl_check58 from
+     the repo's own Dec-11 status
+     .json at 0cc2d57, the follow
+     fixtures via the item-261
+     bench, ALL PASS — after the
+     VM replacements wiped them,
+     the same rebuild items 313 and
+     317 recorded); tap audit 184
+     alive / 5 flagged, the same
+     proven false-alarm families as
+     items 312-317 (ticker pause
+     tap x2 scopes, two
+     already-selected chips, the
+     scorecard's own-pane button) —
+     nothing newly dead, nothing
+     dead on any game card. Bridge
+     gate expectations unchanged:
+     display_verdict is additive
+     only, and the diff of the fresh
+     export against the published
+     feed is that field plus the
+     usual volatile live/health
+     stamps. The hourly bridge
+     republishes status.json with
+     the new field on its next
+     pass. HONEST LIMITS: a
+     finished game whose live
+     overlay never ran carries no
+     display score and so no
+     verdict until grading (slip
+     60's S60-01 is the standing
+     example — the same gap item
+     317 named); totals / spread
+     picks can never carry one by
+     design. PLAIN SUMMARY: the
+     cards finally answer the only
+     question the owner was asking
+     them — did the pick on this
+     card win or lose — in green or
+     red beside the score, from the
+     one derivation in the feed, and
+     where the score cannot settle
+     the pick the card says nothing
+     rather than guessing.
