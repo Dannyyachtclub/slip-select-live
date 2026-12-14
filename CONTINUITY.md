@@ -1,4 +1,46 @@
-Last updated: 2026-12-14 (improvement loop —
+Last updated: 2026-12-14 (daily intake —
+ITEM 325: SLIP 62 LOCKED THE EVENING
+BEFORE ITS SLATE ON THE EARLY-LOCK
+LANE — 24 GAMES FOR TUE DEC 15,
+LOCKED 2026-12-14T23:29:20Z (FIRST TIP
+2026-12-15T18:00Z, 12:00 PM CALGARY,
+~18.5H OF LEAD); FREEZE PASS (TOTALS
+6/6 COMPLETE), LOCK GATE PASS ON ALL
+THREE PARTITIONS, INTAKE VALIDATION
+PASS (24 ROWS, BLANK MODE); GRAND
+PICK NC STATE WOLFPACK @ 1.9524
+(NORTH CAROLINA TAR HEELS AT NC
+STATE); CHOSEN THREE SET GRADUATES-
+FIRST — CE EUROPA @ 3.1 (INVERSE-
+VANGUARD), ZAMORA CF @ 7.5 (WORST-
+KING-FADE), NC STATE @ 1.9524 (THE
+GRAND PICK FILLING THE LAST SLOT) —
+THE BOARD'S TOP GRADUATE SHARP-FADE-3
+(+29.14% ON 105) FIRED NO PICKS ON
+THIS SLATE; ALL CHOSEN ABOVE THE
+1.20 FLOOR, FLOOR GUARD 0 DROPS;
+ARMS LIVE, ARM BENCH 22/22, BACKSTOP
+CYCLES 23:37:33Z AND 23:39:33Z ALL
+ARMS OK WITH 0 RESTARTS, GHOST OK;
+TODAY'S SLIP 61 WAS ALREADY LOCKED
+AND IN PLAY — NO TODAY GAP; NAMED
+ON THE RECORD: 40 FIXTURES DROPPED
+BY NAME FOR INCOMPLETE DRAFTKINGS
+SETS AT CAPTURE (2 NBA + 38 NCAAM —
+NO NBA GAME CARRIED, SO NO NBA NEWS
+STEP APPLIES), THE PROGRAMME-3
+TWO-SLATE SPLIT NOT APPLIED TO THIS
+24-GAME SLATE (NO SPLIT-LOCK TEMPLATE
+LANDED; THE INTAKE BODY'S 60-GAME
+VOLUME RULE DID NOT TRIGGER)):
+plain summary: tomorrow's slip
+exists, is locked and is being
+captured a full evening early —
+the owner places CE Europa, Zamora
+and NC State by hand. Full record:
+section 8 item 325.
+
+Prior stamp: 2026-12-14 (improvement loop —
 ITEM 324: SLIP 61 MID-PLAY CAPTURE AUDIT
 + FIRST FINAL BANKED INTO GRADING PREP —
 THE ~16:22Z REBOOT COST ONE 19-MINUTE
@@ -32282,4 +32324,73 @@ live proof stands on the current publish.
 NEXT: slip 61 grading tonight (293 -> 311, past the 300-game
 park line — housekeeping only, item 244; binding verdict at
 1,000). Supervisor proxy-env durable cure (item 308) still
+owed server-side via the main chat.
+ITEM 325 (2026-12-14, daily intake): SLIP 62 LOCKED THE
+EVENING BEFORE ITS SLATE ON THE EARLY-LOCK LANE.
+TODAY CHECK: slip 61 (Mon Dec 14 slate) LOCKED
+2026-12-13T23:34:31Z, freeze PASS, in play at this run
+(backstop 23:24Z all arms ok, 0 restarts) — no today gap.
+TOMORROW LOCKED: slip 62 (Tue Dec 15, 2026 Calgary),
+locked_at 2026-12-14T23:29:20Z (template LOCKED
+declaration 23:29:46Z), first tip 2026-12-15T18:00Z
+(12:00 PM Calgary), last tip 2026-12-16T02:30Z — ~18.5
+hours of lead. 24 games (basketball 7 = NCAAM 7, soccer
+6 = Copa del Rey 5 + Coppa Italia 1, hockey 11 = NHL).
+Totals freeze PASS (wrapper exit 0; gate re-run PASS
+6/6 COMPLETE); lock gate PASS on all three partitions
+(hard_failures [] each); intake validation PASS via new
+intake_slip62.py (24 rows, blank mode — the filled mode
+did not reproduce, the blank mode did, the standing
+either/or recorded in the validation report).
+GRAND PICK: NC State Wolfpack @ 1.9524 (S62-16, North
+Carolina Tar Heels at NC State Wolfpack, tips
+2026-12-16T00:00Z). CHOSEN THREE (graduates-first, board
+generated 2026-12-14T00:46 Calgary, 293 fresh, THREE
+graduates): CE Europa @ 3.1 (S62-01, graduate_first,
+INVERSE-VANGUARD +17.91% on 293), Zamora CF @ 7.5
+(S62-02, graduate_first, WORST-KING-FADE +15.70% on
+293), NC State Wolfpack @ 1.9524 (S62-16, the desk's
+grand pick filling the remaining slot) — all >= 1.20,
+floor guard 0 drops at construction and at lock.
+SHARP-FADE-3 (+29.14% on 105 priced), the board's top
+graduate by ROI, fired NO picks on this slate (its
+per-game picks are empty on all 24 rows; the proven-
+leader pass likewise reads 0 picks for it on slip 62),
+so it filled no slot — recorded, not papered over.
+Lock-time picks pass ran (follow_along exit 0: 24 locked
+games, 112 strategies read, 40 with fires; proven_leader
+exit 0). Desk chosen pre-graduates preserved in the bet
+layer: NC State @ 1.9524, Delaware Blue Hens @ 3.84,
+UT Rio Grande Valley Vaqueros @ 6.54. Draw desk S62-01
+fire suppressed at build under the king-bust gate (2
+living-king votes, needs 4), stamped in the bet layer.
+Concentration named before lock: king-stack card picks
+18/24 (75.0%). Pre-mortem numbers at flat $5: worst
+-$120.00, likely -$5.18, best +$199.95; Elo 17 walked /
+7 fallback.
+ARMS: pre-lock bench 22/22 PASS (new
+slip62_arm_bench_2026-12-14.py, the slip-61 bench
+pattern); CLV + in-window arms started at lock;
+backstop loop (arm_backstop_slip62.py, ~5 min) started
+and the systemd supervisor's discovery switched to
+slip 62 on its own (23:34:32Z cycle). First cycle
+23:31:45Z restarted the trail writer once (first-signal
+shape, as on slip 61); cycles 23:37:33Z (loop) and
+23:39:33Z (supervisor) read ALL THREE ARMS OK, 0
+RESTARTS, ghost ok — the first all-ok cycle is verified
+on the backstop's own status file.
+NAMED ON THE RECORD: 40 fixtures dropped by name for
+incomplete DraftKings moneyline sets at the 23:25Z
+capture (2 NBA + 38 NCAAM, research_slip62_draft); no
+NBA game is carried, so no NBA news step applies
+(NO_NBA_GAMES at draft). Soccer standings-at-lock
+NOT_CAPTURED for all 6 soccer games (named per game);
+props capture returned no rows. The Programme-3
+two-slate split was NOT applied to this 24-game slate
+(no split-lock template landed; the intake body's
+60-game volume rule did not trigger) — the same named
+tension as slip 61 (item 318).
+NEXT: slip 61 grading tonight (293 -> 311); slip 62
+plays Tue Dec 15, its grading takes fresh 311 -> 335.
+Supervisor proxy-env durable cure (item 308) still
 owed server-side via the main chat.
