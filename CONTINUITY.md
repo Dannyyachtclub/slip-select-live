@@ -1,4 +1,93 @@
-Last updated: 2026-12-13 (site build —
+Last updated: 2026-12-14 (improvement loop —
+ITEM 322: THE SELF-CHECK IS NOW BURIAL-
+AWARE — ITS forward_records MISMATCH ON
+EXACTLY THE SIX CANDIDATES BURIED IN
+ITEM 321'S RUN IS FIXED AT ITS ROOT:
+THE HARNESS SCORES A SLICE OVER THE
+SPORTS LIVE AT SCORING TIME, THEN
+BURIES IT AND MIRRORS THE ENLARGED
+killed_sports INTO THE REGISTRY, SO A
+CHECKER READING THE REGISTRY AFTER THE
+RUN EXCLUDED THE JUST-BURIED HOCKEY
+GAMES AND COULD NEVER REPRODUCE THE
+BOARD. self_check.py NOW SCORES WITH
+THE KILLED SET AS IT STOOD BEFORE THE
+BOARD'S OWN burials_this_run (AND
+SCORES, NOT FREEZES, A CANDIDATE
+POOLED-KILLED IN THAT RUN); EARLIER
+BURIALS STAY EXCLUDED/FROZEN AS
+BEFORE. BENCH TWICE: UNTOUCHED
+RECOMPUTE 6 DIFFS -> 0 ON 293 FRESH;
+A FLIPPED HOCKEY WINNER (S50-30) IN A
+COPY IS STILL CAUGHT BY ALL SIX
+BURIED CANDIDATES — THE FIX DOES NOT
+BLIND THE CHECKER. FULL SELF-CHECK
+PASS TWICE (06:36 / 06:37 CALGARY),
+ALL SIX ITEMS + LIAR TEST OK, WHERE
+THE BEFORE RUN FAILED ON
+forward_records ALONE. THE SITE STILL
+SHIPS THE OLD ok:false UNTIL THE
+BRIDGE'S NEXT PUBLISH CARRIES THE
+NEW CHECK — PUBLISH LAG, NOT A
+DEFECT; NOTHING PUBLISHED BY THIS
+RUN): plain summary: the paused
+banner's last false item was the
+checker disagreeing with a burial it
+had not been taught — it now grades a
+burial run the way the harness ran
+it, and the whole check passes.
+Full record: section 8 item 322.
+
+Prior stamp: 2026-12-14 (improvement loop —
+ITEM 321: SLIP 60 GRADED, FRESH 264 -> 293 —
+ALL 29 GAMES TWO-SOURCE (28 TRAIL FINALS
+EACH CONFIRMED BY AN INDEPENDENT SECOND
+SOURCE READ THIS RUN, S60-01 ON ITEM 319'S
+TWO-SOURCE WEB; ZERO DISAGREEMENTS);
+LEDGER 872 -> 901, BOARD 2026-12-14
+00:46 CALGARY; SIX HOCKEY SLICES BURIED
+UNDER THE KILL RULE, ALL AT 63 PRICED —
+LEGACY-TIGHTENOVR93 -0.15%, REGIME-
+TIGHTENOVR93 -4.77%, QUANTUM-SITTING
+-6.45%, SELECTOR-G456-R4 -7.13%,
+VANGUARD-SITTING -34.34%, ANTI-PORTFOLIO
+-9.61%; THE LEADER INVERSE-VANGUARD
+POOLS 140-153, +1,312.27m, +17.91% ON
+293 (SLIP 60 ALONE 15-14, +376.84m,
++51.98%) AND STANDS CHALLENGER IN
+BASKETBALL (110 PRICED, +22.61%) AND
+SOCCER (120 PRICED, +16.03%); DESK
+CHOSEN 2-1, +$10.35 AT GRADING, AS
+PREP SAID; TWO ROOT FIXES LANDED ON
+THE WAY — THE ITEM-264 KIND-KEYERROR
+CLASS'S SECOND SHAPE IN intake_slip60
+(NAME-SKIP, HARNESS-IDENTICAL) AND ITS
+THIRD SHAPE IN nightly_results_card
+(STUDY-ONLY SKIP, OUTPUT-IDENTICAL);
+SELF-CHECK'S forward_records MISMATCH
+IS EXACTLY THE SIX JUST-BURIED
+CANDIDATES (THE ITEM-223 KILL SHAPE),
+ITS ledger_totals + published_board
+ARE THE STANDING PUBLISH-LAG PAIR —
+THE SITE STILL SHIPS THE 264 BOARD
+UNTIL THE BRIDGE PUBLISHES; SLIP_STATE
+FLIPPED TO GRADED IN THE SAME ACT AND
+ALL THREE GATES PASS (GRADING-LATENCY
+PASS CHECKED 51, ONLY GRADING_PENDING_61
+NOT DUE UNTIL TONIGHT 23:15); NAMED
+GAP: NO TRACKER FILE EXISTS FOR SLIPS
+59-61 (THE NEW LOCK LANE NEVER WROTE
+ONE), SO THERE IS NO TRACKER GRADE
+SECTION — THE GRADE RECORD IS THIS
+ITEM + THE AUTO_GRADE REPORT): plain
+summary: slip 60 is graded and on the
+board — the proof count is 293, seven
+short of the 300-game park line, the
+leader had its best slip yet and six
+hockey slices are buried. Full record:
+section 8 item 321.
+
+Prior stamp: 2026-12-13 (site build —
 ITEM 320: LOOK-27 "EVERY GAME CARD
 SHOWS ITS VERDICT" — EVERY FINISHED
 GAME CARD NOW CARRIES ITS PICK'S
@@ -31887,3 +31976,151 @@ below is fake-built):**
      where the score cannot settle
      the pick the card says nothing
      rather than guessing.
+
+ITEM 321 (2026-12-14, slip-improvement-loop): SLIP 60 GRADED — FRESH 264 -> 293.
+Proving board first: at run start the ledger stood at 872 rows (through
+S58-18) and the board at fresh 264, but slip 60's trail was COMPLETE
+(backstop 04:56:38Z: all arms done, trail_done_complete true, 28 trail
+finals on file + S60-01 banked two-source at item 319) and its grading
+deadline (tonight 23:15 Calgary, item 316's rule) had arrived in
+substance — every final was played by ~03:51Z. The grading itself was
+therefore this run's act, re-running the harness canonically inside
+auto_grade (the item-234/264 pattern).
+SECOND SOURCES: three parallel verification passes read 2026-12-14,
+each independent of ESPN, each agreeing exactly with the trail final —
+TNT Sports, Sportradar, Sky Sports, Sofascore, Flashscore/FotMob,
+theScore, Bundesliga.com, NHL.com, AP via TSN, and club/league
+officials (Parma, Bayer 04, FC Bayern, Aston Villa, LSU, UCLA, USC,
+Texas Tech). 28/28 AGREE, zero disagreements, no third source needed
+(rule 12). Results file: results_slip60_candidate.json (hidden_files),
+built by item321_build_results_slip60_2026-12-14.py; winners derived
+from the LOCK's favourite field — S60-24 is a pick'em (1.9174/1.9174,
+favourite = home Indiana), and a first build that inferred the
+favourite from prices mislabelled it dog; the intake's own score
+cross-check refused that file, the builder was fixed to the lock
+field, and the corrected file passed (only S60-24 was affected).
+TWO ROOT FIXES ON THE WAY (the item-264 defect class, new shapes):
+(1) intake_slip60.py's validator KeyErrored on inverse_vanguard_cell —
+the two Programme-3 study candidates (registered 2026-12-13, after
+slip 60 locked) have no scorer in any merged module; the harness holds
+them study-only at frozen zero. Fixed with the intake_slip61
+name-skip, verbatim in shape (item 318): skipped BY NAME with the
+reason recorded in checks["unscorable_skipped"]; VALIDATION PASS
+after. (2) nightly_results_card.py KeyErrored on the same kind at the
+card stage — it skipped killed candidates but not study_only ones,
+unlike the harness, self_check and board_extras. Fixed with a
+study_only skip; output-identical, because the card only lists
+candidates with priced bets and study-only candidates are held at
+zero priced by the rehearsal gate.
+GRADING: auto_grade slip 60 — first pass appended the ledger
+(872 -> 901) and halted at the results card (fix 2 above); the
+reproduction pass ran every remaining stage ok (intake validate-only,
+box-score, halftime, round-11/20/21/22/23, results card, harness
+--canonical 140s, calibration, autopsy, margin-Elo) and halted at
+self-check: forward_records MISMATCH on exactly the six candidates
+buried this run (the item-223 kill shape — the checker recomputes
+the just-killed hockey slices the board has frozen), ledger_totals +
+published_board MISMATCH = the standing publish-lag pair (site still
+on the 264 publish; the exporter re-derives both at publish time,
+items 214/235). Lane-3 prosecution run standalone in the same act:
+fresh=293, corpses 30, fought 198; who-pays 17 named of 112.
+VERDICTS: burials — six hockey slices at 63 priced each, killed
+2026-12-14: LEGACY-TIGHTENOVR93 36-27, -2.34m, -0.15%;
+REGIME-TIGHTENOVR93 35-28, -75.12m, -4.77%; QUANTUM-SITTING 35-28,
+-101.64m, -6.45%; SELECTOR-G456-R4 35-28, -112.31m, -7.13%;
+VANGUARD-SITTING 18-45, -540.85m, -34.34%; ANTI-PORTFOLIO 30-33,
+-151.36m, -9.61%. Leader INVERSE-VANGUARD pooled 140-153,
++1,312.27m, +17.91% on 293 (was 125-139, +935.43m, +14.17% on 264;
+slip 60 alone 15-14, +376.84m, +51.98% at the 25m flat); challenger
+in basketball (110 priced, 53-57, +22.61%) and soccer (120 priced,
+42-78, +16.03%); hockey slice 63 priced, 45-18, +13.31% — the one
+hockey record that earns its keep. Desk chosen at grading 2-1,
++$10.35 at $5 flat (results card, slip 60) — Kocaelispor and Lazio
+win, Grand Pick Detroit loses, exactly as item 319's prep read.
+Rolling-double: no new baseline claimed; the leader's forward ROI
+rose on fresh evidence, fitted numbers counted nowhere.
+BOOKKEEPING: slip_state flipped in the same act (graded 38 -> 39,
+locked 2 -> 1). NAMED GAP: slip_state names a tracker file for slip
+60 (data_badminton/tracking_slip60_dec12.md) that does not exist on
+disk — the new lock lane wrote no tracker files for slips 59, 60 or
+61 — so there is no tracker GRADE section to append (item 227's rule
+has no file to bind to); the grade record is this item, the
+auto_grade report (proving/validation/auto_grade_slip60_report.json)
+and the results file. Gates after the flip: grading-latency PASS
+checked 51, failures [], findings [GRADING_PENDING_61] only (slip 61
+plays today, due tonight 23:15); totals PASS 20/20; lock PASS
+re-confirmed at item 316/319. Nothing published by this run — the
+bridge publishes the 293 board through its gate.
+NEXT: slip 61 plays today (first tip 16:00Z); its grading takes
+fresh 293 -> 311, past the 300-game park line (housekeeping review
+only, item 244 — the binding verdict stays pre-registered at 1,000).
+The self-check kill shape now has six names on one run — a checker
+that treats a same-run burial as a mismatch will flag every future
+multi-burial grading the same way; a fix that makes the checker
+burial-aware (compare against the pre-burial recompute, or exempt
+slices killed_on == board date with the burial printed) is queued
+as the next gate-class improvement.
+
+ITEM 322 (2026-12-14, slip-improvement-loop): THE SELF-CHECK IS
+NOW BURIAL-AWARE — forward_records FIXED AT ITS ROOT.
+STATE READ: CONTINUITY through item 321; board 2026-12-14 00:46
+Calgary, fresh 293, burials_this_run = the six hockey slices;
+status.json generated 05:56 Calgary ships self_check ok:false
+with forward_records false alone (checked_at 00:49, the nightly
+checker run after grading) — ledger_totals + published_board
+already re-derived true at publish (items 214/235 pattern).
+PROVING BOARD FIRST (§1b): no graded games beyond the board's
+293 — slip 61 is LOCKED and plays today (first tip 16:00Z), no
+new vault period; harness NOT re-run, none due. No kill or
+challenger milestone this run beyond item 321's, already filed.
+SUGGESTION CHOSEN (highest leverage): item 321's own queued
+next — the gate-class fix. A checker that flags every burial
+run as a mismatch trains the desk to ignore its own paused
+banner (the standing fewer-and-truer-alarms rule), and it was
+the ONLY failing item in the system: gates otherwise PASS
+(item 321: grading-latency checked 51, only GRADING_PENDING_61
+not due until tonight 23:15; totals 20/20; lock PASS).
+ROOT: proving_harness scores each per-sport candidate over the
+sports live at scoring time (killed_sports as read at run
+start), then apply_status_rules buries any slice crossing the
+kill line in that run and the harness mirrors the enlarged
+killed_sports back into candidates.json (harness line ~1823).
+self_check.recompute_records read the post-run registry,
+excluded the just-buried hockey games too, and recomputed the
+six candidates over the post-burial set — a record the board
+never carried. Item 223 named this shape as a one-run
+transient; six burials on one run proved it structural.
+EXECUTED: self_check.py only (backtest/data_core/proving) —
+new burials_this_run() helper parses the board's own
+burials_this_run into pooled kills (plain ids) and slice
+burials (id#sport); recompute_records now (a) excludes only
+killed_sports MINUS the sports buried in the board's run, and
+(b) scores rather than freezes a candidate pooled-killed in
+that run. Earlier burials stay excluded/frozen exactly as
+before (their records were re-scored without them on the next
+harness run, so the mirror stays exact on every later check).
+The forward_records item note now states the burial-aware rule
+on its face. No candidate, spec, registry, ledger, board or
+settled figure touched; no exporter change needed — the
+exporter ships the checker's verdict as written for this item,
+so the next bridge publish carries the pass.
+MEASURED RESULT: before (this run, 06:33 Calgary) — self-check
+FAIL, forward_records MISMATCH on exactly the six buried
+candidates, all five other items ok, liar test ok. Bench
+twice: untouched recompute vs board 6 diffs -> 0 diffs on 293
+fresh; tamper control — one fresh hockey winner flipped in a
+COPY of the ledger (S50-30, dog->fav) — is still flagged, by
+all six buried candidates among 14 flagged, so burial-awareness
+does not blind the checker to the buried slices' own games.
+After: full self_check PASS twice (06:36 and 06:37 Calgary) —
+spec_seals, forward_records, wallets, ledger_totals,
+published_board, settled all ok, liar_test ok, exit 0 both runs.
+LIVE PROOF OWED: the site's status.json still ships the 00:49
+ok:false until the slip-live-refresh bridge publishes with the
+new self_check.json — publish lag in the standing shape, not a
+defect; this run publishes nothing itself.
+NEXT: slip 61 plays today (first tip 16:00Z, 09:00 Calgary);
+tonight's grading takes fresh 293 -> 311, past the 300-game
+park line (housekeeping only, item 244; binding verdict at
+1,000). Supervisor proxy-env durable cure (item 308) still
+owed server-side via the main chat.
