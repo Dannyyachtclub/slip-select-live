@@ -1,4 +1,38 @@
-Last updated: 2026-12-14 (improvement loop —
+Last updated: 2026-12-14 (daily overseer —
+ITEM 323: GATES RE-AUDITED LIVE ON
+SLIP 61, ALL THREE PASS CLEAN — LOCK
+PASS ON ALL THREE PARTITIONS (BASKETBALL
+7, SOCCER 6, HOCKEY 5, NO HARD FAILURES),
+TOTALS PASS 6/6 COMPLETE, GRADING-LATENCY
+SELF-TEST 20/20 AND LIVE CENSUS PASS
+CHECKED 51 WITH ONLY GRADING_PENDING_61
+(NOT DUE UNTIL TONIGHT 23:15); ITEM 322'S
+OWED LIVE PROOF IS GRADED PASS — THE
+08:57 CALGARY PUBLISH SHIPS self_check
+ok TRUE, ALL SIX ITEMS TRUE, LIAR TEST
+OK, WITH BOTH REFRESH STAMPS IN THE SAME
+RUN, SO THE PAUSED-BANNER SHAPE IS
+CLOSED ON THE LIVE PAGE ITSELF; THE
+BODY'S DEC-1 PREMISES ARE STALE AND ARE
+NOT RE-RUN — THE VAULT OPENING ALREADY
+RAN DEC 1 (VAULT COUNT 461 STANDS IN
+THE FEED) AND FORWARD-1 STANDS KILLED
+ON THE BOARD (ITEM 163); TODAY'S
+FORWARD EVIDENCE IS SLIP 61 ITSELF,
+LOCKED AND ARMED (BACKSTOP 14:53Z ALL
+ARMS OK, 0 RESTARTS, FIRST TIP 16:00Z),
+WHOSE GRADING TONIGHT TAKES FRESH
+293 -> 311 PAST THE 300-GAME PARK LINE
+(HOUSEKEEPING REVIEW ONLY, ITEM 244;
+THE BINDING VERDICT STAYS AT 1,000):
+plain summary: nothing blocks the
+programme today — the gates are clean
+on the live slip, yesterday's checker
+fix is proven on the live publish, and
+tonight's grading is the next evidence.
+Full record: section 8 item 323.
+
+Prior stamp: 2026-12-14 (improvement loop —
 ITEM 322: THE SELF-CHECK IS NOW BURIAL-
 AWARE — ITS forward_records MISMATCH ON
 EXACTLY THE SIX CANDIDATES BURIED IN
@@ -32124,3 +32158,49 @@ tonight's grading takes fresh 293 -> 311, past the 300-game
 park line (housekeeping only, item 244; binding verdict at
 1,000). Supervisor proxy-env durable cure (item 308) still
 owed server-side via the main chat.
+
+ITEM 323 (2026-12-14, daily overseer): GATES RE-AUDITED LIVE ON
+SLIP 61 — ALL THREE PASS CLEAN; ITEM 322'S LIVE PROOF GRADED PASS.
+STATE READ: CONTINUITY through item 322; proving board generated
+2026-12-14 00:46 Calgary, fresh 293, ledger 901 data rows (902
+lines with header) through S60-29; status.json generated
+2026-12-14T08:57:04-06:00, hero slip 61 LOCKED (Grand Pick Sacred
+Heart @ 2.56, first tip 10:00 Calgary / 16:00Z).
+GATES AUDIT (run live this run, in data_core): lock_gate PASS on
+all three slip-61 partitions — basketball 7 games, soccer 6,
+hockey 5, hard_failures [] on each (NOT_AVAILABLE entries are
+reasoned soft passes: congestion + pinnacle on the basketball
+partition only). totals_freeze_gate PASS slip 61: 6 soccer games,
+all totals COMPLETE. grading_latency_gate: self-test 20/20 PASS
+(including the item-316 early-lock cases); live census PASS
+checked 51, failures [], findings [GRADING_PENDING_61] only —
+slip 61 locked 2026-12-13T23:34:31Z, deadline 2026-12-14T23:15
+local on its slate date, not due. No programme loop is held.
+STALE BODY PREMISES, NOT RE-RUN (the standing overseer ruling,
+items 311/265/236): the vault opening already ran 2026-12-01 —
+the feed's vault block still reads count 461, next_opening
+2026-12-01, and no second opening is run; FORWARD-1 stands
+KILLED on the proving board's candidate list (item 163), so no
+FORWARD-1 / FORWARD-1b test is run and no fitted number is
+reported as proof.
+TODAY'S EVIDENCE-BACKED TEST (the one ROI test of the day, in
+current programme terms): item 322's owed live proof, graded
+from the publish itself — status.json generated 08:57 Calgary
+ships self_check ok:true, all six items true (spec_seals,
+forward_records, wallets, ledger_totals, published_board,
+settled), liar_test_ok true, checked_at 2026-12-14T06:37:12-06:00
+(item 322's second PASS run), with published_board_refreshed_at
+and ledger_totals_refreshed_at both 08:57 in the same publish
+run. The burial-aware checker therefore passes on the live page,
+not only in the bench — the paused-banner shape is closed.
+CAPTURE HEALTH: the feed's system_health arm_backstop for slip
+61 (checked 14:53:58Z) reads arms_ok true (clv / inwindow /
+live_trail all ok), ghost ok, restarts_this_cycle 0,
+trail_done 0 of 18 eligible (1 not trackable) — correct pre-tip,
+first tip 16:00Z.
+NEXT: slip 61 grading tonight after its last final (deadline
+23:15 Calgary) takes fresh 293 -> 311, past the 300-game park
+line (housekeeping review only, item 244; the binding
+forecasting verdict stays pre-registered at 1,000 fresh games).
+Supervisor proxy-env durable cure (item 308) still owed
+server-side via the main chat.
