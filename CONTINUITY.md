@@ -1,4 +1,33 @@
-Last updated: 2026-12-14 (daily overseer —
+Last updated: 2026-12-14 (improvement loop —
+ITEM 324: SLIP 61 MID-PLAY CAPTURE AUDIT
++ FIRST FINAL BANKED INTO GRADING PREP —
+THE ~16:22Z REBOOT COST ONE 19-MINUTE
+TRAIL GAP INSIDE S61-01'S FIRST HALF AND
+NOTHING ELSE: THE BACKSTOP ALONE HEALED
+IT (SUPERVISOR RESTART 16:33:59Z, ONE
+RESTART IN EACH OF THE 16:34/16:39
+CYCLES, THEN CLEAN; 18:31:34Z STATUS ALL
+THREE ARMS OK, 0 RESTARTS); S61-01'S
+HALF-TIME WAS FILED AND TRAIL-MATCHED
+EXACTLY (34-37) AND ITS FINAL CAPTURED
+(SACRED HEART 85-89 QUEENS — THE GRAND
+PICK AND GRADUATES-FIRST CHOSEN #1 LOSE
+ON PREP, -$5.00 AT $5 FLAT); CLV
+RECEIPTS STAND FOR ALL 18 GAMES
+(20-45 EACH, INCLUDING THE NOT-
+TRACKABLE S61-02); PREP FILE BUILT IN
+THE SLIPS 55-60 PATTERN, 1/18 BANKED,
+ASSERTIONS PASS, IDEMPOTENT TWICE; NO
+LEDGER, BOARD OR SETTLED FIGURE MOVED;
+SITE STATUS 11:56 CALGARY SHIPS
+self_check ok TRUE, ALL SIX ITEMS):
+plain summary: the day's reboot healed
+itself, the first slip-61 final is on
+file for tonight's grading, and the
+Grand Pick lost on prep. Full record:
+section 8 item 324.
+
+Prior stamp: 2026-12-14 (daily overseer —
 ITEM 323: GATES RE-AUDITED LIVE ON
 SLIP 61, ALL THREE PASS CLEAN — LOCK
 PASS ON ALL THREE PARTITIONS (BASKETBALL
@@ -32204,3 +32233,53 @@ line (housekeeping review only, item 244; the binding
 forecasting verdict stays pre-registered at 1,000 fresh games).
 Supervisor proxy-env durable cure (item 308) still owed
 server-side via the main chat.
+ITEM 324 (2026-12-14, improvement loop): SLIP 61 MID-PLAY CAPTURE
+AUDIT + FIRST FINAL BANKED INTO GRADING PREP.
+PROVING BOARD FIRST (body §1b): board generated 2026-12-14
+00:46 Calgary, fresh 293, ledger through S60-29 — no graded
+games exist beyond the board (slip 61 is in play, ungraded), so
+the harness is not re-run; tonight's grading (293 -> 311) is
+the next forward evidence.
+WHY THIS ACT: gates all pass clean (item 323, this morning);
+the highest-leverage act in play is the mid-play capture audit
+in the items 199-222 pattern plus banking every final the
+trail has already produced, so tonight's grading lane starts
+with its inputs on file.
+CAPTURE AUDIT (read live this run): backstop status
+2026-12-14T18:31:34Z — clv / inwindow / live_trail all ok,
+restarts_this_cycle 0, ghost pending its next pass (midday
+pass recorded 17 fixtures, 9 priced). A reboot at ~16:22Z
+(supervisor start 16:33:59Z; arms carry boot_time 16:21:59Z)
+opened one trail gap of 1,165s (16:22:26Z -> 16:41:50Z) inside
+S61-01's first half; the backstop restarted one arm in each
+of its 16:34 and 16:39 cycles and has run clean since — the
+heal was the backstop's alone, no hand touched it. Every
+other gap >300s in today's trail file is pre-tip scheduled
+cadence. NO GRADING INPUT LOST: S61-01's halftime arm filed
+HT 34-37 at 16:54:53Z and the trail's own halftime row reads
+34-37 exactly; its final was captured at 18:13:30Z; CLV
+receipts stand for all 18 games (S61-01 28, S61-02 20,
+S61-03 22, the rest 25-45 each), including S61-02 which the
+trail cannot track.
+PREP BANKED (prep only; no ledger, board, registry or settled
+figure touched): hidden_files/slip61_results_prep.json built
+by hidden_files/slip61_prep_build_2026-12-14.py — 1/18 banked:
+S61-01 Queens University Royals 89-85 Sacred Heart Pioneers
+(trail final row, second source owed at grading; favourite
+won). Hand-derived expectations asserted in the builder
+before writing; re-run idempotent (1/18 both runs). Desk
+chosen on prep: 0-1 of 3 decided — Sacred Heart @ 2.56 is
+both the GRAND PICK and the graduates-first chosen #1 and
+LOSES (-$5.00 at $5 flat, ON PREP ONLY); Gaziantep FK @ 5.5
+(S61-02) in play at build, Charleston Cougars @ 1.9434
+(S61-12) tips 00:30Z. In play at build: S61-02 (17:00Z) and
+S61-03 (Atalanta-Genoa, trail HT 1-0); S61-04/05/06/07/08 tip
+19:00-20:15Z; the last ten tip 00:00-03:00Z, finals due
+~05:00Z inside tonight's grading window (deadline 23:15
+Calgary). Site: status.json generated 11:56 Calgary ships
+self_check ok:true with all six items true — item 322/323's
+live proof stands on the current publish.
+NEXT: slip 61 grading tonight (293 -> 311, past the 300-game
+park line — housekeeping only, item 244; binding verdict at
+1,000). Supervisor proxy-env durable cure (item 308) still
+owed server-side via the main chat.
