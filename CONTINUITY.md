@@ -1,4 +1,29 @@
-Last updated: 2026-12-13 (daily intake —
+Last updated: 2026-12-13 (improvement loop —
+ITEM 319: SLIP 60 GRADING PREP BANKED —
+24 OF 29 FINALS ON FILE (23 TRAIL-
+RECORDED, SECOND SOURCE OWED AT
+GRADING, PLUS S60-01 TWO-SOURCE WEB:
+KOCAELISPOR 2-1 GENCLERBIRLIGI);
+PENDING 5 NAMED (S60-25/26/27 IN
+PLAY OR JUST TIPPED, S60-28/29 TIP
+01:00Z, LAST FINALS DUE ~03:00Z INSIDE
+TONIGHT'S GRADING WINDOW, DEADLINE
+23:15 CALGARY UNDER ITEM 316); DESK
+CHOSEN 2-1 ON PREP, +$10.35 AT $5
+FLAT — KOCAELISPOR AND LAZIO WIN,
+THE GRAND PICK DETROIT LOSES
+122-108 AT INDIANA; LEDGER SIDE
+6-18 ON PREP; BOTH BACKSTOPS
+ALL-OK 0 RESTARTS AT BUILD; NO
+LEDGER, BOARD OR SETTLED FIGURE
+MOVED): plain summary: tonight's
+grading starts with 24 of 29 finals
+already banked and sourced, and the
+chosen three are a winning 2-1 on
+prep with the Grand Pick the loss.
+Full record: section 8 item 319.
+
+Prior stamp: 2026-12-13 (daily intake —
 ITEM 318: SLIP 61 LOCKED THE EVENING
 BEFORE ITS SLATE ON THE EARLY-LOCK
 LANE — 18 GAMES FOR MON DEC 14,
@@ -31584,3 +31609,82 @@ below is fake-built):**
      LOCKED declaration
      2026-12-13T23:34:53Z); totals
      verdict PASS.
+
+319. **SLIP 60 GRADING PREP BANKED —
+     24 OF 29 FINALS ON FILE, THE
+     CHOSEN THREE COMPLETE ON PREP
+     AT 2-1 (IMPROVEMENT LOOP,
+     2026-12-13 ~5:32 PM CALGARY).**
+     PROVING BOARD FIRST: ledger
+     872 rows ending S58-18, board
+     generated 2026-12-12T06:36
+     Calgary at fresh 264 — NO new
+     graded games beyond the board,
+     harness NOT re-run, none due;
+     slip 60's grading tonight
+     (264 -> 293) is the next
+     forward evidence and its
+     deadline under the item-316
+     rule is tonight 23:15 Calgary.
+     EXECUTED: every final available
+     at build banked into
+     hidden_files/slip60_results_
+     prep.json by slip60_prep_build_
+     2026-12-13.py — 23 TRAIL-
+     RECORDED finals from
+     live_slip60_2026-12-13.jsonl
+     (state final, last final row
+     per game; second source owed
+     at grading for each) PLUS
+     S60-01, the slate's one
+     not-trackable game, from TWO
+     INDEPENDENT WEB SOURCES
+     agreeing exactly (Sportradar
+     match page: Winner Kocaelispor
+     2-1; koralive match report:
+     Kocaelispor 2-1 Genclerbirligi,
+     13 Dec 2026; both read
+     2026-12-14T00:3xZ). PENDING 5,
+     NAMED: S60-25 (in play, Bulls
+     at Rockets), S60-26 (in play,
+     hockey), S60-27 (tipped
+     00:00Z), S60-28 and S60-29
+     (tip 01:00Z) — last finals due
+     ~03:00Z Dec 14, inside the
+     grading window. LEDGER SIDE ON
+     PREP 6-18 OVER THE 24 BANKED
+     (the soccer card picks on this
+     slip are Draw; the five soccer
+     draws — S60-03/06/07/10/20 —
+     plus Indiana on S60-24 are
+     the six). DESK CHOSEN ON PREP
+     2-1, +$10.35 AT THE $5 FLAT
+     STAKE: KOCAELISPOR @ 1.7692
+     WINS 2-1 (+$3.85), LAZIO @ 3.3
+     WINS 2-1 AT ROMA (+$11.50),
+     AND THE GRAND PICK DETROIT
+     PISTONS @ 1.9174 LOSES —
+     INDIANA 122-108 DETROIT
+     (-$5.00) — all on prep only
+     until grading. CAPTURE CHAIN
+     AT BUILD: slip-60 backstop
+     00:29:48Z ALL THREE ARMS OK,
+     proc_alive, 0 restarts (boot
+     00:10:48Z); slip-61 backstop
+     00:28:59Z likewise all-ok, its
+     slate not yet tipped. GATES:
+     item 316 closed the day with
+     all three clean; nothing in
+     this run re-opens one. NO
+     LEDGER, BOARD, REGISTRY OR
+     SETTLED FIGURE MOVED.
+     PLAIN SUMMARY: tonight's
+     grading no longer waits on
+     hunting finals — 24 of 29 are
+     banked and sourced, the chosen
+     three are already a winning
+     2-1 on prep with the Grand
+     Pick the one loss, and the
+     last five finals land inside
+     the window the grading lane
+     already owns.
