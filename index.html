@@ -1218,6 +1218,39 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 .sc-line{font-size:.93rem;font-weight:600;color:var(--ink)}
 .sc-line b{font-weight:800;color:#FFF}
 .sc-link{margin-top:12px;background:rgba(8,4,18,.72);border:1px solid rgba(157,107,255,.6);color:var(--ink);font-size:.86rem;font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer}
+/* LOOK-29 "REAL MONEY — FOLLOWING REVERSE VANGUARD": the only
+   real-money surface on the site. Gold-edged so it can never be
+   mistaken for the $5 paper scoreboard; every figure on it is a
+   real dollar from a placed 20-cent Bet365 bet, fed by the
+   exporter's reverse_vanguard block and nothing else. */
+.rv-bar{display:block;width:100%;text-align:left;position:relative;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(155deg,#2A1E05,#171002 62%),var(--card2);box-shadow:inset 0 1px 0 rgba(255,214,120,.14),0 14px 34px rgba(0,0,0,.48);cursor:pointer;color:var(--ink);font:inherit}
+.rv-kicker{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.2em;color:var(--gold-hi)}
+.rv-title{margin-top:5px;font-size:1.05rem;font-weight:900;color:#FFF}
+.rv-sub{margin-top:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.rv-nums{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+.rv-num{font-size:.9rem;font-weight:700;color:var(--ink)}
+.rv-num b{font-weight:900;color:#FFF}
+.rv-num .pos{color:var(--pos)} .rv-num .neg{color:var(--neg)}
+.rv-go{margin-top:9px;font-size:.84rem;font-weight:800;color:var(--gold-hi)}
+.rv-head{font-size:1.25rem;font-weight:900;color:#FFF;margin:4px 0 2px}
+.rv-note{font-size:.93rem;font-weight:600;color:var(--ink);max-width:62ch}
+.rv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:12px 0}
+.rv-stat{background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:9px 11px}
+.rv-stat .v{font-size:1.12rem;font-weight:900;color:#FFF}
+.rv-stat .s{font-size:.78rem;font-weight:700;color:var(--mut)}
+.rv-chart{background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px;margin:12px 0}
+.rv-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem;font-weight:800;margin-top:6px}
+.rv-leg-paper{color:#9D6BFF}.rv-leg-real{color:var(--gold-hi)}
+.rv-empty{border:1px dashed rgba(255,176,32,.55);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.93rem;font-weight:600;color:var(--ink)}
+.rv-bets{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rv-bet{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:9px 12px}
+.rv-bet-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 180px}
+.rv-pick{font-weight:900;color:#FFF}
+.rv-fix{font-size:.84rem;color:var(--mut);font-weight:600}
+.rv-chip{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 9px;border:1px solid var(--line-faint);color:var(--ink)}
+.rv-chip.won{color:var(--pos);border-color:var(--pos)}
+.rv-chip.lost{color:var(--neg);border-color:var(--neg)}
+.rv-chip.missed{color:var(--gold-hi);border-color:rgba(255,176,32,.55)}
 /* LOOK-22 "THE BRAIN DONUT": the desk's brain, wired to the
    proving board. Arcs are the biggest testers by priced bets on
    new games (families on this board are near-singletons, so the
@@ -3401,6 +3434,120 @@ function scCaller(kind){
 function scMoney(x){
   if(typeof x!=="number"||!isFinite(x)) return "—";
   return '<span class="sc-money num '+cls(x)+'">'+(x>0?"+":"")+m(x)+'</span>';
+}
+/* LOOK-29: the real-money bar + tap-in pane. Everything renders
+   off the feed's reverse_vanguard block (DI's placement report,
+   settled by the exporter against the graded record) — the page
+   invents nothing, and none of this money ever mixes with the
+   $5 paper scoreboard. Three honest states: not_started (no
+   placement file yet), armed (file exists, no placed bet yet),
+   live (placed bets on record, from the start date the feed
+   reads off the first placed bet). */
+function rvMoney(x){ return (typeof x==="number"&&isFinite(x))?usdS(x):"—"; }
+function rvBarHTML(){
+  const rv=(S&&S.reverse_vanguard)||null;
+  if(!rv) return "";
+  let title, sub, nums="";
+  if(rv.state==="live"){
+    title="Real money started following Reverse Vanguard on "+esc(fmtSlipDate(rv.start_date,true));
+    sub="Real 20-cent bets on Bet365, copying every Reverse Vanguard pick — separate from the $5 test bets.";
+    nums='<span class="rv-num"><b>'+num(rv.bets_hit)+'</b> bets hit</span>'
+      +'<span class="rv-num">Money in <b>'+usd(rv.total_staked)+'</b></span>'
+      +'<span class="rv-num">Money back <b>'+usd(rv.total_returned)+'</b></span>'
+      +'<span class="rv-num">Profit <b class="'+(rv.net>0?"pos":(rv.net<0?"neg":""))+'">'+rvMoney(rv.net)+'</b></span>';
+  }else if(rv.state==="armed"){
+    title="Real money is set to follow Reverse Vanguard — 20-cent bets";
+    sub="The Bet365 side is armed and reporting back. No 20-cent bet has been placed yet — the first one starts the clock.";
+  }else{
+    title="Real money will follow Reverse Vanguard — 20-cent bets";
+    sub="Set up and waiting: when the first 20-cent bet lands on Bet365, this bar starts counting real money — kept separate from the $5 test bets.";
+  }
+  return '<button class="rv-bar" onclick="showTab(\'realmoney\')" aria-label="Real money following Reverse Vanguard — see every 20-cent bet">'
+    +'<span class="rv-kicker">💵 REAL MONEY — FOLLOWING REVERSE VANGUARD</span>'
+    +'<div class="rv-title">'+title+'</div>'
+    +'<div class="rv-sub">'+sub+'</div>'
+    +(nums?'<div class="rv-nums">'+nums+'</div>':"")
+    +'<div class="rv-go">See every 20-cent bet →</div></button>';
+}
+function rvChartSVG(rv){
+  const P=rv.paper_series||[], R=rv.real_series||[];
+  if(rv.state!=="live"||P.length<2||R.length<2) return "";
+  const W=320,H=150,PL=8,PR=8,PT=10,PB=16;
+  let lo=0,hi=0;
+  for(const p of P.concat(R)){ if(p.value<lo)lo=p.value; if(p.value>hi)hi=p.value; }
+  if(hi===lo) hi=lo+1;
+  const span=hi-lo, pad=span*0.12; lo-=pad; hi+=pad;
+  const X=function(i,n){ return PL+(W-PL-PR)*(n<=1?0:i/(n-1)); };
+  const Y=function(v){ return PT+(H-PT-PB)*(1-(v-lo)/(hi-lo)); };
+  const line=function(series,color){
+    if(series.length<2) return "";
+    let d="";
+    series.forEach(function(p,i){ d+=(i?"L":"M")+X(i,series.length).toFixed(1)+" "+Y(p.value).toFixed(1)+" "; });
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  };
+  const zeroY=Y(0).toFixed(1);
+  return '<div class="rv-chart"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Comparison chart: paper test bets against real 20-cent bets, both starting at zero dollars">'
+    +'<line x1="'+PL+'" y1="'+zeroY+'" x2="'+(W-PR)+'" y2="'+zeroY+'" stroke="rgba(244,240,255,.35)" stroke-width="1" stroke-dasharray="4 3"/>'
+    +'<text x="'+PL+'" y="'+(H-4)+'" fill="rgba(244,240,255,.55)" font-size="8">both lines start at $0 on '+esc(rv.start_date||"")+'</text>'
+    +line(P,"#9D6BFF")+line(R,"#FFC95E")
+    +'</svg><div class="rv-legend"><span class="rv-leg-paper">— Paper — $5 test bets</span><span class="rv-leg-real">— Real money — 20-cent bets</span></div></div>';
+}
+function rvPaneHTML(){
+  const rv=(S&&S.reverse_vanguard)||null;
+  let h='<h2 class="rv-head">💵 Real Money — Following Reverse Vanguard</h2>'
+    +'<p class="rv-note">Real 20-cent bets placed on Bet365, copying every Reverse Vanguard pick before the game. This is real money on its own line — it never mixes with the $5 test bets on the rest of this site.</p>';
+  if(!rv||rv.state==="not_started"){
+    return h+'<div class="rv-empty">No 20-cent bet has been placed yet. The race starts with the first placed bet — until then there is no line to draw and nothing to count.</div>';
+  }
+  if(rv.state==="armed"){
+    return h+'<div class="rv-empty">The Bet365 side is armed and reporting back, but no 20-cent bet has been placed yet. The race starts with the first placed bet — until then there is no line to draw and nothing to count.</div>'
+      +rvBetListHTML(rv);
+  }
+  h+='<p class="rv-note" style="margin-top:8px">Real money started following Reverse Vanguard on <b>'+esc(fmtSlipDate(rv.start_date,true))+'</b>. Both lines below start at $0 that day, so the race is fair to read.</p>';
+  h+=rvChartSVG(rv);
+  const pct=rv.profit_pct;
+  h+='<div class="rv-stats">'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.played)+'</div><div class="s">Games played</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.won)+'</div><div class="s">Games won</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.lost)+'</div><div class="s">Games lost</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.pending)+'</div><div class="s">Placed, waiting for the result</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.missed_not_offered)+'</div><div class="s">Games missed — not on Bet365</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+num(rv.missed_window)+'</div><div class="s">Games missed — missed the window</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+usd(rv.total_staked)+'</div><div class="s">Money in</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+usd(rv.total_returned)+'</div><div class="s">Money back</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+rvMoney(rv.net)+'</div><div class="s">Profit so far</div></div>'
+    +'<div class="rv-stat"><div class="v num">'+(typeof pct==="number"&&isFinite(pct)?((pct>0?"+":"")+pct.toFixed(2)+"%"):"—")+'</div><div class="s">'+(typeof pct==="number"&&isFinite(pct)?esc(roiNote(pct)):"Profit share — no settled bets yet")+'</div></div>'
+    +'</div>';
+  if(rv.pending_staked>0) h+='<p class="rv-note">'+usd(rv.pending_staked)+' is still out on placed bets waiting for their results — the profit above counts settled bets only.</p>';
+  h+=rvBetListHTML(rv);
+  return h;
+}
+function rvBetListHTML(rv){
+  const bets=rv.bets||[];
+  if(!bets.length) return "";
+  let h='<h3 style="color:#FFF;margin:14px 0 2px">Every game on the card</h3><div class="rv-bets">';
+  for(const b of bets){
+    let chip, side="";
+    if(b.status==="PLACED"&&b.hit){
+      if(b.result==="won"){ chip='<span class="rv-chip won">WON</span>'; side=(typeof b.return==="number"?('<span class="sc-money pos num">back '+usd(b.return)+'</span>'):""); }
+      else if(b.result==="lost"){ chip='<span class="rv-chip lost">LOST</span>'; side='<span class="sc-money neg num">-'+usd(b.stake||0)+'</span>'; }
+      else { chip='<span class="rv-chip">PLACED — WAITING</span>'; }
+      if(typeof b.bet365_price==="number") side+='<span class="rv-fix">Bet365 price '+num(b.bet365_price)+'</span>';
+    }else if(b.status==="PLACED"){
+      chip='<span class="rv-chip missed">NOT COUNTED</span>'; side='<span class="rv-fix">No Bet365 receipt on file, so this one does not count as a hit.</span>';
+    }else if(b.status==="NOT_OFFERED"){
+      chip='<span class="rv-chip missed">NOT ON BET365</span>'; side='<span class="rv-fix">Bet365 did not offer this game, so no bet could be placed.</span>';
+    }else if(b.status==="MISSED_WINDOW"){
+      chip='<span class="rv-chip missed">MISSED THE WINDOW</span>'; side='<span class="rv-fix">'+esc(b.reason||"The placing side was busy with its own games when this one came up.")+'</span>';
+    }else{
+      chip='<span class="rv-chip missed">COULD NOT PLACE</span>'; side='<span class="rv-fix">'+esc(b.reason||"The bet could not be placed.")+'</span>';
+    }
+    h+='<div class="rv-bet"><div class="rv-bet-main"><span class="rv-pick">'+esc(b.pick||"")+'</span>'
+      +(b.game?'<span class="rv-fix">'+esc(b.game)+'</span>':"")
+      +(b.date?'<span class="rv-fix">'+esc(fmtSlipDate(b.date,true))+'</span>':"")
+      +'</div>'+chip+'<div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end">'+side+'</div></div>';
+  }
+  return h+'</div>';
 }
 function scorecardHTML(){
   const sc=S.scorecard||null;
@@ -6756,6 +6903,7 @@ const SECTIONS=[
   ["kings","Kings","Our five pickers and their wallets"],
   ["compare","Compare","The five pickers side by side"],
   ["slips","Slips","Every day\u2019s card, past and present"],
+  ["realmoney","Real Money","Real 20-cent bets following Reverse Vanguard"],
   ["bets","Bets","Every pick we called, and how it did"],
   ["sports","Sports","All sports in one system"],
   ["vault","Vault","The sealed test set — games saved for a fair exam"],
@@ -7412,26 +7560,26 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kings2HTML())
       +pane("compare", tabBanner("compare")+compare2HTML())
-      +pane("slips", tabBanner("slips")+scorecardHTML()+slips2HTML())
+      +pane("slips", tabBanner("slips")+scorecardHTML()+slips2HTML())+pane("realmoney", rvPaneHTML())
       +pane("bets", tabBanner("bets")+bets2HTML()+activityHTML())
       +pane("history", tabBanner("history")+historyHTML())
       +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
       +pane("kings", tabBanner("kings")+kingsHTML())
       +pane("compare", tabBanner("compare")+compareHTML())
-      +pane("slips", tabBanner("slips")+scorecardHTML()+slipsHTML())
+      +pane("slips", tabBanner("slips")+scorecardHTML()+slipsHTML())+pane("realmoney", rvPaneHTML())
       +pane("bets", tabBanner("bets")+betsHTML()+activityHTML())
       +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
   }

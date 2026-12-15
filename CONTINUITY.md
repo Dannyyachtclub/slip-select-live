@@ -1,4 +1,64 @@
-Last updated: 2026-12-15 (open-data bench + merge —
+Last updated: 2026-12-15 (site build —
+ITEM 331: LOOK-29 "REAL MONEY —
+FOLLOWING REVERSE VANGUARD" — THE
+SITE'S FIRST REAL-MONEY SURFACE:
+DI QUANTUM CORE SAID YES TO PLACING
+FLAT 20-CENT BET365 BETS COPYING
+EVERY INVERSE-VANGUARD PREGAME PICK
+IN THE GAPS BETWEEN ITS OWN GAMES,
+UNDER THREE GUARDS (ITS OWN
+ACCOUNTING LANE; DI'S CAMPS HOLD
+ABSOLUTE RIGHT OF WAY — A GAME THAT
+TIPS WHILE DI IS BUSY IS REPORTED
+MISSED_WINDOW, NEVER SILENTLY
+DROPPED; THE STREAM HAS ITS OWN
+KILL SWITCH AND PAUSES WHENEVER DI
+PAUSES UNDER THE FIX-FIRST RULE),
+AND THE OWNER RULED THE STREAM MAY
+CHIP AWAY AT THE SHARED BET365
+BANKROLL (RUNG 7 WILL PROBABLY
+NEVER HAPPEN, AND IF IT DOES IT
+MIGHT ONLY BE A FEW BUCKS SHORT).
+THE EXPORTER NOW EMITS A
+reverse_vanguard BLOCK FROM DI'S
+PLACEMENTS FILE (ONE RECORD PER
+CARD GAME; ONLY PLACED WITH A
+BET_REF COUNTS AS A HIT), SETTLED
+CONSERVATIVELY AGAINST OUR GRADED
+RECORD — AN UNMATCHED PLACED BET
+READS PENDING, NEVER A GUESSED
+OUTCOME. THE SITE CARRIES A
+GOLD-EDGED BAR ON HOME AND A TAP-IN
+PANE WITH THE FULL LIST (HITS AND
+MISSES ALIKE), A STATS ROW (PLAYED /
+WON / LOST / MISSED BOTH WAYS /
+PENDING, MONEY IN, MONEY BACK,
+PROFIT IN DOLLARS AND AS THE
+FOR-EVERY-$100-BET SHARE) AND A
+COMPARISON CHART: THE PAPER LINE
+AND THE REAL LINE BOTH START AT $0
+ON THE STREAM'S START DATE — THE
+ALIGNMENT THE OWNER CHOSE, SO THE
+RACE IS FAIR TO READ. THE LEADER'S
+OWN PAPER GRAPH ON ITS STRATEGY
+PAGE IS UNTOUCHED. THE PLACEMENTS
+FILE DOES NOT EXIST YET, SO THE
+SITE HONESTLY SHOWS THE PRE-START
+STATE; THE START DATE WILL BE READ
+FROM THE FIRST PLACED RECORD
+ITSELF. BENCH ALL PASS (33 CHECKS);
+RENDER PROBE ALL PASS IN ALL THREE
+STATES AT 360PX AND 390PX;
+HARNESSES AT BASELINE):
+plain summary: real money now has
+its own bar on the site — gold-edged,
+kept apart from the $5 test bets —
+waiting for the first 20-cent bet to
+start the race against the paper
+line. Full record: section 8
+item 331.
+
+Prior stamp: 2026-12-15 (open-data bench + merge —
 ITEM 330: TWO FREE HISTORICAL-ODDS
 DATASETS FETCHED, BENCHED AND —
 UNDER THE OWNER'S SECOND FULL SEND —
@@ -33030,3 +33090,127 @@ study-only candidates against the two-part tape as
 churn acts; any rehearsal verdict now shows how
 much of a candidate's record rests on our own games
 vs the library.
+
+ITEM 331 (2026-12-15, site build — LOOK-29 "REAL MONEY —
+FOLLOWING REVERSE VANGUARD"; owner order 2026-12-15 in the
+Obsidian Sports chat, with his follow-up addition the same
+night: "I still wanna see reverse vanguard graph like it is
+but also add our starting line or own graph to compare the
+growths and games missed, games played, games lost, games
+won, roi etc."):
+THE ASK AND THE YES. The owner asked DI Quantum Core (the
+Imran bets side, main chat) to facilitate copying ALL of
+INVERSE-VANGUARD's pregame picks as flat 20-cent real-money
+bets on Bet365, in between DI's own games — the picks are
+chosen at the night-before lock, so the day's bets can be
+laid down as soon as the picks are chosen. DI ANSWERED YES
+(owner confirmed in the main chat) with THREE GUARDS, which
+the owner accepted: (1) the stream keeps its own accounting
+lane, so every 20-cent balance movement is named and DI's
+books keep agreeing to the cent; (2) DI's camps have
+absolute right of way on the phone — the stream runs only
+in gaps, and a game that tips while DI is busy is reported
+MISSED_WINDOW, never silently dropped; (3) the stream has
+its own kill switch and pauses whenever DI is paused under
+the fix-first rule. THE BANKROLL RULING (owner, relayed the
+same night): the stream MAY chip away at the shared Bet365
+bankroll the DI ladder draws on — his reasoning: rung 7
+probably will never happen, and if it does it might only be
+a few bucks short, which he accepts; no separate pot or
+protected top-rung reserve is needed.
+THE FEED CONTRACT (committed by DI): one JSON record per
+card game in /root/betbot/reverse_vanguard_placements.jsonl
+on DI's side, mirrored for our exporter at
+backtest/data_core/reverse_vanguard_placements.jsonl:
+{date, game, pick, recorded_price, status, bet365_price,
+bet_ref, stake, placed_at_utc}, status one of PLACED /
+NOT_OFFERED / MISSED_WINDOW / FAILED, with a reason on
+FAILED (and where given, on MISSED_WINDOW). Only PLACED
+with a bet_ref counts as a hit.
+THE EXPORTER (additive only — export_status.py): reads the
+placements file when present and emits a reverse_vanguard
+block in status.json: stream state (not_started / armed /
+live), start_date (the date of the FIRST PLACED record,
+else null — the stream's start date is read from the
+placements file itself), counts by status (plus
+placed_no_ref for PLACED records carrying no bet_ref —
+reported, never counted as hits), money in / money back /
+net over settled placed bets with unsettled stakes carried
+separately, the per-bet list, the stats fields (played,
+won, lost, pending, missed split into not-on-Bet365 and
+missed-the-window), and the two comparison series.
+MATCHING RULE (conservative): a PLACED bet settles only
+when its date equals the slip's date AND its two normalised
+team names equal the graded ledger row's two teams; the
+pick must be one of those teams (or the draw). Anything
+else — unknown game, ambiguous pairing, a winning bet whose
+Bet365 price is missing — stays "pending". An outcome is
+never guessed. Return on a win = stake x bet365_price; on
+a loss = 0.
+THE COMPARISON CHART AND THE ALIGNMENT CHOICE (owner
+addition): the tap-in pane draws two lines — the paper line
+(INVERSE-VANGUARD's graded paper profit from the stream's
+start date onward, flat $5 basis: receipt pnl_m x 0.20) and
+the real line (the 20-cent stream's settled profit at
+Bet365 prices). BOTH LINES START AT $0 ON THE STREAM'S
+START DATE — that is the alignment choice, made so the two
+growths race fairly from one line; the paper line is
+rebased, not the strategy's whole-history curve. The
+leader's existing paper graph on its strategy page is NOT
+altered in any way. Before the first placement the chart
+area renders the honest empty state — no fake line, a plain
+note that the race starts with the first placed bet.
+THE SITE (index.html): a gold-edged bar on Home, visually
+and textually separate from the $5 paper scoreboard (real
+dollars end to end; nothing blends into paper totals).
+Before the start it reads as waiting/armed with a one-line
+plain explanation; once live it carries the start date
+("Real money started following Reverse Vanguard on
+<date>"), bets hit, money in, money back and the running
+profit or loss. Tapping it opens the Real Money pane (also
+listed in the More index): the explanation, the chart, the
+stats row in plain English (Games played — placed bets
+settled; Games won; Games lost; Placed, waiting for the
+result — pending is its own count, never folded into
+played; Games missed — not on Bet365; Games missed —
+missed the window; Money in; Money back; Profit so far;
+and the profit share with the site's "made/lost $X for
+every $100 bet" wording), and the full per-game list —
+placed bets show the Bet365 price taken, the result and
+the money back once graded; NOT_OFFERED and MISSED_WINDOW
+rows say plainly why no bet happened. Plain-English rule
+held throughout: "20-cent bets", "money in", "money back".
+VERIFICATION: exporter bench (hidden_files/look29_bench.py)
+ALL PASS — 33 checks over synthetic fixtures covering all
+four statuses, a matched win (return = stake x Bet365
+price), a matched loss, an unmatched PLACED held at
+pending, a PLACED with no bet_ref excluded from hits, the
+armed and no-file states, both series hand-computed, and
+the parse path re-run against the real graded ledger. The
+real export leaves every bridge-gate expectation
+untouched (hero slip 62, kings 392-216 / 399-209 /
+400-208 / 411-197 / 191-48, settled -243.53, vault 461,
+self-check ok) and emits the block in the not_started
+state, because the placements file does not exist yet.
+Render probe (hidden_files/look29_probe.js) ALL PASS in
+headless Chrome at 360px and 390px across all three
+states (not_started from the real feed; armed and live
+driven by the bench fixtures through a test export): bar
+readable and fitting, chart drawing exactly two lines in
+the live state and none before it, stats row matching the
+hand-computed figures, six bet rows in the live list, no
+sideways page scroll anywhere. Harnesses at baseline:
+LOOK-14 24 pass / 2 pre-existing fails (B6, B12), parlay
+18/18, follow-list 29/29, LOOK-20 render check ALL PASS.
+Tap audit: 2,255 elements, 191 alive / 7 flagged — all
+seven in the proven false-alarm families (ticker pause
+tap x2, already-selected Overall chip, already-selected
+All filter chip, nav/section buttons for the pane already
+on screen x3); the new bar and pane are alive, no new dead
+elements.
+NEXT: DI builds its side (accounting lane first, then the
+pregame camp, dry-rehearsed before any real 20 cents
+moves); the first PLACED record flips this surface from
+waiting to live on the next bridge publish, with the start
+date read from that record. The build closes on the
+owner's phone confirmation, as site builds do.

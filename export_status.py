@@ -5287,6 +5287,238 @@ def build_events(activity, clv_by_game, slips_by_number):
 
 
 # --------------------------------------------------------------------------
+# LOOK-29 (2026-12-15): the REAL-MONEY reverse-Vanguard stream. DI
+# Quantum Core's Bet365 process places flat 20-cent bets copying every
+# INVERSE-VANGUARD pregame pick, in the gaps between DI's own games,
+# and reports back one JSON record per card game in
+# data_core/reverse_vanguard_placements.jsonl. Only a record with
+# status PLACED and a non-empty bet_ref counts as a hit. Results are
+# settled HERE, conservatively, against the graded ledger: a placed
+# bet matches a graded game only when its date equals the slip's date
+# AND its two normalised team names equal the ledger row's two teams;
+# anything else stays "pending" — an outcome is never guessed. Money
+# is real dollars end to end (never the paper scoreboard's units) and
+# is never blended into any paper total. The comparison series share
+# one start line: both lines begin at $0 on the stream's start date
+# (the date of the first PLACED record) — the paper line is
+# INVERSE-VANGUARD's graded paper profit from that date onward on the
+# flat $5 basis (receipt pnl_m x 0.20), rebased to $0; the real line
+# is the 20-cent stream's own settled profit at Bet365 prices.
+# --------------------------------------------------------------------------
+
+RV_PLACEMENTS = os.path.join(
+    BACKTEST, "data_core", "reverse_vanguard_placements.jsonl")
+RV_STATUSES = ("PLACED", "NOT_OFFERED", "MISSED_WINDOW", "FAILED")
+
+
+def _rv_teams(game_label):
+    """The two normalised team names of a fixture label ('A v B',
+    'A vs B', 'A at B', 'A @ B'), or None when the label does not
+    split into exactly two sides — an unsplittable label never
+    matches, so its bet stays pending."""
+    if not game_label:
+        return None
+    label = f" {game_label} "
+    for sep in (" v ", " vs ", " at ", " @ "):
+        if sep in label:
+            parts = label.split(sep)
+            if len(parts) != 2:
+                return None
+            a, b = _norm_team(parts[0]), _norm_team(parts[1])
+            return (a, b) if a and b else None
+    return None
+
+
+def _rv_graded_index(slip_dates):
+    """(date, frozenset(teams)) -> normalised winning team name (or
+    'draw'), from the graded ledger. The ledger carries no date, so
+    the date is the slip's own date, read off the slip list. A key
+    claimed by two different winners is marked 'AMBIG' and settles
+    nothing."""
+    out = {}
+    for gid, (code, fav, dog) in _ledger_winners().items():
+        m = re.match(r"S(\d+)-", gid or "")
+        if not m:
+            continue
+        date = slip_dates.get(int(m.group(1)))
+        fav_n, dog_n = _norm_team(fav), _norm_team(dog)
+        if not date or not fav_n or not dog_n or fav_n == dog_n:
+            continue
+        winner = {"fav": fav_n, "dog": dog_n}.get(code, "draw")
+        key = (date, frozenset((fav_n, dog_n)))
+        out[key] = winner if key not in out else (
+            out[key] if out[key] == winner else "AMBIG")
+    return out
+
+
+def build_reverse_vanguard_block(records, graded_index, paper_by_date):
+    """The reverse_vanguard feed block. records is None when the
+    placements file does not exist (stream not started), else the
+    parsed JSONL rows in file order. graded_index is
+    _rv_graded_index's map. paper_by_date is a list of
+    (date, pnl_usd) for the leader's graded paper receipts."""
+    counts = {s.lower(): 0 for s in RV_STATUSES}
+    counts["placed_no_ref"] = 0
+    bets, hits = [], []
+    for rec in records or []:
+        if not isinstance(rec, dict):
+            continue
+        status = str(rec.get("status") or "").strip().upper()
+        if status not in RV_STATUSES:
+            continue
+        bet = {
+            "date": rec.get("date"),
+            "game": rec.get("game"),
+            "pick": rec.get("pick"),
+            "recorded_price": rec.get("recorded_price"),
+            "bet365_price": rec.get("bet365_price"),
+            "bet_ref": rec.get("bet_ref"),
+            "stake": rec.get("stake"),
+            "status": status,
+            "reason": rec.get("reason"),
+            "placed_at_utc": rec.get("placed_at_utc"),
+            "hit": False,
+            "result": None,
+            "return": None,
+        }
+        if status == "PLACED" and str(rec.get("bet_ref") or "").strip():
+            bet["hit"] = True
+            hits.append(bet)
+            counts["placed"] += 1
+        elif status == "PLACED":
+            counts["placed_no_ref"] += 1
+        else:
+            counts[status.lower()] += 1
+        bets.append(bet)
+    # settle the hits against the graded record — conservatively
+    settled_staked = settled_returned = pending_staked = 0.0
+    won = lost = pending = 0
+    for bet in hits:
+        result = None
+        teams = _rv_teams(bet.get("game"))
+        if teams and bet.get("date"):
+            winner = graded_index.get(
+                (bet["date"], frozenset(teams)))
+            pick_n = _norm_team(bet.get("pick"))
+            if winner and winner != "AMBIG" and pick_n:
+                if pick_n == "draw":
+                    result = "won" if winner == "draw" else "lost"
+                elif pick_n in teams:
+                    result = "won" if pick_n == winner else "lost"
+        stake = bet.get("stake")
+        stake = float(stake) if isinstance(stake, (int, float)) else 0.0
+        if result == "won":
+            price = bet.get("bet365_price")
+            bet["return"] = round(
+                stake * float(price), 2) if isinstance(
+                price, (int, float)) else None
+            if bet["return"] is None:
+                result = None
+            else:
+                bet["result"] = "won"
+                won += 1
+                settled_staked += stake
+                settled_returned += bet["return"]
+        elif result == "lost":
+            bet["result"] = "lost"
+            bet["return"] = 0.0
+            lost += 1
+            settled_staked += stake
+        if bet["result"] is None:
+            bet["result"] = "pending"
+            pending += 1
+            pending_staked += stake
+    start_date = None
+    for bet in hits:
+        d = bet.get("date") or str(bet.get("placed_at_utc") or "")[:10]
+        if d and (start_date is None or d < start_date):
+            start_date = d
+    if records is None:
+        state = "not_started"
+    elif hits:
+        state = "live"
+    else:
+        state = "armed"
+    # the two race lines, both from $0 on the start date
+    real_series, paper_series = [], []
+    if start_date:
+        real_series = [{"date": start_date, "value": 0.0}]
+        cum = 0.0
+        settled = sorted(
+            (b for b in hits if b["result"] in ("won", "lost")),
+            key=lambda b: (b.get("date") or "",
+                           b.get("placed_at_utc") or ""))
+        for bet in settled:
+            cum = round(cum + (bet["return"] or 0.0)
+                        - float(bet.get("stake") or 0.0), 2)
+            real_series.append({"date": bet.get("date"), "value": cum})
+        paper_series = [{"date": start_date, "value": 0.0}]
+        cum = 0.0
+        for date, pnl in sorted(paper_by_date or []):
+            if date and date >= start_date:
+                cum = round(cum + pnl, 2)
+                paper_series.append({"date": date, "value": cum})
+    net = round(settled_returned - settled_staked, 2)
+    return {
+        "state": state,
+        "start_date": start_date,
+        "counts": counts,
+        "bets": bets,
+        "bets_hit": len(hits),
+        "played": won + lost,
+        "won": won,
+        "lost": lost,
+        "pending": pending,
+        "missed_not_offered": counts["not_offered"],
+        "missed_window": counts["missed_window"],
+        "total_staked": round(settled_staked + pending_staked, 2),
+        "settled_staked": round(settled_staked, 2),
+        "pending_staked": round(pending_staked, 2),
+        "total_returned": round(settled_returned, 2),
+        "net": net,
+        "profit_pct": round(net / settled_staked * 100, 2)
+        if settled_staked > 0 else None,
+        "real_series": real_series,
+        "paper_series": paper_series,
+    }
+
+
+def parse_reverse_vanguard(slips, proving):
+    """Read DI's placements file (absent = the stream has not
+    started) and build the block, with the graded index and the
+    leader's paper receipts dated by their slips."""
+    slip_dates = {s["number"]: s.get("date") for s in slips}
+    records = None
+    if os.path.exists(RV_PLACEMENTS):
+        records = []
+        try:
+            with open(RV_PLACEMENTS, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        records.append(json.loads(line))
+                    except ValueError:
+                        continue
+        except OSError:
+            records = None
+    paper_by_date = []
+    for cand in (proving or {}).get("candidates") or []:
+        if cand.get("id") != "inverse-vanguard":
+            continue
+        for r in cand.get("receipts") or []:
+            m = re.match(r"S(\d+)-", str(r.get("game_id") or ""))
+            if not m or r.get("pnl_m") is None:
+                continue
+            date = slip_dates.get(int(m.group(1)))
+            if date:
+                paper_by_date.append((date, round(r["pnl_m"] * 0.2, 2)))
+    return build_reverse_vanguard_block(
+        records, _rv_graded_index(slip_dates), paper_by_date)
+
+
+# --------------------------------------------------------------------------
 
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT_DEFAULT
@@ -5592,6 +5824,10 @@ def main():
                                 status["bankroll"])
     if scorecard is not None:
         status["scorecard"] = scorecard
+    # LOOK-29: the real-money reverse-Vanguard stream — additive
+    # only; always emitted (its state field carries not_started /
+    # armed / live), and no other block reads it.
+    status["reverse_vanguard"] = parse_reverse_vanguard(slips, proving)
     status["feed_health"] = parse_feed_health()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
