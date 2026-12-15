@@ -1,4 +1,43 @@
-Last updated: 2026-12-15 (daily overseer —
+Last updated: 2026-12-15 (daily intake —
+ITEM 335: SLIP 63 LOCKED THE EVENING
+BEFORE ITS SLATE ON THE EARLY-LOCK
+LANE — 17 GAMES FOR WED DEC 16,
+LOCKED 2026-12-15T23:29:56Z (FIRST TIP
+2026-12-16T18:00Z, 12:00 PM CALGARY,
+~18.5H OF LEAD); FREEZE PASS (TOTALS
+9/9 COMPLETE), LOCK GATE PASS ON ALL
+THREE PARTITIONS, INTAKE VALIDATION
+PASS (17 ROWS, BLANK MODE); GRAND
+PICK MEMPHIS GRIZZLIES @ 2.08 (MIAMI
+HEAT AT MEMPHIS GRIZZLIES); CHOSEN
+THREE SET GRADUATES-FIRST — ALBACETE
+@ 5.5 AND GIRONA @ 2.8 (BOTH
+INVERSE-VANGUARD FIRES), MEMPHIS
+@ 2.08 (THE GRAND PICK FILLING THE
+LAST SLOT) — SHARP-FADE-3 FIRED NO
+PICKS ON THIS SLATE; ALL CHOSEN
+ABOVE THE 1.20 FLOOR, FLOOR GUARD 0
+DROPS; ARMS LIVE, ARM BENCH 22/22,
+BACKSTOP FIRST CYCLE 23:33:12Z ALL
+ARMS OK WITH 0 RESTARTS, GHOST OK;
+TODAY'S SLIP 62 WAS ALREADY LOCKED
+AND IN PLAY — NO TODAY GAP; NAMED
+ON THE RECORD: 62 FIXTURES DROPPED
+BY NAME FOR INCOMPLETE DRAFTKINGS
+SETS AT CAPTURE (9 NBA + 53 NCAAM),
+NBA NEWS CAPTURED (34 EVENTS OVER
+THE 4 NBA GAMES), THE PROGRAMME-3
+TWO-SLATE SPLIT NOT APPLIED TO THIS
+17-GAME SLATE (THE INTAKE BODY'S
+60-GAME VOLUME RULE DID NOT TRIGGER)):
+plain summary: tomorrow's slip
+exists, is locked and is being
+captured a full evening early —
+the owner places Albacete, Girona
+and Memphis by hand. Full record:
+section 8 item 335.
+
+Prior stamp: 2026-12-15 (daily overseer —
 ITEM 333: GATES RE-AUDITED LIVE ON
 SLIP 62, ALL THREE PASS CLEAN — LOCK
 PASS ON ALL THREE PARTITIONS (BASKETBALL
@@ -33461,3 +33500,96 @@ rule-27 counting judged at that grading; payer sprint
 #3 = LIVE-LAG; slip 63 intake on the early-lock lane
 this evening; supervisor proxy-env durable cure
 (item 308) still owed server-side via the main chat.
+
+ITEM 335 (2026-12-15, daily intake — SLIP 63 LOCKED THE
+EVENING BEFORE ITS SLATE ON THE EARLY-LOCK LANE
+(ITEM 267); TODAY CHECK CLEAN — SLIP 62 ALREADY
+LOCKED AND IN PLAY):
+STATE READ: CONTINUITY through item 334, GOAL.md,
+overseer log through item 334. TODAY CHECK (the
+intake body's step 1): today's Calgary slate
+(Tue Dec 15) HAS a locked slip — slip 62, locked
+2026-12-14T23:29:20Z (item 325), 24 games, first
+tip 18:00Z today, in capture at this run (backstop
+slip-62 status 23:23:47Z all three arms ok, 0
+restarts, ghost ok) — NO TODAY GAP, nothing to
+re-lock. TOMORROW BUILD (step 2): auto_slip draft
+for Wed Dec 16 built 2026-12-15T23:25:43Z — pools
+NBA 4 / NHL 4 / NCAAM 0 / soccer 9; 17 games
+carried, 62 dropped BY NAME in
+research_slip63_draft, every drop an incomplete
+DraftKings moneyline set on the ESPN feed at
+capture (9 NBA + 53 NCAAM), never priced by hand.
+LOCK: lock_slip63.py through the item-168 template
+— LOCKED 2026-12-15T23:29:56Z (slip63_LOCKED.json
+stamp 23:30:56Z), first tip 2026-12-16T18:00Z
+(12:00 PM Calgary), last tip 2026-12-17T03:00Z,
+~18.5 hours of lead. Partitions: basketball 4
+(NBA 4), soccer 9 (Copa del Rey 7, Coppa Italia 1,
+Liga BetPlay 1), hockey 4 (NHL 4).
+GATES AT LOCK: totals freeze PASS (wrapper exit 0,
+9 soccer games, counts COMPLETE 9/9); lock gate
+PASS on all three partitions re-run live after the
+lock (each pass=true, hard_failures=[]); intake
+validation PASS via new intake_slip63.py (17 rows,
+blank model_p mode, picks reproduce); chosen-bets
+floor guard 0 drops at construction and at the
+lock guard.
+BET LAYER: GRAND PICK MEMPHIS GRIZZLIES @ 2.08
+(S63-14, Miami Heat at Memphis Grizzlies — named
+gap, Kim Rule). CHOSEN THREE SET GRADUATES-FIRST
+(rule 16) on the board generated
+2026-12-15T00:36:28-06:00 after slip-61 grading
+(311 fresh; graduates sharp-fade-3 +22.82% on 113,
+inverse-vanguard +17.18% on 311, worst-king-fade
++15.09% on 311): ALBACETE @ 5.5 (S63-01,
+INVERSE-VANGUARD's strongest fire), GIRONA @ 2.8
+(S63-02, its next distinct-game fire), MEMPHIS
+GRIZZLIES @ 2.08 (S63-14, the Grand Pick filling
+the last slot). SHARP-FADE-3 fired NO picks on
+this slate (the lock-time picks pass names it
+proven leader with 0 picks on slip 63); its
+rule-27 payer stands named (item 332), counting
+unblocked. The desk's own pre-graduates list —
+Memphis @ 2.08, LA Clippers @ 2.19, Independiente
+Santa Fe @ 3.65 — is preserved verbatim in
+bet_layer.graduates_first. All chosen above the
+1.20 floor. No shortfall.
+CAPTURE ARMS: pre-lock arm bench 22/22 PASS
+(slip63_arm_bench_2026-12-15.py, against the
+slip-56 template shape); CLV + in-window + live
+trail started at lock; per-slip backstop loop
+(arm_backstop_slip63.py, ~5-min cycles) plus the
+supervisor; first full cycle 23:33:12Z — all
+three arms ok, 0 restarts; ghost ok at 23:34:19Z
+(board 79 fixtures, no pass due pre-tip).
+Trail universe 17 eligible, S63-13 (Liga BetPlay)
+named not-trackable in the done sidecar and
+accounted. ONE ARMING DEFECT, NAMED AND FIXED IN
+THE SAME ACT: the first launch's in-window arm
+and backstop loop started in the wrong working
+directory (a shell precedence slip in the launch
+command) and never ran; both were relaunched by
+absolute path within two minutes, and a duplicate
+trail writer from the relaunch was killed —
+exactly one of each arm runs. No capture window
+was lost (first tip is tomorrow 18:00Z).
+NAMED ON THE RECORD: NBA news CAPTURED at draft
+(34 events over the slate's 4 NBA games, official
+route); soccer standings-at-lock NOT_CAPTURED for
+all 9 soccer games (named per game); props
+capture returned no rows (the 4 NBA games had no
+Pinnacle matchup); concentration count named in
+the lock file (draw family 9 of 17, 52.9%);
+pre-mortem numbers at flat $5: worst -85.00,
+likely -3.92, best +196.53; Elo legs 12 walked /
+5 fallback. VOLUME: 17 priceable games is under
+the item-237 60-game second-slip floor — no
+second slip; the Programme-3 two-slate split is
+named as not applied to this sub-scale slate (no
+split-lock template has landed), as on slips
+61-62. Slip 63's grading takes fresh 335 -> 352
+(slip 62 grades first tonight, 311 -> 335).
+NEXT: slip 62 grading tonight; slip 63 capture
+through tomorrow's slate; slip 64 intake on the
+early-lock lane tomorrow evening.
