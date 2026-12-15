@@ -33359,3 +33359,105 @@ PORTFOLIO-TOP3 (item 332); slip 63 intake on the
 early-lock lane this evening; supervisor
 proxy-env durable cure (item 308) still owed
 server-side via the main chat.
+
+ITEM 334 (2026-12-15, improvement loop — PAYER SPRINT #2:
+PORTFOLIO-TOP3 — NO PAYER CAN BE NAMED, ITS GRADUATION
+COUNTING STAYS BLOCKED; CHURN ACT: SHARP-FADE-4
+REGISTERED STUDY-ONLY; TOTALS-UNDER-SHADE-7 ATTEMPT
+AGAIN NOT REGISTERED, 0 REHEARSAL FIRES):
+STATE READ: CONTINUITY through item 333, overseer log
+through item 333, GOAL.md. PROVING BOARD FIRST (SS1b):
+ledger 919 rows, fresh vs the 2026-12-01 baseline = 311
+exactly, board generated 2026-12-15T00:36 Calgary at
+fresh 311 — NO graded games beyond the board, harness
+NOT re-run, none due. Slip 62 is LOCKED and in capture
+(bridge live-refresh commits today carry its CLV
+captures, 34 on file at the last refresh read); first
+tip 18:00Z today; its grading tonight takes fresh
+311 -> 335. Site status 2026-12-15T11:57 Calgary ships
+self_check ok TRUE, all six items. Rolling-double: no
+new baseline; the leader INVERSE-VANGUARD stands
++17.18% pooled on 311 fresh.
+PAYER SPRINT #2 (rule 27, item 327; inherited from item
+332 as the sprint's second name): PORTFOLIO-TOP3's
+filing was read whole — its frozen mechanism statement
+(candidates.json, registered 2026-12-02) and its frozen
+spec (kind portfolio_top3). HONEST VERDICT: NO PAYER
+CAN BE NAMED FOR THIS CANDIDATE, and none is invented.
+Its mechanism is a selection rule, not a bet against a
+counterparty: each slip it ranks every tester by
+careful score over earlier slips and holds the top
+three members' fires, collapsing duplicates and
+cancelling opposite sides. Who pays any single held
+fire is whoever pays THAT member on THAT game — a
+different counterparty fire by fire, named (or not) in
+the member's own filing, never in this candidate's.
+Its spec names no faded king, no book and no crowd;
+its statement names no other side at all. Naming one
+payer for the portfolio would be inventing paperwork
+it does not carry — exactly what rule 27 and the
+who-pays ledger's conservative derivation forbid (the
+ledger's mechanical read agrees: payer null, source
+none). CONSEQUENCE UNDER RULE 27: PORTFOLIO-TOP3's
+graduation counting STAYS BLOCKED from this filing
+until a payer can be named from its own paperwork;
+its record stands untouched (156 priced, 72-84,
++765.86m, +19.64% — the second-highest ROI at 100+
+priced) and it may NOT feed a chosen-bet slot. This is
+the sprint's honest 'no payer can be named' record,
+filed deliberately for the candidate nearest
+graduation after SHARP-FADE-3, rather than skipping
+past it to an easier name. The sprint's next name is
+LIVE-LAG (83 priced, +60.98%, payer unnamed; below the
+100-priced challenger line, so PORTFOLIO-TOP3 was
+correctly first).
+CHURN ACT (rule 28, one act, logged by name): a
+non-moneyline attempt ran first — TOTALS-UNDER-SHADE-7
+(under-only totals_gap mutation at -7, payer named in
+its statement, spec kept in the goal's hidden_files)
+was re-checked with register_candidate.py
+--checklist-only: shape, mechanism, graveyard,
+duplicate and scorer coverage all PASS, but the
+rehearsal read 0 priced fires on the whole tape (the
+rehearsal tape carries no totals prices/actuals the
+totals_gap scorer can price, the same root as item
+332's two attempts) — NOT registered, for the same
+reason item 332 recorded: a 0-fire study judges
+nothing. The act that landed: SHARP-FADE-4, the
+middle-rung mutation of the living sharp-line-move-
+fade family (threshold 4.0pp, between the 3.0 and 5.0
+rungs, frozen before any test of this candidate;
+mechanism-first statement naming its payer — "the
+late money that drove the move" — which the who-pays
+ledger now extracts on its own: named 18 -> 19,
+unnamed 95 of 114). Registration: append-only,
+registry 113 -> 114, every pre-existing candidate
+asserted byte-identical, seals verify for all 114.
+REHEARSAL (rule 26) VERDICT: 120 priced fires, all on
+the programme's own record (0 external-library),
+43W-77L, +658.34m, +21.94% ROI — coin-flip control leg
+PASS (control median -5.35%), floor leg PASS (+1.00%),
+shuffle leg FAIL (observed total at the 78.8th
+percentile of 2,000 block shuffles, bar is the 95th)
+— born STUDY-ONLY: it scores no fresh games, holds no
+seat, and may re-rehearse when the tape has grown by
+100 games. The +21.94% rehearsal figure is fitted-tape
+context and counts nowhere toward the rolling-double.
+RULE 27 STATEMENT FOR THIS RUN: no grading was filed
+this run, so no counting was judged; the blocked
+candidate nearest graduation (PORTFOLIO-TOP3) was
+filed above and stays blocked, honestly; SHARP-FADE-3
+(item 332) remains the only candidate unblocked by
+the sprint so far.
+MEASURED RESULT: before — portfolio-top3's payer
+question open, registry 113, who-pays 18 named; after
+— its no-payer verdict filed with counting blocked,
+registry 114 with one new judged mutation on the
+books, who-pays 19 named / 95 unnamed. No ledger,
+board, record or settled figure moved; nothing
+published by this run.
+NEXT: slip 62 grading tonight (fresh 311 -> 335) with
+rule-27 counting judged at that grading; payer sprint
+#3 = LIVE-LAG; slip 63 intake on the early-lock lane
+this evening; supervisor proxy-env durable cure
+(item 308) still owed server-side via the main chat.
