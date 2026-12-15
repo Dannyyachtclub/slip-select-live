@@ -1,4 +1,52 @@
-Last updated: 2026-12-15 (improvement loop —
+Last updated: 2026-12-15 (site build —
+ITEM 329: LOOK-28 "SLIP BY SLIP,
+READABLE" — THE OWNER'S PHONE
+SCREENSHOT SHOWED THE STRATEGY
+PAGE'S PER-SLIP DOLLAR FIGURES
+MASHED INTO ONE UNREADABLE STRING
+("+$16.86$81.26$19.28...") AT PHONE
+WIDTH: THE STRIP'S FLEX COLUMNS
+(min-width:0) SQUEEZED 12-13 SLIPS
+INTO THE CARD, EACH LABEL 36-41PX
+OF TEXT IN A 21-23PX COLUMN. FIX
+(PRESENTATION ONLY, TWO CSS LINES
+IN index.html): EACH SLIP COLUMN
+NOW HAS A 52PX FLOOR IT CANNOT
+SHRINK BELOW — A WIDER FIGURE
+WIDENS ITS OWN COLUMN INSTEAD OF
+SPILLING — AND THE STRIP SCROLLS
+SIDEWAYS INSIDE ITS OWN CARD WHEN
+THE SLIPS DO NOT FIT; FEW-SLIP
+STRATEGIES STILL STRETCH TO FILL
+THE CARD AS BEFORE. NO NUMBER,
+RECORD OR FEED FIELD CHANGED.
+VERIFIED BY MEASUREMENT, NOT EYE:
+NEW PROBE look28_slip_strip_probe.js
+MEASURES THE REAL GLYPH BOXES IN
+HEADLESS CHROME — BEFORE THE FIX,
+ADJACENT LABELS OVERLAPPED AND
+EVERY FIGURE WAS CLIPPED AT BOTH
+360PX AND 390PX; AFTER, ZERO
+OVERLAPS AND ZERO CLIPPED AT BOTH
+WIDTHS AND THE PAGE NEVER SCROLLS
+SIDEWAYS. LOOK-20 RENDER CHECK ALL
+PASS; HARNESSES AT BASELINE
+(LOOK-14 24/2, PARLAY 18/18,
+FOLLOW-LIST 29/29); TAP AUDIT 189
+ALIVE / 7 FLAGGED, ALL SEVEN IN
+THE PROVEN FALSE-ALARM FAMILIES —
+NO NEW DEAD ELEMENTS):
+plain summary: the slip-by-slip
+figures on every strategy page are
+readable on the phone again — each
+slip keeps a column wide enough for
+its own figure, and the strip
+slides sideways inside its card
+when there are too many slips to
+fit. Full record: section 8
+item 329.
+
+Prior stamp: 2026-12-15 (improvement loop —
 ITEM 328: SLIP 61 GRADED, FRESH 293 -> 311
 PAST THE 300-GAME PARK LINE (HOUSEKEEPING
 ONLY, ITEM 244; BINDING VERDICT AT 1,000) —
@@ -32774,3 +32822,77 @@ takes fresh 311 -> 335. The payer-naming sprint opens with
 sharp-fade-3 (item 327 / rule 28 generation duty rides the
 same queue). Supervisor proxy-env durable cure (item 308)
 still owed server-side via the main chat.
+
+ITEM 329 (2026-12-15, site build — LOOK-28 "SLIP BY
+SLIP, READABLE"): THE STRATEGY PAGE'S SLIP-BY-SLIP
+STRIP IS READABLE AT PHONE WIDTH AGAIN.
+DEFECT (owner report with phone screenshot,
+2026-12-15): on INVERSE-VANGUARD's strategy page
+the "Slip by slip" mini bar chart's per-slip dollar
+labels ran together into one mashed string
+("+$16.86$81.26$19.28$45.64$116.0...") under the
+Slip 49..Slip 61 labels. Root cause, measured: the
+strip's columns were flex:1 1 0 with min-width:0,
+so 12-13 slips squeezed into the card's ~306px —
+each column 21-23px wide while its nowrap label
+text measured 36-41px; the centred text spilled
+equally into both neighbours and the glyphs
+collided. The equity line above the strip was
+never affected.
+FIX (index.html, presentation only — the two base
+.s17 rules): .s17-slip is now flex:1 0 auto with a
+52px width (the min-width:0 that allowed the
+squeeze is gone, so a column's automatic minimum
+is its own text — a wider figure widens its own
+column instead of spilling into its neighbours),
+and .s17-bars carries overflow-x:auto so the
+strip scrolls sideways inside its own card when
+the slips do not fit. Strategies with few slips
+still stretch to fill the card exactly as before.
+Green/red meaning, the caption, every number,
+every record and every feed field untouched — the
+fix lives in the stylesheet of the shared
+s17BarsHTML renderer, so every strategy page is
+fixed, not just the leader's.
+VERIFICATION (measured, not eyeballed): new probe
+hidden_files/look28_slip_strip_probe.js serves the
+repo and drives headless Chrome at 360px and
+390px, opens the leader's strategy page (12 slips
+on the current feed) and measures the real glyph
+boxes of every "Slip NN" label and dollar figure
+via Range rects in strip content coordinates.
+BEFORE the fix: adjacent label and value glyphs
+overlapped at both widths and every label was
+clipped (text 36-41px in 21-23px columns) — 4
+FAILURES, reproducing the owner's screenshot.
+AFTER: zero overlaps and zero clipped at both
+widths; the strip's content measures 679px inside
+its 306px (360px phone) / 328px (390px phone)
+window — it scrolls internally — and the page
+itself never scrolls sideways (document
+scrollWidth equals the viewport at both widths).
+Screenshot read-back confirms Slip 49 +$16.85 /
+Slip 50 +$81.20 / Slip 51 +$19.28 / Slip 52 -$45.66
+/ Slip 53 +$116.06 / Slip 54 -$11.45 each standing
+clear in its own column, green and red as before.
+LOOK-20 render check ALL PASS. Harnesses at
+baseline: LOOK-14 24 pass / 2 pre-existing fails
+(B6 no proven leader in feed, B12 'devig'); parlay
+18/18 (run against the live feed); follow-list
+29/29 — its fixtures rebuilt faithfully (the
+slip-58-era export from git history, commit
+0cc2d57, staged as fixture C and as the item-261
+bench's base; the bench itself ALL PASS). Tap
+audit: 2,251 elements counted, 196 patterns
+click-tested, 189 alive / 7 flagged — all seven in
+the proven false-alarm families (the ticker pause
+tap, twice; the already-selected "Overall"
+category chip; the already-selected "All"
+strategy filter chip; nav/section buttons for the
+pane already on screen, x3); no new dead elements,
+and none of the seven is in or near the
+slip-by-slip strip.
+NEXT: the push to slip-select-live publishes it
+(GitHub Pages serves the repo); the build closes
+on the owner's phone confirmation, as site fixes
+do.
