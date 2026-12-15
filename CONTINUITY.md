@@ -1,4 +1,41 @@
-Last updated: 2026-12-15 (site build —
+Last updated: 2026-12-15 (open-data bench + merge —
+ITEM 330: TWO FREE HISTORICAL-ODDS
+DATASETS FETCHED, BENCHED AND —
+UNDER THE OWNER'S SECOND FULL SEND —
+MERGED AS A SEPARATE TAPE EXTENSION:
+HF ODDS-API SAMPLE (46,254 ROWS,
+2,121 GAMES CONVERTED, ALL WITH
+TOTALS LINES) + KAGGLE ARCHANGEL0X01
+(178,245 GAMES; 72,680 CONVERTED —
+NBA 25,784, NCAAB 46,896; NHL
+EXCLUDED HONESTLY, THREE-WAY
+REGULATION PRICES WITH NO REGULATION
+SCORES TO SETTLE THEM); HAND-CHECK
+10/10 PASS; DEDUPED MERGE = 66,620
+EXTERNAL GAMES IN ONE LABELLED
+EXTENSION FILE; THE TAPE IS NOW TWO
+PARTS — OUR OWN GRADED RECORD 1,011
+GAMES (THE ONLY PROOF) + EXTERNAL
+CLOSING-ODDS LIBRARY 66,620
+(REHEARSAL HISTORY ONLY, NEVER
+FRESH); GATE NOW REPORTS
+TAPE_COMPOSITION AND PER-FIRE
+OWN/EXTERNAL COUNTS, LEGS AND
+THRESHOLDS UNTOUCHED; NO
+RE-REHEARSALS RUN; KAGGLE NEEDED
+NO CREDENTIAL (PUBLIC ARCHIVE
+SERVED ANONYMOUSLY); VIGARCHIVE
+CHECKED — NOT FREE ($249, CRYPTO
+ONLY), NOT FETCHED; STORAGE BOX
+AUTHORISED BUT NOT USED)):
+plain summary: the rehearsal tape
+grew from about a thousand games to
+67,631 without one external game
+touching the ledger, the vault or
+the fresh count. Full record:
+section 8 item 330.
+
+Prior stamp: 2026-12-15 (site build —
 ITEM 329: LOOK-28 "SLIP BY SLIP,
 READABLE" — THE OWNER'S PHONE
 SCREENSHOT SHOWED THE STRATEGY
@@ -32896,3 +32933,100 @@ NEXT: the push to slip-select-live publishes it
 (GitHub Pages serves the repo); the build closes
 on the owner's phone confirmation, as site fixes
 do.
+
+ITEM 330 (2026-12-15, open-data fetch + bench + merge —
+owner full send twice, the second aimed at the merge):
+TWO FREE HISTORICAL-ODDS DATASETS NOW EXTEND THE
+REHEARSAL TAPE AS A SEPARATE, LABELLED LIBRARY.
+Working papers: goals/torn-bet-selector/hidden_files/
+open_data/ (raw downloads, convert_open_data.py,
+hand_check.py, merge_extension.py, BENCH.md).
+FETCHED: (1) Hugging Face odds-api-io/historical-
+closing-odds-sample (CC-BY-4.0, no account): 46,254
+per-bookmaker closing rows, 2,123 events — EPL, NBA,
+NHL 2025-26, 10 bookmakers, ML/Totals/Spread with
+final scores. (2) Kaggle archangel0x01 "NBA, NHL and
+College Basketball Results and Odds": 178,245 games
++ 221,010 closing rows, 1998-2026. KAGGLE CREDENTIAL
+STATUS: none exists on this machine (no ~/.kaggle, no
+env vars) AND NONE WAS NEEDED — the public archive
+downloaded anonymously through Kaggle's signed-URL
+endpoint (6,270,010 bytes, the catalogue's exact
+size). No owner action is owed. CHECKED, NOT
+FETCHED: the vigarchive NBA dataset the Kaggle page
+references is NOT free — $249 one-time, crypto-only
+payment, signed links; only a free sample exists.
+The shared Hetzner Storage Box was authorised for
+this fetch and NOT used (all data ~30 MB local).
+CONVERSION (tape row shape; unmapped fields left
+empty, never invented; closing prices = median
+across bookmakers; favourite = lower-priced side;
+totals = modal line + median over/under prices):
+HF 2,121 games converted (soccer 231, basketball
+961, hockey 929; 2 of 2,123 events carried no usable
+moneyline rows), ALL 2,121 with totals lines.
+Kaggle 72,680 converted — NBA 25,784, NCAA Men
+46,896 (37,560 rows priced from per-bookmaker
+medians, 35,120 from the games table's published
+average closing prices; price_source names which).
+HONEST EXCLUSIONS: Kaggle NHL's 36,415 priced games
+NOT converted — its prices are three-way regulation
+(1x2) averages and the dataset carries no regulation
+scores, so they cannot be settled honestly on
+OT-inclusive finals; Kaggle carries no totals lines
+at all (totals count 0); HF spread rows unmapped
+(the tape shape has no spread-price fields). A
+converter bug was found and fixed mid-run (a pandas
+NA comparison on line_active silently dropped most
+of the Kaggle file; NCAAB converted rose 28,857 ->
+46,896 on the fix).
+HAND-CHECK: 10/10 sampled rows re-derived
+independently from the raw files reproduce every
+mapped field exactly, including 6 totals
+spot-checks (hand_check.py, printed in BENCH.md).
+MERGE (performed under the second full send; the
+bench passed — 10/10 and tens of thousands of usable
+games): dedupe HF-first-then-Kaggle, within the
+extension on date+sport+team pair, against our own
+tape on sport+team pair (the tape carries no
+per-game date column; the pairing key errs
+conservative and our row always wins). HF 2,121 ->
+1,706 merged (soccer 224, hockey 790, basketball
+692; 413 pairings already in our tape, 2 internal
+dupes). Kaggle 72,680 -> 64,914 merged (all
+basketball; 6,884 tape pairings, 882 extension
+dupes). EXTENSION TOTAL: 66,620 games (basketball
+65,606, hockey 790, soccer 224), 1,706 carrying a
+totals line, every row tagged tape_source, in ONE
+separate file — backtest/data_core/proving/
+tape_extension_open_library.csv. Nothing was
+written into the ledger, the vault or
+proving_board.json, and no external game counts as
+a fresh game.
+THE TWO-PART TAPE, PLAINLY: our own graded record
+is 1,011 unique games (964 at rule 26's adoption +
+47 graded since, slips 60/61) and remains the only
+proof; the external library is 66,620 games of
+rehearsal history; the gate now loads 67,631.
+GATE CHANGE (smallest additive, rehearsal_gate.py):
+the extension loads last in load_tape(); every
+verdict reports tape_composition (own vs external)
+and fires_own_record / fires_external_library. The
+three legs, thresholds and existing verdicts are
+untouched. Smoke proof (in-memory only): the
+FORWARD-1 spec over the merged tape — 67,520 priced
+fires split 900 own / 66,620 external, summing
+exactly; the own record's integrity hash is
+identical before and after the merge (sha256
+31e566d49055802943f6509184b754b273cd673074f2407
+c9738b9a4b7002c4a).
+CONSEQUENCE, RECORDED NOT ACTED ON: rule 26's
++100-games tape-growth clause is now satisfied for
+every study-only candidate — they are eligible for
+re-rehearsal. NO re-rehearsals were run here; that
+is the improvement loop's churn work under rule 28.
+NEXT: the improvement loop may re-rehearse
+study-only candidates against the two-part tape as
+churn acts; any rehearsal verdict now shows how
+much of a candidate's record rests on our own games
+vs the library.
