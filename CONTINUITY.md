@@ -1,4 +1,27 @@
-Last updated: 2026-12-14 (daily intake —
+Last updated: 2026-12-14 (improvement loop —
+ITEM 326: SLIP 61 GRADING PREP BANKED
+1/18 -> 8/18 — SEVEN TRAIL FINALS
+(S61-01, S61-03/04/05/06/07/08) PLUS
+S61-02 ON TWO-SOURCE WEB (SPORTRADAR
++ CALCIOIQ AGREE EXACTLY: GAZIANTEP FK
+1-3 BESIKTAS); BACKSTOP 00:30:36Z ALL
+THREE ARMS OK, 0 RESTARTS, TRAIL DONE
+7/17 ELIGIBLE + THE 1 NOT-TRACKABLE
+ACCOUNTED; LEDGER SIDE ON PREP FAV 4 /
+DOG 3 / DRAW 1; DESK CHOSEN ON PREP
+0-2, -$10.00 AT $5 FLAT — SACRED HEART
+(GRAND PICK) AND GAZIANTEP BOTH LOSE,
+CHARLESTON (S61-12) TIPS 00:30Z; NO
+LEDGER, BOARD OR SETTLED FIGURE
+MOVED; SITE STATUS 17:57 CALGARY SHIPS
+self_check ok TRUE, ALL SIX ITEMS):
+plain summary: more than half of
+tonight's grading inputs are already
+banked and sourced, and both decided
+chosen bets lost on prep. Full record:
+section 8 item 326.
+
+Prior stamp: 2026-12-14 (daily intake —
 ITEM 325: SLIP 62 LOCKED THE EVENING
 BEFORE ITS SLATE ON THE EARLY-LOCK
 LANE — 24 GAMES FOR TUE DEC 15,
@@ -32394,3 +32417,57 @@ NEXT: slip 61 grading tonight (293 -> 311); slip 62
 plays Tue Dec 15, its grading takes fresh 311 -> 335.
 Supervisor proxy-env durable cure (item 308) still
 owed server-side via the main chat.
+ITEM 326 (2026-12-14, improvement loop): SLIP 61 GRADING PREP
+BANKED 1/18 -> 8/18.
+PROVING BOARD FIRST (body §1b): board generated 2026-12-14
+00:46 Calgary, fresh 293, ledger 901 data rows through
+S60-29 — no graded games exist beyond the board (slip 61 is
+in play, ungraded; slip 62 locked for tomorrow), so the
+harness is not re-run; tonight's grading (293 -> 311) is
+the next forward evidence. No kill/challenger milestone.
+WHY THIS ACT: gates all pass clean (item 323); item 324
+banked only the first final and named the 19:00-20:15Z
+cohort's finals as the next banking — those games are now
+final on the trail, and completing prep is the direct fuel
+for tonight's grading lane.
+EXECUTED: backstop status 2026-12-15T00:30:36Z — clv /
+inwindow / live_trail all ok, proc_alive, restarts_this_
+cycle 0, ghost ok; done_check trail_done 7 of 17 eligible,
+the 1 not-trackable game (S61-02) accounted. Trail file
+4,740 rows; the seven trail finals are exactly the done
+file's list. Prep rebuilt by new
+hidden_files/slip61_prep_build_2026-12-15.py (the item-324
+builder's pattern, extended): 8/18 banked — S61-01 Queens
+89-85 Sacred Heart, S61-03 Atalanta 3-0 Genoa, S61-04
+Buffalo 4-3 at Ottawa (OT), S61-05 Monza 2-1 at Juventus,
+S61-06 Hull City 2-0 Tottenham, S61-07 Espanyol 1-1 Celta
+Vigo, S61-08 Benfica 3-2 Braga (all trail final rows,
+second source owed at grading), plus S61-02 Gaziantep FK
+1-3 Besiktas on TWO-SOURCE WEB read this run (Sportradar
+match page: winner Besiktas 3-1, final table 1-3; CalcioIQ
+match report: Gaziantep FK 1-3 Besiktas full time — exact
+agreement; its second source is satisfied on prep).
+Hand-derived expectations for all eight asserted in the
+builder before writing; re-run idempotent twice (8/18 both
+runs). Ledger side on prep: fav 4 / dog 3 / draw 1.
+DESK CHOSEN ON PREP: 0-2 of 3 decided, -$10.00 at $5 flat —
+Sacred Heart @ 2.56 (GRAND PICK, item 324) LOSS and
+Gaziantep FK @ 5.5 LOSS; Charleston Cougars @ 1.9434
+(S61-12) tips 00:30Z. All on prep only until grading.
+PENDING 10: S61-09/10 in play at build (00:32Z trail rows),
+S61-11/12 tip 00:30Z, S61-13/14/15/16 tip 02:00Z, S61-17/18
+tip 03:00Z; last finals due ~05:00Z inside tonight's
+grading window (deadline 23:15 Calgary). NO LEDGER, BOARD,
+REGISTRY OR SETTLED FIGURE MOVED (ledger still 901 data
+rows; board still the 293 board). Site: status.json
+generated 17:57 Calgary ships self_check ok:true, all six
+items true.
+WATCH: slip 62's trail arm last signal 23:38:45Z at its
+00:29:06Z backstop read (age 3,021s, state ok, ghost ok) —
+pre-tip idle for a slate whose first tip is 2026-12-15
+18:00Z; named here, graded by tomorrow's cycles, not a
+blocker tonight.
+NEXT: slip 61 grading tonight (293 -> 311, past the
+300-game park line — housekeeping only, item 244; binding
+verdict at 1,000). Supervisor proxy-env durable cure
+(item 308) still owed server-side via the main chat.
