@@ -1,44 +1,33 @@
-Last updated: 2026-12-15 (improvement loop —
-ITEM 332: PAYER SPRINT #1 — SHARP-FADE-3'S
-PAYER IS NAMED IN THIS FILING FROM ITS OWN
-FROZEN MECHANISM (THE LATE-MOVING PUBLIC
-MONEY WHOSE OVERREACTION DRIVES THE >=3PP
-MOVE, AND THE BOOK THAT CARRIES THE
-OVERSHOT CLOSING PRICE THE FADE STRIKES
-AT), SO ITS GRADUATION COUNTING — BLOCKED
-AT ITEM 328 — IS UNBLOCKED FROM THIS
-FILING, RECORD UNTOUCHED (113 PRICED,
-37-76, +644.68m, +22.82%); IT MAY FEED
-CHOSEN-BET SLOTS FROM SLIP 63 (SLIP 62'S
-LOCKED THREE UNDISTURBED). CHURN ACT
-(RULE 28): SHARP-FADE-5 REGISTERED AS THE
-VIOLENT-MOVE MUTATION OF THE SAME FAMILY
-(REGISTRY 112 -> 113, APPEND-ONLY,
-ORIGINALS BYTE-IDENTICAL) — REHEARSAL
-90 PRICED FIRES ON THE OWN RECORD,
-+25.21%, COIN-FLIP AND FLOOR LEGS PASS,
-SHUFFLE LEG FAILS AT THE 82ND PERCENTILE,
-SO IT IS BORN STUDY-ONLY AND MAY
-RE-REHEARSE AFTER +100 TAPE GROWTH; ITS
-OWN PAYER IS AUTO-NAMED BY THE WHO-PAYS
-LEDGER (18 NAMED / 95 UNNAMED OF 113).
-TWO TOTALS-UNDER-SHADE ATTEMPTS WERE
-CHECKLIST-ONLY AND NOT REGISTERED: BOTH
-READ 0 PRICED FIRES ON THE REHEARSAL
-TAPE (THE GATE'S TAPE CARRIES NO TOTALS
-PROJECTION INPUTS), RECORDED HONESTLY.
-PROVING BOARD CURRENT AT 311 FRESH —
-NO NEW GRADED GAMES THIS RUN; SLIP 62
-IS IN CAPTURE (CLV CAPTURES UPDATING
-ON THE BRIDGE'S OWN COMMITS), FIRST
-TIP 18:00Z TODAY, GRADING TONIGHT
-TAKES FRESH 311 -> 335):
-plain summary: the board's top graduate
-can count again — its payer is named
-from its own paperwork — and the fleet
-grew by one judged mutation that the
-rehearsal gate honestly kept as a study.
-Full record: section 8 item 332.
+Last updated: 2026-12-15 (daily overseer —
+ITEM 333: GATES RE-AUDITED LIVE ON
+SLIP 62, ALL THREE PASS CLEAN — LOCK
+PASS ON ALL THREE PARTITIONS (BASKETBALL
+7, SOCCER 6, HOCKEY 11 = 24 GAMES, PASS
+TRUE, ZERO HARD FAILURES ON EACH),
+TOTALS PASS 6/6 COMPLETE, GRADING-
+LATENCY SELF-TEST 20/20 AND LIVE CENSUS
+PASS CHECKED 52 WITH ONLY
+GRADING_PENDING_62 (DEADLINE TONIGHT
+23:15 LOCAL, SLATE DATE DEC 15); SITE
+PROOF CURRENT — THE 08:57 CALGARY
+PUBLISH SHIPS self_check ok TRUE, ALL
+SIX ITEMS TRUE, LIAR TEST OK; THE
+BODY'S DEC-1 PREMISES ARE STALE AND
+ARE NOT RE-RUN — THE VAULT OPENING
+ALREADY RAN DEC 1 (VAULT COUNT 461
+STANDS IN THE FEED) AND FORWARD-1
+STANDS KILLED ON THE BOARD (ITEM 163);
+TODAY'S FORWARD EVIDENCE IS SLIP 62
+ITSELF, LOCKED AND IN CAPTURE (BACKSTOP
+15:44Z ALL THREE ARMS OK, 0 RESTARTS,
+FIRST TIP 18:00Z TODAY), WHOSE GRADING
+TONIGHT TAKES FRESH 311 -> 335):
+plain summary: nothing blocks the
+programme today — the gates are clean
+on the live slip, the site's own check
+is green on this morning's publish, and
+tonight's grading is the next evidence.
+Full record: section 8 item 333.
 
 Prior stamp: 2026-12-15 (open-data bench + merge —
 ITEM 330: TWO FREE HISTORICAL-ODDS
@@ -33285,3 +33274,88 @@ NEXT: slip 62 grading tonight (fresh 311 -> 335) with
 rule-27 counting judged at that grading; payer sprint
 #2 = PORTFOLIO-TOP3; supervisor proxy-env durable cure
 (item 308) still owed server-side via the main chat.
+
+ITEM 333 (2026-12-15, daily overseer — GATES RE-AUDITED
+LIVE ON SLIP 62, ALL THREE PASS CLEAN; SITE SELF-CHECK
+GREEN ON THE MORNING PUBLISH; THE BODY'S DEC-1 PREMISES
+STALE, NOT RE-RUN):
+STATE READ: CONTINUITY through item 332, GOAL.md,
+overseer log. PROVING BOARD FIRST (SS1b): board
+generated 2026-12-15T00:36 Calgary, fresh 311 exactly
+(ledger 919 rows at item 332's read, unchanged since);
+no graded games beyond the board, harness NOT re-run,
+none due. Slip 62 is LOCKED (item 325, locked
+2026-12-14T23:29:20Z) and in capture; hero slip 62
+LOCKED on the site. Rolling-double: no new baseline;
+the leader INVERSE-VANGUARD stands pooled 147-164,
++1,335.50m, +17.18% on 311 fresh (item 328).
+GATES AUDIT (the body's step 1, run live this run
+against slip 62's own lock files in
+~/workspace/backtest/data_core/slips/):
+- LOCK GATE: PASS on all three partitions —
+  slip62.json (basketball, 7 games), slip62_soccer.json
+  (6 games), slip62_hockey.json (11 games): each
+  verdict pass=true, hard_failures=[] , exit 0.
+  24 games total, matching the locked slip.
+- TOTALS FREEZE GATE: PASS — "TOTALS GATE PASS
+  slip62: 6 soccer game(s), all totals COMPLETE",
+  exit 0 (6/6, the item-325 freeze pass re-proven
+  live today).
+- GRADING-LATENCY GATE: self-test 20/20 PASS;
+  live census PASS, checked 52, failures [],
+  findings [GRADING_PENDING_62] only — slip 62
+  locked 2026-12-14T23:29:20Z, deadline
+  2026-12-15T23:15:00-06:00, overdue False. Not
+  due until tonight, exactly as the early-lock
+  deadline rule (item 316) prescribes.
+NO programme loop is held: all three gates pass,
+so nothing below was blocked.
+VAULT (the body's step 2): NOT RE-OPENED. The
+vault opening already ran on its scheduled day,
+2026-12-01 (items 323/311/265 carry the same
+ruling); the feed's vault block stands at count
+461. Re-running an opening on already-opened
+rows would corrupt the out-of-sample record, so
+the honest act is the standing count, reported
+plainly: vault 461, no new opening this run.
+FORWARD / ROI (the body's step 3): FORWARD-1
+stands KILLED on the board (item 163); its proof
+block in the feed (slips 43-48: 55W-37L, +2.58%
+ROI, blowups on slips 43 and 47) is historical
+record only and is NOT re-run or re-reported as
+proof. FORWARD-1b remains an unvalidated
+hypothesis with no new validation data today.
+TODAY'S ONE OUT-OF-SAMPLE TEST IS SLIP 62
+ITSELF, already locked and armed before this
+run: 24 fresh games, chosen three set
+graduates-first at item 325 (CE Europa @ 3.1,
+Zamora CF @ 7.5, NC State @ 1.9524 — the Grand
+Pick — all above the 1.20 floor), first tip
+18:00Z today. Its grading tonight takes fresh
+311 -> 335 and judges rule-27 counting there
+(item 332's next step), including SHARP-FADE-3
+— payer named at item 332, counting unblocked,
+eligible for chosen slots from slip 63.
+CAPTURE HEALTH AT AUDIT: backstop slip-62 status
+2026-12-15T15:44:23Z — all three arms ok,
+proc_alive true, restarts_this_cycle 0, ghost ok;
+trail_done 0/24, correct pre-tip. Site: status
+generated 2026-12-15T08:57 Calgary ships
+self_check ok TRUE, all six items true, liar
+test ok, with both refresh stamps in the same
+run — the publish is current, no lag item open.
+MEASURED RESULT: before — gates last re-audited
+live at item 323 (on slip 61); after — all three
+gates PASS live on slip 62 with the numbers
+above, vault standing at 461 un-re-opened, and
+the day's forward evidence named as slip 62's
+grading tonight. No ledger, board, record or
+settled figure moved by this run; nothing
+published by this run (the bridge publishes).
+NEXT: slip 62 grading tonight (fresh 311 -> 335,
+deadline 23:15 local) with rule-27 counting
+judged at that grading; payer sprint #2 =
+PORTFOLIO-TOP3 (item 332); slip 63 intake on the
+early-lock lane this evening; supervisor
+proxy-env durable cure (item 308) still owed
+server-side via the main chat.
