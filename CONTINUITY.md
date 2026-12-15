@@ -1,4 +1,64 @@
-Last updated: 2026-12-14 (improvement loop —
+Last updated: 2026-12-15 (improvement loop —
+ITEM 328: SLIP 61 GRADED, FRESH 293 -> 311
+PAST THE 300-GAME PARK LINE (HOUSEKEEPING
+ONLY, ITEM 244; BINDING VERDICT AT 1,000) —
+ALL 18 GAMES TWO-SOURCE, ZERO
+DISAGREEMENTS; NO BURIALS; LEADER
+INVERSE-VANGUARD POOLED 147-164,
++1,335.50m, +17.18% ON 311 (SLIP 61 ALONE
+7-11, +23.23m, +5.16%), CHALLENGER IN
+BASKETBALL (117 PRICED, +21.13%) AND
+SOCCER (126 PRICED, +17.49%); DESK CHOSEN
+0-3, -$15.00 AT GRADING; LEDGER 901 -> 919;
+FIRST GRADING UNDER RULE 27 — THE
+LEADER'S AND WORST-KING-FADE'S PAYERS ARE
+NAMED SO THEIR CROWNS COUNT, SHARP-FADE-3
+IS PAYER-UNNAMED SO ITS GRADUATION
+COUNTING IS BLOCKED UNTIL NAMED (RECORD
+UNTOUCHED); THE ITEM-287 FLIP RULE IS
+EVALUATED AT LAST AND DOES NOT FIRE —
+ROLLING 100 READS +25.65%, NOT BELOW
+ZERO; ALL THREE GATES PASS AFTER THE
+FLIP (GRADING-LATENCY PASS CHECKED 52,
+ONLY GRADING_PENDING_62)):
+plain summary: slip 61 is graded and on
+the board — the proof count is 311, the
+leader stayed positive on the slip and
+keeps its two challenger crowns under
+the new payer law, the desk's three
+chosen bets all lost, and the pre-written
+flip rule was finally judged and did not
+fire. Full record: section 8 item 328.
+
+Prior stamp: 2026-12-15 (owner voice call —
+ITEM 327: THE DESK METHOD BECOMES
+STANDING LAW HERE — RULE 27 (THE
+PAYER LAW: NO CANDIDATE COUNTS
+TOWARD GRADUATION, A CHALLENGER
+CROWN OR A CHOSEN-BET SLOT UNTIL ITS
+FILING NAMES ITS MECHANISM AND WHO
+PAYS; 95 OF 112 PAYER-UNNAMED AT
+FILING — RECORDS AND BOARD SCORING
+UNTOUCHED, COUNTING BLOCKED FROM
+THE SLIP-61 GRADING ONWARD UNTIL
+NAMED; PAYER-NAMING SPRINT STANDING;
+400-GAME PARK BACKSTOP) + RULE 28
+(THE CHURN LAW: CONTINUOUS
+GENERATION, MUTATION AND BURIAL AT
+DESK TEMPO — THE IMPROVEMENT LOOP
+CARRIES A STANDING GENERATION DUTY;
+MARKET WIDENING: TOTALS AND OTHER
+NON-MONEYLINE MARKETS ARE FIRST-
+CLASS CANDIDATE TERRITORY; 9 OF 112
+BET TOTALS, 2 BET SPREADS TODAY)):
+plain summary: the owner ruled this
+project builds the Obsidian Desk way
+— reason first, record second — and
+churns strategies as hard as the
+Desk does. Full record: section 8
+item 327.
+
+Prior stamp: 2026-12-14 (improvement loop —
 ITEM 326: SLIP 61 GRADING PREP BANKED
 1/18 -> 8/18 — SEVEN TRAIL FINALS
 (S61-01, S61-03/04/05/06/07/08) PLUS
@@ -7438,6 +7498,91 @@ entry, never a quiet edit.
     the right to accrue fresh games and
     proves nothing, and that sentence rides
     in every verdict the gate writes.
+
+27. **The payer law — the Desk method
+    (owner order, voice call 2026-12-15,
+    item 327).** A record is not a
+    strategy. From this item forward no
+    candidate COUNTS — toward
+    graduation, a challenger crown, a
+    chosen-bet slot, or any claim of
+    proof — unless its filing names, in
+    plain words: (a) the MECHANISM —
+    what it bets and why that pattern
+    should exist; and (b) THE PAYER —
+    who sits on the other side of the
+    bet and why they keep mispricing
+    it: a forced trader, a stale line,
+    a biased crowd, a book slow to
+    move, a reliably-wrong model whose
+    wrongness is itself explained, or
+    another named source. This is the
+    Obsidian Desk's build law, adopted
+    whole on the owner's word.
+    EXISTING CANDIDATES: records, seats
+    and board scoring stand untouched —
+    no evidence is erased, no frozen
+    spec is edited (rule 26's
+    grandfathering is not repealed) —
+    but a candidate whose payer is not
+    named CANNOT graduate, cannot be
+    crowned challenger, and cannot feed
+    a chosen-bet slot from the slip-61
+    grading onward, until the payer is
+    named in a filing. At filing, 95 of
+    112 candidates are payer-unnamed
+    (the who-pays ledger, item 275:
+    17 named). A PAYER-NAMING SPRINT
+    is standing loop work: name the
+    payer from evidence already on
+    file, or record honestly that none
+    can be named. The item-291
+    prove-or-park line at 400 fresh
+    games is the backstop: payer-
+    unnamed and under 100 priced
+    there, a candidate parks to
+    study-only. NEW REGISTRATIONS:
+    rule 23's mechanism statement now
+    requires the payer in the same
+    filing, and the registration
+    tool's thin-statement refusal
+    extends to a missing payer.
+
+28. **The churn law — adaptation at
+    Desk tempo (owner order, voice
+    call 2026-12-15, item 327).** The
+    fleet must turn over the way the
+    Desk's does: strategies generated,
+    mutated, rehearsed and buried
+    continuously, not in occasional
+    batches. The improvement loop
+    carries a STANDING GENERATION DUTY
+    beside its single improvement (its
+    job body carries the text): every
+    run advances one generation batch,
+    one mutation of a living family
+    (registered as a new candidate —
+    frozen specs are never edited), or
+    one new mechanism-first
+    registration, and logs the churn
+    act by name. MARKET WIDENING: at
+    filing the fleet is a moneyline
+    side-picking fleet — 9 of 112
+    candidates bet totals (the
+    totals-gap family, totals-extreme-
+    fade, first-half-totals, second-
+    half-totals, weather-under,
+    totals-line-gap) and 2 bet spreads
+    or margins. Totals — game totals
+    and first-half/second-half
+    totals — and every other market
+    the capture already prices are
+    FIRST-CLASS candidate territory
+    from this item, and new families
+    must be drawn from them regularly.
+    No proof bar moves under this
+    rule; it widens where candidates
+    are born and how fast they churn.
 
 ## 6. Integrity gates
 
@@ -32471,3 +32616,161 @@ NEXT: slip 61 grading tonight (293 -> 311, past the
 300-game park line — housekeeping only, item 244; binding
 verdict at 1,000). Supervisor proxy-env durable cure
 (item 308) still owed server-side via the main chat.
+
+ITEM 327 (2026-12-15, owner voice call — filed by the
+main agent on the owner's word): THE DESK METHOD
+BECOMES STANDING LAW HERE — §5 RULE 27 (THE PAYER
+LAW) AND §5 RULE 28 (THE CHURN LAW + MARKET
+WIDENING).
+CONTEXT: after slip 61's chosen bets finished 0-3
+(-$15.00 at $5 flat: Sacred Heart 85-89 Queens,
+Gaziantep FK 1-3 Besiktas, Charleston 74-81 at
+Belmont), the owner asked whether the system is
+validating and whether a 1,000-game record would
+even make a strategy. The overseer's answer,
+accepted on the call: a record is not a strategy;
+the Obsidian Desk builds mechanism-first (who pays,
+and why), this project historically built
+record-first. The who-pays ledger (item 275) was
+re-read for this filing: 112 entries, 17 name a
+payer, 95 read payer-not-named. The owner ruled:
+make the Desk method the standing law for this
+project too, so no strategy counts until it names
+its payer — answered "Yes" on the call. He added,
+same call: the fleet is not dynamic or adaptive
+enough, does not churn strategies as fast or as
+creatively as the Desk, and should focus beyond
+moneyline sides — his examples: totals (over/under
+total goals per game) and even bets.
+RULE 27 (text in §5): no candidate counts toward
+graduation, a challenger crown, a chosen-bet slot
+or any claim of proof until its filing names its
+mechanism and its payer. Records and board scoring
+stand untouched; counting is blocked for the 95
+unnamed from the slip-61 grading onward until
+named; a payer-naming sprint is standing loop
+work; item 291's 400-game park is the backstop;
+new registrations require the payer in the rule-23
+filing.
+RULE 28 (text in §5): continuous generation,
+mutation, rehearsal and burial at Desk tempo; the
+improvement loop's job body now carries a standing
+generation duty (one churn act per run, logged by
+name) plus the payer sprint. MARKET WIDENING:
+totals and the other priced non-moneyline markets
+are first-class candidate territory; the registry
+was read for this filing — 9 of 112 candidates bet
+totals, 2 bet spreads or margins.
+NO BAR MOVED: the proof bars, the 1,000-game
+verdict, the kill rule, the price floor and every
+frozen spec stand exactly as they were. What
+changed is what counts, how fast the fleet turns
+over, and where new candidates are born.
+NEXT: slip 61's grading tonight is the first
+grading under rule 27 — its filing must state
+which candidates' counting is blocked for want of
+a named payer, starting with any candidate the
+grading would otherwise crown or graduate. The
+flip-rule evaluation owed since item 321 is
+restated here as still owed at that grading.
+
+ITEM 328 (2026-12-15, slip-improvement-loop): SLIP 61 GRADED —
+FRESH 293 -> 311, PAST THE 300-GAME PARK LINE.
+Proving board first: at run start the ledger stood at 901 rows
+(through S60-29) and the board at fresh 293, but slip 61's trail
+was COMPLETE (backstop 06:32:24Z: trail_done_complete true,
+17/17 eligible finals in the done file + the 1 not-trackable
+game S61-02 accounted; clv done; inwindow reads
+stale-past-deadline after its 06:00Z deadline with its last
+signal 05:36:02Z — a post-completion judge label, no grading
+input missing, every final on file) and its grading deadline
+(tonight 23:15 Calgary, item 316's rule) had arrived in
+substance — every final was played by ~05:39Z. The grading
+itself was therefore this run's act (the item-321 pattern).
+SECOND SOURCES: three parallel verification passes read
+2026-12-15, each independent of ESPN — Sportradar for all 17
+trail finals, each agreeing exactly; S61-02 carried item 326's
+two-source web (Sportradar + CalcioIQ). 18/18 AGREE, zero
+disagreements, no third source needed (rule 12). Results file:
+results_slip61_candidate.json (hidden_files), built by
+item327_build_results_slip61_2026-12-15.py (renumbered 328 in
+this filing; the builder's own header says 327); winners
+derived from the LOCK's favourite field, cross-checked against
+prep where banked (8/18) and against the prep file's recorded
+winning sides — all assertions pass. Ledger side at grading:
+fav 9 / dog 8 / draw 1.
+GRADING: auto_grade slip 61 — ONE pass, no root fix needed:
+goalie extension, intake append (ledger 901 -> 919), box-score,
+halftime, round-11/20/21/22/23, results card, harness
+--canonical (143s), calibration, autopsy, margin-Elo all ok;
+halted only at self-check on ledger_totals + published_board —
+the standing publish-lag pair (site still on the 293 publish;
+the exporter re-derives both at publish time, items 214/235).
+forward_records OK — item 322's burial-aware checker held.
+Lane-3 prosecution + market records run standalone in the same
+act: fresh=311, corpses 31, fought 219; who-pays 17 named of
+112. Board generated 2026-12-15T00:36 Calgary.
+VERDICTS: no burials (burials_this_run []). Leader
+INVERSE-VANGUARD pooled 147-164, +1,335.50m, +17.18% on 311
+(was 140-153, +1,312.27m, +17.91% on 293; slip 61 alone 7-11,
++23.23m, +5.16% at the 25m flat); challenger in basketball
+(117 priced, 56-61, +618.02m, +21.13%) and soccer (126 priced,
+44-82, +550.89m, +17.49%); hockey slice 68 priced, 47-21,
++166.60m, +9.80% (no hockey challenger). Era stamp: both
+halves positive (+20.97% / +13.41%). Desk chosen at grading
+0-3, -$15.00 at $5 flat (results card, slip 61) — Sacred Heart
+(Grand Pick), Gaziantep and Charleston all lose, exactly as
+items 324/326's prep reads said for the first two.
+RULE 27 FIRST APPLICATION (item 327, binding from this
+grading): records and board scoring stand untouched; COUNTING
+is judged here. INVERSE-VANGUARD's payer is named in the
+who-pays ledger ("The Vanguard king's picks — this strategy
+bets the other way", from its frozen spec) — its challenger
+crowns COUNT and it may keep feeding chosen-bet slots.
+WORST-KING-FADE's payer is named ("The desk's own worst king
+in each sport", rule-23 statement) — its graduation COUNTS.
+SHARP-FADE-3's payer is NOT named (who-pays ledger: payer
+null) — the board's graduate listing for it stands as a
+record (113 priced, 37-76, +644.68m, +22.82%, the highest
+ROI of any candidate at 100+ priced), but its graduation
+does NOT count, and it may not feed a chosen-bet slot, from
+this grading until a filing names its payer. It fired no
+picks on slip 62, so no slot is disturbed. No other candidate
+was crowned or graduated by this grading. The payer-naming
+sprint (item 327) inherits sharp-fade-3 as its first name.
+FLIP RULE EVALUATED (item 287, owed since item 321): the
+leader's last 100 priced fresh receipts in board order
+(S57-06..S61-18) return +641.24m, +25.65% (49W/51L) — NOT
+strictly below 0.00%, so the rule DOES NOT FIRE: no twin is
+named standing challenger line to watch, the fade's
+chosen-bet feeding does not stop, and no flip/hold/retire
+verdict is owed at the next grading on this evaluation. (The
+-1.90% read in item 287 was receipts S54-29..S58-18 on the
+264 board; slip 60's +51.98% leader slip moved the window.)
+Cooling protocol (item 288) read in the same act: second
+half +13.41% is not below half the first (+20.97% / 2 =
++10.49%) — the leader does NOT read cooling.
+300-GAME PARK LINE: crossed at 311 — housekeeping review
+only (item 244): the review is this paragraph. Nothing at
+300 changes any bar, seat or verdict; the binding
+forecasting verdict stays pre-registered at 1,000 fresh
+games. Rolling-double: no new baseline claimed; the
+leader's forward ROI stands +17.18% pooled on fresh
+evidence, fitted numbers counted nowhere.
+BOOKKEEPING: slip_state flipped in the same act in item
+321's shape (graded 39 -> 40, locked 2 -> 1; slip 61 entry
+GRADED with this item named). NAMED GAP, standing: no
+tracker file exists for slips 59-61, so there is no tracker
+GRADE section — the grade record is this item, the
+auto_grade report (proving/validation/
+auto_grade_slip61_report.json) and the results file. Gates
+after the flip: grading-latency PASS checked 52, failures
+[], findings [GRADING_PENDING_62] only (slip 62 plays
+today, due tonight 23:15); totals PASS 6/6; lock PASS on
+all three partitions. Nothing published by this run — the
+bridge publishes the 311 board through its gate.
+NEXT: slip 62 plays today (first tip 18:00Z); its grading
+takes fresh 311 -> 335. The payer-naming sprint opens with
+sharp-fade-3 (item 327 / rule 28 generation duty rides the
+same queue). Supervisor proxy-env durable cure (item 308)
+still owed server-side via the main chat.
