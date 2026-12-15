@@ -1,62 +1,44 @@
-Last updated: 2026-12-15 (site build —
-ITEM 331: LOOK-29 "REAL MONEY —
-FOLLOWING REVERSE VANGUARD" — THE
-SITE'S FIRST REAL-MONEY SURFACE:
-DI QUANTUM CORE SAID YES TO PLACING
-FLAT 20-CENT BET365 BETS COPYING
-EVERY INVERSE-VANGUARD PREGAME PICK
-IN THE GAPS BETWEEN ITS OWN GAMES,
-UNDER THREE GUARDS (ITS OWN
-ACCOUNTING LANE; DI'S CAMPS HOLD
-ABSOLUTE RIGHT OF WAY — A GAME THAT
-TIPS WHILE DI IS BUSY IS REPORTED
-MISSED_WINDOW, NEVER SILENTLY
-DROPPED; THE STREAM HAS ITS OWN
-KILL SWITCH AND PAUSES WHENEVER DI
-PAUSES UNDER THE FIX-FIRST RULE),
-AND THE OWNER RULED THE STREAM MAY
-CHIP AWAY AT THE SHARED BET365
-BANKROLL (RUNG 7 WILL PROBABLY
-NEVER HAPPEN, AND IF IT DOES IT
-MIGHT ONLY BE A FEW BUCKS SHORT).
-THE EXPORTER NOW EMITS A
-reverse_vanguard BLOCK FROM DI'S
-PLACEMENTS FILE (ONE RECORD PER
-CARD GAME; ONLY PLACED WITH A
-BET_REF COUNTS AS A HIT), SETTLED
-CONSERVATIVELY AGAINST OUR GRADED
-RECORD — AN UNMATCHED PLACED BET
-READS PENDING, NEVER A GUESSED
-OUTCOME. THE SITE CARRIES A
-GOLD-EDGED BAR ON HOME AND A TAP-IN
-PANE WITH THE FULL LIST (HITS AND
-MISSES ALIKE), A STATS ROW (PLAYED /
-WON / LOST / MISSED BOTH WAYS /
-PENDING, MONEY IN, MONEY BACK,
-PROFIT IN DOLLARS AND AS THE
-FOR-EVERY-$100-BET SHARE) AND A
-COMPARISON CHART: THE PAPER LINE
-AND THE REAL LINE BOTH START AT $0
-ON THE STREAM'S START DATE — THE
-ALIGNMENT THE OWNER CHOSE, SO THE
-RACE IS FAIR TO READ. THE LEADER'S
-OWN PAPER GRAPH ON ITS STRATEGY
-PAGE IS UNTOUCHED. THE PLACEMENTS
-FILE DOES NOT EXIST YET, SO THE
-SITE HONESTLY SHOWS THE PRE-START
-STATE; THE START DATE WILL BE READ
-FROM THE FIRST PLACED RECORD
-ITSELF. BENCH ALL PASS (33 CHECKS);
-RENDER PROBE ALL PASS IN ALL THREE
-STATES AT 360PX AND 390PX;
-HARNESSES AT BASELINE):
-plain summary: real money now has
-its own bar on the site — gold-edged,
-kept apart from the $5 test bets —
-waiting for the first 20-cent bet to
-start the race against the paper
-line. Full record: section 8
-item 331.
+Last updated: 2026-12-15 (improvement loop —
+ITEM 332: PAYER SPRINT #1 — SHARP-FADE-3'S
+PAYER IS NAMED IN THIS FILING FROM ITS OWN
+FROZEN MECHANISM (THE LATE-MOVING PUBLIC
+MONEY WHOSE OVERREACTION DRIVES THE >=3PP
+MOVE, AND THE BOOK THAT CARRIES THE
+OVERSHOT CLOSING PRICE THE FADE STRIKES
+AT), SO ITS GRADUATION COUNTING — BLOCKED
+AT ITEM 328 — IS UNBLOCKED FROM THIS
+FILING, RECORD UNTOUCHED (113 PRICED,
+37-76, +644.68m, +22.82%); IT MAY FEED
+CHOSEN-BET SLOTS FROM SLIP 63 (SLIP 62'S
+LOCKED THREE UNDISTURBED). CHURN ACT
+(RULE 28): SHARP-FADE-5 REGISTERED AS THE
+VIOLENT-MOVE MUTATION OF THE SAME FAMILY
+(REGISTRY 112 -> 113, APPEND-ONLY,
+ORIGINALS BYTE-IDENTICAL) — REHEARSAL
+90 PRICED FIRES ON THE OWN RECORD,
++25.21%, COIN-FLIP AND FLOOR LEGS PASS,
+SHUFFLE LEG FAILS AT THE 82ND PERCENTILE,
+SO IT IS BORN STUDY-ONLY AND MAY
+RE-REHEARSE AFTER +100 TAPE GROWTH; ITS
+OWN PAYER IS AUTO-NAMED BY THE WHO-PAYS
+LEDGER (18 NAMED / 95 UNNAMED OF 113).
+TWO TOTALS-UNDER-SHADE ATTEMPTS WERE
+CHECKLIST-ONLY AND NOT REGISTERED: BOTH
+READ 0 PRICED FIRES ON THE REHEARSAL
+TAPE (THE GATE'S TAPE CARRIES NO TOTALS
+PROJECTION INPUTS), RECORDED HONESTLY.
+PROVING BOARD CURRENT AT 311 FRESH —
+NO NEW GRADED GAMES THIS RUN; SLIP 62
+IS IN CAPTURE (CLV CAPTURES UPDATING
+ON THE BRIDGE'S OWN COMMITS), FIRST
+TIP 18:00Z TODAY, GRADING TONIGHT
+TAKES FRESH 311 -> 335):
+plain summary: the board's top graduate
+can count again — its payer is named
+from its own paperwork — and the fleet
+grew by one judged mutation that the
+rehearsal gate honestly kept as a study.
+Full record: section 8 item 332.
 
 Prior stamp: 2026-12-15 (open-data bench + merge —
 ITEM 330: TWO FREE HISTORICAL-ODDS
@@ -33214,3 +33196,92 @@ moves); the first PLACED record flips this surface from
 waiting to live on the next bridge publish, with the start
 date read from that record. The build closes on the
 owner's phone confirmation, as site builds do.
+
+ITEM 332 (2026-12-15, improvement loop — PAYER SPRINT #1:
+SHARP-FADE-3'S PAYER NAMED, ITS GRADUATION COUNTING
+UNBLOCKED; CHURN ACT: SHARP-FADE-5 REGISTERED STUDY-ONLY):
+STATE READ: CONTINUITY through item 331, overseer log
+through item 328, GOAL.md. PROVING BOARD FIRST (SS1b):
+ledger 919 rows, fresh vs the 2026-12-01 baseline = 311
+exactly, board generated 2026-12-15T00:36 Calgary at
+fresh 311 — NO graded games beyond the board, harness
+NOT re-run, none due. Slip 62 is LOCKED and in capture
+(bridge live-refresh commits this morning carry its CLV
+captures, 16 on file at the last refresh read); first
+tip 18:00Z today; its grading tonight takes fresh
+311 -> 335. Site ships the 311 board through the bridge.
+Rolling-double: no new baseline; the leader
+INVERSE-VANGUARD stands +17.18% pooled on 311 fresh.
+PAYER SPRINT #1 (rule 27, item 327; inherited from item
+328 as the sprint's first name): SHARP-FADE-3's payer is
+named HERE, from evidence already on file — its own
+frozen mechanism statement (candidates.json, registered
+2026-12-01) reads: the fade bets the side opposite a
+>=3.0pp opening-to-closing move on "the hypothesis that
+late moves overshoot (public money / overreaction)
+rather than inform". THE PAYER IS THEREFORE: the
+late-moving public money whose overreaction drives the
+move — bettors who chase the late move and push the
+price past the game's true chance — together with the
+book that carries that overshot closing price, which is
+the very price this candidate strikes at. No payer is
+invented: both halves of that line are the candidate's
+own paperwork, in its own words. CONSEQUENCE UNDER RULE
+27: SHARP-FADE-3's graduation COUNTS from this filing
+(its record stands untouched: 113 priced, 37-76,
++644.68m, +22.82%, the highest ROI of any candidate at
+100+ priced), and it may feed a chosen-bet slot from
+slip 63 onward; slip 62's chosen three were locked at
+item 325 and are undisturbed. HONEST NOTE: the who-pays
+ledger's mechanical derivation still reads payer null
+for this candidate — that derivation extracts only
+rule-23 statements and the named spec kinds, and a
+pre-rule-23 sharp_move spec is neither; the naming act
+rule 27 requires is this filing, and counting is judged
+in CONTINUITY as item 328 judged the block. The ledger
+file itself is not edited and no frozen spec is touched.
+CHURN ACT (rule 28, one act, logged by name): two
+totals-under-shade registrations were attempted first
+(under-only mutations of the totals_gap family at -7
+and -5, payers named in their statements) and were NOT
+registered: register_candidate.py --checklist-only read
+0 priced fires on the whole rehearsal tape for both —
+the gate's tape (ledger + vault) carries no totals
+projection inputs it can price, so the shape cannot be
+judged; the attempts and their reason are on record in
+the overseer log, and the specs are kept in the goal's
+hidden_files. The act that landed: SHARP-FADE-5, the
+violent-move mutation of the living sharp-line-move-fade
+family (threshold 5.0pp, direction fade, frozen before
+any test of this candidate; mechanism-first statement
+naming its payer — "the late money that drove the
+move" — which the who-pays ledger now extracts on its
+own: named 17 -> 18, unnamed 95 of 113). Registration:
+append-only, registry 112 -> 113, every pre-existing
+candidate asserted byte-identical, seals verify for all
+113. REHEARSAL (rule 26) VERDICT: 90 priced fires, all
+on the programme's own record (0 external-library),
+30W-60L, +567.17m, +25.21% ROI — coin-flip control leg
+PASS (control median -5.5%), floor leg PASS (+1.00%),
+shuffle leg FAIL (observed total at the 82nd percentile
+of 2,000 block shuffles, bar is the 95th) — born
+STUDY-ONLY: it scores no fresh games, holds no seat,
+and may re-rehearse when the tape has grown by 100
+games. The gate's screen is not proof in either
+direction; the +25.21% rehearsal figure is fitted-tape
+context and counts nowhere toward the rolling-double.
+RULE 27 STATEMENT FOR THIS RUN: no grading was filed
+this run, so no counting was judged; the one blocked
+candidate nearest graduation (SHARP-FADE-3) is unblocked
+above; the sprint's next name is PORTFOLIO-TOP3 (156
+priced, +19.64%, payer unnamed in the ledger).
+MEASURED RESULT: before — sharp-fade-3's graduation
+blocked, registry 112, who-pays 17 named; after — its
+counting unblocked by filing, registry 113 with one new
+judged mutation on the books, who-pays 18 named / 95
+unnamed. No ledger, board, record or settled figure
+moved; nothing published by this run.
+NEXT: slip 62 grading tonight (fresh 311 -> 335) with
+rule-27 counting judged at that grading; payer sprint
+#2 = PORTFOLIO-TOP3; supervisor proxy-env durable cure
+(item 308) still owed server-side via the main chat.
