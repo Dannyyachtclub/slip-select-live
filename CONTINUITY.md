@@ -1,4 +1,38 @@
-Last updated: 2026-12-16 (open-data haul #2 —
+Last updated: 2026-12-16 (daily overseer —
+ITEM 352: GATES RE-AUDITED LIVE ON
+SLIP 63, ALL THREE PASS CLEAN — LOCK
+PASS ON ALL THREE PARTITIONS
+(BASKETBALL 4, SOCCER 9, HOCKEY 4 =
+17 GAMES, PASS TRUE, ZERO HARD
+FAILURES ON EACH), TOTALS PASS 9/9
+COMPLETE, GRADING-LATENCY SELF-TEST
+20/20 AND LIVE CENSUS PASS CHECKED 53
+WITH ONLY GRADING_PENDING_63
+(DEADLINE TONIGHT 23:15 LOCAL); SITE
+PROOF CURRENT — THE 08:57 CALGARY
+PUBLISH SHIPS self_check ok TRUE, ALL
+SIX ITEMS TRUE, LIAR TEST OK; THE
+BODY'S DEC-1 PREMISES ARE STALE AND
+ARE NOT RE-RUN — THE VAULT OPENING
+ALREADY RAN DEC 1 (VAULT COUNT 461
+STANDS IN THE FEED) AND FORWARD-1
+STANDS KILLED (ITEM 163; TODAY'S
+605,849-GAME TAPE SMOKE AT ITEM 351
+READS -6.23%, STUDY-ONLY); TODAY'S
+FORWARD EVIDENCE IS SLIP 63 ITSELF,
+LOCKED AND PRE-TIP (FIRST TIP 12:00 PM
+CALGARY), WHOSE GRADING TONIGHT TAKES
+FRESH 335 -> 352 AND JUDGES THE
+LEADER'S COOLING WATCH):
+plain summary: nothing blocks the
+programme today — the gates are clean
+on the live slip, the site's own check
+is green on this morning's publish,
+and tonight's grading is the next
+evidence.
+Full record: section 8 item 352.
+
+Prior stamp: 2026-12-16 (open-data haul #2 —
 ITEM 351: SEVEN MORE FREE SOURCES FETCHED,
 BENCHED AND MERGED AS TAPE EXTENSION #2:
 FOOTBALL-DATA.CO.UK, THE WHALE — 605
@@ -35035,3 +35069,105 @@ work the enlarged library under their standing
 orders; the fair-price bases (GEtrich, edushinka)
 ride on their price_source labels wherever a verdict
 quotes them.
+
+ITEM 352 (2026-12-16, daily overseer — GATES RE-AUDITED
+LIVE ON SLIP 63, ALL THREE PASS CLEAN; SITE SELF-CHECK
+GREEN ON THE MORNING PUBLISH; THE BODY'S DEC-1 PREMISES
+STALE, NOT RE-RUN):
+STATE READ: CONTINUITY through item 351, GOAL.md,
+overseer log. PROVING BOARD FIRST: board generated
+2026-12-16T00:36 Calgary, fresh 335 exactly (ledger
+943 rows, item 338); no graded games beyond the board,
+harness NOT re-run, none due. Slip 63 is LOCKED
+(item 335, locked 2026-12-15T23:30:56Z) and pre-tip;
+hero slip 63 LOCKED on the site. Rolling-double: no
+new baseline; the leader INVERSE-VANGUARD stands
+pooled 154-181, +1,084.30m, +12.95% on 335 fresh
+(item 338), its halves +24.01% / +1.95% — the second
+half thin, named as the cooling watch tonight's
+grading judges.
+GATES AUDIT (the body's step 1, run live this run
+against slip 63's own lock files in
+~/workspace/backtest/data_core/slips/):
+- LOCK GATE: PASS on all three partitions —
+  slip63.json (basketball, 4 games), slip63_soccer.json
+  (9 games), slip63_hockey.json (4 games): each
+  verdict pass=true, hard_failures=[], exit 0.
+  17 games total, matching the locked slip.
+- TOTALS FREEZE GATE: PASS — "TOTALS GATE PASS
+  slip63: 9 soccer game(s), all totals COMPLETE",
+  exit 0 (9/9, the item-335 freeze pass re-proven
+  live today).
+- GRADING-LATENCY GATE: self-test 20/20 PASS;
+  live census PASS, checked 53, failures [],
+  findings [GRADING_PENDING_63] only — slip 63
+  locked 2026-12-15T23:29:56Z (slip_state stamp),
+  deadline 2026-12-16T23:15:00-06:00, overdue
+  False. Not due until tonight, exactly as the
+  early-lock deadline rule (item 316) prescribes.
+NO programme loop is held: all three gates pass,
+so nothing below was blocked.
+VAULT (the body's step 2): NOT RE-OPENED. The
+vault opening already ran on its scheduled day,
+2026-12-01 (items 333/323/311/265 carry the same
+ruling); the feed's vault block stands at count
+461. Re-running an opening on already-opened
+rows would corrupt the out-of-sample record, so
+the honest act is the standing count, reported
+plainly: vault 461, no new opening this run.
+FORWARD / ROI (the body's step 3): FORWARD-1
+stands KILLED on the board (item 163), and today
+brought fresh confirmation, not a re-run: item
+351's in-memory smoke over the grown three-layer
+tape (605,849 games) reads FORWARD-1 at -6.23%,
+STUDY-ONLY — it stays dead on the big tape too.
+FORWARD-1b remains an unvalidated hypothesis.
+TODAY'S OUT-OF-SAMPLE EVIDENCE ALREADY LANDED
+THIS MORNING, AND IT IS SEVERE: the blind
+walk-forward lane (item 340) blind-failed
+INVERSE-VANGUARD on chapter 12 (-12.53%, 5,000
+priced) and LONGSHOT-FADE-4 on chapter 08
+(-1.78%); the blind census of the whole fleet
+(84 families) returned 1 BLIND-PASS
+(slate-shortest-favourite, +4.34% on 56 priced),
+22 BLIND-FAIL and 58 UNSCORABLE, with the
+standing graduate WORST-KING-FADE failing all
+three legs blind (-17.40%); the fair-price
+engine v1 TIED the opening price and earned no
+keep. None of that moves the fresh board — the
+library is rehearsal, never proof — and none of
+it is reported as fitted proof. TODAY'S FORWARD
+TEST IS SLIP 63 ITSELF, locked before this run:
+17 fresh games, chosen three graduates-first
+(Albacete @ 5.5, Girona @ 2.8, Memphis Grizzlies
+@ 2.08 — the Grand Pick — all above the 1.20
+floor), first tip 12:00 PM Calgary today. Its
+grading tonight takes fresh 335 -> 352, judges
+the leader's cooling watch, and judges
+BEAT-THE-CLOSE's possible 100-priced crossing
+with its counting BLOCKED per item 339.
+CAPTURE HEALTH AT AUDIT: live trail done file
+for slip 63 reads 0 finals with S63-13 named
+not-trackable — correct pre-tip; the site's
+08:57 Calgary publish ships self_check ok TRUE,
+all six items true, liar test ok, with both
+refresh stamps in the same run — the publish is
+current, no lag item open.
+MEASURED RESULT: before — gates last re-audited
+live at item 338's grading flip (on slip 62);
+after — all three gates PASS live on slip 63
+with the numbers above, vault standing at 461
+un-re-opened, FORWARD-1's death re-confirmed on
+the grown tape, and the day's forward evidence
+named as slip 63's grading tonight. No ledger,
+board, record or settled figure moved by this
+run; nothing published by this run (the bridge
+publishes).
+NEXT: slip 63 grading tonight (fresh 335 -> 352,
+deadline 23:15 local) judging the cooling watch
+and the blocked beat-the-close crossing; payer
+sprint #6 = META-FOLLOWER (item 339); slip 64
+intake owes the first lived two-slate split
+(item 346); supervisor proxy-env durable cure
+(item 308) still owed server-side via the main
+chat.
