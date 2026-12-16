@@ -1,4 +1,28 @@
 Last updated: 2026-12-16 (programme #4
+supplement #5 — ITEM 357: THE CONVERGENCE
+FILED — A WRONG-PRICER CENSUS GRADING
+THE BOOKMAKERS THEMSELVES AS PRICERS
+ACROSS 25 YEARS OF PER-BOOK PRICES;
+THE COVERAGE SPLIT RUN ACROSS THE
+WHOLE BOARD BEFORE THE 400-GAME
+PROVE-OR-PARK LINE; THE FIELDS BUILD
+ORDER FROM THE FIELDS-FIRST AUDIT
+COMMISSIONED — SCORES BANKED, A
+STAMP-AND-DERIVE PASS, A LIBRARY-WIDE
+ELO; THE OWNER'S BOOKMAKER LENS
+RECORDED AS GENERATION PRINCIPLE
+P4-P4 — THINK LIKE THE BOOKMAKER,
+HUNT THE TRAPS): plain summary: the
+day converged on one sentence — the
+project has only ever had one strategy,
+finding a systematically wrong pricer —
+and this supplement grades the pricers
+not yet graded: the books themselves.
+All three entries are commissioned;
+supplement #5 carries no rule text.
+Full record: section 8 item 357.
+
+Prior stamp: 2026-12-16 (programme #4
 supplement #4 — ITEM 355: THE SECOND HARVEST
 FILED — THE FAIR-PRICE LINE'S SECOND CHAPTER
 SPENT ON THE UNPRICED GAMES; NEGLECT-
@@ -35476,3 +35500,75 @@ no verdict. This item registers no scores, moves
 no board figure, and changes no proof bar,
 graduation rule, chosen-bet rule or board scoring;
 it pre-registers only the bar for the SSSS1 test.
+ITEM 357 (2026-12-16, owner order + overseer filing
+— PROGRAMME #4 SUPPLEMENT #5, "THE CONVERGENCE"):
+The owner asked the existence question again and the
+overseer answered with the convergence: everything
+since the second harvest (item 355) has pointed at
+one sentence — the project has only ever had one
+strategy, finding a systematically wrong pricer.
+Fading Vanguard worked because Vanguard is a wrong
+pricer; the neglect finding (supplement #3, SSS1) is
+our own book being a wrong pricer where nobody
+checks its work; corpse-hunting is wrong pricers who
+publish picks; and every failure of the day — three
+fair-price runs (supplement #2 SS1; supplement #3
+SSS8; supplement #4 SSSS1, the line closed at item
+356's bar), the census's price-pattern families, a
+name-keyed Elo worse than a coin flip — failed the
+same way, trying to know more than the prices
+instead of finding a pricer who is systematically
+wrong. In the same message the owner added a
+directive of his own: look at the numbers the way
+bookmakers do — books set certain odds to trick the
+majority and make money; "we wanna think like
+them." That directive is recorded in the map as
+generation principle P4-P4, the bookmaker lens,
+sibling to principles P4-P2 and P4-P3: every
+candidate-generation pass asks of each price who set
+it, what money they were trying to attract or
+avoid, and where the trap they built becomes the
+payer. The owner answered the list with "Full send"
+(~12:28 PM Calgary). The list's items 1-3 are filed
+as supplement #5 entries SSSSS1-SSSSS3 in
+programme4/MAP.md, which this item incorporates by
+reference; its item 4 — the framing truth, that two
+claims survive the day and the calendar, not
+imagination, is the bottleneck — is a statement, not
+an entry. THE ENTRIES: SSSSS1 a wrong-pricer census
+(COMMISSIONED — a separate agent runs it; this
+filing does not run it): grade the bookmakers
+themselves as pricers across the haul's 25 years of
+per-book prices — the raw files carry twenty-plus
+individual books' prices per game — calibration by
+book × league × era × price band, shading measured
+against the market consensus, and the favourite-
+longshot bias per book; the hunt is for a
+systematically soft book whose outliers can be
+faded with the payer named in advance — the neglect
+idea at library scale, and the one hunt on any of
+today's lists for a payer not already named. SSSSS2
+the coverage split run across the whole board
+(COMMISSIONED): the neglect split (supplement #3,
+SSS3) was computed for the two fades because the
+contradiction pointed there; every candidate with
+60+ fresh priced bets now gets the same split —
+covered vs uncovered — before the 400-game prove-
+or-park line (item 291) lands, so any family whose
+fresh record is secretly a neglect record is known
+while the knowing is cheap; analysis only, no
+chapters spent. SSSSS3 commission the fields build
+order (COMMISSIONED): the fields-first capture audit
+(SSSS5) was the map; its build order is now
+commissioned work — bank the full-time scores from
+the raw haul files (6 kinds unblocked), then the
+stamp-and-derive pass over data already held —
+closing pair, opening pair, sharp reference pair,
+overround, brand flag, rest pair (10 kinds fully,
+zero new capture) — then the library-wide Elo (6
+kinds); roughly twenty-two unscorable kinds
+converted to testable without a single new data
+source, the largest single unblock available to the
+project. This item registers no scores, moves no
+board figure and changes no rule; supplement #5
+adds no rule text.
