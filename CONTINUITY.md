@@ -1,4 +1,30 @@
-Last updated: 2026-12-16 (daily overseer —
+Last updated: 2026-12-16 (programme #4
+supplement #3 — ITEMS 353-354: THE
+EVIDENCE LIST FILED — THE NEGLECT
+FAMILY, COVERAGE AS A GRADED FIELD AND
+THE TWO-FADES TEST COMMISSIONED; THE
+CENSUS SURVIVOR'S 56 GAMES UNDER AUDIT
+BEFORE ANY CELEBRATION; CHAPTER
+CONTENT-STAMPS AND A WHO-PAYS LIAR-
+TEST COMMISSIONED AS THE HARDENING
+PAIR; THE SOCCER SPRINT FIRES OUT OF
+TRANCHE ORDER; FAIR-PRICE V2'S DEATH
+PRE-REGISTERED IN FULL AT ITEM 354 —
+ONE BLIND SOCCER CHAPTER, BEAT 0.0239
+OR THE PRICING LINE DIES):
+plain summary: the morning's evidence wrote this list
+— the fade's edge lives where the
+sharp book never priced, the census
+left one thin survivor and two defects
+in our own house, and the haul made
+soccer the library's centre of
+gravity. Every item on it is
+commissioned and running; the only
+rule text is the pricing line's pre-
+committed death.
+Full record: section 8 items 353-354.
+
+Prior stamp: 2026-12-16 (daily overseer —
 ITEM 352: GATES RE-AUDITED LIVE ON
 SLIP 63, ALL THREE PASS CLEAN — LOCK
 PASS ON ALL THREE PARTITIONS
@@ -35171,3 +35197,134 @@ intake owes the first lived two-slate split
 (item 346); supervisor proxy-env durable cure
 (item 308) still owed server-side via the main
 chat.
+ITEM 353 (2026-12-16, owner order + overseer
+filing — PROGRAMME #4 SUPPLEMENT #3, "THIS
+MORNING'S EVIDENCE WROTE A NEW LIST"): The owner
+asked the existence question again and the
+overseer answered, for the first time, with a list
+it did not invent: the morning's own evidence
+wrote it — the blind census of the fleet and the
+contradiction analysis (supplement entries S1/S2,
+run and reported this morning), the open-data haul
+#2 (item 351) and fair-price engine v1's verdict
+(supplement #2, entry SS1). The owner answered it
+with "Full send" (~8:55 AM Calgary). The list's
+items 1-8 are filed as supplement #3 entries
+SSS1-SSS8 in programme4/MAP.md, which this item
+incorporates by reference; its item 9 is recorded
+in the map as a status note tied to item 348, not
+an entry; its item 10 is the morning's honest
+summary, a statement, not an entry. THE ENTRIES:
+SSS1 hunt the unpriced games — the NEGLECT family
+(COMMISSIONED — a separate agent runs it; this
+filing does not run it): the fade's fresh edge
+concentrates in the 73 games the sharp book never
+priced at all (50-23, +29.14%), which names a
+payer none of the earlier lists had — neglect:
+small leagues, early cup rounds, fixtures too
+minor for the sharp market to bother with, priced
+soft by our book anyway; the capture aim reverses
+with it — stop dropping the messy fixtures and
+start preferring them. SSS2 coverage as a graded
+field (COMMISSIONED): from the next lock onward
+every game carries a flag — did a sharp closing
+price exist for it — and every strategy's fresh
+record splits covered vs uncovered, a new lens
+beside the closing-price lens. SSS3 the two fades
+may be one bet (COMMISSIONED as analysis inside
+the neglect commission): worst-king-fade and the
+leader both blind-failed and both stand positive
+fresh; the test is whether both fresh edges
+concentrate in uncovered games — if they do, the
+family is the neglect bet wearing two coats,
+built, sized and judged as one. SSS4 audit the
+survivor (COMMISSIONED): slate-shortest-favourite,
+the census's one blind pass, went 56-0 at very
+short prices; all 56 games are hand-verified
+against their sources before anyone celebrates it
+— at prices that short, 56 straight wins can also
+mean stale or duplicated library rows. SSS5
+content-stamp the walk-forward chapters
+(COMMISSIONED, with SSS6, as the hardening
+commission): haul #2 redrew the chapter map from
+14 chapters to 121 and the earlier spends' labels
+now point at different games; the protections
+held, but chapters are stamped by their actual
+contents from the hardening build onward, so a
+spend names the same games forever. SSS6 a liar-
+test for the payer file (COMMISSIONED, with SSS5):
+the census followed who_pays.json and found it
+still reading SHARP-FADE-3 as payer-unnamed, two
+days after its naming was filed at item 332; the
+improvement loop gains a standing consistency
+check, filed namings against the file, every run.
+SSS7 the soccer generation sprint fires now, out
+of tranche order (COMMISSIONED): 256,138 soccer
+games in the haul, 59,757 with over/under 2.5
+lines and a referee named on every match for 25
+years — draws, totals against the line's own
+history, referee scoring rates, dead-rubber season
+endings, designable on early chapters and blind-
+tested on later ones this week; the tranche order
+was written before the data existed. SSS8 fair-
+price v2 on soccer, with a pre-committed death —
+PRE-REGISTERED IN FULL as item 354, and the v2 run
+itself COMMISSIONED. THE STATUS NOTE (the list's
+item 9, recorded in the map): item 348's 600-game
+fork needs BOTH no blind pass anywhere AND nothing
+above the luck bar; the census already produced
+one blind pass, so if the SSS4 audit holds, the
+fork is disarmed on its first leg before the board
+reaches 600 — item 348 is still read at 600 in its
+own words. This item registers no scores, moves no
+board figure and changes no rule; the only rule
+text supplement #3 adds is item 354.
+ITEM 354 (2026-12-16, pre-registration under
+programme #4 supplement #3 — FAIR-PRICE V2: THE
+PRE-COMMITTED DEATH): Supplement #3 entry SSS8.
+Fair-price v1 (supplement #2, entry SS1) tied the
+opening price on tennis and earned no keep: the
+honest fit weighted our own Elo at zero, the
+model's log-loss equalled the no-vig opening
+price's exactly, and the closing price beat both.
+V2 is the line's one soccer shot, taken on the
+data v1 never had: opening prices for 25 years of
+soccer, read from the raw football-data haul files
+in the haul #2 working papers (the merged tape
+carries closing prices only). WHAT IS PRE-
+REGISTERED HERE: fair-price v2 gets exactly ONE
+blind chapter under the walk-forward lane's
+discipline (item 340) — a chapter unspent for the
+fair-price family, the model designed and fitted
+only on games strictly before the chapter, its
+prices computed for the whole chapter before any
+closing price in it is read. On that chapter the
+engine's fair probabilities are graded by log-loss
+against the result, and its LOG-LOSS GAP is
+measured against the no-vig closing price's log-
+loss on the same games. THE BAR IS THE PUBLISHED
+STUDY'S NUMBER: the edushinka study on file
+(10,930 soccer matches, Pinnacle closing prices)
+graded its Dixon-Coles model at a log-loss gap of
+0.0239 to the close. IF V2'S GAP ON ITS ONE
+CHAPTER IS NOT SMALLER THAN 0.0239, THE FAIR-PRICE
+LINE IS DECLARED DEAD at that grading: no v3, no
+further chapters spent on pricing models, no re-
+framing of the same mechanism under a new name.
+The line may be reopened ONLY by a future
+registration that names, in the same filing, a
+materially different pricing mechanism AND a
+payer-of-error — who is systematically wrong in
+the market's prices, and why our mechanism would
+catch it. IF V2'S GAP IS SMALLER THAN 0.0239, no
+claim is made on one chapter: the line continues
+to a second blind chapter, and only a second
+chapter also beating 0.0239 earns the engine a
+standing place in the programme. The verdict is
+reported in this chat on the day the chapter is
+graded, whichever way it falls — never silently
+dropped. This item registers no scores, moves no
+board figure, and changes no proof bar, graduation
+rule, chosen-bet rule or board scoring; it pre-
+registers only the life and death of the pricing
+line.
