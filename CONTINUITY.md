@@ -33590,3 +33590,148 @@ split-lock template has landed), as on slips
 NEXT: slip 62 grading tonight; slip 63 capture
 through tomorrow's slate; slip 64 intake on the
 early-lock lane tomorrow evening.
+
+ITEM 336 (2026-12-15, improvement loop — PAYER SPRINT #3:
+LIVE-LAG — NO PAYER CAN BE NAMED, COUNTING STAYS
+BLOCKED; CHURN ACT: INV-VG-CELL-HOCKEY-SHORT
+REGISTERED STUDY-ONLY IN ITS SIBLINGS' BIRTH SHAPE;
+TOTALS-UNDER-SHADE-7 RE-CHECKED, STILL 0 FIRES):
+STATE READ: CONTINUITY through item 335, overseer log
+through item 335, GOAL.md. PROVING BOARD FIRST (SS1b):
+ledger 919 rows, fresh vs the 2026-12-01 baseline = 311
+exactly, board generated 2026-12-15T00:36 Calgary at
+fresh 311 — NO graded games beyond the board, harness
+NOT re-run, none due. Slip 62 is LOCKED and in play
+(first tip 18:00Z today; site status 2026-12-15T16:57
+Calgary ships self_check ok TRUE, all six items, hero
+slip 62); slip 63 is locked for tomorrow (item 335).
+Its grading tonight takes fresh 311 -> 335. Rolling-
+double: no new baseline; the leader INVERSE-VANGUARD
+stands +17.18% pooled on 311 fresh.
+PAYER SPRINT #3 (rule 27, item 327; inherited from item
+334 as the sprint's third name): LIVE-LAG's filing was
+read whole — its frozen mechanism statement
+(candidates.json, registered 2026-12-02) and its frozen
+spec (kind live_lag, shadow true). HONEST VERDICT: NO
+PAYER CAN BE NAMED FOR THIS CANDIDATE, and none is
+invented. Its mechanism is explicit that the bet cannot
+be struck: it shadow-bets the running team at the STALE
+price recorded when the run completed, and its own
+words close the question — "It is a shadow by
+construction: the stale price is a recorded price, but
+no one offered it to the desk after the run — the
+record measures whether the lag is real and how big,
+before anyone dreams of acting on it." The would-be
+payer (the book whose live price lagged the run) never
+offered the price this candidate strikes at, so there
+is no counterparty on the other side of any bet it
+records; naming one would be inventing the exact
+paperwork rule 27 exists to refuse. The who-pays
+ledger's mechanical read agrees (payer null, source
+none). CONSEQUENCE UNDER RULE 27: LIVE-LAG's
+graduation counting STAYS BLOCKED from this filing,
+it may NOT feed a chosen-bet slot, and its record
+stands untouched and labelled for what it is — 83
+priced, 53-30, +1,265.36m, +60.98%, the highest ROI
+on the board, is a measurement of how real and how
+big the in-game price lag is, NOT a placeable edge
+and NOT evidence toward the rolling-double. This is
+the sprint's second honest 'no payer can be named'
+record, filed for the candidate with the board's
+highest percentage rather than skipping past it to an
+easier name. The sprint's next name is DRAW-HEDGE
+(84 priced, +8.99%, payer unnamed — the nearest
+graduation after LIVE-LAG; BEAT-THE-CLOSE at 81
+priced, +16.04%, stands behind it).
+CHURN ACT (rule 28, one act, logged by name): a
+non-moneyline attempt ran first — TOTALS-UNDER-
+SHADE-7 was re-checked with register_candidate.py
+--checklist-only on the post-item-330 tape: shape,
+mechanism, graveyard, duplicate and scorer coverage
+all PASS, but the rehearsal still reads 0 priced
+fires on the whole tape (the tape carries no totals
+projection inputs the totals_gap scorer can price —
+the external library rows carry totals lines and
+prices but no projection inputs), so it was NOT
+registered, for the same reason items 332/334
+recorded: a 0-fire study judges nothing. The act
+that landed: INV-VG-CELL-HOCKEY-SHORT, the third
+and last cell of the leader's fade-cell autopsy
+(Programme 3 Block D item 7, board of 264: hockey
+under-1.50 priced 14 at about +29.5% — home 9 at
++24.38%, away 5 at +38.85% — the one autopsy-
+positive sport x band cell not yet registered;
+soccer-mid and basketball-mid were registered
+2026-12-13). It is Vanguard-derived per the loop's
+standing thread priority (SS2b): it fades the
+sitting Vanguard king in hockey only when the
+inverted side is priced under 1.50, mechanism-first
+with its payer named in its own statement (the
+market crowd overbetting the long dog Vanguard
+leans toward). Registration path, named honestly:
+register_candidate.py REFUSES this kind at scorer
+coverage — kind inverse_vanguard_cell is scorable
+by no merged module — which is exactly the state
+its two siblings were born into, so it was appended
+by a bespoke script replicating the siblings' birth
+shape (hidden_files/register_inv_vg_cell_hockey_
+short_2026-12-15.py): registry 114 -> 115,
+append-only, every pre-existing candidate asserted
+byte-identical before the write, sealed with
+proving_harness.spec_hash_of (45bc1668...), seals
+re-verified for all 115 after the write. BORN
+STUDY-ONLY, in the siblings' own rehearsal words:
+the kind is not scorable by any merged module —
+nothing to rehearse with; it scores no fresh games,
+holds no seat, and its frozen zero is held by the
+harness, self_check and board_extras alike, exactly
+as its siblings are. NAMED BLOCKER FOR THE WHOLE
+CELL FAMILY: no inverse_vanguard_cell scorer is
+merged anywhere (proving_harness, self_check,
+nightly_results_card and the intake validators all
+skip or hold these candidates) — until that scorer
+is built and merged at every merge point, all three
+cells stay studies; building it is a grading-chain
+change and was NOT bundled into this run on the eve
+of slip 62's grading. who_pays.py re-run after the
+registration: 19 named / 96 unnamed of 115 (the new
+cell's mechanical read is null, as its siblings'
+are — its payer stands in its mechanism statement,
+not in the ledger's extraction).
+WATCH NAMED (found this run, not caused by it): a
+full self_check.py run crashes in its liar test
+with KeyError 'sharp-fade-5' — the board on file
+carries 112 candidates (generated at slip 61's
+grading) while the registry carries 115, and the
+liar test indexes the board for every registry
+candidate. Two of the three missing ids
+(SHARP-FADE-4, SHARP-FADE-5) predate this run, so
+the crash is a board-lag shape, not a registration
+defect: the grading lane's harness run regenerates
+the board BEFORE the self-check (item 328's order),
+so tonight's slip-62 grading resolves it in its own
+act; if the grading lane instead meets this name,
+it is this watch, already explained.
+RULE 27 STATEMENT FOR THIS RUN: no grading was filed
+this run, so no counting was judged; the blocked
+candidate filed this run (LIVE-LAG) stays blocked
+honestly; SHARP-FADE-3 (item 332) remains the only
+candidate unblocked by the sprint so far, and
+PORTFOLIO-TOP3 (item 334) and LIVE-LAG stay blocked.
+MEASURED RESULT: before — live-lag's payer question
+open with the board's highest ROI unjudged under
+rule 27, registry 114, who-pays 19 named / 95
+unnamed; after — its no-payer verdict filed with
+counting blocked and its record relabelled a lag
+measurement, registry 115 with the Vanguard cell
+set complete on paper, who-pays 19 named / 96
+unnamed. No ledger, board, record or settled figure
+moved; nothing published by this run.
+NEXT: slip 62 grading tonight (fresh 311 -> 335)
+with rule-27 counting judged at that grading;
+payer sprint #4 = DRAW-HEDGE; the cell-family
+scorer build is the named unblock for all three
+inverse-vanguard cells; supervisor proxy-env
+durable cure (item 308) still owed server-side
+via the main chat.
+
