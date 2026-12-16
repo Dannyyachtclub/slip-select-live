@@ -1,4 +1,34 @@
-Last updated: 2026-12-16 (improvement loop —
+Last updated: 2026-12-16 (daily intake —
+ITEM 359: SLIP 64 LOCKED THE EVENING BEFORE
+ITS SLATE ON THE EARLY-LOCK LANE — 34 GAMES
+FOR THU DEC 17, LOCKED 2026-12-16T23:33:07Z
+(FIRST TIP 2026-12-17T09:00Z, 2:00 AM
+CALGARY, ~9.5H OF LEAD); FREEZE PASS (TOTALS
+21/21 COMPLETE), LOCK GATE PASS ON ALL THREE
+PARTITIONS, INTAKE VALIDATION PASS (34 ROWS,
+PINNED BLANK BASIS); GRAND PICK TRABZONSPOR
+@ 3.0 (AT RED STAR BELGRADE); CHOSEN THREE
+GRADUATES-FIRST — EKATERINE GORGODZE @ 7.12
+(INVERSE-VANGUARD), CADIZ @ 2.75 (WORST-KING-
+FADE), TRABZONSPOR @ 3.0 (THE GRAND PICK
+FILLING THE LAST SLOT); FIRST LOCKED TENNIS
+PARTITION (5 WTA, SHARP FEED) WITH ITS
+GRADING GAP NAMED; NO PRICED BASKETBALL ON
+THE SLATE — THE SOCCER PARTITION IS THE MAIN
+PARTITION AND CARRIES THE BET LAYER; ARMS
+LIVE, ARM BENCH 22/22, BACKSTOP CYCLE
+23:39:33Z ALL ARMS OK WITH 0 RESTARTS;
+TODAY'S SLIP 63 WAS ALREADY LOCKED AND IN
+PLAY — NO TODAY GAP; NAMED ON THE RECORD:
+30 FIXTURES DROPPED BY NAME, CONCENTRATION
+NAMED BEFORE LOCK (DRAW FAMILY 61.8%)):
+plain summary: tomorrow's slip exists, is
+locked and is being captured a full evening
+early — the owner places Gorgodze, Cadiz and
+Trabzonspor by hand. Full record: section 8
+item 359.
+
+Prior stamp: 2026-12-16 (improvement loop —
 ITEM 358: PAYER SPRINT #6 — META-FOLLOWER:
 NO PAYER CAN BE NAMED, COUNTING STAYS
 BLOCKED AT THE 60-PRICED KILL-REVIEW LINE
@@ -35727,3 +35757,117 @@ input-capture gap (totals projections, spread
 fields, ref totals lines) remains the named
 unblock for three market families, with its
 build order commissioned at item 357.
+
+ITEM 359 (2026-12-16, daily intake — SLIP 64 LOCKED
+THE EVENING BEFORE ITS SLATE ON THE EARLY-LOCK
+LANE): STATE READ: CONTINUITY through item 358,
+overseer log through the 2026-12-16 blind-tests
+entry, GOAL.md. TODAY CHECK FIRST: slip 63 is
+LOCKED and in play today (item 352: gates PASS
+live on it, first tip 12:00 PM Calgary) — NO
+TODAY GAP, nothing to re-lock. TOMORROW BUILT:
+auto_slip draft for Thu 2026-12-17 built
+2026-12-16T23:26:00Z — capture pools held 64
+fixtures, 34 carried priced, 30 dropped BY NAME
+with reasons in research_slip64_draft (3 NBA +
+18 NCAAM + 1 Europa Conference League with
+incomplete DraftKings moneyline sets on the ESPN
+feed; 8 WTA with no open moneyline on the sharp
+feed — never priced by hand). SLATE SHAPE: NO
+PRICED BASKETBALL (NBA 0 + NCAAM 0 priced), so
+there is no basketball partition — the soccer
+partition (Europa Conference League 17 + Copa
+del Rey 4 = 21) is the MAIN partition
+(slip64.json) and carries the slip-wide bet
+layer, as auto_slip stamped it; the totals
+freeze reads slip64.json + slip64_soccer.json
+and filters sport == soccer, so the 21 soccer
+games in the main partition are its census
+population. Hockey 8 (NHL). TENNIS: the FIRST
+priced tennis partition carried at a lock —
+5 WTA games from the sharp feed under item
+337's lock path (slip64_tennis.json), rates
+NOT_CAPTURED, totals NOT_AVAILABLE under the
+named freeze scope; its grading gap is named
+on the partition itself (no second tennis
+results source, no tennis score-split builder
+— locked tennis stands ungraded until a second
+source lands, exactly as item 337 declared).
+LOCK: lock_slip64.py through the item-168
+template — LOCKED 2026-12-16T23:33:07Z, first
+tip 2026-12-17T09:00Z (2:00 AM Calgary, tennis),
+last tip 2026-12-18T02:00Z, ~9.5 hours of lead.
+FREEZE PASS (wrapper exit 0; totals 21/21
+COMPLETE). LOCK GATE PASS on all three
+partitions at draft (soccer 21, hockey 8,
+tennis 5 — 0 hard failures each). INTAKE
+VALIDATION PASS BEFORE THE LOCK: intake_slip64
+(adapted from the validated slip-63 path) —
+34 rows, picks reproduce TRUE on the PINNED
+blank basis (the 2026-12-16 slip-63 grading
+fix inherited as this lock's basis; no mode
+shopping). LOCK-TIME PICKS PASS RAN (follow_
+along exit 0 — 34 locked games, 126 strategies
+read, 36 with fires; proven_leader exit 0 —
+portfolio-top3 the proven leader, 0 picks on
+this slate). SHARP COVERAGE stamped at lock by
+the template: COVERED 0 / UNCOVERED 29 /
+NOT_CAPTURED 5 — slip 64 is the first lock
+carrying the stamp, so its coverage extension
+writes at grading. CONCENTRATION NAMED BEFORE
+LOCK (builder-note §5): the draw family is
+21 of 34 card picks, 61.8% — stamped on the
+main partition. PRE-MORTEM on file: worst
+-$170.00 / likely -$7.62 / best +$590.98 at
+flat $5; Elo walked 16, fallback 18.
+KING-BUST (§5 rule 21): Quantum, Selector and
+Vanguard kings BUST on the 335 board; the draw
+desk's S64-06 fire was suppressed at build
+(2 living-king votes, needs 4), stamped in the
+bet layer. GRADUATES-FIRST (rule 16) RAN FOR
+REAL on the 335 board (generated
+2026-12-16T00:36 Calgary, after slip-62
+grading): THREE graduates — sharp-fade-3
+(+20.53% on 123 priced) FIRED NO PICKS on this
+slate; inverse-vanguard (+12.95% on 335) and
+worst-king-fade (+10.40% on 335) fill the
+first two slots with their strongest fires and
+the desk's grand pick fills the last.
+CHOSEN THREE (all above the 1.20 floor, floor
+guard 0 drops): EKATERINE GORGODZE @ 7.12
+(inverse-vanguard, S64-01, WTA — Joanna Garland
+at Ekaterine Gorgodze, tips 2:00 AM Calgary),
+CÁDIZ @ 2.75 (worst-king-fade, S64-06, Copa del
+Rey — Sporting Gijón at Cádiz, tips 11:00 AM
+Calgary), TRABZONSPOR @ 3.0 (GRAND PICK, S64-25,
+Europa Conference League — Trabzonspor at Red
+Star Belgrade, tips 1:00 PM Calgary; named gap:
+the dog's frozen differential +1.20 beats the
+favourite's +0.20 by 1.00, the largest named gap
+on the slate, priced 3.0 against a 31.81% de-vig
+share; the card pick is Draw). NEWS: NO_NBA_
+GAMES — no NBA game carried, no news step
+applies. STANDINGS-AT-LOCK NOT_CAPTURED for all
+21 soccer games (named per game); props capture
+not run (the verified route serves the NBA
+board only). ARMS: capture arms benched against
+the slip-56 template BEFORE lock (arm bench
+22/22 PASS); arms live at lock under the
+done-aware backstop on its 5-minute loop (the
+standing per-slip arming, as on slips 60-63);
+backstop first cycle 23:33:40Z restarted the two cold arms (CLV + live-trail; inwindow ok, ghost ok) and the 23:39:33Z cycle reads ALL ARMS OK with 0 restarts, ghost ok — the tennis five are named on the status as not trail-tracked (no ESPN board path), exactly as the done-aware judge accounts them. VOLUME: 34 priceable
+games — under the intake body's 60-game line,
+no second slip; the Programme-3 two-slate split
+is named on the record as not applied to this
+sub-scale slate (no split-lock template has
+landed), as on slips 61-63. FRESH PATH: slip 63
+grades tonight 335 -> 352; slip 64's grading
+takes fresh 352 -> 386. slip_state.json
+registers slip 64 LOCKED (summary total 54,
+locked 2). MEASURED RESULT: before — no slip
+for Dec 17 existed; after — slip 64 exists,
+is locked, frozen PASS and being captured a
+full evening early; the owner places Gorgodze,
+Cádiz and Trabzonspor by hand. NEXT: slip 63
+grading tonight; slip 64 plays Thu Dec 17 from
+2:00 AM Calgary, grading tomorrow night.
