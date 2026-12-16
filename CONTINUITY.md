@@ -34753,3 +34753,87 @@ as items 342 and 343 wrote it. This item
 registers no scores and moves no board figure;
 it pre-registers only how the project will
 judge itself halfway there.
+ITEM 349 (2026-12-16, owner order + overseer
+filing — PROGRAMME #4 SUPPLEMENT #2, "THE
+CUPBOARD IS NEARLY BARE"): The owner asked the
+existence question again this morning and the
+overseer answered with a 7-item list (~8:17 AM
+Calgary) that opened by refusing to pad itself:
+four lists, 121 items, already filed, gated or
+building; what remained was mostly not more
+strategies but the things around the strategies.
+The owner answered it with "Full send" (~8:19
+AM Calgary). The list's items are filed as
+supplement #2 entries SS1-SS6 in
+programme4/MAP.md, which this item incorporates
+by reference; the list's seventh item is
+recorded in the map as a principle note, not
+an entry. THE ENTRIES: SS1 the fair-price
+engine — become a pricing machine, not a
+picking machine: our own price for every game
+on the slate, published and timestamped before
+the books close, graded against the sharp
+closing price on EVERY game, fired or not. A
+pick can only be graded on games it fired on,
+which is why proof takes 1,000 games; a price
+is graded on the whole slate, and the
+walk-forward lane can grade pricing across the
+library this month. SS1 is a NEW PROVING AXIS
+and the programme's flagship, and it is
+COMMISSIONED — a separate agent builds v1
+and runs its first proof (our prices against
+the sharp close on every game of an unspent
+chapter, fired or not); this filing does not
+build it, and no other work waits on it. SS2
+the small-truth doctrine — recorded as
+PRINCIPLE P4-P2 in the map, not a queue item.
+SS3 a programme counter in the morning report
+— built-and-audited counts per tranche,
+moving daily, the way the Desk's 894 counter
+moves (QUEUED T1). SS4 kill lines for whole
+sports — PRE-REGISTERED IN FULL as item
+350. SS5 unbatch the proving day — rolling
+proving: records, stamps and burials update
+the hour they are earned (QUEUED T1/T2). SS6
+one belief prosecuted per week — the
+standing weekly red team (P4-12) sharpened:
+each week it takes the single belief the desk
+is most confident in and writes the strongest
+possible case that it is false, with numbers
+(QUEUED T1). ITEM 7 OF THE LIST, recorded as
+a principle note in the map: the bottleneck
+has moved — at midnight it was imagination;
+now it is throughput and verdicts, and the
+next list is to be written by results, not by
+the overseer. This item registers no scores,
+moves no board figure and changes no rule;
+the only rule text supplement #2 adds is
+item 350.
+ITEM 350 (2026-12-16, pre-registration under
+programme #4 supplement #2 — THE PER-SPORT
+KILL LINE): Supplement #2 item SS4. We bury
+strategies; until now we have never buried a
+sport. WHAT IS PRE-REGISTERED HERE: at the
+first grading where a sport reaches 400 fresh
+graded games, if that sport's entire active
+candidate fleet is negative in pooled real
+score, the sport PARKS. A parked sport means,
+exactly: no new registrations in it; its
+games leave the chosen-bet pool; capture
+continues for the record. UNPARKING requires
+a payer-named registration passing the
+rehearsal gate in that sport. Per-sport
+challenger rules and per-sport slice rules
+are unchanged. The verdict is read at that
+grading and reported in this chat whichever
+way it falls, for each sport that reaches the
+line — never read early, never read late,
+never silently dropped. The only chosen-bet
+change this item makes is the parked-sport
+exclusion written above; it moves no proof
+bar, no graduation rule and no part of the
+proving board's scoring, and it registers no
+scores and moves no board figure. Hockey's
+price blindness makes it the first candidate
+for this judgement — or its first
+vindication.
