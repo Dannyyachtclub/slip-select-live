@@ -1,4 +1,48 @@
-Last updated: 2026-12-16 (improvement loop —
+Last updated: 2026-12-16 (open-data haul #2 —
+ITEM 351: SEVEN MORE FREE SOURCES FETCHED,
+BENCHED AND MERGED AS TAPE EXTENSION #2:
+FOOTBALL-DATA.CO.UK, THE WHALE — 605
+FILES, 38 DIVISIONS, 2000/01 TO 2026/27,
+258,087 GAMES CONVERTED, 60,696 WITH
+OVER/UNDER 2.5 TOTALS; TALEBN PINNACLE
+SOCCER 10,930 (ALL 10,930 ALREADY IN
+FOOTBALL-DATA — MERGED 0, NAMED NOT
+HIDDEN); GETRICH NBA FAIR-CLOSE 1,315;
+EDUSHINKA NO-VIG FAIR CLOSES 11,261
+(GITHUB REPO NAMED IN THE ORDER 404s;
+KAGGLE MIRROR SERVED ANONYMOUSLY);
+AIDANCOIT TENNIS 30-DAY SNAPSHOTS 6,694;
+VALUEBETENNIS 190,580 CLOSE-PRICED
+MATCHES (OF 484,292 FETCHED — CLOSING
+ODDS ONLY EXIST FROM 2021 IN PART AND
+SYSTEMATICALLY FROM SEP 2026; OPEN-ONLY
+ROWS EXCLUDED, NEVER SUBSTITUTED);
+TENNIS-DATA 2000-2019 VIA ITS KAGGLE
+MIRROR 82,960 (THE SITE ITSELF NOT
+SCRAPED — ITS TERMS BAR IT). HAND-CHECK
+10/10 PASS. MERGED EXTENSION #2 =
+538,194 GAMES (SOCCER 256,138, TENNIS
+276,603, BASKETBALL 5,332, HOCKEY 121;
+60,515 WITH TOTALS LINES). THE TAPE IS
+NOW THREE PARTS — OUR OWN GRADED
+RECORD 1,035 GAMES (THE ONLY PROOF) +
+LIBRARY #1 66,620 + LIBRARY #2 538,194
+= 605,849 THE GATE LOADS; THE
+WALK-FORWARD LANE INHERITS ALL THREE
+THROUGH load_tape(). OWN-RECORD
+INTEGRITY HASH BYTE-IDENTICAL BEFORE
+AND AFTER. PAID SOURCES NAMED, NOT
+FETCHED: OLIVIERSportsData FULL SET,
+THEODDSGAP HISTORY. STORAGE BOX
+AUTHORISED, NOT USED)):
+plain summary: the rehearsal library
+grew nine-fold, from 67,631 games to
+605,849, without one external game
+touching the ledger, the vault or the
+fresh count. Full record: section 8
+item 351.
+
+Prior stamp: 2026-12-16 (improvement loop —
 ITEM 339: PAYER SPRINT #5 — BEAT-THE-CLOSE:
 NO PAYER CAN BE NAMED, COUNTING STAYS
 BLOCKED FOUR BETS SHORT OF THE 100-PRICED
@@ -34837,3 +34881,157 @@ scores and moves no board figure. Hockey's
 price blindness makes it the first candidate
 for this judgement — or its first
 vindication.
+
+ITEM 351 (2026-12-16, open-data fetch + bench + merge #2 —
+owner order "Find open-source game history etc" under the
+full-send programme; follows item 330's pattern exactly):
+SEVEN MORE FREE SOURCES NOW EXTEND THE REHEARSAL TAPE AS A
+SECOND SEPARATE, LABELLED LIBRARY. Working papers:
+goals/torn-bet-selector/hidden_files/open_data_2/ (raw
+downloads, fetch_fd.py, convert_open_data_2.py,
+hand_check_2.py, merge_extension_2.py, BENCH.md).
+FETCHED (every source verified free at fetch time):
+(1) football-data.co.uk — 605 of 610 files, 68.2 MB: all
+22 European divisions x seasons 2000/01..2026/27 plus
+the 16 worldwide all-seasons files (ARG, AUT, BRA, CHN,
+DNK, FIN, IRL, JPN, MEX, NOR, POL, ROU, RUS, SWE, SWZ,
+USA). Only misses: EC 2000/01-2004/05 (HTTP 300 — those
+files do not exist; the division's odds files start
+2005/06). Column drift handled honestly: closing sets
+(AvgC/MaxC/PSC/B365C) preferred where the file carries
+them (2019/20 on); pre-2019/20 files use their plain
+columns, that era's recorded match odds, and
+price_source names the basis row by row. (2) HF
+Talebn1975/ai-vs-bookmakers (CC BY 4.0): 10,930 soccer
+matches, 9 leagues, Pinnacle open+close 2022-2026.
+(3) HF GEtrich12/nba-closing-lines-ats-2025-26 (CC BY
+4.0): 1,315 NBA games — BASIS NAMED: it publishes
+de-vigged FAIR closing odds (inverted published
+probabilities), not raw book quotes; rows labelled
+getrich_fair_close, totals line the published close
+line, over/under prices the fair odds its close
+probability implies. (4) edushinka closing-odds-vs-
+results (CC BY 4.0): the GitHub repo named in the
+order RETURNS 404; the Kaggle mirror (eddieglush)
+downloaded anonymously via the signed-URL route, no
+credential, as at item 330. BASIS NAMED: files publish
+no-vig closing probabilities only; prices are the fair
+odds they imply, labelled edushinka_novig_fair_close.
+Converted: NBA 5,897, NCAAB 949, WNBA 353, NHL 133,
+soccer 430, ATP 1,722, WTA 1,777 (tennis files carry
+no scores — the winner flag settles the moneyline).
+Fetched in the same zip but EXCLUDED as non-tape
+sports: AFL, cricket, MLB, NCAAF, NFL, NRL, UFC.
+(5) HF aidancoit9203 tennis x2 (CC BY 4.0): 7,482 rows
+fetched, 6,694 converted — NAMED PLAINLY: both files
+are 30-DAY SNAPSHOTS (Dec 2026), not deep history.
+(6) Valuebetennis (CC BY 4.0): 484,292 matches fetched;
+the source itself states closing odds were recorded
+systematically only from Sep 2026 — exactly the
+190,580 rows carrying BOTH closing odds converted
+(2021 contributes 0); 47,513 open-only rows EXCLUDED,
+never silently substituted with opening prices;
+246,199 rows carried no odds at all. (7) Tennis depth
+2000-2019 via the Kaggle mirror hakeem/atp-and-wta-
+tennis-data (anonymous route): ATP 54,908 + WTA 32,053
+rows, 82,960 converted (4,001 carried no odds).
+tennis-data.co.uk itself was NOT scraped — its terms
+bar automated scraping; the mirror was used and this
+item says so. NOT FETCHED, BY DESIGN (PAID):
+oliviersportsdata US Sports Master full set (paid via
+Gumroad/Whop; free sample is 20 rows/league) and
+theoddsgap history (paid subscription). The shared
+Hetzner Storage Box was authorised and NOT used
+(~250 MB local, disk ~401 GiB free).
+CONVERSION (tape row shape; unmapped fields empty,
+never invented; favourite = lower-priced side; winner
+read off the final score / named winner): total
+561,827 rows converted — football-data 258,087 (388
+rows carried no usable 1X2 set; 60,696 carry the OU
+2.5 totals line), Talebn 10,930, GEtrich 1,315,
+edushinka 11,261, aidancoit 6,694, Valuebetennis
+190,580, Kaggle tennis 82,960.
+HAND-CHECK: 10/10 PASS (hand_check_2.py, independent
+re-derivation from the raw files: one row per family
+plus a 2000/01 plain-set football-data row, a 2023
+closing-set row with totals, and a worldwide JPN row;
+every mapped field reproduced exactly).
+MERGE (dedupe: sources in fetch order, football-data
+first; within extension #2 on date+sport+normalised
+pair; against extension #1 on date+sport+pair; against
+our own tape on sport+pair — our tape carries no
+per-game date column, so pair is the strongest key
+available, the item-330 rule kept deliberately: it
+errs conservative, our row always wins, and its cost
+is counted, not hidden. Normalisation strips
+punctuation and club-suffix tokens and applies a
+small alias map for football-data short forms;
+normalisation-assisted dedupes counted separately:
+4,118 internal, 138 vs extension #1, 768 vs own tape):
+football-data 258,087 -> 256,007 (202 ext-#1 dupes,
+1,877 own-tape pairings); Talebn 10,930 -> 0 — NAMED,
+NOT HIDDEN: every Talebn fixture is a fixture
+football-data also carries (5/5 random samples
+verified in the converted football-data set); its
+Pinnacle prices were an alternate basis for the same
+games and the football-data rows, kept first, stand.
+GEtrich 1,315 -> 758 (193 ext-#1, 364 own-tape);
+edushinka 11,261 -> 8,325 (1,285 internal, 298 ext-#1,
+1,353 own-tape); aidancoit 6,694 -> 4,489 (2,204
+internal — the two snapshots overlap); Valuebetennis
+190,580 -> 185,656 (4,903 internal, 21 own-tape);
+Kaggle tennis 82,960 -> 82,959. EXTENSION #2 TOTAL:
+538,194 games (soccer 256,138, tennis 276,603,
+basketball 5,332, hockey 121), 60,515 carrying a
+totals line (59,757 football-data OU 2.5 + 758 GEtrich
+NBA), every row tagged tape_source, in ONE separate
+file — backtest/data_core/proving/
+tape_extension_open_library_2.csv. Nothing was
+written into the ledger, the vault, proving_board.
+json or extension #1, and no external game counts as
+a fresh game. Also named: football-data matched 202
+of extension #1's 224 soccer rows by date+pair (90%;
+the misses are name-form/date edges, left standing in
+extension #1 — nothing was deleted there); the
+own-tape pair-only rule cost 3,616 rows across
+sources (every historical meeting of a pairing our
+record holds) — the conservative direction, it can
+only lose rehearsal volume, never contaminate the
+record; tennis name forms differ by source
+(Valuebetennis "Firstname Lastname" vs the mirror's
+"Lastname I."), so cross-source tennis dedupe is weak
+by construction — the eras barely overlap (mirror
+ends 2020, Valuebetennis starts 2021) and
+within-source dedupe is exact.
+THE THREE-PART TAPE, PLAINLY: our own graded record
+is 1,035 unique games and remains the only proof;
+external library #1 is 66,620; external library #2
+is 538,194; the gate now loads 605,849.
+GATE CHANGE (smallest additive, rehearsal_gate.py):
+extension #2 loads after extension #1 in load_tape();
+the walk-forward lane calls load_tape() and inherits
+all three layers with no change of its own; every
+verdict's tape_composition now reports own_record /
+external_library_1 / external_library_2 alongside the
+unchanged external_library total, and per-fire
+provenance splits the same way (fires_external_
+library_1 / _2). The three legs and thresholds are
+untouched. INTEGRITY: the own record's hash (item-330
+construction) is byte-identical before and after:
+sha256 6c66ca1d34d25b5dde7a07fd86c553ec3c718bf34e0
+e5f778e12f2f698c1768c. SMOKE PROOF (in-memory only):
+FORWARD-1 over the three-layer tape — 605,738 priced
+fires split 924 own / 66,620 library #1 / 538,194
+library #2, summing exactly to priced; verdict
+STUDY-ONLY (ROI -6.23%, floor + shuffle failed) —
+FORWARD-1 stays dead on the big tape too.
+CONSEQUENCE, RECORDED NOT ACTED ON: rule 26's
++100-games growth clause is satisfied many times
+over and the walk-forward lane's unspent chapters
+just grew by half a million games. NO re-rehearsals
+were run here; that is the loops' churn work.
+NEXT: the improvement loop and the walk-forward lane
+work the enlarged library under their standing
+orders; the fair-price bases (GEtrich, edushinka)
+ride on their price_source labels wherever a verdict
+quotes them.
