@@ -35435,3 +35435,44 @@ no rule text — SSSS1's second chapter runs under the
 continuation item 354 pre-registered for a line that
 beats its bar, spent on the materially different
 ingredient that item's own report required.
+ITEM 356 (2026-12-16, pre-registration — FAIR-
+PRICE ON UNPRICED GAMES: THE BAR, clarifying item
+354 for the supplement #4 SSSS1 test): Item 355's
+supplement #4 entry SSSS1 spends the fair-price
+line's second chapter on games carrying no sharp
+price; item 354 pre-registered the line's
+continuation in the terms of its first test — a
+log-loss gap to the no-vig close against the
+0.0239 bar — but on unpriced games no sharp close
+exists, so that bar cannot judge this test. This
+item writes the bar for the SSSS1 test now, before
+its run reports. WHAT IS PRE-REGISTERED HERE:
+FAIR-PRICE ON UNPRICED GAMES — THE BAR (clarifying
+item 354 for the SSSS1 test). A game is sharp-
+unpriced if it carries no Pinnacle price, open or
+close, but carries at least one other book's price
+or a market-average price. The engine prices such
+games from team-strength state fitted only on
+earlier matches, with no market price of the
+target game as an input. The test grades at least
+500 sharp-unpriced games from one chapter-sized
+block. PASS requires the model's mean log-loss to
+be strictly SMALLER than the mean log-loss of the
+best available non-sharp price for the same games
+(de-vigged market-average close where present,
+else median book close) — a tie is not a pass; two
+engines have already taught this desk that a tie
+means a mirror. A pass earns the fair-price line a
+standing place on the neglect frontier only; it
+says nothing about covered games, where items
+340-era v1 and item 354-era v2 stand as graded. A
+fail closes the fair-price line entirely: no
+further chapters are spent on pricing models in
+any room, unless a future registration names a
+materially different pricing mechanism and a
+payer-of-error. The covered-games control graded
+in the same run is reported alongside and carries
+no verdict. This item registers no scores, moves
+no board figure, and changes no proof bar,
+graduation rule, chosen-bet rule or board scoring;
+it pre-registers only the bar for the SSSS1 test.
