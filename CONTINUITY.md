@@ -34206,3 +34206,103 @@ projections + spread fields) is now the named
 unblock for two market families. Supervisor
 proxy-env durable cure (item 308) still owed
 server-side via the main chat.
+ITEM 340 (2026-12-16, overseer build on the owner's
+voice-call design — THE BLIND WALK-FORWARD LANE):
+The owner designed it on this morning's call: a
+frozen rule picking blind from a slip it has never
+seen, results revealed only after the pick, IS a
+blind test of that rule — the contamination lives
+in the designing and choosing, not the picking.
+Built as backtest/data_core/proving/walk_forward.py
+on the rehearsal gate's own machinery
+(rehearsal_gate.rehearse, unmodified): the tape
+(67,655 games — our own record 1,035 + the open
+library 66,620, item 330) is split into sealed
+chapters. OWN-RECORD (our 1,035) is DESIGN-ONLY
+forever — every living spec grew up alongside it,
+so it can never be a blind test chapter. The
+library, sorted by the date in its slip tag
+(OL-YYYY-MM-DD) then game_id, is cut into blocks
+of 5,000: CH-01 (2000-10-31 -> 2010-02-26) through
+CH-13 (2025-11-27 -> 2026-02-28), plus CH-14
+(1,620 games, 2026-02-28 -> 2026-10-17).
+INTEGRITY CORE: walk_forward_spend_ledger.json —
+append-only (segment x family) spend entries. A
+tested chapter is SPENT for that family forever,
+whatever the verdict; a second test is refused
+before any scoring. The ledger writer asserts the
+on-disk prefix is unchanged before appending.
+PASS BAR: the rehearsal bar unchanged (beat the
+coin-flip control, ROI >= +1.00%, shuffle above
+the 95th percentile) PLUS the discovery tax: with
+n candidates tried on a chapter the shuffle bar
+rises to the (100 - 5/n)th percentile (n=1 ->
+95.0, n=2 -> 97.5). Verdicts: BLIND-PASS /
+BLIND-FAIL / UNSCORABLE (zero fires or an
+unrebuildable kind — the reason is reported, no
+score is ever guessed). SCOPE: the lane promotes
+within the fresh queue ONLY. It writes only the
+spend ledger and walk_forward_report.json; it
+touches no board, graduation, chosen-bet or
+exporter state. A BLIND-PASS is a stronger screen,
+not fresh proof.
+BENCH (hidden_files/walk_forward_bench.py,
+throwaway ledger): ALL PASS 7/7 — longshot-fade-4
+(price_band, scorable) end-to-end across two
+chapters (CH-08: 1,799 priced, -1.78%; CH-10:
+1,683 priced, -1.66%; both BLIND-FAIL on the
+floor); the ledger refused a repeat family test
+on a spent chapter, refused a same-family sibling
+on the spent chapter, and refused any test on
+OWN-RECORD. Bench also exposed an honest zero:
+trap-fav-fade's band (favourites at 2.2-3.0) is
+empty by construction on two-way library chapters
+— a favourite is the shorter price, so the band
+only exists in three-way soccer.
+FIRST REAL RUNS (real ledger, 6 spends):
+longshot-fade-4 on CH-08: 1,799 priced, 1591-208,
+-1.78% — BLIND-FAIL (floor + shuffle).
+inverse-vanguard on CH-12 (2022-03 -> 2025-11,
+all-library basketball era): 5,000 priced,
+1764-3236, -12.53% — BLIND-FAIL on all three
+legs, under a taxed bar of 97.5 (second candidate
+on the chapter). NAMED PLAINLY: the fresh board's
+leader does NOT reproduce on this blind library
+chapter; its fresh edge may live in our own
+record's era and mix, and the lane now says so
+with numbers instead of letting the rehearsal
+imply otherwise.
+UNSCORABLE on the day (no score faked): trap-fav
+-fade on CH-09 (band empty, zero fires),
+totals-under-shade-4 on CH-12 (zero fires — the
+library carries no totals projections),
+spread-line-gap-half on CH-13 (zero fires — no
+cross-book spread fields on the tape; the same
+input-capture gap item 339 named), weather-under
+on CH-13 (kind cannot be rebuilt per game). The
+first three were recorded BLIND-FAIL/thin under
+the lane's first verdict mapping; the corrected
+mapping (zero fires = UNSCORABLE) is in the code
+and the reclassification is stated on
+walk_forward_report.json — the spend entries
+stand as written, the ledger being append-only.
+UNSCORABLE CLASSES NAMED for the lane: king-pick
+kinds (need king picks the library rows do not
+carry), cross-book spread kinds, totals kinds
+needing projections the library lacks,
+inverse-vanguard cell kinds, and every kind the
+board's pick helpers cannot rebuild per game
+(staking overlay, portfolio, futures, weather).
+MEASURED RESULT: before — rehearsal was the only
+screen and the whole tape was spent the moment a
+spec looked at it. After — 13 sealed library
+chapters stand unspent except the 6 spends above;
+every future family gets at most one blind test
+per chapter, taxed by how many tried before it.
+No ledger, board, record or settled figure
+moved; nothing published by this build.
+NEXT: the improvement loop may run one blind
+test per run as churn-adjacent work (naming the
+candidate and chapter in its filing); the
+cross-book input-capture gap remains the named
+unblock for the spread and totals families.
