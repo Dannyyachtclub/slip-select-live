@@ -1,4 +1,48 @@
-Last updated: 2026-12-15 (tennis lock-path landing —
+Last updated: 2026-12-16 (improvement loop —
+ITEM 338: SLIP 62 GRADED, FRESH 311 -> 335 —
+ALL 24 GAMES TWO-SOURCE (TRAIL FINALS +
+SPORTRADAR, NHL.COM / OFFICIAL SITES AS
+CITED), ZERO DISAGREEMENTS; LEDGER
+919 -> 943; ONE BURIAL — ML-SHADOW-2'S
+HOCKEY SLICE (79 PRICED, -2.02%); LEADER
+INVERSE-VANGUARD POOLED 154-181,
++1,084.30m, +12.95% ON 335 (SLIP 62
+ALONE 7-17, -251.20m, -41.87% — ITS
+WORST SLIP ON RECORD; IT KEEPS BOTH
+CHALLENGER CROWNS, BASKETBALL +17.93%
+AND SOCCER +14.50%); THE ITEM-287 FLIP
+RULE DOES NOT FIRE (ROLLING 100
++10.86%); SPLIT HALVES BOTH POSITIVE
+(+24.01% / +1.95% — THE SECOND HALF
+IS NOW THIN, NAMED AS THE WATCH);
+DESK CHOSEN 1-2, +$0.50 (CE EUROPA
+WON); ALL THREE GATES PASS AFTER THE
+SLIP_STATE FLIP (GRADING-LATENCY PASS
+CHECKED 53, ONLY GRADING_PENDING_63).
+PAYER SPRINT #4 (RULE 27): DRAW-HEDGE —
+NO PAYER CAN BE NAMED FROM ITS FROZEN
+MECHANISM (A HEDGE CONDITION, NOT A
+COUNTERPARTY); ITS COUNTING STAYS
+BLOCKED (84 PRICED, +8.99%, RECORD
+UNTOUCHED). CHURN ACT (RULE 28):
+TOTALS-UNDER-SHADE-4 REGISTERED,
+BORN STUDY-ONLY — 0 PRICED FIRES ON
+THE WHOLE TAPE EVEN AT -4.0, NAMING
+THE TOTALS FAMILY'S REAL BLOCKER AS
+SPARSE PROJECTION INPUTS ON THE TAPE,
+NOT A WRONG THRESHOLD (REGISTRY
+115 -> 116, SEALS VERIFY FOR ALL 116)):
+plain summary: slip 62 is graded and
+on the board — the proof count is 335,
+the leader had its worst slip yet but
+keeps both crowns and stays positive
+on both halves, one hockey slice is
+buried, and the totals family's
+starvation is named as missing inputs
+rather than a wrong idea.
+Full record: section 8 item 338.
+
+Prior stamp: 2026-12-15 (tennis lock-path landing —
 ITEM 337: TENNIS WIRED INTO THE LOCK PATH
 (PROGRAMME 3 ITEM 1 FOLLOW-UP, OWNER
 APPROVED TONIGHT): CAPTURE VIA THE SHARP
@@ -33895,3 +33939,120 @@ tennis lock can grade; exporter tennis labelling check
 before the first tennis lock publishes; payer sprint
 #4 = DRAW-HEDGE and slip-62 grading proceed on their
 own lanes.
+
+ITEM 338 (2026-12-16, improvement loop — SLIP 62 GRADED,
+FRESH 311 -> 335; PAYER SPRINT #4: DRAW-HEDGE, NO PAYER
+CAN BE NAMED, COUNTING STAYS BLOCKED; CHURN ACT:
+TOTALS-UNDER-SHADE-4 REGISTERED STUDY-ONLY, REGISTRY
+115 -> 116):
+STATE READ: CONTINUITY through item 337, overseer log
+through item 337, GOAL.md. PROVING BOARD FIRST (SS1b):
+at run start ledger 919 rows ending S61-18, board
+fresh 311 (generated 2026-12-15T00:36 Calgary) — no
+graded games beyond the board, BUT slip 62's trail was
+complete (live_slip62_done.json: all 24 final, none
+not-trackable; last tips 02:30Z) and its grading was
+the named next evidence in items 333/336/337. Rolling-
+double stands in SS1/SS4: FORWARD-1 killed (item 163);
+goal measured only on fresh out-of-sample evidence;
+no new baseline this run.
+EXECUTED — THE GRADING (the item-321/328 pattern):
+second sources in three parallel passes (independent
+of ESPN): Sportradar for all 24 trail finals, with
+NHL.com on the 11 hockey games and official sites
+(FC Barcelona, Monmouth, OVC, ETSU, UNC, Dayton) as
+cited in the results file — 24/24 AGREE exactly, zero
+disagreements, no third source needed. Soccer
+shootouts noted honestly (S62-03 Bologna won 2-1,
+S62-04 Antequera won 4-2, S62-05 Sevilla won 2-0);
+ledger scores are the regulation 1-1s the trail
+recorded. Results file built by
+hidden_files/item338_build_results_slip62_2026-12-16.py
+-> results_slip62_candidate.json; winners from the
+LOCK's favourite field (fav 11 / dog 10 / draw 3);
+intake validation PASS before the append.
+auto_grade slip 62 in ONE pass: every stage ok
+through margin-Elo (intake append ledger 919 -> 943,
+harness --canonical 164s, results card, calibration,
+autopsy); halted only at self-check on
+ledger_totals + published_board, the standing
+publish-lag pair (the exporter re-derives both at
+publish, items 214/235/322). Lane-3 + market records
+standalone after: fresh=335, corpses 32, who-pays
+19/115 named in that file (the CONTINUITY filings
+govern rule-27 counting, as at items 332-336).
+slip_state flipped in the item-321 shape (graded
+40 -> 41, locked 2 -> 1; no tracker file exists for
+slips 59-63, named at item 321). GATES AFTER THE
+FLIP: grading-latency PASS checked 53, only
+GRADING_PENDING_63 (deadline tonight 23:15 local);
+totals PASS 6/6 complete; lock PASS on all three
+partitions (basketball 7, soccer 6, hockey 11).
+MEASURED RESULT: before — fresh 311, ledger 919,
+slip 62 LOCKED with all finals played but ungraded.
+After — fresh 335, ledger 943, board generated
+2026-12-16T00:36 Calgary. ONE BURIAL: ml-shadow-2's
+hockey slice under the kill rule (79 priced, 49-30,
+-39.99m, -2.02%; its basketball and soccer slices
+were already buried 2026-12-07). Leader
+INVERSE-VANGUARD pooled 154-181, +1,084.30m,
++12.95% on 335 (slip 62 alone 7-17, -251.20m,
+-41.87% — its worst slip on record); challenger in
+basketball (124 priced, +17.93%) and soccer (132
+priced, +14.50%); hockey 79 priced +2.54%, no
+challenger. Desk chosen 1-2, +$0.50 at grading —
+CE Europa @ 3.1 won, Zamora CF and the Grand Pick
+NC State lost (results card slip 62).
+RULE 27 COUNTING AT THIS GRADING: the three
+graduates' payers stand named (inverse-vanguard,
+worst-king-fade at item 328; sharp-fade-3 at item
+332) — their crowns and chosen-slot feeding count.
+PAYER SPRINT #4 — DRAW-HEDGE (named as this sprint's
+target in item 337's NEXT): NO PAYER CAN BE NAMED.
+Its frozen mechanism names a condition (a slip with
+>= 10 draw-consensus fires is draw-concentrated) and
+a beneficiary scenario (the dog profits if the
+consensus wave is wrong in the favourites'
+disfavour), but no counterparty class whose
+systematic error pays it — the dog prices it takes
+are the market's ordinary prices, and "the kings'
+consensus is wrong" is a hope about the desk's own
+kings, not a named payer. Its graduation /
+challenger / chosen-slot counting STAYS BLOCKED
+until a payer is named in a filing; its record is
+untouched (84 priced, 22-62, +188.75m, +8.99%).
+FLIP RULE (item 287) EVALUATED: rolling 100 =
+S57-30..S62-24, 44W-56L, +271.46m, +10.86% — not
+below zero, DOES NOT FIRE. COOLING WATCH (item 288
+shape): split halves +24.01% (167) / +1.95% (168) —
+both positive, the leader survives its lane-3
+prosecution on every cut except the 1.50-1.99 price
+band (-3.40% on 96), but the second half is now far
+below half the first: the cooling shape is NAMED as
+the standing watch for the slip-63 grading, not a
+verdict.
+CHURN ACT (rule 28): TOTALS-UNDER-SHADE-4
+registered via the scripted flow (spec in
+hidden_files/spec_totals_under_shade_4.json) — the
+under-only totals mutation at -4.0, sibling rung to
+TOTALS-UNDER-SHADE-7 (-7.0, item 332/336, never
+registered). Born STUDY-ONLY under the rule-26
+rehearsal gate: 0 priced fires on the whole tape
+even at -4.0 — the same zero its -7.0 sibling
+showed, which names the totals family's real
+blocker honestly: totals projection inputs are
+sparse on the tape, so no under-shade threshold can
+fire there; the defect is input capture, not the
+threshold. Registry 115 -> 116, append-only,
+originals byte-identical, seals verify for all 116.
+It scores no fresh games until a re-rehearsal after
+the tape grows by 100 games.
+NEXT: slip 63 plays today (first tip 18:00Z);
+grading takes fresh 335 -> 352. Payer sprint #5
+inherits the unnamed nearest-graduation queue
+(beat-the-close, 96/100 priced, is next by that
+measure). The totals input-capture gap named here
+is the totals family's unblock. Supervisor
+proxy-env durable cure (item 308) still owed
+server-side via the main chat.
+
