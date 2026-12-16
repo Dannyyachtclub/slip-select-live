@@ -34669,3 +34669,87 @@ is reported at slip 64's intake either way. This
 item changes no part of the two/three-slate
 policy; it pre-registers only how the policy
 will be judged.
+ITEM 347 (2026-12-16, owner order + overseer
+filing — PROGRAMME #4 SUPPLEMENT, "WHAT THIS
+MORNING'S RESULTS WROTE"): The owner asked the
+existence question a fifth time this morning
+and the overseer answered with a new 13-item
+list — not a repeat of the four lists filed at
+item 341, but a list written by the morning's
+own results: the blind walk-forward lane's
+first verdicts (item 340, the leader
+blind-failing on a library chapter) and the
+open-data haul then in flight. The owner
+answered it with "Full send" (~8:13 AM
+Calgary). The 13 items are filed as supplement
+entries S1-S13 in programme4/MAP.md, which this
+item incorporates by reference. THE ENTRIES:
+S1 a blind census of the whole fleet and S2
+the contradiction analysis (the leader wins on
+our lock prices and blind-fails on other
+books' closing prices; its 335 fresh wins
+split by lock-price staleness against the
+close) are COMMISSIONED — a separate agent runs
+them; they are not queue items, this filing
+does not run them, and no other work waits on
+them. S3 ghost kings for the library (QUEUED
+T3); S4 chapter economics (QUEUED T1); S5 the
+soccer-first generation sprint (QUEUED T3);
+S6 opening prices as a new sense organ (QUEUED
+T2); S7 the referees study (QUEUED T3); S8 the
+server move — CROSS-REFERENCE ONLY to blocked
+entry B1 in the programme map, not duplicated;
+the overseer records here that it has named
+the server move the single highest-value
+survival act on any of the five lists, and it
+still waits on the owner's one Chrome step,
+coordinated through the main chat. S9 the
+mid-course verdict at 600 games —
+PRE-REGISTERED IN FULL as item 348. S10 a
+second price source for hockey —
+CROSS-REFERENCE ONLY to P4-34, not duplicated.
+S11 the gate-breaker factory (QUEUED T4). S12
+the owner's own picks, graded — the candidate
+already exists (item 241; map entry P4-59);
+this supplement records it as an OPEN
+INVITATION and builds no new machinery. S13
+bet the calendar — fixture congestion and
+dead-rubber dates as a family (QUEUED T3).
+This item registers no scores, moves no board
+figure and changes no rule; the only rule text
+the supplement adds is item 348.
+ITEM 348 (2026-12-16, pre-registration under
+programme #4 supplement — THE MID-COURSE
+VERDICT AT 600 GAMES): Supplement item S9.
+WHAT IS PRE-REGISTERED HERE: at the first
+grading where the proving board reaches 600
+fresh games, TWO QUESTIONS are asked, in this
+order and in these words. (1) Has any candidate
+passed a blind walk-forward chapter under the
+lane at item 340 — a BLIND-PASS standing in
+walk_forward_report.json at that grading?
+(2) Does any candidate stand above its luck
+bar on the board at that grading? IF THE
+ANSWER TO BOTH IS NO, then from that grading
+the daily cadence drops to maintenance —
+intake, capture, grading and the site keep
+running; new-family generation and new builds
+stop — and the machine's primary work becomes
+corpse-hunting external pickers (programme #4
+tranche 4, P4-52, promoted to the front of the
+queue) until the 1,000-game verdict is read.
+IF EITHER ANSWER IS YES, the cadence stands as
+it is and this verdict is recorded as NOT
+TRIGGERED, with the passing candidate or the
+above-bar candidate named. The verdict is
+reported in this chat on the day it is read,
+whichever way it falls — never silently
+dropped, never read early, never read late.
+THE HONESTY CLAUSE AT ITEM 342 IS UNCHANGED:
+this mid-course verdict moves no proof bar,
+ends no project and softens no wording; the
+1,000-game verdict will still be read exactly
+as items 342 and 343 wrote it. This item
+registers no scores and moves no board figure;
+it pre-registers only how the project will
+judge itself halfway there.
