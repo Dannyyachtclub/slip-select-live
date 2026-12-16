@@ -1,4 +1,42 @@
 Last updated: 2026-12-16 (improvement loop —
+ITEM 339: PAYER SPRINT #5 — BEAT-THE-CLOSE:
+NO PAYER CAN BE NAMED, COUNTING STAYS
+BLOCKED FOUR BETS SHORT OF THE 100-PRICED
+CHALLENGER LINE (96 PRICED, 54-42,
++367.42m, +15.31% — ITS FROZEN MECHANISM
+NAMES A PRICE COMPARISON, NOT A
+COUNTERPARTY, AND IT IS A SHADOW BY ITS
+OWN WORDS: THE FILTER CAN ONLY BE KNOWN
+AFTER THE CLOSE IT BEATS, SO NO PLACEABLE
+BET EVER FACES A PAYER THROUGH IT).
+CHURN ACT (RULE 28): SPREAD-LINE-GAP-HALF
+REGISTERED, BORN STUDY-ONLY — 0 PRICED
+FIRES ON THE WHOLE TAPE EVEN AT A 0.5
+GAP, NAMING THE SPREAD FAMILY'S BLOCKER
+AS THE SAME INPUT-CAPTURE GAP AS TOTALS:
+THE CROSS-BOOK SPREAD FIELDS ARE NOT ON
+THE TAPE (REGISTRY 116 -> 117, SEALS
+VERIFY FOR ALL 117; ITS PAYER IS NAMED
+IN ITS OWN STATEMENT AND THE WHO-PAYS
+LEDGER NOW READS 21 NAMED / 96 UNNAMED).
+PROVING BOARD CURRENT AT 335 FRESH — NO
+NEW GRADED GAMES THIS RUN; SLIP 63 IS
+LOCKED AND PLAYS TODAY (FIRST TIP
+18:00Z), ITS GRADING TAKES FRESH
+335 -> 352 AND JUDGES THE LEADER'S
+COOLING WATCH):
+plain summary: the candidate four bets
+from the challenger line cannot count —
+its paperwork names a benchmark, not a
+payer, and the bet it describes can
+never be placed as filtered — and the
+spread family's first half-point rung
+shows its market's fields are missing
+from the tape, not that its idea is
+wrong.
+Full record: section 8 item 339.
+
+Prior stamp: 2026-12-16 (improvement loop —
 ITEM 338: SLIP 62 GRADED, FRESH 311 -> 335 —
 ALL 24 GAMES TWO-SOURCE (TRAIL FINALS +
 SPORTRADAR, NHL.COM / OFFICIAL SITES AS
@@ -34056,3 +34094,115 @@ is the totals family's unblock. Supervisor
 proxy-env durable cure (item 308) still owed
 server-side via the main chat.
 
+ITEM 339 (2026-12-16, improvement loop — PAYER SPRINT
+#5: BEAT-THE-CLOSE, NO PAYER CAN BE NAMED, COUNTING
+STAYS BLOCKED; CHURN ACT: SPREAD-LINE-GAP-HALF
+REGISTERED STUDY-ONLY, REGISTRY 116 -> 117):
+STATE READ: CONTINUITY through item 338, overseer log
+through item 338, GOAL.md. PROVING BOARD FIRST
+(SS1b): ledger 943 rows ending S62-24, board fresh
+335 generated 2026-12-16T00:36 Calgary — NO graded
+games beyond the board, harness NOT re-run, none
+due. Slip 63 is LOCKED (2026-12-15T23:30:56Z, totals
+freeze PASS) and plays today, first tip 18:00Z; its
+grading tonight takes fresh 335 -> 352 and judges
+item 338's cooling watch. Site status generated
+2026-12-16T05:57 Calgary ships self_check ok:true
+(all six items, liar test ok) on the 335 board.
+Rolling-double stands in SS1/SS4: FORWARD-1 killed
+(item 163); goal measured only on fresh out-of-sample
+evidence; no new baseline this run. Gates: no gate
+is broken — lock + totals PASS stand on slip 63's
+lock, grading-latency's only open name is
+GRADING_PENDING_63, not due until tonight 23:15
+local.
+PAYER SPRINT #5 — BEAT-THE-CLOSE (named as this
+sprint's target in item 338's NEXT; nearest
+graduation among the payer-unnamed: 96 of the 100
+priced a challenger read requires): NO PAYER CAN
+BE NAMED. Read whole, its frozen mechanism
+(candidates.json, registered 2026-12-02) names a
+price comparison and nothing else: ride FORWARD-1's
+picks, score only the fires whose locked price
+beats the recorded closing price. "The market's
+final word" is a benchmark, not a counterparty
+class, and no class's systematic error is stated —
+a locked price can beat the close because the line
+moved on information, on noise, or on one book's
+shading, and the mechanism does not say which, or
+who pays in any of them. The candidate is also, in
+its own words, "the price-or-nothing filter as a
+shadow": whether a fire beat the close is knowable
+only after that close exists, by which time the bet
+was already placed unfiltered as a FORWARD-1 bet —
+so no placeable bet ever faces a payer through this
+filter, and its record is a diagnostic partition of
+a killed base rule's record (FORWARD-1 itself is
+payer-unnamed in the who-pays ledger), not a
+placeable edge. CONSEQUENCE UNDER RULE 27: its
+graduation / challenger / chosen-slot counting
+STAYS BLOCKED until a payer is named in a filing;
+this matters on tonight's grading, where slip 63
+can carry it across the 100-priced line — crossing
+the line does not unblock it. Its record is
+untouched (96 priced, 54-42, +367.42m, +15.31%;
+closing-price record +9.19% on the same fires).
+The who-pays ledger's mechanical read agrees
+(payer null). Sprint's next name by the same
+measure: REST-EDGE (50 priced, +30.85%) is nearest
+below the line among unnamed actives after
+BEAT-THE-CLOSE, with META-FOLLOWER (60 priced)
+ahead of it on count — the sprint takes
+META-FOLLOWER next on count, REST-EDGE after.
+CHURN ACT (rule 28, one act, logged by name):
+SPREAD-LINE-GAP-HALF registered via the scripted
+flow (spec in hidden_files/
+spec_spread_line_gap_half.json) — the half-point
+rung of the cross-book spread line-gap family
+(parent SPREAD-LINE-GAP at 1.0 has fired zero times
+forward), a NON-MONEYLINE market as the churn duty
+requires, mechanism-first with its payer named in
+its own statement ("The other side of this bet is
+our own book's line-setting desk, whose spread line
+lags the sharp book's line"), which the who-pays
+ledger extracts on its own (21 named / 96 unnamed
+of 117 on the standalone re-run). Born STUDY-ONLY
+under the rule-26 rehearsal gate: 0 priced fires on
+the whole tape even at a 0.5 gap — the same honest
+zero its parent shows forward, which names the
+spread family's real blocker as the cross-book
+spread fields' absence from the tape (the round-18
+markets extension fields the scorer needs are not
+carried on tape rows), the same input-capture class
+of defect item 338 named for totals. Registry
+116 -> 117, append-only, originals byte-identical,
+seals verify for all 117. It scores no fresh games
+until a re-rehearsal after the tape grows by 100
+games or the spread fields land on the tape.
+WATCH NAMED (standing board-lag shape, items
+328/336): the board on file carries 115 candidates
+against a registry of 117; the self-check's
+forward-records / liar read cannot reproduce a
+board that predates the two post-grading
+registrations until tonight's harness run
+regenerates the board first at slip 63's grading —
+publish lag, not a defect of this registration.
+MEASURED RESULT: before — beat-the-close's payer
+question open four bets short of the challenger
+line, registry 116, who-pays file 19 named / 96
+unnamed (of 115). After — no-payer verdict filed,
+counting blocked honestly ahead of the line it may
+cross tonight; registry 117 with one new judged
+non-moneyline mutation on the books; who-pays
+21 named / 96 unnamed of 117. No ledger, board,
+record or settled figure moved; nothing published
+by this run (the bridge publishes).
+NEXT: slip 63 grading tonight (fresh 335 -> 352;
+the cooling watch and BEAT-THE-CLOSE's 100-priced
+crossing both judged there, its counting blocked
+per this filing). Payer sprint #6: META-FOLLOWER.
+The cross-book input-capture gap (totals
+projections + spread fields) is now the named
+unblock for two market families. Supervisor
+proxy-env durable cure (item 308) still owed
+server-side via the main chat.
