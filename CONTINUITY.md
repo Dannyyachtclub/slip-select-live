@@ -1,4 +1,29 @@
 Last updated: 2026-12-16 (programme #4
+supplement #4 — ITEM 355: THE SECOND HARVEST
+FILED — THE FAIR-PRICE LINE'S SECOND CHAPTER
+SPENT ON THE UNPRICED GAMES; NEGLECT-
+FADE-1'S SCORER MERGE COMMISSIONED FIRST, SO
+THE BORN FAMILY CAN BE GRADED; THE CAPTURE-
+REPAIR BUILD — REFEREE COLUMN RESTORED WITH
+NORMALISED KEYS, LEAGUE STANDINGS BANKED AT
+LOCK, TOTALS PRICE-HISTORY HELPER MERGED;
+SECOND CHAPTERS FOR THE TWO LIVING LEADS —
+DRAW-STALEMATE-SHARE AND BOREDOM-1 — AT THE
+N=2 TAX; A FIELDS-FIRST CAPTURE AUDIT
+RANKING MISSING FIELDS BY FAMILIES
+UNBLOCKED): plain summary: the second
+harvest is what the morning's executions
+left behind — a pricing test with no market
+to copy, a born family that cannot yet be
+graded, three fields the converter dropped,
+two leads owed one more chapter each, and an
+audit that turns the 58 unscorables into a
+build order. All five entries are
+commissioned and running; supplement #4
+carries no rule text. Full record: section 8
+item 355.
+
+Prior stamp: 2026-12-16 (programme #4
 supplement #3 — ITEMS 353-354: THE
 EVIDENCE LIST FILED — THE NEGLECT
 FAMILY, COVERAGE AS A GRADED FIELD AND
@@ -35328,3 +35353,85 @@ board figure, and changes no proof bar, graduation
 rule, chosen-bet rule or board scoring; it pre-
 registers only the life and death of the pricing
 line.
+ITEM 355 (2026-12-16, owner order + overseer filing
+— PROGRAMME #4 SUPPLEMENT #4, "THE SECOND HARVEST"):
+The owner asked the existence question again and the
+overseer answered with the second harvest: the
+leftovers the morning's own executions created, none
+of them in any filing before this one — the blind
+census and the contradiction analysis (supplement
+S1/S2), the neglect commission (supplement #3,
+SSS1-SSS3), the survivor audit (SSS4), the soccer
+generation sprint (SSS7) and the two fair-price runs
+(supplement #2 SS1; supplement #3 SSS8, judged at
+item 354) each left work behind, and this list is
+that work. The owner answered it with "Full send"
+(~11:14 AM Calgary). The list's items 1-5 are filed
+as supplement #4 entries SSSS1-SSSS5 in
+programme4/MAP.md, which this item incorporates by
+reference; its item 6 is recorded in the map as
+principle note P4-P3, not an entry. THE ENTRIES:
+SSSS1 spend the fair-price line's second chapter on
+the unpriced games (COMMISSIONED — a separate agent
+runs it; this filing does not run it): the line
+earned its second chapter at item 354 (v2's log-loss
+gap +0.0050 beat the pre-registered 0.0239 bar), but
+the honest fit weighted our own model at zero on
+both outings, so a second chapter on priced games
+would only grade the opening price again; the second
+chapter is therefore spent where there is no market
+price to copy — model prices for games carrying no
+sharp price at all, graded against our own book's
+soft numbers on the neglect frontier, the one room
+where a model price is not a mirror but the only
+disciplined price present — the materially different
+ingredient the v2 report demanded of any second
+chapter. SSSS2 merge NEGLECT-FADE-1's scorer
+(COMMISSIONED, first of the five): the family was
+born study-only at SSS1 partly because the grading
+chain has no route to compute its picks — the
+rehearsal gate cannot score its kind and the board's
+per-game picks have no route for it; until the merge
+lands at the points named in the neglect report, its
+fresh record cannot grow, and the coverage flag
+built at SSS2 of supplement #3 is being stamped at
+every lock for a strategy that cannot yet be graded
+on it; the merge is the difference between the
+neglect frontier being a finding and being a
+strategy. SSSS3 the capture-repair build
+(COMMISSIONED): restore what the converter dropped —
+the referee column restored onto the tape with
+referee keys normalised across eras (the raw files
+key referees inconsistently, initials vs full
+names), league standings banked at lock, and the
+totals price-history helper merged; each repair
+converts one of the soccer sprint's three named
+unscorables (referee-goals-tendency, dead-rubber-
+fade, totals-price-history, all SSS7) into a
+testable candidate. SSSS4 second chapters for the
+two living leads (COMMISSIONED): draw-stalemate-
+share (SSS7) passed two of three blind legs at
++4.76% on 157 priced and failed only the shuffle
+certification (67.1st percentile against the taxed
+95th), and boredom-1 — slate-shortest-favourite —
+passed every leg on its census chapter and survived
+its audit (supplement #3 SSS4: HOLDS WITH NOTES, all
+56 games verified, zero discrepancies); under the
+lane's discipline (item 340) each has earned exactly
+one more chapter, at the n=2 discovery tax; either
+lead dying on its second chapter is as valuable as
+it passing. SSSS5 a fields-first capture audit
+(COMMISSIONED): the census's biggest number was not
+the 22 blind fails but the 58 unscorables — families
+the library cannot see because it lacks live-context
+fields; the audit lists every field every unscorable
+kind needs, ranks the fields by how many families
+each one unblocks, and builds capture in that order;
+our own slips are the only source of those fields
+that will ever exist — banked at lock, or lost
+forever. This item registers no scores, moves no
+board figure and changes no rule; supplement #4 adds
+no rule text — SSSS1's second chapter runs under the
+continuation item 354 pre-registered for a line that
+beats its bar, spent on the materially different
+ingredient that item's own report required.
