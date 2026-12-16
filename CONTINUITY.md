@@ -34306,3 +34306,366 @@ test per run as churn-adjacent work (naming the
 candidate and chapter in its filing); the
 cross-book input-capture gap remains the named
 unblock for the spread and totals families.
+ITEM 341 (2026-12-16, owner order + overseer
+filing — FULL-SEND PROGRAMME #4): The owner
+asked the existence question four more times
+across three days and answered the fourth list
+with "Full send" this morning. The four lists —
+Existence List #3 (26 items, 2026-12-13),
+Existence List #4 (24 items, 2026-12-13),
+Existence List #5 (30 items, 2026-12-16) and the
+Survival/Efficiency list (28 items, 2026-12-16)
+— are filed as ONE programme. The lists were
+recovered word-for-word from the chat record and
+deduplicated: 108 raw items land on 64 unique
+entries — 60 programme items (P4-01 to P4-60),
+2 owner-gated items drawn from the lists, 1
+recorded principle and 1 blocked entry. The full
+map, with every item's source lists and status,
+is programme4/MAP.md in the goal's hidden files
+and is part of this item by reference.
+BUILD ORDER: Tranche 1, pre-commitments and
+instruments (slip-53 dependency audit, the
+400-game park list drafted early, the
+payer-clearing burst, shadow exporter, monthly
+restore drill, weekly capture-chain chaos drill,
+the followed card graded as its own portfolio,
+specialist calls as their own line, lock-time and
+price-shopping measured and published, the
+closing-price record promoted into every
+candidate's judgement, the standing weekly red
+team, the overseer expectation log, the quarterly
+loop audit, the owner's-eye render check, the
+follow-risk line, the loss-autopsy line, the
+promotion/relegation table, the speedometer data
+block, the reverse-Vanguard drift ledger,
+attention discipline, and the enforcement builds
+for items 342-346). Tranche 2, capture and data
+(esports/darts/snooker probe, more-leagues probe,
+five priced bets per game, grade within the hour,
+officials and weather banked at lock, the tennis
+grading gap closed — second results source,
+candidate identified: Jeff Sackmann's GitHub
+tennis archive — a live college-basketball price
+source, a second hockey price source, Bet365
+read as a third book, prediction-market prices
+read as a sharp source, and the Torn read-only
+recon held blocked on the owner's API key).
+Tranche 3, new families (the choir portfolio,
+desk-consensus candidate and fade, two-book
+disagreement family, disagreement mining, the
+draw family, fade our own Grand Pick,
+totals-movement twins, internal corpses,
+travel/rest candidates earn-or-die, the
+fingerprint-and-travel bloodline, the fingerprint
+catalogue as feeder, books-as-corpses,
+news-speed study, in-play honesty study).
+Tranche 4, corpse-hunting at scale (fifty tracked
+tipsters) and the synthetic-season simulator,
+plus the record-as-an-asset standing care.
+ALREADY LAW / ALREADY BUILT, not re-queued:
+two/three-slate policy (programme #3; its
+experiment read is item 346), tennis in the lock
+path (item 337), the thickened tape (item 330),
+the proof meter (programme #3; display folds into
+the speedometer block), one-sport-wonder stamps
+(item 276), owner-picks capture (item 241,
+standing empty). BUILDING under its own item,
+not this one: the blind walk-forward lane
+(item 340).
+OWNER-GATED — filed, never enacted without the
+owner's word: (G1) buying the vigarchive dataset
+($249, crypto-only) or any spend; (G2)
+view-tracking (open owner decision since
+programme #2, carried in from there, not part of
+the 108); (G3) the site-freeze-until-500 policy
+(lists #3 item 4, #4 item 19) — a filed proposal
+only. BLOCKED on the owner's hands, not his
+ruling: finishing the section 11 server move
+(one Chrome step of his; coordinated through the
+main chat) and the Torn recon (his API key,
+never submitted; the refused Torn automation is
+not part of this programme and stays refused).
+RECORDED PRINCIPLES: graded games are the only
+currency; the record's integrity is the asset;
+every decision future-us will be tempted to
+fudge gets pre-committed while heads are cool;
+a record is not a strategy — a strategy names
+who pays, and why; and (list #4 item 24) success
+will look boring, so the entertainment layer
+exists to absorb the owner's boredom and the
+strategy layer never has to. Attention
+discipline is recorded with the programme: one
+build window a day with one combined report;
+chain revivals under 30 minutes accrue silently
+to the morning report; every report graded like
+a chosen bet. The watchdog job's reporting rule
+is edited as the tranche-1 act, not by this
+filing.
+HARD LIMIT, restated so no later reading can
+stretch it: this programme changes NO proof bar,
+NO graduation rule, NO chosen-bet rule and NO
+part of the proving board's scoring. The only
+rule texts it adds are the pre-registrations at
+items 342-346, which stand or fall exactly as
+written there.
+MEASURED RESULT: before — four delivered lists
+sat unfiled while the queue worked other items;
+the owner had to ask whether anything was being
+built from them. After — 108 items deduplicated
+to 64 entries, every one with a status and a
+place in the build order; two pre-commitment
+documents written in full (items 342-343);
+three rule pre-registrations written in full
+(items 344-346). No ledger, board, record or
+settled figure moved; nothing published by this
+filing (the bridge publishes).
+NEXT: tranche 1 works in map order under the
+daily cadence; the improvement loop picks up
+programme items as its churn-adjacent work
+alongside the payer sprint and the walk-forward
+lane's one blind test per run. Slip 64 intake
+tonight is the first lived test of the two-slate
+policy and the tennis lock path.
+ITEM 342 (2026-12-16, pre-registration under
+programme #4 — THE HONESTY CLAUSE): Filed in
+full at programme4/HONESTY_CLAUSE.md; the
+operative text stands here so the record carries
+it even if the file is lost. THE COMMITMENT: the
+verdict is pre-registered at 1,000 fresh games
+on the proving board. When the board reaches
+1,000 fresh games, the overseer reads the board
+once, in full, and applies this clause the same
+day. No second reading, no "nearly", no extra
+games to make the number kinder, no moving the
+line after the fact. A candidate passes only if
+it stands above its luck bar (the bar luck alone
+would clear one time in twenty, as the board
+prints it) AND is ahead on both halves of its
+own record. THE EXACT WORDS: if no candidate
+passes, the overseer will say, in the morning
+report and on the site, in these words:
+"Forecasting is dead." And in the same message,
+in plain words: "At 1,000 graded games, nothing
+we built beat the bar that luck alone would
+clear one time in twenty, and held up on both
+halves of its record. We are not close enough to
+argue with. From today the project hunts other
+people's proven records instead of growing its
+own: we grade the pickers the world already has,
+follow the ones who prove themselves on our
+board, and fade the ones who prove themselves
+dreadful. The board, the capture chain and the
+grading stay exactly as they are — they were
+never the problem. The picks were." If a
+candidate DOES pass, the overseer says so in the
+same plain way, names it, prints its record as
+"made $X for every $100 bet" over the full 1,000
+games, and opens Ending One of item 343 the next
+morning. WHAT MAY NOT HAPPEN INSTEAD: the bar
+may not be re-drawn after the data is in; the
+count may not be padded (fresh games are games
+graded on the proving board under the standing
+rules — not rehearsal games, not library games,
+not paper seasons); a candidate clearing the bar
+in one sport only is reported as proven in that
+sport and unproven everywhere else; "almost" is
+not a verdict — a candidate above the bar on the
+whole record but behind on one half has not
+passed, and the clause fires. This item changes
+no bar and no rule; it pre-commits the words and
+the same-day pivot (item 343, Ending Two).
+ITEM 343 (2026-12-16, pre-registration under
+programme #4 — BOTH ENDINGS OF THE 1,000-GAME
+VERDICT): Filed in full at
+programme4/BOTH_ENDINGS.md; the operative
+commitments stand here. The trigger is item
+342's: the board reaching 1,000 fresh games.
+ENDING ONE — SOMETHING STANDS. The next
+morning's report prints, in order: the
+candidate's name and full record (games, wins,
+losses, profit as "made $X for every $100 bet");
+its record on each half separately; the luck bar
+at 1,000 games beside its number; its record
+against the price the market settled at when
+each game started. Standing orders from that
+morning: (1) chosen bets stay as the standing
+rules already run them — bet size does not
+change on a pass; the scoreboard stays $100
+wallets and flat $5 bets until the owner says
+otherwise in words; (2) the fleet re-aims at the
+winner's family — variations of the proven
+mechanism first, each registered, payer-named
+and rehearsal-gated, and proof in one sport
+still earns nothing in another; (3) the red team
+does not stand down — its weekly job becomes
+attacking the graduate; (4) the watch tightens —
+the graduate grades every slip like everyone
+else, and a fall below its bar on the next 200
+fresh games is reported in the same plain words;
+(5) Ending Two stays on file and still fires by
+its own trigger if the graduate later dies by
+the standing kill rules and no candidate stands
+above its bar at the next full-board reading the
+owner calls for. No victory lap beyond one
+morning report; no celebratory site build; no
+claim the system is "solved".
+ENDING TWO — FORECASTING IS DEAD. Fires the
+same day the honesty clause is spoken. Standing
+orders: (1) the board does not change — capture,
+grading, the luck bar and the split-half test
+keep running exactly as they are; (2) home-grown
+candidate generation stops — living candidates
+keep grading (the record stays complete) but
+none can graduate, take a chosen seat or be
+presented as a prospect; if one later clears the
+full bar at a future thousand-game mark, the
+overseer reports it — the clause binds the
+claim, not the arithmetic; (3) corpse-hunting
+becomes the main effort — programme #4 tranche 4
+(fifty tracked tipsters) moves to the front of
+the queue; a picker earns a followed seat at
+100+ priced fresh games on our board, ahead
+after the careful score, both halves agreeing,
+and loses it by the same kill rules; the
+dreadful are faded under the same bars; nothing
+is followed on reputation; (4) chosen seats are
+filled from proven external pickers under the
+standing chosen-bet rules (price floor 1.20,
+careful-score order) from the first slip after
+the pivot, the Grand Pick from the same source;
+if no external picker has proven out, the slip
+locks with fewer chosen bets and stamps the
+shortfall — never filled with unproven picks;
+(5) the morning report leads with the follow
+board; the home-grown board becomes a standing
+line until the arithmetic revives it; (6) the
+record-as-asset care (programme #4 P4-54)
+stands; any sale or outside use is the owner's
+separate decision, legal homework first. What
+may not happen on a fail: no quiet re-definition
+of "fresh", no secret fresh thousand, no blaming
+the capture chain, the books or the sports mix
+in place of the verdict.
+SHARED LINE: both endings keep the board
+grading, the report printing checkable numbers,
+and the next morning's work already written
+down. This item changes no bar and no rule; it
+pre-commits the response in both directions.
+ITEM 344 (2026-12-16, pre-registration under
+programme #4 — KILL-AT-30, the price rule):
+Survival/Efficiency list item 2, written in full
+here before any candidate is judged under it.
+THE RULE: a candidate whose first 30 or more
+fresh priced bets show a NEGATIVE closing-price
+record — the average movement of the price it
+took against the price the market settled at
+when each game started is below zero, across 30
+or more priced fresh bets with closing prices
+captured — is parked to study-only, regardless
+of its win/loss record. A winning candidate that
+consistently takes worse prices than the market
+settles at is being carried by luck the board
+cannot see yet; this rule refuses to wait for
+the luck to turn before saying so. MECHANICS:
+the read is taken at every grading from the
+closing-price record the board already keeps;
+the park is automatic once the count and the
+sign both hold, and is reported in the next
+morning report with the candidate's name, its
+priced count and its average price movement.
+REVIVAL: only by a new registration (a changed
+spec under a new name, payer named, rehearsal
+gate passed) — never by the record recovering,
+because the first-30 window is spent once read.
+WHAT THIS DOES NOT CHANGE: the standing kill
+rule (60+ fresh priced with a negative real
+score means burial) stands exactly as it is —
+kill-at-30 parks earlier and on price evidence
+only, it does not bury; the 400-game
+prove-or-park deadline (item 291) stands; no
+graduation bar moves; a candidate with fewer
+than 30 priced fresh bets, or without closing
+prices captured on them, is untouched by this
+rule. The enforcement build (the per-candidate
+closing-price read wired into every grading) is
+programme #4 tranche 1, P4-22; until it lands,
+this rule is pre-registered law awaiting its
+instrument, and no candidate is parked under it
+by hand.
+ITEM 345 (2026-12-16, pre-registration under
+programme #4 — THE FLIP HEIR): Lists #3 item 20
+and #4 item 1, with list #3 item 5's demand that
+the twin be pre-built so a flip never costs a
+season. THE FLIP RULE ITSELF is already law
+(item 287) and was judged once (item 328: it did
+not fire, closed); this item changes nothing
+about it. WHAT IS PRE-REGISTERED HERE: the
+leader's mirror twin — the candidate that takes
+the other side of the current leader's picks —
+is registered as a named candidate, THE FLIP
+HEIR, scored on fresh games from its
+registration like any other candidate, with one
+difference written down in advance: its
+chosen-bet feeding rights are DORMANT. They
+activate automatically, with no further ruling,
+on the day the flip rule (item 287) fires; from
+that slip onward the heir feeds chosen seats
+under the standing chosen-bet rules and the
+former leader's feeding rights end under the
+flip rule's own terms. If the flip rule never
+fires, the heir never feeds a seat, however good
+its record looks — it may still graduate or die
+by the ordinary rules as a scored candidate, but
+a seat is earned through the flip or not at all.
+PURPOSE, stated plainly so a future reading
+cannot soften it: the day the evidence says
+"fade the leader" is the worst day to start
+building the fade. The heir exists so that day
+costs nothing. This item registers no scores,
+moves no board figure and changes no existing
+rule; the registration build (the heir's spec
+filed in the registry with dormant rights
+marked) is programme #4 tranche 1 work under
+P4-23.
+ITEM 346 (2026-12-16, pre-registration under
+programme #4 — THE TWO-SLATE EXPERIMENT READ):
+Lists #4 item 11 and #5 item 1, with survival
+item 5. THE POLICY ITSELF is already law
+(programme #3: intake_policy.py, BIND_FROM_SLIP
+61 — big nights split into two slates, slate two
+holding the same chosen quality on its own
+games). Slips 61-63 locked single; the lived
+split is still owed and is due at slip 64's
+intake tonight. WHAT IS PRE-REGISTERED HERE is
+the READ — the measure decided before the data
+arrives, so the split is judged on a question
+asked in advance, not on whichever number looks
+kind afterwards. THE QUESTION: does slate two
+dilute the chosen bets' record, or does it add
+clean volume? THE MEASURE: after 100 fresh games
+have graded under the split, compare (a) the
+chosen bets on split nights against the chosen
+bets on single-slate nights over the same span —
+real score and careful score, printed as "made
+$X for every $100 bet"; and (b) slate two's own
+chosen record against slate one's on the same
+nights. THE VERDICTS, fixed in advance: if slate
+two's chosen bets hold a careful score at or
+above zero AND the split-night chosen record is
+not worse than the single-night record by more
+than the luck bar at that count, the split is
+judged CLEAN VOLUME and stays. If slate two's
+careful score is negative at 100 games, the
+split is judged DILUTION: slate two stops
+feeding chosen seats (it keeps grading as a
+discovery slate) until its own record clears
+zero on a fresh 100. If the 100 games have not
+accrued within 60 days of the first lived split,
+the read is reported as NOT YET JUDGEABLE with
+the count stood at — never silently dropped.
+The first lived split, and whether it happened,
+is reported at slip 64's intake either way. This
+item changes no part of the two/three-slate
+policy; it pre-registers only how the policy
+will be judged.
