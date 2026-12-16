@@ -1,4 +1,31 @@
-Last updated: 2026-12-15 (improvement loop —
+Last updated: 2026-12-15 (tennis lock-path landing —
+ITEM 337: TENNIS WIRED INTO THE LOCK PATH
+(PROGRAMME 3 ITEM 1 FOLLOW-UP, OWNER
+APPROVED TONIGHT): CAPTURE VIA THE SHARP
+FEED IN auto_slip.capture_day, A _tennis
+PARTITION IN slip_partitions AND THE LOCK
+TEMPLATE, RATES NOT_CAPTURED, TOTALS
+FIELDS NOT_AVAILABLE UNDER A NAMED
+FREEZE SCOPE (THE LA-5 FREEZE CENSUSES
+SOCCER ONLY); DRY-RUN PROVEN END TO END
+ON 2026-12-16'S REAL BOARD — 4 WTA
+FIXTURES PRICED, 10 DROPPED BY NAME,
+LOCK GATE PASS ON ALL FOUR PARTITIONS,
+SCRATCH-TREE LOCK DECLARED WITH FREEZE
+PASS, BENCH 29/29; GRADING NAMED AS THE
+REMAINING GAP — NO SECOND TENNIS
+RESULTS SOURCE AND NO TENNIS
+ROW-BUILDER EXIST YET, NOTHING FAKED):
+plain summary: tennis can now be
+locked like any other sport — priced
+honestly from the sharp feed, stamped
+honestly where the programme cannot
+source a field — but it cannot yet be
+graded, and that gap is named on the
+record rather than papered over.
+Full record: section 8 item 337.
+
+Prior stamp: 2026-12-15 (improvement loop —
 ITEM 336: PAYER SPRINT #3 — LIVE-LAG: NO
 PAYER CAN BE NAMED, BECAUSE ITS OWN FROZEN
 MECHANISM SAYS THE STALE PRICE IT BETS WAS
@@ -33735,3 +33762,136 @@ inverse-vanguard cells; supervisor proxy-env
 durable cure (item 308) still owed server-side
 via the main chat.
 
+
+ITEM 337 (2026-12-15, tennis lock-path landing — TENNIS
+WIRED INTO THE LOCK PATH (PROGRAMME 3 ITEM 1 FOLLOW-UP,
+OWNER APPROVED 2026-12-15); DRY-RUN PROVEN END TO END ON
+A REAL FIXTURE SET; GRADING NAMED AS THE REMAINING GAP):
+STATE READ: programme3/blockC.md item 1 integration spec
+(read first, followed point by point), tennis_intake.py,
+auto_slip.py, build_slip50.py, slip_partitions.py,
+totals_freeze_at_lock.py with its step and gate,
+lock_slip55_template.py, intake_policy.py, lock_gate.py,
+CONTINUITY through item 336.
+WHAT WAS WIRED (the spec's five points + the freeze scope):
+(1) CAPTURE — auto_slip.capture_day now calls
+tennis_intake.capture_tennis_intake for the day's tennis
+pool: fixtures from the ESPN tours, prices from the desk's
+sharp feed matched by player surname pair, provider stamped
+per game as the sharp feed (ESPN carries no tennis odds
+block — probed 2026-12-13, blockC item 1). Unpriced
+fixtures drop BY NAME with their reasons, never priced by
+hand. The adapter's odds dict now carries the full
+parse_odds key set with the unserved fields (draw, opening
+pair, totals, spread) standing as None — present, never
+estimated (tennis moneyline is two-way; the sharp film is
+moneyline-only).
+(2) PARTITIONS — slip_partitions.SUFFIXES gains "_tennis"
+(discovery only: no earlier slip's partition list changes —
+verified for slips 51 and 63); the lock template's
+PARTITION_FILES names slipNN_tennis.json; auto_slip writes
+the tennis draft partition and research file like every
+other sport.
+(3) RATES — tennis has no standings map: capture_day
+stamps rates NOT_CAPTURED with the tennis reason per side,
+team-schedule fixture dates are not read, and the
+adapter's sharp-feed price_source stands — never
+overwritten with the DraftKings text. build_slip50.
+game_record stamps the fields the lock gate asks of a
+tennis game as NOT_AVAILABLE with reasons (totals line /
+over / under, surface_win_rate_fav, tennis_flags, the
+pinnacle pair — the frozen price IS the sharp feed's
+moneyline), venue.surface stands NOT_CAPTURED
+(per-tournament; never guessed from the tournament name),
+and norm_game's totals source for tennis states the
+no-totals-capture fact instead of the DraftKings line.
+(4) BET LAYER — no change, and none needed: with no rates
+a tennis game carries no differentials, so it cannot take
+a chosen seat, the Grand Pick or a draw-desk fire
+(bench-checked, A7 — not assumed). King picks are computed
+on tennis records by the standing machinery exactly as
+for hockey. Per-sport proof law stands: tennis candidates
+start from a zero fresh record; no existing candidate's
+spec was touched.
+(5) SLATES — intake_policy.split_slates reads tip times
+only; tennis fixtures partition by Calgary tip like every
+other sport (bench B1/B2).
+FREEZE SCOPE (named, not silent): the lock-time totals
+freeze (LA-5) censuses SOCCER games only, by its own
+design; tennis stands outside that census under this
+named scope — no totals market is captured for tennis,
+every tennis record carries its totals fields
+NOT_AVAILABLE with that reason frozen on it, and the
+draft freeze report carries the same scope note. The
+wrapper still runs at every lock and judges the slip's
+soccer games exactly as before (bench C1/C4/C5: wrapper
+exit 0 PASS, sidecar 9 soccer entries all COMPLETE,
+0 tennis entries).
+DRY-RUN BENCH (hidden_files/tennis_lockpath_bench.py +
+tennis_lockpath_bench_result.json; auto_slip dry runs for
+2026-12-16 as slip 99, drafts/research only — nothing in
+slips/, the real slip_state untouched, both verified):
+the day's real board — NBA 12, NHL 4, NCAAM 35, soccer 9,
+TENNIS 4 priced (WTA home prices: Valdmannova 1.304,
+Jacquemot 1.5025, Ponchet 1.2146, Boulard 8.44), 10 tennis
+fixtures dropped by name, 64 selected; Selector G547
+replication verified 411-197 on the 608 baseline
+(machinery intact); lock-gate dry-run content PASS on all
+four partitions (tennis 4 games, 0 hard failures); slate
+split for Wed 2026-12-16: morning 12 / evening 52, all 4
+tennis fixtures morning (02:00-09:30 Calgary tips); the
+lock template on a scratch tree declared LOCKED with
+freeze PASS and all four partitions discovered. BENCH
+TOTAL: 29/29 PASS. Partitions bench
+(test_slip_partitions.py): every check passes except one
+PRE-EXISTING stale assertion — 'iteration is exactly the
+old dict keys' expects {49, 50, 51} from the day the bench
+was written; the live tree now holds era slips 49-63 and
+__iter__ (untouched by this landing) returns exactly
+those. Named here, not repaired under this item.
+WHAT REMAINS UNPROVEN — GRADING (the named gap): tennis
+RESULTS sourcing is one-source today. The ESPN tennis
+scoreboard carries results (winner flags + set scores —
+the route tennis_capture films), but no second
+independent tennis results source is wired anywhere in
+the programme, and no intake_slipNN tennis row-builder
+exists (the grading intakes are per-slip and hand-built;
+their winner vocabulary and build_row replication have
+never covered tennis). A locked tennis game therefore
+cannot yet be graded two-source, and NO grading source
+has been faked or substituted. CONSEQUENCE, stated
+plainly: the lock path will carry tennis from the next
+intake whose slate prices it, and those games will stand
+LOCKED-but-ungraded until the grading landing (second
+source + tennis row-builder) closes this gap — the daily
+intake and the first tennis lock must reckon with that
+openly. Two smaller named watches ride with the first
+tennis lock: the exporter/site partition sport labelling
+(export_status.py predates a _tennis partition) must be
+checked before a tennis lock publishes; and a slate whose
+ONLY priced games were tennis would fail the freeze
+step's load (it reads slipNN.json + the soccer companion
+by name) — no such day is expected while NBA/NHL run
+daily.
+RULE 27 STATEMENT: no candidate was registered, edited
+or judged under this item and no counting changed.
+Tennis candidates, when registered, file mechanism +
+payer under rules 23/27 and pass the rule-26 rehearsal
+gate or stand study-only, exactly as every other sport's
+did.
+MEASURED RESULT: before — tennis capture proven since
+2026-12-13 but the adapter stood outside the lock path
+(0 tennis games on any slip, ever); after — tennis flows
+through capture, selection, records, slate partition, the
+lock template and the freeze call, dry-proven 29/29 on a
+real 4-fixture day, with grading named as the one
+remaining gap. No locked slip, ledger row, board figure
+or settled number moved; nothing was published by this
+landing (the slip-99 drafts are dry-run artifacts in
+drafts/ + research_slip99_draft/).
+NEXT: the grading landing (second tennis results source
++ intake row-builder) is the named unblock before a
+tennis lock can grade; exporter tennis labelling check
+before the first tennis lock publishes; payer sprint
+#4 = DRAW-HEDGE and slip-62 grading proceed on their
+own lanes.
