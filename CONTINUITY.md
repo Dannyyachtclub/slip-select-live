@@ -1,4 +1,30 @@
-Last updated: 2026-12-17 (Programme #5 item 3 —
+Last updated: 2026-12-17 (daily overseer —
+ITEM 366: GATES RE-AUDITED LIVE ON SLIP 64,
+ALL THREE PASS CLEAN — LOCK PASS ON ALL
+THREE PARTITIONS (SOCCER 21, HOCKEY 8,
+TENNIS 5 = 34 GAMES, PASS TRUE, ZERO HARD
+FAILURES ON EACH), TOTALS PASS 21/21
+COMPLETE, GRADING-LATENCY SELF-TEST 20/20
+AND LIVE CENSUS PASS CHECKED 54 WITH ONLY
+GRADING_PENDING_64 (DEADLINE TONIGHT 23:15
+LOCAL); SITE PROOF CURRENT — THE 08:57
+CALGARY PUBLISH SHIPS self_check ok TRUE,
+ALL SIX ITEMS TRUE, LIAR TEST OK, VAULT
+461; THE BODY'S DEC-1 PREMISES ARE STALE
+AND ARE NOT RE-RUN — THE VAULT OPENING
+ALREADY RAN DEC 1 AND FORWARD-1 STANDS
+KILLED (ITEM 163); TODAY'S FORWARD
+EVIDENCE IS SLIP 64 ITSELF, IN PLAY, WHOSE
+GRADING TONIGHT IS THE NEXT EVIDENCE;
+FRESH STANDS 352, LEDGER 960):
+plain summary: nothing blocks the
+programme today — the gates are clean on
+the live slip, the site's own check is
+green on this morning's publish, and
+tonight's grading is the next evidence.
+Full record: section 8 item 366.
+
+Prior stamp: 2026-12-17 (Programme #5 item 3 —
 ITEM 365: THE UNCOVERED FRONTIER AUDITED AND
 EXPANDED — EVERY COMPETITION THE TWO BOOKS
 PRICE CHECKED AGAINST THE CAPTURE'S FOLLOWED
@@ -36680,3 +36706,47 @@ tonight's intake is the expansion's first production
 test — the overseer verifies the NCAAW pool lands in
 slips 65/66 and reports either way; item #2's widening
 rides this audit when tranche 2 dispatches.
+
+ITEM 366 (2026-12-17, daily overseer): GATES RE-AUDITED LIVE ON
+SLIP 64 — ALL THREE PASS CLEAN; SITE PROOF CURRENT.
+STATE READ: CONTINUITY through item 365; proving board fresh
+352, ledger 960 data rows (961 lines with header) through
+S63-17, zero S64 rows; status.json generated
+2026-12-17T08:57:10-06:00, hero slip 64 LOCKED (Grand Pick
+Trabzonspor @ 3.0, first tip 09:00Z today; chosen three
+Gorgodze @ 7.12, Cadiz @ 2.75, Trabzonspor @ 3.0).
+GATES AUDIT (run live this run, in data_core): lock_gate PASS
+on all three slip-64 partitions — soccer 21 games, hockey 8,
+tennis 5 (34 total), pass true, hard_failures [] on each.
+totals_freeze_gate PASS slip 64: 21 soccer games, all totals
+COMPLETE. grading_latency_gate: self-test 20/20 PASS; live
+census PASS checked 54, failures [], findings
+[GRADING_PENDING_64] only — slip 64 locked
+2026-12-16T23:33:07Z, deadline 2026-12-17T23:15 local on its
+slate date, not due. Receipt written 15:48:45Z. No programme
+loop is held.
+STALE BODY PREMISES, NOT RE-RUN (the standing overseer
+ruling, items 352/333/323): the vault opening already ran
+2026-12-01 — the feed's vault block still reads count 461,
+next_opening 2026-12-01, and no second opening is run;
+FORWARD-1 stands KILLED on the proving board (item 163), so
+no FORWARD-1 / FORWARD-1b test is run and no fitted number
+is reported as proof.
+TODAY'S EVIDENCE-BACKED TEST (the one ROI test of the day,
+in current programme terms): the live publish itself —
+status.json generated 08:57 Calgary ships self_check ok
+true, all six items true, liar_test_ok true, checked_at
+08:40 Calgary, with published_board and ledger_totals both
+refreshed 08:57 in the same run; the feed's arm_backstop for
+slip 64 (checked 14:54:26Z) reads arms_ok true (clv /
+inwindow / live_trail all ok), ghost ok, restarts 0,
+trail_done 0 of 29 eligible (17 not trackable — the tennis
+partition and named gaps of item 359) — correct in play.
+CAPTURE WATCH NAMED (item 364/365): tonight's intake is the
+NCAAW expansion's first production test — the overseer
+verifies the NCAAW pool lands in slips 65/66 and reports
+either way.
+NEXT: slip 64 grading tonight after its last final
+(deadline 23:15 Calgary) is the next forward evidence on
+the board at fresh 352; the binding forecasting verdict
+stays pre-registered at 1,000 fresh games.
