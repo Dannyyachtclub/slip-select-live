@@ -5563,6 +5563,39 @@ def _eh_load_json(relpath):
     return doc
 
 
+def _eh_coverage(proving):
+    """Programme #5 item 3: of the games we lock (the proving
+    board's fresh set), how many carry a sharp closing price in
+    the ledger — the board's own coverage definition (a sharp
+    closing pair, closing_price_fav / closing_price_dog, stands
+    on the game's ledger row). Returns None when the count
+    cannot be read; the pane then simply omits the card."""
+    ids = proving.get("fresh_game_ids") or []
+    if not ids:
+        return None
+    want = set(ids)
+    seen = covered = 0
+    try:
+        with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                  encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("game_id") not in want:
+                    continue
+                seen += 1
+                cf = (row.get("closing_price_fav") or "").strip()
+                cd = (row.get("closing_price_dog") or "").strip()
+                if cf and cd:
+                    covered += 1
+    except (OSError, ValueError):
+        return None
+    if not seen:
+        return None
+    return {"locked_games": seen,
+            "sharp_priced": covered,
+            "pct": round(100.0 * covered / seen, 1),
+            "label": "games the sharp book also priced"}
+
+
 def parse_edge_hunt(proving):
     """LOOK-30: the edge-discovery block. Returns None when the
     proving board itself is missing (the pane then stays empty —
@@ -5671,6 +5704,9 @@ def parse_edge_hunt(proving):
     if isinstance(seed, dict) and seed.get("fronts"):
         block["fronts"] = seed["fronts"]
         block["fronts_updated_at"] = seed.get("updated_at")
+    coverage = _eh_coverage(proving)
+    if coverage is not None:
+        block["coverage"] = coverage
     return block
 
 

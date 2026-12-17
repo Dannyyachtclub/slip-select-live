@@ -3714,6 +3714,17 @@ function edgeHuntHTML(){
       +ehBar('fresh-'+t, t?fr/t*100:0)+'</div>';
   }
   h+='<p class="eh-note">'+num(Math.max(0,400-fr))+' games to the first line · '+num(Math.max(0,1000-fr))+' games to the verdict line.</p></div>';
+  /* Programme #5 item 3: how much of the locked card the sharp
+     book also priced — the rest is the uncovered frontier. */
+  const cov=eh.coverage||null;
+  if(cov){
+    h+='<div class="eh-card"><div class="eh-card-t">How much of our card the sharp book prices</div>'
+      +'<p class="eh-desc">The sharp book sets the pace for every price in the market. When it never prices one of our games, that game sits out on the frontier — the ground where our best fresh slice was found. Widening that frontier is one of the hunts.</p>'
+      +'<div class="eh-road"><div class="eh-road-top"><span><b class="num">'+num(cov.sharp_priced)+'</b> of '+num(cov.locked_games)+' games</span>'
+      +'<span class="eh-road-lab">'+esc(cov.label||"games the sharp book also priced")+'</span></div>'
+      +ehBar('coverage', cov.pct||0)+'</div>'
+      +'<p class="eh-note">'+num(Math.max(0,(cov.locked_games||0)-(cov.sharp_priced||0)))+' games carried no sharp price — the frontier, counted honestly.</p></div>';
+  }
   /* the funnel: bars sized by count, biggest first */
   const stages=(eh.funnel||[]).slice().sort(function(a,b){ return b.count-a.count; });
   if(stages.length){

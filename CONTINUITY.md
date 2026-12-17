@@ -1,4 +1,43 @@
-Last updated: 2026-12-17 (improvement loop —
+Last updated: 2026-12-17 (Programme #5 item 3 —
+ITEM 365: THE UNCOVERED FRONTIER AUDITED AND
+EXPANDED — EVERY COMPETITION THE TWO BOOKS
+PRICE CHECKED AGAINST THE CAPTURE'S FOLLOWED
+SET (72 ESPN COMPETITIONS PROBED WITH THE
+PRODUCTION PRICE READER, BOTH PINNACLE
+CATALOGUES READ OFF ITS OWN GUEST FEED);
+THE SOCCER FRONTIER ON THESE TWO BOOKS IS
+CLOSED — EVERY DRAFTKINGS-PRICED SOCCER
+COMPETITION ON ESPN IS ONE PINNACLE ALSO
+LISTS; ONE FRONTIER COMPETITION ADDED TO
+CAPTURE: NCAA WOMEN'S BASKETBALL
+(DRAFTKINGS-PRICED ON THE ROUTE, PINNACLE
+NEVER LISTS IT; DRY CAPTURE 46 -> 49 GAMES
+WITH THE +3 ALL NCAAW AND EVERY EXISTING
+POOL COUNT IDENTICAL, FULL DRY-RUN BUILD
+CLEAN — AN NCAAW GAME WAS EVEN TAKEN AS A
+NAMED-GAP CHOSEN BET IN THE SCRATCH DRAFT);
+THE REST NAMED WITH THEIR BLOCKERS (G
+LEAGUE, PWHL, NCAA HOCKEY: THE ROUTE
+SURFACED NO PRICE AT ALL; THE SHARP-COVERED
+UNFOLLOWED LEAGUES STAND AS ITEM #2'S
+AUDITED WIDENING LIST, NOT ADDED HERE);
+COVERAGE NOW PRINTED ON THE SITE'S EDGE
+HUNT PANE — 276 OF 352 LOCKED GAMES (78.4%)
+CARRY A SHARP PRICE, LABELLED "GAMES THE
+SHARP BOOK ALSO PRICED", PROBE ALL PASS,
+LOOK-14 AT BASELINE 24/2):
+plain summary: we went hunting for more of
+the ground where the sharp book never goes.
+In soccer there is none left on the books
+we read — the soft book prices nothing the
+sharp book ignores. But women's college
+basketball is exactly that ground, and it
+now flows into the daily capture; and the
+site prints, for the first time, exactly
+how much of our card the sharp book prices.
+Full record: section 8 item 365.
+
+Prior stamp: 2026-12-17 (improvement loop —
 ITEM 364: PROVING BOARD CURRENT AT 352, NO NEW
 GRADED GAMES; PAYER SPRINT #9 — TOTALS-GAP'S
 PAYER NAMED (THE BOOK'S TOTALS DESK), COUNTING
@@ -36462,3 +36501,182 @@ the standing publish-lag item. NEXT: slip 64's grading
 tonight takes fresh 352 -> 386 and is the next
 evidence; the leader's cooling watch continues;
 payer sprint #10 target is rest-edge.
+
+ITEM 365 (2026-12-17, Programme #5 item 3 — THE UNCOVERED
+FRONTIER: CAPTURE'S COMPETITION LIST AUDITED AGAINST
+EVERYTHING THE TWO BOOKS PRICE; ONE FRONTIER COMPETITION
+ADDED TO CAPTURE (NCAA WOMEN'S BASKETBALL); THE COVERAGE
+SHARE PRINTED ON THE SITE'S EDGE HUNT PANE)
+
+COMMISSION: Programme #5 item #3 (owner full send
+2026-12-17). The richest fresh slice ever found was the
+73 games the sharp book never listed (50-23, +29.14%,
+coverage_splits_board_2026-12-16.md; NEGLECT-FADE-1 is
+registered on that shape). Capture takes every priceable
+game in the competitions it follows (E1 verdict), so the
+frontier is the competition list itself. Full record:
+goals/torn-bet-selector/hidden_files/
+p5_frontier_2026-12-17.md.
+
+THE FOLLOWED SET (from auto_slip.capture_day and the
+slip 49-64 partitions): NBA, NHL, NCAA men's basketball
+(Division I), 20 soccer competitions (eng.1, esp.1,
+ita.1, ger.1, fra.1, ger.dfb_pokal, ita.coppa_italia,
+esp.copa_del_rey, uefa.europa, uefa.europa.conf, sco.1,
+ned.1, por.1, tur.1, bel.1, bra.1, mex.1, col.1, usa.1,
+arg.1) and the ATP/WTA tennis tours (tennis prices come
+from the sharp feed itself, so tennis is sharp-priced
+by construction and never frontier).
+
+METHOD: ESPN's own league catalogues (soccer 220,
+basketball 15, hockey 7, tennis 2 slugs); 72 unfollowed
+competitions probed on the production route — ESPN
+scoreboards read through auto_slip's own get/parse_odds,
+16 sampled days (2026-12-17..2027-01-31) for fixtures
+and a near-day read (Dec 17-23) for prices, the way
+capture reads on the day (the route posts US odds late
+and strips them after finals, so controls were read the
+same way: NBA 3/57, NCAAM 11/347, NHL 8/50 priced at the
+morning read, soccer 10/10-12/12). The sharp side was
+read off Pinnacle's own guest feed the same morning:
+140 soccer leagues and 97 basketball leagues carrying
+upcoming matchups, by name.
+
+FINDING 1 — THE SOCCER FRONTIER ON THESE TWO BOOKS IS
+CLOSED. Every soccer competition DraftKings prices on
+ESPN is one Pinnacle also lists — all five English
+league tiers, Serie B and C's priced neighbours
+(esp.2, ita.2, ger.2), the French Cup (11 of 32 sampled
+ties priced; Pinnacle lists it with 24 matchups up),
+ned.2, ned.cup, por.taca.portugal, sco.2, gre.1,
+aus.1, jpn.1, ksa.1, arg.2, ita.super_cup, eng.w.1,
+aus.w.1. Not one soft-priced soccer competition stands
+outside the sharp book's catalogue. The unfollowed
+priced ones are therefore NOT frontier; they are item
+#2's widening list (below), a tranche-2 act.
+
+FINDING 2 — THE FRONTIER THAT EXISTS IS AMERICAN AND
+FEMALE. Pinnacle's basketball catalogue carries the
+men's NCAA (14 matchups up) and never the women's.
+DraftKings prices NCAA women's basketball on the route
+— thinly, the marquee subset only (2 complete
+moneylines in the near-week morning read against the
+men's 11, and 3 priced of 35 listed on today's capture
+day) — and the competition is gradeable by the
+established two-source pattern (ESPN finals + official
+school sites, the slip-62 NCAAM pattern; Sportradar
+carries the sport) with real rates (363 Division I
+teams rated off ESPN standings, verified).
+
+EXPANSION (capture-side only, data_core/auto_slip.py):
+pools["ncaaw"] added beside the men's pool
+(basketball/womens-college-basketball, label NCAAW,
+&groups=50&limit=400), carried into the day's selection
+and rated from its own standings map. No lock, intake
+policy, chosen-bet or grading code touched; no cap
+exists for the pool and none was added (the
+intake_policy None-cap assert stands untouched).
+VERIFICATION, same morning, same date (2026-12-17):
+capture_day before 46 selected (NBA 3, NCAAM 11, NHL 8,
+Copa del Rey 4, Europa Conference League 17, WTA 3),
+18 dropped; after 49 selected — every pre-existing pool
+count identical, zero baseline games missing, the +3
+exactly the NCAAW pool (Florida State v NC State 2.42/
+1.5882, North Carolina v Georgia Tech 1.0833/8.5,
+Florida v Norfolk State 1.0125/23.0), each row complete
+(moneyline pair, totals, spread, price_source stamped,
+both teams rated). Dropped rose 18 -> 50: the +32 are
+the day's unpriced NCAAW fixtures, dropped BY NAME by
+build_games under the standing rule — the feed's thin
+yield is the honest shape of this frontier. Full
+dry-run build (auto_slip main, scratch slips 990/991,
+drafts only, nothing locked): exit clean, both slate
+drafts built, every content gate PASS, and the evening
+draft's chosen bets took an NCAAW game (Florida State,
+named gap @ 2.42) — the new pool flows through the
+whole desk machinery unmodified. First production test
+is tonight's slip 65/66 intake.
+
+NAMED, NOT ADDED — WITH BLOCKERS:
+- Blocked by the feed (the ESPN/DraftKings route
+  surfaced no complete moneyline at all): NBA G League
+  (0 of 119 sampled events), PWHL (0 of 41), NCAA men's
+  hockey (0 of 64; its ESPN standings ALSO carry zeroed
+  scoring stats — pointsFor 0.0 league-wide — so the
+  desk could not rate its teams without inventing
+  numbers: blocked by rates as well), NCAA women's
+  hockey (0 of 18), Australia NBL (0 priced on the
+  route, and Pinnacle-listed besides).
+- Fixtures but no soft price on this route (cannot
+  capture): South Africa Premiership (0 of 14), CAF
+  Champions League (0 of 6), Costa Rica Primera (0 of
+  16), Liga F (0 of 32), France Premiere Ligue (0 of
+  11), India I-League (0 of 14), Austria Bundesliga in
+  window (0 of 6; winter break), club and international
+  friendlies (0 priced; also not competitions the desk
+  grades as proof).
+- No fixtures in the window (off-season or between
+  rounds; no conclusion drawn): den.1, chn.1,
+  conmebol.libertadores, conmebol.sudamericana,
+  concacaf.champions, afc.champions (1 unpriced),
+  uefa.champions (league phase resumes Jan 20),
+  uefa.nations, uefa.wchampions (ESPN's scoreboard
+  route returned no events even for the Dec 17-18
+  matchdays — a feed gap, named), uefa.w.europa,
+  usa.nwsl, usa.open, usa.usl.1, NCAA soccer (season
+  ended Dec 15 — an August revisit, rates unproven),
+  can.w.nsl, mex.2, bra.2, col.copa, bra.copa_do_brazil,
+  esp.super_cup, sco.cis, eng.trophy (4 unpriced),
+  eng.fa (third round Jan 9-12; priced then, and
+  Pinnacle-listed — item #2), wnba (Pinnacle-listed
+  in season — item #2 class).
+- ESPN's Ligue 2 feed is partial (0 events on in-season
+  matchdays sampled; 3 events on Dec 12 against a full
+  9-game round) — noted for item #2, which owns it.
+
+ITEM #2'S AUDITED WIDENING LIST (sharp-covered,
+DraftKings-priced, unfollowed — measured priced counts
+from the probes): eng.2 (12/12 near), eng.3, eng.4,
+eng.5 (12/12), esp.2 (10/11), ita.2, ger.2, ned.2,
+sco.2, gre.1, aus.1, jpn.1 (8/8), ksa.1, uefa.champions,
+eng.league_cup, eng.fa, fra.coupe_de_france,
+ned.cup, por.taca.portugal, eng.w.1 (7/7), aus.w.1
+(5/5), arg.2, ita.super_cup, conmebol.libertadores,
+conmebol.sudamericana, concacaf.champions,
+uefa.nations, wnba. Widening to these is tranche 2 and
+was NOT done here; several carry their own caveats
+(cups need domestic-standings fill for lower-league
+sides; fra.2's feed is partial).
+
+THE PRINTED NUMBER (exporter + site): parse_edge_hunt
+gains a coverage block computed per export from the
+ledger over the board's fresh set — the board's own
+definition (a sharp closing pair stands on the game's
+ledger row): 276 of 352 locked games carry a sharp
+price, 78.4%, labelled "games the sharp book also
+priced". The Edge Hunt pane renders it as a card with
+the count, the label and the honest remainder (76
+games carried no sharp price). Verification: fresh
+export gate-checked ALL PASS (slips 33-58 + 60-64, no
+59; settled -243.53 / 19-25 / 920.0; hero slip 64 @
+3.0 on 2026-12-17; vault 461; kings 392-216 / 399-209
+/ 400-208 / 411-197 / 191-48); render probe
+(p5_coverage_probe.js) ALL PASS at 360px and 390px —
+verbatim strings, bar at exactly 78.4%, no sideways
+scroll; LOOK-14 harness 24 pass / 2 fail, the standing
+baseline. The site change closes on the owner's phone
+confirmation, as site builds do.
+
+MEASURED RESULT: before — capture followed 25
+competitions/tours, coverage nowhere printed, fresh
+352 with 276 sharp-covered (78.4%) known only inside a
+one-off analysis file. After — capture follows 26
+(NCAAW live in the pool from tonight's intake), the
+frontier audit stands on the record with every
+competition named and classed, and the coverage share
+prints on the site at every export. No bar moved; no
+registration, board or lock state changed. NEXT:
+tonight's intake is the expansion's first production
+test — the overseer verifies the NCAAW pool lands in
+slips 65/66 and reports either way; item #2's widening
+rides this audit when tranche 2 dispatches.
