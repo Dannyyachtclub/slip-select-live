@@ -1,4 +1,24 @@
-Last updated: 2026-12-17 (daily overseer —
+Last updated: 2026-12-17 (consistency wave
+item 8 — ITEM 367: THE VERDICT DATE,
+PRINTED — THE EDGE HUNT PANE NOW CARRIES
+A CARD, "WHEN THE VERDICT LANDS", PRINTING
+THE ROAD TO THE 1,000-GAME VERDICT AS A
+RANGE: ABOUT JAN 1, 2027 TO JAN 16, 2027
+AT THE CURRENT PACE; THE EXPORTER COMPUTES
+IT AT EVERY EXPORT FROM THE BOARD'S OWN
+FRESH SET — THE TRAILING 14 DAYS OF GRADED
+SLIPS ADDED 304 GAMES (ABOUT 22 A DAY),
+648 TO GO; THE EARLY END RUNS AT DOUBLE
+PACE (ABOUT 43 A DAY) BECAUSE FROM SLIP 65
+THE DAY LOCKS AS TWO SLIPS; NO GATE VALUE
+MOVED):
+plain summary: the site now prints when
+the 1,000-game verdict lands — as an
+honest range with its method written
+under it, recomputed at every export.
+Full record: section 8 item 367.
+
+Prior stamp: 2026-12-17 (daily overseer —
 ITEM 366: GATES RE-AUDITED LIVE ON SLIP 64,
 ALL THREE PASS CLEAN — LOCK PASS ON ALL
 THREE PARTITIONS (SOCCER 21, HOCKEY 8,
@@ -36750,3 +36770,56 @@ NEXT: slip 64 grading tonight after its last final
 (deadline 23:15 Calgary) is the next forward evidence on
 the board at fresh 352; the binding forecasting verdict
 stays pre-registered at 1,000 fresh games.
+
+ITEM 367 (2026-12-17, consistency wave item 8): THE VERDICT
+DATE, PRINTED — THE EDGE HUNT PANE CARRIES THE ROAD TO
+1,000 AS A RANGE, COMPUTED AT EVERY EXPORT.
+COMMISSION: print the projected 1,000-fresh-game verdict
+date on the Edge Hunt pane (LOOK-30), beside the road
+bars, as a RANGE with the method printed — never a single
+fake-precise date.
+METHOD (exporter: parse_edge_hunt gains a verdict_date
+block via _eh_verdict_date, now fed the slips list): the
+fresh games are the proving board's own fresh set (352
+after slip 63); the trailing pace counts those games off
+the ledger, dated by their slips' own dates, over the
+last 14 days of graded slips (slip dates Dec 3-16: 304
+games, 21.7 a day); the forward pace doubles it (43.4 a
+day) — from slip 65, tonight, the mechanical two-slate
+split locks the day as two slips, the split-era expected
+rate. 648 games remain: at the forward pace the counter
+reaches 1,000 about Jan 1, 2027; at the trailing pace
+about Jan 16, 2027. The exporter recomputes both dates at
+every export, anchored to the export day, so the range
+pulls closer in public as the pace moves; it returns
+nothing — and the pane omits the card — when any input
+cannot be read.
+PRINTED LINE (verbatim, on the card "WHEN THE VERDICT
+LANDS"): "1,000-game verdict: about Jan 1, 2027 to
+Jan 16, 2027 at the current pace", with the method in
+plain English under it.
+GATES: fresh export gate-checked ALL PASS — slips 33-58
++ 60-64, no 59; settled -243.53 / 19-25 / 920.0; hero
+slip 64 @ 3.0, 2026-12-17; vault 461; kings exact. A
+field-by-field diff of the new export against the
+previously published feed shows exactly one content
+addition (the verdict_date block); every other difference
+is the standing live-capture churn (capture counts,
+fetched-at stamps, feed ages).
+RENDER: new probe (verdict_date_probe.js) ALL PASS at
+360px + 390px — card present beside the road card,
+verbatim line and method read off the feed, no sideways
+scroll; the coverage probe ALL PASS; the LOOK-30 probe
+shows its same 4 pre-existing failures before and after
+this change (front-state and bar-count expectations
+written before the fronts landed and the coverage card
+shipped) — harnesses at baseline.
+PUBLISH: slip-live + slip-system, CONTINUITY
+byte-identical (the slip-system copy first re-synced so
+it also carries item 366, which the daily overseer had
+pushed to slip-live only; its exporter copy re-synced in
+the same act); raw + Pages verified serving. The site
+change closes only on the owner's phone confirmation.
+NEXT: slip 64 grades tonight (fresh 352 -> 386) and the
+range recomputes on the next export; tonight's intake is
+the split's first production test.

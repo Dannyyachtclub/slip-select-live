@@ -3714,6 +3714,15 @@ function edgeHuntHTML(){
       +ehBar('fresh-'+t, t?fr/t*100:0)+'</div>';
   }
   h+='<p class="eh-note">'+num(Math.max(0,400-fr))+' games to the first line · '+num(Math.max(0,1000-fr))+' games to the verdict line.</p></div>';
+  /* Consistency wave item 8: the verdict date, printed as a
+     range off the feed's computed pace — the pane invents no
+     date of its own. */
+  const vd=eh.verdict_date||null;
+  if(vd){
+    h+='<div class="eh-card"><div class="eh-card-t">When the verdict lands</div>'
+      +'<p class="eh-desc" style="font-size:1.02rem;color:var(--ink)"><b>'+esc(vd.line||"")+'</b></p>'
+      +'<p class="eh-desc">'+esc(vd.method||"")+'</p></div>';
+  }
   /* Programme #5 item 3: how much of the locked card the sharp
      book also priced — the rest is the uncovered frontier. */
   const cov=eh.coverage||null;

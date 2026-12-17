@@ -5596,7 +5596,97 @@ def _eh_coverage(proving):
             "label": "games the sharp book also priced"}
 
 
-def parse_edge_hunt(proving):
+_EH_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def _eh_fmt_date(d):
+    return "%s %d, %d" % (_EH_MONTHS[d.month - 1], d.day, d.year)
+
+
+def _eh_verdict_date(proving, slips):
+    """Consistency wave item 8 — THE VERDICT DATE, PRINTED: the
+    road to the pre-registered 1,000-fresh-game verdict, as a
+    RANGE, never a single fake-precise date. The slow end runs
+    at the trailing pace (the fresh games the last 14 days of
+    graded slips added, counted off the ledger over the board's
+    own fresh set, dated by the slips' own dates); the fast end
+    runs at double that pace — from slip 65 the day's games lock
+    as TWO slips under the mechanical split, the split-era
+    expected rate. Returns None when any input cannot be read;
+    the pane then simply omits the card."""
+    fresh = proving.get("fresh_games_available")
+    ids = proving.get("fresh_game_ids") or []
+    if not isinstance(fresh, (int, float)) or not ids \
+            or fresh >= 1000:
+        return None
+    dates = {}
+    for s in slips or []:
+        num = s.get("number")
+        raw = s.get("date")
+        if num is None or not raw:
+            continue
+        try:
+            dates[int(num)] = datetime.strptime(
+                str(raw)[:10], "%Y-%m-%d").date()
+        except (TypeError, ValueError):
+            continue
+    per_day = {}
+    try:
+        want = set(ids)
+        with open(os.path.join(BACKTEST, "ledger_games.csv"),
+                  encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("game_id") not in want:
+                    continue
+                m = re.match(r"S(\d+)", row.get("slip") or "")
+                if not m:
+                    continue
+                d = dates.get(int(m.group(1)))
+                if d is not None:
+                    per_day[d] = per_day.get(d, 0) + 1
+    except OSError:
+        return None
+    if not per_day:
+        return None
+    anchor = max(per_day)
+    window_start = anchor - timedelta(days=13)
+    trailing = sum(c for d, c in per_day.items() if d >= window_start)
+    if trailing <= 0:
+        return None
+    trailing_rate = trailing / 14.0
+    forward_rate = trailing_rate * 2.0
+    remaining = 1000 - int(fresh)
+    today = datetime.now(tz=timezone.utc) \
+        .astimezone(EDMONTON).date()
+    late = today + timedelta(days=-(-remaining * 14 // trailing))
+    early = today + timedelta(days=-(-remaining * 14 // (2 * trailing)))
+    line = ("1,000-game verdict: about %s to %s at the current pace"
+            % (_eh_fmt_date(early), _eh_fmt_date(late)))
+    method = (
+        "Counted honestly, as a range — never one date pretending "
+        "to be exact. The last 14 days of graded slips added %d new "
+        "games, about %d a day, and %d games are still to go. From "
+        "tonight the day's games lock as two slips instead of one, "
+        "so the early end of the range runs at double pace, about "
+        "%d a day; the late end keeps today's pace. The verdict "
+        "lands the day the counter reaches 1,000 — the dates move "
+        "as the pace moves."
+        % (trailing, round(trailing_rate), remaining,
+           round(forward_rate)))
+    return {"fresh": int(fresh),
+            "target": 1000,
+            "remaining": remaining,
+            "trailing_games_14d": trailing,
+            "trailing_per_day": round(trailing_rate, 1),
+            "forward_per_day": round(forward_rate, 1),
+            "date_early": early.isoformat(),
+            "date_late": late.isoformat(),
+            "line": line,
+            "method": method}
+
+
+def parse_edge_hunt(proving, slips=None):
     """LOOK-30: the edge-discovery block. Returns None when the
     proving board itself is missing (the pane then stays empty —
     no board, no hunt numbers worth printing)."""
@@ -5707,6 +5797,9 @@ def parse_edge_hunt(proving):
     coverage = _eh_coverage(proving)
     if coverage is not None:
         block["coverage"] = coverage
+    verdict_date = _eh_verdict_date(proving, slips)
+    if verdict_date is not None:
+        block["verdict_date"] = verdict_date
     return block
 
 
@@ -6022,7 +6115,7 @@ def main():
     status["reverse_vanguard"] = parse_reverse_vanguard(slips, proving)
     # LOOK-30: the edge-hunt block — additive only, no other block
     # reads it; absent when the proving board itself is missing.
-    edge_hunt = parse_edge_hunt(proving)
+    edge_hunt = parse_edge_hunt(proving, slips)
     if edge_hunt is not None:
         status["edge_hunt"] = edge_hunt
     status["feed_health"] = parse_feed_health()
