@@ -1,4 +1,40 @@
-Last updated: 2026-12-16 (improvement loop —
+Last updated: 2026-12-17 (improvement loop —
+ITEM 363: SLIP 63 GRADED, FRESH 335 -> 352 —
+ALL 17 GAMES TWO-SOURCE, ZERO DISAGREEMENTS;
+LEDGER 943 -> 960; ONE BURIAL —
+ANTI-PORTFOLIO-2'S HOCKEY SLICE (62 PRICED,
+-19.22%); LEADER INVERSE-VANGUARD POOLED
+160-192, +937.38m, +10.65% ON 352 (SLIP 63
+ALONE 6-11, -146.92m, -34.57% — A SECOND
+STRAIGHT POOR SLIP, NAMED); IT KEEPS BOTH
+CHALLENGER CROWNS, BASKETBALL +17.94% ON
+128 AND SOCCER +8.57% ON 141; THE BOARD'S
+POOLED CHALLENGER FLAG READS BEAT-THE-CLOSE
+(102 PRICED, +19.21%) WHOSE RULE-27 COUNTING
+STAYS BLOCKED (ITEM 339, UNNAMEABLE); DESK
+CHOSEN 1-2, -$4.60 (MEMPHIS, THE GRAND PICK,
+WON); ALL THREE GATES PASS AFTER THE
+SLIP_STATE FLIP (GRADING-LATENCY PASS
+CHECKED 54, ONLY GRADING_PENDING_64).
+PAYER SPRINT #8: TOTALS-GAP-P3'S PAYER
+NAMED (THE BOOK'S TOTALS DESK), COUNTING
+UNBLOCKED AT 76 PRICED, +5.67%. CHURN:
+TOTALS-GAP-P2 REGISTERED STUDY-ONLY, 0
+PRICED FIRES ON THE WHOLE TAPE AT +-2.0
+(REGISTRY 138 -> 139, SEALS VERIFY;
+WHO-PAYS RESYNCED 28 NAMED / 111 UNNAMED
+OF 139, CHECK OK)):
+plain summary: slip 63 is graded and on
+the board — the proof count is 352, the
+leader cooled again but keeps both crowns,
+one hockey slice is buried, the totals
+family's three-point rung can finally say
+who pays it, and its two-point rung turns
+out empty on today's inputs like the
+four-point rung before it.
+Full record: section 8 item 363.
+
+Prior stamp: 2026-12-16 (improvement loop —
 ITEM 360: FABRICATED SLIP-63 BENCH SCORES
 FOUND IN THE REAL GRADING PATH AND
 QUARANTINED BEFORE TONIGHT'S GRADING —
@@ -36170,3 +36206,126 @@ jargon check), parlay 18/18. The follow-list harness's
 probe covers the follow list's rows in a real render
 instead. NEXT: the build closes only on the owner's phone
 confirmation, as site builds do.
+
+ITEM 363 (2026-12-17, improvement loop — SLIP 63 GRADED,
+FRESH 335 -> 352; PAYER SPRINT #8 — TOTALS-GAP-P3'S PAYER
+NAMED, ITS COUNTING UNBLOCKED AT 76 PRICED; CHURN ACT
+TOTALS-GAP-P2 REGISTERED STUDY-ONLY)
+
+PROVING BOARD FIRST (§1b): at run start the ledger held
+943 rows ending S62-24 and the board stood at 335 fresh
+(generated 2026-12-16T00:36 Calgary) — no graded games
+beyond the board, but slip 63's 17 games were all final
+and ungraded, so this run's main act IS the proving-board
+act: grade slip 63 and re-run the harness.
+
+GRADING (the main act): intake_slip63 --validate PASS
+(rows reproduce the locked picks through the harness's
+read path), then --append on
+hidden_files/results_slip63_candidate.json — all 17
+winners with per-team score splits, two independent
+sources per game, ZERO disagreements. Soccer S63-01..08:
+the live trail's own final rows against Sportradar,
+cross-checked on the Flashscore results page and the
+Copa del Rey bracket (Castellón 3-1, Girona 0-3, Reus
+1-2, Napoli 1-1, Arosa 0-5, Mirandés 1-2, Majadahonda
+2-1, Sant Andreu 1-2). S63-04 finished 1-1 after 90
+minutes (Fiorentina took the shootout 5-4) and is scored
+a draw, the ledger's 90-minute convention. S63-13 (not
+trail-trackable): Sportradar period splits 1-0 / 0-3
+plus ESPN Colombia and DirecTV reports, both 1-3 in
+regulation (Santa Fe took the shootout 4-3). Basketball:
+Sportradar + the AP wire (Boston 119-114, Charlotte
+109-86, Detroit 108-120, Memphis 113-106). Hockey:
+Sportradar + NHL.com (Philadelphia 4-2, Colorado 5-3,
+Anaheim 4-2, Vegas 3-4 — San Jose in a shootout after a
+3-3 regulation; the split recorded is the official 4-3
+final). The item-360 quarantine held: the totals
+extension the append rewrote carried blank
+actual_total_points on all 17 rows before the append,
+and the scores extension it wrote is tonight's real one.
+Ledger 943 -> 960; harness --canonical run twice (the
+second run carries the churn registration below).
+
+BOARD AT 352: one burial — ANTI-PORTFOLIO-2's hockey
+slice (62 priced, -19.22%) under the kill rule; its
+basketball slice was already buried, its pooled record
+freezes at 62 priced, -19.22%. LEADER INVERSE-VANGUARD
+pooled 160-192, +937.38m, +10.65% on 352 (slip 63 alone
+6-11, -146.92m, -34.57% — a second straight poor slip
+after slip 62's -41.87%, named plainly; the pooled
+record and both split crowns still stand: challenger in
+basketball, 128 priced, +17.94%, and soccer, 141 priced,
++8.57%). WORST-KING-FADE pooled +7.64% on 352. The
+board's pooled challenger flag now reads BEAT-THE-CLOSE
+(102 priced, 59-43, +489.74m, +19.21%) — a mechanical
+board flag only: its rule-27 counting stays BLOCKED
+(item 339, payer unnameable), so no crown changes hands
+on it. DESK CHOSEN 1-2, -$4.60 at the $5 flat: Albacete
+@ 5.5 and Girona @ 2.8 lost; Memphis @ 2.08, the Grand
+Pick, won 113-106. SLIP_STATE flipped to GRADED in the
+same act and the grading-latency gate re-run PASS
+checked 54 with only GRADING_PENDING_64 (deadline
+tonight 23:15 local); lock and totals gates stand PASS
+from item 352's audit on this slip's lock. SELF-CHECK
+after the second harness run: forward_records ok,
+wallets ok, settled ok, liar test ok; ledger_totals +
+published_board read MISMATCH — the standing publish-lag
+pair (the site still ships the 335 board until the
+bridge's next publish re-derives both, the item-321/338
+shape), not a grading defect.
+
+PAYER SPRINT #8 (§5 rule 27): TOTALS-GAP-P3 — PAYER
+NAMED, counting unblocked. Read whole from its frozen
+mechanism: it bets the side the programme's frozen
+projection points to when the recorded totals line sits
+>= 3.0 points from that projection. That names its
+counterparty class and its systematic error, in the
+family's own shape (items 358/360): our own bookmaker's
+totals line-setting desk, which is slow to move its line
+to the teams' scoring rates and is biased toward its own
+crowd's money, together with the recreational over/under
+money that holds the shaded line in place. Its record
+stands untouched: 76 priced, 42-34, +107.72m, +5.67% —
+24 priced short of the 100-priced challenger line, now
+countable when it gets there. Filing added to
+payer_filings.json (item 363); who_pays.py regenerated
+and who_pays_check.py OK. Rule 27 counting otherwise as
+it stood: the five filing-unnameable candidates stay
+blocked; every other unnamed candidate stays blocked
+until its own filing.
+
+CHURN ACT (§5 rule 28): TOTALS-GAP-P2 REGISTERED, born
+STUDY-ONLY — the totals ladder's 2.0 rung (kind
+totals_gap, merged scorer, payer named in its mechanism
+at birth: the book's totals desk and the recreational
+money it prices for). Rehearsal (rule 26): 0 priced fires
+on the whole tape even at +-2.0 — too thin to judge
+(gate needs 30); it may re-rehearse when the tape has
+grown by 100 games. The empty rung at BOTH ends (2.0
+here, 4.0 at item 360) is itself the measurement: the
+rehearsal population carries almost no pf/pa projection
+inputs outside the per-slip extensions, so the family's
+rehearsal range is starved by inputs, not by thresholds;
+its live range remains the 3.0 and 5.0 rungs, which fire
+on the extensions the grading path merges. Registry
+138 -> 139, seals verify for all 139, originals
+byte-identical. Market note: a totals (non-moneyline)
+registration, in the rule-28 widening direction.
+WHO-PAYS after the registration: 28 NAMED / 111 UNNAMED
+of 139, CHECK OK (the regeneration also resyncs the
+ledger to the full registry — it had stood at 127 across
+the day's parallel Edge Programme registrations).
+
+MEASURED RESULT: before — slip 63 final but ungraded,
+fresh 335, registry 138 with the who-pays ledger stale
+at 127, TOTALS-GAP-P3's counting blocked. After —
+ledger 960, board fresh 352, one hockey slice buried,
+the leader's two crowns intact on a cooling pooled
+record, TOTALS-GAP-P3 countable at 76 priced, registry
+139 with seals verified, who-pays 28/111 of 139 CHECK
+OK, all three gates PASS. NEXT: slip 64 plays today
+(34 games, first tip 09:00Z); its grading tonight takes
+fresh 352 -> 386 and is the next evidence; the leader's
+cooling watch continues (two straight negative slips,
+pooled +10.65% and falling).
