@@ -1,4 +1,28 @@
 Last updated: 2026-12-17 (improvement loop —
+ITEM 364: PROVING BOARD CURRENT AT 352, NO NEW
+GRADED GAMES; PAYER SPRINT #9 — TOTALS-GAP'S
+PAYER NAMED (THE BOOK'S TOTALS DESK), COUNTING
+UNBLOCKED AT 50 PRICED, +22.29% IN BASKETBALL;
+CHURN: TOTALS-GAP-P6 REGISTERED STUDY-ONLY, 0
+PRICED FIRES ON THE WHOLE TAPE AT +-6.0 —
+THE LADDER'S INTEGER RUNGS 2-7 ARE NOW ALL
+REGISTERED (REGISTRY 139 -> 140, SEALS VERIFY;
+WHO-PAYS 30 NAMED / 110 UNNAMED OF 140, CHECK
+OK); BOARD REGENERATED WITH NO RECORD CHANGED
+AND NO BURIALS; SELF-CHECK CLEAN EXCEPT THE
+STANDING PUBLISH-LAG ITEM; SLIP 64 CAPTURE
+ALL ARMS OK, TRAIL POST-BOOT WATCH NAMED WITH
+NO WINDOW MISSED (EARLIEST TRACKED TIP 18:00Z)):
+plain summary: no new games to grade this
+hour, so the hour went to the paperwork that
+decides what counts — the totals family's
+parent strategy can finally say who pays it,
+its missing six-point rung now exists on
+paper, and tonight's slip is being captured
+with every arm alive.
+Full record: section 8 item 364.
+
+Prior stamp: 2026-12-17 (improvement loop —
 ITEM 363: SLIP 63 GRADED, FRESH 335 -> 352 —
 ALL 17 GAMES TWO-SOURCE, ZERO DISAGREEMENTS;
 LEDGER 943 -> 960; ONE BURIAL —
@@ -36329,3 +36353,112 @@ OK, all three gates PASS. NEXT: slip 64 plays today
 fresh 352 -> 386 and is the next evidence; the leader's
 cooling watch continues (two straight negative slips,
 pooled +10.65% and falling).
+
+ITEM 364 (2026-12-17, improvement loop — PROVING BOARD
+CURRENT AT 352, NO NEW GRADED GAMES; PAYER SPRINT #9 —
+TOTALS-GAP'S PAYER NAMED, ITS COUNTING UNBLOCKED AT 50
+PRICED; CHURN ACT TOTALS-GAP-P6 REGISTERED STUDY-ONLY,
+COMPLETING THE LADDER'S INTEGER RUNGS 2-7; SLIP 64
+CAPTURE AUDIT — ALL ARMS OK, TRAIL'S POST-BOOT WATCH
+NAMED WITH NO WINDOW MISSED)
+
+PROVING BOARD FIRST (§1b): ledger 960 rows, fresh in
+ledger exactly the board's 352 (set-identical, verified
+this run) — no graded games beyond the board and no new
+vault period, so no grading was due. The harness was
+re-run once, late in this run, for one reason only: to
+carry the churn registration below onto the board (the
+item-336 shape — a candidate registered after the board
+was generated KeyErrors the self-check's liar test until
+the board regenerates). Board regenerated 06:37
+Calgary: fresh 352, 140 candidates, NO burials, no
+pre-existing candidate's record changed (verified by
+diff against the pre-run board), leader INVERSE-
+VANGUARD unchanged pooled 160-192, +937.38m, +10.65%,
+challengers unchanged (basketball + soccer inverse-
+vanguard; pooled flag still beat-the-close, whose
+rule-27 counting stays blocked, item 339). Self-check
+after the regeneration: spec_seals / forward_records /
+wallets / ledger_totals / settled / liar test all ok;
+published_board MISMATCH only — the standing publish-
+lag item (the site still ships the pre-run board until
+the bridge's next publish re-derives it; this run does
+not publish).
+
+PAYER SPRINT #9 (§5 rule 27): TOTALS-GAP (TOTALS-GAP-
+P5M1, the totals family's parent rung) — PAYER NAMED,
+counting unblocked. Why this candidate: among active
+unnamed candidates it holds the shortest single-slice
+road to a challenger crown — all 50 of its priced bets
+sit in one sport (basketball, 32-18, +278.60m,
++22.29%), 50 short of the 100-priced challenger line in
+that sport; the other unnamed positives are split thin
+across sports (rest-edge's best slice is 22 priced).
+Read whole from its frozen mechanism: it bets the side
+the programme's frozen projection points to when the
+recorded totals line sits >= 5.0 points from that
+projection. That names the same counterparty class the
+sprint has named for this family at items 358/360/363:
+our own bookmaker's totals line-setting desk, which is
+slow to move its line to the teams' scoring rates and
+answers its own crowd's money, together with the
+recreational over/under money that holds the shaded
+line in place. Its record stands untouched: 50 priced,
++22.29% — now countable toward a crown when it gets
+there. Filing added to payer_filings.json (item 364);
+who_pays.py regenerated, who_pays_check.py OK.
+Rule-27 counting otherwise as it stood: the five
+filing-unnameable candidates stay blocked; every other
+unnamed candidate stays blocked until its own filing
+(rest-edge, 51 priced pooled / +28.29%, is the sprint's
+named next target).
+
+CHURN ACT (§5 rule 28): TOTALS-GAP-P6 REGISTERED, born
+STUDY-ONLY — the totals ladder's 6.0 rung (kind
+totals_gap, merged scorer), the only integer rung not
+yet registered (ladder now 2 / 3 / 4 / 5 / 6 / 7), born
+with its payer named in its mechanism in the shape the
+who-pays ledger reads (the book's totals desk and the
+recreational money it prices for — the ledger counts
+it NAMED at birth, unlike P2 whose 'Who pays:' phrasing
+the ledger cannot see). Rehearsal (rule 26): 0 priced
+fires on the whole tape at +-6.0 — too thin to judge
+(gate needs 30); it may re-rehearse when the tape has
+grown by 100 games. The family's rehearsal starvation
+is now measured at four rungs (2.0 / 4.0 / 6.0 here and
+at items 360/363, all zero): the blocker stays the
+missing pf/pa projection inputs on the rehearsal tape,
+not the thresholds; the family's live range remains
+the 3.0 and 5.0 rungs. Registry 139 -> 140, seals
+verify for all 140, originals byte-identical.
+WHO-PAYS after both acts: 30 NAMED / 110 UNNAMED of
+140, CHECK OK.
+
+SLIP 64 CAPTURE AUDIT (read-only): backstop cycles
+12:30-12:37Z all three arms ok, proc_alive, 0 restarts;
+the 12:02:39Z boot left the trail writer awaiting its
+first post-boot signal (last sweep 12:01:18Z, 807 rows
+on today's file over the 12 trail-tracked games). No
+window has been missed: every trail-tracked game is
+still scheduled, the earliest (S64-06/07) tips 18:00Z,
+and the 17 not-trackable games (the 5 tennis fixtures
+among them) stand accounted in the done file. Named
+as a watch, not a defect: if the writer has not swept
+again well before the 18:00Z tips, the next loop owns
+it. CLV and in-window arms signalled at 12:16Z and
+12:24Z respectively. Gates: lock + totals stand PASS
+from items 352/359 on this slip; grading-latency not
+due (slip 64 deadline tonight 23:15 local).
+
+MEASURED RESULT: before — fresh 352, registry 139,
+who-pays 28/111, TOTALS-GAP's counting blocked at 50
+priced, the ladder missing its 6.0 rung. After —
+fresh 352 (board regenerated, records byte-identical
+for all 139 pre-existing candidates), registry 140
+with seals verified, who-pays 30/110 of 140 CHECK OK,
+TOTALS-GAP countable at 50 priced / +22.29%, ladder
+integer rungs 2-7 complete, self-check clean except
+the standing publish-lag item. NEXT: slip 64's grading
+tonight takes fresh 352 -> 386 and is the next
+evidence; the leader's cooling watch continues;
+payer sprint #10 target is rest-edge.
