@@ -1,4 +1,33 @@
-Last updated: 2026-12-16 (daily intake —
+Last updated: 2026-12-16 (improvement loop —
+ITEM 360: FABRICATED SLIP-63 BENCH SCORES
+FOUND IN THE REAL GRADING PATH AND
+QUARANTINED BEFORE TONIGHT'S GRADING —
+THE SCORES FILE CLAIMED FINALS FOR GAMES
+THAT HAD NOT TIPPED AND DISAGREED WITH
+THE TRAIL'S REAL FINALS IN 5 OF 8 FINISHED
+SOCCER GAMES; LEDGER AND BOARD PROVEN
+BYTE-IDENTICAL, NOTHING CONSUMED IT;
+TOTALS EXTENSION RESTORED BLANK, SCORES
+FILE REMOVED, EVIDENCE KEPT. PAYER SPRINT
+#7: UNANIM-FADE'S PAYER NAMED (THE
+CONSENSUS-CHASING PUBLIC), COUNTING
+UNBLOCKED AT 82 PRICED, +5.67%. CHURN:
+TOTALS-GAP-P4 REGISTERED STUDY-ONLY, 0
+PRICED FIRES ON THE WHOLE TAPE AT +-4.0
+(REGISTRY 126 -> 127, SEALS VERIFY;
+WHO-PAYS NOW 25 NAMED / 102 UNNAMED OF
+127, CHECK OK)):
+plain summary: tonight's grading nearly
+ate invented scores left in its path by a
+bench — they are out, proven out, and the
+real grading tonight runs on real finals;
+the strategy that fades a unanimous desk
+can finally say who pays it, and the
+totals ladder's four-point rung turns out
+to be empty on today's inputs.
+Full record: section 8 item 360.
+
+Prior stamp: 2026-12-16 (daily intake —
 ITEM 359: SLIP 64 LOCKED THE EVENING BEFORE
 ITS SLATE ON THE EARLY-LOCK LANE — 34 GAMES
 FOR THU DEC 17, LOCKED 2026-12-16T23:33:07Z
@@ -35871,3 +35900,118 @@ full evening early; the owner places Gorgodze,
 Cádiz and Trabzonspor by hand. NEXT: slip 63
 grading tonight; slip 64 plays Thu Dec 17 from
 2:00 AM Calgary, grading tomorrow night.
+
+ITEM 360 (2026-12-16, improvement loop — FABRICATED SLIP-63
+BENCH SCORES FOUND IN THE REAL GRADING PATH AND QUARANTINED
+BEFORE TONIGHT'S GRADING; PAYER SPRINT #7 — UNANIM-FADE'S
+PAYER NAMED, ITS COUNTING UNBLOCKED AT 82 PRICED; CHURN ACT
+TOTALS-GAP-P4 REGISTERED STUDY-ONLY)
+
+PROVING BOARD FIRST (§1b): ledger 943 rows ending S62-24,
+board fresh 335 generated 2026-12-16T00:36 Calgary — no
+graded games beyond the board; harness NOT re-run, none due.
+Slip 63 in play (trail done 8 of 17 at 23:15Z, S63-13 not
+trackable and accounted); its grading tonight takes fresh
+335 -> 352. Gates stand PASS (item 352); site status
+2026-12-16T16:57 Calgary ships self_check ok TRUE.
+
+THE FINDING (this run's main act): proving/slip63_scores_
+extension.csv and the actual_total_points column of
+proving/slip63_totals_extension.csv held FABRICATED bench
+scores from the item-358-era grading-fix bench (fabricated
+scratch results, written 2026-12-16T18:57Z) sitting in the
+real grading path. Proof they are not real finals, three
+ways: (1) every score is uniform — all 9 soccer games total
+exactly 3, all 4 basketball games total exactly 210
+(110-100 / 100-110), all 4 hockey games 4-2; (2) the file
+was written at 18:57Z, hours BEFORE the basketball and
+hockey games it scores had tipped (first tip 00:00Z
+Dec 17); (3) against the live trail's own finals for the
+8 finished soccer games it disagrees in 5 — S63-01 trail
+3-1 vs file 2-1, S63-02 trail 0-3 vs file 1-2, S63-04
+trail 1-1 (FT-Pens) vs file 2-1, S63-05 trail 0-5 vs file
+1-2, S63-07 trail 2-1 vs file 1-2; only S63-03/06/08 agree.
+ROOT SHAPE: intake_slip63.main() writes its scores and
+totals extensions to the live proving paths with no
+redirection parameter, so a bench --append on fabricated
+results writes live files even when its ledger is seeded
+in scratch — the fix bench's own report claimed every
+write target was redirected; for these two files it was
+not. CONTAINMENT, VERIFIED: the ledger holds zero S63 rows
+(943, sha256 8e36ef4f… unchanged) and proving_board.json is
+byte-identical (131c64ac…) — no grading, harness or board
+ever consumed the fabricated scores; the contamination was
+exactly two extension files, caught before tonight's
+grading, which is the first act that would have read them.
+
+EXECUTED (quarantine): both fabricated files copied as
+evidence to goals/torn-bet-selector/hidden_files/
+quarantine_item360/ (sha256 e6af3b8f… scores, 87a46e8f…
+totals); the totals extension in proving/ restored to its
+clean pre-bench shape — the validation dry-run file, byte
+shape identical with actual_total_points BLANK on all 17
+rows, as a not-yet-graded slip must carry; the scores
+extension REMOVED from proving/ (no slip-63 scores file
+may exist before grading — every prior slip's was written
+at its --append). Tonight's real --append rewrites both
+files from two-source finals in the normal act. RESIDUAL
+NAMED: intake modules for future slips are adapted from
+intake_slip63, so the no-redirection shape is inherited —
+a bench --append must never again be run against a live
+intake module without its extension paths pointed at
+scratch first; that guard is owed to the slip-64 intake
+adaptation, named here so it cannot be silently inherited.
+
+PAYER SPRINT #7 (§5 rule 27): UNANIM-FADE — PAYER NAMED,
+counting unblocked. Read whole from its frozen mechanism
+(brainstorm #8, 2026-12-02): when all five pinned king
+stacks agree on a two-way market it bets the other side,
+because 'five stacks agreeing is groupthink and the
+consensus side is overbet'. That statement names its
+counterparty class and its systematic error: the
+consensus-chasing public money that piles onto the
+unanimous side and pushes its price below its true chance,
+together with the book that carries the shaded consensus
+price — the same payer shape the sprint named for
+sharp-fade-3 (item 332), not an allocation process or a
+benchmark, so unlike sprints #3-#6 this one CAN be named.
+Its record stands untouched: 82 priced, 40-42, +116.13m,
++5.67% — 18 priced short of the 100-priced challenger
+line, now countable when it gets there. Filing added to
+payer_filings.json (item 360); who_pays.py regenerated
+and who_pays_check.py OK: the ledger now reads 25 NAMED /
+102 UNNAMED of 127 (it had gone stale at 124 total across
+the day's parallel registrations; the regeneration
+resyncs it to the full registry). Rule 27 counting
+otherwise as it stood: the five filing-unnameable
+candidates (portfolio-top3, beat-the-close, live-lag,
+draw-hedge, meta-follower) stay blocked; every other
+unnamed candidate stays blocked until its own filing.
+
+CHURN ACT (§5 rule 28): TOTALS-GAP-P4 REGISTERED, born
+STUDY-ONLY — the totals ladder's 4.0 rung (kind
+totals_gap, merged scorer, payer named in its mechanism
+at birth: our book's totals line-setting desk and the
+recreational over/under money it prices for). Rehearsal
+(rule 26): 0 priced fires on the whole tape even at
++-4.0 — too thin to judge (gate needs 30); it may
+re-rehearse when the tape has grown by 100 games. The
+empty rung is itself the measurement: on current inputs
+the pf/pa projection never sits four full points from
+the recorded line, so the family's live range is the
+3.0 rung and below until capture carries richer
+projection inputs. Registry 126 -> 127, seals verify
+for all 127, originals byte-identical. Market note:
+this is a totals (non-moneyline) registration, in the
+rule-28 widening direction.
+
+MEASURED RESULT: before — two fabricated files sat in
+tonight's grading path, one payer filing short, registry
+at 126, who-pays ledger stale at 124. After — grading
+path clean and proven so by three independent checks,
+UNANIM-FADE countable at 82 priced, registry 127 with
+seals verified, who-pays 25/102 of 127 CHECK OK, ledger
+and board byte-identical throughout. NEXT: slip 63
+grading tonight (335 -> 352) on real two-source finals;
+the intake-redirection guard rides the slip-64 intake
+adaptation.
