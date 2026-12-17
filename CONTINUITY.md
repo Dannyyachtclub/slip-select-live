@@ -36015,3 +36015,97 @@ and board byte-identical throughout. NEXT: slip 63
 grading tonight (335 -> 352) on real two-source finals;
 the intake-redirection guard rides the slip-64 intake
 adaptation.
+
+ITEM 361 (2026-12-16, site build — LOOK-30 "THE EDGE
+HUNT"; owner order 2026-12-16, voice call in the Obsidian
+Sports chat: display the edge-discovery work on the website
+with moving visualization — "add some kind of visualization
+such as something moving like graphs or something"):
+THE PANE. A new Edge Hunt pane (in the More index and beside
+Proving in both render branches), banner "The Edge Hunt —
+The search for a proven edge", fed entirely by one additive
+exporter block, edge_hunt, computed at export from the real
+records and nothing else. Its five parts: (1) THE ROAD —
+the proving board's fresh-games count against the two
+pre-registered lines (400 prove-or-park, item 291's
+backstop; 1,000 the binding verdict), one animated bar per
+line; (2) THE IDEA FUNNEL — registered candidates
+(candidates.json) -> payer named (who_pays.json, recounted
+from its own rows) -> rehearsal passed (a PASS verdict in
+the registry's rehearsal records) -> blind tested / blind
+passed (families in walk_forward_report.json), bars sized
+by count, biggest first; (3) THE CHAPTER BANK — spends,
+chapters total, distinct chapters used/left, from the
+lane's spend ledger; (4) THE LATEST BLIND VERDICTS — the
+newest 12 lane runs (plain name, chapter, priced bets,
+won/lost, the flat per-$100 figure in the site's
+"made/lost $X for every $100 bet" wording, and the verdict
+in plain words, thin runs named "too few bets to judge —
+counted as a fail"), as cards that arrive staggered in a
+side-scrolling strip; (5) THE SIX FRONTS — the Edge
+Programme's E1–E6 as named cards with state chips, read
+from the new seed file data_core/proving/
+edge_programme_status.json (created tonight with all six
+RUNNING, dispatched 2026-12-16 evening; the overseer
+updates the file as fronts land; a missing file simply
+omits the fronts — the exporter never guesses).
+MOTION, REAL AND DATA-TIED: bars walk from zero to their
+true width whenever their number changes on the 60-second
+refresh (the leaders-race pattern — a bar whose number
+stood still renders at its width, unanimated); the Running
+chips pulse; verdict cards fade in staggered. Reduced-motion
+preferences turn all of it off. Site law held: titles
+purple, descriptions deep orange, no bare shorthand
+anywhere (the LOOK-14 jargon check passes over the whole
+page), every card named with its state, the pane carrying
+its own updated line in Calgary time.
+TONIGHT'S NUMBERS, AS PUBLISHED: fresh 335 (bar 83.8% to
+the 400 line, 33.5% to 1,000); funnel 135 registered /
+25 payer named / 0 rehearsal passed / 88 blind tested /
+1 blind passed; chapters 103 spends of 121 (89 chapters
+used, 32 still sealed); newest verdict Rested home
+underdogs, CH-108. TWO RECORDS NOTES. (a) The funnel's
+rehearsal-passed stage reads 0 BY THE REGISTRY'S OWN
+RECORDS: only 19 candidates carry a rehearsal record, all
+STUDY-ONLY; the two PASS verdicts the IW unblock earned
+today were never written into the registry (its agent ran
+the gate purely, on the record in its report) — the pane
+prints the registry's truth, and closing that records gap
+is a registry act for the overseer, not a display fix.
+(b) The registry MOVED during the build (127 -> 133 -> 135
+registered; blind-tested families 87 -> 88) as the Edge
+Programme's own fronts registered candidates in parallel —
+the pane recomputes at every export, so the bridge keeps
+it current hourly.
+VERIFICATION: exporter bench (hidden_files/
+look30_bench.py) ALL PASS — a pristine HEAD exporter run
+beside the new one differs ONLY by the edge_hunt block,
+generated_at and the known live-overlay/timestamp
+volatiles; every figure recomputed independently from the
+source records; the no-seed path proven. Render probe
+(hidden_files/look30_probe.js) ALL PASS — 48 checks at
+360px and 390px in headless Chrome against a fresh export:
+pane and banner present, bars at their true widths after
+the walk-in (83.8 / 33.5), funnel biggest-first, 12
+verdict cards newest-first with the feed's own wording,
+six front cards all Running, verbatim strings, no sideways
+scroll; screenshots in hidden_files/look30_raw/. Harnesses:
+LOOK-14 24 pass / 2 pre-existing fails (B6, B12 — the
+baseline, unchanged), parlay 18/18; the follow-list harness
+could not run (its /tmp fixtures are gone with the VM
+replacements and /tmp itself is full tonight — the E5
+haul's downloads; environmental, pre-existing, and this
+build touches no follow-list path). PUBLISHED through the
+bridge's own route: export gate-checked (slips 33–58 +
+60–64, no 59; settled −243.53 / 19-25 / 920.0; hero slip
+64, Trabzonspor @ 3.0, 2026-12-17; vault 461; kings exact;
+self-check ok) and pushed as slip-live commit 18603ca;
+raw and Pages both verified serving the new status.json
+(edge_hunt present) and the new index.html. A browser
+render of the live URL itself was blocked by this VM's
+Chrome having no direct egress (error page) — the local
+render probe against the exact published files stands as
+the render evidence. NEXT: the build closes on the owner's
+phone confirmation, as site builds do; the overseer
+updates edge_programme_status.json as each front lands,
+and the hourly bridge carries the pane's numbers forward.
