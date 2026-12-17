@@ -36109,3 +36109,64 @@ the render evidence. NEXT: the build closes on the owner's
 phone confirmation, as site builds do; the overseer
 updates edge_programme_status.json as each front lands,
 and the hourly bridge carries the pane's numbers forward.
+ITEM 362 (2026-12-16, site build — LOOK-31 "THE FEATURED
+CARD OPENS ITS GAMES"; owner report 2026-12-16 evening,
+from his phone on the slip-64 featured card: "Can't click
+on the games. Don't know if they are what sport..."):
+THE TWO DEFECTS. (1) The featured card was a poster by
+design (LOOK-20.3: "nothing inside it is a tap target") —
+the Grand Pick line and the two chosen-bet chips were dead
+ends. (2) The featured card named no sport for any pick,
+while the follow list below it labels every bet in the
+SPORT · COMPETITION format.
+THE FIX, IN THE PAGE ONLY (no exporter change, no data,
+price or pick moved). Every featured pick and every
+follow-list row now opens its game in place through the
+site's own tap-to-expand — the lxTgl accordion button +
+hidden body the strategy pages already use — never a new
+control. The opened body (gameDetailBodyHTML) shows the
+game's own facts: both teams or players, sport and
+competition, start time in Calgary, the tapped bet's pick
+and price (the bet's, not the card pick's), and who called
+it; a live or final state line rides along where the feed
+carries one. Every field is read off the feed — the slip's
+own game record first (the gameIndex join by game_id), the
+bet's own fields second — and a game the feed cannot place
+shows what is on record; a sport is never guessed (the
+LOOK-3 fix law). On the featured card the Grand Pick line
+is itself the tap target (a button in the promo-gp's own
+clothes, with a "Tap to see this game ›" hint line), each
+chip is a button whose opened game takes a full-width row
+under the chips, and the follow list's rows (main card and
+specialist calls alike) carry a "See this game" button;
+the follow list's own intro now says the tap exists.
+SPORT LABELS, THE FOLLOW LIST'S FORMAT: the Grand Pick
+line carries its label on its own line under the pick
+(SOCCER · EUROPA CONFERENCE LEAGUE for Trabzonspor), and
+each chip carries its label on its own line inside the
+chip (TENNIS · WTA for Ekaterine Gorgodze, SOCCER · COPA
+DEL REY for Cádiz) — the same sport · competition text,
+uppercased by label styles mirroring .fl20-kind exactly.
+VERIFICATION: render probe (hidden_files/look31_probe.js)
+ALL PASS — 66 checks at 390px and 360px in headless
+Chrome against the repo's own published feed: featured
+card present on Home and Today; the three sport labels
+verbatim as rendered ("SOCCER · EUROPA CONFERENCE
+LEAGUE", "TENNIS · WTA", "SOCCER · COPA DEL REY"); a tap
+on the Grand Pick line opens its game in place (fixture
+"Trabzonspor @ Red Star Belgrade", "Starts 2:00 PM
+Calgary", pick Trabzonspor @ 3, "the Grand Pick, our #1
+pick"); a tap on the Cádiz chip opens its game ("Sporting
+Gijón @ Cádiz", "Starts 12:00 PM Calgary", Cádiz @ 2.75,
+the graduate caller named); all 11 follow-list rows carry
+the tap and the tapped main and specialist rows open with
+fixture, competition, pick, price and caller; no sideways
+scroll at either width; screenshots in hidden_files/
+look31_raw/. Harnesses: LOOK-14 24 pass / 2 pre-existing
+fails (the baseline, unchanged — the new copy passes its
+jargon check), parlay 18/18. The follow-list harness's
+/tmp fixtures remain gone with the VM replacements
+(environmental, pre-existing — noted at item 361); the
+probe covers the follow list's rows in a real render
+instead. NEXT: the build closes only on the owner's phone
+confirmation, as site builds do.

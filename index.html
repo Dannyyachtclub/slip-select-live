@@ -1154,6 +1154,16 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 .promo-rest{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
 .promo-chip{background:rgba(8,4,18,.72);border:1px solid rgba(45,255,159,.5);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:700;color:var(--ink)}
 .promo-chip .num{color:var(--gold-hi);font-weight:800}
+/* LOOK-31: the featured card's picks are tap targets (the
+   lxTgl accordion) and carry their sport in the follow list's
+   label format. */
+.promo-sport{flex:0 0 100%;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-hi)}
+.promo-hint{flex:0 0 100%;font-size:.72rem;font-weight:700;color:var(--mut)}
+button.promo-gp{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;width:100%}
+button.promo-chip{font:inherit;text-align:left;cursor:pointer}
+.promo-chip-sport{display:block;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-hi);margin-top:2px}
+.promo-band .lx-acc-body{border-top:1px solid rgba(255,201,94,.35)}
+.promo-detail{flex:0 0 100%}
 /* The featured leader: a gold-framed row and page head with
    an animated star strip — the desk's #1 gets promotion art
    wherever it stands. */
@@ -3441,9 +3451,59 @@ function heroBandHTML(){
 /* LOOK-20.3: promotion art generated from the live feed —
    the featured card. The current slip's Grand Pick crowned
    and large, the rest of the desk's chosen bets as chips,
-   teams and prices in the art itself. A poster, not a
-   control: nothing inside it is a tap target. Renders
-   nothing when the feed carries no chosen bets. */
+   teams and prices in the art itself. Renders nothing when
+   the feed carries no chosen bets. LOOK-31 (owner-directed
+   2026-12-16, from his phone: "Can't click on the games.
+   Don't know if they are what sport"): the picks are no
+   longer a poster — every one is a tap target and carries
+   its sport; see gameTapHTML below. */
+/* LOOK-31: the game behind a bet, opened in place. The tap
+   mechanism is the site's own tap-to-expand — the lxTgl
+   accordion button + hidden body the strategy pages already
+   use ("See prices and the kings' picks") — never a new
+   control. The body shows the game in the slip game row's
+   own facts: both teams or players, sport and competition,
+   start time, the tapped bet's pick and price, and who
+   called it. Every field is read off the feed — the slip's
+   own game record first, the bet's own fields second — and
+   a game the feed cannot place shows what is on record; a
+   sport is never guessed (the LOOK-3 fix law). */
+function gameDetailBodyHTML(slipNo,bet,caller){
+  const sl=slipByNumber(slipNo);
+  const g=((sl&&sl.games_list)||[]).find(function(x){ return x.game_id===bet.game_id; })||null;
+  const gi=infoByGameId(bet.game_id);
+  const gs=bet.game_state||null;
+  const sport=(g&&g.sport)||bet.sport||(gi&&gi.sport)||null;
+  const league=(g&&g.league)||bet.league||(gi&&gi.league)||null;
+  const det=(g&&g.detail)||{};
+  const home=det.home||(gi&&gi.home)||(gs&&gs.home)||null;
+  const away=det.away||(gi&&gi.away)||(gs&&gs.away)||null;
+  const fixture=(away&&home)?(away+" @ "+home):(bet.fixture||(g&&g.game)||"");
+  const tip=bet.tip_at||(gs&&gs.tip_at)||(g&&g.tip_at)||null;
+  let h='<div class="lx-drow">'
+    +(sport?('<b>'+esc(sport)+'</b>'+(league?(' · '+esc(league)):"")):"")
+    +(fixture?((sport?' — ':"")+esc(fixture)):"")+'</div>'
+    +'<div class="lx-drow">'
+    +(tip?('Starts <b>'+esc(ccTime(tip))+' Calgary</b> · '):"")
+    +'Our pick: <b>'+esc(bet.pick||"")+'</b> <span class="num">@ '+num(bet.price)+'</span></div>'
+    +(caller?'<div class="lx-drow">'+caller+'</div>':"");
+  if(gs) h+=gpStateLineHTML(gs);
+  else if(g){ const sc=slateScoreHTML(g,det,true); h+=(sc||finalScoreLine(g)); }
+  return h;
+}
+function gameTapHTML(slipNo,bet,caller){
+  return '<button type="button" class="lx-acc-btn" data-more="See this game" data-less="Hide this game" aria-expanded="false" onclick="lxTgl(this)">See this game</button>'
+    +'<div class="lx-acc-body">'+gameDetailBodyHTML(slipNo,bet,caller)+'</div>';
+}
+/* The featured card's sport label, in the follow list's own
+   format (sport · competition, uppercased by the label
+   styles) — joined off the slip's game records by game_id;
+   a pick whose game cannot be matched carries no label. */
+function promoSportLine(b){
+  const gi=infoByGameId(b.game_id);
+  if(!gi||!gi.sport) return "";
+  return esc(gi.sport)+(gi.league?(' · '+esc(gi.league)):"");
+}
 function promoBandHTML(){
   const hro=S.hero||null;
   if(!hro||!hro.chosen_bets||!hro.chosen_bets.length) return "";
@@ -3459,12 +3519,23 @@ function promoBandHTML(){
   let h='<section class="promo-band" aria-label="Featured bets — the desk\u2019s chosen bets on this slip">'
     +'<div class="promo-kicker">🎯 THE FEATURED CARD · SLIP #'+num(hro.slip)+(hro.date?(' · '+esc(fmtSlipDate(hro.date))):'')+'</div>';
   if(gp){
-    h+='<div class="promo-gp"><span class="promo-crown">👑 GRAND PICK</span><span class="promo-team">'+esc(gp.pick)+'</span><span class="promo-price num">@ '+num(gp.price)+'</span></div>'
+    const gpSport=promoSportLine(gp);
+    h+='<button type="button" class="promo-gp" onclick="lxTgl(this)" aria-expanded="false" title="See this game"><span class="promo-crown">👑 GRAND PICK</span><span class="promo-team">'+esc(gp.pick)+'</span><span class="promo-price num">@ '+num(gp.price)+'</span>'
+      +(gpSport?'<span class="promo-sport">'+gpSport+'</span>':"")
+      +'<span class="promo-hint">Tap to see this game ›</span></button>'
+      +'<div class="lx-acc-body promo-detail">'+gameDetailBodyHTML(hro.slip,gp,'Called by the desk — the Grand Pick, our #1 pick on this slip.')+'</div>'
       +(fix(gp)?'<div class="promo-fix">'+esc(fix(gp))+'</div>':"")
       +gpStateLineHTML(gp.game_state);
   }
   if(rest.length){
-    h+='<div class="promo-rest">'+rest.map(function(b){ return '<span class="promo-chip"><b>'+esc(b.pick)+'</b> <span class="num">@ '+num(b.price)+'</span></span>'; }).join("")+'</div>';
+    h+='<div class="promo-rest">'+rest.map(function(b){
+      const sp=promoSportLine(b);
+      const caller=b.graduate?('Called by the desk — the graduate\u2019s pick, by '+esc(plainName(b.graduate))):('Called by the desk — '+esc(flKindWords(b.kind)));
+      return '<button type="button" class="promo-chip" onclick="lxTgl(this)" aria-expanded="false" title="See this game"><b>'+esc(b.pick)+'</b> <span class="num">@ '+num(b.price)+'</span>'
+        +(sp?'<span class="promo-chip-sport">'+sp+'</span>':"")
+        +'</button>'
+        +'<div class="lx-acc-body promo-detail">'+gameDetailBodyHTML(hro.slip,b,caller)+'</div>';
+    }).join("")+'</div>';
   }
   return h+'</section>';
 }
@@ -3980,6 +4051,16 @@ function followListHTML(){
     const id=nameToId[x];
     return id?stratDoor(id,x,true):esc(x);
   };
+  /* LOOK-31: the caller line inside a row's opened game —
+     the same words ownLineHTML puts on the card, in text. */
+  const callerMain=function(b){
+    let c=b.graduate
+      ?('Called by the desk — the graduate\u2019s pick, by '+esc(plainName(b.graduate)))
+      :('Called by the desk — '+esc(flKindWords(b.kind)));
+    if(b.also_called_by&&b.also_called_by.length)
+      c+=' · also called by '+b.also_called_by.map(function(x){ return esc(x); }).join(", ")+' (specialist)';
+    return c;
+  };
   const when=function(t){ return t?(esc(ccTime(t))+" Calgary"):"start time not on record"; };
   const betCard=function(b,numN,cls){
     return '<div class="fl20-bet'+(cls?(" "+cls):"")+'"><div class="fl20-bet-top"><span class="fl-bet">BET '+numN+'</span>'
@@ -3991,7 +4072,7 @@ function followListHTML(){
   };
   let h='<h2 class="sec">Today\u2019s follow list — every bet in one place</h2>'
     +'<p class="sec-sub">Slip #'+num(fl.slip)+(fl.date?(' · <span class="slip-date">'+esc(fmtSlipDate(fl.date))+'</span>'):'')
-    +' — one numbered list to work down, in start-time order inside each part. Every card is copy-ready: game, start time, pick, price, and who called it.</p>'
+    +' — one numbered list to work down, in start-time order inside each part. Every card is copy-ready: game, start time, pick, price, and who called it. Tap See this game on any bet to open the game itself.</p>'
     +(S.follow_list_text?'<button class="fl20-copy" onclick="copyFollowCard(this)">Copy today\u2019s card — every bet, one tap</button>':"")
     +'<div class="follow-list fl20">'
     +'<div class="fl20-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
@@ -4003,6 +4084,7 @@ function followListHTML(){
       h+=betCard(b,n)
         +ownLineHTML(b,also)
         +'<div class="fl20-why"><b>Why this bet:</b> '+esc(chosenWhy(b.kind))+'.</div>'
+        +gameTapHTML(fl.slip,b,callerMain(b))
         +'</div>';
     }
   } else {
@@ -4045,7 +4127,9 @@ function followListHTML(){
         +'<div class="fl20-fix">'+esc(b.fixture||b.game_id||"")+'</div>'
         +'<div class="fl20-pick">pick <b>'+esc(b.pick||"")+'</b> <span class="num">@ '+num(b.price)+'</span></div>'
         +'<div class="fl20-meta">starts '+when(b.tip_at)+'</div>'
-        +'<div class="fl20-sub">Called by '+sts+'</div></div>';
+        +'<div class="fl20-sub">Called by '+sts+'</div>'
+        +gameTapHTML(fl.slip,b,'Called by '+sts+' — specialist calls: extra chances, not the desk\u2019s official bets.')
+        +'</div>';
     }
   } else {
     h+='<div class="fl20-sub" style="padding:6px 0">No quiet strategy is betting today — no specialist calls on this slip.</div>';
