@@ -1,4 +1,27 @@
-Last updated: 2026-12-17 (improvement loop —
+Last updated: 2026-12-17 (daily intake —
+ITEM 369: SLIPS 65 AND 66 LOCKED THE EVENING
+BEFORE THEIR SLATE — THE FIRST DAY LOCKED AS
+TWO SLIPS UNDER THE PROGRAMME-3 SPLIT (E1):
+SLIP 65 MORNING, 13 GAMES, LOCKED 23:30:39Z,
+FREEZE PASS, CHOSEN GRADUATES-FIRST LISA
+PIGATO @ 3.3 AND KASIMPASA @ 6.0, THIRD SLOT
+EMPTY WITH ITS STAMPED REASON, NO GRAND PICK;
+SLIP 66 EVENING, 29 GAMES, LOCKED 23:31:44Z,
+FREEZE PASS, GRAND PICK LITTLE ROCK TROJANS
+@ 8.3, CHOSEN OKLAHOMA CITY THUNDER @ 1.6369,
+NEW YORK KNICKS @ 1.3922, LITTLE ROCK @ 8.3;
+ARM BENCHES 22/22 BOTH, BACKSTOP CYCLES ALL
+ARMS OK 0 RESTARTS; TODAY'S SLIP 64 ALREADY
+LOCKED AND IN PLAY — NO TODAY GAP):
+plain summary: tomorrow exists twice — the
+day's two slips are locked a full evening
+early under the split, both freezes pass,
+and the owner places Pigato and Kasimpasa
+in the morning, and Oklahoma City, the
+Knicks and Little Rock in the evening.
+Full record: section 8 item 369.
+
+Prior stamp: 2026-12-17 (improvement loop —
 ITEM 368: PROVING BOARD CURRENT AT 352, NO NEW
 GRADED GAMES; PAYER SPRINT #10 — REST-EDGE'S
 PAYER NAMED (THE PRICING DESK THAT UNDER-ADJUSTS
@@ -36962,3 +36985,86 @@ takes fresh 352 -> 386 and is the next evidence;
 the leader's cooling watch continues; payer sprint
 #11 target is the next unnamed positive nearest a
 counting line.
+
+369. 2026-12-17 (daily intake — SLIPS 65 AND 66
+LOCKED THE EVENING BEFORE THEIR SLATE ON THE
+EARLY-LOCK LANE — THE FIRST DAY LOCKED AS TWO
+SLIPS UNDER THE PROGRAMME-3 SPLIT (E1): the
+auto_slip build for Fri Dec 18 split the day at
+17:00 Calgary by construction (42 priceable
+games, 64 dropped by name across the day's
+build) and emitted two drafts — slip 65 MORNING
+(13 games, tips 04:30 AM–4:30 PM Calgary) and
+slip 66 EVENING (29 games, tips 6:00 PM–9:00 PM
+Calgary). BOTH LOCKED 2026-12-17: slip 65 at
+23:30:39Z, slip 66 at 23:31:44Z (first tips
+2026-12-18T10:30Z and 2026-12-19T00:00Z —
+~11H and ~24.5H of lead). FREEZE PASS ON BOTH
+(slip 65 totals 6/6 soccer COMPLETE; slip 66
+totals 1/1 COMPLETE), LOCK GATE PASS ON EVERY
+PARTITION AT BUILD, INTAKE VALIDATION PASS ON
+BOTH (13 + 29 rows, PINNED blank basis, picks
+reproduce). SLIP 65: basketball 4 (NCAAB),
+soccer 6, hockey 1, tennis 2 (WTA, sharp feed,
+item-337 grading gap stands named); the desk's
+own chosen layer is HONESTLY EMPTY on this
+slate (quality floor: 0 confidence fires, no
+Grand Pick, 0 positive named gaps — stamped
+shortfall at build), so the chosen bets are
+the graduates-first fill only — LISA PIGATO
+@ 3.3 (S65-01, at Greet Minnen) and KASIMPASA
+@ 6.0 (S65-03, at Fenerbahce) — and the third
+slot stands empty with its stamped reason;
+GRAND PICK: NONE on slip 65. SLIP 66:
+basketball 21 (NBA 6 + NCAAB 15), hockey 7,
+soccer 1 (MLS); GRAND PICK LITTLE ROCK
+TROJANS @ 8.3 (at Kansas State Wildcats);
+CHOSEN THREE GRADUATES-FIRST — OKLAHOMA CITY
+THUNDER @ 1.6369 (at Charlotte Hornets), NEW
+YORK KNICKS @ 1.3922 (at Washington Wizards),
+LITTLE ROCK @ 8.3 (the Grand Pick filling the
+last slot); the desk's own pre-graduates list
+(Little Rock 8.3, High Point Panthers 4.25,
+UC Irvine Anteaters 2.52) is preserved in the
+bet layer; one floor drop at build (Saint
+Mary's Gaels @ 1.0189, S66-28, below 1.20).
+GRADUATES-FIRST RAN FROM THE CURRENT BOARD
+(352 fresh: sharp-fade-3 +19.96% on 128,
+inverse-vanguard +10.65% on 352, worst-king-
+fade +7.64% on 352); NAMED ON THE RECORD:
+inverse-vanguard was parked under kill-at-30
+today (item 344) — its record still grades
+and the board's graduates list at this lock
+still carries it; the fill followed the board
+as the slip-64 precedent did. NCAAW: the new
+pool (item 365) carried 0 priced games on
+this slate — its first production test is a
+clean zero, named, not hidden. NBA NEWS:
+slip 66 CAPTURED (53 events, 6 games); slip
+65 NO_NBA_GAMES. PROPS: none captured for
+slip 66's NBA games (no Pinnacle matchup) —
+named at build. CONCENTRATION NAMED BEFORE
+LOCK: slip 65 king-stack family 53.8%, slip
+66 king-stack family 96.6% (draw family 1 of
+29). ARMS: arm benches 22/22 PASS on both
+slips (against the slip-56/64 template shape);
+backstop loops armed for both slips — latest
+verified cycles 23:38:15Z (slip 65) and
+23:39:36Z (slip 66) ALL ARMS OK with 0
+RESTARTS (first cycles restarted the CLV and
+live-trail arms into life, as designed);
+ghost runner ok on slip 66's cycle — slip
+65's ghost read failed/exit 1 on flock
+contention with the shared runner that same
+minute (the runner itself ran under slip
+66's cycle; the flock shape is standing).
+TODAY'S SLIP 64 WAS ALREADY LOCKED AND IN
+PLAY — NO TODAY GAP. Fresh stays 352; slip
+64 grading tonight takes it to 386, then
+slips 65/66 grade to 428):
+plain summary: tomorrow exists twice — the
+day's two slips are locked a full evening
+early under the split, both freezes pass,
+and the owner places Pigato and Kasimpasa
+in the morning, and Oklahoma City, the
+Knicks and Little Rock in the evening.
