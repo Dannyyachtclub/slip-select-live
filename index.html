@@ -1251,6 +1251,59 @@ h2.sec::before{animation:os201mark 7s ease-in-out infinite}
 .rv-chip.won{color:var(--pos);border-color:var(--pos)}
 .rv-chip.lost{color:var(--neg);border-color:var(--neg)}
 .rv-chip.missed{color:var(--gold-hi);border-color:rgba(255,176,32,.55)}
+/* LOOK-30 "THE EDGE HUNT": the edge-discovery pane. Everything on
+   it renders off the feed's edge_hunt block (the proving board,
+   the registry, the who-pays ledger, the blind-test lane and the
+   programme seed file) — the page invents nothing. Site law held:
+   titles purple, descriptions deep orange, money only in the
+   "made/lost $X for every $100 bet" wording. The motion is real
+   and tied to the data: bars walk to their true width whenever a
+   number changes on the 60-second refresh (a bar whose number did
+   not change renders at its width, still), and the verdict cards
+   arrive staggered, newest first. */
+.eh-desc{color:#E8862E;font-size:.9rem;font-weight:600;line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}
+.eh-updated{font-size:.8rem;font-weight:700;color:var(--mut);margin:0 0 12px}
+.eh-card{background:rgba(8,4,18,.55);border:1px solid rgba(157,107,255,.4);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.eh-card-t{font-size:1rem;font-weight:900;color:var(--vio);margin:0 0 8px}
+.eh-road{margin:0 0 10px}
+.eh-road-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;font-weight:700;color:var(--ink);margin:0 0 4px}
+.eh-road-top b{color:#FFF;font-size:1.02rem}
+.eh-road-lab{color:var(--mut);font-weight:700;text-align:right}
+.eh-track{position:relative;height:10px;border-radius:999px;background:rgba(244,240,255,.10);overflow:hidden}
+.eh-fill{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#27955C,#2DFF9F);box-shadow:0 0 10px rgba(45,255,159,.45);transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.eh-fill.noanim{transition:none}
+.eh-fill.vio{background:linear-gradient(90deg,#6D28D9,#9D6BFF);box-shadow:0 0 10px rgba(157,107,255,.5)}
+.eh-note{font-size:.86rem;font-weight:600;color:var(--ink);margin:2px 0 0}
+.eh-frow{margin:0 0 9px}
+.eh-frow-top{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:700;color:var(--ink);margin:0 0 4px}
+.eh-frow-top b{color:#FFF}
+.eh-h3{font-size:1rem;font-weight:900;color:var(--vio);margin:16px 0 8px}
+.eh-strip{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.eh-vcard{flex:0 0 218px;scroll-snap-align:start;background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px;animation:ehIn .6s ease both}
+@keyframes ehIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eh-vname{font-weight:900;color:#FFF;font-size:.92rem;line-height:1.3}
+.eh-vmeta{font-size:.8rem;font-weight:600;color:var(--mut);margin-top:2px}
+.eh-vmoney{font-size:.86rem;font-weight:700;color:var(--ink);margin-top:5px;line-height:1.35}
+.eh-chip{display:inline-block;font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.07em;border-radius:999px;padding:3px 9px;border:1px solid var(--line-faint);color:var(--ink);margin-top:7px}
+.eh-chip.pass{color:var(--pos);border-color:var(--pos)}
+.eh-chip.fail{color:var(--neg);border-color:var(--neg)}
+.eh-chip.na{color:var(--gold-hi);border-color:rgba(255,176,32,.55)}
+.eh-fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.eh-front{background:rgba(8,4,18,.55);border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px}
+.eh-front-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.eh-front-name{font-weight:900;color:#FFF;font-size:.95rem;line-height:1.3}
+.eh-front-code{font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--vio);margin:3px 0 5px}
+.eh-front .eh-desc{margin:0}
+.eh-state{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.66rem;font-weight:800;letter-spacing:.07em;border-radius:999px;padding:3px 9px;border:1px solid var(--pos);color:var(--pos);white-space:nowrap}
+.eh-state.landed{border-color:var(--gold-hi);color:var(--gold-hi)}
+.eh-state.closed{border-color:var(--line-faint);color:var(--mut)}
+.eh-dot{width:7px;height:7px;border-radius:50%;background:var(--pos);animation:ehPulse 1.6s ease-in-out infinite}
+@keyframes ehPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(45,255,159,.5)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(45,255,159,0)}}
+@media (prefers-reduced-motion: reduce){
+  .eh-fill{transition:none}
+  .eh-vcard{animation:none}
+  .eh-dot{animation:none}
+}
 /* LOOK-22 "THE BRAIN DONUT": the desk's brain, wired to the
    proving board. Arcs are the biggest testers by priced bets on
    new games (families on this board are near-singletons, so the
@@ -3548,6 +3601,101 @@ function rvBetListHTML(rv){
       +'</div>'+chip+'<div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end">'+side+'</div></div>';
   }
   return h+'</div>';
+}
+/* LOOK-30: the Edge Hunt pane. Everything renders off the feed's
+   edge_hunt block — the proving board's fresh count, the registry
+   funnel, the blind-test lane's chapter bank and newest verdicts,
+   and the six programme fronts from the seed file. The page
+   invents nothing: no block, no pane numbers. Bars animate the
+   same way the leaders race does — a bar whose number changed on
+   the refresh walks from zero to its true width; a bar whose
+   number stood still renders at its width, unanimated. */
+const EH_LAST={};
+function ehBar(key,pct,vio){
+  const w=Math.max(0,Math.min(100,Math.round(pct*10)/10));
+  const changed=EH_LAST[key]!==w; EH_LAST[key]=w;
+  return '<div class="eh-track"><div class="eh-fill'+(vio?" vio":"")+(changed?"":" noanim")
+    +'" style="width:'+(changed?0:w)+'%" data-eh-w="'+w+'"></div></div>';
+}
+function ehAnimate(){
+  if(typeof requestAnimationFrame!=="function") return;
+  const fills=document.querySelectorAll(".eh-fill[data-eh-w]");
+  for(const f of fills){
+    const w=f.getAttribute("data-eh-w");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.width=w+"%"; }); });
+  }
+}
+function edgeHuntHTML(){
+  const eh=(S&&S.edge_hunt)||null;
+  if(!eh){
+    return '<h2 class="sec">The Edge Hunt</h2><p class="sec-sub">The hunt numbers are not on the feed right now — nothing is invented in their place.</p>';
+  }
+  let h='<h2 class="sec">The Edge Hunt</h2>'
+    +'<p class="eh-desc">The search for a strategy that truly beats the book. Every idea is written down, named with who pays for its wins, rehearsed, and then blind-tested on games it has never seen — and only new games, graded after the idea was locked, can ever prove it.</p>'
+    +'<p class="eh-updated">Pane: The Edge Hunt · updated '+when(S.generated_at)+' Calgary · this page refreshes itself every minute, and the bars move when a number moves.</p>';
+  /* the road: fresh games against the two pre-registered lines */
+  const fr=eh.fresh_games;
+  h+='<div class="eh-card"><div class="eh-card-t">New games graded — the only games that count as proof</div>';
+  const lineName={400:"First line — prove it or park it",1000:"The verdict line"};
+  for(const t of (eh.fresh_targets||[])){
+    h+='<div class="eh-road"><div class="eh-road-top"><span><b class="num">'+num(fr)+'</b> of '+num(t)+' games</span>'
+      +'<span class="eh-road-lab">'+esc(lineName[t]||("Line at "+num(t)))+'</span></div>'
+      +ehBar('fresh-'+t, t?fr/t*100:0)+'</div>';
+  }
+  h+='<p class="eh-note">'+num(Math.max(0,400-fr))+' games to the first line · '+num(Math.max(0,1000-fr))+' games to the verdict line.</p></div>';
+  /* the funnel: bars sized by count, biggest first */
+  const stages=(eh.funnel||[]).slice().sort(function(a,b){ return b.count-a.count; });
+  if(stages.length){
+    const max=Math.max(1,stages[0].count);
+    h+='<div class="eh-card"><div class="eh-card-t">The idea funnel</div>'
+      +'<p class="eh-desc">Every idea the desk has on its books, and how far the testing has let them through. Most ideas die in testing — that is the funnel doing its job.</p>';
+    for(const st of stages){
+      h+='<div class="eh-frow"><div class="eh-frow-top"><span>'+esc(st.label)+'</span><b class="num">'+num(st.count)+'</b></div>'
+        +ehBar('fn-'+st.stage, st.count/max*100, true)+'</div>';
+    }
+    h+='</div>';
+  }
+  /* the chapter bank */
+  const ch=eh.chapters||null;
+  if(ch){
+    h+='<div class="eh-card"><div class="eh-card-t">The chapter bank</div>'
+      +'<p class="eh-desc">Blind tests spend sealed chapters of past games — each chapter can be spent on an idea only once, so a pass can never be practised for. The bank is spent carefully.</p>'
+      +'<div class="eh-road"><div class="eh-road-top"><span><b class="num">'+num(ch.spends)+'</b> tests spent</span>'
+      +'<span class="eh-road-lab">'+num(ch.left)+' of '+num(ch.total)+' chapters still sealed</span></div>'
+      +ehBar('chapters', ch.total?ch.spends/ch.total*100:0)+'</div></div>';
+  }
+  /* the latest verdicts: a moving strip, newest first */
+  const vs=eh.verdicts||[];
+  if(vs.length){
+    h+='<h3 class="eh-h3">The latest blind-test verdicts</h3><div class="eh-strip">';
+    vs.forEach(function(v,i){
+      const chipCls=v.verdict==="BLIND-PASS"?"pass":(v.verdict==="BLIND-FAIL"?"fail":"na");
+      const money=(typeof v.per_100==="number"&&isFinite(v.per_100))
+        ? esc(roiNote(v.per_100))
+        : "No score — the test could not price its games";
+      h+='<div class="eh-vcard" style="animation-delay:'+(i*90)+'ms">'
+        +'<div class="eh-vname">'+esc(v.name||"")+'</div>'
+        +'<div class="eh-vmeta">Chapter '+esc(v.chapter||"")+' · '+num(v.priced||0)+' bets'
+        +((typeof v.won==="number")?(' · '+num(v.won)+' won, '+num(v.lost||0)+' lost'):"")+'</div>'
+        +'<div class="eh-vmoney num">'+money+'</div>'
+        +'<span class="eh-chip '+chipCls+'">'+esc(v.verdict_plain||"")+'</span></div>';
+    });
+    h+='</div>';
+  }
+  /* the six fronts */
+  const fs=eh.fronts||[];
+  if(fs.length){
+    h+='<h3 class="eh-h3">The six hunts running now</h3><div class="eh-fronts">';
+    for(const f of fs){
+      const st=String(f.state||"");
+      h+='<div class="eh-front"><div class="eh-front-top"><span class="eh-front-name">'+esc(f.name||"")+'</span>'
+        +'<span class="eh-state '+esc(st)+'">'+(st==="running"?'<span class="eh-dot"></span>':"")+esc(f.state_label||st)+'</span></div>'
+        +'<div class="eh-front-code">'+esc(f.code||"")+'</div>'
+        +'<p class="eh-desc">'+esc(f.line||"")+'</p></div>';
+    }
+    h+='</div>';
+  }
+  return h;
 }
 function scorecardHTML(){
   const sc=S.scorecard||null;
@@ -6900,6 +7048,7 @@ const SECTIONS=[
   ["today","Today\u2019s Slip","Today\u2019s games and the picks to follow"],
   ["slate","Today\u2019s Games — Live","Every game on today\u2019s card, with scores as they land"],
   ["proving","Proving","Strategies earning their place on new games"],
+  ["edgehunt","Edge Hunt","The hunt for a proven edge — tests, verdicts, and the road to proof"],
   ["kings","Kings","Our five pickers and their wallets"],
   ["compare","Compare","The five pickers side by side"],
   ["slips","Slips","Every day\u2019s card, past and present"],
@@ -7080,6 +7229,7 @@ const CK_BANNERS={
   compare:["Kings Side by Side","The five pickers on one page."],
   slate:["Today\u2019s Games — Live","Every game on the card, with scores as they land."],
   proving:["The Proving Ground","Strategies earning their place on new games. Nothing counts until it wins on games it has never seen."],
+  edgehunt:["The Edge Hunt","The search for a proven edge — every idea counted, every test graded, and the road to proof."],
   sports:["Sports","One system, every sport."],
   vault:["The Vault","Games saved back as a fair exam — opened once, graded honestly."],
   graveyard:["The Record","The settled desk record, and the ideas that failed their test and were retired."],
@@ -7569,7 +7719,7 @@ function render(){
       +pane("slips", tabBanner("slips")+scorecardHTML()+slips2HTML())+pane("realmoney", rvPaneHTML())
       +pane("bets", tabBanner("bets")+bets2HTML()+activityHTML())
       +pane("history", tabBanner("history")+historyHTML())
-      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
+      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("edgehunt", tabBanner("edgehunt")+edgeHuntHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tucked2HTML());
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
@@ -7581,7 +7731,7 @@ function render(){
       +pane("compare", tabBanner("compare")+compareHTML())
       +pane("slips", tabBanner("slips")+scorecardHTML()+slipsHTML())+pane("realmoney", rvPaneHTML())
       +pane("bets", tabBanner("bets")+betsHTML()+activityHTML())
-      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
+      +pane("slate", tabBanner("slate")+picBandHTML("assets/arena.jpg","THE ARENA \u2014 EVERY GAME, LIVE")+slateHTML())+pane("proving", tabBanner("proving")+provingHTML())+pane("edgehunt", tabBanner("edgehunt")+edgeHuntHTML())+pane("sports", tabBanner("sports")+sportsHTML())+pane("vault", tabBanner("vault")+picBandHTML("assets/vault.jpg","THE VAULT \u2014 GAMES SAVED BACK AS A FAIR EXAM")+vaultHTML())+pane("graveyard", tabBanner("graveyard")+graveyardHTML())+pane("corrections", tabBanner("corrections")+correctionsHTML())+pane("activity", tabBanner("activity")+activityHTML())+pane("more", tabBanner("more")+moreIndexHTML()+tuckedHTML());
   }
   if(bn){
     const ov=document.querySelector('.tabpane[data-pane="overview"]');
@@ -7600,6 +7750,7 @@ function render(){
   tickerStart();
   countdownStart();
   raceAnimate();
+  ehAnimate();
 }
 
 /* ================= LOOK-11 "ELECTRIC" (2026-12-06) =================

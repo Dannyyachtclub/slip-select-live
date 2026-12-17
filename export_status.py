@@ -5519,6 +5519,162 @@ def parse_reverse_vanguard(slips, proving):
 
 
 # --------------------------------------------------------------------------
+# LOOK-30 "THE EDGE HUNT" (owner order 2026-12-16, voice: display
+# the edge-discovery work on the site, with moving graphs). One
+# additive block, computed at export from the real records and
+# nothing else:
+#   fresh    — the proving board's fresh-games count against the
+#              two pre-registered lines: 400 (prove-or-park, item
+#              291's backstop) and 1,000 (the binding verdict).
+#   funnel   — the discovery funnel, every stage a true count
+#              recomputed here: registered candidates
+#              (candidates.json) -> payer named (who_pays.json,
+#              recounted from its own candidate rows) -> rehearsal
+#              passed (a PASS verdict in the registry's own
+#              rehearsal records) -> blind tested / blind passed
+#              (families in walk_forward_report.json's runs).
+#   chapters — the chapter bank from the lane's spend ledger:
+#              spends recorded, chapters in the bank, distinct
+#              chapters used, distinct chapters left.
+#   verdicts — the newest blind-test verdicts from the lane's
+#              report (family, chapter, priced bets, the flat
+#              per-$100 figure the lane itself graded, verdict).
+#   fronts   — the six Edge Programme fronts, read from the seed
+#              file proving/edge_programme_status.json when it
+#              exists; the overseer updates that file as fronts
+#              land. Missing file = no fronts key, never a guess.
+# --------------------------------------------------------------------------
+
+def _eh_plain_name(candidate_id, family):
+    for key in (candidate_id, family):
+        if key and key in FOLLOW_ALONG_PLAIN_NAMES:
+            return FOLLOW_ALONG_PLAIN_NAMES[key]
+    raw = candidate_id or family or ""
+    return raw.replace("-", " ").replace("_", " ").strip().title() \
+        if raw else "Unnamed strategy"
+
+
+def _eh_load_json(relpath):
+    try:
+        with open(os.path.join(BACKTEST, relpath), encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return doc
+
+
+def parse_edge_hunt(proving):
+    """LOOK-30: the edge-discovery block. Returns None when the
+    proving board itself is missing (the pane then stays empty —
+    no board, no hunt numbers worth printing)."""
+    if not proving:
+        return None
+    fresh = proving.get("fresh_games_available")
+    if not isinstance(fresh, (int, float)):
+        return None
+    prov = os.path.join("data_core", "proving")
+    registry = _eh_load_json(os.path.join(prov, "candidates.json")) or {}
+    cand_rows = registry.get("candidates") or []
+    registered = len(cand_rows)
+    rehearsal_passed = 0
+    for row in cand_rows:
+        rec = row.get("rehearsal")
+        if isinstance(rec, dict) and rec.get("verdict") == "PASS":
+            rehearsal_passed += 1
+    who = _eh_load_json(os.path.join(prov, "who_pays.json")) or {}
+    who_rows = who.get("candidates") or []
+    if who_rows:
+        payer_named = sum(1 for r in who_rows if r.get("payer_named"))
+    else:
+        payer_named = who.get("named_count") or 0
+    report = _eh_load_json(os.path.join(prov,
+                                         "walk_forward_report.json")) \
+        or {}
+    runs = report.get("runs") or []
+    tested_families = set()
+    passed_families = set()
+    for r in runs:
+        fam = r.get("family") or r.get("candidate_id")
+        if not fam:
+            continue
+        tested_families.add(fam)
+        if r.get("verdict") == "BLIND-PASS":
+            passed_families.add(fam)
+    verdicts = []
+    for r in sorted(runs, key=lambda x: str(x.get("run_at") or ""),
+                    reverse=True):
+        priced = r.get("priced")
+        verdict = r.get("verdict") or ""
+        if verdict == "BLIND-PASS":
+            plain = "Passed the blind test"
+        elif verdict == "BLIND-FAIL":
+            plain = ("Too few bets to judge — counted as a fail"
+                     if isinstance(priced, (int, float)) and priced < 30
+                     else "Failed the blind test")
+        elif verdict == "UNSCORABLE":
+            plain = "Could not be scored"
+        else:
+            plain = verdict.replace("-", " ").title()
+        verdicts.append({
+            "candidate_id": r.get("candidate_id"),
+            "family": r.get("family"),
+            "name": _eh_plain_name(r.get("candidate_id"),
+                                   r.get("family")),
+            "chapter": r.get("test_segment"),
+            "priced": priced,
+            "won": r.get("W"),
+            "lost": r.get("L"),
+            "per_100": r.get("roi_pct"),
+            "verdict": verdict,
+            "verdict_plain": plain,
+            "run_at": r.get("run_at"),
+        })
+        if len(verdicts) >= 12:
+            break
+    ledger = _eh_load_json(os.path.join(
+        prov, "walk_forward_spend_ledger.json")) or {}
+    entries = ledger.get("entries") or []
+    segments = (report.get("segmentation") or {}).get("segments") or []
+    chapters_total = sum(1 for s in segments
+                         if str(s.get("segment_id") or "")
+                         .startswith("CH-"))
+    used = {e.get("segment_id") for e in entries
+            if str(e.get("segment_id") or "").startswith("CH-")}
+    block = {
+        "fresh_games": fresh,
+        "fresh_targets": [400, 1000],
+        "funnel": [
+            {"stage": "registered", "label": "Ideas registered",
+             "count": registered},
+            {"stage": "payer_named",
+             "label": "Payer named — who pays is written down",
+             "count": payer_named},
+            {"stage": "rehearsal_passed",
+             "label": "Passed the rehearsal screen",
+             "count": rehearsal_passed},
+            {"stage": "blind_tested",
+             "label": "Blind-tested on games they had never seen",
+             "count": len(tested_families)},
+            {"stage": "blind_passed", "label": "Passed the blind test",
+             "count": len(passed_families)},
+        ],
+        "chapters": {
+            "spends": len(entries),
+            "total": chapters_total,
+            "used": len(used),
+            "left": max(0, chapters_total - len(used)),
+        },
+        "verdicts": verdicts,
+    }
+    seed = _eh_load_json(os.path.join(prov,
+                                      "edge_programme_status.json"))
+    if isinstance(seed, dict) and seed.get("fronts"):
+        block["fronts"] = seed["fronts"]
+        block["fronts_updated_at"] = seed.get("updated_at")
+    return block
+
+
+# --------------------------------------------------------------------------
 
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT_DEFAULT
@@ -5828,6 +5984,11 @@ def main():
     # only; always emitted (its state field carries not_started /
     # armed / live), and no other block reads it.
     status["reverse_vanguard"] = parse_reverse_vanguard(slips, proving)
+    # LOOK-30: the edge-hunt block — additive only, no other block
+    # reads it; absent when the proving board itself is missing.
+    edge_hunt = parse_edge_hunt(proving)
+    if edge_hunt is not None:
+        status["edge_hunt"] = edge_hunt
     status["feed_health"] = parse_feed_health()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
