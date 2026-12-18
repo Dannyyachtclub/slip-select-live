@@ -1,4 +1,35 @@
-Last updated: 2026-12-18 (improvement loop —
+Last updated: 2026-12-18 (daily overseer —
+ITEM 375: GRADING-LATENCY GATE FAILS LIVE —
+SLIP 64 IS OVERDUE (DEADLINE DEC 17 23:15
+LOCAL PASSED, LEDGER STILL 960 ROWS, ZERO
+S64 ROWS, FRESH STILL 352); LOCK GATE PASS
+ON EVERY PARTITION OF SLIPS 65 AND 66 AND
+TOTALS PASS ON BOTH (65: 6/6, 66: 1/1), SO
+THE FAILURE IS THE MISSING GRADING, NOT A
+BROKEN GATE FILE — ITS SELF-TEST IS 20/20;
+THE VAULT STAYS SEALED AND NO ROI TEST RUNS
+ON A FAILED GATE; SITE PROOF CURRENT —
+08:57 CALGARY PUBLISH SHIPS self_check ok
+TRUE, ALL SIX ITEMS TRUE, LIAR TEST OK,
+VAULT 461; CAPTURE ARMS ALL RAN: DRAFT
+SCAN-2 STAGED 113 PRICED READS FOR SLIP 67
+(STAGING 106 -> 219), SECOND-BOOK PASS
+37 OF 42 MATCHED WITH ITS SUB-100 MIDDLES
+TRACED TO A BetMGM SIDE INVERSION ON HOCKEY
+(NOT FREE MONEY), WHISTLE-WATCH ALL THREE
+CELLS WATCHING AT 0):
+plain summary: yesterday's slip should have
+been graded last night and was not — the
+gate that watches grading is doing its job
+and says so, in red. Everything else is
+clean: today's two slips pass every lock
+and totals check, the site's own check is
+green, and all three capture arms banked
+their reads. Slip 64's grading is now the
+owed act, ahead of everything else.
+Full record: section 8 item 375.
+
+Prior stamp: 2026-12-18 (improvement loop —
 ITEM 374: PROVING BOARD CURRENT AT 352, NO NEW
 GRADED GAMES; PAYER SPRINT #13 — CUPDOG'S
 PAYER NAMED (OUR BOOK'S PRICING DESK, WHICH
@@ -37773,3 +37804,107 @@ play today and grade to 428; payer sprint #14
 target is the next unnamed positive nearest a
 counting line; HALFTIME-VALUE-4 and -5 re-rehearse
 after +100 tape games.
+
+ITEM 375 (2026-12-18, daily overseer): GATES AUDIT —
+GRADING-LATENCY GATE FAILS LIVE ON ONE NAME,
+GRADING_OVERDUE_64; LOCK AND TOTALS PASS CLEAN
+ON SLIPS 65 AND 66; VAULT STAYS SEALED; THE
+DAY'S THREE CAPTURE ARMS ALL RAN.
+STATE READ: CONTINUITY through item 374; proving
+board fresh 352, ledger 960 data rows through
+S63, zero S64 rows; status.json generated
+2026-12-18T08:57:05-06:00, hero slip 66; slips
+65 (13 games) and 66 (29 games) locked
+2026-12-17 23:30:39Z / 23:31:44Z, playing today.
+GATES AUDIT (run live this run, in data_core):
+lock_gate PASS on every partition — slip 65:
+main (basketball) 4, soccer 6, hockey 1, tennis
+2 = 13 games, pass true, hard_failures [] on
+each; slip 66: main (basketball) 21, soccer 1,
+hockey 7 = 29 games, pass true, hard_failures
+[] on each (slip 66 carries no separate tennis
+partition file). totals_freeze_gate PASS on
+both: slip 65 6/6 soccer totals COMPLETE, slip
+66 1/1 COMPLETE. grading_latency_gate:
+self-test 20/20 PASS — the gate file is sound;
+its LIVE census FAILS, checked 56, failures
+[GRADING_OVERDUE_64], findings
+[GRADING_PENDING_65, GRADING_PENDING_66] only.
+Slip 64 was locked 2026-12-16T23:33:07Z on a
+Dec 17 slate; its deadline was 2026-12-17
+23:15 local and it has passed with no grading
+on the ledger — this is a substantive overdue,
+not the item-316 early-lock deadline shape
+(that defect is fixed; the gate reckons from
+the slate date and slip 64's slate date is
+Dec 17). Per the standing guardrail, no
+programme loop resumes and no ROI test runs
+on a failed gate, and the vault stays sealed
+(no second opening is run in any case — the
+opening ran 2026-12-01; the feed's vault block
+still reads count 461). FORWARD-1 stands
+KILLED (item 163), so no FORWARD-1/FORWARD-1b
+test exists to run; today's forward evidence
+was to be slip 64's grading (fresh 352 -> 386)
+and it is exactly what is missing.
+SITE PROOF: the 08:57 Calgary publish ships
+self_check ok true, all six items true,
+liar_test_ok true — the site is honest about
+the board it carries; the board is stale by
+one grading, and that staleness is the gate
+failure above, not a publish defect.
+DRAFT-CAPTURE SCAN-2 (capture only, never
+blocks): scan --date 2026-12-19 --slip 67
+staged 113 priced reads (soccer 111, NCAAM 2;
+NBA/NHL/NCAAW/tennis pools 0 at this hour,
+named), dropped 191 unpriced; staging log
+106 -> 219 lines. The hours-scale pre-lock
+window for slip 67 now has its morning read
+ahead of tonight's lock.
+SECOND-BOOK MORNING PASS (reader
+second_book.py, slips 65/66, snapshot
+2026-12-18T15:50Z): fixtures 42, matched 37,
+uncovered 5; validation AN-DK vs ESPN-DK 74
+pairs, all 74 exact to half a cent, max
+1.16pp -> 0.0pp this pass. Sides >=2pp better
+than DraftKings, by book (games better /
+games where DraftKings is longer): FanDuel
+1/2, BetMGM 7/5, Caesars 0/0, BetRivers 3/11.
+Middles: the snapshot lists 6 games under
+100% — READ WITH THEIR CAUSE: S65-06 (50.32%),
+S66-17 (77.83%), S66-26 (78.43%) and S66-04
+(83.71%) are all driven by BetMGM's hockey
+pair arriving home/away INVERTED against
+every other book on the same game (e.g.
+S65-06: BetMGM 4.0/1.25 against a 1.27/3.85-
+3.95 consensus) — the AN side-swap disease of
+the 2026-12-17 report, this time on BetMGM
+hockey rows, and NOT caught by the snapshot's
+own swap detector (which flagged only S65-08
+and S66-07). Those four sums are artefacts,
+not windows. The best credible sub-100 sum is
+99.76% (S65-12 Nevada @ Colorado State, best
+prices FanDuel home 1.5319 / BetRivers away
+2.9, books directionally agreeing; S66-22 also
+prints 99.76% but its away best is the same
+inverted BetMGM pair, so it does not count as
+credible). No free money is claimed.
+WHISTLE-WATCH (capture only, registers
+nothing): stamp — slips >=67: 0 NBA games, 0
+stamps built, 0 rows appended (no slip 67
+exists yet; correct); grade — 0 games graded.
+Status, verbatim:
+BLAIR_UNDER (Curtis Blair): 0/40 fresh games, mean n/a [pts (actual - line)], falsifier -2.00 -> WATCHING
+RANSOM_HOME (Phenizee Ransom): 0/100 fresh games, mean n/a [home residual (prob share)], falsifier -0.02 -> WATCHING
+WASHINGTON_HOME (CJ Washington): 0/100 fresh games, mean n/a [home residual (prob share)], falsifier -0.02 -> WATCHING
+No cell reads DEAD or SURVIVES FALSIFIER; no
+registration ruling arises.
+NEXT: grade slip 64 — two-source, ledger,
+harness — before anything else moves; that
+grading is the next forward evidence (fresh
+352 -> 386), and slips 65/66 grade tonight
+after their last finals (deadline tonight
+23:15 local, pending per the census) taking
+fresh to 428. The BetMGM hockey side
+inversion is named for the second-book
+reader's swap detector to learn.
