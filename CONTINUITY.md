@@ -37556,3 +37556,70 @@ unchanged. NEXT: the Monday grades accrue the
 lane's real record (the Dec 21 grade is
 pace-only); the first graduate — Jan 4-11 at the
 earliest — meets a seated path, not a build.
+
+ITEM 373 (2026-12-18, overseer — CORPSE LANE
+MANIFEST DEFECT CURED: THE CANONICAL
+LEADERBOARD_MANIFEST.JSON NOW ALWAYS CARRIES
+THE LATEST COMPLETED RUN; 2026-12-18 CANONICAL
+RECONCILED TO THE SUCCESSFUL 12:10 UTC RUN)
+
+THE DEFECT: the 2026-12-18 slip-corpse-forward
+run flagged that forward/2026-12-18/leaderboard/
+leaderboard_manifest.json — the canonical name —
+still recorded the day's first attempt (06:02
+UTC, bettingexpert FAILED: "'NoneType' object
+has no attribute 'lower'"), while the successful
+12:10-12:15 UTC run (125 tipsters snapshotted,
+5,860 tips banked, 0 failed pulls) had written
+its manifest only to the timestamped
+leaderboard_manifest_121035.json. Any reader of
+the canonical name — the Monday grade under its
+charter, and followed_slip_builder.py, which
+stamps a followed slip's captured_at from it —
+would have read a failed day that never was.
+
+THE CAUSE: leaderboard_capture.py's main()
+applied the append-only don't-clobber guard —
+designed for the banked ranking/tips data files —
+to the manifest as well: if the canonical
+manifest already existed, a re-run wrote ONLY a
+timestamped copy. The first run of a day owned
+the canonical name forever, success or failure.
+
+THE CURE: every run now writes its timestamped
+copy AND atomically replaces the canonical
+leaderboard_manifest.json (tmp file + os.replace),
+so the canonical name always carries the latest
+completed run for the day. The banked data files
+keep the append-only suffix behaviour unchanged;
+no capture behaviour, source, or standing wall
+verdict (tips.gg blocked_botwall, OddsPortal
+community blocked_js_shell) was touched. Script
+docstring updated; py_compile and AST checks
+pass.
+
+THE RECONCILIATION: today's failed 06:02 attempt
+is preserved verbatim as
+leaderboard_manifest_060218.json beside the
+canonical (the manifest schema carries no
+attempts field, so the superseded attempt stands
+as its own file). The canonical now holds the
+successful run's manifest verbatim: captured_at
+2026-12-18T12:10:35Z, bettingexpert ok, 125
+tipsters, boards all-time 93 / last-30d 36,
+tips_banked 5,860, unique_tip_ids 5,860,
+tipster_pulls_failed [] — cross-checked against
+the banked bettingexpert_tips_121035.jsonl
+(5,860 lines). Every number derives from the
+run's own manifest and banked files; nothing
+was reconstructed by hand.
+
+GRADER REACH, STATED PLAINLY: corpse_harness.py
+reads no manifests — the Monday grade consumes
+the tips banks by tipId dedupe across snapshot
+days, so no tip evidence was ever at risk. The
+canonical manifest is the layer's status and
+provenance record, read by name by the grade
+charter and by followed_slip_builder.py (line
+504). Both now read the successful run. No grade,
+verdict, counter, or gate fact changes.
