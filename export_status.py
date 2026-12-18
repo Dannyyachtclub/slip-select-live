@@ -5135,6 +5135,210 @@ def parse_who_pays():
     return doc if isinstance(doc, dict) else None
 
 
+def build_followed_sources():
+    """FOLLOWED SOURCES (pivot machinery — spec
+    pivot_machinery_2026-12-17.md §3; ACTIVATED 2026-12-18,
+    CONTINUITY item 372): the corpse-following lane's own
+    scoreboard. Every source the forward lane follows — the
+    artisanal snapshot sources from the lane's daily manifests,
+    the bettingexpert leaderboard layer from its registry, and
+    the two walled sources standing at not_captured — with its
+    followed record on OUR snapshots: priced / wins / losses /
+    pushes, both scores (null until the first priced pick
+    grades), the $100-wallet line, and the lane's own clock
+    (days followed, first / last snapshot).
+
+    The record fields read zero today because they ARE zero:
+    no followed pick has ever been graded — the first Monday
+    forward grade is 2026-12-21 and is pace-only by the lane's
+    own filing, and a pick counts as forward evidence only when
+    our first snapshot of it predates its kickoff (the
+    leaderboard layer's day-one bank is the platforms' history:
+    triage context, never evidence). Archive grades confer
+    nothing and are never printed as a followed record; they
+    appear, labelled as archive grades, only inside the notes.
+    Missing lane files thin the section; they never break the
+    export."""
+    empty = {"sources": [], "totals": {"sources_tracked": 0,
+                                       "graduated": 0,
+                                       "forward_priced": 0}}
+    try:
+        corpses = os.path.join(BACKTEST, "data_core", "proving",
+                               "external_corpses")
+        fwd = os.path.join(corpses, "forward")
+        days = []
+        if os.path.isdir(fwd):
+            days = sorted(d for d in os.listdir(fwd)
+                          if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+        manifests = {}
+        for d in days:
+            try:
+                with open(os.path.join(fwd, d, "manifest.json"),
+                          encoding="utf-8") as fh:
+                    manifests[d] = (json.load(fh).get("sources")
+                                    or {})
+            except (OSError, ValueError):
+                manifests[d] = {}
+
+        def blank(name, capture_status, status, note,
+                  ok_days):
+            return {
+                "source": name,
+                "capture_status": capture_status,
+                "status": status,
+                "priced": 0, "wins": 0, "losses": 0, "pushes": 0,
+                "real_score_pct": None, "careful_score_pct": None,
+                "pnl_m": 0.0,
+                "days_followed": len(ok_days),
+                "first_snapshot": ok_days[0] if ok_days else None,
+                "last_snapshot": ok_days[-1] if ok_days else None,
+                "note": note}
+
+        # (manifest keys, display name, standing note) — the
+        # notes are the filed mock's (pivot_bench/
+        # followed_sources_section_mock.json), updated only where
+        # the manifest itself moved.
+        artisanal = [
+            (["zulubet_today", "zulubet_yesterday"],
+             "ZuluBet TOP tips",
+             "WATCH #1 — archive grade +15.24% stands on "
+             "SITE-class evidence (UNVERIFIED); forward lane is "
+             "its judge"),
+            (["superior_top_picks", "superior_accumulator",
+              "superior_vip"], "Superior Tips",
+             "COLLECTING — archive grade: no lead (16 priced, "
+             "split halves disagree)"),
+            (["hadaf"], "HADAF",
+             "COLLECTING — archive grade: no lead (-6.07% on "
+             "202 priced)"),
+            (["clawsportbot"], "ClawSportBot",
+             "COLLECTING — archive grade: no lead (split-half "
+             "disagrees)"),
+            (["arsims"], "ArSims Dixon-Coles",
+             "COLLECTING — archive grade: no lead (-5.37% on "
+             "86 priced)"),
+            (["punditbench"], "PunditBench (43 models)",
+             "COLLECTING — no model of 43 cleared its bar on "
+             "archive evidence"),
+            (["barttorvik"], "BartTorvik",
+             "COLLECTING — lines are evidence only from our own "
+             "dated snapshots"),
+            (["covers_consensus"], "Covers consensus", None),
+            (["forebet"], "Forebet",
+             "NOT CAPTURED — HTTP 403, recorded, not evaded"),
+            (["predictz"], "PredictZ",
+             "NOT CAPTURED — HTTP 403, recorded, not evaded"),
+            (["moneypuck"], "MoneyPuck",
+             "NOT CAPTURED — site terms require approval; "
+             "owner-gated, never wired"),
+        ]
+        sources = []
+        for keys, name, note in artisanal:
+            ok_days = [d for d in days
+                       if any((manifests[d].get(k) or {})
+                              .get("status") == "ok" for k in keys)]
+            latest = {}
+            for d in reversed(days):
+                for k in keys:
+                    if k in manifests[d]:
+                        latest = manifests[d][k] or {}
+                        break
+                if latest:
+                    break
+            capture_status = latest.get("status") or "missing"
+            if name == "ZuluBet TOP tips":
+                status = "watch" if ok_days else "not_captured"
+            elif ok_days:
+                status = "collecting"
+            else:
+                status = "not_captured"
+            if note is None:  # Covers: name the failure date
+                note = (f"NOT CAPTURED — capture failed "
+                        f"{days[-1] if days else 'on record'}, "
+                        f"recorded in the manifest, not chased")
+            sources.append(blank(name, capture_status, status,
+                                 note, ok_days))
+
+        # The leaderboard layer: one followed source per
+        # registry tipster (entries flagged alias_of grade as
+        # part of their aliased source and are not listed).
+        registry = {}
+        try:
+            with open(os.path.join(corpses,
+                                   "leaderboard_registry.json"),
+                      encoding="utf-8") as fh:
+                registry = (json.load(fh).get("tipsters") or {})
+        except (OSError, ValueError):
+            registry = {}
+        layer_note = (
+            "COLLECTING — bettingexpert leaderboard layer; a "
+            "pick counts as forward evidence only when our "
+            "first snapshot of it predates its kickoff")
+        for cid in sorted(registry):
+            e = registry[cid] or {}
+            if e.get("alias_of"):
+                continue
+            note = layer_note
+            if e.get("deleted_account"):
+                note += ("; platform account deleted/renamed — "
+                         "keyed by guid")
+            first = e.get("first_seen")
+            last = e.get("last_seen")
+            span = []
+            if first and last:
+                try:
+                    d0 = datetime.fromisoformat(first).date()
+                    d1 = datetime.fromisoformat(last).date()
+                    span = [first] * ((d1 - d0).days + 1)
+                    span[-1] = last
+                except ValueError:
+                    span = []
+            row = blank(cid, "ok", "collecting", note, span)
+            row["first_snapshot"] = first
+            row["last_snapshot"] = last
+            sources.append(row)
+
+        # The two walled sources: standing verdicts from the
+        # leaderboard manifest, listed so the scoreboard names
+        # what it cannot follow.
+        lb = {}
+        if days:
+            try:
+                with open(os.path.join(
+                        fwd, days[-1], "leaderboard",
+                        "leaderboard_manifest.json"),
+                        encoding="utf-8") as fh:
+                    lb = json.load(fh).get("sources") or {}
+            except (OSError, ValueError):
+                lb = {}
+        for key, name, note in [
+                ("tips_gg", "tips.gg",
+                 "NOT CAPTURED — behind a bot wall (Cloudflare "
+                 "403); stopped, not evaded — re-checking the "
+                 "wall is an overseer decision"),
+                ("oddsportal_community", "OddsPortal community",
+                 "NOT CAPTURED — community pages render as JS "
+                 "shells to a plain fetch; the OddsHarvester "
+                 "route is a separate overseer decision, not "
+                 "taken")]:
+            if key in lb:
+                sources.append(blank(
+                    name, (lb[key] or {}).get("status")
+                    or "blocked", "not_captured", note, []))
+
+        return {"sources": sources,
+                "totals": {
+                    "sources_tracked": len(sources),
+                    "graduated": sum(1 for s in sources
+                                     if s["status"] == "graduated"),
+                    "forward_priced": sum(s["priced"]
+                                          for s in sources)}}
+    except Exception:  # the export never dies on this section
+        print("followed_sources: build failed, shipping empty",
+              file=sys.stderr)
+        return empty
+
+
 def parse_feed_health():
     """FEED HEALTH (existence-list L29, 2026-12-11): a heartbeat
     stamp for every capture feed, read from the feed's own capture
@@ -6119,6 +6323,11 @@ def main():
     if edge_hunt is not None:
         status["edge_hunt"] = edge_hunt
     status["feed_health"] = parse_feed_health()
+    # Pivot machinery (activated 2026-12-18, CONTINUITY item
+    # 372): the followed-sources scoreboard — additive only, no
+    # other block reads it; always emitted (an empty lane
+    # prints its honest zeros).
+    status["followed_sources"] = build_followed_sources()
     strategy_meta = parse_strategy_meta()
     if strategy_meta is not None:
         status["strategy_meta"] = strategy_meta

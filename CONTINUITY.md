@@ -1,4 +1,20 @@
-Last updated: 2026-12-18 (improvement loop —
+Last updated: 2026-12-18 (overseer —
+ITEM 372: PIVOT MACHINERY ACTIVATED — THE
+FOLLOWED-SOURCES SCOREBOARD IS LIVE IN THE
+EXPORTER (138 SOURCES, EVERY RECORD AT ITS
+HONEST ZERO), THE FOLLOWED-SLIP PATH IS PROVEN
+END TO END ON THE RECORD-ONLY LANE, AND THE
+CHOSEN-SLOT PATH STANDS BENCHED READY AND
+INERT; NO BRIDGE GATE FACT MOVED):
+plain summary: the corpse lane's last mile is
+wired — when the first tipster graduates in
+January, their picks have a scoreboard to stand
+on, a slip to ride in, and a chosen slot they
+are allowed to fill. Until then every followed
+record reads zero, because zero is the truth.
+Full record: section 8 item 372.
+
+Prior stamp: 2026-12-18 (improvement loop —
 ITEM 371: PROVING BOARD CURRENT AT 352, NO NEW
 GRADED GAMES (SLIP 64 STILL IN PLAY AT THE
 RUN, ITS LAST BACKSTOP FILE 23:46Z READS
@@ -37363,3 +37379,180 @@ the next unnamed positive nearest a counting line
 (CUPDOG, 27 priced, +23.52%, is the standing next
 read); HALFTIME-VALUE-5 re-rehearses after +100
 tape games.
+
+ITEM 372 (2026-12-18, overseer — PIVOT MACHINERY
+ACTIVATION: FOLLOWED-SOURCES SCOREBOARD WIRED INTO
+THE LIVE EXPORTER; FOLLOWED-SLIP PATH PROVEN END TO
+END ON THE RECORD-ONLY LANE; CHOSEN-SLOT PATH
+BENCHED READY AND INERT; BRIDGE GATE FACTS
+UNCHANGED)
+
+THE ORDER: the owner ordered the programme run the
+way working bettors operate — selection over
+invention (2026-12-18 00:56 CST) — and the pivot
+machinery's no-owner steps were dispatched for
+activation (checklist steps 1-7 of
+pivot_machinery_2026-12-17.md section 4). Step 8
+(a tipster-platform account; the MoneyPuck terms
+question) is owner-gated and was NOT touched.
+Step 9 (the first graduate's seating) is the
+overseer's at trigger time.
+
+WHAT LANDED:
+1. THE SCOREBOARD (checklist step 5).
+export_status.py gains build_followed_sources(),
+assigned as status["followed_sources"] beside the
+other additive sections, always emitted and
+failure-isolated. The section lists 138 followed
+sources: the 11 artisanal sources read from the
+forward lane's daily manifests (ZuluBet standing
+at watch — the standing #1 watch; Superior Tips,
+HADAF, ClawSportBot, ArSims Dixon-Coles,
+PunditBench (43 models) and BartTorvik collecting;
+Covers consensus, Forebet, PredictZ and MoneyPuck
+at not_captured with their reasons on the row),
+the 125 bettingexpert leaderboard tipsters from
+leaderboard_registry.json (entries flagged
+alias_of grade inside their aliased source and
+are not listed separately; the one deleted
+account is keyed by guid), and tips.gg plus
+OddsPortal community at not_captured with their
+wall verdicts. Every record field is zero / null
+and the totals read 138 tracked / 0 graduated /
+0 forward priced — the honest expected output:
+no followed pick has ever been graded, the first
+Monday forward grade (2026-12-21) is pace-only by
+the lane's own filing, and the leaderboard
+layer's day-one bank is the platforms' history —
+triage context, never evidence. Forward counting
+starts from our first pre-kickoff snapshots.
+2. THE BUILDER (the followed-slip path).
+followed_slip_builder.py is extended additively
+for the leaderboard path (--format bettingexpert
+--tipster <name>): market classification from the
+platform's own oneliner (moneyline 1/X/2;
+double-chance by code; draw-no-bet, handicap,
+totals, both-teams-to-score and half-time markets
+refused by name); the DATED our-book — a same-name
+pairing on another date is NOT this match. The
+name-only book produced two false PRICED stamps
+on Mubayi's window (Brentford v Arsenal tipped
+2025-01-01 against our slip 50; Elche v Sevilla
+tipped 2026-01-19 against our slip 58); both now
+stamp NO_OUR_PRICE with the mismatch named in the
+reason. Per-pick platform stamps carry the tip
+id, the bookmaker, the taken price and the
+platform's settlement state — the platform
+records only the price the tipster TOOK, at a
+named bookmaker, never all three sides, and the
+stamp says so. Regression: the three saved
+ZuluBet bench artefacts reproduce byte-identically
+(built_at excepted) after the refactor.
+3. THE DRY SLIPS (checklist step 2's proof).
+Built into goals/torn-bet-selector/hidden_files/
+pivot_bench/ on the record-only lane — none
+enters the pregame board, the fresh counter, or
+the 1,000-game verdict. bundesligatipp's 50-pick
+window carries all three our-book stamp states:
+4 PRICED (his four draw tips land on slip 64 at
+our 3.9, 3.35, 3.4 and 6.5), 44 NO_OUR_PRICE, 2
+NOT_APPLICABLE (an under-1-goals tip and a
+first-half draw tip, refused by name). Companion
+dry slips: gege90 and SLIPKNOT 2002 with the
+graduation flag supplied as a labelled bench
+input, Mubayi ungraduated (the date-guard
+evidence).
+4. DRY GRADING (checklist step 4's semantics).
+grade_followed_dry.py grades the bundesligatipp
+dry slip with corpse_harness._record — the Monday
+grade's own function — settling from the
+platform's banked record (the only results source
+covering these fixtures, named as such): 41
+graded, 7 pending, 2 refused; 15-26, +318.5m,
+real +31.07% / careful +17.94%. PLATFORM HISTORY:
+the artefact stamps itself, in its own honesty
+field, that every pick was first snapshotted
+after its kickoff — triage context only, NOT
+forward evidence, counts toward nothing; the
+lane's real record starts at 0. The four PRICED
+picks graded at OUR prices (Cadiz draw won
++58.75m at 3.35, FC Andorra draw won +60.0m at
+3.4; Granada and Braga draws lost 25m each).
+5. THE CHOSEN-SLOT PATH (checklist step 3).
+chosen_slot_followed_bench.py, scratch data only
+— production lock behaviour untouched. The
+machinery section 2 slot filler seats exactly
+one followed slot for one graduated source, one
+per source when two are graduated
+(bundesligatipp + gege90), nothing for an
+ungraduated source, and nothing for a demoted
+one (a clearly synthetic state: 64 priced
+forward, real score -8%). Converted to the
+ordinary chosen shape (price = our price, kind
+"followed"), the picks then pass through the
+lock template's own guards — lock_slip55_
+template.py lines 346 and 383 call
+chosen_price_floor.guard_betlayer and
+chosen_sport_demotion.guard_betlayer; the bench
+calls the same functions unmodified. The floor
+guard dropped two GENUINE sub-floor followed
+picks with stamped reasons (Real Madrid at our
+1.1111, game S60-22; Sporting CP at our 1.1333,
+game S52-07 — both from the SLIPKNOT 2002 dry
+slip) and wrote rule-22 shortfall stamps for the
+freed slots; every pick at or above 1.20 was
+kept; the sport-demotion guard dropped nothing
+(all soccer).
+
+NON-DISTURBANCE (checklist step 4, the bridge
+gate, field by field): the exporter was run
+before and after the wiring and diffed against
+each other and the published status.json. The
+ONLY added top-level key is followed_sources;
+every other difference is a timestamp or a live
+game-state field (the live clock inside bet rows
+and slip game lists, feed ages, the backstop
+check stamp). Gate facts identical in all three
+outputs: settled -243.53m, record 19-25, settled
+staked 920.0m; hero slip 66, Grand Pick price
+8.3, date 2026-12-18; vault 461; kings Legacy
+392-216, Regime 399-209, Quantum 400-208,
+Selector 411-197, Vanguard 191-48; slips 33-58
+and 60-66 present, no 59; forward, research and
+integrity sections present and non-empty.
+proving_board.json, candidates.json and
+ledger_games.csv are byte-identical to their
+pre-work hashes — the bench touched nothing on
+the pregame lane. No gate-expectation update is
+needed. One follow-up is flagged for the main
+agent's call, not taken here: adding
+followed_sources present-and-non-empty to the
+bridge gate list.
+
+STEPS 1-7 STANDING: steps 1 (registry on a
+graduate) and 2 (the weekly selection table) are
+armed and trigger-pending — no source has
+graduated; the first possible trigger is the
+Jan 4-11, 2027 Monday grades, and the first full
+125-name selection table lands with the Jan 18
+grade. Steps 3-7 are done: the chosen wiring
+benched ready and inert, the followed grading
+semantics proven, the scoreboard live in the
+exporter, this filing in section 8, and the
+activation reported to the overseer.
+
+MEASURED RESULT: before — the pivot machinery
+was built but unwired: no followed_sources
+section in the exporter, no bettingexpert path
+in the builder, no chosen-slot proof, and a
+name-only book that would have stamped our
+prices from the wrong matches. After — the
+scoreboard ships 138 sources at their honest
+zeros, the followed-slip path runs end to end on
+real snapshots with all three stamp states, the
+chosen path is proven against the production
+guards, and every bridge gate fact stands
+unchanged. NEXT: the Monday grades accrue the
+lane's real record (the Dec 21 grade is
+pace-only); the first graduate — Jan 4-11 at the
+earliest — meets a seated path, not a build.
