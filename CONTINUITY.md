@@ -1,4 +1,43 @@
-Last updated: 2026-12-18 (improvement loop —
+Last updated: 2026-12-18 (overseer —
+ITEM 377: CAPTURE-CHAIN DETECTION GAP CURED —
+SEVEN REVIVALS TODAY, HEARTBEAT 13.0-21.6 MIN
+STALE AT EACH; THE GAP WAS ARITHMETIC
+(STALE_MIN 12 + 10-MIN CRON CADENCE BOUNDS
+DETECTION TO 12-22 MIN). THRESHOLD 12 -> 8
+(MEASURED HEARTBEAT INTERVAL MEAN 6.10 MIN
+OVER 162 LIVE CYCLES, LONGEST LIVE 10.70 —
+A STRETCHED LIVE CYCLE READS WEDGED, NEVER
+A FALSE REVIVAL) AND A DETACHED GUARDIAN NOW
+RE-CHECKS EVERY 60 S BETWEEN CRON PASSES,
+REVIVING THE MOMENT STALENESS CROSSES 8 WITH
+NO DRIVER ALIVE; ITS REVIVED LINE IS RECORDED
+IN /HOME AND PRINTED BY THE NEXT CRON PASS,
+SO CHAT REPORTING IS UNCHANGED. WORST-CASE
+DEATH-TO-REVIVAL 22 -> 10 MIN (REPLACEMENT
+JUST AFTER A CRON PASS); WITHIN A BOOT,
+<= 9 MIN. BENCH-PROVEN IN SCRATCH (FRESH OK,
+AGE-7 OK, AGE-20+DRIVER WEDGED, GUARDIAN
+REVIVAL WITHIN ONE 60-S CHECK + RECORD
+DRAIN, AGE-9 CRON REVIVAL); LIVE RUN OK
+SLIP 66, GUARDIAN UP. CRON CADENCE
+UNTOUCHED; WHETHER REVIVALS POST TO CHAT
+REMAINS THE OWNER'S PENDING DECISION, NOT
+TOUCHED HERE. SLIP-SYSTEM CONTINUITY
+RE-SYNCED FROM SLIP-LIVE (IT HAD FALLEN
+BEHIND AT ITEM 372; NOTHING UNIQUE LOST) —
+BYTE-IDENTICAL AGAIN):
+plain summary: the chain still dies whenever
+the machine is replaced — that part is the
+machine's nature — but it no longer lies dead
+for a quarter-hour waiting for the next
+scheduled look. A small watcher now stands
+between the scheduled looks and brings it
+back within about a minute of the heartbeat
+going stale, and the revival notice still
+reaches the chat exactly as before.
+Full record: section 8 item 377.
+
+Prior stamp: 2026-12-18 (improvement loop —
 ITEM 376: SLIP 64 GRADED, FRESH 352 -> 386 —
 ALL 34 GAMES TWO-SOURCE, ZERO DISAGREEMENTS;
 LEDGER 960 -> 994; GRADING-LATENCY GATE
@@ -38060,3 +38099,91 @@ totals PASS 21/21 COMPLETE.
 NEXT: slips 65/66 grade tonight (fresh
 386 -> 428); payer sprint #15 takes the next
 unnamed candidate nearest a counting line.
+
+ITEM 377 (2026-12-18, overseer): CAPTURE-CHAIN
+DETECTION GAP CURED. DIAGNOSIS, MEASURED:
+seven REVIVED notices today (46 on record),
+heartbeat 13.0-21.6 min stale at each revival.
+The chain dies on every VM replacement
+(everything outside /home wiped, systemd unit
+included); only the 10-min slip-chain-watchdog
+cron revives it, and chain_watchdog.py's
+STALE_MIN was 12.0 — so detection was bounded
+to (12, 22] min by construction: heartbeat
+age must cross 12, then wait for the next
+10-min pass. Heartbeat interval measured from
+arm_backstop_slip66_loop.log today: 177
+cycles, 162 live intervals, mean 6.10 min
+(5-min hand-loop sleep + ~1-min cycle),
+longest live interval 10.70 min; 14 death
+gaps >= 12 min in the same log. Watchdog
+cadence 10 min (cron, untouched by this cure).
+CURE, chain_watchdog.py only (backup
+chain_watchdog.py.bak-2026-12-18 beside it):
+(1) STALE_MIN 12 -> 8.0. A stretched live
+cycle can cross 8 (longest live 10.70 already
+does), but revival also requires no driver
+process alive, and every live state matches a
+needle — backstop running, hand loop sleeping
+(its bash cmdline carries the backstop name),
+supervisor running — so a stretched cycle
+reads WEDGED, never a false revival. The
+supervisor needle is now HERE-scoped (the
+systemd unit launches it by full path; a
+supervisor from another tree no longer counts
+as this chain's driver — this also unmasked
+the bench, where the live supervisor was
+correctly standing the scratch guardian down).
+(2) GUARDIAN: each cron pass ensures a
+detached guardian (chain_watchdog.py
+--guardian, pidfile + cmdline check, ~12 MB
+RSS, 25-min max age, cron respawns) re-checks
+every 60 s and revives the moment staleness
+crosses 8 with no driver alive, appending the
+REVIVED line to chain_watchdog_revivals.log
+in /home. The next cron pass prints unreported
+REVIVED lines first, then its own verdict, so
+chat reporting is byte-for-byte the same rule:
+one REVIVED line per revival, delivered at the
+next pass (<=10 min later), surviving VM
+replacement via /home. Revival is lock-guarded
+(O_EXCL, stale-steal 180 s) with driver_alive
+re-checked inside the lock — cron pass and
+guardian cannot double-launch. OK/WEDGED/
+REVIVED/ERROR semantics and line formats
+unchanged; the REVIVED-reporting rule itself
+was NOT touched (owner decision pending).
+BENCH (scratch, dummy slip 99, live chain
+untouched): fresh heartbeat OK + guardian
+spawned (exactly one); age 7 OK; age 20 with
+driver alive WEDGED, no record; guardian
+revived age-20 driverless chain within one
+60-s check, record written, loop relaunched;
+next cron pass printed REVIVED from record
+then OK, exit 2, record drained; age 9 (OK
+under the old threshold) direct cron REVIVED
+with guardian respawned. LIVE: production run
+OK slip 66 heartbeat 0.9 min, guardian up.
+BEFORE -> AFTER worst-case death-to-revival:
+~22 min (observed 13.0-21.6 today) -> 10 min
+(replacement just after a cron pass, caught
+at the next pass; age at revival then <= ~16
+only if heartbeat was already ~6 old at
+death — revival itself <=10 min after death);
+within a boot <= 9 min (8 threshold + 60-s
+check), typical far less. PROPOSAL LEFT FOR
+THE OWNER (schedule change, not enacted):
+watchdog cron every 3 min would cut the
+replacement-corner worst case 10 -> 3 min;
+with the guardian standing, the remaining
+gain is that one corner only. CONTINUITY
+HYGIENE: slip-system copy had fallen behind
+at item 372 (items 374-376 landed slip-live
+only); re-synced from slip-live this item,
+nothing unique lost (its only unique line was
+the old stamp), byte-identical verified by
+cmp. NEXT: slips 65/66 grade tonight (fresh
+386 -> 428); first guardian revival, when it
+comes, should read heartbeat ~8-9 min stale
+in its REVIVED line — that line is the cure's
+live proof.
