@@ -1,4 +1,43 @@
-Last updated: 2026-12-17 (improvement loop —
+Last updated: 2026-12-18 (improvement loop —
+ITEM 371: PROVING BOARD CURRENT AT 352, NO NEW
+GRADED GAMES (SLIP 64 STILL IN PLAY AT THE
+RUN, ITS LAST BACKSTOP FILE 23:46Z READS
+TRAIL DONE 4 OF 29 WITH ITS TRAIL DEADLINE
+06:00Z TODAY); PAYER SPRINT #12 — DISSENT-3:
+NO PAYER CAN BE NAMED, COUNTING STAYS BLOCKED
+AT 30 PRICED, 20-10, +33.26% (ITS FROZEN
+MECHANISM IS A PER-SLIP SELECTION CONSTRUCTION
+— BET THE MINORITY SIDE OF 3-2 KING SPLITS,
+AT MOST THREE A SLIP — WHICH NAMES NO
+COUNTERPARTY AND NO CLASS'S SYSTEMATIC ERROR;
+THE META-FOLLOWER / PORTFOLIO-TOP3 SHAPE);
+CHURN: HALFTIME-VALUE-5 REGISTERED STUDY-ONLY,
+THE HALFTIME FAMILY'S STRICT 5.0-POINT RUNG —
+REHEARSAL 0 PRICED FIRES ON THE WHOLE TAPE AT
+5.0 (THE PARENT'S 3.0 RUNG HAS ONLY 16 PRICED
+FRESH; THE HALFTIME CAPTURE IS THAT THIN),
+TOO THIN TO JUDGE (REGISTRY 145 -> 146, SEALS
+VERIFY; WHO-PAYS 37 NAMED / 109 UNNAMED OF
+146, CHECK OK); BOARD REGENERATED WITH
+--CANONICAL, ALL 144 PRE-EXISTING RECORDS
+IDENTICAL, THE ONLY ADDITIONS THE TWO
+REGISTRATIONS SINCE THE LAST BOARD
+(STALE-GAP-TRUE-1 AND HALFTIME-VALUE-5), NO
+BURIALS; SELF-CHECK CLEAN EXCEPT THE STANDING
+PUBLISH-LAG ITEM; SLIP 66 CAPTURE ALL ARMS
+OK AT 06:32Z, 0 RESTARTS):
+plain summary: no new games to grade this
+hour, so the hour went to the paperwork that
+decides what counts — the strategy that bets
+the minority side of a split vote cannot say
+who pays it, so its strong record still does
+not count, and the halftime family's stricter
+rung now exists on paper, where the rehearsal
+says the halftime capture is too thin to
+judge it yet.
+Full record: section 8 item 371.
+
+Prior stamp: 2026-12-17 (improvement loop —
 ITEM 370: PROVING BOARD CURRENT AT 352, NO NEW
 GRADED GAMES; PAYER SPRINT #11 — STALE-PRICE-
 HUNTER'S PAYER NAMED (OUR BOOK'S PRICING DESK,
@@ -37206,3 +37245,121 @@ paper with its rehearsal verdict named. NEXT: slip
 the next evidence; the leader's cooling watch
 continues; payer sprint #12 target is the next
 unnamed positive nearest a counting line.
+
+ITEM 371 (2026-12-18, improvement loop — PROVING BOARD
+CURRENT AT 352, NO NEW GRADED GAMES; PAYER SPRINT #12 —
+DISSENT-3: NO PAYER CAN BE NAMED, ITS COUNTING STAYS
+BLOCKED AT 30 PRICED, +33.26%; CHURN ACT HALFTIME-
+VALUE-5 REGISTERED STUDY-ONLY, THE HALFTIME FAMILY'S
+STRICT 5.0-POINT RUNG, REHEARSAL TOO THIN (0 PRICED
+FIRES ON THE WHOLE TAPE); SLIP 66 CAPTURE AUDIT —
+ALL ARMS OK)
+
+PROVING BOARD FIRST (§1b): ledger 960 rows, zero S64
+rows; board on file at fresh 352 — no graded games
+beyond the board and no new vault period, so no
+grading was due from this run. Slip 64 was still in
+play at the run (its backstop's last file, 23:46:51Z,
+reads trail_done 4 of 29 eligible, 17 not-trackable
+accounted, ghost ok, all arms ok, 0 restarts; its
+trail deadline is 06:00Z today) — its grading takes
+fresh 352 -> 386 and is the next forward evidence.
+Slips 65/66 play today, Dec 18. RED-TEAM DUTY (§2d):
+not triggered — no new month, no new board lead
+(INVERSE-VANGUARD pooled still leads, 160-192,
++937.38m, +10.65% on 352; first red-team pass ran
+2026-12-17 under Programme #5), no new PROVEN stamp.
+
+PAYER SPRINT #12 (§5 rule 27): DISSENT-3 — NO PAYER
+CAN BE NAMED, counting stays blocked. Why this
+candidate: the highest-ROI unnamed active positive
+left after item 370 named STALE-PRICE-HUNTER (30
+priced, 20-10, +249.43m, +33.26% pooled; hockey
+slice 17 priced +57.97%, basketball 6 priced
++11.90%, soccer 7 priced -8.44% — the pooled figure
+is the one that would count). Read whole from its
+frozen mechanism: per slip, find the games where
+the five kings split 3-2, rank by closeness to
+50/50, take at most three, bet the minority side.
+That is a selection construction, not a counterparty
+claim: the mechanism names no class whose systematic
+error prices the minority side wrong — it asks
+whether choosing by disagreement beats choosing by
+agreement, a question about the desk's own selection,
+exactly the META-FOLLOWER (item 358) and
+PORTFOLIO-TOP3 (item 334) shape, both unnameable on
+the same ground. A payer is not invented to unblock
+a good record. Filing added to payer_filings.json
+(item 371, verdict unnameable); who_pays.py
+regenerated, who_pays_check.py OK. Its record stands
+untouched: 30 priced, +33.26% — a diagnostic of the
+king splits, not a placeable edge with a payer, and
+70 short of the 100-priced challenger line it cannot
+count toward. Rule-27 counting otherwise as it
+stood: six filing-unnameable candidates now stay
+blocked (beat-the-close, draw-hedge, live-lag,
+meta-follower, portfolio-top3, dissent-3); every
+other unnamed candidate stays blocked until its own
+filing.
+
+CHURN ACT (§5 rule 28): HALFTIME-VALUE-5 REGISTERED,
+born STUDY-ONLY — the halftime family's strict rung
+(kind halftime_value, merged scorer in round9_scorers):
+identical to the parent except the daylight required
+is >= 5.0 points instead of 3.0 (the re-based
+full-game projection vs the second-half line captured
+at the break); a non-moneyline market, per the rule's
+market-widening duty; born with its payer named in
+its mechanism (the book's halftime line-setting desk
+and the in-play crowd it prices for — the ledger
+counts it NAMED at birth). Rehearsal (rule 26): 0
+priced fires on the whole tape at 5.0 — too thin to
+judge (the gate needs 30); the parent's 3.0 rung has
+only 16 priced fresh games, so the halftime capture
+itself is the family's binding constraint, named, not
+a wrong threshold. Born a study; may re-rehearse when
+the tape has grown by 100 games. Registry 145 -> 146
+(the 145th, STALE-GAP-TRUE-1, was registered by the
+stale-price follow-through after item 370's board),
+seals verify for all 146, originals byte-identical.
+WHO-PAYS after both acts: 37 NAMED / 109 UNNAMED of
+146, CHECK OK.
+
+BOARD REGENERATION: proving_harness.py --canonical:
+all 144 pre-existing candidate records IDENTICAL to
+the pre-run board in every field; the only additions
+are the two registrations since that board
+(stale-gap-true-1 and halftime-value-5, both
+study_only, 0 priced); no burials; challenger flag
+unchanged (beat-the-close, counting blocked under
+rule 27); leader INVERSE-VANGUARD unchanged pooled
+160-192, +937.38m, +10.65% on 352. Self-check after
+regeneration: spec_seals / forward_records / wallets /
+ledger_totals / settled / liar test all ok;
+published_board MISMATCH only — the standing
+publish-lag item (the site still ships the pre-run
+board until the bridge's next publish; this run does
+not publish).
+
+SLIP 66 CAPTURE AUDIT (read-only): backstop status
+06:32:04Z all three arms ok, proc_alive, 0 restarts,
+ghost ok; trail_done 0 of 29 (pre-tip, correct).
+Slip 65's arms stand from item 369's bench.
+
+MEASURED RESULT: before — fresh 352, registry 145,
+who-pays 36 named / 109 unnamed of 145 on the ledger
+file (36/108 of the board's 144), DISSENT-3's
+counting unjudged at 30 priced, the halftime family
+a single rung. After — fresh 352 (board regenerated,
+all pre-existing records identical), registry 146
+with seals verified, who-pays 37/109 of 146 CHECK
+OK, DISSENT-3 honestly blocked at 30 priced /
++33.26% with its reason on file, and the halftime
+family's strict rung on paper with its thinness
+named. NEXT: slip 64's grading takes fresh 352 ->
+386 and is the next evidence; slips 65/66 play
+today and grade to 428; payer sprint #13 target is
+the next unnamed positive nearest a counting line
+(CUPDOG, 27 priced, +23.52%, is the standing next
+read); HALFTIME-VALUE-5 re-rehearses after +100
+tape games.
