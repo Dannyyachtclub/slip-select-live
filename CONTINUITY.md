@@ -1,4 +1,37 @@
-Last updated: 2026-12-18 (overseer —
+Last updated: 2026-12-18 (improvement loop —
+ITEM 374: PROVING BOARD CURRENT AT 352, NO NEW
+GRADED GAMES; PAYER SPRINT #13 — CUPDOG'S
+PAYER NAMED (OUR BOOK'S PRICING DESK, WHICH
+PRICES A BIG CUP FAVOURITE AT LEAGUE STRENGTH
+AND DOES NOT DISCOUNT FOR SQUAD ROTATION),
+COUNTING UNBLOCKED AT 27 PRICED, 9-18,
++158.75m, +23.52% (SOCCER ONLY); CHURN:
+HALFTIME-VALUE-4 REGISTERED STUDY-ONLY, THE
+HALFTIME FAMILY'S MISSING MIDDLE 4.0-POINT
+RUNG — REHEARSAL 0 PRICED FIRES ON THE WHOLE
+TAPE AT 4.0, TOO THIN TO JUDGE LIKE ITS 5.0
+SIBLING (REGISTRY 146 -> 147, SEALS VERIFY;
+WHO-PAYS 39 NAMED / 108 UNNAMED OF 147,
+CHECK OK); BOARD REGENERATED WITH
+--CANONICAL, ALL 146 PRE-EXISTING RECORDS
+IDENTICAL, NO BURIALS; SELF-CHECK CLEAN
+EXCEPT THE STANDING PUBLISH-LAG ITEM; SLIP
+66 CAPTURE ALL ARMS OK AT 12:34Z, 0
+RESTARTS, TRAIL DONE 0 OF 29 PRE-TIP):
+plain summary: no new games to grade this
+hour, so the hour went to the paperwork that
+decides what counts — the cup-underdog
+strategy can finally say who pays it (the
+desk that prices cup favourites as if they
+will field their league side, when cup
+rounds bring rotation), so its +23.52%
+record now counts, and the halftime family's
+missing middle rung now exists on paper,
+where the rehearsal again says the halftime
+capture is too thin to judge it.
+Full record: section 8 item 374.
+
+Prior stamp: 2026-12-18 (overseer —
 ITEM 372: PIVOT MACHINERY ACTIVATED — THE
 FOLLOWED-SOURCES SCOREBOARD IS LIVE IN THE
 EXPORTER (138 SOURCES, EVERY RECORD AT ITS
@@ -37623,3 +37656,120 @@ provenance record, read by name by the grade
 charter and by followed_slip_builder.py (line
 504). Both now read the successful run. No grade,
 verdict, counter, or gate fact changes.
+
+ITEM 374 (2026-12-18, improvement loop — PROVING BOARD
+CURRENT AT 352, NO NEW GRADED GAMES; PAYER SPRINT #13 —
+CUPDOG'S PAYER NAMED, COUNTING UNBLOCKED AT 27 PRICED,
++23.52%; CHURN ACT HALFTIME-VALUE-4 REGISTERED
+STUDY-ONLY, THE HALFTIME FAMILY'S MISSING MIDDLE
+4.0-POINT RUNG, REHEARSAL TOO THIN (0 PRICED FIRES ON
+THE WHOLE TAPE); SLIP 66 CAPTURE AUDIT — ALL ARMS OK)
+
+PROVING BOARD FIRST (§1b): ledger 960 rows, zero S64
+rows; board on file at fresh 352 — no graded games
+beyond the board and no new vault period, so no
+grading was due from this run. Slip 64's grading
+tonight takes fresh 352 -> 386 and is the next
+forward evidence. Slips 65/66 play today, Dec 18.
+RED-TEAM DUTY (§2d): not triggered — no new month,
+no new board lead (INVERSE-VANGUARD pooled still
+leads), no new PROVEN stamp.
+
+PAYER SPRINT #13 (§5 rule 27): CUPDOG — PAYER NAMED,
+counting unblocked. Why this candidate: the standing
+next read named at item 371 (27 priced, +23.52%).
+Read whole from its frozen mechanism: bet the
+underdog, at the recorded dog price, in every soccer
+fixture whose competition is a cup (Copa del Rey,
+DFB Pokal, or a league name matching 'cup'/'pokal'),
+because big favourites in cup rounds rotate squads
+and the dog price rarely reflects it. Unlike the
+selection constructions refused at items 334/358/371,
+this mechanism names a counterparty and a class's
+systematic error in its own words: our bookmaker's
+pricing desk prices a big cup favourite at its
+league strength and does not discount for the squad
+rotation cup rounds bring, and the favourite-backing
+public's money holds that short price in place — so
+the dog is offered at a price that does not reflect
+the rotated side's true chance, and that mispricing
+is placeable at the recorded price before tip.
+Filing added to payer_filings.json (item 374, verdict
+named, payer in the filing's own words); who_pays.py
+regenerated, who_pays_check.py OK. Its record stands
+untouched: 27 priced, 9-18, +158.75m, +23.52%, all
+soccer (no basketball or hockey fires) — it now
+counts toward graduation/challenger/chosen standing
+under rule 27, and stands 33 priced short of the
+60-priced kill-review line and 73 short of the
+100-priced challenger line. Rule-27 counting
+otherwise as it stood: the six filing-unnameable
+candidates stay blocked (beat-the-close, draw-hedge,
+live-lag, meta-follower, portfolio-top3, dissent-3);
+every other unnamed candidate stays blocked until
+its own filing.
+
+CHURN ACT (§5 rule 28): HALFTIME-VALUE-4 REGISTERED,
+born STUDY-ONLY — the halftime family's missing
+middle rung (kind halftime_value, merged scorer in
+round9_scorers): identical to the parent except the
+daylight required is >= 4.0 points instead of 3.0,
+filling the gap between the parent and the strict
+5.0 sibling registered at item 371 (the re-based
+full-game projection vs the second-half line
+captured at the break); a non-moneyline market, per
+the rule's market-widening duty; born with its payer
+named in its mechanism (the book's halftime
+line-setting desk and the in-play crowd it prices
+for — the ledger counts it NAMED at birth).
+Rehearsal (rule 26): 0 priced fires on the whole
+tape at 4.0 — too thin to judge (the gate needs 30);
+the parent's 3.0 rung has only 16 priced fresh, so
+the halftime capture itself remains the family's
+binding constraint, named, not a wrong threshold.
+Born a study; may re-rehearse when the tape has
+grown by 100 games. Registry 146 -> 147, seals
+verify for all 147, originals byte-identical.
+WHO-PAYS after both acts: 39 NAMED / 108 UNNAMED of
+147, CHECK OK.
+
+BOARD REGENERATION: proving_harness.py --canonical:
+all 146 pre-existing candidate records IDENTICAL to
+the pre-run board in every field; the only addition
+is halftime-value-4 (study_only, 0 priced); no
+burials; challenger flag unchanged (beat-the-close,
+counting blocked under rule 27); leader
+INVERSE-VANGUARD unchanged pooled 160-192,
++937.38m, +10.65% on 352. Self-check after
+regeneration: spec_seals / forward_records / wallets /
+ledger_totals / settled / liar test all ok;
+published_board MISMATCH only — the standing
+publish-lag item (the site still ships the pre-run
+board until the bridge's next publish; this run does
+not publish). Site on file at the run: status.json
+generated 2026-12-18T05:57:08-06:00 ships self_check
+ok true, all six items true, liar test ok.
+
+SLIP 66 CAPTURE AUDIT (read-only): backstop status
+12:34:07Z all three arms ok, proc_alive, 0 restarts,
+ghost ok; trail_done 0 of 29 (pre-tip, correct).
+Slip 65's last backstop file stands at 23:49:44Z
+Dec 17 (all arms ok at that file, ghost failed at
+that file — the lock-time file, named as it stands;
+slip 66's live file is the current capture proof).
+
+MEASURED RESULT: before — fresh 352, registry 146,
+who-pays 37 named / 109 unnamed of 146, CUPDOG's
+counting blocked at 27 priced, the halftime family
+missing its middle rung. After — fresh 352 (board
+regenerated, all pre-existing records identical),
+registry 147 with seals verified, who-pays 39/108
+of 147 CHECK OK, CUPDOG's counting unblocked at
+27 priced / +23.52% with its payer on file, and the
+halftime family's middle rung on paper with its
+thinness named. NEXT: slip 64's grading takes fresh
+352 -> 386 and is the next evidence; slips 65/66
+play today and grade to 428; payer sprint #14
+target is the next unnamed positive nearest a
+counting line; HALFTIME-VALUE-4 and -5 re-rehearse
+after +100 tape games.
