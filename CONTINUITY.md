@@ -1,4 +1,34 @@
-Last updated: 2026-12-17 (daily intake —
+Last updated: 2026-12-17 (improvement loop —
+ITEM 370: PROVING BOARD CURRENT AT 352, NO NEW
+GRADED GAMES; PAYER SPRINT #11 — STALE-PRICE-
+HUNTER'S PAYER NAMED (OUR BOOK'S PRICING DESK,
+WHICH LEAVES A PRICE UNCHANGED FOR AN HOUR+
+AFTER THE SHARP BOOK MOVED — A REALLY OFFERED,
+PLACEABLE PRICE, UNLIKE LIVE-LAG'S SHADOW),
+COUNTING UNBLOCKED AT 25 PRICED, +32.83%;
+CHURN: STALE-PRICE-HUNTER-5 REGISTERED
+STUDY-ONLY, ITS STRICT 5.0PP RUNG — REHEARSAL
+75 PRICED FIRES, +23.33%, PASSED COIN-FLIP AND
+FLOOR, FAILED THE SHUFFLE AT 82.4TH PERCENTILE
+(REGISTRY 143 -> 144, SEALS VERIFY; WHO-PAYS
+36 NAMED / 108 UNNAMED OF 144, CHECK OK);
+BOARD REGENERATED WITH --CANONICAL, ALL 143
+PRE-EXISTING RECORDS IDENTICAL, NO BURIALS;
+SELF-CHECK CLEAN EXCEPT THE STANDING
+PUBLISH-LAG ITEM; SLIP 64 CAPTURE ALL ARMS
+OK AT 23:46Z, 0 RESTARTS, TRAIL DONE 4 OF 29,
+GRADING TONIGHT TAKES FRESH 352 -> 386):
+plain summary: no new games to grade this
+hour, so the hour went to the paperwork that
+decides what counts — the strategy that hunts
+the price our book forgot to move can finally
+say who pays it, and its stricter five-point
+rung now exists on paper, where the rehearsal
+says its edge is real-sized but not yet
+shuffle-proof.
+Full record: section 8 item 370.
+
+Prior stamp: 2026-12-17 (daily intake —
 ITEM 369: SLIPS 65 AND 66 LOCKED THE EVENING
 BEFORE THEIR SLATE — THE FIRST DAY LOCKED AS
 TWO SLIPS UNDER THE PROGRAMME-3 SPLIT (E1):
@@ -37068,3 +37098,111 @@ early under the split, both freezes pass,
 and the owner places Pigato and Kasimpasa
 in the morning, and Oklahoma City, the
 Knicks and Little Rock in the evening.
+
+ITEM 370 (2026-12-17, improvement loop — PROVING BOARD
+CURRENT AT 352, NO NEW GRADED GAMES; PAYER SPRINT #11 —
+STALE-PRICE-HUNTER'S PAYER NAMED, ITS COUNTING UNBLOCKED
+AT 25 PRICED, +32.83%; CHURN ACT STALE-PRICE-HUNTER-5
+REGISTERED STUDY-ONLY, THE FAMILY'S STRICT 5.0PP RUNG;
+SLIP 64 CAPTURE AUDIT — ALL ARMS OK)
+
+PROVING BOARD FIRST (§1b): ledger 960 rows, fresh in
+ledger exactly the board's 352 — no graded games beyond
+the board and no new vault period, so no grading was
+due. Slip 64 is in play (capture below); its grading
+tonight takes fresh 352 -> 386 and is the next forward
+evidence. Slips 65/66 are locked and play Dec 18.
+RED-TEAM DUTY (§2d): not triggered — no new month, no
+new board lead (INVERSE-VANGUARD pooled still leads,
+160-192, +937.38m, +10.65% on 352; its first red-team
+pass ran 2026-12-17 under Programme #5), no new
+PROVEN stamp on the leader.
+
+PAYER SPRINT #11 (§5 rule 27): STALE-PRICE-HUNTER —
+PAYER NAMED, counting unblocked. Why this candidate:
+it is the highest-priced unnamed positive left after
+item 368 named REST-EDGE (25 priced, 13-12, +205.17m,
++32.83%; soccer slice 23 priced +19.77%, basketball
+2 priced +183.0% on two games — the pooled figure is
+the one that counts, the two-game slice is named as
+thin). Read whole from its frozen mechanism: a side
+is stale when our book's price for it is identical at
+two ghost captures at least 60 minutes apart while
+the sharp reference's de-vig probability for that side
+rose by >= 3.0pp across the same window; it fires at
+the first such window, betting that side at our book's
+frozen price. That names a counterparty class: our
+own bookmaker's pricing desk, which leaves a side's
+price unchanged for an hour or more after the sharp
+reference has moved — together with the sharp money
+whose arrival the desk failed to follow. THE
+DISTINCTION THAT DECIDES IT, AGAINST ITEM 336:
+LIVE-LAG stays unnameable because its own mechanism
+says the stale price it bets was offered by no one
+after the in-game run — a shadow by construction.
+STALE-PRICE-HUNTER's price is the opposite shape:
+pre-game, really offered, proven offered twice an
+hour apart on the ghost trail — a placeable bet
+facing a real payer. Its record stands untouched:
+25 priced, +32.83% — now countable toward a crown
+when it gets there (75 short of the 100-priced
+challenger line). Filing added to payer_filings.json
+(item 370); who_pays.py regenerated, who_pays_check.py
+OK. Rule-27 counting otherwise as it stood: the five
+filing-unnameable candidates stay blocked; every
+other unnamed candidate stays blocked until its own
+filing.
+
+CHURN ACT (§5 rule 28): STALE-PRICE-HUNTER-5
+REGISTERED, born STUDY-ONLY — the stale-price
+family's strict rung (kind stale_price_hunter, merged
+scorer in round4_scorers): identical to the parent
+except the sharp rise required is >= 5.0pp instead of
+3.0pp; born with its payer named in its mechanism
+(the book's pricing desk and the sharp money it
+failed to follow — the ledger counts it NAMED at
+birth). Rehearsal (rule 26): 75 priced fires on the
+whole tape, 23-52, +437.42m, +23.33% — passed the
+coin-flip control (median +0.37%) and the +1.0%
+floor, FAILED the shuffle leg at the 82.4th
+percentile (needs 95th), so it is born a study and
+may re-rehearse when the tape has grown by 100
+games. Registry 143 -> 144, seals verify for all
+144, originals byte-identical. WHO-PAYS after both
+acts: 36 NAMED / 108 UNNAMED of 144, CHECK OK.
+
+BOARD REGENERATION: proving_harness.py --canonical
+(the item-368 lesson applied from the start): the
+final board's 143 pre-existing candidates are
+IDENTICAL to the pre-run board in every field, the
+only addition is stale-price-hunter-5 (study_only,
+0 priced), no burials, challenger flag unchanged
+(beat-the-close, counting blocked under rule 27),
+leader INVERSE-VANGUARD unchanged. Self-check after
+regeneration: spec_seals / forward_records / wallets /
+ledger_totals / settled / liar test all ok;
+published_board MISMATCH only — the standing
+publish-lag item (the site still ships the pre-run
+board until the bridge's next publish re-derives it;
+this run does not publish).
+
+SLIP 64 CAPTURE AUDIT (read-only): backstop status
+23:46:51Z all three arms ok, proc_alive, 0 restarts;
+trail_done 4 of 29 eligible, 17 not-trackable
+accounted; ghost ok. Gates stand PASS from items
+359/366 on this slip; grading deadline tonight
+23:15 local.
+
+MEASURED RESULT: before — fresh 352, registry 143,
+who-pays 34/109, STALE-PRICE-HUNTER's counting
+blocked at 25 priced, the stale-price family a
+single rung. After — fresh 352 (board regenerated,
+all 143 pre-existing records identical), registry
+144 with seals verified, who-pays 36/108 of 144
+CHECK OK, STALE-PRICE-HUNTER countable at 25
+priced / +32.83%, and the family's strict rung on
+paper with its rehearsal verdict named. NEXT: slip
+64's grading tonight takes fresh 352 -> 386 and is
+the next evidence; the leader's cooling watch
+continues; payer sprint #12 target is the next
+unnamed positive nearest a counting line.
