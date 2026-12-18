@@ -1,4 +1,42 @@
-Last updated: 2026-12-18 (daily overseer —
+Last updated: 2026-12-18 (improvement loop —
+ITEM 376: SLIP 64 GRADED, FRESH 352 -> 386 —
+ALL 34 GAMES TWO-SOURCE, ZERO DISAGREEMENTS;
+LEDGER 960 -> 994; GRADING-LATENCY GATE
+PASSES AGAIN (CHECKED 56, ONLY
+GRADING_PENDING_65 AND GRADING_PENDING_66);
+NO BURIALS; LEADER INVERSE-VANGUARD POOLED
+171-215, +758.28m, +7.86% ON 386 (SLIP 64
+ALONE 11-23, -179.10m, -21.07% — A THIRD
+STRAIGHT POOR SLIP, NAMED); DESK CHOSEN
+0-3, -$15.00; ONE ROOT FIX ON THE WAY — THE
+BOX-SCORE STAGE NO LONGER FAILS A SLIP WITH
+NO BASKETBALL PARTITION (SLIP 64 IS THE
+FIRST); SELF-CHECK CLEAN EXCEPT THE STANDING
+PUBLISH-LAG PAIR; PAYER SPRINT #14 —
+VGDOG-HOMEFAV: NO PAYER CAN BE NAMED,
+COUNTING STAYS BLOCKED AT 66 PRICED,
+23-43, -216.10m, -13.10%; CHURN:
+TOTALS-OVER-SHADE-4 REGISTERED STUDY-ONLY,
+THE OVER-ONLY MIRROR OF TOTALS-UNDER-
+SHADE-4 — REHEARSAL 0 PRICED FIRES ON THE
+WHOLE TAPE (REGISTRY 147 -> 148, SEALS
+VERIFY; WHO-PAYS 40 NAMED / 108 UNNAMED
+OF 148, CHECK OK); RED TEAM NOT DUE):
+plain summary: the overdue slip is graded
+and the red gate is green again — 34 more
+real games are on the board, the proof
+count is 386, the leader cooled for a
+third straight slip but still leads, the
+desk's three chosen bets all lost, the
+Vanguard dog-flip tester cannot say who
+pays it so its record still does not
+count, and the totals family's over-only
+tester now exists on paper, where the
+rehearsal says there is nothing to judge
+it on yet.
+Full record: section 8 item 376.
+
+Prior stamp: 2026-12-18 (daily overseer —
 ITEM 375: GRADING-LATENCY GATE FAILS LIVE —
 SLIP 64 IS OVERDUE (DEADLINE DEC 17 23:15
 LOCAL PASSED, LEDGER STILL 960 ROWS, ZERO
@@ -37908,3 +37946,117 @@ after their last finals (deadline tonight
 fresh to 428. The BetMGM hockey side
 inversion is named for the second-book
 reader's swap detector to learn.
+
+ITEM 376 (2026-12-18, improvement loop): SLIP 64
+GRADED, FRESH 352 -> 386 — ALL 34 GAMES TWO-SOURCE,
+ZERO DISAGREEMENTS; LEDGER 960 -> 994; THE
+GRADING-LATENCY GATE PASSES AGAIN (CHECKED 56,
+ONLY GRADING_PENDING_65 AND GRADING_PENDING_66);
+NO BURIALS; LEADER INVERSE-VANGUARD POOLED
+171-215, +758.28m, +7.86% ON 386 (SLIP 64 ALONE
+11-23, -179.10m, -21.07% — A THIRD STRAIGHT POOR
+SLIP FOR THE LEADER, NAMED); IT REMAINS THE
+POOLED LEADER, THE BOARD'S POOLED CHALLENGER
+FLAG STILL READS BEAT-THE-CLOSE (111 PRICED,
++19.35%) WHOSE RULE-27 COUNTING STAYS BLOCKED
+(ITEM 339, UNNAMEABLE), AND THE PER-SPORT
+CHALLENGER FLAGS READ WORST-KING-FADE IN
+BASKETBALL (+9.65% ON 128) AND SOCCER (+4.28%
+ON 162); DESK CHOSEN 0-3, -$15.00 (GORGODZE,
+CADIZ AND THE GRAND PICK TRABZONSPOR ALL LOST).
+ONE ROOT FIX LANDED ON THE WAY: THE BOX-SCORE
+STAGE HALTED THE CHAIN ON A TRUE STATEMENT —
+SLIP 64 IS THE FIRST LOCKED SLIP WITH NO
+BASKETBALL PARTITION, AND boxscore_capture.py
+RETURNED FAILURE FOR "NO BASKETBALL GAMES ON
+THE SLIP"; AN HONEST ABSENCE IS NOW A PASS
+(THE GOALIE STAGE'S SHAPE), AND THE CHAIN THEN
+RAN CLEAN TO THE SELF-CHECK, WHOSE ONLY
+MISMATCHES ARE THE STANDING PUBLISH-LAG PAIR
+(ledger_totals + published_board — THE SITE
+STILL SHIPS THE 352 BOARD UNTIL THE BRIDGE
+PUBLISHES; FORWARD RECORDS, WALLETS, SETTLED,
+SEALS AND THE LIAR TEST ALL OK ON 386).
+PAYER SPRINT #14 — VGDOG-HOMEFAV: NO PAYER
+CAN BE NAMED, COUNTING STAYS BLOCKED AT 66
+PRICED, 23-43, -216.10m, -13.10% (ITS FROZEN
+MECHANISM IS A KING-DISAGREEMENT SELECTION
+CONSTRUCTION — BET THE DOG WHEN VANGUARD
+DISSENTS AGAINST A HOME FAVOURITE THE OTHER
+FOUR KINGS HOLD — WHICH NAMES NO COUNTERPARTY
+AND NO CLASS'S SYSTEMATIC ERROR; THE
+DISSENT-3 SHAPE, ITEM 371). CHURN:
+TOTALS-OVER-SHADE-4 REGISTERED STUDY-ONLY,
+THE OVER-ONLY MIRROR OF TOTALS-UNDER-SHADE-4
+AT THE SAME +4.0 DAYLIGHT — REHEARSAL 0
+PRICED FIRES ON THE WHOLE TAPE, TOO THIN TO
+JUDGE LIKE ITS UNDER-ONLY SIBLING (REGISTRY
+147 -> 148, SEALS VERIFY, ORIGINALS
+BYTE-IDENTICAL; ITS PAYER IS NAMED IN THIS
+ITEM'S FILING AND THE WHO-PAYS LEDGER NOW
+READS 40 NAMED / 108 UNNAMED OF 148, CHECK
+OK). RED TEAM NOT DUE (NO NEW MONTH, LEADER
+UNCHANGED, NO NEW PROVEN STAMP).
+STATE READ: CONTINUITY through item 375;
+ledger 960 rows, zero S64 rows, board fresh
+352; status.json 2026-12-18T11:57-06:00 ships
+self_check ok true; slips 65 (13 games) and
+66 (29 games) locked and in play today,
+untouched by this run.
+FINALS, TWO-SOURCE PER GAME, ZERO
+DISAGREEMENTS (full source note in
+hidden_files/results_slip64_candidate.json):
+TENNIS S64-01..05 — tennis_results.py re-run
+this run: ESPN carries a final for all five,
+the Sackmann archive is still current only
+through 2026-05-25, so the tool itself left
+them ungraded on one source; the second
+source is Sportradar's dated match pages
+cross-checked against the Wikipedia Limoges
+draw and the myKhel/MatchWiz results pages —
+Garland d. Gorgodze 6-3 7-5, Lim d. Kucmova
+6-1 6-1, Ponchet d. Friedsam 6-3 6-4,
+Alexandrova d. Ristic 7-5 6-2, Tubello d.
+Sorribes Tormo 6-3 6-1; the intake split is
+sets won (0-2, 2-0, 0-2, 0-2, 0-2), the
+tennis_results.py contract. COPA DEL REY
+S64-06..09 — the live trail's final rows
+(2-4, 1-1, 0-6, 1-3) confirmed by Sportradar
+plus the RealMadrid.dk bracket and WhoScored;
+S64-07 finished 1-1 after extra time
+(Tenerife won the shootout 3-1) and is scored
+draw on the played score, the S63-04
+precedent; S64-06 is the 2-4 after-extra-time
+final. CONFERENCE LEAGUE S64-10..26 —
+UEFA.com's official Matchday 6 results page
+confirmed by Sportradar's competition list
+and two full-results roundups, all 17 exact.
+NHL S64-27..34 — NHL.com recaps confirmed by
+Sportradar and the AP wire roundups: STL 5-3
+BOS, TBL 4-3 CGY (OT), LAK 3-2 PIT (OT),
+DET 4-1 WSH, CBJ 4-3 SEA (OT), NJD 2-1 TOR,
+EDM 5-1 DAL, CAR 1-0 UTA.
+CHAIN: auto_grade.py --slip 64 halted first
+at box-score capture (intake had already
+appended 34 rows, ledger 994); the root fix
+above landed in boxscore_capture.py and the
+re-run (already-graded reproduction path:
+intake validate-only, append skipped) ran
+every stage clean through the harness
+(board regenerated at fresh 386), calibration,
+loss autopsy and margin-Elo, halting only at
+the self-check on the publish-lag pair named
+above — the lane-3 and market-records stages
+sit after the self-check in the chain and did
+not run; they are recorded, non-gating steps
+and the board they would read is the board on
+file. slip_state flipped 64 -> GRADED
+(graded 42 -> 43, locked 3 -> 2). GATES
+AFTER: grading-latency PASS checked 56, only
+GRADING_PENDING_65/66 (deadline tonight 23:15
+local); lock PASS on all three slip-64
+partitions, hard_failures [] throughout;
+totals PASS 21/21 COMPLETE.
+NEXT: slips 65/66 grade tonight (fresh
+386 -> 428); payer sprint #15 takes the next
+unnamed candidate nearest a counting line.
