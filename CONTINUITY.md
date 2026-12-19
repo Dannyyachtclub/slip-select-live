@@ -38786,3 +38786,229 @@ REFRESH UNTIL ITS NEXT PUBLISH CARRIES
 NEXT LIVING UNNAMED CANDIDATE NEAREST A
 COUNTING LINE. TOTALS-OVER-SHADE-7
 RE-REHEARSES AFTER +100 TAPE GAMES.
+
+
+ITEM 383 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 3: GRADUATION FAST-LANE):
+A standing split-half re-read for the growing
+candidates landed as
+data_core/proving/graduation_fastlane.py (read-only;
+its only write is its own graduation_fastlane.json).
+The bar is exactly as ordered: >= 100 priced fresh,
+real score > 0, careful score > 0, split-half agreement
+(both halves of the candidate's own priced receipts
+above zero), corroboration >= 50% from a different
+mechanism family recomputed from the board's frozen
+receipts. FIRST READ ON THE 428 BOARD: PORTFOLIO-TOP3
+CLEARS THE BAR (124 priced, real +15.52%, careful
++12.50%, halves +2.19% / +28.84%, last 50 +41.59%,
+corroboration 64.71% via INVERSE-VANGUARD — a member,
+named as the caveat it is; rule-27 counting remains the
+payer sprint's separate gate). BEAT-THE-CLOSE NOT YET —
+corroboration 46.21% < 50% (132 priced, real +16.24%,
+halves +10.92% / +21.55%); its payer stays unnamed
+under item 339. LIVE-LAG NOT YET — priced 98 < 100,
+everything else passing (real +51.19%, careful +39.19%,
+corroboration 54.08%); the read is the evidence pack
+for the unpark hearing (tranche A item 1). SHARP-FADE-3
+NOT YET under this lane — split-half disagreement (H1
++39.91%, H2 -2.61%); it remains a graduate under the
+board's standing rule-16 law, and the fast-lane's added
+split-half condition is the one it fails, printed as
+exactly that distinction. REPORT:
+hidden_files/graduation_fastlane_2026-12-19.md, which
+also carries the wiring note for the overseer
+(improvement-loop step, weekly) — no cron body was
+edited by this tranche.
+
+ITEM 384 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 17: GAME-DIFFICULTY MAP):
+Analysis only — not a candidate, registers nothing.
+data_core/proving/game_difficulty_map.py clusters every
+candidate's priced fires by game from the board's
+frozen receipts; the full table is
+game_difficulty_map.csv (428 games, 2,699 fires). THE
+FIELD POOLED +3,287.06M (+4.87% PER FIRE). THE 20 WORST
+GAMES POOLED -4,247.38M — 129% OF THE FIELD'S ENTIRE
+NET: outside them the field is strongly positive. Every
+worst-20 game drew 7-13 fires and the backed sides went
+a combined 16-173 (eight 0-win wipeouts); the worst
+single game is S50-20 (ARSENAL V BRENTFORD, 11 fires, 0
+wins, -307.24M). STRUCTURE: the field earns at price
+3.00+ (+9.72%) and 2.00-2.99 (+6.37%), is flat at
+1.50-1.99 (+0.25%) and loses below 1.50 (-2.82%); dogs
++6.89%, favourites +0.68%; soccer +8.04%, basketball
++5.67%, hockey -1.97%, tennis -18.23% on 71 fires
+(small, printed with its count). One receipt-level
+outlier named, not smoothed: an extreme 27+ priced fire
+inside S50-04's mean. The difficulty shape is
+correlated crowding on mid-to-long prices, filed as a
+correlation fact for the syndicate's risk read. REPORT:
+hidden_files/game_difficulty_map_2026-12-19.md.
+
+ITEM 385 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 19: THREE-SLATE DEFAULT):
+The intake rule changed: any day whose fixture list
+supports >= 45 priced games now defaults to THREE
+slates (morning / afternoon / evening, split 12:00 and
+17:00 Calgary) on every day of the week, not weekends
+only. Implemented in data_core/intake_policy.py —
+TRIPLE_MIN_GAMES = 45 governs any day;
+WEEKEND_TRIPLE_MIN_GAMES and WEEKEND_SPLITS_LOCAL
+remain as legacy aliases of the same values;
+split_slates was extended, not rewritten. auto_slip.py
+calls split_slates in its build path (its stale comment
+corrected in the same act), and the item-378 day-
+context slate guard already verifies each slip is
+exactly one policy bucket. The written amendment
+carries a dated addendum
+(programme3/intake_amendment_slip61.md). BENCH
+(hidden_files/three_slate_bench_2026-12-19.py) on real
+locked fixture days: (A) SAT DEC 19 AS LOCKED
+reproduces item 378 exactly — 100 / 37 / 16 under both
+rules; (B) THE SAME 153 GAMES RE-DATED TO MONDAY DEC
+21: two slates (137 / 16) before, THREE (100 / 37 / 16)
+after; (C) THU DEC 18 AS LOCKED (42 games) stays two
+slates — 13 / 29, matching slips 65/66; (D) sub-45
+Saturdays unchanged. No real slip was locked by this
+tranche. REPORT:
+hidden_files/three_slate_default_2026-12-19.md.
+
+ITEM 386 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 20: THE WARMED PIVOT ORDER):
+Item 348's mid-course pre-registration is now filed as
+a STANDING OVERSEER ORDER, so the trigger executes
+without interpretation on the day it is read. At the
+first grading where the board reaches 600 fresh games
+the two item-348 questions are asked in their order —
+(1) any BLIND-PASS standing in
+walk_forward_report.json? (2) any candidate above its
+luck bar on the board? IF BOTH ARE NO: from that
+grading the daily cadence drops to maintenance (intake,
+capture, grading and the site keep running; new-family
+generation and new builds stop) and corpse-hunting
+external pickers (programme #4 tranche 4, P4-52)
+becomes the primary work until the 1,000-game verdict
+is read — THE SAME DAY, no further owner ask, no
+rebuild gap. The corpse machinery is already built and
+running (items 372/373 and the Dec-18 scale-up), so
+primary is a queue promotion, not a construction. IF
+EITHER IS YES: cadence stands, verdict recorded NOT
+TRIGGERED, the candidate named. Either way the verdict
+is reported in this chat the day it is read — never
+early, never late, never silent. THIS ITEM DECIDES
+NOTHING NEW: it documents item 348 exactly, moves no
+proof bar, and leaves the 1,000-game verdict (items
+342/343) and the item-342 honesty clause untouched. The
+board stands at 428; slips 67/68/69 grade tonight to
+581, so the 600 read is days away and the order is
+warm, not theoretical. Charter copy:
+hidden_files/overseer_charter_note_warmed_pivot.md;
+report: hidden_files/warmed_pivot_order_2026-12-19.md.
+No cron body was edited by this tranche; the overseer
+folds the trigger into the slip-daily-overseer body's
+600-game step at its next body edit.
+
+ITEM 387 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 14: STEAM READINESS):
+NOT REGISTERED — the floor has not been reached, and
+this item files the readiness note and the pre-filed
+spec so registration is a same-day act when it is.
+news_latency_measure.py re-run 2026-12-19: 115 news
+clusters banked (Dec 2-19), both books usable on 18,
+PAIRED CLUSTERS 3 ON MATERIAL CHANGES / 4 COUNTING ALL
+CHANGES, against the floor of 10. The paired three are
+old (S55-17 twice, S60-24); no new paired cluster has
+accrued in the sharp watch's first symmetric day. PACE:
+3 in ~17 days at the historical rate projects the floor
+near JAN 27, 2027, but the historical bottleneck was
+sharp-baseline coverage (Pinnacle usable on ~17% of
+clusters as fallback trickle vs our book's ~48%); with
+the symmetric arm live since slip 67 the both-usable
+share should rise toward our book's level, putting the
+floor in a JAN 5-19 window IF the coverage assumption
+holds. The pre-committed schedule governs over any
+projection: interim count JAN 19, 2027; first verdict-
+eligible read week of FEB 2, 2027. PRE-FILED SPEC
+(paper until the floor hits): STEAM-LAG-FOLLOW — fire
+on our book, on the side the sharp move favours, inside
+the measured ~32-minute news-lag window after a paired
+cluster's sharp reaction, at our book's first post-news
+price not yet moved >= 2pp toward the sharp line. PAYER
+NAMED IN THE FILING: our own book, paying through its
+slower news desk. FALSIFIER PRE-FILED: dead at 30
+priced forward fires if the real score is not above
+zero or the median entry's advantage over the sharp
+post-news line is under 1pp. REPORT:
+hidden_files/steam_readiness_2026-12-19.md.
+
+ITEM 388 (2026-12-19, overseer — WAVE TRANCHE D, ITEM 15: REFEREE SEAM, SECOND SURFACE (SOCCER CARDS)):
+Assessment only — the screen is specced, the build is a
+separate named act. THE DATA IS ALREADY IN THE HOUSE,
+IN RAW FORM. The 605 raw football-data CSVs under
+hidden_files/open_data_2/raw/fd/ — the same files the
+Dec-16 repair rebuilt referee identity from — carry the
+booking columns the converter dropped: HY / AY (yellow
+cards) and HR / AR (red cards), verified present in the
+files sampled (columns 25-28 beside Referee at 12).
+What the banks hold today: tape_referees_soccer.csv
+(74,104 rows, identity) and
+tape_referee_form_soccer.csv (74,093 rows, GOALS form
+only). What no bank holds: card counts joined to the
+tape (no file in backtest/ carries the columns —
+searched), and any live/forward bookings feed — no
+capture arm records cards, so the screen is a HISTORY
+screen like the NBA one that produced the Blair watch,
+with forward confirmation dependent on a bookings
+source not yet captured. COST: $0, no account, no new
+sourcing, no scraping of anything blocked. The work is
+one additive sidecar build on the exact
+build_referee_sidecar.py pattern
+(tape_referee_cards_soccer.csv + a cards-form sidecar),
+the extension CSVs untouched. Coverage inherits the
+identity sidecar's reality: referee-carrying
+divisions/eras only (England E0-EC, Scotland SC0-SC3,
+Germany D1/D2 2000/01-2001/02, Italy I1
+2005/06-2006/07), and the build must report its match
+rate against the whole soccer library. THE SCREEN AS
+SPECCED: referee x totals and referee x cards cells on
+the referee-carrying library, >= 40 prior games per
+referee, family-wise correction printed with the read,
+any survivor a forward watch only with falsifiers pre-
+filed — the Blair terms. REPORT:
+hidden_files/referee_seam_soccer_2026-12-19.md.
+
+ITEM 389 (2026-12-19, in-play lane — WAVE TRANCHE D, ITEM 16: INPLAY-SECOND-HALF-TOTAL REGISTERED (BLOCKED, NAMED)):
+The in-play lane's third candidate is registered in
+data_core/inplay/inplay_candidates.json with its frozen
+spec at specs/INPLAY-SECOND-HALF-TOTAL.json and its
+scorer (score_second_half_total) in inplay_scorers.py
+beside the lane's two moneyline candidates. THE FILING
+(rule 27 satisfied): mechanism — a scoreless first half
+is pace evidence; live books set the second-half total
+off the pregame per-half rate instead of the game being
+played; when the offered second-half line still stands
+>= 0.5 goals above the frozen pace-adjusted fair line
+(fair = pregame total / 2 x 0.75 for a 0-0 half, the
+0.25 dead-half discount a frozen constant of the spec)
+at the first priced second-half read, take UNDER the
+second-half total. Payer — live books anchoring to the
+opening line, and in-play over money following it.
+STATUS: REGISTERED-BLOCKED, in plain words, for three
+named reasons: (1) SOCCER IS NOT_IMPLEMENTED IN LANE V1
+(three-way market, no draw model in the frozen fair
+model) and soccer is this candidate's design sport —
+basketball/hockey period totals are a different market
+shape, named excluded in the spec, never silently
+substituted; (2) THE CAPTURE ARM WRITES MONEYLINE
+PRICES ONLY — no live totals line or price exists in
+any sport today; (3) FIXTURES FREEZE NO PREGAME TOTAL
+LINE, and the lane's finals carry no half-time scores
+(the grading extension is named in the spec). The
+scorer runs on every scan and can return no fire while
+the blockers stand: the lane bench passes with the
+dormancy proven on today's real row shape and the fire
+proven on a synthetic totals row; a live scan over the
+real capture store (64 games) after registration
+returned 0 new fires, as designed. Unblocking is one
+named capture-arm extension, a separate build.
+SEPARATION HELD: everything lives under
+data_core/inplay/; the pregame registry, board and
+ledger were never read or written; the lane's fresh
+counter stands at 0 graded fires. REPORT:
+hidden_files/inplay_second_half_total_2026-12-19.md.
