@@ -6009,6 +6009,80 @@ def parse_edge_hunt(proving, slips=None):
 
 # --------------------------------------------------------------------------
 
+def build_fastlane_crowning():
+    """Plain-English fast-lane crowning note (wave T1 item 4,
+    2026-12-19), read from the graduation fast-lane's own output
+    (data_core/proving/graduation_fastlane.json, written by
+    graduation_fastlane.py --write and re-read weekly by the
+    improvement loop). One sentence per candidate whose verdict
+    is CLEARS THE BAR, carrying the fast-lane's own numbers —
+    and, from the filed records, its red-team verdict
+    (grower_ranking.json) and its rule-27 payer status
+    (who_pays.json), so the sentence can never read as more
+    than the fast-lane said. No clearer on file: the sentence
+    says so. Missing/unparseable sources degrade to a plain
+    'not read' sentence, never a crash."""
+    base = os.path.join(BACKTEST, "data_core", "proving")
+    try:
+        with open(os.path.join(base, "graduation_fastlane.json"),
+                  encoding="utf-8") as fh:
+            lane = json.load(fh)
+    except (OSError, ValueError):
+        return ("The graduation fast-lane has not been read yet "
+                "— no crowning note on file.")
+    redteam = {}
+    try:
+        with open(os.path.join(base, "grower_ranking.json"),
+                  encoding="utf-8") as fh:
+            gr = json.load(fh)
+        for m in gr.get("all_metrics") or []:
+            redteam[m.get("id")] = m.get("redteam_verdict")
+    except (OSError, ValueError):
+        pass
+    payers = {}
+    try:
+        with open(os.path.join(base, "who_pays.json"),
+                  encoding="utf-8") as fh:
+            wp = json.load(fh)
+        for c in wp.get("candidates") or []:
+            payers[c.get("id")] = c
+    except (OSError, ValueError):
+        pass
+    clearers = [r for r in lane.get("reads") or []
+                if r.get("verdict") == "CLEARS THE BAR"]
+    read_day = (lane.get("generated_at") or "")[:10]
+    if not clearers:
+        return (f"No candidate clears the graduation fast-lane "
+                f"bar yet (last read {read_day}).")
+    out = []
+    for r in clearers:
+        s = (f"{r.get('name')} clears the graduation fast-lane "
+             f"bar as written ({r.get('priced')} priced, real "
+             f"score {r.get('real_roi_pct')}%, careful score "
+             f"{r.get('careful_roi_pct')}%, halves "
+             f"{r.get('half1_roi_pct')}% to "
+             f"{r.get('half2_roi_pct')}%, corroboration "
+             f"{round((r.get('corroboration_share') or 0) * 100, 2)}% "
+             f"from {r.get('corroboration_from')}) — fast-lane "
+             f"read {read_day}.")
+        caveats = []
+        rt = redteam.get(r.get("id"))
+        if rt and rt != "CLEAN":
+            caveats.append(f"the red team has it {rt}")
+        wp = payers.get(r.get("id")) or {}
+        if wp and not wp.get("payer_named"):
+            caveats.append(
+                f"its payer is unnamed under rule 27 (payer "
+                f"filing item {wp.get('filing_item')}), so its "
+                f"counting stays blocked")
+        if caveats:
+            s += (" Honest caveats, unchanged: " + "; ".join(caveats)
+                  + " — a fast-lane clearance, not a crown and "
+                    "not proof.")
+        out.append(s)
+    return " ".join(out)
+
+
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT_DEFAULT
     kings = parse_kings()
@@ -6323,6 +6397,14 @@ def main():
     if edge_hunt is not None:
         status["edge_hunt"] = edge_hunt
     status["feed_health"] = parse_feed_health()
+    # Graduation fast-lane crowning note (wave T1 item 4,
+    # 2026-12-19): additive only, no other block reads it. The
+    # plain-English sentence the site prints the day a candidate
+    # clears the fast-lane's FULL bar — carrying the fast-lane's
+    # own verdict AND the honest caveats (red-team verdict and
+    # rule-27 payer status from the filed records), so a
+    # clearance is never printed as a crown.
+    status["fastlane_crowning"] = build_fastlane_crowning()
     # Pivot machinery (activated 2026-12-18, CONTINUITY item
     # 372): the followed-sources scoreboard — additive only, no
     # other block reads it; always emitted (an empty lane
