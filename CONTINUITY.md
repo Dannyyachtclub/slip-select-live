@@ -39012,3 +39012,200 @@ data_core/inplay/; the pregame registry, board and
 ledger were never read or written; the lane's fresh
 counter stands at 0 graded fires. REPORT:
 hidden_files/inplay_second_half_total_2026-12-19.md.
+
+ITEM 390 (2026-12-19, wave tranche A —
+LIVE-LAG UNPARK HEARING: VERDICT
+RE-WINDOW, THE PARK STANDS, DATED
+RE-READ 2026-12-26): The hearing read
+the park whole. PROVENANCE: the park is
+kill-at-30 (item 344, pre-registered
+2026-12-16; enforcement built and first
+applied 2026-12-17, programme #5 item
+#17) — first-30 window S51-02..S54-06,
+average price movement -0.7971pp, 84
+priced-with-close at the read, one of 12
+parked that morning; the counting block
+is older and separate (item 336: shadow
+by construction, the stale price offered
+by no one after the run, no payer
+nameable, counting blocked under rule
+27). REPRODUCTION: kill30.read_for over
+the 428 fresh rows returns the identical
+window and -0.7971pp exactly;
+priced-with-close now 85, the stamp
+frozen by design. THE FULL RECORD DOES
+NOT OVERTURN THE READ ON THE RULE'S OWN
+MEASURE: all 85 priced-with-close
+average -0.2090pp, still negative; bets
+31+ average +0.1118pp — the recovery
+item 344's revival clause refuses in
+advance (revival only by a new
+registration: changed spec, new name,
+payer named, rehearsal gate passed; the
+first-30 window is spent once read). The
+CLV lens agrees: 13 of 85 picks (15.3%)
+beat the recorded close. The win/loss
+record grew (83 priced +60.98% at item
+336 -> 98 priced, 59-39, +1,254.08m,
++51.19%) and is red-team CLEAN as a
+record (item 392) — and changes nothing:
+reinstatement by recovery is
+pre-registered as forbidden, and item
+336's block would still bar counting,
+crowns and chosen slots if the park fell
+tomorrow. BURY HAS NO BASIS: the kill
+rule buries at 60+ priced with a
+negative real score (LIVE-LAG's is
++51.19%), item 344 parks and does not
+bury by its own text, and the shadow
+remains the desk's calibrated lag
+measurement, now the in-play lane's
+reference. VERDICT: RE-WINDOW in the
+only form the law permits — park stands,
+no new window read, dated re-read
+2026-12-26 whose sole agenda is the
+new-registration question (a placeable
+variant struck at really-offered live
+prices from the in-play lane's capture,
+payer named, rehearsal passed, fresh
+record from zero). NO REGISTRY, BOARD,
+STATUS OR WHO-PAYS CHANGE — the
+hearing's act is this filing. Full
+record:
+hidden_files/livelag_hearing_2026-12-19.md.
+
+ITEM 391 (2026-12-19, wave tranche A —
+PAYER SPRINT #17: BEAT-THE-CLOSE, THE
+STALE-BOOK HYPOTHESIS TESTED ON EVIDENCE
+AND REFUTED; ITEM 339'S UNNAMEABLE
+STANDS, COUNTING STAYS BLOCKED): Sprint
+#17 took the candidate item 382 named
+(nearest a counting line among the
+living unnamed: 132 priced, 78-54,
++535.82m, +16.24%, the pooled
+challenger) and tested the one nameable
+payer by experiment instead of argument.
+HYPOTHESIS: our book's lock price was
+already generous vs the sharp market at
+lock — the pricing desk lagging, the
+payer shape filed for STALE-PRICE-HUNTER
+at item 370. METHOD PRE-STATED BEFORE
+ANY BUCKET WAS READ: gap at lock =
+(1/Pinnacle price for the picked side at
+lock - 1/taken price) x 100; Pinnacle at
+lock = last CAPTURED receipts-chain read
+at or before the slip's locked_at
+(fallback: first read within 60 minutes
+after); buckets A <0, B [0,1), C [1,2),
+D [2,4), E >=4pp; payer supported only
+if covered >= 60 fires AND >= 60% of
+covered profit sits in C+D+E AND
+combined A+B return is below the covered
+pooled return. COVERAGE STATED PLAINLY:
+the Polymarket/Kalshi witness bank
+covers none of these fires (capture
+began 2026-12-17/18; the fires are slips
+49-66); the sharp witness for the era is
+Pinnacle — 38 fires meet the at-lock
+rule (all soccer; the 94 uncovered are
+basketball 69, hockey 23, soccer 2;
+covered +29.07% vs pooled +16.24%, a
+named coverage bias), plus the
+ref-at-lock subset of 21. RESULT: the
+profit sits where the book was AHEAD,
+not stale — bucket A (gap < 0) holds
++271.57m of the covered +276.17m
+(+47.23% on 23 fires); C+D+E hold -5.9%
+of covered profit; median gap -0.10pp;
+the decision rule fails on all three
+conditions (38 < 60; -5.9% < 60%; A+B
++34.40% above pooled). ROBUSTNESS: the
+nearest-read (within 3h) variant returns
+the identical covered set and
+conclusion; the ref-at-lock subset (21
+fires, all sports) agrees — gap >= 1pp
+fires LOST -111.58m (-49.59% on 9).
+WHERE THE MOVEMENT SITS: against
+Pinnacle's final pre-tip price the
+covered profit concentrates at gaps
+1-4pp — the market moved toward the pick
+AFTER lock; re-scored at Pinnacle final
+prices the covered picks still earn
+(+39.10% in bucket A). The
+beat-the-close movement (+2.1422pp vs
+our book's own close) is ex-post
+selection on post-lock movement — item
+339's shadow objection, now measured
+rather than argued. VERDICT: NO PAYER
+FILED; item 339's unnameable re-filed
+under this item — payer_filings.json
+updated to cite item 391, who_pays.py
+regenerated, who_pays_check.py OK (43
+named / 108 unnamed of 151 at
+regeneration; the count moved by a
+parallel tranche's named-at-birth
+registration in this wave, not by this
+sprint). Record untouched; counting
+stays blocked; the stale-book road to
+naming this candidate is closed on
+evidence. Full record:
+hidden_files/btc_payer_experiment_2026-12-19.md.
+
+ITEM 392 (2026-12-19, wave tranche A —
+RED TEAM: THE SUCCESSORS, WITH
+SHARP-FADE-3 AS CONTROL): The Dec-17
+leader attacks (era split, best-day
+removal, price bands, sport splits,
+worst-window floor = worst rolling-50,
+winning-day share) run on the board's
+receipts at fresh 428; every pooled
+record reproduces the board to the cent
+before the attacks run. BEAT-THE-CLOSE
+(132 priced, +16.24%): CLEAN — the only
+successor whose second half beats its
+first (+10.92% -> +21.55%), survives
+best-day (+11.88%) and best-3-days
+(+5.46%) removal, worst-window floor
++5.79% (positive, unique on the page),
+winning days 62.5%, all three sports
+positive; scars named (top-5 games 75.8%
+of net, all soccer dogs 3.50-4.90;
+under-1.50 band -9.14% on 49; last 25
++2.47%; careful lower bound -3.87) — and
+its counting stays blocked regardless
+(item 391). PORTFOLIO-TOP3 (124 priced,
++15.52%): WOUNDED — growth real (halves
++2.19% -> +28.84%, last 50 +41.59%) but
+minus-best-3-days -0.49%, top-5 games
+132.3% of net, worst rolling-30 -25.52%,
+winning days 50.0%, last 25 -3.02%,
+hockey a flat passenger (+0.10% on 24);
+what survives removal is basketball
+(+49.85% on 25) and one hot week.
+LIVE-LAG (98 priced, +51.19%): CLEAN AS
+A RECORD, DEAD AS A CLAIM — positive in
+every cut, survives best-3-days at
++17.84%, floor +7.57% (rolling-30),
+winning days 76.9%, every band positive
+against the naive-band nulls; the
+disqualifiers stand outside the attacks
+(96 of 98 soccer; shadow prices, item
+336; park stands, item 390).
+SHARP-FADE-3, THE CONTROL (152 priced,
++18.65% — the board's standing
+proven-leader read): WOUNDED, BADLY —
+halves +39.91% -> -2.61%, last 50
+-3.80%, minus best day +3.16%, minus
+best 3 days -14.25%, worst rolling-30
+-32.59%, winning days 37.5%, and one
+game (S54-13, struck as a favourite at
+20.25) paid +481.25m = 67.9% of its
+entire net. The attacks bite: the name
+wearing proven leader decays on the
+leader's own Dec-17 curve. SUCCESSION
+LINE, HONEST: BEAT-THE-CLOSE's record,
+waiting on a payer nobody has found;
+everything else is a watch. NO BOARD,
+REGISTRY OR STATUS CHANGED BY THIS ITEM.
+Full record:
+hidden_files/successor_redteam_2026-12-19.md.
