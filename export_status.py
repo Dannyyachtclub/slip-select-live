@@ -3141,6 +3141,91 @@ def parse_proving_board():
     return board if isinstance(board, dict) else None
 
 
+def parse_top_performer(proving=None):
+    """TOP PERFORMER section (owner directive 2026-12-20, CONTINUITY
+    item 432): every graph and chart on the site displays the top
+    performer. Derived at export time from the proving board: the
+    board's own `challenger` field names the current leader — never
+    hard-coded here, so when the leader changes the site follows on
+    the next export. Every figure comes from the leader's own graded
+    receipts (candidate.receipts): bets, wins, losses and profit at
+    the board's flat 25m stake, converted to the site's $5-flat
+    dollars (dollars = pnl_m / 5), plus a per-slip series with the
+    running total. A missing board, no challenger, a leader absent
+    from the board, or a leader with no usable receipts yields None
+    and the page simply has no top-performer chart — nothing is
+    invented."""
+    if not isinstance(proving, dict):
+        return None
+    leader_id = proving.get("challenger")
+    if not leader_id:
+        return None
+    cand = None
+    for c in proving.get("candidates") or []:
+        if isinstance(c, dict) and c.get("id") == leader_id:
+            cand = c
+            break
+    if cand is None:
+        return None
+    receipts = []
+    for r in cand.get("receipts") or []:
+        if not isinstance(r, dict):
+            continue
+        gid = r.get("game_id") or ""
+        pnl = r.get("pnl_m")
+        if not gid or not isinstance(pnl, (int, float)):
+            continue
+        head = str(gid).split("-")[0]
+        if len(head) < 2 or not head[1:].isdigit():
+            continue
+        receipts.append((int(head[1:]), r))
+    if not receipts:
+        return None
+    wins = sum(1 for _, r in receipts if r.get("result") == "won")
+    losses = sum(1 for _, r in receipts if r.get("result") == "lost")
+    bets = len(receipts)
+    total_m = sum(r["pnl_m"] for _, r in receipts)
+    roi_pct = round(total_m / (25.0 * bets) * 100, 2) if bets else 0.0
+    by_slip = {}
+    for slip_no, r in receipts:
+        row = by_slip.setdefault(slip_no, {"slip": slip_no, "bets": 0,
+                                           "wins": 0, "losses": 0,
+                                           "_m": 0.0})
+        row["bets"] += 1
+        if r.get("result") == "won":
+            row["wins"] += 1
+        elif r.get("result") == "lost":
+            row["losses"] += 1
+        row["_m"] += r["pnl_m"]
+    series = []
+    cum_m = 0.0
+    for slip_no in sorted(by_slip):
+        row = by_slip[slip_no]
+        cum_m += row["_m"]
+        series.append({
+            "slip": slip_no,
+            "bets": row["bets"],
+            "wins": row["wins"],
+            "losses": row["losses"],
+            "profit_usd": round(row["_m"] / 5.0, 2),
+            "cumulative_usd": round(cum_m / 5.0, 2),
+        })
+    return {
+        "id": leader_id,
+        "name": cand.get("name") or leader_id,
+        "plain_name": FOLLOW_ALONG_PLAIN_NAMES.get(leader_id),
+        "priced": bets,
+        "wins": wins,
+        "losses": losses,
+        "roi_pct": roi_pct,
+        "profit_usd": round(total_m / 5.0, 2),
+        "series": series,
+        "source": ("data_core/proving/proving_board.json — the board's "
+                   "challenger (current leader) and its graded receipts"),
+        "as_of": proving.get("generated_at"),
+    }
+
+
 # Follow-along display (user-directed 2026-12-03, CONTINUITY SS2):
 # plain names for the strategy blocks. A name is a headline, so no
 # bare code-names — the code rides along in the block's small print
@@ -6405,6 +6490,12 @@ def main():
     proven_leader = parse_proven_leader(proving)
     if proven_leader is not None:
         status["proven_leader"] = proven_leader
+    # Item 432 (owner directive 2026-12-20): the top performer the
+    # site's graphs and charts display — additive only; no other
+    # block reads it and no gate-checked field changes.
+    top_performer = parse_top_performer(proving)
+    if top_performer is not None:
+        status["top_performer"] = top_performer
     follow_list = parse_follow_list(proving, status["hero"], slips,
                                     status["bankroll"])
     if follow_list is not None:

@@ -287,6 +287,7 @@ table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:co
 /* Gauge, charts, bars, form */
 .lx-gauge{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:13px;margin-bottom:10px}.lx-g-l{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}.lx-gauge-num{font-size:1.5rem;font-weight:800;line-height:1.15}.lx-gauge-num .of{font-size:.92rem;color:var(--mut)}.lx-gauge-sub{font-size:.8rem;color:var(--mut)}.lx-gauge-track{height:9px;margin-top:8px}.lx-gauge-fill{height:100%;border-radius:999px;background:var(--pos)}
 .bankchart{width:100%;height:auto;max-height:190px;display:block}.bc-line{stroke-dashoffset:0}
+.tpchart{width:100%;height:auto;max-height:190px;display:block}
 .lx-mbar{height:7px;margin-top:7px}.lx-mbar-fill{height:100%;border-radius:999px;background:var(--pos)}.lx-mbar-fill.neg{background:var(--neg)}.lx-mbar-lab{font-size:.7rem;color:var(--dim);margin-top:3px}
 .lx-form{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:7px}.lx-form-lab{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-right:3px}.lx-fb{width:17px;height:17px;display:inline-grid;place-items:center;border-radius:5px;font-size:.62rem;font-weight:800}.lx-fb.w{background:var(--pos);color:#06130C}.lx-fb.l{background:var(--neg);color:#fff}.lx-fb.z{background:var(--card2);color:var(--mut);border:1px solid var(--line-faint)}
 .bar-row{padding:8px 0;border-bottom:1px solid var(--line-faint)} .bar-row:last-child{border-bottom:0}.bar-lab,.wrace-lab,.vrace-head,.race-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:.84rem}.bar-track,.roi-track{height:9px;margin-top:6px}.bar-fill,.roi-bar{height:100%;border-radius:999px;background:var(--pos)}.bar-fill.n,.roi-bar.n{background:var(--neg)} .bar-fill.p{background:var(--pos)}
@@ -4273,8 +4274,20 @@ function totalsHTML(){
 function pnlChartHTML(){
   const rows=(S.kings||[]).map(k=>({court:k.court,f:fwdKing(k.court)||{}}));
   const vals=rows.map(r=>Math.abs(typeof r.f.pnl_m==="number"?r.f.pnl_m:0));
+  /* Item 432: the top performer leads this chart too — its bar is
+     the headline row, on the same money scale as the kings' bars
+     (its $5-flat profit converted back to board units). */
+  const tp=S.top_performer||null;
+  const tpM=(tp&&typeof tp.profit_usd==="number")?tp.profit_usd*5:null;
+  if(tpM!=null) vals.push(Math.abs(tpM));
   const max=Math.max.apply(null,vals.concat([1]));
-  let h='<h2 class="sec">Real profit / loss per king</h2><p class="sec-sub">Real slips only — the score that counts.</p><div class="card">';
+  let h='<h2 class="sec">Real profit / loss per king</h2><p class="sec-sub">Real slips only — the score that counts. The top performer on the proving board leads the chart.</p><div class="card">';
+  if(tp&&tpM!=null){
+    const tw=Math.round(Math.abs(tpM)/max*100);
+    h+='<div class="bar-row"><div class="bar-lab"><span>Top performer — '+esc(tp.name||"")+'</span><span class="num '+cls(tpM)+'">'+m(tpM)+'</span></div>'
+      +'<div class="bar-track"><div class="bar-fill '+(tpM<0?"n":"p")+'" style="width:'+tw+'%"></div></div></div>'
+      +'<p class="mut" style="margin:0 0 8px">The best strategy on the proving board: '+num(tp.wins)+' won · '+num(tp.losses)+' lost on '+num(tp.priced)+' bets with recorded prices — '+esc(roiNote(tp.roi_pct))+'.</p>';
+  }
   for(const r of rows){
     const v=typeof r.f.pnl_m==="number"?r.f.pnl_m:0;
     const w=Math.round(Math.abs(v)/max*100);
@@ -4949,6 +4962,57 @@ function tucked2HTML(){
   if(!parts.length) return "";
   return '<h2 class="sec">Behind the scenes</h2><p class="sec-sub">The working machinery — tap to open any part.</p>'+parts.join("");
 }
+/* ---------- TOP PERFORMER CHART (owner directive 2026-12-20,
+   CONTINUITY item 432) ----------
+   Every graph and chart on this site displays the top performer:
+   the proving board's current leader, named by the board itself
+   and shipped in status.top_performer by the exporter. This is the
+   headline performance chart on Home — the leader's running total
+   profit after each slip it played, in $5-flat dollars, built only
+   from its own graded receipts. The wallet chart below also carries
+   the leader's line as its headline (gold) series, and the kings'
+   profit bars lead with it. A missing section renders nothing —
+   no line is ever drawn from guessed data. */
+function topPerformerChartHTML(){
+  const tp=S.top_performer||null;
+  if(!tp||!Array.isArray(tp.series)||tp.series.length<2) return "";
+  const pts=[0].concat(tp.series.map(x=>x.cumulative_usd));
+  const W=600,H=204,PL=6,PR=6,PT=16,PB=20;
+  let mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
+  if(mx-mn<1){ mx+=0.5; mn-=0.5; }
+  const X=i=>PL+(W-PL-PR)*i/(pts.length-1);
+  const Y=v=>PT+(mx-v)/(mx-mn)*(H-PT-PB);
+  let grid="";
+  for(let qi=1;qi<=3;qi++){ const gy=(PT+(H-PT-PB)*qi/4).toFixed(1); grid+='<line x1="'+PL+'" y1="'+gy+'" x2="'+(W-PR)+'" y2="'+gy+'" stroke="#131c31" stroke-width="1"/>'; }
+  let dAttr="";
+  pts.forEach((v,i)=>{ dAttr+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); });
+  const last=pts[pts.length-1];
+  const col=last<0?"#ff6b7a":"#3ddc97";
+  const area=dAttr+"L"+X(pts.length-1).toFixed(1)+" "+Y(0).toFixed(1)+"L"+X(0).toFixed(1)+" "+Y(0).toFixed(1)+"Z";
+  let minI=0,maxI=0;
+  pts.forEach((v,i)=>{ if(v<pts[minI])minI=i; if(v>pts[maxI])maxI=i; });
+  const nm=tp.plain_name||tp.name||tp.id||"";
+  return '<h2 class="sec">Top performer — '+esc(tp.name||nm)+'</h2>'
+    +'<p class="sec-sub">'+esc(nm)+' is the best strategy on the proving board right now: '+num(tp.wins)+' won · '+num(tp.losses)+' lost · '+num(tp.priced)+' bets with recorded prices · profit % '+pct(tp.roi_pct)+' — '+esc(roiNote(tp.roi_pct))+' · total profit <b>'+usdS(tp.profit_usd)+'</b> at flat $5 bets. The line is its running total profit after each slip it played, in dollars.</p>'
+    +'<div class="card"><svg class="tpchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Top performer chart: '+esc(tp.name||"")+' running total profit after each slip, ending at '+usd(last)+'">'
+    +'<defs><linearGradient id="tpgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".42"/><stop offset="1" stop-color="'+col+'" stop-opacity=".02"/></linearGradient></defs>'
+    +grid
+    +'<line x1="'+PL+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-PR)+'" y2="'+Y(0).toFixed(1)+'" stroke="#22304f" stroke-width="1" stroke-dasharray="4 3"/>'
+    +'<path d="'+area+'" fill="url(#tpgrad)"/>'
+    +'<path d="'+dAttr+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<circle cx="'+X(maxI).toFixed(1)+'" cy="'+Y(pts[maxI]).toFixed(1)+'" r="3.5" fill="#aeb8cc"/>'
+    +'<circle cx="'+X(minI).toFixed(1)+'" cy="'+Y(pts[minI]).toFixed(1)+'" r="3.5" fill="#aeb8cc"/>'
+    +'<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="11" fill="'+col+'" opacity=".16"/>'
+    +'<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="7" fill="'+col+'" opacity=".24"/>'
+    +'<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="4.5" fill="'+col+'"/>'
+    +'<text x="'+(W-PR)+'" y="'+Math.max(13,Y(last)-10).toFixed(1)+'" fill="'+col+'" font-size="15" font-weight="800" text-anchor="end">'+esc(usd(last))+'</text>'
+    +((maxI<pts.length-1)?'<text x="'+(W-PR)+'" y="'+Math.max(12,Y(pts[maxI])-8).toFixed(1)+'" fill="#aeb8cc" font-size="11" text-anchor="end">High '+esc(usd(pts[maxI]))+'</text>':"")
+    +'<text x="'+PL+'" y="'+Math.min(H-PB-2,Y(pts[minI])+16).toFixed(1)+'" fill="#aeb8cc" font-size="11" text-anchor="start">Low '+esc(usd(pts[minI]))+'</text>'
+    +'<text x="'+(PL+4)+'" y="'+Math.max(11,Y(0)-5).toFixed(1)+'" fill="#97a3bb" font-size="11" text-anchor="start">$0 start</text>'
+    +'<text x="'+PL+'" y="'+(H-4)+'" fill="#97a3bb" font-size="11">Slip #'+num(tp.series[0].slip)+'</text>'
+    +'<text x="'+(W-PR)+'" y="'+(H-4)+'" fill="#97a3bb" font-size="11" text-anchor="end">Slip #'+num(tp.series[tp.series.length-1].slip)+'</text>'
+    +'</svg></div>';
+}
 function bankrollChartHTML(){
   const hist=((S.bankroll||{}).history||[]).filter(x=>x&&typeof x.settled_pnl_m==="number");
   if(hist.length<2) return "";
@@ -4959,6 +5023,12 @@ function bankrollChartHTML(){
   const W=600,H=204,PL=6,PR=6,PT=16,PB=20;
   let mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
   if(mx-mn<1){ mx+=0.5; mn-=0.5; }
+  /* Item 432: the top performer's running total profit rides this
+     chart as the headline (gold) series — the scale widens to
+     hold both lines, each drawn left to right over its own run. */
+  const tp=S.top_performer||null;
+  const tpPts=(tp&&Array.isArray(tp.series)&&tp.series.length>1)?[0].concat(tp.series.map(x=>x.cumulative_usd)):[];
+  if(tpPts.length){ mn=Math.min(mn,Math.min.apply(null,tpPts)); mx=Math.max(mx,Math.max.apply(null,tpPts)); }
   const X=i=>PL+(W-PL-PR)*i/(pts.length-1);
   const Y=v=>PT+(mx-v)/(mx-mn)*(H-PT-PB);
   let grid="";
@@ -4970,8 +5040,19 @@ function bankrollChartHTML(){
   const area=dAttr+"L"+X(pts.length-1).toFixed(1)+" "+Y(100).toFixed(1)+"L"+X(0).toFixed(1)+" "+Y(100).toFixed(1)+"Z";
   let minI=1,maxI=1;
   pts.forEach((v,i)=>{ if(i===0) return; if(v<pts[minI])minI=i; if(v>pts[maxI])maxI=i; });
+  let tpSvg="", tpHead="";
+  if(tpPts.length>1){
+    const Xt=i=>PL+(W-PL-PR)*i/(tpPts.length-1);
+    let d2=""; tpPts.forEach((v,i)=>{ d2+=(i?"L":"M")+Xt(i).toFixed(1)+" "+Y(v).toFixed(1); });
+    const tpLast=tpPts[tpPts.length-1];
+    tpSvg='<path d="'+d2+'" fill="none" stroke="#ffd75e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'
+      +'<circle cx="'+Xt(tpPts.length-1).toFixed(1)+'" cy="'+Y(tpLast).toFixed(1)+'" r="10" fill="#ffd75e" opacity=".18"/>'
+      +'<circle cx="'+Xt(tpPts.length-1).toFixed(1)+'" cy="'+Y(tpLast).toFixed(1)+'" r="4.5" fill="#ffd75e"/>'
+      +'<text x="'+(W-PR)+'" y="'+Math.max(13,Y(tpLast)-10).toFixed(1)+'" fill="#ffd75e" font-size="13" font-weight="800" text-anchor="end">'+esc((tp.name||"Top performer")+" "+usdS(tpLast))+'</text>';
+    tpHead='<p class="sec-sub">The gold line is the top performer — <b>'+esc(tp.name||"")+'</b>'+(tp.plain_name?(" ("+esc(tp.plain_name)+")"):"")+': its running total profit is '+usdS(tp.profit_usd)+' — '+esc(roiNote(tp.roi_pct))+'.</p>';
+  }
   return '<h2 class="sec">Wallet balance — the road so far</h2>'
-    +'<p class="sec-sub">The tracked wallet for the desk\u2019s chosen bets: started at $100.00, flat $5.00 a bet — the balance after each of the '+hist.length+' settled bets, in dollars.</p>'
+    +'<p class="sec-sub">The tracked wallet for the desk\u2019s chosen bets: started at $100.00, flat $5.00 a bet — the balance after each of the '+hist.length+' settled bets, in dollars.</p>'+tpHead
     +'<div class="card"><svg class="bankchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Wallet balance history chart">'
     +'<defs><linearGradient id="bcgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".42"/><stop offset="1" stop-color="'+col+'" stop-opacity=".02"/></linearGradient></defs>'
     +grid
@@ -4989,6 +5070,7 @@ function bankrollChartHTML(){
     +'<text x="'+(PL+4)+'" y="'+Math.max(11,Y(100)-5).toFixed(1)+'" fill="#97a3bb" font-size="11" text-anchor="start">$100 start</text>'
     +'<text x="'+PL+'" y="'+(H-4)+'" fill="#97a3bb" font-size="11">'+esc(String(hist[0].at||"").slice(0,10))+'</text>'
     +'<text x="'+(W-PR)+'" y="'+(H-4)+'" fill="#97a3bb" font-size="11" text-anchor="end">'+esc(String(hist[hist.length-1].at||"").slice(0,10))+'</text>'
+    +tpSvg
     +'</svg></div>';
 }
 function kingsFitBarsHTML(){
@@ -7820,7 +7902,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -7833,7 +7915,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
