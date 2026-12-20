@@ -2580,7 +2580,13 @@ function ybStateOf(b,g,gradedRes){
 }
 function yourBetsHTML(){
   const hro=S.hero||null;
-  if(!hro||!hro.chosen_bets||!hro.chosen_bets.length) return "";
+  if(!hro||!hro.chosen_bets) return "";
+  /* a locked slip with NO chosen bets (a §5 rule 29 grower lock:
+     no ranked grower could name a pick) still shows the panel —
+     no cards, with its stamped shortfall reason — never a
+     silently missing panel. With neither bets nor a stamped
+     reason there is nothing to show. */
+  if(!hro.chosen_bets.length&&!hro.chosen_shortfall) return "";
   const slip=slipByNumber(hro.slip);
   const byId={};
   for(const g of ((slip&&slip.games_list)||[])) byId[g.game_id]=g;

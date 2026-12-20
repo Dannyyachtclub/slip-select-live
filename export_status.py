@@ -1464,7 +1464,10 @@ def parse_json_chosen_set(number):
     ride along untouched (graduate_first / grand_pick / named_gap /
     confidence ...). Also returns the stamped chosen_shortfall text
     when a lock carries one (rule 22: a short slip shows its reason,
-    never a padded pick). De-duplicated by (game, team) so the slip
+    never a padded pick) — the lock may carry it as a plain string,
+    a {"reason": ...} dict, or (slips 56+) a per-slot list of
+    {"slot", "reason"} entries, whose distinct reasons join into
+    the one text. De-duplicated by (game, team) so the slip
     file and its bet-layer twin — which repeat the same list —
     count once."""
     bets, seen = [], set()
@@ -1508,6 +1511,26 @@ def parse_json_chosen_set(number):
                     if isinstance(sf.get(key), str) and sf[key].strip():
                         shortfall = sf[key].strip()
                         break
+            elif isinstance(sf, list):
+                # the per-slot form (slips 56+): one stamped
+                # {"slot", "reason"} entry per unfilled slot — the
+                # grower-rule locks (slips 70+) repeat the one
+                # reason on every slot. Carry the distinct reasons
+                # in slot order as the one text the page renders;
+                # entries without a reason carry nothing.
+                reasons = []
+                for entry in sf:
+                    if not isinstance(entry, dict):
+                        continue
+                    for key in ("reason", "note", "text"):
+                        val = entry.get(key)
+                        if isinstance(val, str) and val.strip():
+                            val = val.strip()
+                            if val not in reasons:
+                                reasons.append(val)
+                            break
+                if reasons:
+                    shortfall = " ".join(reasons)
     return bets, shortfall
 
 
@@ -2933,11 +2956,23 @@ def build_hero(slips, contexts, bust_courts=None):
     the site's own empty-state copy states), and chosen_bets /
     chosen_shortfall from the slip's own lock files
     (parse_json_chosen_set) for the "Your bets to place" panel. The
-    hero slip is the
-    newest slip WITH a grand pick on record; returns None only when no
-    slip carries one, so a source-less run emits no hero rather than a
-    fabricated one, and an unlocked placeholder slip can never shadow
-    the live hero.
+    hero slip is the newest LOCKED slip: a slip only carries a lock
+    status (LOCKED / PART-GRADED / GRADED) because its own lock
+    record or tracker lock line states it, so an unlocked draft or
+    research placeholder — no lock, no lock status — can never
+    become hero. The hero's grand_pick is that slip's own, and it
+    is null when the slip carries none: since §5 rule 29 (the
+    grower rule, CONTINUITY item 406) a locked slip may carry no
+    grand pick at all (slips 70+ lock with chosen + grand pick
+    stamped empty when no ranked grower could name a pick), and the
+    hero still follows the slip — the page renders a null grand
+    pick as its empty state, and the slip's stamped shortfall
+    reason rides in chosen_shortfall. (Derivation changed
+    2026-12-19: the previous newest-slip-WITH-a-grand-pick rule
+    froze the hero on slip 69 once slips 70-72 locked pick-less,
+    and the refresh bridge's gate correctly refused to publish.)
+    Returns None only when no locked slip exists, so a source-less
+    run emits no hero rather than a fabricated one.
 
     Wave 1 item 3 (§5 rule 21, 2026-12-04): bust courts never vote —
     court_agrees counts LIVING kings only, and "of" is the living
@@ -2954,15 +2989,19 @@ def build_hero(slips, contexts, bust_courts=None):
     exactly as it renders the frozen empty-picks one ("None today")."""
     if not slips:
         return None
-    # Hero is the newest slip that actually carries a grand pick.
-    # Scanning newest-first (instead of taking the max slip number
-    # blindly) means an unlocked research placeholder for the NEXT
-    # slip — no grand pick, no lock — can never shadow the live hero
-    # and null the export (that froze the site on 2026-12-01 when
-    # slip-50 research files appeared during the slip-50 build).
+    # Hero is the newest LOCKED slip. Scanning newest-first and
+    # requiring a lock status means an unlocked research placeholder
+    # for the NEXT slip — no lock, no lock status — can never shadow
+    # the live hero and null the export (that froze the site on
+    # 2026-12-01 when slip-50 research files appeared during the
+    # slip-50 build). The grand pick is the selected slip's own and
+    # may be None (a §5 rule 29 grower lock): the hero follows the
+    # slip, never an older slip's pick.
     slip = None
     gp = None
     for cand in sorted(slips, key=lambda s: s["number"], reverse=True):
+        if cand.get("status") not in ("LOCKED", "PART-GRADED", "GRADED"):
+            continue
         cand_gp = None
         for t in cand.get("top3") or []:
             if t.get("kind") == "GRAND PICK" and t.get("pick"):
@@ -2995,9 +3034,8 @@ def build_hero(slips, contexts, bust_courts=None):
             cand_gp["game_id"] = next(
                 (g.get("game_id") for g in cand.get("games_list")
                  or [] if g.get("game") == cand_gp["game"]), None)
-        if cand_gp and cand_gp.get("pick"):
-            slip, gp = cand, cand_gp
-            break
+        slip, gp = cand, cand_gp
+        break
     if slip is None:
         return None
     ctx = contexts.get(slip["number"]) or {}
@@ -3022,10 +3060,14 @@ def build_hero(slips, contexts, bust_courts=None):
     chosen_set, chosen_shortfall = parse_json_chosen_set(slip["number"])
     # LOOK-26: every hero-area bet carries its clock-and-verdict
     # block, joined to its games_list row by game_id — the grand
-    # pick and each chosen bet alike, from the one derivation.
-    gp["game_state"] = _hero_game_state(
-        games_by_id.get(gp.get("game_id")), gp.get("pick"),
-        gp.get("price"), HERO_STAKE_USD)
+    # pick and each chosen bet alike, from the one derivation. A
+    # slip with no grand pick (a §5 rule 29 grower lock) exports
+    # grand_pick as null — the stamped empty state; there is no
+    # pick to carry a game_state.
+    if gp is not None:
+        gp["game_state"] = _hero_game_state(
+            games_by_id.get(gp.get("game_id")), gp.get("pick"),
+            gp.get("price"), HERO_STAKE_USD)
     for bet in chosen_set or []:
         bet["game_state"] = _hero_game_state(
             games_by_id.get(bet.get("game_id")), bet.get("pick"),
