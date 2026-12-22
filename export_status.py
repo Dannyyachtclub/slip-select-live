@@ -3226,6 +3226,188 @@ def parse_top_performer(proving=None):
     }
 
 
+# Proving Lane block (Wave 8 item 1's display, CONTINUITY item 465;
+# owner ask 2026-12-22): the 24-seat tournament ladder, derived at
+# export time from data_core/proving/proving_lane.json (the lane's
+# own ranked roster) and reliability_card.json (the full-pass list)
+# — never hard-coded here, so when the lane reseeds the site follows
+# on the next export. MOVEMENT: this exporter keeps a dated snapshot
+# of the roster in data_core/proving/proving_lane_history.jsonl —
+# one line per lane board, keyed by the lane file's
+# board_generated_at, appended the first time an export sees a new
+# board stamp (the lane regenerates nightly with the proving board,
+# so the history grows one line a night). Each seat's movement is
+# read against the previous snapshot: "up"/"down" by seats climbed
+# or lost, "new" when it was not seated before, and seats that fell
+# out are named under `dropped`. The first snapshot ever has nothing
+# before it: every seat reads "first" (first seating), stated
+# plainly. A missing or unreadable lane file yields None and the
+# page simply has no lane section — nothing is invented.
+_LANE_LEG_ORDER = ("payer", "placeable", "halves", "floor",
+                   "best3", "toll")
+
+
+def _lane_leg_state(raw):
+    if raw == "PASS":
+        return "pass"
+    if raw == "FAIL":
+        return "fail"
+    return "notyet"
+
+
+def parse_proving_lane():
+    lane_path = os.path.join(BACKTEST, "data_core", "proving",
+                             "proving_lane.json")
+    card_path = os.path.join(BACKTEST, "data_core", "proving",
+                             "reliability_card.json")
+    hist_path = os.path.join(BACKTEST, "data_core", "proving",
+                             "proving_lane_history.jsonl")
+    try:
+        with open(lane_path) as fh:
+            lane = json.load(fh)
+    except Exception:
+        return None
+    if not isinstance(lane, dict) or not lane.get("roster"):
+        return None
+    full_pass = []
+    living = None
+    card_names = {}
+    try:
+        with open(card_path) as fh:
+            card = json.load(fh)
+        if isinstance(card, dict):
+            full_pass = [x for x in (card.get("full_pass") or [])
+                         if isinstance(x, str)]
+            living = card.get("living_candidates")
+            for c in card.get("candidates") or []:
+                if isinstance(c, dict) and c.get("id"):
+                    card_names[c["id"]] = c.get("name") or c["id"]
+    except Exception:
+        pass
+    if not full_pass:
+        kl = lane.get("kill_line_800") or {}
+        full_pass = [x for x in (kl.get("reliability_full_pass") or [])
+                     if isinstance(x, str)]
+    full_pass_set = set(full_pass)
+    roster = [r for r in lane.get("roster") or []
+              if isinstance(r, dict) and r.get("id")]
+    roster_ids = [r["id"] for r in roster]
+    board_stamp = lane.get("board_generated_at")
+
+    # --- movement snapshots (best effort; a failed history read or
+    # write never breaks the export — seats ship without arrows) ---
+    snapshots = []
+    try:
+        with open(hist_path) as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    snap = json.loads(line)
+                except Exception:
+                    continue
+                if isinstance(snap, dict) and snap.get("roster_ids"):
+                    snapshots.append(snap)
+    except Exception:
+        snapshots = []
+    prev = None
+    match_idx = None
+    for i, snap in enumerate(snapshots):
+        if board_stamp and snap.get("board_generated_at") == board_stamp:
+            match_idx = i
+    if match_idx is None:
+        prev = snapshots[-1] if snapshots else None
+        try:
+            snap = {"date": edmonton_iso(datetime.now(timezone.utc))[:10],
+                    "board_generated_at": board_stamp,
+                    "roster_ids": roster_ids}
+            with open(hist_path, "a") as fh:
+                fh.write(json.dumps(snap) + "\n")
+            snapshots.append(snap)
+        except Exception:
+            pass
+    elif match_idx > 0:
+        prev = snapshots[match_idx - 1]
+    prev_rank = {}
+    if prev:
+        for i, rid in enumerate(prev.get("roster_ids") or []):
+            prev_rank[rid] = i + 1
+
+    name_by_id = dict(card_names)
+    for r in roster:
+        name_by_id[r["id"]] = r.get("name") or r["id"]
+    for r in lane.get("waiting_room") or []:
+        if isinstance(r, dict) and r.get("id"):
+            name_by_id.setdefault(r["id"], r.get("name") or r["id"])
+
+    seats = []
+    for i, r in enumerate(roster):
+        rank = i + 1
+        legs_in = r.get("card_legs") or {}
+        legs = [{"key": k, "state": _lane_leg_state(legs_in.get(k))}
+                for k in _LANE_LEG_ORDER]
+        if prev is None:
+            movement = {"move": "first"}
+        elif r["id"] not in prev_rank:
+            movement = {"move": "new"}
+        else:
+            delta = prev_rank[r["id"]] - rank
+            if delta > 0:
+                movement = {"move": "up", "seats": delta}
+            elif delta < 0:
+                movement = {"move": "down", "seats": -delta}
+            else:
+                movement = {"move": "same"}
+        seats.append({
+            "rank": rank,
+            "id": r["id"],
+            "name": r.get("name") or r["id"],
+            "status": r.get("status"),
+            "priced": r.get("priced"),
+            "roi_pct": r.get("roi_pct"),
+            "standard_clv_pp": r.get("standard_clv_pp"),
+            "legs": legs,
+            "legs_pass": sum(1 for lg in legs
+                             if lg["state"] == "pass"),
+            "full_pass": r["id"] in full_pass_set,
+            "movement": movement,
+        })
+    dropped = []
+    if prev:
+        now_set = set(roster_ids)
+        for rid, rk in sorted(prev_rank.items(),
+                              key=lambda kv: kv[1]):
+            if rid not in now_set:
+                dropped.append({"id": rid,
+                                "name": name_by_id.get(rid, rid),
+                                "prev_rank": rk})
+    kill = lane.get("kill_line_800") or {}
+    kill_status = kill.get("status") or ""
+    kill_word = (kill_status.split(" — ")[0].strip()
+                 if kill_status else None)
+    return {
+        "seats": seats,
+        "seat_count": len(seats),
+        "full_pass": full_pass,
+        "waiting_count": len(lane.get("waiting_room") or []),
+        "living_candidates": living,
+        "fresh_games_available": lane.get("fresh_games_available"),
+        "games_to_800": lane.get("games_to_800"),
+        "kill_line_status": kill_word,
+        "kill_line_text": kill_status or None,
+        "dropped": dropped,
+        "movement_basis": ("first seating" if prev is None else
+                           "the board of " +
+                           str((prev.get("date") or
+                                prev.get("board_generated_at") or ""))[:10]),
+        "as_of": board_stamp,
+        "source": ("data_core/proving/proving_lane.json + "
+                   "reliability_card.json — the lane's own ranked "
+                   "roster; movement vs proving_lane_history.jsonl"),
+    }
+
+
 # Follow-along display (user-directed 2026-12-03, CONTINUITY SS2):
 # plain names for the strategy blocks. A name is a headline, so no
 # bare code-names — the code rides along in the block's small print
@@ -6496,6 +6678,12 @@ def main():
     top_performer = parse_top_performer(proving)
     if top_performer is not None:
         status["top_performer"] = top_performer
+    # Item 465 (owner ask 2026-12-22): the Proving Lane tournament
+    # ladder — additive only; no other block reads it and no
+    # gate-checked field changes.
+    proving_lane = parse_proving_lane()
+    if proving_lane is not None:
+        status["proving_lane"] = proving_lane
     follow_list = parse_follow_list(proving, status["hero"], slips,
                                     status["bankroll"])
     if follow_list is not None:

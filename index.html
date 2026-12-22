@@ -764,6 +764,19 @@ th{background:var(--inset);color:var(--dim)}
 /* Leaders: violet rank rail, gold podium crown, violet chips. */
 .ld-rank{color:var(--vio)}
 .ld-row{border-left:3px solid var(--vio)}
+/* Proving Lane ladder (item 465): reliability leg dots + movement marks. */
+.pl-legs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px}
+.pl-leg{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--mut);white-space:nowrap}
+.pl-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.pl-dot.pass{background:var(--pos);box-shadow:0 0 6px rgba(45,255,159,.55)}
+.pl-dot.fail{background:#FF4D6D}
+.pl-dot.notyet{background:#59637a}
+.pl-move{font-weight:800;font-size:.78rem;white-space:nowrap;margin-left:8px}
+.pl-move.up{color:var(--pos)}
+.pl-move.down{color:#FF9DB0}
+.pl-move.new{color:var(--gold)}
+.pl-move.same,.pl-move.first{color:var(--mut);font-weight:600}
+.pl-fullpass{border-color:rgba(255,176,32,.55)!important;box-shadow:0 0 0 1px rgba(255,176,32,.25),0 8px 26px rgba(255,176,32,.08)}
 .tally{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-radius:10px}
 .catchip{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--mut)}
 .catchip[aria-selected="true"]{background:linear-gradient(90deg,#6D28D9,#9D6BFF);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(109,40,217,.45)}
@@ -3172,6 +3185,61 @@ function leadersBoardHTML(){
       +'. A king whose $100 wallet hits zero is bust for good: the wallet is never refilled, its picks stop feeding the day\u2019s bets, and its record keeps updating in the shadows below so the loss stays on the record.</p></div>';
   }
   h+='<p class="sec-sub"><button class="btn btn-ghost" onclick="showTab(\'leaderboard\')">See the full leaderboard</button></p>';
+  return h;
+}
+/* ---------- PROVING LANE LADDER (Wave 8 item 1 display,
+   CONTINUITY item 465; owner ask 2026-12-22) ----------
+   The tournament ladder the owner asked for: the proving lane's
+   24 seats, reseeded every night by the reliability card and
+   shipped in status.proving_lane by the exporter. Every row
+   carries the seat number, the strategy's own numbers, its six
+   reliability checks as green/red/grey dots, and its movement
+   since the previous board. The seat that has passed all six
+   checks gets the crown treatment (the featured strip + gold
+   frame the site already uses for leaders). Plain language only:
+   profit % always travels with its dollars-per-$100 companion
+   (roiNote), and the standard score against the sharp close is
+   printed as "score vs the sharp book". A missing block renders
+   nothing — no seat is ever drawn from guessed data. */
+const PL_LEG_LABELS={payer:"Who pays",placeable:"Bettable before the game",halves:"Both halves profit",floor:"Worst stretch",best3:"Best days removed",toll:"Beats the fee"};
+function plMoveHTML(m){
+  if(!m||!m.move) return "";
+  if(m.move==="up") return '<span class="pl-move up">▲ '+num(m.seats)+' up</span>';
+  if(m.move==="down") return '<span class="pl-move down">▼ '+num(m.seats)+' down</span>';
+  if(m.move==="new") return '<span class="pl-move new">★ NEW SEAT</span>';
+  if(m.move==="first") return '<span class="pl-move first">first seating</span>';
+  return '<span class="pl-move same">— no move</span>';
+}
+function provingLaneHTML(){
+  const pl=S.proving_lane||null;
+  if(!pl||!Array.isArray(pl.seats)||!pl.seats.length) return "";
+  let h='<h2 class="sec">The proving lane — '+num(pl.seat_count)+' seats, one crown</h2>'
+    +'<p class="sec-sub">The tournament for the crown: only the strategies closest to proven hold a seat, reseeded every night. Each seat is judged on the same six checks — the dots under its name: <b>who pays</b> is named, the bet can be <b>placed before the game</b>, <b>both halves</b> of its record make money, its <b>worst stretch</b> still makes money, it still profits with its <b>three best days removed</b>, and it <b>beats the book\u2019s fee</b>. Green is passing, red is failing, grey is not enough bets to judge yet. The arrows show how each seat moved since '+esc(pl.movement_basis||"the last board")+'.</p>';
+  for(const st of pl.seats){
+    const roi=(typeof st.roi_pct==="number"&&isFinite(st.roi_pct))?st.roi_pct:null;
+    const legs=(st.legs||[]).map(function(lg){ return '<span class="pl-leg"><i class="pl-dot '+esc(lg.state)+'"></i>'+esc(PL_LEG_LABELS[lg.key]||lg.key)+'</span>'; }).join("");
+    h+='<article class="card ld-row'+(st.full_pass?" featured pl-fullpass":"")+'">'
+      +'<div class="ld-rank">'+num(st.rank)+'</div>'
+      +'<div class="ld-main">'
+      +(st.full_pass?'<div class="feat-strip">👑 FULL PASS — PASSED ALL SIX CHECKS</div>':"")
+      +'<div class="ld-name">'+esc(st.name)+(st.status&&st.status!=="active"?' <span class="badge" style="background:#3d3355;color:#cbb8ff">STUDY ONLY</span>':"")+plMoveHTML(st.movement)+'</div>'
+      +'<div class="ld-line">'+((st.priced>0)?('<b>'+num(st.priced)+' bets</b> with recorded prices'):('<b>No priced bets yet</b> — seated on its card, still waiting for its spots'))
+      +((typeof st.standard_clv_pp==="number"&&isFinite(st.standard_clv_pp))?(' · score vs the sharp book <b>'+(st.standard_clv_pp>0?"+":"")+st.standard_clv_pp.toFixed(2)+' points</b>'):"")
+      +' · '+num(st.legs_pass)+' of 6 checks passing</div>'
+      +'<div class="pl-legs">'+legs+'</div>'
+      +'</div>'
+      +'<div class="ld-profit"><div class="ld-pv num '+(roi==null?"":cls(roi))+'">'+(roi==null?"—":((roi>0?"+":"")+roi.toFixed(2)+"%"))+'</div>'
+      +'<div class="ld-ps">'+(roi==null?"no priced record yet":esc(roiNote(roi)))+'</div></div></article>';
+  }
+  if(pl.dropped&&pl.dropped.length){
+    h+='<p class="sec-sub">Dropped since the last board: '+pl.dropped.map(function(d){ return '<b>'+esc(d.name)+'</b> (was seat '+num(d.prev_rank)+')'; }).join(" · ")+' — each seat went to the next strategy in line.</p>';
+  }
+  h+='<div class="card"><b>'+num(pl.waiting_count)+' strategies in the waiting room</b>'
+    +((typeof pl.living_candidates==="number")?(' of '+num(pl.living_candidates)+' still alive'):"")
+    +' — a seat changes hands only when a strategy dies, graduates, or is out-ranked on the next board.</div>';
+  if(typeof pl.games_to_800==="number"){
+    h+='<div class="card" style="margin-top:10px"><b>The 800-game line: '+num(pl.games_to_800)+' games to go — '+esc(pl.kill_line_status||"ARMED")+'.</b> <span class="mut">When the desk reaches 800 proven games, if no strategy has passed all six checks and graduated, the desk reports the hunt failing on schedule and the followers\u2019 lane becomes co-primary. The binding verdict still waits at 1,000 games.</span></div>';
+  }
   return h;
 }
 /* The full Leaderboard table: every strategy with a graded game,
@@ -7902,7 +7970,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+provingLaneHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -7915,7 +7983,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+provingLaneHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
