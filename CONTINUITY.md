@@ -47787,3 +47787,106 @@ every check wears the crown, 153
 strategies wait outside for a
 seat to free up, and the 800-game
 line counts down underneath.
+
+ITEM 464 (2026-12-22, CLOSING-PAIR
+INTEGRITY GUARD BUILT + AT-CLOSE RE-
+GRADE ON CLEANED CLOSES — ITEM 463'S
+SPEC, AHEAD OF THE QUEUE ON THE
+OWNER'S CLEAN-WATER ORDER): GUARD
+data_core/proving/closing_guard.py,
+WIRED INTO proving_harness.run()
+(IN-MEMORY BLANKING BEFORE SCORING —
+SCORERS, CLV LENS, KILL-AT-30,
+RECEIPTS ALL GRADE CLEAN) AND
+self_check.py. RULES AS FILED:
+ORIENTATION FLIP, RECEIPT-SERIES
+30-MIN MOVE > ±15PP, PAIR MOVE >
+±20PP. LEDGER NEVER MODIFIED;
+RELEASE ONLY BY A NAMED TWO-SOURCE
+FILING (closing_guard_releases.json;
+NONE FILED). CENSUS: 1,264 ROWS, 685
+WITH CLOSING PAIRS, 38 QUARANTINED
+(27 FRESH), BY RULE FLIP 35 / PAIR-
+MOVE 13 / RECEIPT-MOVE 5; ALL FOUR
+AUDIT GAMES CAUGHT + S68-36 +
+S54-13. RE-GRADE (DRY — SEE PLAIN
+SUMMARY): SHARP-FADE-3 248 PRICED
++13.49% → 225 PRICED −5.23%
+(COLLAPSE; HALVES +19.56/+7.41 →
+−3.08/−7.37; ITS SOCCER SLICE, 148
+PRICED −10.05%, CROSSES THE STANDING
+KILL LINE IN THE DERIVATION — NOT
+BURIED IN THIS ACT); FADE-LATE-DRIFT
+23 +64.52% → 18 −4.83%; STEAM-LATE
+17 −0.68% → 12 +30.62% (12 PRICED,
+BEST-3 SURVIVOR −100%); BEAT-THE-
+CLOSE LENS 205 → 182 PRICED, CLOSING
+RECORD +8.69% → +15.55% (MEASUREMENT
+TOOL, NO STATUS CHANGE). ONLY THESE
+FOUR MOVED MORE THAN 2 ROI POINTS
+FLEET-WIDE. CARD REGENERATED: FULL
+PASS = DRAWS-ONLY-SOCCER (NOT NONE —
+IT HELD BEFORE THIS ACT TOO AND THE
+GUARD DOES NOT TOUCH ITS LOCK-STRUCK
+RECORD; NOT A GRADUATION, THE
+100-PRICED BAR STANDS ~DEC 27);
+TARGET LIST EMPTY. CARD DEFECT (ITEM
+463) FOUND ALREADY FIXED IN CODE BY
+THE CONCURRENT WAVE 8-ERA ACT
+(STRUCK_AT_CLOSE_KINDS READ FROM THE
+REGISTRY) — VERIFIED, NOT RE-DONE:
+PLACEABLE PASS → FAIL FOR FADE-LATE-
+DRIFT, STEAM-LATE, SHARP-
+FADE-3/-4/-5. FULL REPORT: hidden_fi
+les/closing_guard_2026-12-22.md.
+SETTLED TOTALS UNTOUCHED (-243.53 /
+19-25 / 920.0).
+
+plain summary: the closing-price
+guard from the fade-late-drift audit
+is built and wired into every
+grading run: 38 of 685 closing pairs
+fail its orientation/plausibility
+rules and are excluded from grading
+— never silently corrected, never
+deleted, the ledger itself
+untouched, release only by a named
+two-source filing. On cleaned
+closes, sharp-fade-3's headline
+record collapses from +13.49% to
+−5.23% and fade-late-drift's from
++64.52% to −4.83%: the board's two
+at-close leaders were substantially
+artefacts of flipped closing pairs,
+exactly as the audit suspected.
+Nothing was buried or reclassified
+in this act — the re-grade was
+computed as a dry run so the
+standing kill rule could not fire
+inside it — but the guard is live in
+the harness, so the next normal
+grading run grades clean and the
+loop/red-team path takes the
+dispositions; sharp-fade-3's soccer
+slice crossing the kill line in the
+derivation is named in the report so
+it surprises no one. The reliability
+card was regenerated from the
+cleaned re-grade: full pass is
+draws-only-soccer (it held before
+this act too — the guard does not
+touch its lock-struck record — and a
+full pass is not a graduation),
+target list empty, and the card's
+placeable-leg defect the audit found
+was already fixed in code by the
+concurrent act, verified here with
+the before/after legs printed in the
+report. One honest flag carried
+forward: many quarantined pairs are
+near-even, where a genuine favourite
+swap by the close is plausible — the
+spec's hand-check falsifier is owed
+by the loop/red-team before anyone
+re-sets the bounds; this act
+followed the spec exactly as filed.
