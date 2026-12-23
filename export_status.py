@@ -3408,6 +3408,276 @@ def parse_proving_lane():
     }
 
 
+# Picker Contracts block (CONTINUITY item 471; owner ask
+# 2026-12-22: "how do you start signing people that can hold this
+# job" + he still could not see hero cards of the strategies or
+# the tournament ladder): who is signed to what in the hunt for a
+# daily picker, derived at export time from reliability_card.json
+# (the six-check card), grower_ranking.json (who last held the
+# grower/picker job) and proving_lane.json (the sharp-book score)
+# — every tier computed from the card, never hard-coded, so the
+# signing class reseeds itself on the next export. Tiers:
+#   HEAD_PICKER        full six-check pass AND >=100 priced AND
+#                      bettable before the game AND payer named
+#                      AND grower-eligible (active, >=80 priced,
+#                      both halves positive, second half at least
+#                      as strong as the first — §5 rule 29).
+#   SIGNED_SPECIALIST  full six-check pass but short of the head
+#                      job (under the 100-bet bar, or not a
+#                      grower) — signed, and followed, as a
+#                      specialist.
+#   TRIALIST           payer named + bettable + both halves pass
+#                      + >=20 priced, with the legs it still
+#                      fails or cannot yet be judged on named.
+#   SCOUT_ONLY         profit % positive but the payer check or
+#                      the bettable check fails — it can be
+#                      watched and followed; it cannot pick.
+#   LOST_THE_JOB       held the grower/picker job on the last
+#                      grower ranking and no longer qualifies.
+# Display/data only: no candidate, spec, status, proof bar,
+# rule 29 or pick seating is touched by this block.
+_PICKER_LEG_PLAIN = {
+    "payer": "who pays is named",
+    "placeable": "can be bet before the game",
+    "halves": "both halves of its record make money",
+    "floor": "its worst stretch still makes money",
+    "best3": "still profits with its three best days removed",
+    "toll": "beats the book's fee",
+}
+_PICKER_LEG_FAIL_PLAIN = {
+    "payer": "no payer is named for it",
+    "placeable": "it cannot be bet before the game",
+    "halves": "its two halves no longer both make money",
+    "floor": "its worst stretch loses money",
+    "best3": "its profit vanishes with its three best days removed",
+    "toll": "it does not beat the book's fee",
+}
+_PICKER_TIER_LABELS = {
+    "HEAD_PICKER": "Head picker — holds the job",
+    "SIGNED_SPECIALIST": "Signed specialist",
+    "TRIALIST": "On trial",
+    "SCOUT_ONLY": "Scout only — cannot pick",
+    "LOST_THE_JOB": "Lost the job",
+}
+
+
+def _picker_grower_eligible(entry):
+    det = entry.get("detail") or {}
+    h1 = det.get("half1_roi_pct")
+    h2 = det.get("half2_roi_pct")
+    return (entry.get("status") == "active"
+            and (entry.get("priced") or 0) >= 80
+            and isinstance(h1, (int, float))
+            and isinstance(h2, (int, float))
+            and h1 > 0 and h2 > 0 and h2 >= h1)
+
+
+def parse_picker_contracts():
+    card_path = os.path.join(BACKTEST, "data_core", "proving",
+                             "reliability_card.json")
+    grower_path = os.path.join(BACKTEST, "data_core", "proving",
+                               "grower_ranking.json")
+    lane_path = os.path.join(BACKTEST, "data_core", "proving",
+                             "proving_lane.json")
+    try:
+        with open(card_path) as fh:
+            card = json.load(fh)
+    except Exception:
+        return None
+    if not isinstance(card, dict) or not card.get("candidates"):
+        return None
+    full_pass_set = set(x for x in (card.get("full_pass") or [])
+                        if isinstance(x, str))
+    prev_holders = set()
+    try:
+        with open(grower_path) as fh:
+            grower = json.load(fh)
+        for g in (grower.get("growers") or []):
+            if isinstance(g, dict) and g.get("id") and g.get("is_grower"):
+                prev_holders.add(g["id"])
+    except Exception:
+        pass
+    clv_by_id = {}
+    board_stamp = None
+    fresh = card.get("fresh_games_available")
+    try:
+        with open(lane_path) as fh:
+            lane = json.load(fh)
+        board_stamp = lane.get("board_generated_at")
+        if fresh is None:
+            fresh = lane.get("fresh_games_available")
+        for r in (lane.get("roster") or []) + (lane.get("waiting_room") or []):
+            if isinstance(r, dict) and r.get("id"):
+                clv_by_id[r["id"]] = r.get("standard_clv_pp")
+    except Exception:
+        pass
+
+    def build_entry(c, tier, note, needs):
+        legs_in = c.get("legs") or {}
+        legs = [{"key": k, "state": _lane_leg_state(legs_in.get(k))}
+                for k in _LANE_LEG_ORDER]
+        return {
+            "id": c.get("id"),
+            "name": c.get("name") or c.get("id"),
+            "tier": tier,
+            "tier_label": _PICKER_TIER_LABELS[tier],
+            "status": c.get("status"),
+            "priced": c.get("priced"),
+            "W": c.get("W"),
+            "L": c.get("L"),
+            "roi_pct": c.get("roi_pct"),
+            "standard_clv_pp": clv_by_id.get(c.get("id")),
+            "legs": legs,
+            "legs_pass": sum(1 for lg in legs if lg["state"] == "pass"),
+            "legs_failing": [_PICKER_LEG_PLAIN[lg["key"]] for lg in legs
+                             if lg["state"] == "fail"],
+            "legs_pending": [_PICKER_LEG_PLAIN[lg["key"]] for lg in legs
+                             if lg["state"] == "notyet"],
+            "note": note,
+            "needs": needs,
+        }
+
+    head_picker = None
+    signed, trialists, scouts, lost = [], [], [], []
+    for c in card.get("candidates") or []:
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        cid = c["id"]
+        legs = c.get("legs") or {}
+        priced = c.get("priced") or 0
+        roi = c.get("roi_pct")
+        full = (cid in full_pass_set
+                or all(legs.get(k) == "PASS" for k in _LANE_LEG_ORDER))
+        grower_ok = _picker_grower_eligible(c)
+        to_100 = max(0, 100 - priced)
+        if (full and priced >= 100 and legs.get("placeable") == "PASS"
+                and legs.get("payer") == "PASS" and grower_ok):
+            note = ("Holds the daily picker job: passed all six checks "
+                    "with %d priced bets, can be bet before the game, "
+                    "who pays is named, and its record is still "
+                    "growing." % priced)
+            head_picker = build_entry(c, "HEAD_PICKER", note, [])
+            continue
+        if full:
+            needs = []
+            if to_100:
+                needs.append("%d more priced bets to the 100-bet bar"
+                             % to_100)
+            if not grower_ok:
+                needs.append("a growing record — both halves positive "
+                             "with the second half at least as strong "
+                             "as the first")
+            note = ("Passed all six checks — signed. It cannot hold "
+                    "the head picker job yet: "
+                    + ("; ".join(needs) if needs else "it is signed "
+                       "as a specialist")
+                    + ". It bets only its own spots, and it is "
+                      "followed on those spots.")
+            signed.append(build_entry(c, "SIGNED_SPECIALIST", note,
+                                      needs))
+            continue
+        if cid in prev_holders and not grower_ok:
+            failing = [_PICKER_LEG_FAIL_PLAIN[k] for k in _LANE_LEG_ORDER
+                       if legs.get(k) == "FAIL"]
+            note = ("It held the daily picker job as the top-ranked "
+                    "grower, and lost it: its record has since "
+                    "slipped to %s%%"
+                    % (("%+.2f" % roi) if isinstance(roi, (int, float))
+                       else "—")
+                    + ((" — it now fails on: " + "; ".join(failing))
+                       if failing else "")
+                    + ". Under the grower rule it gets the job back "
+                      "only by qualifying as a grower again at a "
+                      "lock.")
+            needs = ["qualify as a grower again at a lock — both "
+                     "halves positive, second half at least as "
+                     "strong as the first"]
+            lost.append(build_entry(c, "LOST_THE_JOB", note, needs))
+            continue
+        if (legs.get("payer") == "PASS"
+                and legs.get("placeable") == "PASS"
+                and legs.get("halves") == "PASS" and priced >= 20):
+            missing = []
+            for k in _LANE_LEG_ORDER:
+                st = legs.get(k)
+                if st == "FAIL":
+                    missing.append("still fails — "
+                                   + _PICKER_LEG_FAIL_PLAIN[k])
+                elif st != "PASS":
+                    if k == "floor" and priced < 50:
+                        missing.append("its worst-stretch check "
+                                       "needs 50 priced bets before "
+                                       "it can be judged — %d more "
+                                       "bets" % (50 - priced))
+                    else:
+                        missing.append("not enough bets yet to "
+                                       "judge: "
+                                       + _PICKER_LEG_PLAIN[k])
+            if to_100:
+                missing.append("%d more priced bets to the 100-bet "
+                               "bar" % to_100)
+            note = ("On trial for the picker job: who pays is "
+                    "named, it can be bet before the game, and both "
+                    "halves of its record make money. Still to "
+                    "prove: "
+                    + ("; ".join(missing) if missing else "nothing "
+                       "but the 100-bet bar") + ".")
+            trialists.append(build_entry(c, "TRIALIST", note,
+                                         missing))
+            continue
+        if (isinstance(roi, (int, float)) and roi > 0
+                and (legs.get("payer") == "FAIL"
+                     or legs.get("placeable") == "FAIL")):
+            why = []
+            if legs.get("placeable") == "FAIL":
+                why.append("its pick is only known at the closing "
+                           "price, so the bet can never be placed "
+                           "before the game")
+            if legs.get("payer") == "FAIL":
+                why.append("nobody has been named as paying for "
+                           "its edge")
+            note = ("Profitable on paper, but it cannot pick: "
+                    + "; and ".join(why)
+                    + ". A scout — it shows where the money sits; "
+                      "it cannot hold the picker job.")
+            scouts.append(build_entry(c, "SCOUT_ONLY", note,
+                                      ["a way to name its bet before "
+                                       "the game and a named payer "
+                                       "before it could ever pick"]))
+            continue
+    signed.sort(key=lambda e: (-(e["priced"] or 0),
+                               -(e["roi_pct"] or 0)))
+    trialists.sort(key=lambda e: (6 - e["legs_pass"],
+                                  len(e["legs_failing"]),
+                                  -(e["priced"] or 0)))
+    scouts.sort(key=lambda e: (-(e["priced"] or 0),
+                               -(e["roi_pct"] or 0)))
+    lost.sort(key=lambda e: (-(e["priced"] or 0)))
+    return {
+        "head_picker": head_picker,
+        "signed_specialist": signed,
+        "trialists": trialists,
+        "scout_only": scouts,
+        "scout_only_count": len(scouts),
+        "lost_the_job": lost,
+        "counts": {
+            "head_picker": 1 if head_picker else 0,
+            "signed_specialist": len(signed),
+            "trialists": len(trialists),
+            "scout_only": len(scouts),
+            "lost_the_job": len(lost),
+        },
+        "full_pass": [x for x in (card.get("full_pass") or [])
+                      if isinstance(x, str)],
+        "fresh_games_available": fresh,
+        "as_of": board_stamp or card.get("generated_from_board_at"),
+        "source": ("data_core/proving/reliability_card.json + "
+                   "grower_ranking.json + proving_lane.json — "
+                   "tiers computed at export time, CONTINUITY "
+                   "item 471"),
+    }
+
+
 # Follow-along display (user-directed 2026-12-03, CONTINUITY SS2):
 # plain names for the strategy blocks. A name is a headline, so no
 # bare code-names — the code rides along in the block's small print
@@ -6684,6 +6954,12 @@ def main():
     proving_lane = parse_proving_lane()
     if proving_lane is not None:
         status["proving_lane"] = proving_lane
+    # Item 471 (owner ask 2026-12-22): the Picker Contracts signing
+    # class — additive only; no other block reads it and no
+    # gate-checked field changes.
+    picker_contracts = parse_picker_contracts()
+    if picker_contracts is not None:
+        status["picker_contracts"] = picker_contracts
     follow_list = parse_follow_list(proving, status["hero"], slips,
                                     status["bankroll"])
     if follow_list is not None:

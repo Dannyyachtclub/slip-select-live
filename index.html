@@ -777,6 +777,20 @@ th{background:var(--inset);color:var(--dim)}
 .pl-move.new{color:var(--gold)}
 .pl-move.same,.pl-move.first{color:var(--mut);font-weight:600}
 .pl-fullpass{border-color:rgba(255,176,32,.55)!important;box-shadow:0 0 0 1px rgba(255,176,32,.25),0 8px 26px rgba(255,176,32,.08)}
+/* Picker Contracts signing class (item 471): hero cards for who is signed to pick. */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 8px}
+.pc-card{display:flex;flex-direction:column}
+.pc-tier{display:inline-block;align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#3d3355;color:#cbb8ff}
+.pc-tier.head{background:var(--gold);color:#1a1206}
+.pc-tier.signed{background:rgba(255,176,32,.16);color:var(--gold);border:1px solid rgba(255,176,32,.5)}
+.pc-tier.lost{background:rgba(255,77,109,.14);color:#FF9DB0;border:1px solid rgba(255,77,109,.45)}
+.pc-tier.scout{background:#2a2440;color:#a99fd0}
+.pc-name{font-size:1.02rem;font-weight:800;margin-top:8px;line-height:1.25}
+.pc-nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.86rem}
+.pc-ps{font-size:.8rem;color:var(--mut);margin-top:2px}
+.pc-need{margin-top:9px;font-size:.83rem;border-top:1px solid var(--line-faint);padding-top:8px}
+.pc-note{margin:7px 0 0;font-size:.79rem;color:var(--mut);line-height:1.45}
+.pc-empty{border:1.5px dashed var(--line)!important;background:transparent!important;box-shadow:none!important}
 .tally{background:rgba(8,4,18,.75);border-color:var(--line-faint);border-radius:10px}
 .catchip{background:rgba(20,12,42,.9);border-color:var(--line);color:var(--mut)}
 .catchip[aria-selected="true"]{background:linear-gradient(90deg,#6D28D9,#9D6BFF);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(109,40,217,.45)}
@@ -3240,6 +3254,60 @@ function provingLaneHTML(){
   if(typeof pl.games_to_800==="number"){
     h+='<div class="card" style="margin-top:10px"><b>The 800-game line: '+num(pl.games_to_800)+' games to go — '+esc(pl.kill_line_status||"ARMED")+'.</b> <span class="mut">When the desk reaches 800 proven games, if no strategy has passed all six checks and graduated, the desk reports the hunt failing on schedule and the followers\u2019 lane becomes co-primary. The binding verdict still waits at 1,000 games.</span></div>';
   }
+  return h;
+}
+/* ---------- PICKER CONTRACTS — THE SIGNING CLASS
+   (CONTINUITY item 471; owner ask 2026-12-22) ----------
+   Hero cards for the pickers, high on Home, with the proving
+   lane tournament ladder directly underneath. Everything is
+   read off status.picker_contracts, which the exporter derives
+   from the reliability card at export time — the tiers are
+   computed, never typed in here, so the cards reseed themselves
+   when the card moves. A strategy signs as head picker only
+   after passing all six checks with 100+ priced bets and a
+   growing record; until one does, the chair card says so
+   plainly. Plain language only: profit % always travels with
+   its dollars-per-$100 companion (roiNote); no bare jargon. A
+   missing block renders nothing. */
+function pcCardHTML(e,crown){
+  const roi=(typeof e.roi_pct==="number"&&isFinite(e.roi_pct))?e.roi_pct:null;
+  const legs=(e.legs||[]).map(function(lg){ return '<span class="pl-leg"><i class="pl-dot '+esc(lg.state)+'"></i>'+esc(PL_LEG_LABELS[lg.key]||lg.key)+'</span>'; }).join("");
+  const tierCls=(e.tier==="HEAD_PICKER")?"head":((e.tier==="SIGNED_SPECIALIST")?"signed":((e.tier==="LOST_THE_JOB")?"lost":((e.tier==="SCOUT_ONLY")?"scout":"")));
+  return '<article class="card pc-card'+(crown?" featured pl-fullpass":"")+'">'
+    +(crown?'<div class="feat-strip">👑 SIGNED — PASSED ALL SIX CHECKS</div>':"")
+    +'<span class="pc-tier '+tierCls+'">'+esc(e.tier_label||e.tier||"")+'</span>'
+    +'<div class="pc-name">'+esc(e.name||e.id||"")+'</div>'
+    +'<div class="pc-nums"><span><b>'+num(e.priced||0)+' bets</b> with recorded prices</span>'
+    +'<span>Profit % <b class="num '+(roi==null?"":cls(roi))+'">'+(roi==null?"—":((roi>0?"+":"")+roi.toFixed(2)+"%"))+'</b></span></div>'
+    +'<div class="pc-ps">'+(roi==null?"no priced record yet":esc(roiNote(roi)))+' · '+num(e.legs_pass||0)+' of 6 checks passing</div>'
+    +'<div class="pl-legs">'+legs+'</div>'
+    +((e.needs&&e.needs.length)?('<div class="pc-need"><b>Still needs:</b> '+esc(e.needs[0])+'</div>'):"")
+    +(e.note?('<p class="pc-note">'+esc(e.note)+'</p>'):"")
+    +'</article>';
+}
+function pickerContractsHTML(){
+  const pc=S.picker_contracts||null;
+  if(!pc) return "";
+  const signed=pc.signed_specialist||[], trials=pc.trialists||[], lost=pc.lost_the_job||[];
+  const scouts=pc.scout_only||[];
+  if(!pc.head_picker&&!signed.length&&!trials.length&&!scouts.length&&!lost.length) return "";
+  let h='<h2 class="sec">Who can pick the daily slips — the signing class</h2>'
+    +'<p class="sec-sub">This is how a strategy gets <b>signed</b> to pick the daily slips. The head picker\u2019s job needs all six checks passed, 100 or more priced bets, and a record that is still growing. A strategy that passes every check but is short of that signs as a <b>specialist</b> — it bets only its own spots, and those spots are the ones to follow. The rest are on trial, scouting, or have lost the job. The full tournament ladder is directly below these cards.</p>';
+  h+='<div class="pc-grid">';
+  if(pc.head_picker) h+=pcCardHTML(pc.head_picker,true);
+  for(const e of signed) h+=pcCardHTML(e,true);
+  if(!pc.head_picker){
+    h+='<article class="card pc-card pc-empty">'
+      +'<span class="pc-tier">Head picker</span>'
+      +'<div class="pc-name">The chair is empty</div>'
+      +'<p class="pc-note">No strategy has signed as head picker yet — nobody holds the daily picking job today. That is why the chosen slots on the daily slips stand empty unless a grower qualifies at a lock. The signed specialist beside this card is the closest thing to a pick we have: follow its own spots.</p>'
+      +'</article>';
+  }
+  for(const e of trials) h+=pcCardHTML(e,false);
+  for(const e of scouts.slice(0,3)) h+=pcCardHTML(e,false);
+  for(const e of lost) h+=pcCardHTML(e,false);
+  h+='</div>';
+  if(scouts.length>3) h+='<p class="sec-sub">Plus '+num(scouts.length-3)+' more scouts on the watch list — profitable on paper, and not one of them can pick.</p>';
   return h;
 }
 /* The full Leaderboard table: every strategy with a graded game,
@@ -7970,7 +8038,7 @@ function render(){
     /* Site reset (user order 2026-11-26): every stat surface leads
        with Era 2 in dollars; Era 1 lives only in History. */
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+provingLaneHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+pickerContractsHTML()+provingLaneHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summary2HTML()+walletsHTML()+totals2HTML()+pnl2HTML()+desks2HTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
@@ -7983,7 +8051,7 @@ function render(){
   }else{
     if(activeTab==="history") activeTab="overview";
     document.getElementById("content").innerHTML =
-      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+provingLaneHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
+      pane("overview", tabBanner("overview")+regOpenHTML()+yourBetsHTML()+followListHTML()+promoBandHTML()+scorecardHTML()+rvBarHTML()+brainDonutHTML()+heroBandHTML()+pickerContractsHTML()+provingLaneHTML()+healthBannerHTML()+oneLightHTML()+ckTicketsHTML()+grandTicketHTML()+lxScoreboardHTML()+lxGaugeHTML()+lxFeedHTML()+provenLeaderHTML()+teamHeadlineHTML()+graduationRehearsalHTML()+specialistDigestHTML()+quietTodayHTML()+spotlightHTML()+topPerformerChartHTML()+bankrollChartHTML()+raceHTML(5)+leadersBoardHTML()+lane3PortfolioHTML()+lane3AntiHTML()+fingerprintHTML()+whoPaysHTML()+picBandHTML("assets/arena.jpg","TODAY AT THE ARENA \u2014 THE GAMES ON THE CARD")+todayHTML()+betsToBetHTML()+latestWinsHTML()+systemAtWorkHTML()+gamesTickerHTML()+top3HTML()+sinceYesterdayHTML()+morningReportHTML()+resultsCardHTML()+heroHTML()+homeSportsHTML()+oldDeskLineHTML()+summaryHTML()+walletsHTML()+totalsHTML()+pnlChartHTML()+forwardHTML())
       +pane("leaderboard", tabBanner("leaderboard")+catBoardsHTML()+raceHTML(10)+twinsHTML()+teamOverlapHTML()+judgingHTML()+lane3PortfolioHTML()+lane3AntiHTML()+lane3FightHTML())
       +pane("strategy", tabBanner("strategy")+strategyHTML())
       +pane("today", tabBanner("today")+promoBandHTML()+followListHTML()+ckTicketsHTML()+lxScoreboardHTML()+todaySlipHTML())
