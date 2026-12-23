@@ -1,4 +1,48 @@
-LAST UPDATED: 2026-12-23 (WAVE 9
+LAST UPDATED: 2026-12-23 (daily
+overseer — ITEM 476: GATES RE-AUDITED
+LIVE ON SLIPS 77/78, ALL THREE PASS
+CLEAN — LOCK PASS TRUE ZERO HARD
+FAILURES (77: 4 GAMES CHECKED ON THE
+MAIN FILE, 78: 11), TOTALS PASS 77
+(3 SOCCER COMPLETE) AND 78 OUT OF
+SCOPE, GRADING-LATENCY SELF-TEST
+23/23 AND LIVE CENSUS PASS CHECKED
+68 WITH ONLY GRADING_PENDING_77/78,
+NEITHER DUE (77 DUE TONIGHT 20:30,
+78 DUE 2026-12-24 03:00 CALGARY);
+SITE PROOF CURRENT — 08:57 CALGARY
+PUBLISH SHIPS self_check ok TRUE,
+VAULT 461; BOARD STANDS AT FRESH
+697, NO NEW GRADED GAMES. THE BODY'S
+DEC-1 PREMISES ARE STALE AND NOT
+RE-RUN — VAULT OPENING ALREADY RAN
+DEC 1, FORWARD-1 KILLED (ITEM 163),
+FORWARD-1b REJECTED THERE; NO ROI
+TEST WAS RUN, TODAY'S FORWARD
+EVIDENCE IS SLIPS 77/78 THEMSELVES,
+GRADING TONIGHT. CAPTURE ARMS ALL
+RAN: DRAFT SCAN-2 FOR DEC 24 SLIP 79
+STAGED 0 PRICED READS (POOLS EMPTY
+AT THIS HOUR; STAGING STANDS 369),
+SECOND-BOOK 15 OF 18 MATCHED WITH
+5 SIDES >=2PP BETTER THAN
+DRAFTKINGS (ALL BETRIVERS) AND NO
+SUB-100 MIDDLE (BEST NEAR-MIDDLE
+S78-11 AT 101.56%), WHISTLE-WATCH
+STAMPED 6 NBA GAMES AND ALL THREE
+CELLS WATCHING AT 0. 600-READ
+PRE-COMPUTATION (AS-OF PROJECTION,
+NOT THE VERDICT): Q1 YES, Q2 YES,
+PROJECTION NOT TRIGGERED.
+AGREEMENT AUDIT: BTC FIRED ON 13
+OF 80 SETTLED CHOSEN PICKS, AGREED
+9 (4W-5L -15.75m), DISAGREED 4
+(1W-3L -26.25m), NEVER FIRED
+32W-35L +173.82m. 800-GAME KILL
+LINE ARMED AT 103 GAMES TO GO.
+Full record: section 8 item 476.
+
+Prior stamp: 2026-12-23 (WAVE 9
 FILED — ITEM 475: THE VERDICT-SPEED
 AND PRICE-CAPTURE WAVE, SIX ITEMS:
 PROOF-SPEED FOR THE THREE TRIALISTS
@@ -49771,3 +49815,15 @@ than the parent instead of stricter —
 born with its payer named and its
 entrance exam failed, to earn its seat
 on fresh games like everything else.
+
+ITEM 476 (2026-12-23, daily overseer — GATES PASS ON SLIPS 77/78; NO NEW GRADED GAMES, BOARD FRESH 697; CAPTURE ARMS ALL RAN; 800-GAME KILL LINE 103 TO GO)
+
+GATES AUDIT (live, this run): lock_gate PASS true, zero hard failures, on slip77.json (4 games checked on the main file) and slip78.json (11 games checked). totals_freeze_gate PASS slip77 (3 soccer games, all totals COMPLETE); slip78 OUT_OF_SCOPE (0 soccer games). grading_latency_gate self-test 23/23; live census PASS checked 68, failures [], findings only GRADING_PENDING_77 (deadline 2026-12-23T20:30 Calgary) and GRADING_PENDING_78 (deadline 2026-12-24T03:00 Calgary), neither overdue. Site proof: status.json generated 2026-12-23T08:57:32 Calgary, self_check ok true, vault count 461.
+
+STALE PREMISES NOT RE-RUN: the vault opening already ran 2026-12-01 and FORWARD-1 stands KILLED (item 163), FORWARD-1b rejected at that opening. No ROI test was run today; the forward evidence is slips 77/78 themselves, which grade tonight. No programme loop resumed on any broken gate — none was broken.
+
+CAPTURE ARMS: draft-capture SCAN-2 (scan --date 2026-12-24 --slip 79) staged 0 priced reads, dropped 0, all pools 0 at this hour; staging stands at 369 lines — a zero, not a failure (exit 0). Second-book pass over slips 77/78 (date 2026-12-23): 15 of 18 fixtures matched, 3 uncovered; 5 sides >=2pp better than DraftKings (all BetRivers); no sub-100 middle; best near-middle S78-11 at 101.56% (middles 100-102: S78-11, S78-08); 7 near-middles banked to middle_bank.jsonl. Whistle-watch: stamp appended 6 NBA game stamps + 6 chain rows + 6 watch rows (slips >=67); grade settled 0 games. Status cells: BLAIR_UNDER 0/40 WATCHING, RANSOM_HOME 0/100 WATCHING, WASHINGTON_HOME 0/100 WATCHING — no DEAD, no SURVIVES FALSIFIER, nothing registered.
+
+QUEUE READS: verdict600_precompute --write (AS-OF PROJECTION, not the verdict): board at 697 fresh games; Q1 YES (boredom-1, hockey-king-fade blind-pass standing), Q2 YES (BEAT-THE-CLOSE 193 priced +24.10%, lower bound +6.03%, halves agree; also FOLLOW-THE-BOOK and LIVE-LAG above bar); projection NOT TRIGGERED. Agreement audit: 80 settled chosen picks; BTC fired on 13, agreed 9 (4W-5L, -15.75m), disagreed 4 (1W-3L, -26.25m), never fired 67 picks (32W-35L, +173.82m). Wave8 block: games_to_800 103, kill_line_800_status ARMED — reported, not triggered.
+
+plain summary: nothing blocks the programme today — all three gates are clean on the two locked slips, the site's own check is green on this morning's publish, every capture arm banked what there was to bank (the draft pools for Christmas Eve are simply empty at this hour), the referee watch stamped six NBA games and all three of its cells are still watching at zero, and tonight's grading of slips 77 and 78 is the next evidence on the road to the 800-game line, 103 games out.
