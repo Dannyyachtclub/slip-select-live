@@ -1,4 +1,57 @@
-LAST UPDATED: 2026-12-24 (improvement
+LAST UPDATED: 2026-12-24 (daily
+overseer — ITEM 484: GATES RE-AUDITED
+LIVE ON SLIPS 77/78, ALL THREE PASS
+CLEAN — LOCK PASS TRUE ZERO HARD
+FAILURES (77: 4 GAMES, 78: 11), TOTALS
+PASS 77 (3 SOCCER COMPLETE) AND 78 OUT
+OF SCOPE, GRADING-LATENCY SELF-TEST
+23/23 AND LIVE CENSUS PASS CHECKED 68
+WITH NO FINDINGS AT ALL (SLIPS 77/78
+GRADED, ITEM 482); SITE PROOF CURRENT
+— 08:57 CALGARY PUBLISH SHIPS
+self_check ok TRUE, ALL SIX ITEMS
+TRUE, VAULT 461; BOARD STANDS AT FRESH
+715, NO NEW GRADED GAMES (DEC 24 IS
+THE VERIFIED DARK DAY, ITEM 480). THE
+BODY'S DEC-1 PREMISES ARE STALE AND
+NOT RE-RUN — VAULT OPENING ALREADY RAN
+DEC 1, FORWARD-1 KILLED (ITEM 163),
+FORWARD-1b REJECTED THERE; NO ROI TEST
+WAS RUN, TODAY'S FORWARD EVIDENCE IS
+SLIP 79, WHICH LOCKS TONIGHT FOR THE
+DEC 25 CHRISTMAS SLATE. CAPTURE ARMS
+ALL RAN: DRAFT SCAN-2 FOR DEC 25 SLIP
+79 STAGED 5 PRICED READS (NBA 5, ALL
+OTHER POOLS 0; STAGING 374 -> 379),
+SECOND-BOOK FOR DEC 24: 42 FIXTURES
+SEEN, 0 MATCHED TO A SECOND BOOK,
+0 SIDES >=2PP BETTER, NO MIDDLES
+(DARK DAY — NO LOCKED SLIPS TODAY),
+WHISTLE-WATCH STAMP APPENDED NOTHING
+NEW (6 NBA GAMES ALREADY STAMPED),
+GRADE SETTLED THE SAME 6, ALL THREE
+CELLS WATCHING AT 0. 600-READ
+PRE-COMPUTATION (AS-OF PROJECTION,
+NOT THE VERDICT): Q1 YES, Q2 YES,
+PROJECTION NOT TRIGGERED.
+AGREEMENT AUDIT UNCHANGED: BTC FIRED
+ON 13 OF 80 SETTLED CHOSEN PICKS,
+AGREED 9 (4W-5L -15.75m), DISAGREED 4
+(1W-3L -26.25m), NEVER FIRED 32W-35L
++173.82m. 800-GAME KILL LINE ARMED
+AT 85 GAMES TO GO; VERDICT PACK
+ARMED — NOT TRIGGERED (LEG 1 FAILS,
+LEG 2 FAILS: DRAWS-ONLY-SOCCER FULL
+PASS STANDS). CENSUS (W10, FILED
+2026-12-23, BOARD 697): SCORED-AND-
+COUNTING 18, SCORED-BLOCKED 31,
+NEVER-SCORED 136 REGISTERED PLUS
+ORPHAN NEVER-SCORED CLASSES 136,
+RETIRED 27, UNRESOLVED ORPHANS
+NAMED IN THE CENSUS FILE. Full
+record: section 8 item 484.
+
+Prior stamp: 2026-12-24 (improvement
 loop — ITEM 483: NO NEW GRADED GAMES,
 BOARD FRESH 715 (DEC 24 IS THE
 VERIFIED DARK DAY, ITEM 480; SLIP 79
@@ -51009,6 +51062,19 @@ entry, a board, a spec or a proof bar;
 the only builds were the verdict-pack
 machine itself and the one line that
 wired it into the morning overseer.
+
+ITEM 484 (2026-12-24, daily overseer — GATES PASS ON SLIPS 77/78; NO NEW GRADED GAMES, BOARD FRESH 715; CAPTURE ARMS ALL RAN; 800-GAME KILL LINE 85 TO GO)
+
+GATES AUDIT (live, this run): lock_gate PASS true, zero hard failures, on slip77.json (4 games checked) and slip78.json (11 games checked). totals_freeze_gate PASS slip77 (3 soccer games, all totals COMPLETE); slip78 OUT_OF_SCOPE (0 soccer games). grading_latency_gate self-test 23/23; live census PASS checked 68, failures [], findings [] — cleaner than item 476: slips 77/78 are graded (item 482), nothing pending, nothing overdue. Site proof: status.json generated 2026-12-24T08:57:30 Calgary, self_check ok true, all six items true, liar test ok, vault count 461.
+
+STALE PREMISES NOT RE-RUN: the vault opening already ran 2026-12-01 and FORWARD-1 stands KILLED (item 163), FORWARD-1b rejected at that opening. No ROI test was run today; the forward evidence is slip 79, which locks tonight for the Dec 25 Christmas slate. No programme loop resumed on any broken gate — none was broken.
+
+CAPTURE ARMS: draft-capture SCAN-2 (scan --date 2026-12-25 --slip 79) staged 5 priced reads (NBA 5; NHL/NCAAM/NCAAW/soccer/tennis 0 at this hour), dropped 0; staging 374 -> 379 lines. Second-book pass over 2026-12-24: exit 0, fixtures_total 42, fixtures_matched_second_book 0, fixtures_uncovered_by_route 5, 0 sides >=2pp better than DraftKings in any book, no middles under 100 or in 100-102; snapshot banked to second_book/snapshot_2026-12-24.json — an honest zero-match pass on the verified dark day (item 480), not a failure. Whistle-watch: stamp appended nothing new (6 NBA games on slips >=67 already stamped, 0 unstamped); grade settled the same 6 games. Status cells: BLAIR_UNDER 0/40 WATCHING, RANSOM_HOME 0/100 WATCHING, WASHINGTON_HOME 0/100 WATCHING — no DEAD, no SURVIVES FALSIFIER, nothing registered.
+
+QUEUE READS: verdict600_precompute --write (AS-OF PROJECTION, not the verdict): board at 715 fresh games; Q1 YES (boredom-1, hockey-king-fade blind-pass standing), Q2 YES (BEAT-THE-CLOSE 199 priced +25.15%, lower bound +7.57%, halves agree; also FOLLOW-THE-BOOK and LIVE-LAG above bar); projection NOT TRIGGERED. Agreement audit: 80 settled chosen picks; BTC fired on 13, agreed 9 (4W-5L, -15.75m), disagreed 4 (1W-3L, -26.25m), never fired 67 picks (32W-35L, +173.82m) — unchanged from item 476, no new settled chosen picks. Wave8 block: games_to_800 85, kill_line_800_status ARMED. Verdict800 pack --write: VERDICT ARMED — NOT TRIGGERED; leg 1 fails (no candidate cleared the graduation bar in full; nearest by the pack's read BEAT-THE-CLOSE fails corroboration 0.4523 < 0.5 and payer), leg 2 fails (FULL PASS standing: draws-only-soccer). Connection census (latest file w10_census_2026-12-23.json, generated on board 697): scored-and-counting 18, scored-blocked 31, registered never-scored 136, retired 27, orphan classes: blocked-no-filing 17, blocked-no-path 12, blocked 2, never-scored + no payer filing 91, never-scored 44, never-scored + unnameable 1 — 212 candidates listed.
+
+plain summary: nothing blocks the programme today — all three gates are clean on the two graded slips and the grading gate's live census is completely empty for the first time in days, the site's own check is green on this morning's publish, every capture arm banked what there was to bank (the draft scan staged five priced NBA reads for tomorrow's Christmas slate, and the second-book pass honestly matched none of the 42 fixtures it saw on a day with no locked slips), the referee watch settled its six stamped NBA games with all three cells still watching at zero, and tonight's slip 79 lock for Christmas Day is the next evidence on the road to the 800-game line, 85 games out.
+
 
 ITEM 483 (2026-12-24, improvement loop
 — NO NEW GRADED GAMES; PAYER SPRINT
