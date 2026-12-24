@@ -1,4 +1,35 @@
-LAST UPDATED: 2026-12-24 (improvement
+LAST UPDATED: 2026-12-24 (daily intake
+— ITEM 486: SLIPS 79 AND 80 LOCKED THE
+EVENING BEFORE THEIR SLATE — THE
+CHRISTMAS DAY TWO-SLATE DAY (5 PRICED
+NBA GAMES SPLIT AT 17:00 CALGARY):
+SLIP 79 MORNING 3 GAMES (FIRST TIP
+11:00 AM CALGARY), SLIP 80 EVENING 2
+GAMES (FIRST TIP 7:00 PM CALGARY),
+BOTH FREEZE PASS, ALL ARMS OK ON THE
+BACKSTOP'S LATER CYCLE (0 RESTARTS)
+INCLUDING THE SHARP ARM. GROWER RULE:
+THE RE-RANKED BOARD (FRESH 715) CARRIES
+NO GROWERS AT ALL — THE RANKING IS
+EMPTY — SO THE CHOSEN SLOTS AND THE
+GRAND PICK STAND EMPTY, FULLY STAMPED,
+ON BOTH SLIPS. THERE IS NOTHING FOR
+THE OWNER TO PLACE BY HAND FROM THE
+CHOSEN LAYER TOMORROW — THAT IS THE
+RULE WORKING, NOT A LOCK FAILURE.
+TODAY CHECK PASSED: DEC 24 IS THE
+VERIFIED DARK DAY (ITEM 480), NO SLIP
+OWED. DRAFT-CAPTURE EMIT 5 ROWS
+(79: 3, 80: 2); SCAN-1 FOR DEC 26
+STAGED 81 PRICED READS (NHL 11, SOCCER
+70; STAGING 379 -> 460); SECOND-BOOK
+5 OF 5 MATCHED, BETMGM 5 SIDES AND
+BETRIVERS 1 SIDE >=2PP BETTER THAN
+DRAFTKINGS, NO NEAR-MIDDLES BANKED.
+NEWEST SLIP 80, GRAND PICK NONE.
+Full record: section 8 item 486.
+
+Prior stamp: 2026-12-24 (improvement
 loop — ITEM 485: NO NEW GRADED GAMES,
 BOARD FRESH 715 (DEC 24 IS THE
 VERIFIED DARK DAY, ITEM 480; SLIP 79
@@ -51093,6 +51124,18 @@ entry, a board, a spec or a proof bar;
 the only builds were the verdict-pack
 machine itself and the one line that
 wired it into the morning overseer.
+
+ITEM 486 (2026-12-24, daily intake — SLIPS 79 AND 80 LOCKED FOR THE DEC 25 CHRISTMAS SLATE; TODAY CHECK PASSED ON THE VERIFIED DARK DAY)
+
+TODAY CHECK: Dec 24 carries no locked slip and owes none — the verified dark day of item 480 (zero priced games in every pool, checked three ways). No missed-slip failure exists to report. TOMORROW BUILD: auto_slip for 2026-12-25 (Calgary) captured 5 priced games, all NBA (NHL 0, NCAAM 0, NCAAW 0, soccer 0, tennis 0), 0 dropped. Under intake_policy.split_slates (below 45 priced: two slips split at 17:00 Calgary) the day built TWO drafts: slip 79 morning (3 games, tips 11:00 AM–4:00 PM Calgary) and slip 80 evening (2 games, tips 7:00 PM–9:30 PM Calgary).
+
+LOCKS: slip 79 LOCKED 2026-12-24T23:28:02Z (sha256 612a0b7343dc…), slip 80 LOCKED 2026-12-24T23:31:46Z (sha256 bf4154a38526…), both through the item-168 template: totals freeze PASS on both (wrapper exit 0), slate guard read the day whole (5 games, 2 slates), chosen price-floor and sport-demotion guards clean, intake validation reproduced the locked picks on the PINNED blank basis for both (79: 3 rows, 80: 2 rows), lock-time picks pass ran on both (216 strategies read; proven leader beat-the-close, 0 picks on either slip), placement feeds emitted as explicit EMPTY records (stake still unset; the item-446 push suspension stands). Slip 79 games: San Antonio Spurs at New York Knicks (Knicks 1.463), Miami Heat at Boston Celtics (Celtics 1.4367), Philadelphia 76ers at Los Angeles Lakers (Lakers 1.6711). Slip 80 games: Oklahoma City Thunder at Minnesota Timberwolves (Timberwolves 1.4695), Denver Nuggets at Golden State Warriors (Warriors 1.6849).
+
+GROWER RULE (§5 rule 29, item 406): the growers were re-ranked at each lock by grower_ranking.py on the current board (fresh 715) — the ranking is EMPTY, no growers at all — so on both slips the chosen three and the Grand Pick stand EMPTY with stamped shortfall reasons (slots 1, 2, 3 on each). No chosen slot was filled from the desk's own list (the desk itself had no chosen and no Grand Pick at build on either slate). Grand Pick: NONE on both slips. There is nothing for the owner to place by hand from the chosen layer on Dec 25.
+
+CAPTURE ARMS: arm scripts for both slips benched against the slip-56 template shape BEFORE lock (bench 28/28 PASS on each slip, including the sharp arm's own-log signal lines). Draft-capture EMIT before lock appended 5 DRAFT_CAPTURED rows to clv_receipts.jsonl (slip 79: 3, slip 80: 2; 0 skipped). Sharp arms created as exact CLV mirrors (sharp_slip79_arm.sh deadline 2026-12-25T23:00Z, sharp_slip80_arm.sh deadline 2026-12-26T04:30Z — each 1h past its slip's last tip, 15-minute cadence, own logs) and added to each slip's backstop arm table. Arms started at lock; backstop first cycle restarted live-trail once on each slip, and the later verified cycle reads ALL ARMS OK with 0 restarts on both slips (79 ghost pending, 80 ghost ok). SCAN-1 for Dec 26 (slip 81) staged 81 priced reads (NHL 11, soccer 70, all other pools 0; 10 dropped), staging 379 -> 460. SECOND-BOOK PASS over the Dec 25 locked fixtures: 5 of 5 matched, 0 uncovered, no side swaps detected; sides >=2pp better than DraftKings: BetMGM 5, BetRivers 1, FanDuel 0, Caesars 0 (snapshot beats_2pp BetMGM [5,5], BetRivers [0,1]); 20 spread rows banked; middles_under_100 lists all 5 games — the standing feed-anomaly shape, no free money claimed — and 0 near-middles were banked. Snapshot: data_core/second_book/snapshot_2026-12-25.json.
+
+plain summary: Christmas Day is covered — both of tomorrow's slips locked tonight, well before the first game. The morning slip has the three early NBA games (Spurs at Knicks, Heat at Celtics, 76ers at Lakers) and the evening slip has the two late ones (Thunder at Timberwolves, Nuggets at Warriors). Both passed the totals freeze, and every capture arm is running and verified. The pick layer is empty on purpose: the rule says only a strategy that is actually growing can name the day's picks, the board was re-ranked at lock time, and right now no strategy qualifies as a grower — so the three chosen slots and the Grand Pick stand empty with the reason stamped on each slip, and there is nothing to place by hand tomorrow. That is the rule working, not a missed slip. The next slate, December 26, already has 81 priced reads staged for its build tomorrow evening.
 
 ITEM 485 (2026-12-24, improvement loop — NO NEW GRADED GAMES; PAYER SPRINT #39 BASKETBALL-POINTS NAMED, COUNTING UNBLOCKED; CHURN: BASKETBALL-POINTS-3 BORN STUDY-ONLY)
 
