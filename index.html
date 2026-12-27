@@ -3320,6 +3320,18 @@ function stratWallHTML(){
   const played=cs.filter(function(c){ return ((c.forward_record||{}).priced||0)>0; });
   const bench=cs.filter(function(c){ return !((c.forward_record||{}).priced||0); });
   played.sort(function(a,b){ return ((b.forward_record||{}).pnl_m||0)-((a.forward_record||{}).pnl_m||0); });
+  /* ITEM 507 (owner ask 2026-12-27): the measuring tools are NOT
+     strategies anyone can follow — beat-the-close and portfolio-top3
+     are payer-or-park measurement tools (item 445/446 line), and
+     live-lag is parked on shadow prices that were never really
+     offered. They leave the strategy wall and stand in their own
+     strip below, named as rulers, never as picks. */
+  const TOOLS={'beat-the-close':'Measures the gap between the price at lock and the final closing price. It "bets" at the closing price — a price nobody can know when the slip locks — so its picks can never be placed.',
+    'portfolio-top3':'A measuring blend of other strategies, not a picker. It names no payer and cannot name a pick before the games start.',
+    'live-lag':'Parked. Its record was made on shadow prices that were never really offered, so none of it could have been bet.'};
+  const tools=played.filter(function(c){ return TOOLS[c.id]; });
+  const real=played.filter(function(c){ return !TOOLS[c.id]; });
+  played.length=0; Array.prototype.push.apply(played,real);
   let h='<h3 class="sec">ALL STRATEGIES — EVERY CARD ON THE WALL</h3>'
     +'<p class="sec-sub">Every strategy that has placed a bet on new games, biggest earners first. Each card shows how many bets it played, its wins and losses, the money it made or lost at the flat $5 scoreboard, and its profit for every $100 bet. Tap any name on the leaderboard for its full bet list.</p>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">';
@@ -3337,6 +3349,24 @@ function stratWallHTML(){
       +'</div>';
   }
   h+='</div>';
+  if(tools.length){
+    h+='<h3 class="sec">MEASURING TOOLS — NOT BETTABLE</h3>'
+      +'<p class="sec-sub">These are rulers, not strategies. They prove money sits in a gap, but nobody can place their picks — they are shown so their numbers are never mistaken for a followable record.</p>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">';
+    for(const c of tools){
+      const fr=c.forward_record||{};
+      const pnl=(typeof fr.pnl_m==="number")?fr.pnl_m/5:null;
+      const roi=(typeof fr.roi_pct==="number")?fr.roi_pct:null;
+      h+='<div class="card" style="margin:0">'
+        +'<div style="font-weight:700">'+esc(plainName(c.id))+'</div>'
+        +'<div class="mut">'+num(fr.priced||0)+' measured · '+num(fr.W||0)+'W–'+num(fr.L||0)+'L</div>'
+        +(pnl!=null?'<div>Measured: <b class="num '+cls(pnl)+'">'+usdS(pnl)+'</b></div>':"")
+        +(roi!=null?'<div>Gap: <b class="num '+cls(roi)+'">'+(roi>0?"+":"")+roi.toFixed(2)+'%</b></div>':"")
+        +'<div class="mut">'+esc(TOOLS[c.id])+'</div>'
+        +'</div>';
+    }
+    h+='</div>';
+  }
   if(bench.length) h+='<p class="sec-sub">Plus '+num(bench.length)+' more strategies on the bench with no bets yet on new games — they earn a card when they play.</p>';
   return h;
 }
