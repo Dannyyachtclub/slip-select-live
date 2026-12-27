@@ -3146,9 +3146,13 @@ function leaderRows(){
       bustFrozen:(c.king_bust&&typeof c.king_bust.frozen_balance_usd==="number")?c.king_bust.frozen_balance_usd:null,
       every:(fresh>0&&priced>=fresh)});
   }
+  /* ITEM 508 (owner order 2026-12-27, the Desk way): rank by the
+     conveyor score — profit % x how often it fires x win rate — not
+     by any single number. All rows share the same board window, so
+     priced count stands in for fires per day. */
+  for(const r of rows){ const wr=(r.priced>0)?(100*r.W/r.priced):0; r.score=((r.roi==null?0:r.roi)*(fresh>0?(r.priced/fresh):0)*wr)/100; }
   rows.sort(function(a,b){
-    const ra=(a.roi==null?-1e9:a.roi), rb=(b.roi==null?-1e9:b.roi);
-    if(rb!==ra) return rb-ra;
+    if(b.score!==a.score) return b.score-a.score;
     const ca=(a.careful==null?-1e9:a.careful), cb=(b.careful==null?-1e9:b.careful);
     return cb-ca;
   });
@@ -3332,8 +3336,23 @@ function stratWallHTML(){
   const tools=played.filter(function(c){ return TOOLS[c.id]; });
   const real=played.filter(function(c){ return !TOOLS[c.id]; });
   played.length=0; Array.prototype.push.apply(played,real);
+  /* ITEM 508 (owner order 2026-12-27, the Desk way): under-water
+     strategies leave the wall — the Desk takes failing books off its
+     ladders and replaces them — and the survivors rank by the
+     conveyor score (profit % x fire share x win rate). */
+  const freshTot=((S&&S.proving&&S.proving.fresh_games_available)||800);
+  const under=played.filter(function(c){ return ((c.forward_record||{}).roi_pct||0)<0; });
+  const above=played.filter(function(c){ return ((c.forward_record||{}).roi_pct||0)>=0; });
+  above.sort(function(a,b){
+    const fa=a.forward_record||{}, fb=b.forward_record||{};
+    const sa=(fa.roi_pct||0)*((fa.priced||0)/freshTot)*((fa.winrate_pct||0));
+    const sb=(fb.roi_pct||0)*((fb.priced||0)/freshTot)*((fb.winrate_pct||0));
+    return sb-sa;
+  });
+  played.length=0; Array.prototype.push.apply(played,above);
+  var underCount=under.length;
   let h='<h3 class="sec">ALL STRATEGIES — EVERY CARD ON THE WALL</h3>'
-    +'<p class="sec-sub">Every strategy that has placed a bet on new games, biggest earners first. Each card shows how many bets it played, its wins and losses, the money it made or lost at the flat $5 scoreboard, and its profit for every $100 bet. Tap any name on the leaderboard for its full bet list.</p>'
+    +'<p class="sec-sub">Every strategy still above water on new games, ranked the Desk way: profit % times how often it fires times its win rate. Under-water strategies stand off the wall until they recover. Each card shows how many bets it played, its wins and losses, the money it made or lost at the flat $5 scoreboard, and its profit for every $100 bet. Tap any name on the leaderboard for its full bet list.</p>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">';
   for(const c of played){
     const fr=c.forward_record||{};
@@ -3367,6 +3386,7 @@ function stratWallHTML(){
     }
     h+='</div>';
   }
+  if(underCount) h+='<p class="sec-sub">'+num(underCount)+' strategies are under water on new games and stand off this wall until they recover.</p>';
   if(bench.length) h+='<p class="sec-sub">Plus '+num(bench.length)+' more strategies on the bench with no bets yet on new games — they earn a card when they play.</p>';
   return h;
 }
@@ -3379,12 +3399,14 @@ function leadersTableHTML(){
   const faIds={};
   for(const st of ((S.follow_along||{}).strategies||[])) faIds[st.id]=1;
   let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slip.</p>';
-  const groups=[["Plays every game",L.rows.filter(function(r){ return r.every&&!r.bust; })],["Picks its spots",L.rows.filter(function(r){ return !r.every&&!r.bust; })],["Bust kings — frozen, still tracked in the shadows",L.rows.filter(function(r){ return r.bust; })]];
+  const offBoard=L.rows.filter(function(r){ return !r.bust&&(r.roi==null||r.roi<0); });
+  const groups=[["Plays every game",L.rows.filter(function(r){ return r.every&&!r.bust&&(r.roi||0)>=0; })],["Picks its spots",L.rows.filter(function(r){ return !r.every&&!r.bust&&(r.roi||0)>=0; })],["Bust kings — frozen, still tracked in the shadows",L.rows.filter(function(r){ return r.bust; })]];
   for(const gv of groups){
     if(!gv[1].length) continue;
     h+='<h3 style="margin:18px 0 10px">'+gv[0]+'</h3>';
     gv[1].forEach(function(r){ h+=leaderRowHTML(r,L.rows.indexOf(r)+1,L.fresh,{picks:!!faIds[r.id]}); });
   }
+  if(offBoard.length) h+='<p class="sec-sub">'+num(offBoard.length)+' strategies are under water on new games and stand off this board until they recover — a losing record earns no seat at the top table. (Bet against Vanguard is one of them: 800 bets, -1.21% — parked, and off the board.)</p>';
   return h;
 }
 /* ---------- LOOK-7: Bet of the Day ----------
