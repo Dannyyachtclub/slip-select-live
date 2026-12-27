@@ -1,4 +1,32 @@
-LAST UPDATED: 2026-12-27 (improvement
+LAST UPDATED: 2026-12-27 (daily
+intake — ITEM 510: SLIPS 86 AND 87
+LOCKED FOR THE DEC 28 SLATE — 25
+PRICED GAMES SPLIT TWO WAYS AT 17:00
+CALGARY (86 MORNING: 15 GAMES, FIRST
+TIP 2:00 AM; 87 EVENING: 10 GAMES,
+FIRST TIP 6:00 PM), TOTALS FREEZE PASS
+ON BOTH, CAPTURE ARMS BENCHED 28/28
+AND VERIFIED ALL-OK WITH 0 RESTARTS
+ON BOTH BACKSTOPS. THE FIRST INTAKE
+ATTEMPT CRASHED ON THE NEW VOID
+VOCABULARY (ELO_RATINGS RAISED ON
+S81-51 'void'); THE CURE IS LANDED IN
+THE SAME RUN — ELO NOW SKIPS VOID
+GAMES, PROVEN ON THE HAND RE-RUN THAT
+LOCKED BOTH SLIPS. GROWER RULE:
+RANKING EMPTY AT EVERY LOCK, SO THE
+CHOSEN THREE AND THE GRAND PICK STAND
+EMPTY WITH STAMPED REASONS ON BOTH
+SLIPS — NOTHING TO PLACE BY HAND
+DEC 28. SCAN-1 FOR DEC 29 STAGED 48
+PRICED READS (STAGING 608 -> 656);
+SECOND-BOOK PASS FAILED ON AN HTTP
+403 FROM THE FEED — LOGGED, NOTHING
+BLOCKED, NO SNAPSHOT CLAIMED. BOARD
+STANDS AT FRESH 800. Full record:
+section 8 item 510.
+
+Prior stamp: 2026-12-27 (improvement
 loop — ITEM 509: ITEM 504'S FILED REPAIR
 LANDED — THE LEDGER slip FIELD FOR
 SLIPS 81-83 IS CORRECTED (81 ROWS,
@@ -51657,6 +51685,24 @@ entry, a board, a spec or a proof bar;
 the only builds were the verdict-pack
 machine itself and the one line that
 wired it into the morning overseer.
+
+ITEM 510 (2026-12-27, daily intake — SLIPS 86 AND 87 LOCKED FOR THE DEC 28 SLATE; TODAY CHECK PASSED ON SLIPS 84/85; THE FIRST INTAKE ATTEMPT CRASHED ON THE NEW VOID VOCABULARY AND ITS CURE IS LANDED IN THIS SAME RUN — ELO_RATINGS NOW SKIPS VOID GAMES, PROVEN ON THE RE-RUN)
+
+TODAY CHECK: slips 84 and 85 stand LOCKED for today's Dec 27 slate (item 500) — no missed slip, nothing to report.
+
+THE FAILURE AND ITS CURE, TOGETHER (item-502 gate): the first auto_slip run for 2026-12-28 captured clean (25 priced games) and then crashed in its Elo step — ValueError: ledger S81-51: winner 'void'. The step-2h postponed vocabulary (item 504) taught engine.py and the slip-81 intake to carry winner 'void', but elo_ratings.py — which the intake reads for its model legs — was never taught it, so the first graded VOID row in the ledger stopped every future intake cold. CURE IMPLEMENTED IN THIS RUN, BEFORE ANY REPORT: elo_ratings._ledger_events and _forward_events now skip winner=='void' exactly as the board counts it (neither fresh nor priced, no fabricated score, no Elo event). PROOF: load_events() returns 2,030 events with S81-51 absent, and a ratings snapshot at the build stamp builds clean (1,793 teams). The hand re-run of the intake in the same run IS the lock that follows — this item is its result, not a plan.
+
+TOMORROW BUILD: auto_slip for 2026-12-28 (Calgary) captured 25 priced games (soccer 13, NHL 7, NCAAM 5; NBA 0, NCAAW 0, tennis 0), 68 dropped by name. Under intake_policy.split_slates (below 45 priced: two slips split at 17:00 Calgary) the day built TWO drafts: slip 86 morning (15 games — soccer 13, hockey 1, basketball 1; tips 2:00 AM–4:00 PM Calgary) and slip 87 evening (10 games — hockey 6, basketball 4; tips 6:00–9:00 PM Calgary).
+
+LOCKS: slip 86 LOCKED 2026-12-27T23:36:31Z (main partition sha256 0e0553e88c18…), slip 87 LOCKED 2026-12-27T23:45:13Z (sha256 d4e312eae970…) — both through the item-168 template: totals freeze PASS on both (wrapper exit 0; slip 86 soccer totals 13 COMPLETE, slip 87 out of scope on its face), slate guard read the day whole (25 games, 2 slates) on each, chosen price-floor and sport-demotion guards clean, intake validation reproduced the locked picks on the PINNED blank basis for both (86: 15 rows, 87: 10 rows; the new intake modules carry their own slip labels S86/S87 — the item-504 label cure inherited, not the old S80 line), lock-time picks pass ran on both (228 strategies read; proven leader beat-the-close, 0 picks on either slip), placement feeds emitted as explicit EMPTY records (stake still unset; the item-446 push suspension stands). Slip 86's first game is Macarthur FC at Sydney FC (2:00 AM Calgary); slip 87 opens with Detroit Red Wings at Buffalo Sabres (6:00 PM Calgary).
+
+GROWER RULE (§5 rule 29, item 406): the growers were re-ranked at each lock by grower_ranking.py on the current board (fresh 800) — the ranking is EMPTY, no growers at all — so on both slips the chosen three and the Grand Pick stand EMPTY with stamped shortfall reasons (slots 1, 2, 3 on each). Slip 86's desk layer at build named a Grand Pick (Yeovil Town @ 2.75) and two further chosen (Kidderminster Harriers @ 2.65, Arouca @ 3.55); slip 87's named Cornell Big Red @ 8.3; under rule 29 none of them seat. Grand Pick: NONE on both slips. There is nothing for the owner to place by hand from the chosen layer on Dec 28.
+
+CAPTURE ARMS: arm scripts for both slips benched against the slip-56 template shape BEFORE lock (bench 28/28 PASS on each slip, including the sharp arm's own-log signal lines). Draft-capture EMIT before lock appended 25 DRAFT_CAPTURED rows to clv_receipts.jsonl (slip 86: 15, slip 87: 10). Sharp arms created as exact CLV mirrors (sharp_slip86_arm.sh deadline 2026-12-28T23:00Z, sharp_slip87_arm.sh deadline 2026-12-29T04:00Z — each 1h past its slip's last tip, 15-minute cadence, own logs) and added to each slip's backstop arm table. Arms started at lock; backstop verified cycles read ALL ARMS OK with 0 restarts on both slips (slip 86 at 23:50:10Z, slip 87 at 23:54:07Z; slip 86's first cycle restarted live-trail once — the standing shape; ghost read ok). SCAN-1 for Dec 29 (slip 88) staged 48 priced reads (soccer 45, NCAAM 3; 138 dropped), staging 608 -> 656. SECOND-BOOK PASS over the Dec 28 locked fixtures FAILED on an HTTP 403 from the feed (the item-458 shape) — logged loudly here, nothing blocked, no snapshot claimed for Dec 28.
+
+HERO FACTS FOR THE REFRESH-BRIDGE GATE: NEWEST SLIP 87, GRAND PICK NONE, SLATE DATE 2026-12-28, LOCKED_AT SLIP 86 2026-12-27T23:36:31Z / SLIP 87 2026-12-27T23:45:13Z, TOTALS VERDICT PASS ON BOTH. BOARD STANDS AT FRESH 800; 1,000-GAME BINDING VERDICT: 200 GAMES TO GO. THE LOCK REPORT WAS SENT TO THE SLIP SELECT CHAT THE SAME EVENING.
+
+plain summary: tomorrow's slips exist and are locked, the night before they are needed. Monday has 25 priced games — thirteen soccer, seven hockey, five college basketball — so under the standing split rule the day became two slips at the 5 PM Calgary line: slip 86 in the morning with 15 games starting at 2 AM, and slip 87 in the evening with the ten late games. The road here had one real pothole, and it is reported with its fix, not alone: the first build crashed because the Elo reader had never been taught the new 'void' word the postponed-Barrow grading introduced on Friday — one line of vocabulary landed in three places and missed the fourth. The fourth is now taught, proven on a clean snapshot, and the re-run built and locked both slips. The grower ranking is empty again, so the chosen three and the Grand Pick stand empty with their reasons stamped on both slips — nothing to place by hand tomorrow, and that is the rule working, not a failure. The draft scan for Tuesday staged 48 reads (a big soccer day coming), and the second-book pass was refused by its feed with a 403 — logged, and it blocked nothing.
 
 ITEM 509 (2026-12-27, improvement loop — ITEM 504'S FILED REPAIR LANDED: THE LEDGER slip FIELD FOR SLIPS 81-83 IS CORRECTED (81 ROWS, S80 -> THEIR OWN LABELS) AND THE BOARD IS REGENERATED CANONICALLY WITH THE BEFORE/AFTER DIFF PRINTED; EXACTLY THREE PRE-EXISTING RECORDS MOVED, ALL SLATE-GROUPING SCORERS, AND BOREDOM-1 IS KILL-30 PARKED ON ITS CORRECTED WINDOW; PAYER SPRINT #51 CUP-FAV-FADE NAMED, COUNTING UNBLOCKED AT 7 PRICED, -100.00%; CHURN: BASKETBALL-POINTS-POP40 BORN STUDY-ONLY)
 
