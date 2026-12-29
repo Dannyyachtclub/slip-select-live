@@ -1,4 +1,32 @@
-LAST UPDATED: 2026-12-28 (improvement
+LAST UPDATED: 2026-12-28 (daily
+intake — ITEM 517: SLIPS 88, 89 AND
+90 LOCKED FOR THE DEC 29 SLATE —
+71 PRICED GAMES SPLIT THREE WAYS AT
+12:00 AND 17:00 CALGARY (88 MORNING:
+2 GAMES, FIRST TIP 2:45 AM; 89
+AFTERNOON: 44 SOCCER, FIRST TIP
+12:00 PM; 90 EVENING: 25 GAMES,
+FIRST TIP 5:00 PM), TOTALS FREEZE
+PASS ON ALL THREE, CAPTURE ARMS
+BENCHED 28/28 AND VERIFIED ALL-OK
+(88 AND 90 WITH 0 RESTARTS; 89
+LIVE-TRAIL RESTARTED ONCE, THE
+STANDING SHAPE). GROWER RULE:
+RANKING EMPTY AT EVERY LOCK, SO THE
+CHOSEN THREE AND THE GRAND PICK
+STAND EMPTY WITH STAMPED REASONS ON
+ALL THREE SLIPS — NOTHING TO PLACE
+BY HAND DEC 29. SCAN-1 FOR DEC 30
+STAGED 16 PRICED READS (STAGING
+705 -> 721); SECOND-BOOK PASS FAILED
+ON AN HTTP 403 FROM THE FEED —
+LOGGED, NOTHING BLOCKED, NO
+SNAPSHOT CLAIMED. BOARD STANDS AT
+FRESH 827. 1,000-GAME VERDICT: 173
+GAMES TO GO. Full record: section 8
+item 517.
+
+Prior stamp: 2026-12-28 (improvement
 loop — ITEM 516: WAVE 12 BATCH #2 —
 6 BIRTHS, REGISTRY 235 -> 241, ALL
 STUDY-ONLY WITH PAYERS NAMED AT
@@ -51845,6 +51873,22 @@ PAYER SPRINT #53 — FADE-ALL: NO PAYER CAN BE NAMED (FILING IN payer_filings.js
 CHURN (§2c RULE 28) — DRAWS-ONLY-SOCCER-39: ALL REGISTRATION GATES PASS (SPEC hidden_files/spec_draws-only-soccer-39_item512.json; LOG hidden_files/register_draws39_item512.log): RULE-23 MECHANISM, GRAVEYARD, TOLL-TRAP FENCE (SOCCER MONEYLINE NOT A FENCED GROUND), SCORER COVERAGE VIA lane2_scorers (SEE THE CURE NOTE BELOW), REHEARSAL STUDY-ONLY (FAILED THE SHUFFLE LEG — BORN A STUDY, RE-REHEARSAL AFTER THE TAPE GROWS BY 100 GAMES), BORN-WITH-A-CLOCK WITH PAYER ON FACE (GROUND TOLL 5.05pp, EST. 4.919 FIRES/DAY, PROJECTED DAYS-TO-100 = 21), SPAWN TAX STUDY-ONLY (THE STANDING PARENT-LOOKUP DEFECT: 'DRAWS-ONLY-SOCCER' IS NOT A REGISTRY ID, SO THE BEAT-THE-PARENT LEG COULD NOT BE SHOWN, AND NO SEAT TURNED ON IT). IT IS THE DRAWS FAMILY'S TOP RUNG (39.0% DE-VIG SHARE ABOVE 36), COMPLETING THE UPWARD LADDER 27/30/33/36/39 — A MUTATION OF THE FLEET'S NEAREST-TO-GRADUATION LIVING FAMILY, PAYER NAMED AT BIRTH (THE DRAW-AVOIDING RECREATIONAL CROWD AND THE BOOK PRICING FOR IT, ITEM 444). AT THIS FILING ITS FINAL SEAL+APPEND STEP STANDS SERIALISED BEHIND THE RUNNING SLIP-85 HARNESS UNDER THE SHARED REGISTRY LOCK (registry_lock.py — THE LOCK WORKING AS DESIGNED, NOT A DEFECT): THE REGISTRY READS 229 UNTIL THE LOCK CLEARS, THE REGISTRATION THEN WRITES 230 OR FAILS LOUDLY, AND THE NEXT LOOP RUN READS BACK WHICH. TWO CURES LANDED INSIDE THIS CHURN ACT, NAMED HERE: (i) THE FIRST REGISTRATION ATTEMPT FAILED SCORER COVERAGE — register_candidate.py's DEFAULT MERGE LIST DOES NOT CARRY lane2_scorers, THE MODULE THAT SCORES draw_devig_share; CURED BY PASSING --scorer-module lane2_scorers.py, THE SHAPE ITS SIBLINGS WERE REGISTERED WITH (THE PRODUCTION MERGE ALREADY CARRIES THE KIND — THE PARENT AND ALL FOUR RUNGS SCORE ON EVERY BOARD); (ii) THE FIRST FULL ATTEMPT WAS KILLED AT A 280s TOOL TIMEOUT DURING REHEARSAL AND WROTE NOTHING; RELAUNCHED DETACHED, UNcapped, AND IT RAN TO THE LOCK.
 
 BOARD AND LEDGERS: BOARD 229 CANDIDATES AT FRESH 822 (SLIP-85 REGENERATION IN FLIGHT, ABOVE; REGISTRY 229, DRAWS-ONLY-SOCCER-39'S APPEND BEHIND THE SAME LOCK). WHO-PAYS 87 NAMED / 142 NOT NAMED OF 229, CHECK OK (UNCHANGED COUNTS: FADE-ALL'S FILING MOVES IT FROM NEVER-READ TO FILED-UNNAMEABLE). EARLY-WARNING RE-SCORED ON THE 822 BOARD: 23 OF 229 SCORED, TOTALS-GAP SOLE FLAG UNCHANGED (76 PRICED, +5.70%, E-VALUE 0.0137), ALREADY RED-TEAMED WOUNDED (ITEM 430), KILL-REVIEW LIST EMPTY. GATE AT CLOSE: FAIL ONLY ON GRADING_OVERDUE_81 (STANDING STALE slip_state ITEM — BUILDER MISSING, HAND-EDIT REFUSED, LEDGER + BOARD GOVERN AND SHOW 81 GRADED; ITEM 504) AND GRADING_OVERDUE_85 (CURE RUNNING, ABOVE). 1,000-GAME BINDING VERDICT: 178 GAMES TO GO ON THE BOARD (173 ON THE LEDGER). ROLLING-DOUBLE: NO COUNTING RECORD CROSSED THE DOUBLE; THE NEAREST IS DRAWS-ONLY-SOCCER, 96 PRICED AT +26.30%, FOUR FIRES FROM ITS 100-BET BAR — SLIPS 86/87 (DEC 28 SLATE, IN PLAY) ARE THE NEXT FORWARD EVIDENCE. FAILURE-REPORTING LINE FOR THIS FILING, PER ITEM 502'S GATE: EVERY PROBLEM THIS RUN RAISED TRAVELS WITH ITS CURE — THE OVERDUE SLIP 84 (GRADED, GATE CLEARED), SLIP 85'S THREE DEAD HARNESS ATTEMPTS (RESTARTS NAMED, CURE RELAUNCHED DETACHED AND RUNNING, VERIFICATION OWNED BY THE NEXT RUN'S §1b), THE REGISTRATION'S COVERAGE FAILURE AND TIMEOUT (BOTH CURED IN-RUN, ABOVE), AND THE REGISTRY-LOCK SERIALISATION (THE LOCK WORKING AS DESIGNED; READ-BACK OWNED BY THE NEXT RUN).
+
+ITEM 517 (2026-12-28, daily intake — SLIPS 88, 89 AND 90 LOCKED FOR THE DEC 29 SLATE; TODAY CHECK PASSED ON SLIPS 86/87)
+
+TODAY CHECK: slips 86 and 87 stand LOCKED for today's Dec 28 slate (item 510) — no missed slip, nothing to report.
+
+TOMORROW BUILD: auto_slip for 2026-12-29 (Calgary) captured 71 priced games (soccer 46, NCAAM 12, NHL 11, NBA 2; NCAAW 0, tennis 0), 114 dropped by name. Under intake_policy.split_slates (at or above 45 priced: three slips split at 12:00 and 17:00 Calgary) the day built THREE drafts: slip 88 morning (2 games — soccer 1, basketball 1; tips 2:45 AM–11:00 AM Calgary), slip 89 afternoon (44 soccer; tips 12:00 PM–2:45 PM Calgary) and slip 90 evening (25 games — basketball 13, hockey 11, soccer 1; tips 5:00 PM–11:50 PM Calgary).
+
+LOCKS: slip 88 LOCKED 2026-12-28T23:31:56Z (main partition sha256 d328647712b6…), slip 89 LOCKED 2026-12-28T23:41:05Z (sha256 f1a978c5697a…), slip 90 LOCKED 2026-12-28T23:50:04Z (sha256 e9115199b3e5…) — all through the item-168 template: totals freeze PASS on all three (wrapper exit 0; soccer totals COMPLETE 1 on slip 88, 44 on slip 89, 1 on slip 90), slate guard read the day whole (71 games, 3 slates) on each, chosen price-floor and sport-demotion guards clean, intake validation reproduced the locked picks on the PINNED blank basis for all three (88: 2 rows, 89: 44 rows, 90: 25 rows), lock-time picks pass ran on all three (241 strategies read; proven leader beat-the-close, 0 picks on any slip), placement feeds emitted as explicit EMPTY records (stake still unset; the item-446 push suspension stands). Slip 88's first game is Wellington Phoenix at Melbourne Victory (2:45 AM Calgary); slip 89 opens with Blackburn Rovers at Wrexham (12:00 PM Calgary); slip 90 opens with Syracuse Orange at Florida State Seminoles (5:00 PM Calgary).
+
+GROWER RULE (§5 rule 29, item 406): the growers were re-ranked at each lock by grower_ranking.py on the current board (fresh 827) — the ranking is EMPTY, no growers at all — so on all three slips the chosen three and the Grand Pick stand EMPTY with stamped shortfall reasons (slots 1, 2, 3 on each). The desk layers at build named: slip 88 Wellington Phoenix @ 2.95 as its only chosen; slip 89 Exeter City @ 2.7 with Milton Keynes Dons @ 2.8 and Tranmere Rovers @ 2.6; slip 90 Dallas Mavericks @ 1.9901 with Iona Gaels @ 2.55; under rule 29 none of them seat. Grand Pick: NONE on all three slips. There is nothing for the owner to place by hand from the chosen layer on Dec 29.
+
+CAPTURE ARMS: arm scripts for all three slips benched against the slip-56 template shape BEFORE lock (bench 28/28 PASS on each slip, including the sharp arm's own-log signal lines; one bench expectation — the live-trail signal date — was corrected to the Dec 29 slate date in this run and the bench then passed clean). Draft-capture EMIT before lock appended 71 DRAFT_CAPTURED rows to clv_receipts.jsonl (slip 88: 2, slip 89: 44, slip 90: 25; chain 52,363 -> 52,434). Sharp arms created as exact CLV mirrors (sharp_slip88_arm.sh deadline 2026-12-29T18:00Z, sharp_slip89_arm.sh deadline 2026-12-29T21:45Z, sharp_slip90_arm.sh deadline 2026-12-30T06:50Z — each 1h past its slip's last tip, 15-minute cadence, own logs) and added to each slip's backstop arm table. Arms started at lock; backstop verified cycles read ALL ARMS OK with 0 restarts on slips 88 and 90 (00:05:01Z cycle), and on slip 89 all arms ok with live-trail restarted once on its latest cycle (the standing shape) and ghost ok. Slip 88's ghost runner exits 1 (an SSL wrong-version error on a ghost pass — the item-458 fleet shape; the four capture arms are unaffected). SCAN-1 for Dec 30 (slip 91) staged 16 priced reads (soccer 16; 122 dropped), staging 705 -> 721. SECOND-BOOK PASS over the Dec 29 locked fixtures FAILED on an HTTP 403 from the feed (the item-458 shape) — logged loudly here, nothing blocked, no snapshot claimed for Dec 29.
+
+HERO FACTS FOR THE REFRESH-BRIDGE GATE: NEWEST SLIP 90, GRAND PICK NONE, SLATE DATE 2026-12-29, LOCKED_AT SLIP 88 2026-12-28T23:31:56Z / SLIP 89 2026-12-28T23:41:05Z / SLIP 90 2026-12-28T23:50:04Z, TOTALS VERDICT PASS ON ALL THREE. BOARD STANDS AT FRESH 827; 1,000-GAME BINDING VERDICT: 173 GAMES TO GO. THE LOCK REPORT WAS SENT TO THE SLIP SELECT CHAT THE SAME EVENING.
+
+plain summary: tomorrow's slips exist and are locked, the night before they are needed. Tuesday is a big day — 71 priced games — so under the standing split rule it became three slips: slip 88 in the morning with just 2 games starting at 2:45 AM, slip 89 in the afternoon with 44 soccer games, and slip 90 in the evening with 25 games (basketball, hockey and one late soccer game from Australia). All three passed the totals freeze. The grower ranking is empty again, so the chosen three and the Grand Pick stand empty with their reasons stamped on all three slips — nothing to place by hand tomorrow, and that is the rule working, not a failure. The draft scan for Wednesday staged 16 reads, and the second-book pass was refused by its feed with a 403 — logged, and it blocked nothing.
 
 ITEM 516 (2026-12-28, improvement loop — WAVE 12 BATCH #2: 6 BIRTHS, REGISTRY 235 -> 241, ALL STUDY-ONLY WITH PAYERS NAMED AT BIRTH; SEAM ROTATION #2 NEWS-STALE = NEWS-STALE-60 BIRTH; PAYER SPRINT #56 HOTKING-50 UNNAMEABLE, COUNTING BLOCKED AT 93 PRICED, -17.03%; WHO-PAYS 100 NAMED / 141 NOT NAMED OF 241, CHECK OK; BOARD REGENERATION BLOCKER FILED WITH ITS CURE — TWO ATTEMPTS DIED ON RUNTIME LIMITS, CURE = TONIGHT'S GRADING CHAIN)
 
