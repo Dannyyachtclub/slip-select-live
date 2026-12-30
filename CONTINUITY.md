@@ -1,4 +1,25 @@
-LAST UPDATED: 2026-12-29 (daily
+LAST UPDATED: 2026-12-30 (improvement
+loop — ITEM 527: SLIPS 88 AND 89
+GRADED TWO-SOURCE, BOARD FRESH
+852 -> 898, LEDGER 1,507.
+DRAWS-ONLY-SOCCER'S 100-PRICED EXAM
+READ: 108 PRICED, 42W-66L, +27.78%
+ROI — IT CLEARS THE GRADUATION BAR
+IN FULL (ALL SIX RELIABILITY LEGS
+PASS: PAYER, PLACEABLE, HALVES
++33.43%/+22.13%, FLOOR, BEST-3
+SURVIVOR +13.53%, TOLL CLEARS), THE
+FIRST CANDIDATE EVER TO CLEAR IT.
+THE SECOND ROLLING DOUBLE LANDS:
+NEW BASELINE +27.78%, NEXT TARGET
++55.56% (§4). CLEARING IS NOT
+ACTIVATION — PLACEMENT STILL NEEDS
+THE OWNER'S WORD + STAKE (ITEM 446).
+NO BURIALS, NO STATUS CHANGES.
+1,000-GAME VERDICT: 102 TO GO.
+Full record: section 8 item 527.
+
+Prior stamp: 2026-12-29 (daily
 intake — ITEM 526: SLIPS 91, 92 AND
 93 LOCKED FOR THE DEC 30 SLATE —
 55 PRICED GAMES SPLIT THREE WAYS AT
@@ -9973,6 +9994,18 @@ rule 10).**
   judged; SHARP-FADE-3 +52.28% on 65 priced). No pooled challenger stands.
   draw-consensus-4's soccer slice is BURIED this run (kill line reached);
   17 burials total. Chosen bets 1-2, desk $0.00.**
+- **SECOND ROLLING DOUBLE LANDED (2026-12-30, improvement loop, item 527):
+  DRAWS-ONLY-SOCCER's 100-priced graduation exam read on FRESH out-of-sample
+  evidence (slips 49–89) stands 108 priced, 42W-66L (38.9%), +750.00m,
+  +27.78% ROI — above the +13.32% second-double target, on a counting record
+  (payer named, rule 27 satisfied) that clears the full graduation bar: all
+  six reliability legs PASS (payer, placeable, halves +33.43%/+22.13%, floor,
+  best-3-removed survivor +13.53%, toll CLEARS). NEW BASELINE: +27.78%
+  forward ROI (42W-66L on 108 priced). NEXT DOUBLE TARGET: +55.56% on fresh
+  out-of-sample evidence. Honest caveats on the face: the record's lower-bound
+  ROI reads −2.62% (shrunk ROI +21.74%), and clearing the bar is NOT
+  activation — placement still needs the owner's word plus a stake under
+  item 446, unchanged.**
 - **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
   kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
   Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
@@ -52098,6 +52131,10 @@ CAPTURE ARMS: arm scripts for all three slips benched against the slip-56 templa
 HERO FACTS FOR THE REFRESH-BRIDGE GATE: NEWEST SLIP 93, GRAND PICK NONE, SLATE DATE 2026-12-30, LOCKED_AT SLIP 91 2026-12-29T23:30:21Z / SLIP 92 2026-12-29T23:40:22Z / SLIP 93 2026-12-29T23:49:55Z, TOTALS VERDICT PASS ON ALL THREE. BOARD STANDS AT FRESH 852; 1,000-GAME BINDING VERDICT: 148 GAMES TO GO. THE LOCK REPORT WAS SENT TO THE SLIP SELECT CHAT THE SAME EVENING.
 
 plain summary: tomorrow's slips exist and are locked, the night before they are needed. Wednesday is a 55-game day, so under the standing split rule it became three slips: slip 91 in the morning with just 2 games starting at 2:40 AM, slip 92 in the afternoon with 23 games (college basketball, soccer and one hockey game), and slip 93 in the evening with 30 games. All three passed the totals freeze. The grower ranking is empty again, so the chosen three and the Grand Pick stand empty with their reasons stamped on all three slips — nothing to place by hand tomorrow, and that is the rule working, not a failure. The draft scan for Thursday staged 6 reads, and the second-book pass found 38 of the 55 games at another book, with 9 sides priced at least 2 points better than DraftKings and no free-money middles.
+
+ITEM 527 (2026-12-30, improvement loop — SLIPS 88 AND 89 GRADED TWO-SOURCE; BOARD FRESH 852 -> 898; DRAWS-ONLY-SOCCER'S 100-PRICED EXAM READ: IT CLEARS THE GRADUATION BAR IN FULL — THE FIRST CANDIDATE EVER TO DO SO — AND THE SECOND ROLLING DOUBLE LANDS. GRADING + EXAM ACTS ONLY UNDER THE ITEM 522 FREEZE AS IT STOOD AT THIS RUN'S OPEN. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
+STATE AT OPEN: board fresh 852 (generated 2026-12-29T07:30:51-06:00), ledger 1,461 rows through slip 87. Slips 88 (deadline Dec 29 17:00 Calgary) and 89 (deadline Dec 29 20:45) stood final-eligible and overdue on the live grading-latency census — the gate's 81/85/86/87 flags are the standing stale slip_state reads (item 504; ledger + board govern), but 88/89 were genuinely ungraded, and slip 89 carried DRAWS-ONLY-SOCCER's exam fires. Slip 90 not due (deadline Dec 30 05:50) and untouched. RESULTS, TWO-SOURCE: all 46 games confirmed by two or more independent sources with exact agreement — zero unverified, zero postponements, zero placeholders. Slip 88 as locked is 1 soccer + 1 basketball (not 2 soccer — the correction is noted on the results file's face): S88-01 Melbourne Victory 1-2 Wellington Phoenix (Sportradar + Wellington Phoenix official), S88-02 Clemson 65-74 Virginia (Sportradar + virginiasports.com). Slip 89: 44/44 soccer (Sportradar, TheLinnets, Football Web Pages, football-fixtures.co.uk, league roundups, Scortics/Stadiro for Liga Portugal), 14 draws on the slip. Files: hidden_files/results_slip88_candidate.json, hidden_files/results_slip89_candidate.json. INTAKE: ledger 1,461 -> 1,463 (slip 88) -> 1,507 (slip 89). THE CHAINS AND THEIR CURES, IN THE SAME FILING: slip 88's auto_grade was killed mid-harness by a runtime service restart (~13 min in; intake through nightly card verified landed from stage artefacts) — resumed from the harness stage per items 482/523/524, all remaining stages exit 0 (log: hidden_files/slip88_resume_chain.log). Slip 89's auto_grade halted at the harness on the 900s stage cap after intake/box-score/halftime/round-11/card all exit 0; the first resume attempt was killed by a second runtime restart ~38 min in and was relaunched — the second attempt completed every stage exit 0 (logs: hidden_files/slip89_auto_grade.log, slip89_resume_chain.log, slip89_resume_chain2.log). SELF-CHECK on both boards: exit 1 on published_board MISMATCH only — the standing refresh-bridge lag; spec seals, forward records, wallets, ledger totals, settled and liar test all pass. BOARD (generated 2026-12-30T03:49:19-06:00, read back from the file): fresh 852 -> 854 -> 898; candidates 251, unchanged. No burials, no kill-30 parks, no kills, and a status diff between the two regenerations shows zero candidate status changes. BEAT-THE-CLOSE: 235 -> 246 priced, +22.02% (challenger; measurement tool only, counting blocked permanently, unchanged).
+THE EXAM READ — DRAWS-ONLY-SOCCER AT 100+ PRICED (the freeze's named first case, item 522): 108 priced, 42W-66L (38.9% winrate), +750.00m, +27.78% ROI, wallet $100 -> $250.00. On slip 89 it priced 9 games (4W-5L); slip 88's single priced fire lost, taking it 98 -> 99 priced at +25.81% before the crossing. THE GRADUATION BAR, LEG BY LEG FROM THE RELIABILITY CARD ON THIS BOARD: payer PASS (named), placeable PASS (decided at lock from frozen pre-game inputs), halves PASS (first 54 priced +33.43%, last 54 +22.13% — both halves positive), floor PASS (rolling-50 floor +17.8%), best-3 PASS (best three days S67/S60/S71 removed, survivor ROI +13.53%), toll CLEARS. VERDICT: DRAWS-ONLY-SOCCER CLEARS THE BAR IN FULL — the first candidate in the programme to clear it. Its own board record now carries challenger=True; the board's single named challenger flag remains beat-the-close (a measurement tool that cannot count). HONEST CAVEATS ON THE FACE: the record's lower-bound ROI reads -2.62% (shrunk ROI +21.74%) — the bar as filed does not include a lower-bound leg, and no leg was moved to reach this verdict; and clearing the bar is NOT activation: placement still requires the owner's word plus a stake (item 446 stands), the picker chair's other fences are untouched, and nothing was placed. THE 800-GAME VERDICT PACK: its leg-1 premise has now changed (a candidate HAS cleared the graduation bar in full); the pack's formal re-read is the daily overseer's, owed on this board, and is not claimed here. ROLLING DOUBLE: THE SECOND DOUBLE LANDS on this exam record — +27.78% forward ROI on 108 fresh priced games, above the +13.32% target, on a counting record. New baseline +27.78% (42W-66L); next double target +55.56% on fresh out-of-sample evidence — recorded in §4 in this same run. THE 1,000-GAME VERDICT: 898 fresh — 102 games to go. FAILURE-REPORTING LINE (item 502 gate): this run's failures — two runtime-restart kills and one harness stage-cap halt across the two chains — are reported above WITH their cures (resume-from-stage chains, relaunched after the second kill) and measured results in the same filing; the only standing flag, published_board lag, is the bridge's, with the board itself verified from the file.
 
 
 ITEM 523 (2026-12-29, improvement loop — SLIP 86 GRADED AND THE BOARD REGENERATED AT FRESH 842; THE RUN'S DISCOVERY ACTS WERE ALL REGISTERED BEFORE THE ITEM 522 FREEZE AND THE FREEZE GOVERNS FROM THIS ITEM FORWARD. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
