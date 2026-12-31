@@ -1,4 +1,19 @@
-LAST UPDATED: 2026-12-30 (owner
+LAST UPDATED: 2026-12-31 (owner
+screenshot in the SLIP SELECT chat
+— ITEM 533: THE LEADERS BOARD
+CROWNED TWO NAMES NOBODY CAN BET;
+THE CURE FILED ON DEC 30 IS NOW
+LANDED. THE BOARD RANKS ONLY
+ACTIVE, BETTABLE STRATEGIES
+(PAYER + PLACEABLE PASS); THE
+CROWN SITS ON DRAWS-ONLY-SOCCER;
+MEASURING TOOLS SIT ON A LABELLED
+SHELF AND RETIRED NAMES ARE OFF
+THE BOARD. BOARD FRESH 923, 77 TO
+THE VERDICT. Full record: section
+8 item 533.
+
+Prior stamp: 2026-12-30 (owner
 voice call — ITEM 532: THE NUMBERS
 DOCTRINE ADOPTED FOR SLIP SELECT.
 MISSION: A STABLE OF MANY
@@ -53641,3 +53656,75 @@ already staged by the draft-capture
 scan — and those slips lock tomorrow
 evening starting at slip 79, since the
 empty day consumed no number.
+
+ITEM 533 (2026-12-31, owner screenshot
+in the SLIP SELECT chat — THE LEADERS
+BOARD CROWNED TWO NAMES NOBODY CAN
+BET. THE CURE FILED ON DEC 30 HAD
+NOT LANDED; IT IS LANDED NOW.)
+
+plain summary: the owner opened the
+Leaders board and found the same two
+names he flagged on Dec 30 still
+wearing crowns: "Beat the final
+price" at #1, stamped FEATURED — THE
+DESK'S LEADER, PROVEN, and "Makes
+picks for the next slip"; and "The
+live lag" at #2, retired and NOT
+PROVEN YET, also stamped as a
+pick-maker. Neither can be bet. The
+first is a ruler: it "bets" at the
+closing price, which nobody can know
+when the slip locks — it fails the
+payer and placeable legs of the
+reliability bar. The second is
+parked. A crown on either one is a
+lie the page tells at a glance.
+
+What changed, landed in this act:
+(1) the exporter now attaches every
+board candidate's reliability legs
+(payer, placeable) and the card's
+full-pass list to the export
+(export_status.py, _annotate_board_
+legs). (2) The page's leaders board
+(index.html, leaderRows) ranks only
+strategies that are active AND pass
+both legs; measuring tools move to
+a labelled "Measuring tools — not
+bettable" shelf under the board,
+never ranked and never badged as
+pick-makers; retired and parked
+names leave the board entirely and
+are named in one line pointing at
+the graveyard. (3) The site's top
+performer: when the proving board's
+challenger is not bettable, the
+crown passes to the reliability
+card's full-pass leader, and to
+nobody if there is none.
+
+Measured on the 2026-12-31 07:17
+export: top performer is now
+draws-only-soccer (+27.78%, the
+only full-pass strategy). The
+ranked board holds 19 bettable
+strategies, draws #1 on the
+conveyor score (1.264; next
+fade-the-desk 0.593, then
+stale-price-hunter 0.462 and
+pinn-leads 0.395). Beat-the-close
+sits on the tools shelf (31 names);
+live-lag stands in the retired
+line (27 names). Gate fields
+unchanged: hero slip 95,
+2026-12-31, Grand Pick NONE,
+vault 461, settled totals as
+before. The same assertion belongs
+in the fired-vs-visible checker
+with the follow-view build: no
+ranked or featured name may fail
+payer or placeable, and no retired
+name may appear on the board.
+Closes only when the owner sees
+it on his phone.

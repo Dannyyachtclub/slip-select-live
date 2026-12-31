@@ -3130,33 +3130,47 @@ function lane3FightHTML(){
 }
 function leaderRows(){
   const PB=(S&&S.proving)||null;
-  if(!PB||!PB.candidates||!PB.candidates.length) return {rows:[],fresh:0};
+  if(!PB||!PB.candidates||!PB.candidates.length) return {rows:[],tools:[],off:[],fresh:0};
   const fresh=PB.fresh_games_available||0;
-  const rows=[];
+  /* ITEM 533 (owner complaint 2026-12-31): the leaders board ranks
+     only strategies a person could actually bet — active, with a
+     named payer and placeable picks (the exporter's board_legs,
+     off the reliability card). Measuring tools (a failed payer or
+     placeable leg) go to their own shelf below the board, and
+     retired or parked names leave the board entirely. When the
+     feed carries no legs at all, the old behaviour stands. */
+  const strict=Object.prototype.hasOwnProperty.call(PB,"full_pass");
+  const rows=[], tools=[], off=[];
   for(const c of PB.candidates){
     const fr=c.forward_record||{};
     const priced=fr.priced||0;
     if(!priced) continue;
-    rows.push({id:c.id,name:plainName(c.id),W:fr.W||0,L:fr.L||0,priced:priced,
+    const lg=c.board_legs||null;
+    const bettable=!strict||!!(lg&&lg.payer==="PASS"&&lg.placeable==="PASS");
+    const r={id:c.id,name:plainName(c.id),W:fr.W||0,L:fr.L||0,priced:priced,
       pnl:(typeof fr.pnl_m==="number"?fr.pnl_m:null),
       roi:(typeof fr.roi_pct==="number"?fr.roi_pct:null),
       careful:(typeof c.shrunk_roi_pct==="number"?c.shrunk_roi_pct:null),
       status:c.status||"active",streak:streakOf(c.receipts),
       bust:!!(c.king_bust&&c.king_bust.bust),
       bustFrozen:(c.king_bust&&typeof c.king_bust.frozen_balance_usd==="number")?c.king_bust.frozen_balance_usd:null,
-      every:(fresh>0&&priced>=fresh)});
+      every:(fresh>0&&priced>=fresh),fullPass:!!c.full_pass};
+    /* ITEM 508 (owner order 2026-12-27, the Desk way): rank by the
+       conveyor score — profit % x how often it fires x win rate —
+       not by any single number. All rows share the same board
+       window, so priced count stands in for fires per day. */
+    const wr=(priced>0)?(100*r.W/priced):0; r.score=((r.roi==null?0:r.roi)*(fresh>0?(priced/fresh):0)*wr)/100;
+    if(r.status!=="active") off.push(r);
+    else if(!bettable) tools.push(r);
+    else rows.push(r);
   }
-  /* ITEM 508 (owner order 2026-12-27, the Desk way): rank by the
-     conveyor score — profit % x how often it fires x win rate — not
-     by any single number. All rows share the same board window, so
-     priced count stands in for fires per day. */
-  for(const r of rows){ const wr=(r.priced>0)?(100*r.W/r.priced):0; r.score=((r.roi==null?0:r.roi)*(fresh>0?(r.priced/fresh):0)*wr)/100; }
-  rows.sort(function(a,b){
+  const byScore=function(a,b){
     if(b.score!==a.score) return b.score-a.score;
     const ca=(a.careful==null?-1e9:a.careful), cb=(b.careful==null?-1e9:b.careful);
     return cb-ca;
-  });
-  return {rows:rows,fresh:fresh};
+  };
+  rows.sort(byScore); tools.sort(byScore); off.sort(byScore);
+  return {rows:rows,tools:tools,off:off,fresh:fresh};
 }
 function leaderRowHTML(r,rank,fresh,extra){
   let tags="";
@@ -3398,7 +3412,7 @@ function leadersTableHTML(){
   if(!L.rows.length) return '<p class="sec-sub">No strategy has a graded game yet.</p>';
   const faIds={};
   for(const st of ((S.follow_along||{}).strategies||[])) faIds[st.id]=1;
-  let h='<p class="sec-sub">Every strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slip.</p>';
+  let h='<p class="sec-sub">Every bettable strategy with a graded game, ranked by profit on new games. Some strategies bet every game; others only bet when their one situation shows up — that is why the game counts differ. Both kinds are judged the same way: profit on new games. A strategy needs 100 bets before it can be called proven; the leaders tagged below make the picks for the next slip.</p>';
   const offBoard=L.rows.filter(function(r){ return !r.bust&&(r.roi==null||r.roi<0); });
   const groups=[["Plays every game",L.rows.filter(function(r){ return r.every&&!r.bust&&(r.roi||0)>=0; })],["Picks its spots",L.rows.filter(function(r){ return !r.every&&!r.bust&&(r.roi||0)>=0; })],["Bust kings — frozen, still tracked in the shadows",L.rows.filter(function(r){ return r.bust; })]];
   for(const gv of groups){
@@ -3406,7 +3420,23 @@ function leadersTableHTML(){
     h+='<h3 style="margin:18px 0 10px">'+gv[0]+'</h3>';
     gv[1].forEach(function(r){ h+=leaderRowHTML(r,L.rows.indexOf(r)+1,L.fresh,{picks:!!faIds[r.id]}); });
   }
-  if(offBoard.length) h+='<p class="sec-sub">'+num(offBoard.length)+' strategies are under water on new games and stand off this board until they recover — a losing record earns no seat at the top table. (Bet against Vanguard is one of them: 800 bets, -1.21% — parked, and off the board.)</p>';
+  if(offBoard.length) h+='<p class="sec-sub">'+num(offBoard.length)+' strategies are under water on new games and stand off this board until they recover — a losing record earns no seat at the top table.</p>';
+  /* ITEM 533: the measuring tools keep their numbers in the open,
+     on their own shelf under the board — never ranked, never
+     badged as pick-makers. */
+  if(L.tools&&L.tools.length){
+    h+='<h3 style="margin:18px 0 10px">Measuring tools — not bettable</h3>'
+      +'<p class="sec-sub">These are rulers, not strategies. They measure money sitting in a gap, but their picks are made at prices nobody can bet at — so they never rank on this board and never make the day\u2019s picks.</p>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">';
+    for(const r of L.tools){
+      h+='<div class="card" style="margin:0"><div style="font-weight:700">'+esc(r.name)+'</div>'
+        +'<div class="mut">'+num(r.priced)+' measured · '+num(r.W)+'W\u2013'+num(r.L)+'L</div>'
+        +(r.roi!=null?'<div>Gap: <b class="num '+cls(r.roi)+'">'+(r.roi>0?"+":"")+r.roi.toFixed(2)+'%</b></div>':"")
+        +'</div>';
+    }
+    h+='</div>';
+  }
+  if(L.off&&L.off.length) h+='<p class="sec-sub">Retired and parked strategies stand off this board entirely: '+L.off.map(function(r){ return esc(r.name); }).join(", ")+'. Their records stay on file in the graveyard — never hidden, never ranked.</p>';
   return h;
 }
 /* ---------- LOOK-7: Bet of the Day ----------

@@ -3141,6 +3141,45 @@ def parse_proving_board():
     return board if isinstance(board, dict) else None
 
 
+def _annotate_board_legs(proving):
+    """Leaders-board eligibility (CONTINUITY item 533, owner complaint
+    2026-12-31): attach each board candidate's reliability legs
+    (payer / placeable) from reliability_card.json, plus the card's
+    full-pass list. The Leaders board may only rank strategies a
+    person could actually bet: a measuring tool (beat-the-close —
+    payer FAIL, placeable FAIL) or a retired name must never wear
+    the leader crown or carry a "makes picks" tag. A missing or
+    unreadable card leaves the board unannotated, and the page
+    falls back to its previous behaviour — nothing is invented."""
+    if not isinstance(proving, dict):
+        return proving
+    path = os.path.join(BACKTEST, "data_core", "proving",
+                        "reliability_card.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            card = json.load(fh)
+    except (OSError, ValueError):
+        return proving
+    if not isinstance(card, dict):
+        return proving
+    legs = {}
+    for r in card.get("candidates") or []:
+        if isinstance(r, dict) and r.get("id"):
+            legs[r["id"]] = r.get("legs") or {}
+    full_pass = set(card.get("full_pass") or [])
+    for c in proving.get("candidates") or []:
+        if not isinstance(c, dict):
+            continue
+        lg = legs.get(c.get("id"))
+        if lg is None:
+            continue
+        c["board_legs"] = {"payer": lg.get("payer"),
+                           "placeable": lg.get("placeable")}
+        c["full_pass"] = c.get("id") in full_pass
+    proving["full_pass"] = sorted(full_pass)
+    return proving
+
+
 def parse_top_performer(proving=None):
     """TOP PERFORMER section (owner directive 2026-12-20, CONTINUITY
     item 432): every graph and chart on the site displays the top
@@ -3158,6 +3197,36 @@ def parse_top_performer(proving=None):
     if not isinstance(proving, dict):
         return None
     leader_id = proving.get("challenger")
+    # Leaders-board eligibility (item 533): the board's challenger is
+    # named on record alone and can be a measuring tool nobody can
+    # bet (beat-the-close held it at +22.01% while failing the payer
+    # and placeable legs). The site's top performer must be bettable:
+    # when the challenger fails either leg, the crown passes to the
+    # reliability card's full-pass leader; if there is none, there is
+    # no top performer — nothing is invented. When no candidate
+    # carries legs at all (card missing), the challenger stands as
+    # before.
+    def _cand(cid):
+        for c in proving.get("candidates") or []:
+            if isinstance(c, dict) and c.get("id") == cid:
+                return c
+        return None
+
+    def _bettable(cid):
+        c = _cand(cid)
+        if c is None:
+            return False
+        lg = c.get("board_legs") or {}
+        return lg.get("payer") == "PASS" and lg.get("placeable") == "PASS"
+
+    _annotated = any(isinstance(c, dict) and "board_legs" in c
+                     for c in proving.get("candidates") or [])
+    if leader_id and _annotated and not _bettable(leader_id):
+        leader_id = None
+        for fid in proving.get("full_pass") or []:
+            if _bettable(fid):
+                leader_id = fid
+                break
     if not leader_id:
         return None
     cand = None
@@ -6870,7 +6939,7 @@ def main():
             join_live(slip, t)
     stakehunter = parse_stakehunter()
     activity = parse_activity()
-    proving = parse_proving_board()
+    proving = _annotate_board_legs(parse_proving_board())
     prev = _previous_status()
     # Wave 1 item 3 (§5 rule 21): the bust set for the vote gates,
     # read off the proving board itself (the same source
