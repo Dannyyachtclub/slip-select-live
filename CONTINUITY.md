@@ -1,32 +1,23 @@
-LAST UPDATED: 2026-12-31 (daily
-overseer — ITEM 534: GATES RE-AUDITED
-LIVE ON SLIPS 94/95 — LOCK PASS TRUE
-ZERO HARD FAILURES ON ALL 41 GAMES,
-TOTALS PASS ON BOTH; GRADING-LATENCY
-SELF-TEST 23/23, LIVE FAILS ON THE
-STANDING STALE slip_state READS
-(81/85/86/87/88/89/90/91/92 — ALL
-GRADED IN LEDGER AND ON BOARD; CURE
-NAMED AT ITEM 504) PLUS ONE GENUINE
-ITEM: SLIP 93 IS UNGRADED (0 LEDGER
-ROWS, DUE 05:15 TODAY) — ITS TWO-
-SOURCE GRADING IS THE NEXT GRADING
-ACT, NAMED HERE WITH ITS OWNER.
-SLIPS 91/92 GRADED: BOARD FRESH
-923 -> 925, LEDGER 1,532 -> 1,557.
-VERDICT PACK RE-READ: AT THE LINE,
-NOT TRIGGERED (LEG 1 YES — DRAWS-
-ONLY-SOCCER CLEARED IN FULL; LEG 2
-NO — ITS FULL PASS STANDS). DRAFT
-SCAN-2 FOR JAN 1 STAGED 38 PRICED
-READS (STAGING 788 -> 826).
-SECOND-BOOK 41 SEEN, 34 MATCHED,
-5 SIDES >=2PP BETTER THAN
-DRAFTKINGS, NO SUB-100 MIDDLES.
-WHISTLE-WATCH ALL THREE CELLS
-WATCHING AT 0. BOARD FRESH 925.
-1,000-GAME VERDICT: 75 TO GO.
-Full record: section 8 item 534.
+LAST UPDATED: 2026-12-31 (improvement
+loop — ITEM 535: SLIP 93 GRADED, THE
+DEC 30 SLATE (SLIPS 91/92/93, 55
+GAMES, TWO-SOURCE, ZERO
+DISAGREEMENTS) FULLY GRADED. BOARD
+FRESH 923 -> 978, LEDGER 1,532 ->
+1,587. ONE KILL: HOMEDOG-BB-190-260
+#BASKETBALL BURIED AT 64 PRICED,
+-1.39% ROI UNDER THE STANDING KILL
+RULE. DRAWS-ONLY-SOCCER 109 PRICED,
++29.72% (ONE NEW FIRE WON);
+GRADUATION STANDS, BASELINE +27.78%,
+NEXT DOUBLE +55.56%, PLACEMENT STILL
+NEEDS OWNER WORD + STAKE (ITEM 446).
+BEAT-THE-CLOSE CHALLENGER UNCHANGED,
+273 PRICED, +21.30%. TOTALS-GAP 89
+PRICED, +7.43%, SOLE EARLY-WARNING
+FLAG. 1,000-GAME VERDICT: 22 TO GO.
+SLIPS 94/95 PLAY TODAY, GRADE WHEN
+DUE. Full record: section 8 item 535.
 
 Prior stamp: 2026-12-31 (owner
 screenshot in the SLIP SELECT chat
@@ -10160,6 +10151,18 @@ rule 10).**
   ROI reads −2.62% (shrunk ROI +21.74%), and clearing the bar is NOT
   activation — placement still needs the owner's word plus a stake under
   item 446, unchanged.**
+- **SLIPS 91–93 GRADED + ONE KILL (2026-12-31, improvement loop, item 535):
+  the Dec 30 slate graded in full from two-source results files (55 games,
+  zero disagreements, no postponements). Board fresh 923 -> 978, ledger
+  1,532 -> 1,587 rows. KILL: homedog-bb-190-260#basketball buried under the
+  standing kill rule — 64 priced, 30W-34L, −22.27m, −1.39% ROI (≥60 priced,
+  ROI < 0); record frozen, family noted, revival only as a new registration.
+  No kill30 parks. Challenger unchanged: beat-the-close, 273 priced,
+  158W-115L, +21.30%. Draws-only-soccer: 109 priced, 43W-66L, +29.72% (one
+  new fire, S92-18 Estoril–Alverca draw won) — graduation stands, baseline
+  UNCHANGED at +27.78%, next double target +55.56%; placement still needs
+  the owner's word plus a stake (item 446). Totals-gap: 89 priced, +7.43%,
+  still the sole early-warning flag. 1,000-game verdict: 22 games to go.**
 - **Vault opening #1 (2026-12-01, seal INTACT, 369 games, 363 priced):** frozen-lineage
   kings ALL NEGATIVE out-of-sample — Legacy −16.83%, Regime −9.25%, Quantum −6.33%,
   Selector KK1 −17.71%. Sitting kings on the opened games: **Vanguard +2.80% (only
@@ -53761,3 +53764,6 @@ it on his phone.
 
 ITEM 534 (2026-12-31, daily overseer — GATES RE-AUDITED LIVE ON SLIPS 94/95, SLIPS 91/92 GRADED SINCE YESTERDAY, VERDICT PACK RE-READ ON THE FRESH-925 BOARD, ALL CAPTURE ARMS RAN. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
 Gates: lock PASS true zero hard failures on all partitions (94: 19+5+5; 95: 7+2+3); totals PASS both (5 and 2 soccer complete); grading-latency self-test 23/23, live FAIL checked 85 on GRADING_OVERDUE_81/85/86/87/88/89/90/91/92/93 with PENDING 94/95 (neither due). The first nine are the standing stale slip_state reads (item 504 cure; ledger + board govern — S91 2 and S92 23 rows landed, ledger 1,532 -> 1,557, board fresh 923 -> 925). Slip 93 is genuinely ungraded (0 ledger rows, due 05:15 today, 30 games): its two-source grading is the next grading act, owned by the nightly chain / next loop run, named here until it lands — problem printed with its cure per the item 502 gate. Draws-only-soccer unchanged 108 priced, +27.78%, graduation (item 527) stands. Verdict pack: AT THE LINE, NOT TRIGGERED (leg 1 YES draws cleared in full; leg 2 NO its full pass stands). 600-read projection: Q1 YES, Q2 YES, NOT TRIGGERED. Agreement audit unchanged (BTC 13 of 80; agree 4W-5L -15.75m; disagree 1W-3L -26.25m; nofire 32W-35L +173.82m). Scan-2 for Jan 1 (slip 96) staged 38 priced reads, staging 788 -> 826. Second-book: 41 seen, 34 matched, 5 sides >=2pp better than DraftKings, 0 sub-100 middles. Whistle-watch stamp 0 new, grade 0; BLAIR_UNDER 0/40, RANSOM_HOME 0/100, WASHINGTON_HOME 0/100, all WATCHING. Census (W10, 2026-12-23, board 697): counting 18, blocked 31, never-scored 136 registered, retired 27, unresolved orphans 167 of 212 — stale, refresh cure owned by the improvement loop. Site status 08:58 Calgary, hero 95, vault 461; embedded self_check lags on ledger_totals only (standing shape, bridge re-reads next cycle). 1,000-game verdict: 75 to go. Next: grade slip 93, then slips 94/95 as due.
+
+ITEM 535 (2026-12-31, improvement loop — SLIP 93 GRADED, THE DEC 30 SLATE FULLY GRADED, ONE KILL ON THE FRESH-978 BOARD. DISCOVERY FREEZE (ITEM 522) GOVERNED: GRADING ACTS ONLY. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
+Item 534 named slip 93 as the next grading act with its owner; this run executed it and closed the Dec 30 slate. Two-source results files were built for slips 91 (2 games), 92 (23) and 93 (30) — ESPN scoreboard as source 1 for every game, second source per sport (ncaab.co basketball; NHL official API hockey; Sportradar/AP round-ups soccer; Sportradar + AAP for the A-League Women fixture) — 55 games, zero disagreements, no postponements, so step 2h's VOID vocabulary was not needed (already landed, item 504). Trap avoided on S93-30: the slip's fixture is the A-League WOMEN Central Coast Mariners 0-1 Melbourne City; the men's same-night fixture (2-5) is a different game and was not used. All three slips graded through the full chain (intake, canonical harness, calibration, loss autopsy, margin-elo, self-check, lane-3, market records). Ledger 1,532 -> 1,587 rows; board fresh 923 -> 925 (slip 91) -> 948 (slip 92) -> 978 (slip 93, gen 2026-12-31T11:18:42-06:00). KILL: homedog-bb-190-260#basketball buried under the standing kill rule at 64 priced, 30W-34L, -22.27m, -1.39% ROI; no kill30 parks; challenger unchanged (beat-the-close). Candidate movement: draws-only-soccer 109 priced, 43W-66L, +810.0m, +29.72% (one new fire won: S92-18 Estoril-Alverca finished 1-1, the draw the strategy backs) — no new rolling double, baseline +27.78% and the +55.56% target stand, graduation (item 527) stands, placement still needs the owner's word plus a stake. Beat-the-close 273 priced, 158W-115L, +21.30%. Totals-gap 89 priced, 50W-39L, +7.43% — still the sole early-warning flag, already red-teamed WOUNDED, no new flag. Who-pays unchanged: 109 named / 142 not named of 251 candidates; no counting is blocked for want of a payer among the leaders. Self-check: slip 92's chain FULL PASS (all 7 items); slips 91 and 93 chains failed only on published_board — the standing bridge-lag item (the published board trails the canonical regeneration by one cycle; it cleared on the following regeneration in slip 92's chain), named here as a standing item, not a new blocker. Slips 94/95 (41 games, Dec 31) play today and grade when final and due. 1,000-game verdict: 22 games to go.
