@@ -1,4 +1,34 @@
-LAST UPDATED: 2026-12-31 (owner
+LAST UPDATED: 2026-12-31 (daily
+overseer — ITEM 534: GATES RE-AUDITED
+LIVE ON SLIPS 94/95 — LOCK PASS TRUE
+ZERO HARD FAILURES ON ALL 41 GAMES,
+TOTALS PASS ON BOTH; GRADING-LATENCY
+SELF-TEST 23/23, LIVE FAILS ON THE
+STANDING STALE slip_state READS
+(81/85/86/87/88/89/90/91/92 — ALL
+GRADED IN LEDGER AND ON BOARD; CURE
+NAMED AT ITEM 504) PLUS ONE GENUINE
+ITEM: SLIP 93 IS UNGRADED (0 LEDGER
+ROWS, DUE 05:15 TODAY) — ITS TWO-
+SOURCE GRADING IS THE NEXT GRADING
+ACT, NAMED HERE WITH ITS OWNER.
+SLIPS 91/92 GRADED: BOARD FRESH
+923 -> 925, LEDGER 1,532 -> 1,557.
+VERDICT PACK RE-READ: AT THE LINE,
+NOT TRIGGERED (LEG 1 YES — DRAWS-
+ONLY-SOCCER CLEARED IN FULL; LEG 2
+NO — ITS FULL PASS STANDS). DRAFT
+SCAN-2 FOR JAN 1 STAGED 38 PRICED
+READS (STAGING 788 -> 826).
+SECOND-BOOK 41 SEEN, 34 MATCHED,
+5 SIDES >=2PP BETTER THAN
+DRAFTKINGS, NO SUB-100 MIDDLES.
+WHISTLE-WATCH ALL THREE CELLS
+WATCHING AT 0. BOARD FRESH 925.
+1,000-GAME VERDICT: 75 TO GO.
+Full record: section 8 item 534.
+
+Prior stamp: 2026-12-31 (owner
 screenshot in the SLIP SELECT chat
 — ITEM 533: THE LEADERS BOARD
 CROWNED TWO NAMES NOBODY CAN BET;
@@ -53728,3 +53758,6 @@ payer or placeable, and no retired
 name may appear on the board.
 Closes only when the owner sees
 it on his phone.
+
+ITEM 534 (2026-12-31, daily overseer — GATES RE-AUDITED LIVE ON SLIPS 94/95, SLIPS 91/92 GRADED SINCE YESTERDAY, VERDICT PACK RE-READ ON THE FRESH-925 BOARD, ALL CAPTURE ARMS RAN. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
+Gates: lock PASS true zero hard failures on all partitions (94: 19+5+5; 95: 7+2+3); totals PASS both (5 and 2 soccer complete); grading-latency self-test 23/23, live FAIL checked 85 on GRADING_OVERDUE_81/85/86/87/88/89/90/91/92/93 with PENDING 94/95 (neither due). The first nine are the standing stale slip_state reads (item 504 cure; ledger + board govern — S91 2 and S92 23 rows landed, ledger 1,532 -> 1,557, board fresh 923 -> 925). Slip 93 is genuinely ungraded (0 ledger rows, due 05:15 today, 30 games): its two-source grading is the next grading act, owned by the nightly chain / next loop run, named here until it lands — problem printed with its cure per the item 502 gate. Draws-only-soccer unchanged 108 priced, +27.78%, graduation (item 527) stands. Verdict pack: AT THE LINE, NOT TRIGGERED (leg 1 YES draws cleared in full; leg 2 NO its full pass stands). 600-read projection: Q1 YES, Q2 YES, NOT TRIGGERED. Agreement audit unchanged (BTC 13 of 80; agree 4W-5L -15.75m; disagree 1W-3L -26.25m; nofire 32W-35L +173.82m). Scan-2 for Jan 1 (slip 96) staged 38 priced reads, staging 788 -> 826. Second-book: 41 seen, 34 matched, 5 sides >=2pp better than DraftKings, 0 sub-100 middles. Whistle-watch stamp 0 new, grade 0; BLAIR_UNDER 0/40, RANSOM_HOME 0/100, WASHINGTON_HOME 0/100, all WATCHING. Census (W10, 2026-12-23, board 697): counting 18, blocked 31, never-scored 136 registered, retired 27, unresolved orphans 167 of 212 — stale, refresh cure owned by the improvement loop. Site status 08:58 Calgary, hero 95, vault 461; embedded self_check lags on ledger_totals only (standing shape, bridge re-reads next cycle). 1,000-game verdict: 75 to go. Next: grade slip 93, then slips 94/95 as due.
