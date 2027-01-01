@@ -1,4 +1,20 @@
-LAST UPDATED: 2026-12-31 (improvement
+LAST UPDATED: 2026-12-31 (main agent
+— ITEM 536: SLIPS 96/97 LOCKED FOR
+THE FRI JAN 1 SLATES (96: 35 GAMES,
+LOCKED 2026-12-31T23:43:45Z; 97: 10
+GAMES, LOCKED 2026-12-31T23:56:35Z;
+TOTALS FREEZE PASS ON BOTH; CHOSEN
+EMPTY AND GRAND PICK NONE ON BOTH).
+HERO: SLIP 97, DATE 2027-01-01 —
+SUPERSEDES THE ITEM 530 HERO-95
+STATE. THE BRIDGE WITHHELD ITS
+5:57 PM PUBLISH ON THE OLD GATE;
+THIS ITEM + THE GATE UPDATE ARE
+THE CURE. BOARD FRESH 978 (ITEM
+535); 1,000-GAME VERDICT: 22 TO GO.
+Full record: section 8 item 536.
+
+Prior stamp: 2026-12-31 (improvement
 loop — ITEM 535: SLIP 93 GRADED, THE
 DEC 30 SLATE (SLIPS 91/92/93, 55
 GAMES, TWO-SOURCE, ZERO
@@ -53767,3 +53783,6 @@ Gates: lock PASS true zero hard failures on all partitions (94: 19+5+5; 95: 7+2+
 
 ITEM 535 (2026-12-31, improvement loop — SLIP 93 GRADED, THE DEC 30 SLATE FULLY GRADED, ONE KILL ON THE FRESH-978 BOARD. DISCOVERY FREEZE (ITEM 522) GOVERNED: GRADING ACTS ONLY. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
 Item 534 named slip 93 as the next grading act with its owner; this run executed it and closed the Dec 30 slate. Two-source results files were built for slips 91 (2 games), 92 (23) and 93 (30) — ESPN scoreboard as source 1 for every game, second source per sport (ncaab.co basketball; NHL official API hockey; Sportradar/AP round-ups soccer; Sportradar + AAP for the A-League Women fixture) — 55 games, zero disagreements, no postponements, so step 2h's VOID vocabulary was not needed (already landed, item 504). Trap avoided on S93-30: the slip's fixture is the A-League WOMEN Central Coast Mariners 0-1 Melbourne City; the men's same-night fixture (2-5) is a different game and was not used. All three slips graded through the full chain (intake, canonical harness, calibration, loss autopsy, margin-elo, self-check, lane-3, market records). Ledger 1,532 -> 1,587 rows; board fresh 923 -> 925 (slip 91) -> 948 (slip 92) -> 978 (slip 93, gen 2026-12-31T11:18:42-06:00). KILL: homedog-bb-190-260#basketball buried under the standing kill rule at 64 priced, 30W-34L, -22.27m, -1.39% ROI; no kill30 parks; challenger unchanged (beat-the-close). Candidate movement: draws-only-soccer 109 priced, 43W-66L, +810.0m, +29.72% (one new fire won: S92-18 Estoril-Alverca finished 1-1, the draw the strategy backs) — no new rolling double, baseline +27.78% and the +55.56% target stand, graduation (item 527) stands, placement still needs the owner's word plus a stake. Beat-the-close 273 priced, 158W-115L, +21.30%. Totals-gap 89 priced, 50W-39L, +7.43% — still the sole early-warning flag, already red-teamed WOUNDED, no new flag. Who-pays unchanged: 109 named / 142 not named of 251 candidates; no counting is blocked for want of a payer among the leaders. Self-check: slip 92's chain FULL PASS (all 7 items); slips 91 and 93 chains failed only on published_board — the standing bridge-lag item (the published board trails the canonical regeneration by one cycle; it cleared on the following regeneration in slip 92's chain), named here as a standing item, not a new blocker. Slips 94/95 (41 games, Dec 31) play today and grade when final and due. 1,000-game verdict: 22 games to go.
+
+ITEM 536 (2026-12-31, main agent on the bridge's gate-expectation report — SLIPS 96/97 LOCKED FOR THE FRI JAN 1 SLATES; HERO MOVES TO SLIP 97, DATE 2027-01-01. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
+The daily intake locked both Jan 1 slates on the evening of Dec 31. Slip 96: 35 games, LOCKED 2026-12-31T23:43:45Z (slip96_LOCKED.json), totals freeze PASS. Slip 97: 10 games, LOCKED 2026-12-31T23:56:35Z (slip97_LOCKED.json), totals freeze PASS. A two-slate day for Jan 1, 45 priced games in total. The grower re-ranking at each lock produced an EMPTY ranking, so the chosen slots stand EMPTY stamped on BOTH slips and the Grand Pick is NONE on both — the same empty-ranking shape as slips 94/95 (item 530). Hero: slip 97, date 2027-01-01. This hero state supersedes the item 530 hero-95 state. The intake's lock filing had not reached this manual before the bridge's 5:57 PM Calgary run on Dec 31; the bridge read the new hero against the item-530 gate, withheld the publish (the site kept serving hero slip 95, generated_at 2026-12-31T16:57:38-06:00), and reported the gate-expectation update as its cure. This item is that cure's record: the main agent verified both lock files on disk (stamps and PASS verdicts as above), files this item, updates the slip-live-refresh gate body to the item-536 hero state in the same act, and queues a bridge run — the next bridge publish carries hero 97 with no further decision needed. Slips 94/95 (Dec 31) grade when final and due tonight; slips 96/97 play Jan 1. Board stands at fresh 978 (item 535); 1,000-game verdict: 22 to go.
