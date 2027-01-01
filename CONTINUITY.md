@@ -1,4 +1,20 @@
 LAST UPDATED: 2027-01-01 (improvement
+loop — ITEM 539: SLIP 95 GRADED,
+BOARD FRESH 1,007 -> 1,019, LEDGER
+1,616 -> 1,628. NO BURIALS, NO
+KILL-30 PARKS, CHALLENGER UNCHANGED
+(BEAT-THE-CLOSE 286 PRICED, +21.63%).
+DRAWS-ONLY-SOCCER UNCHANGED 110
+PRICED, +28.55% — NEITHER SLIP-95
+SOCCER GAME WAS A DRAW, NO NEW
+PRICED FIRE. TOTALS-GAP 95 PRICED,
++6.72%, SOLE EARLY-WARNING FLAG.
+FREEZE (ITEM 522) GOVERNS: GRADING
+ACTS ONLY. SLIPS 96/97/98 PLAY
+TODAY, GRADE WHEN DUE.
+Full record: section 8 item 539.
+
+Prior stamp: 2027-01-01 (improvement
 loop — ITEM 538: SLIP 94 GRADED,
 BOARD FRESH 978 -> 1,007 — THE
 1,000-GAME LINE IS CROSSED AND THE
@@ -53836,3 +53852,6 @@ THE 1,000-GAME VERDICT (item 244b, pre-registered 2026-12-11 at fresh 246; read 
 - BEAT-THE-CLOSE (pooled): 280 priced, real +20.91%, careful +18.89% — (iii) PASS (+20.91% vs bar +17.52%), (iv) PASS (+24.07% / +17.74%), (v) FAIL (corroboration 0.4607 < 0.50, best INVERSE-VANGUARD). Also a yardstick — excluded from standing in its own right.
 - PORTFOLIO-TOP3 (per-sport; best slice soccer 101 priced, +4.10%): pooled real +10.24% vs luck bar +31.03% — (iii) FAIL. Also the staking overlay — excluded from standing in its own right.
 VERDICT: NO CANDIDATE STANDS under (i)-(v) at 1,007 fresh games. Under item 244's failure definition, written before the games: the forecasting approach is DECLARED DEAD in this grading record, and the project PIVOTS — corpse-hunting (finding reliably wrong pickers outside the desk and fading them under the same frozen-spec, fresh-games-only laws) becomes the project's main business; forecasting continues only as a secondary line. The declaration buries nobody, rewrites no record and loosens no standard; the buried stay buried, the survivors keep scoring, and a later candidate standing under (i)-(v) at a further pre-registered verdict may be reported as such without un-declaring this one. EXECUTION BOUNDARY, NAMED IN THE SAME ACT PER THE ITEM-502 GATE: the pivot's build-out (corpse-lane promotion, new registrations, wave work) is discovery, and the item-522 freeze bars discovery until the owner lifts it in the SLIP SELECT chat — so the declaration is filed and reported now, and its build-out queues behind the freeze with the owner as its named unblocker; grading of existing candidates continues unchanged. Rolling double unchanged: draws-only-soccer +28.55% on 110 priced (its one slip-94 fire lost: S94-02, the draw backed at 2.95, Felgueiras won 2-0); baseline +27.78%, next double +55.56%; placement still needs owner word + stake (item 446). Beat-the-close 280 priced, +20.91%. Totals-gap 94 priced, +5.83% — still the sole early-warning flag (already red-teamed WOUNDED); kill-review list empty. Who-pays unchanged: 109 named / 142 not named of 251. Slip 95 (12 games, Dec 31 evening) is due 2027-01-01 06:00 Calgary and grades next; slips 96/97/98 play Jan 1.
+
+ITEM 539 (2027-01-01, improvement loop — SLIP 95 GRADED; BOARD FRESH 1,007 -> 1,019, LEDGER 1,616 -> 1,628. DISCOVERY FREEZE (ITEM 522) GOVERNED: GRADING ACTS ONLY. NO PROOF BAR MOVED; NO RECORD REWRITTEN; ITEM 446 UNCHANGED.)
+Slip 95 (12 games: basketball 7, hockey 3, soccer 2; Dec 31 evening slate, grading deadline 2027-01-01 06:00 Calgary) graded two-source, zero disagreements, no postponements (step 2h VOID vocabulary not needed). Sources: basketball ncaab.co recaps/scores + scouting.theinitiated.media Dec 31 2026 men's scores board for all 7 games; hockey NHL official API api-web.nhle.com/v1/score/2026-12-31 + ValuePuck/Puckfeed game pages for all 3 games (Sportradar corroborating all three); soccer Sportradar + AAP for Auckland FC vs Adelaide United FC (A-League Men), AAP + Impetus Football for Newcastle Jets vs Wellington Phoenix (A-League Women) — both played Fri 2027-01-01 local NZ/AU time inside the Dec 31 Calgary window, aleagues.com.au corroborating the women's game. Results file: hidden_files/results_slip95_candidate.json. Chain: auto_grade stages through the nightly card all exit 0 (intake appended 12 rows, ledger 1,616 -> 1,628); the harness hit auto_grade's standing 900s cap and the resume-from-harness chain (hidden_files/slip95_resume_chain.sh) landed it — harness/calibration/autopsy/margin-elo/lane-3/market-records all exit 0; self-check exit 1 on published_board ONLY (the standing bridge-lag item, as on slips 91/93/94; every record check passes). Board gen 2027-01-01T07:43:27-06:00, fresh 1,019. No burials, no kill-30 parks, challenger unchanged (beat-the-close 280 -> 286 priced, +20.91% -> +21.63%). DRAWS-ONLY-SOCCER UNCHANGED 110 priced, 43W-67L, +28.55% — neither slip-95 soccer game was a draw and it took no new priced fire; graduation (item 527) stands, baseline +27.78%, next double +55.56%, placement still needs owner word + stake (item 446). Totals-gap 94 -> 95 priced, +5.83% -> +6.72% — still the sole early-warning flag (already red-teamed WOUNDED); kill-review list empty. Basketball-points 11 -> 12 priced, +27.80%. Who-pays unchanged: 109 named / 142 not named of 251. Slips 96/97/98 (50 games) play today Jan 1 and grade when due.
