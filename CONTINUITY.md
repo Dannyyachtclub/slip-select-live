@@ -1,30 +1,30 @@
 LAST UPDATED: 2027-01-02 (improvement
-loop — ITEM 546: SLIPS 96 AND 97
-GRADED, BOARD FRESH 1,019 -> 1,062,
-LEDGER 1,628 -> 1,673. SLIP 96'S TWO
-POSTPONED GAMES (S96-25, S96-31)
-ENTER AS VOID — THE STEP-2h
-VOCABULARY IS PORTED INTO
-intake_slip96 (IT LIVED ONLY IN
-intake_slip81); THE SAME GAP IS
-NAMED IN INTAKES 97-102 WITH ITS
-CURE. DRAWS-ONLY-SOCCER 120 PRICED,
-45W-75L, +23.46% (SLIP 96: 10 FIRES,
-2W-8L); GRADUATION (ITEM 527)
-STANDS, BASELINE +27.78%, NEXT
-DOUBLE +55.56%, PLACEMENT STILL
-NEEDS OWNER WORD + STAKE (ITEM
-446). SELF-CHECK AFTER SLIP 97
-FAILS forward_records ON EXACTLY
-TWO STEAM CANDIDATES (FADE-STEAM-
-GHOST, STEAM-VIOLENT) — NAMED WITH
-ITS CURE AS THE NEXT RUN'S FIRST
-ACT; EVERY OTHER ITEM PASSES,
-published_board INCLUDED. SLIP 98
-(DUE 06:00 CALGARY TODAY) IS THE
-NEXT GRADING ACT. FREEZE (ITEM
-522) GOVERNS: GRADING ACTS ONLY.
-Full record: section 8 item 546.
+loop — ITEM 547: THE STEAM DIFF
+FILED AND SLIP 98 GRADED, BOARD
+FRESH 1,062 -> 1,067, LEDGER
+1,673 -> 1,678. THE SLIP-97 GAMES
+ARE CLEAN; THE forward_records
+MISMATCH IS S50-38 — ITS GHOST
+TRAIL, MATCHED BY TEAM NAMES ONLY,
+ABSORBED A JAN 3 PHOENIX-SACRAMENTO
+REMATCH'S CAPTURES, ADDING ONE
+SPURIOUS LOSING FIRE (-25.00m) TO
+EACH STEAM CANDIDATE. THE FIXTURE-
+TIE CURE IS NAMED AND READY TO
+LAND; BOTH STEAM RECORDS CARRY
+THE FLAG UNTIL IT DOES. DRAWS-
+ONLY-SOCCER 121 PRICED, 45W-76L,
++22.44% (ONE SLIP-98 FIRE, A LOSS);
+GRADUATION (ITEM 527) STANDS,
+BASELINE +27.78%, NEXT DOUBLE
++55.56%, PLACEMENT STILL NEEDS
+OWNER WORD + STAKE (ITEM 446).
+SELF-CHECK: forward_records NOW
+PASSES; ONLY published_board
+FAILS (STANDING BRIDGE LAG).
+FREEZE (ITEM 522) GOVERNS:
+GRADING ACTS ONLY.
+Full record: section 8 item 547.
 
 Prior stamp: 2027-01-01 (daily
 intake — ITEM 543: THE JAN 2 INTAKE
@@ -53963,3 +53963,10 @@ SLIP 97 (10 games, Jan 1 afternoon slate, due 22:00 Calgary Jan 1) graded two-so
 BOARD (gen 2027-01-02T04:47:50-06:00, fresh 1,062): DRAWS-ONLY-SOCCER 110 -> 120 priced, 43W-67L -> 45W-75L, +28.55% -> +23.46% — all of the movement is slip 96 (10 new priced fires, 2W-8L; slip 97 added no priced fire, its one soccer game was not a draw and outside the fire band). Its graduation (item 527) stands untouched; the rolling-double baseline stays +27.78% with the next double at +55.56% — the current forward record now sits BELOW the exam baseline, printed plainly: the double is not re-based downward, the bar stands, and placement still needs the owner's word + stake (item 446). BEAT-THE-CLOSE 286 -> 300 priced, +21.63% -> +22.64%, challenger unchanged (measurement tool only). TOTALS-GAP 95 -> 96 priced, +6.72% -> +7.60%, still the sole early-warning flag on the standing early_warning.json (already red-teamed WOUNDED). BASKETBALL-POINTS 12 -> 13 priced, +27.80% -> +32.66%. NO BURIALS, NO KILL-30 PARKS on either grading. Who-pays unchanged: 109 named / 142 not named of 251.
 CHAINS: auto_grade hit its standing harness 900s cap on BOTH slips; the resume-from-harness chain landed each (slip 96: harness/calibration/autopsy/margin-elo/lane-3/market-records all exit 0; slip 97: same, after TWO runtime restarts killed detached chains mid-run — the slip-96 watcher and the slip-97 chain at its self-check stage — each relaunched in the same run and the final states verified by direct reads of proving_board.json, never by process reports). SELF-CHECK: after slip 96, all items pass except published_board (the standing bridge-lag item, as on slips 91/93/94/95). After slip 97 the shape INVERTS: published_board PASSES and forward_records FAILS on exactly two candidates — FADE-STEAM-GHOST (board: 157 priced, 58W-99L, -21.04%) and STEAM-VIOLENT (board: 46 priced, 16W-30L, -17.11%) — the checker's independent re-derivation disagrees on those two only; the other 249 candidates, spec seals, wallets, ledger totals and settled all re-derive exactly. This is NOT the item-322 burial shape (no burials this run). NAMED WITH ITS CURE PER THE ITEM-502 GATE: the next improvement run's FIRST act is the per-game board-vs-checker diff for the two steam candidates over the slip-97 games (both consume the slip-97 drift extension, written 02:53 Calgary inside auto_grade's round-11 stage); no status, seat or record changes on the strength of either side's number until the diff is named in a filing. Until that diff lands, the two steam records carry this flag on their face in every report.
 NEXT GRADING ACT: slip 98 (5 games, due 06:00 Calgary today Jan 2), then slips 99-102 as they fall due tonight. FAILURE-REPORTING LINE (item 502 gate): this run's problem lines — the intake vocabulary gap, the two restart-killed chains, and the steam forward_records mismatch — are each reported above WITH their cure implemented in-run or named as a queued first act; no bare problem is carried.
+
+ITEM 547 (2027-01-02, improvement loop — THE STEAM DIFF FILED AND SLIP 98 GRADED; BOARD FRESH 1,062 -> 1,067, LEDGER 1,673 -> 1,678. DISCOVERY FREEZE (ITEM 522) GOVERNED: GRADING ACTS ONLY, PLUS THE GRADING-INTEGRITY DIFF ITEM 546 NAMED AS THIS RUN'S FIRST ACT. NO PROOF BAR MOVED; NO SPEC EDITED; ITEM 446 UNCHANGED.)
+FIRST ACT — THE STEAM DIFF (item 546's named cure; full filing hidden_files/steam_diff_slip97_2027-01-02.md): per-game recomputation with the frozen scorer over the slip-97 games shows NO discrepancy there — FADE-STEAM-GHOST fires S97-01 (dog @2.24, W), S97-03 (dog @2.95, L), S97-05 (fav @1.80, L); STEAM-VIOLENT fires S97-05 only — identically on both sides. THE DIFFERING GAME IS S50-38 (Phoenix Suns vs Sacramento Kings, slip 50): its ghost trail is matched by (home, away) team names ONLY (round4_scorers._ghost_trail_for), and a capture is kept iff it precedes THAT CAPTURE's own kickoff — the trail is never tied to the row's own fixture. A REMATCH of the same pairing (kickoff 2027-01-03T02:00Z) began capturing into ghost_2027-01-02.jsonl on 2027-01-02 (first priced capture 04:07:36-06:00, ml 1.1493/5.83); those captures enter S50-38's trail as its LAST captures, and the cross-fixture first->last de-vig move clears both thresholds, so both candidates gain one fire that was never S50-38's own: fade to dog @5.83, a loss, -25.00m each. MEASURED: with ghost_2027-01-02.jsonl excluded, both records reproduce the slip-97 board EXACTLY (157 priced 58W-99L; 46 priced 16W-30L); with it, 158/47 priced and -25.00m more each — the entire delta is S50-38. That is also why board and checker disagreed inside one chain: the harness stage ran before the rematch's first priced capture landed, the self-check stage after. CURE NAMED, NOT LANDED THIS RUN (item 546 barred record changes until the diff was filed): fixture-tie the ghost trail in _ghost_trail_for — group the pair's captures by kickoff_utc and score a row only on its own fixture's group; scorer-machinery repair, both frozen specs untouched; expected effect on landing is both records returning to the pre-rematch numbers and forward_records passing deterministically. Its own failure line: if the grouped trail moves any other candidate, the landing run files the per-candidate delta by name before regenerating the board. UNTIL THE CURE LANDS, both steam records remain time-dependent while the rematch is uncaptured-complete (it tips 2027-01-03T02:00Z) and carry this flag.
+SLIP 98 (5 games, Jan 1 evening slate, due 06:00 Calgary today) graded two-source, 5/5 verified, zero disagreements, no postponements (results file hidden_files/results_slip98_candidate.json): S98-01 Minnesota Wild 5-2 Pittsburgh Penguins (Sportradar + NHL.com), S98-02 Fairfield Stags 87-67 Rider Broncs (Sportradar + Rider Athletics/ncaab.co), S98-03 Newcastle Jets 3-2 Wellington Phoenix (Newcastle Jets FC + A-Leagues), S98-04 Sydney FC 1-1 Brisbane Roar — A DRAW (AAP/A-Leagues + Sportradar), S98-05 Canberra United 2-0 Melbourne Victory (Melbourne Victory club + Sportradar). Ledger 1,673 -> 1,678.
+BOARD (gen 2027-01-02T07:52:13-06:00, fresh 1,067): DRAWS-ONLY-SOCCER 120 -> 121 priced, 45W-75L -> 45W-76L, +23.46% -> +22.44% — one new priced fire on slip 98, a loss; the S98-04 draw was outside its fire band and added no priced fire. Graduation (item 527) stands; baseline +27.78% and next double +55.56% unchanged — the current forward record sits further below the exam baseline, printed plainly; placement still needs the owner's word + stake (item 446). BEAT-THE-CLOSE 300 -> 301 priced, +22.64% unchanged, challenger unchanged (measurement tool only). TOTALS-GAP unchanged at 96 priced, +7.60%, sole early-warning flag (WOUNDED). FADE-STEAM-GHOST on the new board: 159 priced, 58W-101L, -22.04% — the S50-38 spurious fire is now INSIDE the board's number (harness ran after the rematch captures landed) plus one slip-98 fire, a loss; STEAM-VIOLENT 47 priced, 16W-31L, -18.87% — the S50-38 fire inside, no new slip-98 fire. Both carry the flag above until the fixture-tie cure lands and re-derives them. NO BURIALS, NO KILL-30 PARKS. Who-pays unchanged: 109 named / 142 not named of 251.
+CHAINS: auto_grade landed intake and every stage through the nightly card, then hit the standing harness 900s cap; the resume-from-harness chain (hidden_files/slip98_resume_chain.sh) landed harness/calibration/autopsy/margin-elo/self-check/lane-3/market-records, all exit 0 except self-check's own verdict: forward_records NOW PASSES (board and checker both carry the same S50-38 fire at the same ghost state — agreement, not correctness; the diff above governs), and the ONLY failing item is published_board (the standing bridge-lag: the site has not yet republished the fresh-1,067 board; publishing rides the slip-live-refresh bridge, not this run). Spec seals, wallets, ledger totals and settled all pass.
+NEXT GRADING ACT: slips 99-102 as they fall due tonight. NEXT CURE ACT: the ghost-trail fixture-tie (above), filed and ready to land. FAILURE-REPORTING LINE (item 502 gate): this run's problem lines — the steam mismatch and the harness cap — are each reported above WITH their cure landed in-run (the diff; the resume chain) or named as a ready-to-land act (the fixture-tie); no bare problem is carried.
