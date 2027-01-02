@@ -3977,7 +3977,108 @@ def _fl_norm_label(s):
     return " ".join(str(s or "").split()).casefold()
 
 
-def build_follow_list_text(follow_list):
+def parse_lead_card(hero, slips):
+    """The proven leader's card for the follow list (owner
+    Today-page spec, 2026-12-30; CONTINUITY item 545): the ONE
+    strategy that has passed every reliability leg
+    (reliability_card.json full_pass[0]) leads the day's follow
+    list with EVERY one of its fires across ALL of the day's
+    slips — not just the hero slip the follow list was built
+    from. For draws-only-soccer the frozen fire rule is read
+    straight off the locked slip files: a soccer game whose
+    de-vigged draw share is >= 27% is a fire, and a share inside
+    the 30-33 band carries the golden-corner tag (the owner's
+    richest-slice rider, 2026-12-30). Any other leader yields
+    None — no fire rule is invented for a strategy whose frozen
+    spec this builder does not carry. DISPLAY ONLY; nothing
+    here changes any bet or record."""
+    if not isinstance(hero, dict):
+        return None
+    date = hero.get("date")
+    if not date:
+        return None
+    try:
+        with open(os.path.join(BACKTEST, "data_core", "proving",
+                               "reliability_card.json")) as f:
+            card = json.load(f)
+    except Exception:
+        return None
+    full_pass = card.get("full_pass") or []
+    if not full_pass or full_pass[0] != "draws-only-soccer":
+        return None
+    rec = None
+    for c in card.get("candidates") or []:
+        if isinstance(c, dict) and c.get("id") == "draws-only-soccer":
+            rec = c
+            break
+    day_slips = sorted({s.get("number") for s in slips or []
+                        if isinstance(s, dict)
+                        and s.get("date") == date
+                        and isinstance(s.get("number"), int)})
+    if isinstance(hero.get("slip"), int) and hero["slip"] not in day_slips:
+        day_slips.append(hero["slip"])
+        day_slips.sort()
+    fires = []
+    seen = set()
+    for no in day_slips:
+        for suffix in ("", "_soccer"):
+            path = os.path.join(BACKTEST, "data_core", "slips",
+                                f"slip{no}{suffix}.json")
+            try:
+                with open(path) as f:
+                    doc = json.load(f)
+            except Exception:
+                continue
+            games = doc if isinstance(doc, list) else doc.get("games") or []
+            for g in games:
+                if not isinstance(g, dict):
+                    continue
+                if (g.get("sport") or "").lower() != "soccer":
+                    continue
+                share = g.get("draw_devig_pct")
+                if not isinstance(share, (int, float)) or share < 27.0:
+                    continue
+                key = (no, g.get("game_id"))
+                if g.get("game_id") and key in seen:
+                    continue
+                seen.add(key)
+                tip_at = g.get("kickoff_utc")
+                try:
+                    from datetime import datetime as _dt
+                    from zoneinfo import ZoneInfo as _ZI
+                    tip_at = _dt.fromisoformat(
+                        str(tip_at).replace("Z", "+00:00")).astimezone(
+                            _ZI("America/Edmonton")).isoformat()
+                except Exception:
+                    tip_at = g.get("kickoff_utc")
+                fires.append({
+                    "slip": no,
+                    "game_id": g.get("game_id"),
+                    "fixture": (f"{str(g.get('away') or '').strip()} @ "
+                                f"{str(g.get('home') or '').strip()}"),
+                    "tip_at": tip_at,
+                    "sport": "Soccer",
+                    "league": g.get("league"),
+                    "pick": "Draw",
+                    "price": g.get("draw_price"),
+                    "share_pct": share,
+                    "golden": 30.0 <= share <= 33.0,
+                })
+    fires.sort(key=lambda b: b.get("tip_at") or "")
+    return {
+        "strategy_id": "draws-only-soccer",
+        "plain_name": _follow_along_plain_name({"id": "draws-only-soccer"}),
+        "date": date,
+        "slips": day_slips,
+        "priced": (rec or {}).get("priced"),
+        "W": (rec or {}).get("W"),
+        "L": (rec or {}).get("L"),
+        "roi_pct": (rec or {}).get("roi_pct"),
+        "fires": fires,
+    }
+
+
+def build_follow_list_text(follow_list, lead_card=None):
     """Copy-all text block for the follow list (Programme 3
     item 30): one numbered plain-text line per bet — game, start
     in Calgary time, pick, price, who called it — so the whole
@@ -4005,6 +4106,11 @@ def build_follow_list_text(follow_list):
         return (f"{n}. {b.get('fixture')} — {tip} — pick: "
                 f"{b.get('pick')} {price_txt} — {who}")
 
+    for b in (lead_card or {}).get("fires") or []:
+        who = f"proven leader ({lead_card.get('plain_name')})"
+        if b.get("golden"):
+            who += " — GOLDEN CORNER"
+        lines.append(_line(b, who))
     for b in follow_list.get("main_card") or []:
         who = "desk chosen bet"
         if b.get("kind"):
@@ -7029,11 +7135,15 @@ def main():
     picker_contracts = parse_picker_contracts()
     if picker_contracts is not None:
         status["picker_contracts"] = picker_contracts
+    lead_card = parse_lead_card(status["hero"], slips)
+    if lead_card is not None:
+        status["lead_card"] = lead_card
     follow_list = parse_follow_list(proving, status["hero"], slips,
                                     status["bankroll"])
     if follow_list is not None:
         status["follow_list"] = follow_list
-        status["follow_list_text"] = build_follow_list_text(follow_list)
+        status["follow_list_text"] = build_follow_list_text(
+            follow_list, lead_card)
     strategy_history = parse_strategy_history(proving)
     if strategy_history is not None:
         status["strategy_history"] = strategy_history

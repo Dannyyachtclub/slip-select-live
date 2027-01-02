@@ -4310,6 +4310,8 @@ function followListHTML(){
   const fl=S.follow_list||null;
   if(!fl) return "";
   const main=fl.main_card||[], spec=fl.specialist_calls||[];
+  const lead=S.lead_card||null;
+  const leadFires=(lead&&lead.fires)||[];
   let n=0;
   /* LOOK-23: the main card's "also called by" names arrive as
      plain names — the feed carries no id for them. Resolve a
@@ -4346,11 +4348,23 @@ function followListHTML(){
       +'<div class="fl20-meta">starts '+when(b.tip_at)+'</div>';
   };
   let h='<h2 class="sec">Today\u2019s follow list — every bet in one place</h2>'
-    +'<p class="sec-sub">Slip #'+num(fl.slip)+(fl.date?(' · <span class="slip-date">'+esc(fmtSlipDate(fl.date))+'</span>'):'')
-    +' — one numbered list to work down, in start-time order inside each part. Every card is copy-ready: game, start time, pick, price, and who called it. Tap See this game on any bet to open the game itself.</p>'
+    +'<p class="sec-sub">'+(leadFires.length?('All of today\u2019s slips') :('Slip #'+num(fl.slip)))+(fl.date?(' · <span class="slip-date">'+esc(fmtSlipDate(fl.date))+'</span>'):'')
+    +' — one numbered list to work down, in start-time order inside each part. '+(leadFires.length?('The proven leader\u2019s bets come first — every one of its games, on every slip of the day. '):'')+'Every card is copy-ready: game, start time, pick, price, and who called it. Tap See this game on any bet to open the game itself.</p>'
     +(S.follow_list_text?'<button class="fl20-copy" onclick="copyFollowCard(this)">Copy today\u2019s card — every bet, one tap</button>':"")
-    +'<div class="follow-list fl20">'
-    +'<div class="fl20-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
+    +'<div class="follow-list fl20">';
+  if(leadFires.length){
+    h+='<div class="fl20-sec">THE PROVEN LEADER — '+esc(plainName(lead.strategy_id)||lead.plain_name||"")+'</div>'
+      +'<p class="fl20-note">The only strategy that has passed every check — '+num(lead.priced)+' bets on its whole record · '+num(lead.W||0)+' won · '+num(lead.L||0)+' lost · <span class="pos">made '+usd(lead.roi_pct)+' for every $100 bet</span>. These are its bets for today, gathered from every slip of the day — the bets to follow first.</p>';
+    for(const b of leadFires){
+      n++;
+      h+=betCard(b,n)
+        +(b.golden?'<div class="fl20-sub"><span class="fl-tag">GOLDEN CORNER — THE RICHEST SLICE</span></div>':"")
+        +'<div class="fl20-why"><b>Why this bet:</b> the book prices this draw richer than fair — most bettors won\u2019t touch a draw, so its price drifts. Its honest chance here is '+num(b.share_pct)+'%.</div>'
+        +gameTapHTML(b.slip,b,'Called by the proven leader — '+esc(plainName(lead.strategy_id)||lead.plain_name||"")+'.')
+        +'</div>';
+    }
+  }
+  h+='<div class="fl20-sec">THE MAIN CARD — THE DESK\u2019S OFFICIAL CHOSEN BETS</div>';
   if(main.length){
     for(const b of main){
       n++;
