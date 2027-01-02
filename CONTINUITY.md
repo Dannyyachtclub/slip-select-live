@@ -1,4 +1,33 @@
 LAST UPDATED: 2027-01-01 (daily
+intake — ITEM 543: THE JAN 2 INTAKE
+COMPLETED IN FULL — A MONSTER DAY:
+FOUR SLIPS (99/100/101/102), 128
+PRICED GAMES, SPLIT FOUR WAYS AT
+09:00, 12:00 AND 17:00 CALGARY;
+TOTALS FREEZE PASS ON ALL FOUR;
+CHOSEN EMPTY AND GRAND PICK NONE
+ON ALL FOUR. THIS ITEM COMPLETES
+AND CORRECTS ITEM 542'S TWO-SLATE
+COUNT. HERO: SLIP 102, DATE
+2027-01-02. CAPTURE ARMS BENCHED
+28/28 ON ALL FOUR AND BACKSTOPS
+VERIFIED ALL ARMS OK AFTER A
+RUNTIME RESTART KILLED THE FIRST
+ARM SETS AND SLIP 102'S LOCK RUN —
+BOTH CURES LANDED IN THE SAME RUN.
+DRAFT-CAPTURE EMIT 128 REAL ROWS;
+SCAN-1 FOR JAN 3 STAGED 25 PRICED
+READS (STAGING 948 -> 973);
+SECOND-BOOK: 128 SEEN, 76 MATCHED,
+20 BOOK-FIXTURES WITH A SIDE
+>=2PP BETTER THAN DRAFTKINGS, 6
+SUB-100 MIDDLES (FEED-ANOMALY
+SHAPE, NO FREE MONEY CLAIMED).
+BOARD FRESH 1,019. FREEZE (ITEM
+522) GOVERNS: FORWARD PAPER TRADE.
+Full record: section 8 item 543.
+
+Prior stamp: 2027-01-01 (daily
 overseer — ITEM 540: GATES RE-AUDITED
 LIVE ON SLIPS 96/97/98 — LOCK PASS
 TRUE ZERO HARD FAILURES ON ALL 50
@@ -53890,3 +53919,6 @@ The daily intake locked the Jan 2 slate on the evening of Jan 1. Slip 99: 12 gam
 
 ITEM 542 (2027-01-01, main agent on the bridge's gate-expectation report — SLIP 100 LOCKED; THE JAN 2 SLATE IS TWO SLIPS (99 + 100), 55 PRICED GAMES; HERO MOVES TO SLIP 100, DATE 2027-01-02. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
 The daily intake's second Jan 2 lock landed minutes after item 541 was filed, and the queued bridge run read hero 100 against the item-541 gate and withheld the publish — hero 99 was leapfrogged before it could publish; the site keeps serving hero 98 (generated_at 2027-01-01 4:58 PM Calgary) until this cure lands. Slip 100: 43 games (35 soccer, 8 basketball), LOCKED 2027-01-01T23:58:20Z (slip100_LOCKED.json, verified on disk by the main agent), totals freeze PASS (wrapper exit 0; 35 soccer games COMPLETE). First tip 2027-01-02T09:00-06:00, last tip 11:30 AM Calgary. The grower re-ranking at lock produced an EMPTY ranking, so the chosen slots stand EMPTY and the Grand Pick is NONE — the same empty-ranking shape as slips 94-99; the placement feed is an explicit EMPTY record. Hero: slip 100, date 2027-01-02 — this supersedes item 541's hero-99 state; slip 99 keeps its locked record per item 541. DRAWS-ONLY-SOCCER FIRES SEVEN TIMES ON SLIP 100 (paper), all Saturday morning Calgary: Sunderland vs Hull City, draw @ 3.2 (share 29.75%, 9:00 AM); Falkirk vs Hibernian, draw @ 3.5 (share 27.11%, 9:00 AM); Cambridge United vs Mansfield Town, draw @ 3.4 (share 27.72%, 9:00 AM); Gillingham vs Exeter City, draw @ 3.35 (share 28.28%, 9:00 AM); Northampton Town vs Bristol Rovers, draw @ 3.1 (share 30.53% — inside the 30-33 golden-corner band, 9:00 AM); Inverness Caledonian Thistle vs Dunfermline Athletic, draw @ 3.25 (share 29.17%, 9:00 AM); Levante vs Valencia, draw @ 3.25 (share 29.52%, 9:15 AM). All seven named to the owner in chat before kickoff, the Northampton game tagged as the golden-corner fire. With slip 99's four fires (item 541), draws fires 11 times across the Jan 2 slate. This item is the cure's record: the main agent verified the lock file on disk, files this item, updates the slip-live-refresh gate body to the item-542 hero state in the same act, and queues a bridge run — the next bridge publish carries hero 100 with no further decision needed. Every other gate item passed the bridge's run: slips 33-58, 60-99 present plus new slip 100 (no slip 59), settled totals -243.53 / 19-25 / 920.0, vault 461, kings unchanged, proving_lane seat_count 24 with seat 1 = draws-only-soccer, picker_contracts signed_specialist[0] = draws-only-soccer.
+
+ITEM 543 (2027-01-01, daily intake — THE JAN 2 INTAKE COMPLETED IN FULL: FOUR SLIPS, 128 PRICED GAMES — A MONSTER DAY UNDER THE WAVE 4 QUAD RULE; THIS ITEM COMPLETES AND CORRECTS ITEM 542'S TWO-SLIP COUNT (99 + 100, 55 GAMES), WHICH WAS FILED FROM THE BRIDGE'S REPORT WHILE THIS INTAKE WAS STILL LOCKING, THE ITEM 536/537 SHAPE. NO PROOF BAR MOVED; ITEM 446 UNCHANGED.)
+Sat Jan 2, 2027 prices 128 games — at or above the 90-game quad threshold (intake_policy QUAD_MIN_GAMES, Wave 4 item 9) — so the day splits FOUR ways at 09:00, 12:00 and 17:00 Calgary. SLIP 99 EARLY: 12 soccer games, first tip 1:00 AM Calgary, last tip 8:55 AM, LOCKED 2027-01-01T23:43:53Z (slip99_LOCKED.json), totals freeze PASS. SLIP 100 MORNING: 43 games (basketball 8, soccer 35), first tip 9:00 AM, last tip 11:30 AM, LOCKED 2027-01-01T23:58:20Z, totals freeze PASS. SLIP 101 AFTERNOON: 47 games (basketball 37, soccer 8, hockey 2), first tip 12:00 PM, last tip 4:00 PM, LOCKED 2027-01-02T00:13:31Z, totals freeze PASS. SLIP 102 EVENING: 26 games (basketball 13, soccer 1, hockey 12), first tip 5:00 PM, last tip 12:00 AM, LOCKED 2027-01-02T00:28:36Z, totals freeze PASS. HERO ROLLS TO SLIP 102, DATE 2027-01-02 — this supersedes item 542's hero-100 state, and the bridge gate body needs the same update (hero facts carried in the intake's report to the SLIP SELECT chat). GROWER RULE (§5 rule 29, item 406): at every lock the ranking's only name was PORTFOLIO-TOP3 — the ex-post overlay that cannot name a pick at lock — so the chosen three and the Grand Pick stand EMPTY with stamped shortfall reasons on all four slips; nothing to place by hand Jan 2 from the chosen layer; that is the rule working, not a lock failure. Desk picks at build (not seated): 99 none named, 100 Rutgers Scarlet Knights @ 3.80, 101 Ohio Bobcats @ 1.9901, 102 Cal State Bakersfield Roadrunners @ 2.11. TODAY CHECK PASSED: slips 96/97/98 locked and playing Jan 1 (items 536/537/540). CAPTURE ARMS BENCHED 28/28 ON ALL FOUR SLIPS BEFORE LOCK, SHARP ARMS MIRRORED AT EACH LOCK. TWO FAILURES, BOTH CURED IN THE SAME RUN AND REPORTED WITH THEIR CURES PER THE ITEM 502 GATE: (1) a runtime restart cut the lock loop during slip 102 — its template lock had already landed (partitions written, totals PASS, LOCKED declared 00:28:36Z) but the bet-layer file and the slip_state registration had not; the overseer completed both by hand from the locked partitions in the same run (slip_state summary 92 slips, 19 locked) and started slip 102's arms. (2) the same restart killed the already-started arm sets for slips 99/100/101 — a full re-start of each arm set landed in the same run (the item 531 cure), and the post-restart backstop cycles verify ALL ARMS OK with 0 restarts on all four slips. NAMED REMAINDERS: the backstop ghost check (the dayopen re-run) exits 1 on some cycles for all four slips this evening — it flipped ok/failed across cycles on 99 and 101 — while the lock-time Pinnacle capture itself wrote ghost rows normally (99: 12/12 pairs, 100: 32/43, 101: 8/47, the rest no-Pinnacle-listing, 0 fetch failures); the ghost lane is the gap until a later capture pass settles it, and it blocks neither grading nor any arm. DRAFT-CAPTURE EMIT: 128 REAL ROWS (99: 12, 100: 43, 101: 47, 102: 26) — PLUS 51 PHANTOM ROWS FOR S99-13..S99-64 APPENDED FROM STALE DEC-16 BENCH DRAFTS THAT STILL CARRIED THE SLIP-99 NUMBER; those game ids do not exist on the locked slip 99 (12 games), the 12 real S99 rows are the correct staged reads, and the chain stands append-only and unedited by design; the cure landed in the same run — the stale draft partitions were quarantined out of data_core/drafts/ so no future emit can repeat it, and the phantom rows are named here. SCAN-1 FOR JAN 3 STAGED 25 PRICED READS (SOCCER 25; STAGING 948 -> 973). SECOND-BOOK: 128 SEEN, 76 MATCHED, 20 BOOK-FIXTURES WITH A SIDE >=2PP BETTER THAN DRAFTKINGS (FANDUEL 4, BETMGM 8, BETRIVERS 8, CAESARS 0), 6 SUB-100 MIDDLES (S101-01, S101-06, S101-37, S102-08, S102-10, S102-21 — feed-anomaly shape, no free money claimed) AND 9 NEAR-MIDDLES 100-102. BOARD FRESH 1,019 (ITEM 539). FREEZE (ITEM 522) GOVERNS: THIS INTAKE IS FORWARD PAPER TRADE.
